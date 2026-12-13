@@ -47,7 +47,7 @@ const StudioTimelinePage = () => {
   const inSetup = !finished && query.isSuccess && stage !== "done";
 
   return (
-    <StudioShell title={t("screen_remaining.studio.editVideo")}>
+    <StudioShell title={t("screen_remaining.studio.editVideo")} documentTitle={query.data?.name}>
       {query.isPending ? (
         <LoadingSpinner />
       ) : inSetup ? (

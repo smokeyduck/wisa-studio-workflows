@@ -26,6 +26,19 @@ import { useStudioCredits } from "./useStudioCredits";
 import StudioShell from "./StudioShell";
 
 const TOPUP_CREDITS = 1_000;
+const BUILTIN_PLAN_BLURBS = {
+  free: "Try both creation paths with a monthly starter allowance.",
+  creator: "Enough for regular short-form work: stills, clips, and voice.",
+  pro: "Headroom for daily production and longer cuts."
+} as const;
+
+export function studioPlanBlurb(plan: { id: string; blurb: string }, t: ReturnType<typeof useTranslation>["t"]): string {
+  if (Object.hasOwn(BUILTIN_PLAN_BLURBS, plan.id)) {
+    const id = plan.id as keyof typeof BUILTIN_PLAN_BLURBS;
+    if (plan.blurb === BUILTIN_PLAN_BLURBS[id]) { return t(`wisaDesktop.planBlurb.${id}`); }
+  }
+  return plan.blurb;
+}
 
 const StudioAccountPage = () => {
   const { t, i18n } = useTranslation();
@@ -152,7 +165,7 @@ const StudioAccountPage = () => {
                               })}
                         </Text>
                         <Text size="small" color="secondary">
-                          {plan.blurb}
+                          {studioPlanBlurb(plan, t)}
                         </Text>
                         <EditorButton
                           variant={current ? "outlined" : "contained"}

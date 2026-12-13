@@ -322,12 +322,15 @@ const StudioHome = () => {
   return (
     <StudioShell showBack={false}>
       <FlexColumn
+        component="main"
+        id="main-content"
+        tabIndex={-1}
         align="center"
         gap={SPACING.xl}
         sx={{ flex: 1, minHeight: 0, overflowY: "auto", p: SPACING.xl }}
       >
         <FlexColumn align="center" gap={SPACING.sm} sx={{ pt: SPACING.xl }}>
-          <Text size="giant" weight={600}>
+          <Text component="h1" size="giant" weight={600}>
             {t("i18n-next99.studio.home.title")}
           </Text>
           <Text size="normal" color="secondary">

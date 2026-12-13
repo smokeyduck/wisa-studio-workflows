@@ -11,7 +11,8 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "@mui/material/styles";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
-import MovieFilterRoundedIcon from "@mui/icons-material/MovieFilterRounded";
+import Logo from "../components/Logo";
+import LanguageSetting from "../components/settings/LanguageSetting";
 import {
   Chip,
   EditorButton,
@@ -24,6 +25,7 @@ import {
 import { useStudioCredits } from "./useStudioCredits";
 import { useStudioAssistantModel } from "./useStudioAssistantModel";
 import { StudioProvider } from "./StudioContext";
+import { useWisaDocumentTitle, WISA_STUDIO_NAME } from "../hooks/useWisaDocumentTitle";
 
 const CreditsChip = () => {
   const { t } = useTranslation();
@@ -64,6 +66,8 @@ const CreditsChip = () => {
 interface StudioShellProps {
   /** Page title shown next to the brand; omit on the home screen. */
   title?: string;
+  /** Document name when the header instead shows the page action. */
+  documentTitle?: string;
   /** Show the back-to-workspace button (every page except home). */
   showBack?: boolean;
   /** Page-specific header actions (e.g. "Create video"). */
@@ -73,6 +77,7 @@ interface StudioShellProps {
 
 const StudioShell = ({
   title,
+  documentTitle,
   showBack = true,
   actions,
   children
@@ -81,19 +86,23 @@ const StudioShell = ({
   const theme = useTheme();
   const navigate = useNavigate();
   useStudioAssistantModel();
+  useWisaDocumentTitle(documentTitle || title);
   return (
     <StudioProvider>
       <FlexColumn fullHeight sx={{ width: "100%", minHeight: 0 }}>
         <FlexRow
           align="center"
           gap={SPACING.md}
+          wrap
           sx={{
             flexShrink: 0,
             px: SPACING.lg,
             py: SPACING.sm,
+            bgcolor: "background.paper",
             borderBottom: `1px solid ${theme.vars.palette.divider}`
           }}
         >
+          <Logo decorative={!showBack} />
           {showBack && (
             <EditorButton
               size="small"
@@ -104,12 +113,9 @@ const StudioShell = ({
             </EditorButton>
           )}
           {!showBack && (
-            <FlexRow align="center" gap={SPACING.sm}>
-              <MovieFilterRoundedIcon fontSize="small" />
-              <Text size="normal" weight={600}>
-                NodeTool Studio
-              </Text>
-            </FlexRow>
+            <Text size="normal" weight={600}>
+              {WISA_STUDIO_NAME}
+            </Text>
           )}
           {title && (
             <Text size="normal" color="secondary" truncate>
@@ -118,6 +124,7 @@ const StudioShell = ({
           )}
           <FlexRow sx={{ flex: 1 }} />
           {actions}
+          {!showBack && <LanguageSetting compact />}
           <CreditsChip />
         </FlexRow>
         <FlexColumn sx={{ flex: 1, minHeight: 0, width: "100%" }}>

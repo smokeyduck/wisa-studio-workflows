@@ -1,9 +1,11 @@
 import React from "react";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "@mui/material/styles";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import mockTheme from "../../__mocks__/themeMock";
+import TranslationProvider from "../../contexts/TranslationProvider";
+import { useSettingsStore } from "../../stores/SettingsStore";
 
 const navigate = jest.fn();
 const createStoryboard = jest.fn(async () => ({ id: "b9" }));
@@ -13,11 +15,8 @@ jest.mock("react-router-dom", () => ({
   useNavigate: () => navigate
 }));
 
-jest.mock("../StudioShell", () => ({
-  __esModule: true,
-  default: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  )
+jest.mock("../useStudioAssistantModel", () => ({
+  useStudioAssistantModel: jest.fn()
 }));
 
 jest.mock("../../hooks/storyboard/useStoryboards", () => ({
@@ -77,6 +76,9 @@ jest.mock("../../hooks/useTimelineSequence", () => ({
 const timelineUpdate = jest.fn().mockResolvedValue({ id: "t-new" });
 jest.mock("../../trpc/client", () => ({
   __esModule: true,
+  trpc: {
+    credits: { status: { useQuery: () => ({ isLoading: false, isError: true }) } }
+  },
   trpcClient: {
     // The video card writes its setup as one PATCH after the create.
     timeline: { update: { mutate: timelineUpdate } },
@@ -111,7 +113,9 @@ const renderHome = () => {
   return render(
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={mockTheme}>
-        <StudioHome />
+        <TranslationProvider>
+          <StudioHome />
+        </TranslationProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );
@@ -121,6 +125,33 @@ describe("StudioHome", () => {
   beforeEach(() => {
     navigate.mockReset();
     createStoryboard.mockClear();
+  });
+
+  afterEach(() => {
+    act(() => useSettingsStore.getState().updateSettings({ locale: "en" }));
+    localStorage.clear();
+  });
+
+  it("switches between Vietnamese and English from the Studio header", async () => {
+    const user = userEvent.setup();
+    renderHome();
+
+    expect(screen.getByRole("heading", { name: "Make a video" })).toBeVisible();
+    await user.click(screen.getByRole("combobox", { name: /Language/ }));
+    await user.click(screen.getByRole("option", { name: "Tiếng Việt" }));
+
+    expect(screen.getByRole("heading", { name: "Tạo video" })).toBeVisible();
+    expect(screen.getByRole("group", { name: "Bạn muốn tạo gì?" })).toBeVisible();
+    expect(screen.getByText("Không có thông tin số dư")).toBeVisible();
+    expect(document.documentElement.lang).toBe("vi");
+    expect(localStorage.getItem("settings-storage")).toContain('"locale":"vi"');
+    expect(await screen.findByText("Tides")).toBeVisible();
+
+    await user.click(screen.getByRole("combobox", { name: /Ngôn ngữ/ }));
+    await user.click(screen.getByRole("option", { name: "English" }));
+    expect(screen.getByRole("heading", { name: "Make a video" })).toBeVisible();
+    expect(document.documentElement.lang).toBe("en");
+    expect(localStorage.getItem("settings-storage")).toContain('"locale":"en"');
   });
 
   it("shows one card for the linked script, board and timeline", async () => {
