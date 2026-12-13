@@ -11,6 +11,7 @@
     "settings": "Einstellungen"
   },
   "language": {
+    "auto": "Systemsprache verwenden",
     "label": "Sprache",
     "description": "Wähle die Sprache der Benutzeroberfläche. Noch nicht übersetzte Bereiche werden auf Englisch angezeigt."
   },

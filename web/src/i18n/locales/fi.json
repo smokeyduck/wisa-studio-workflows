@@ -11,6 +11,7 @@
     "settings": "Asetukset"
   },
   "language": {
+    "auto": "Käytä järjestelmän kieltä",
     "label": "Kieli",
     "description": "Valitse käyttöliittymän kieli. Näkymät, joita ei ole vielä käännetty, näytetään englanniksi."
   },

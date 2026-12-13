@@ -11,6 +11,7 @@
     "settings": "Innstillinger"
   },
   "language": {
+    "auto": "Bruk systemspråket",
     "label": "Språk",
     "description": "Velg grensesnittspråket ditt. Skjermer som ikke er oversatt ennå, bruker engelsk."
   },

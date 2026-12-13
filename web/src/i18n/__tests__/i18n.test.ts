@@ -35,6 +35,32 @@ describe("translation resources", () => {
     expect(createAppI18n(locale).t("common.save")).toBe(save);
   });
 
+  it("normalizes regional locale aliases and uses English for untranslated Vietnamese messages", () => {
+    expect(resolveLocale("vi")).toBe("vi");
+    expect(resolveLocale("vi-VN")).toBe("vi");
+    expect(resolveLocale("en-US")).toBe("en");
+    const instance = createAppI18n(resolveLocale("vi-VN"));
+    expect(instance.t("i18n-next99.studio.home.title")).toBe("Tạo video");
+    expect(instance.t("common.save")).toBe("Lưu");
+    expect(instance.t("screen_editor.duration")).toBe("Thời lượng");
+    expect(instance.t("preset_catalog.look.arri-alexa.name")).toBe("ARRI Alexa");
+    const fallback = createAppI18n("vi");
+    fallback.removeResourceBundle("vi", "translation");
+    expect(fallback.t("screen_editor.duration")).toBe(createAppI18n().t("screen_editor.duration"));
+    expect(instance.t("screen_remaining.studio.creditsCount", { count: 2 })).toBe(
+      "2 điểm tín dụng"
+    );
+    expect(instance.t("screen_remaining.studio.creditsCount", { count: 1200 })).toBe(
+      "1.200 điểm tín dụng"
+    );
+    expect(instance.t("pass3_32.projects.home.attachedFileCount", { count: 1 })).toBe(
+      "1 tệp đính kèm"
+    );
+    expect(instance.t("pass3_32.projects.home.attachedFileCount", { count: 3 })).toBe(
+      "3 tệp đính kèm"
+    );
+  });
+
   it("accepts German as a persisted locale", () => {
     expect(resolveLocale("de")).toBe("de");
   });
@@ -98,7 +124,7 @@ describe("translation resources", () => {
     expect(translate(key, { count: 2, name: "Ada" })).toBe("Ada的 2 个文件");
   });
 
-  it.each([undefined, null, "xx", "zh-TW", {}, 7])(
+  it.each([undefined, null, "xx", "tr-TR", {}, 7])(
     "defaults unsupported persisted locale %p to English",
     (value) => expect(resolveLocale(value)).toBe("en")
   );

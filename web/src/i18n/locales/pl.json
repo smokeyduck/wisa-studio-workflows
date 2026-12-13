@@ -11,6 +11,7 @@
     "settings": "Ustawienia"
   },
   "language": {
+    "auto": "Używaj języka systemu",
     "label": "Język",
     "description": "Wybierz język interfejsu. Ekrany, które nie zostały jeszcze przetłumaczone, używają języka angielskiego."
   },

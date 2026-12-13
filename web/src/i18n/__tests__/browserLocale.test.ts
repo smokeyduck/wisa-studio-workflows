@@ -15,6 +15,12 @@ describe("browserLocale", () => {
     expect(browserLocale(["no"])).toBe("nb");
   });
 
+  it("selects Vietnamese in preference order and accepts Windows locale syntax", () => {
+    expect(browserLocale(["vi-VN", "en-US"])).toBe("vi");
+    expect(browserLocale(["vi_VN", "fr-CA"])).toBe("vi");
+    expect(browserLocale(["invalid!", "FR-ca", "vi"])).toBe("fr");
+  });
+
   it("skips unsupported languages and defaults to English", () => {
     expect(browserLocale(["tr-TR", "es-MX"])).toBe("es");
     expect(browserLocale(["tr-TR"])).toBe("en");

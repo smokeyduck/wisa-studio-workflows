@@ -11,6 +11,7 @@
     "settings": "Instellingen"
   },
   "language": {
+    "auto": "Systeemtaal gebruiken",
     "label": "Taal",
     "description": "Kies uw interfacetaal. Schermen die nog niet zijn vertaald, gebruiken het Engels."
   },

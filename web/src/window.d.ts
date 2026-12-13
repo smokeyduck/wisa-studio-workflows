@@ -1,3 +1,4 @@
+import type { DesktopLanguageRequest, DesktopLanguageState, LocalePreference } from "@nodetool-ai/protocol/interface-locale";
 import type { Workflow } from "./stores/ApiTypes";
 import type {
   InstalledPackage,
@@ -340,6 +341,8 @@ declare global {
 
       // Settings module - Application settings
       settings?: {
+        getLocale: (request: DesktopLanguageRequest) => Promise<DesktopLanguageState | null>;
+        setLocale: (locale: LocalePreference) => Promise<boolean>;
         getCloseBehavior: () => Promise<"ask" | "quit" | "background">;
         setCloseBehavior: (
           action: "ask" | "quit" | "background"

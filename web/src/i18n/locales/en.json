@@ -1,4 +1,490 @@
 {
+  "wisaDesktop": {
+    "subscriptionModel": "{{model}} (subscription)",
+    "runProgress": "Run {{current}}/{{total}}",
+    "trackName": {
+      "numbered": "{{type}} {{number}}",
+      "copy": "{{name}} copy"
+    },
+    "guidedStartFailed": "Could not start the guided flow: {{detail}}",
+    "unknownError": "Unknown error",
+    "documentType": {
+      "workflow": "Workflow", "image": "Image", "svg": "SVG", "sketch": "Sketch", "timeline": "Timeline",
+      "storyboard": "Storyboard", "script": "Script", "jsscript": "JavaScript", "skill": "Skill", "model3d": "3D model",
+      "audio": "Audio", "text": "Text", "document": "Document", "workspace-file": "Project file", "chat": "Chat",
+      "application": "App", "example-app": "Example app", "game": "Game", "page": "Page", "project-list": "Projects",
+      "project": "Project", "guided-flow": "Guided setup", "project-new": "New project", "create": "Create"
+    },
+    "execution": {
+      "labels": { "local": "Local", "server": "Server", "api": "API", "unavailable": "Unavailable" },
+      "reasons": {
+        "unknown": "Execution availability was not reported by this server.",
+        "device": "Runs on this device.",
+        "downloadLocal": "Download the model files before using it locally.",
+        "host": "Runs on the NodeTool host.",
+        "downloadHost": "Download the model files to the NodeTool host before use.",
+        "noAdapter": "No local execution adapter is registered for this model.",
+        "notInstalled": "The local execution adapter is not installed.",
+        "unverified": "The local execution adapter could not be verified.",
+        "ttsFiles": "Model files are present, but no installed TTS adapter can run them.",
+        "ttsMissing": "No installed TTS adapter can run this model.",
+        "filesNoTarget": "Model files are present, but no execution adapter or provider target was reported.",
+        "noTarget": "No available execution target was found.",
+        "deviceRuntime": "Runs through {{runtime}} on this device.",
+        "hostRuntime": "Runs through {{runtime}} on the NodeTool host.",
+        "apiRuntime": "Input is sent to {{runtime}}. Provider billing applies.",
+        "configure": "Configure {{runtime}} before using this model."
+      }
+    },
+    "planBlurb": {
+      "free": "Try both creation paths with a monthly starter allowance.",
+      "creator": "Enough for regular short-form work: stills, clips, and voice.",
+      "pro": "Headroom for daily production and longer cuts."
+    },
+    "notification": {
+      "info": "Information notification: {{message}}", "debug": "Debug notification: {{message}}",
+      "error": "Error notification: {{message}}", "warning": "Warning notification: {{message}}",
+      "progress": "Progress notification: {{message}}", "node": "Node notification: {{message}}",
+      "job": "Job notification: {{message}}", "success": "Success notification: {{message}}"
+    },
+    "comfy": {
+      "serverHost": "Server: {{host}}", "serverUnset": "Server: not set",
+      "worker": "Worker: {{name}}", "workerUnset": "Worker: not set",
+      "where": "Where this Comfy workflow runs", "cloudHelp": "Comfy's GPUs, with your COMFY_API_KEY",
+      "server": "ComfyUI server", "enterUrl": "Enter a URL below", "url": "ComfyUI server URL", "use": "Use",
+      "changeFailed": "The Comfy target could not change",
+      "reloadFailed": "The Comfy target changed, but its nodes could not load",
+      "notReady": "{{name}} is running, but ComfyUI is not ready yet. The target did not change. Try again when ComfyUI has started."
+    }
+  },
+  "dockChrome": {
+    "editors": { "timeline": "Timeline", "sketch": "Sketch", "game": "Game", "appBuilder": "App builder" },
+    "presets": {
+      "default": "Default", "canvas": "Canvas", "scripting": "Scripting", "animation": "Animation",
+      "wide": "Wide", "essentials": "Essentials", "painting": "Painting", "compositing": "Compositing",
+      "assistant": "Assistant", "editing": "Editing", "script": "Script", "review": "Review"
+    },
+    "game": { "hierarchy": "Hierarchy", "scripts": "Scripts", "assets": "Assets", "console": "Console" },
+    "timelineCommands": {
+      "openPanel": "Open {{panel}}", "maximize": "Maximize or restore panel group", "fullScreen": "Program monitor full screen",
+      "reset": "Reset workspace", "workspace": "Workspace: {{name}}"
+    }
+  },
+  "timelineCopy": {
+    "automation": {
+      "highFreq": "High freq",
+      "highGainDb": "High gain",
+      "lowFreq": "Low freq",
+      "lowGainDb": "Low gain",
+      "midFreq": "Mid freq",
+      "midGainDb": "Mid gain"
+    },
+    "effects": {
+      "echo": "Tape Echo",
+      "lab": "Lab",
+      "vst": "Plug-in"
+    },
+    "grid": {
+      "beat": "Beat"
+    },
+    "harmony": {
+      "rhythmStep": "{{label}} step {{step}}"
+    },
+    "mixer": {
+      "channelLevel": "{{channel}} level",
+      "channelVolume": "{{channel}} volume",
+      "effectDevice": "{{title}} device"
+    },
+    "model3d": {
+      "drawFailed": "This 3D clip could not be drawn: {{error}}",
+      "http": "the model could not be fetched (HTTP {{status}})",
+      "noWebGL": "This browser has no WebGL, so 3D clips cannot be drawn here."
+    },
+    "parameters": {
+      "a_crv": {
+        "full": "A CRV",
+        "short": "A CRV"
+      },
+      "acc_amt": {
+        "full": "ACC AMT",
+        "short": "ACC AMT"
+      },
+      "acc_vel": {
+        "full": "ACC VEL",
+        "short": "ACC VEL"
+      },
+      "aftertch": {
+        "full": "AFTERTCH",
+        "short": "AFTERTCH"
+      },
+      "amount": {
+        "full": "AMOUNT",
+        "short": "AMOUNT"
+      },
+      "amt": {
+        "full": "AMT",
+        "short": "AMT"
+      },
+      "atk": {
+        "full": "ATK",
+        "short": "ATK"
+      },
+      "att": {
+        "full": "ATT",
+        "short": "ATT"
+      },
+      "attack": {
+        "full": "ATTACK",
+        "short": "ATTACK"
+      },
+      "bits": {
+        "full": "BITS"
+      },
+      "blend": {
+        "full": "BLEND",
+        "short": "BLEND"
+      },
+      "ceiling": {
+        "full": "CEILING",
+        "short": "CEILING"
+      },
+      "chance": {
+        "full": "CHANCE",
+        "short": "CHANCE"
+      },
+      "chaos": {
+        "full": "CHAOS",
+        "short": "CHAOS"
+      },
+      "color": {
+        "full": "COLOR",
+        "short": "COLOR"
+      },
+      "curve": {
+        "full": "CURVE",
+        "short": "CURVE"
+      },
+      "cut": {
+        "full": "CUT",
+        "short": "CUT"
+      },
+      "cutoff": {
+        "full": "CUTOFF",
+        "short": "CUTOFF"
+      },
+      "d_crv": {
+        "full": "D CRV",
+        "short": "D CRV"
+      },
+      "dec": {
+        "full": "DEC",
+        "short": "DEC"
+      },
+      "decay": {
+        "full": "DECAY",
+        "short": "DECAY"
+      },
+      "density": {
+        "full": "DENSITY"
+      },
+      "depth": {
+        "full": "DEPTH",
+        "short": "DEPTH"
+      },
+      "det": {
+        "full": "DET",
+        "short": "DET"
+      },
+      "detune": {
+        "full": "DETUNE",
+        "short": "DETUNE"
+      },
+      "downward": {
+        "full": "DOWNWARD"
+      },
+      "drift": {
+        "full": "DRIFT",
+        "short": "DRIFT"
+      },
+      "drive": {
+        "full": "DRIVE",
+        "short": "DRIVE"
+      },
+      "end": {
+        "full": "END",
+        "short": "END"
+      },
+      "env": {
+        "short": "ENV"
+      },
+      "f_att": {
+        "full": "F·ATT"
+      },
+      "f_dec": {
+        "full": "F·DEC",
+        "short": "F·DEC"
+      },
+      "fdbk": {
+        "full": "FDBK"
+      },
+      "fine": {
+        "full": "FINE",
+        "short": "FINE"
+      },
+      "flutter": {
+        "full": "FLUTTER",
+        "short": "FLUTTER"
+      },
+      "freq": {
+        "full": "FREQ"
+      },
+      "gain": {
+        "full": "GAIN",
+        "short": "GAIN"
+      },
+      "glide": {
+        "full": "GLIDE",
+        "short": "GLIDE"
+      },
+      "high": {
+        "full": "HIGH",
+        "short": "HIGH"
+      },
+      "hold": {
+        "full": "HOLD"
+      },
+      "input": {
+        "full": "INPUT",
+        "short": "INPUT"
+      },
+      "key": {
+        "full": "KEY"
+      },
+      "key_hp": {
+        "full": "KEY HP",
+        "short": "KEY HP"
+      },
+      "level": {
+        "full": "LEVEL",
+        "short": "LEVEL"
+      },
+      "low": {
+        "full": "LOW",
+        "short": "LOW"
+      },
+      "lvl": {
+        "full": "LVL",
+        "short": "LVL"
+      },
+      "macro": {
+        "full": "MACRO {{number}}",
+        "short": "MACRO {{number}}"
+      },
+      "makeup": {
+        "full": "MAKEUP",
+        "short": "MAKEUP"
+      },
+      "mid": {
+        "full": "MID",
+        "short": "MID"
+      },
+      "mix": {
+        "full": "MIX",
+        "short": "MIX"
+      },
+      "mod_whl": {
+        "full": "MOD WHL",
+        "short": "MOD WHL"
+      },
+      "mode": {
+        "full": "MODE"
+      },
+      "note": {
+        "full": "NOTE"
+      },
+      "oct": {
+        "short": "OCT"
+      },
+      "output": {
+        "short": "OUTPUT"
+      },
+      "pan": {
+        "full": "PAN",
+        "short": "PAN"
+      },
+      "phase": {
+        "full": "PHASE"
+      },
+      "r_crv": {
+        "full": "R CRV",
+        "short": "R CRV"
+      },
+      "rate": {
+        "full": "RATE"
+      },
+      "ratio": {
+        "full": "RATIO",
+        "short": "RATIO"
+      },
+      "rel": {
+        "full": "REL",
+        "short": "REL"
+      },
+      "release": {
+        "full": "RELEASE",
+        "short": "RELEASE"
+      },
+      "res": {
+        "full": "RES",
+        "short": "RES"
+      },
+      "rev": {
+        "full": "REV",
+        "short": "REV"
+      },
+      "ring": {
+        "full": "RING",
+        "short": "RING"
+      },
+      "ring_hz": {
+        "full": "RING Hz",
+        "short": "RING Hz"
+      },
+      "rise": {
+        "full": "RISE",
+        "short": "RISE"
+      },
+      "root": {
+        "short": "ROOT"
+      },
+      "sample": {
+        "full": "SAMPLE",
+        "short": "SAMPLE"
+      },
+      "sat": {
+        "full": "SAT",
+        "short": "SAT"
+      },
+      "scatter": {
+        "full": "SCATTER",
+        "short": "SCATTER"
+      },
+      "semi": {
+        "full": "SEMI",
+        "short": "SEMI"
+      },
+      "shift": {
+        "full": "SHIFT",
+        "short": "SHIFT"
+      },
+      "size": {
+        "full": "SIZE",
+        "short": "SIZE"
+      },
+      "sld_time": {
+        "full": "SLD TIME",
+        "short": "SLD TIME"
+      },
+      "spiral": {
+        "full": "SPIRAL",
+        "short": "SPIRAL"
+      },
+      "sprd": {
+        "full": "SPRD",
+        "short": "SPRD"
+      },
+      "spread": {
+        "full": "SPREAD",
+        "short": "SPREAD"
+      },
+      "start": {
+        "full": "START",
+        "short": "START"
+      },
+      "sus": {
+        "full": "SUS",
+        "short": "SUS"
+      },
+      "swing": {
+        "full": "SWING",
+        "short": "SWING"
+      },
+      "thresh": {
+        "full": "THRESH"
+      },
+      "time": {
+        "full": "TIME",
+        "short": "TIME"
+      },
+      "tone": {
+        "full": "TONE"
+      },
+      "track": {
+        "full": "TRACK"
+      },
+      "tune": {
+        "full": "TUNE"
+      },
+      "uni": {
+        "full": "UNI",
+        "short": "UNI"
+      },
+      "upward": {
+        "full": "UPWARD"
+      },
+      "v_to_lvl": {
+        "full": "V→LVL",
+        "short": "V→LVL"
+      },
+      "v_to_mod": {
+        "full": "V→MOD",
+        "short": "V→MOD"
+      },
+      "width": {
+        "full": "WIDTH",
+        "short": "WIDTH"
+      },
+      "wow": {
+        "full": "WOW",
+        "short": "WOW"
+      }
+    },
+    "shortcutGestures": {
+      "clickEdge": "click edge",
+      "drag": "drag",
+      "dragClip": "drag clip",
+      "dragEdge": "drag edge"
+    },
+    "synth": {
+      "bipolar": "BI",
+      "choke": "CHOKE",
+      "compressorShort": "COMP",
+      "drumFxFlow": "EQ › OTT › COMP › DRIVE › CHORUS › DELAY › REVERB",
+      "eqBandShape": "EQ band {{band}} shape",
+      "lab": {
+        "crush": "CRUSH",
+        "glitch": "GLITCH",
+        "reso": "RESO",
+        "shift": "SHIFT",
+        "spray": "SPRAY"
+      },
+      "lfoTrigger": "TRIG",
+      "limit": "LIMIT",
+      "metal": "METAL",
+      "metalFreq": "FREQ",
+      "metalMix": "MIX",
+      "mono": "MONO",
+      "tapeEcho": "TAPE ECHO",
+      "unipolar": "UNI",
+      "unison": "UNI",
+      "userShort": "USR"
+    },
+    "unsupported": {
+      "colorVersion": "This timeline uses color version {{version}}. This version of NodeTool supports up to version {{maxVersion}}. Update NodeTool to edit or export it.",
+      "counts": "{{tracks}} tracks · {{clips}} clips",
+      "readOnly": "Read-only. Editing, saving, preview and export are unavailable."
+    }
+  },
   "ejection": {
     "unavailable": "The exact inputs for this older render were not recorded. Render a new take to open it as a workflow.",
     "open": "Open as workflow",
@@ -11,6 +497,7 @@
     "settings": "Settings"
   },
   "language": {
+    "auto": "Follow system",
     "label": "Language",
     "description": "Choose your interface language. Screens that have not been translated yet use English."
   },
@@ -587,6 +1074,19 @@
       "sendInstruction": "Send the instruction",
       "requestFailed": "Writing assistant request failed"
     }
+  },
+  "workspaceNewItems": {
+    "comfyWorkflow": "New Comfy workflow",
+    "importedDocument": "Imported document",
+    "importDocument": "Import document…",
+    "importGoogleDoc": "Import Google Doc…"
+  },
+  "docsHelpLink": {
+    "label": "{{label}} documentation"
+  },
+  "scriptStoryboardControl": {
+    "openHint": "Open the storyboard derived from this script",
+    "createHint": "Create one storyboard shot per line and link it to the script"
   },
   "screen_assets": {
     "collections": {
@@ -6341,6 +6841,18 @@
     },
     "timelineInspector": {
       "title": "Inspector",
+      "clipTypes": {
+        "image": "Image",
+        "video": "Video",
+        "audio": "Audio",
+        "overlay": "Overlay",
+        "text": "Text",
+        "shape": "Shape",
+        "model3d": "3D model",
+        "group": "Group",
+        "adjustment": "Adjustment",
+        "midi": "MIDI"
+      },
       "unlockClipToEditTiming": "Unlock the clip to edit timing",
       "unlockTrackToEditTiming": "Unlock the track to edit timing",
       "noneUngrouped": "None (ungrouped)",
@@ -9704,7 +10216,7 @@
         }
       },
       "apiToken": {
-        "intro": "Use the Nodetool API to execute workflows programmatically.",
+        "intro": "Use the NodeTool API to run workflows from your code.",
         "documentationLink": "API documentation on GitHub",
         "securityNotice": "This token authenticates your account. Keep it secure and do not share it publicly.",
         "copyTooltip": "Copy token",
@@ -13409,7 +13921,10 @@
       "retry": "Retry",
       "conversations": "Conversations",
       "openInWorkspaceTab": "Open in a workspace tab",
-      "chatAndAgents": "Chat & agents"
+      "chatAndAgents": "Chat & agents",
+      "connection": "The connection to Chat was interrupted. Try again.",
+      "remoteConnection": "Could not connect to Chat. Check your connection and make sure you’re signed in.",
+      "authentication": "Could not sign in to Chat. Sign in again and retry."
     }
   },
   "nodeLibrary": {
@@ -13434,7 +13949,14 @@
       "audio": "Audio",
       "video": "Video",
       "data": "Data",
-      "utility": "Utility"
+      "utility": "Utility",
+      "io": "I/O",
+      "image-ai": "Image AI",
+      "video-ai": "Video AI",
+      "audio-ai": "Audio AI",
+      "3d-models": "3D",
+      "agents": "Agents",
+      "control-flow": "Control"
     }
   },
   "missingKeyNodes": {

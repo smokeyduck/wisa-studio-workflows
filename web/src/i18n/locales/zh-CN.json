@@ -11,6 +11,7 @@
     "settings": "设置"
   },
   "language": {
+    "auto": "跟随系统",
     "label": "语言",
     "description": "选择界面语言。尚未翻译的页面将显示英文。"
   },

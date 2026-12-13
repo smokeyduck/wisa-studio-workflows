@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { browserLocale, resolveLocale, type Locale } from "../i18n/locales";
+import { resolveLocalePreference, type LocalePreference } from "@nodetool-ai/protocol/interface-locale";
 import { isMac } from "../utils/platform";
 import {
   DEFAULT_TEXT_SIZE,
@@ -34,7 +34,7 @@ export const defaultAutosaveSettings: AutosaveSettings = {
 };
 
 export interface Settings {
-  locale: Locale;
+  locale: LocalePreference;
   /** Snap nodes to the canvas grid while dragging. Toggled from the View menu. */
   snapToGrid: boolean;
   /** Grid size in canvas units used when {@link snapToGrid} is on. */
@@ -127,7 +127,7 @@ interface SettingsStore {
 }
 
 export const defaultSettings: Settings = {
-  locale: browserLocale(),
+  locale: "auto",
   snapToGrid: false,
   // Matches the canvas background grid gap, so a snapped node lands on a
   // visible grid crossing.
@@ -256,7 +256,7 @@ export const useSettingsStore = create<SettingsStore>()(
           settings: {
             ...state.settings,
             ...newSettings,
-            locale: resolveLocale(newSettings.locale ?? state.settings.locale)
+            locale: resolveLocalePreference(newSettings.locale ?? state.settings.locale)
           }
         })),
 
@@ -341,7 +341,7 @@ export const useSettingsStore = create<SettingsStore>()(
         if (legacyGridSnap) {
           settings.gridSnap = defaultSettings.gridSnap;
         }
-        settings.locale = resolveLocale(settings.locale);
+        settings.locale = resolveLocalePreference(settings.locale);
         if (!isTextSize(settings.textSize)) {
           settings.textSize = DEFAULT_TEXT_SIZE;
         }
