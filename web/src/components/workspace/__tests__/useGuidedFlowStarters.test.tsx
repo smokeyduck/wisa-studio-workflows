@@ -1,7 +1,10 @@
 /**
  * The `+ New` menu's guided starters file into the selected project directly.
  */
+import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
+import { I18nextProvider } from "react-i18next";
+import { createAppI18n } from "../../../i18n/i18n";
 import { useEntityLibraryStore } from "../../../stores/EntityLibraryStore";
 
 const createNewThread = jest.fn(async () => "thread-gen-1");
@@ -165,6 +168,23 @@ describe("useGuidedFlowStarters", () => {
     expect(useEntityLibraryStore.getState().createRequested).toBe(true);
     expect(createProject).not.toHaveBeenCalled();
   });
+});
+
+it("creates the guided defaults in Vietnamese and marks only the ephemeral app title", async () => {
+  const locale = createAppI18n("vi");
+  const { result } = renderHook(() => useGuidedFlowStarters(), {
+    wrapper: ({ children }: { children: ReactNode }) => <I18nextProvider i18n={locale}>{children}</I18nextProvider>
+  });
+  for (const kind of ["storyboard", "script", "workflow", "game", "app"]) {
+    await act(async () => { await result.current.starters.find((entry) => entry.id === kind)?.start(); });
+  }
+  expect(createStoryboard).toHaveBeenCalledWith(expect.objectContaining({ name: "Bảng phân cảnh chưa đặt tên" }));
+  expect(createScript).toHaveBeenCalledWith(expect.objectContaining({ name: "Kịch bản chưa đặt tên" }));
+  expect(managerCreate).toHaveBeenCalledWith(expect.objectContaining({ name: "Quy trình chưa có tiêu đề" }));
+  expect(managerCreate).toHaveBeenCalledWith(expect.objectContaining({ name: "Trò chơi chưa có tiêu đề" }));
+  expect(openTab.mock.calls.filter(([input]) => input.automaticTitle)).toEqual([
+    [expect.objectContaining({ type: "guided-flow", title: "New app", automaticTitle: true })]
+  ]);
 });
 
 it("starts the Game flow on a workflow that carries the game setup", async () => {

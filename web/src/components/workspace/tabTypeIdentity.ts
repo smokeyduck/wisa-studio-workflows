@@ -4,14 +4,12 @@
  * table, so the same document reads the same wherever it is listed.
  */
 
+import { hasAutomaticTitle } from "../../utils/automaticTitle";
 import { colorForType } from "../../config/data_types";
 import { PROJECT_COLOR, PROJECT_GLYPH } from "../projects/projectIdentity";
-import type { WorkspaceTabType } from "../../stores/WorkspaceTabsStore";
+import type { WorkspaceTab, WorkspaceTabType } from "../../stores/WorkspaceTabsStore";
 import { isPageTabKey, PAGE_TAB_TITLES } from "./pageTabs";
 import { PROTO } from "../../proto/simpleEntry";
-
-/** The title a chat thread gets before its first message names it. */
-const NEW_CONVERSATION_TITLE = "New conversation";
 
 /**
  * The overview tab shows its project name. The new-project landing surface
@@ -24,13 +22,13 @@ export const PROJECT_HOME_GLYPH = "⌂";
 type Translate = (key: string) => string;
 
 /**
- * The title a tab shows. Page tabs, the Home tab and a new conversation store
- * their English default title, so with `translate` the default is shown in
- * the interface language. A title the user typed is shown as stored.
+ * The title a tab shows. Draft titles require provenance from the creator;
+ * a stored document title can equal the English default by coincidence.
  */
 export const tabDisplayTitle = (
-  tab: { type: WorkspaceTabType; title: string; ref?: string },
-  translate?: Translate
+  tab: Pick<WorkspaceTab, "type" | "title" | "setupTarget"> & Partial<Pick<WorkspaceTab, "id" | "ref">>,
+  translate?: Translate,
+  automaticTitle = false
 ): string => {
   if (tab.type === "project-new") {
     return translate
@@ -51,8 +49,18 @@ export const tabDisplayTitle = (
     }
     return translate(`i18n-next51.page.titles.${tab.ref}`);
   }
-  if (tab.type === "chat" && tab.title === NEW_CONVERSATION_TITLE) {
+  if (automaticTitle && tab.type === "chat") {
     return translate("i18n-next5.conversation.newConversation");
+  }
+  if (automaticTitle && tab.type === "workflow") {
+    return translate("pass3_36.workflows.createWorkflow.newWorkflow");
+  }
+  if (tab.type === "timeline" && hasAutomaticTitle(tab)) {
+    return translate("documentEditor.embed.untitledTimeline");
+  }
+  if (tab.type === "guided-flow" && tab.setupTarget?.kind === "app" &&
+      tab.title === "New app" && hasAutomaticTitle(tab)) {
+    return translate("i18n-next30.applications.newApp");
   }
   return tab.title;
 };

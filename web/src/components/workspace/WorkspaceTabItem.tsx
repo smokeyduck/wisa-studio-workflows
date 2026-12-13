@@ -9,6 +9,8 @@ import React, {
 import { useTranslation } from "react-i18next";
 
 import type { WorkspaceTab } from "../../stores/WorkspaceTabsStore";
+import useGlobalChatStore from "../../stores/GlobalChatStore";
+import { hasAutomaticTitle } from "../../utils/automaticTitle";
 import { useIsWorkflowRunning } from "../../hooks/useWorkflowRunnerState";
 import { useWorkflowDirty } from "../../hooks/useWorkflowDirty";
 import { useSettingsStore } from "../../stores/SettingsStore";
@@ -31,6 +33,7 @@ const TAB_TITLE_TOOLTIP_NEXT_DELAY = 0;
 
 interface WorkspaceTabItemProps {
   tab: WorkspaceTab;
+  automaticWorkflowTitle?: boolean;
   isActive: boolean;
   isEditing: boolean;
   canRename: boolean;
@@ -50,6 +53,7 @@ interface WorkspaceTabItemProps {
 
 const WorkspaceTabItem = ({
   tab,
+  automaticWorkflowTitle,
   isActive,
   isEditing,
   canRename,
@@ -139,7 +143,10 @@ const WorkspaceTabItem = ({
     [isEditing]
   );
 
-  const displayTitle = tabDisplayTitle(tab, t);
+  const automaticChatTitle = useGlobalChatStore((state) =>
+    tab.type === "chat" && hasAutomaticTitle(state.threads[tab.ref])
+  );
+  const displayTitle = tabDisplayTitle(tab, t, automaticWorkflowTitle || automaticChatTitle);
 
   const handleTabKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -192,7 +199,7 @@ const WorkspaceTabItem = ({
           <InlineEditableText
             className="tab-input"
             ariaLabel={t("batch2_0.tabName")}
-            value={tab.title}
+            value={tab.type === "timeline" && hasAutomaticTitle(tab) ? displayTitle : tab.title}
             editing
             onEditingChange={handleEditingChange}
             onCommit={handleCommitRename}

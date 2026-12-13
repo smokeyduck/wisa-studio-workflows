@@ -15,6 +15,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { useAuth } from "./useAuth";
 import { useDocumentProposalStore } from "./DocumentProposalStore";
+import { hasAutomaticTitle, markAutomaticTitle } from "../utils/automaticTitle";
 
 export type WorkspaceTabType =
   | "workflow"
@@ -154,6 +155,8 @@ export interface OpenTabInput {
    */
   mode?: WorkspaceTabMode;
   title?: string;
+  /** The creator supplied a default title for a new document, not a saved or user title. */
+  automaticTitle?: boolean;
   /**
    * The project the document belongs to. `LOOSE_PROJECT_ID` reads as no
    * project, so a creation site can pass {@link creationProjectId} straight
@@ -470,7 +473,7 @@ export const useWorkspaceTabsStore = create<WorkspaceTabsState>()(
   persist(
     (set, get) => {
       const openTab = (
-        { type, ref, mode, title, projectId, setupTarget, instanceId, selectedRunId }: OpenTabInput,
+        { type, ref, mode, title, automaticTitle, projectId, setupTarget, instanceId, selectedRunId }: OpenTabInput,
         foreground = false
       ): string => {
         mode ??= type === "application" || type === "game" || type === "timeline"
@@ -522,19 +525,16 @@ export const useWorkspaceTabsStore = create<WorkspaceTabsState>()(
               activeProjectId,
               projectSessions,
               tabs: gatherProjectTabs(
-                state.tabs.map((t) =>
-                  t.id === id
-                    ? {
-                        ...t,
-                        mode: mode ?? t.mode,
-                        title: title ?? t.title,
-                        setupTarget: setupTarget ?? t.setupTarget,
-                        selectedRunId: selectedRunId ?? t.selectedRunId,
-                        projectId:
-                          projectId === undefined ? t.projectId : project
-                      }
-                    : t
-                ),
+                state.tabs.map((t) => {
+                  if (t.id !== id) { return t; }
+                  const next = {
+                    ...t, mode: mode ?? t.mode, title: title ?? t.title,
+                    setupTarget: setupTarget ?? t.setupTarget,
+                    selectedRunId: selectedRunId ?? t.selectedRunId,
+                    projectId: projectId === undefined ? t.projectId : project
+                  };
+                  return hasAutomaticTitle(t) && next.title === t.title ? markAutomaticTitle(next) : next;
+                }),
                 activeProjectId
               )
             };
@@ -556,6 +556,7 @@ export const useWorkspaceTabsStore = create<WorkspaceTabsState>()(
         if (setupTarget) {
           tab.setupTarget = setupTarget;
         }
+        if (automaticTitle) { markAutomaticTitle(tab); }
         set((state) => ({
           tabs: gatherProjectTabs([...state.tabs, tab], activeProjectId),
           activeProjectId,
@@ -720,7 +721,11 @@ export const useWorkspaceTabsStore = create<WorkspaceTabsState>()(
           return;
         }
         set((state) => ({
-          tabs: state.tabs.map((t) => (t.id === id ? { ...t, mode } : t))
+          tabs: state.tabs.map((t) => {
+            if (t.id !== id) { return t; }
+            const next = { ...t, mode };
+            return hasAutomaticTitle(t) ? markAutomaticTitle(next) : next;
+          })
         }));
       },
 
@@ -735,7 +740,7 @@ export const useWorkspaceTabsStore = create<WorkspaceTabsState>()(
         set((state) => {
           const id = tabId(type, ref, instanceId);
           const existing = state.tabs.find((t) => t.id === id);
-          if (!existing || existing.title === title) return state;
+          if (!existing || (existing.title === title && !hasAutomaticTitle(existing))) { return state; }
           return {
             tabs: state.tabs.map((t) => (t.id === id ? { ...t, title } : t))
           };

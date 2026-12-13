@@ -3,9 +3,12 @@
  * the rest) live in each document's own bar.
  */
 import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "@mui/material/styles";
 
 import mockTheme from "../../../__mocks__/themeMock";
+import TranslationProvider from "../../../contexts/TranslationProvider";
+import { useSettingsStore } from "../../../stores/SettingsStore";
 import {
   useWorkspaceTabsStore,
   type WorkspaceTabType
@@ -13,6 +16,7 @@ import {
 import { SUPPORTS_BOTH_MODES } from "../WorkspaceDocumentBar";
 
 jest.mock("../../../contexts/WorkflowManagerContext", () => ({
+  useWorkflowManager: (selector: (state: { openWorkflows: never[] }) => unknown) => selector({ openWorkflows: [] }),
   useWorkflowManagerStore: () => ({ getState: () => ({ openWorkflows: [] }) })
 }));
 jest.mock("../../../hooks/useRenameDocument", () => ({
@@ -94,6 +98,30 @@ describe("WorkspaceTabBar", () => {
         .getAllByRole("button")
         .map((button) => button.textContent)
     ).toEqual(["Notifications", "Settings"]);
+  });
+
+  it("switches the workspace header from English to Vietnamese and back", async () => {
+    const user = userEvent.setup();
+    render(
+      <ThemeProvider theme={mockTheme}>
+        <TranslationProvider>
+          <WorkspaceTabBar />
+        </TranslationProvider>
+      </ThemeProvider>
+    );
+
+    try {
+      expect(screen.getByRole("img", { name: "WISA Studio" })).toBeVisible();
+      await user.click(screen.getByRole("combobox", { name: /Language/ }));
+      await user.click(screen.getByRole("option", { name: "Tiếng Việt" }));
+      expect(screen.getByRole("button", { name: "Mở hoặc tạo thẻ" })).toBeVisible();
+      await user.click(screen.getByRole("combobox", { name: /Ngôn ngữ/ }));
+      await user.click(screen.getByRole("option", { name: "English" }));
+      expect(screen.getByRole("button", { name: "Open or create a tab" })).toBeVisible();
+    } finally {
+      act(() => useSettingsStore.getState().updateSettings({ locale: "en" }));
+      localStorage.clear();
+    }
   });
 
   it("puts the new-tab button after the last tab", () => {

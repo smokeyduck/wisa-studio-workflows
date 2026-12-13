@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+import { markAutomaticTitle } from "../../../utils/automaticTitle";
 import { PROJECT_GLYPH } from "../../projects/projectIdentity";
 import {
   PROJECT_HOME_GLYPH,
@@ -45,8 +46,29 @@ describe("tabDisplayTitle with a translation", () => {
       tabDisplayTitle({ type: "project-new", title: "Editor home" }, translate)
     ).toBe("zh:pass3_32.projects.home.homeTab");
     expect(
-      tabDisplayTitle({ type: "chat", ref: "t1", title: "New conversation" }, translate)
+      tabDisplayTitle({ type: "chat", ref: "t1", title: "New conversation" }, translate, true)
     ).toBe("zh:i18n-next5.conversation.newConversation");
+    expect(
+      tabDisplayTitle({ type: "workflow", ref: "w1", title: "New Workflow" }, translate, true)
+    ).toBe("zh:pass3_36.workflows.createWorkflow.newWorkflow");
+  });
+
+  it.each([["chat", "New conversation"], ["workflow", "New Workflow"], ["project", "Personal"]] as const)(
+    "preserves a user-chosen %s title identical to an English default",
+    (type, title) => {
+      expect(tabDisplayTitle({ type, title }, translate)).toBe(title);
+    }
+  );
+
+  it("localizes a guided app title only when the live tab has automatic provenance", () => {
+    const draft = {
+      id: "draft", type: "guided-flow", title: "New app",
+      setupTarget: { kind: "app", id: "app", projectId: "project", name: "New app", ownsProject: false }
+    } as const;
+    expect(tabDisplayTitle(draft, translate)).toBe("New app");
+    markAutomaticTitle(draft);
+    expect(tabDisplayTitle(draft, translate)).toBe("zh:i18n-next30.applications.newApp");
+    expect(tabDisplayTitle({ ...draft }, translate)).toBe("New app");
   });
 
   it("shows a title the user typed as stored", () => {

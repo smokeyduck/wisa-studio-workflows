@@ -1,8 +1,10 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "@mui/material/styles";
 import mockTheme from "../../../__mocks__/themeMock";
+import { I18nextProvider } from "react-i18next";
+import { createAppI18n } from "../../../i18n/i18n";
 
 import type {
   WorkspaceTab,
@@ -100,8 +102,29 @@ describe("MobileDocumentSelector", () => {
   it("switches documents from the sheet", async () => {
     const props = renderSelector();
     const user = await openSheet();
-    await user.click(screen.getByRole("button", { name: "Beta workflow" }));
+    await user.click(screen.getByRole("button", { name: "Beta Workflow" }));
     expect(props.onActivate).toHaveBeenCalledWith("workflow:b");
+  });
+
+  it("translates the draft trigger, row, close action and type without rewriting the saved title", async () => {
+    const locale = createAppI18n("vi");
+    const draft = tab("a", "New Workflow");
+    const saved = tab("b", "New Workflow");
+    render(<I18nextProvider i18n={locale}><ThemeProvider theme={mockTheme}>
+      <MobileDocumentSelector tabs={[draft, saved]} activeTabId={draft.id} typeColor={COLOR} typeGlyph={GLYPH}
+        automaticWorkflowIds={[draft.ref]} onActivate={jest.fn()} onClose={jest.fn()} onCloseAll={jest.fn()} />
+    </ThemeProvider></I18nextProvider>);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Mở tài liệu: Quy trình mới" }));
+    expect(screen.getByRole("button", { name: "Quy trình mới Quy trình" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "New Workflow Quy trình" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Đóng Quy trình mới" })).toBeInTheDocument();
+    await act(() => locale.changeLanguage("en"));
+    expect(screen.getByRole("button", { name: "New workflow Workflow" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "New Workflow Workflow" })).toBeInTheDocument();
+    await act(() => locale.changeLanguage("vi"));
+    expect(screen.getByRole("button", { name: "Đóng New Workflow" })).toBeInTheDocument();
+    expect(saved.title).toBe("New Workflow");
   });
 
   it("closes a single document without switching to it", async () => {

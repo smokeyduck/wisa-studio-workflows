@@ -14,6 +14,9 @@ import type {
 import { useIsWorkflowRunning } from "../../hooks/useWorkflowRunnerState";
 import { useWorkflowDirty } from "../../hooks/useWorkflowDirty";
 import { useSettingsStore } from "../../stores/SettingsStore";
+import useGlobalChatStore from "../../stores/GlobalChatStore";
+import { useShallow } from "zustand/react/shallow";
+import { hasAutomaticTitle } from "../../utils/automaticTitle";
 import {
   BORDER_RADIUS,
   CloseButton,
@@ -37,6 +40,7 @@ import { PROJECT_COLOR } from "../projects/projectIdentity";
 interface MobileDocumentSelectorProps {
   tabs: WorkspaceTab[];
   activeTabId: string | null;
+  automaticWorkflowIds?: readonly string[];
   typeColor: Record<WorkspaceTabType, string>;
   typeGlyph: Record<WorkspaceTabType, string>;
   /** The project home is showing, which is not one of the listed documents. */
@@ -160,6 +164,7 @@ const DocumentStatus = memo(function DocumentStatus({
 const MobileDocumentSelector = ({
   tabs,
   activeTabId,
+  automaticWorkflowIds,
   typeColor,
   typeGlyph,
   homeIsActive = false,
@@ -181,6 +186,12 @@ const MobileDocumentSelector = ({
     () => tabs.find((tab) => tab.id === activeTabId) ?? null,
     [tabs, activeTabId]
   );
+
+  const automaticChatIds = useGlobalChatStore(useShallow((state) => tabs
+    .filter((tab) => tab.type === "chat" && hasAutomaticTitle(state.threads[tab.ref]))
+    .map((tab) => tab.ref)));
+  const titleFor = (tab: WorkspaceTab) => tabDisplayTitle(tab, t,
+    tab.type === "workflow" ? automaticWorkflowIds?.includes(tab.ref) : automaticChatIds.includes(tab.ref));
 
   const closeSheet = useCallback(() => {
     setOpen(false);
@@ -228,7 +239,7 @@ const MobileDocumentSelector = ({
         aria-expanded={open}
         aria-label={
           activeTab
-            ? t("i18n-next51.documents.openDocument", { title: tabDisplayTitle(activeTab, t) })
+            ? t("i18n-next51.documents.openDocument", { title: titleFor(activeTab) })
             : homeIsActive
               ? t("i18n-next51.documents.projectHomeSwitch")
               : t("i18n-next51.documents.openDocuments")
@@ -248,7 +259,7 @@ const MobileDocumentSelector = ({
         )}
         <span className="doc-title">
           {activeTab
-            ? tabDisplayTitle(activeTab, t)
+            ? titleFor(activeTab)
             : homeIsActive
               ? t("i18n-next51.documents.projectHome")
               : t("i18n-next51.documents.noDocumentOpen")}
@@ -315,12 +326,12 @@ const MobileDocumentSelector = ({
                     {typeGlyph[tab.type]}
                   </span>
                 }
-                primary={tabDisplayTitle(tab, t)}
-                secondary={tab.type}
+                primary={titleFor(tab)}
+                secondary={t(`wisaDesktop.documentType.${tab.type}`)}
                 secondaryAction={
                   <CloseButton
                     className="row-close"
-                    tooltip={t("i18n-next51.documents.closeDocument", { title: tabDisplayTitle(tab, t) })}
+                    tooltip={t("i18n-next51.documents.closeDocument", { title: titleFor(tab) })}
                     onClick={() => onClose(tab)}
                   />
                 }
@@ -335,7 +346,7 @@ const MobileDocumentSelector = ({
               {renaming ? (
                 <div className="rename-field">
                   <InlineEditableText
-                    value={renameActive.title}
+                    value={renameActive.type === "timeline" ? tabDisplayTitle(renameActive, t) : renameActive.title}
                     editing
                     onEditingChange={setRenaming}
                     onCommit={handleRename}

@@ -207,7 +207,7 @@ const OpenMenu = ({ anchorEl, open, onClose }: OpenMenuProps) => {
             // "image", …); duplicate keys left guided rows behind in the
             // submenus.
             key={`guided-${starter.id}`}
-            label={starter.title}
+            label={t(`pass3_32.projects.home.entryCards.${starter.id}.title`, { defaultValue: starter.title })}
             icon={
               starting === starter.id ? (
                 <LoadingSpinner size="small" />
@@ -216,7 +216,9 @@ const OpenMenu = ({ anchorEl, open, onClose }: OpenMenuProps) => {
               )
             }
               secondary={
-              starting === starter.id ? t("batch2_0.creating") : starter.description
+              starting === starter.id
+                ? t("batch2_0.creating")
+                : t(`pass3_32.projects.home.entryCards.${starter.id}.description`, { defaultValue: starter.description })
             }
             onClick={() => void starter.start()}
             disabled={busy}
@@ -261,7 +263,9 @@ const OpenMenu = ({ anchorEl, open, onClose }: OpenMenuProps) => {
         ...TEXT_FILE_TEMPLATES.map((template) => (
           <MenuItemPrimitive
             key={template.filename}
-            label={template.label}
+            label={template.filename === "Untitled.txt" && template.label === "Plain text (.txt)"
+              ? t("screens4_4.globalCommands.templates.plainText")
+              : template.label}
             onClick={() => void createTextFile(template)}
             disabled={busy}
           />

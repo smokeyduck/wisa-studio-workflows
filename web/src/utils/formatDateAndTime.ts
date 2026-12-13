@@ -86,49 +86,62 @@ export function secondsToHMS(seconds: number): string {
   return `${paddedHours}:${paddedMinutes}:${paddedSeconds}`;
 }
 
-function agoLabel(count: number, singular: string, plural: string): string {
-  return count === 1 ? `1 ${singular} ago` : `${count} ${plural} ago`;
+function agoLabel(
+  count: number,
+  unit: "second" | "minute" | "hour" | "day" | "week" | "month" | "year",
+  locale: string | undefined
+): string {
+  if (locale && locale !== "en") {
+    return new Intl.RelativeTimeFormat(locale, { numeric: count === 0 ? "auto" : "always" })
+      .format(-count, unit);
+  }
+  if (count === 0) {
+    return "just now";
+  }
+  const label = unit === "second" ? "sec" : unit === "minute" ? "min" : unit;
+  const plural = count !== 1 && unit !== "second" && unit !== "minute" ? "s" : "";
+  return `${count} ${label}${plural} ago`;
 }
 
-export function relativeTime(date: Date | string): string {
+export function relativeTime(date: Date | string, locale?: string): string {
   const now = new Date();
   const past = isString(date) ? new Date(date) : date;
 
   const seconds = differenceInSeconds(now, past);
   if (seconds < 1) {
-    return "just now";
+    return agoLabel(0, "second", locale);
   }
 
   // Months and years are calendar-aware rather than fixed 30/365-day
   // windows, so e.g. a date in a 31-day month is not rounded up early.
   const years = differenceInYears(now, past);
   if (years >= 1) {
-    return agoLabel(years, "year", "years");
+    return agoLabel(years, "year", locale);
   }
 
   const months = differenceInMonths(now, past);
   if (months >= 1) {
-    return agoLabel(months, "month", "months");
+    return agoLabel(months, "month", locale);
   }
 
   const days = differenceInDays(now, past);
   const weeks = Math.floor(days / 7);
   if (weeks >= 1) {
-    return agoLabel(weeks, "week", "weeks");
+    return agoLabel(weeks, "week", locale);
   }
   if (days >= 1) {
-    return agoLabel(days, "day", "days");
+    return agoLabel(days, "day", locale);
   }
 
   const hours = differenceInHours(now, past);
   if (hours >= 1) {
-    return agoLabel(hours, "hour", "hours");
+    return agoLabel(hours, "hour", locale);
   }
 
   const minutes = differenceInMinutes(now, past);
   if (minutes >= 1) {
-    return agoLabel(minutes, "min", "min");
+    return agoLabel(minutes, "minute", locale);
   }
 
-  return agoLabel(seconds, "sec", "sec");
+  return agoLabel(seconds, "second", locale);
 }

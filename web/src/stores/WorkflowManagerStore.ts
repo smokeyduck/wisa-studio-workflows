@@ -48,6 +48,7 @@ import { useSubgraphTabsStore } from "./SubgraphTabsStore";
 import { setWorkflowResourceReloader } from "./resourceChangeHandler";
 import { shouldApplyWorkflowRefresh } from "./workflowRefreshPolicy";
 import { isString } from "../utils/typePredicates";
+import { markAutomaticTitle } from "../utils/automaticTitle";
 import { mergeGraphLinks, type DocumentOp } from "@nodetool-ai/protocol";
 import { mergeWorkflowDocuments } from "./workflowMerge";
 import { graphNodeToReactFlowNode } from "./graphNodeToReactFlowNode";
@@ -327,7 +328,7 @@ export type WorkflowManagerState = {
     etag?: string,
     ops?: DocumentOp[]
   ) => Promise<void>;
-  addWorkflow: (workflow: Workflow) => void;
+  addWorkflow: (workflow: Workflow, options?: { automaticTitle?: boolean }) => void;
   removeWorkflow: (workflowId: string) => void;
   getNodeStore: (workflowId: string) => NodeStore | undefined;
   reorderWorkflows: (sourceIndex: number, targetIndex: number) => void;
@@ -800,7 +801,7 @@ export const createWorkflowManagerStore = (queryClient: QueryClient) => {
        */
       createNew: async (projectId, init) => {
         const workflow = { ...get().newWorkflow(projectId), ...init };
-        get().addWorkflow(workflow);
+        get().addWorkflow(workflow, { automaticTitle: init?.name === undefined });
         set((state) => ({
           unsavedWorkflowIds: {
             ...state.unsavedWorkflowIds,
@@ -1137,7 +1138,7 @@ export const createWorkflowManagerStore = (queryClient: QueryClient) => {
        * Adds a workflow to the store and updates open workflows.
        * @param {Workflow} workflow The workflow to add
        */
-      addWorkflow: (workflow: Workflow) => {
+      addWorkflow: (workflow, options) => {
         const existingStore = get().getNodeStore(workflow.id);
         if (existingStore) {
           console.warn(
@@ -1152,6 +1153,9 @@ export const createWorkflowManagerStore = (queryClient: QueryClient) => {
 
         const newStore = createNodeStore(workflow);
         const workflowAttributes = omit(workflow, "graph");
+        if (options?.automaticTitle) {
+          markAutomaticTitle(workflowAttributes);
+        }
         const newOpenWorkflows = [...get().openWorkflows, workflowAttributes];
 
         set((state) => ({

@@ -11,6 +11,8 @@ import {
   type WorkspaceTab
 } from "../WorkspaceTabsStore";
 import { useDocumentProposalStore } from "../DocumentProposalStore";
+import { tabDisplayTitle } from "../../components/workspace/tabTypeIdentity";
+import { createAppI18n } from "../../i18n/i18n";
 
 const tab = (
   type: WorkspaceTab["type"],
@@ -47,6 +49,32 @@ describe("tabId", () => {
     expect(tabId("workflow", "abc")).toBe("workflow:abc");
     expect(tabId("image", "asset-1")).toBe("image:asset-1");
   });
+});
+
+it("localizes only a newly generated timeline title and never rewrites saved names", async () => {
+  const vi = createAppI18n("vi");
+  const en = createAppI18n("en");
+  const title = "Untitled timeline";
+  const draft = useWorkspaceTabsStore.getState().openTab({ type: "timeline", ref: "draft", title, automaticTitle: true });
+  const saved = useWorkspaceTabsStore.getState().openTab({ type: "timeline", ref: "saved", title });
+  const get = (id: string): WorkspaceTab => {
+    const found = useWorkspaceTabsStore.getState().tabs.find((entry) => entry.id === id);
+    if (!found) { throw new Error(`Missing tab ${id}`); }
+    return found;
+  };
+  expect(tabDisplayTitle(get(draft), vi.t)).toBe("Dòng thời gian chưa có tên");
+  expect(tabDisplayTitle(get(draft), en.t)).toBe(title);
+  expect(tabDisplayTitle(get(saved), vi.t)).toBe(title);
+  useWorkspaceTabsStore.getState().setMode(draft, "edit");
+  expect(tabDisplayTitle(get(draft), vi.t)).toBe("Dòng thời gian chưa có tên");
+  expect(get(draft).title).toBe(title);
+  expect(localStorage.getItem("workspace-tabs-storage")).not.toContain("automaticTitle");
+  useWorkspaceTabsStore.getState().setTitle("draft", "timeline", title);
+  expect(tabDisplayTitle(get(draft), vi.t)).toBe(title);
+
+  useWorkspaceTabsStore.getState().openTab({ type: "timeline", ref: "new", title, automaticTitle: true });
+  await useWorkspaceTabsStore.persist.rehydrate();
+  expect(tabDisplayTitle(get("timeline:new"), vi.t)).toBe(title);
 });
 
 describe("application instance navigation", () => {

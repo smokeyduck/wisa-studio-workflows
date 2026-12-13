@@ -7,6 +7,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { DEFAULT_NATIVE_GAME_TEMPLATE } from "@nodetool-ai/protocol";
 import {
   writeGameSetup,
@@ -65,6 +66,7 @@ export interface GuidedFlowStarters {
 export const useGuidedFlowStarters = (
   onStarted?: () => void
 ): GuidedFlowStarters => {
+  const { t } = useTranslation();
   const [starting, setStarting] = useState<EntryFlowId | null>(null);
 
   const addNotification = useNotificationStore(
@@ -86,16 +88,16 @@ export const useGuidedFlowStarters = (
         addNotification({
           type: "error",
           alert: true,
-          content: `Could not start the guided flow: ${
-            error instanceof Error ? error.message : "unknown error"
-          }`
+          content: t("wisaDesktop.guidedStartFailed", {
+            detail: error instanceof Error ? error.message : t("wisaDesktop.unknownError")
+          })
         });
         return false;
       } finally {
         setStarting(null);
       }
     },
-    [addNotification, onStarted]
+    [addNotification, onStarted, t]
   );
 
   const startStoryboard = useCallback(
@@ -103,7 +105,7 @@ export const useGuidedFlowStarters = (
       runStart("storyboard", async () => {
         const projectId = projectIdOverride ?? creationProjectId();
         const created = await createStoryboard.mutateAsync({
-          name: "Untitled storyboard",
+          name: t("screen_remaining.studio.untitledStoryboard"),
           projectId,
           document: newStoryboardSetupDocument("")
         });
@@ -115,7 +117,7 @@ export const useGuidedFlowStarters = (
           projectId: created.projectId
         });
       }),
-    [runStart, createStoryboard, openTab]
+    [runStart, createStoryboard, openTab, t]
   );
 
   const startVideo = useCallback(
@@ -132,7 +134,7 @@ export const useGuidedFlowStarters = (
       runStart("script", async () => {
         const projectId = projectIdOverride ?? creationProjectId();
         const created = await createScript.mutateAsync({
-          name: "Untitled script",
+          name: t("screen_remaining.studio.untitledScript"),
           projectId,
           document: newScriptSetupDocument("")
         });
@@ -144,7 +146,7 @@ export const useGuidedFlowStarters = (
           projectId: created.projectId
         });
       }),
-    [runStart, createScript, openTab]
+    [runStart, createScript, openTab, t]
   );
 
   const startSpeech = useCallback(
@@ -168,8 +170,9 @@ export const useGuidedFlowStarters = (
     (projectIdOverride?: string) =>
       runStart("workflow", async () => {
         const projectId = projectIdOverride ?? creationProjectId();
+        const name = t("pass3_36.workflows.sendToWorkflow.untitledWorkflow");
         const created = await createWorkflow({
-          name: "Untitled workflow",
+          name,
           description: "",
           tags: [],
           access: "private",
@@ -180,11 +183,11 @@ export const useGuidedFlowStarters = (
           type: "workflow",
           ref: created.id,
           mode: "edit",
-          title: created.name || "Untitled workflow",
+          title: created.name || name,
           projectId
         });
       }),
-    [runStart, createWorkflow, openTab]
+    [runStart, createWorkflow, openTab, t]
   );
 
   // The Game flow's document is a workflow row carrying `settings.game`; the
@@ -193,8 +196,9 @@ export const useGuidedFlowStarters = (
     (projectIdOverride?: string) =>
       runStart("game", async () => {
         const projectId = projectIdOverride ?? creationProjectId();
+        const name = t("pass3_5.game.defaults.untitledName");
         const created = await createWorkflow({
-          name: "Untitled game",
+          name,
           description: "",
           tags: [],
           access: "private",
@@ -208,11 +212,11 @@ export const useGuidedFlowStarters = (
           type: "workflow",
           ref: created.id,
           mode: "edit",
-          title: created.name || "Untitled game",
+          title: created.name || name,
           projectId
         });
       }),
-    [runStart, createWorkflow, openTab]
+    [runStart, createWorkflow, openTab, t]
   );
 
   // The App flow creates nothing until its build is green, so the menu opens
@@ -226,6 +230,7 @@ export const useGuidedFlowStarters = (
           ref: crypto.randomUUID(),
           mode: "edit",
           title: "New app",
+          automaticTitle: true,
           projectId,
           setupTarget: {
             kind: "app",

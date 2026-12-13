@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
@@ -212,6 +213,7 @@ export const useNewDocumentCatalog = (
   options: NewDocumentCatalogOptions = {},
   onCreated?: () => void
 ): NewDocumentCatalog => {
+  const { t } = useTranslation();
   const [creating, setCreating] = useState<string | null>(null);
 
   const addNotification = useNotificationStore(
@@ -412,26 +414,25 @@ export const useNewDocumentCatalog = (
   const createVideo = useCallback(
     () =>
       runCreate("timeline", async (destinationProjectId) => {
-        const sequence = await createTimeline.mutateAsync({
-          name: "Untitled timeline",
-          projectId: destinationProjectId
-        });
+        const name = t("documentEditor.embed.untitledTimeline");
+        const sequence = await createTimeline.mutateAsync({ name, projectId: destinationProjectId });
         openTab({
           type: "timeline",
           ref: sequence.id,
           mode: "edit",
-          title: sequence.name || "Untitled timeline",
+          title: sequence.name || name,
+          automaticTitle: !sequence.name || sequence.name === name,
           projectId: sequence.projectId
         });
       }),
-    [runCreate, createTimeline, openTab]
+    [runCreate, createTimeline, openTab, t]
   );
 
   const createBlankStoryboard = useCallback(
     () =>
       runCreate("storyboard", async (destinationProjectId) => {
         const created = await createStoryboard.mutateAsync({
-          name: "Untitled storyboard",
+          name: t("i18n-next51.storyboard.untitled"),
           projectId: destinationProjectId
         });
         openTab({
@@ -442,7 +443,7 @@ export const useNewDocumentCatalog = (
           projectId: created.projectId
         });
       }),
-    [runCreate, createStoryboard, openTab]
+    [runCreate, createStoryboard, openTab, t]
   );
 
   const installStoryboardExample = useCallback(
@@ -467,7 +468,7 @@ export const useNewDocumentCatalog = (
     () =>
       runCreate("app", async (destinationProjectId) => {
         const created = await createApplication.mutateAsync({
-          name: "Untitled app",
+          name: t("i18n-next51.application.untitledApp"),
           description: "",
           projectId: destinationProjectId
         });
@@ -479,14 +480,14 @@ export const useNewDocumentCatalog = (
           projectId: created.projectId
         });
       }),
-    [runCreate, createApplication, openTab]
+    [runCreate, createApplication, openTab, t]
   );
 
   const createScriptDocument = useCallback(
     () =>
       runCreate("script", async (destinationProjectId) => {
         const created = await createScript.mutateAsync({
-          name: "Untitled script",
+          name: t("i18n-next51.script.untitled"),
           projectId: destinationProjectId
         });
         openTab({
@@ -497,14 +498,14 @@ export const useNewDocumentCatalog = (
           projectId: created.projectId
         });
       }),
-    [runCreate, createScript, openTab]
+    [runCreate, createScript, openTab, t]
   );
 
   const createJsScriptDocument = useCallback(
     () =>
       runCreate("JS script", async (destinationProjectId) => {
         const created = await createJsScript.mutateAsync({
-          name: "Untitled JS script",
+          name: t("i18n-next51.jsScript.untitled"),
           projectId: destinationProjectId
         });
         openTab({
@@ -515,7 +516,7 @@ export const useNewDocumentCatalog = (
           projectId: created.projectId
         });
       }),
-    [runCreate, createJsScript, openTab]
+    [runCreate, createJsScript, openTab, t]
   );
 
   const createSkillDocument = useCallback(
@@ -564,128 +565,128 @@ export const useNewDocumentCatalog = (
   const entries: NewDocumentEntry[] = [
     {
       key: "workflow",
-      label: "Workflow",
-      menuLabel: "New workflow",
+      label: t("pass3_32.projects.home.blankEntries.workflow"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.workflow"),
       type: "workflow",
       icon: <AddOutlinedIcon fontSize="small" />,
       create: createWorkflow
     },
     {
       key: "comfy-workflow",
-      label: "Comfy workflow",
-      menuLabel: "New Comfy workflow",
+      label: t("pass3_32.projects.home.blankEntries.comfy-workflow"),
+      menuLabel: t("workspaceNewItems.comfyWorkflow"),
       type: "workflow",
       icon: <HubOutlinedIcon fontSize="small" />,
       create: createComfyWorkflow
     },
     {
       key: "chat",
-      label: "Chat",
-      menuLabel: "New chat",
+      label: t("pass3_32.projects.home.blankEntries.chat"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.chat"),
       type: "chat",
       icon: <ForumOutlinedIcon fontSize="small" />,
       create: createChat
     },
     {
       key: "document",
-      label: "Document",
-      menuLabel: "New document",
+      label: t("documentEditor.label"),
+      menuLabel: t("projectFolder.tree.newDocument"),
       type: "text",
       icon: <DescriptionOutlinedIcon fontSize="small" />,
       create: createDocument
     },
     {
       key: "import-document",
-      label: "Imported document",
-      menuLabel: "Import document…",
+      label: t("workspaceNewItems.importedDocument"),
+      menuLabel: t("workspaceNewItems.importDocument"),
       type: "text",
       icon: <FileUploadOutlinedIcon fontSize="small" />,
       create: importDocument
     },
     {
       key: "google-doc",
-      label: "Google Doc",
-      menuLabel: "Import Google Doc…",
+      label: t("documentEditor.saveAs.formats.googleDoc"),
+      menuLabel: t("workspaceNewItems.importGoogleDoc"),
       type: "text",
       icon: <CloudDownloadOutlinedIcon fontSize="small" />,
       create: importGoogleDoc
     },
     {
       key: "text",
-      label: "Text",
-      menuLabel: "New text file…",
+      label: t("pass3_32.projects.home.blankEntries.text"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.text"),
       type: "text",
       icon: <ArticleOutlinedIcon fontSize="small" />,
       submenu: "texts"
     },
     {
       key: "image",
-      label: "Sketch",
-      menuLabel: "New sketch",
+      label: t("pass3_32.projects.home.blankEntries.image"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.image"),
       type: "image",
       icon: <ImageOutlinedIcon fontSize="small" />,
       create: createImage
     },
     {
       key: "svg",
-      label: "SVG",
-      menuLabel: "New SVG",
+      label: t("pass3_32.projects.home.blankEntries.svg"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.svg"),
       type: "svg",
       icon: <CategoryOutlinedIcon fontSize="small" />,
       create: createSvg
     },
     {
       key: "video",
-      label: "Timeline",
-      menuLabel: "New timeline",
+      label: t("pass3_32.projects.home.blankEntries.video"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.video"),
       type: "timeline",
       icon: <MovieOutlinedIcon fontSize="small" />,
       create: createVideo
     },
     {
       key: "storyboard",
-      label: "Storyboard",
-      menuLabel: "New storyboard…",
+      label: t("pass3_32.projects.home.blankEntries.storyboard"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.storyboard"),
       type: "storyboard",
       icon: <DashboardOutlinedIcon fontSize="small" />,
       submenu: "storyboards"
     },
     {
       key: "app",
-      label: "App",
-      menuLabel: "New app",
+      label: t("pass3_32.projects.home.blankEntries.app"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.app"),
       type: "application",
       icon: <DashboardCustomizeOutlinedIcon fontSize="small" />,
       create: createApp
     },
     {
       key: "script",
-      label: "Script",
-      menuLabel: "New script",
+      label: t("pass3_32.projects.home.blankEntries.script"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.script"),
       type: "script",
       icon: <RecordVoiceOverOutlinedIcon fontSize="small" />,
       create: createScriptDocument
     },
     {
       key: "jsscript",
-      label: "JS script",
-      menuLabel: "New JS script",
+      label: t("pass3_32.projects.home.blankEntries.jsscript"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.jsscript"),
       type: "jsscript",
       icon: <DataObjectOutlinedIcon fontSize="small" />,
       create: createJsScriptDocument
     },
     {
       key: "skill",
-      label: "Skill",
-      menuLabel: "New skill",
+      label: t("pass3_32.projects.home.blankEntries.skill"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.skill"),
       type: "skill",
       icon: <AutoAwesomeOutlinedIcon fontSize="small" />,
       create: createSkillDocument
     },
     {
       key: "model3d",
-      label: "3D model",
-      menuLabel: "New 3D model",
+      label: t("pass3_32.projects.home.blankEntries.model3d"),
+      menuLabel: t("screens4_4.globalCommands.createEntries.model3d"),
       type: "model3d",
       icon: <ViewInArOutlinedIcon fontSize="small" />,
       create: createModel

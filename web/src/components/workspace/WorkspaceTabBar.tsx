@@ -20,7 +20,8 @@ import {
   useWorkspaceTabsStore,
   type WorkspaceTab
 } from "../../stores/WorkspaceTabsStore";
-import { useWorkflowManagerStore } from "../../contexts/WorkflowManagerContext";
+import { useWorkflowManager, useWorkflowManagerStore } from "../../contexts/WorkflowManagerContext";
+import { hasAutomaticTitle } from "../../utils/automaticTitle";
 import { tabCanRename } from "./tabRename";
 import { useRenameDocument } from "../../hooks/useRenameDocument";
 import { useWorkspaceDocumentClose } from "../../hooks/useWorkspaceDocumentClose";
@@ -37,8 +38,10 @@ import {
   ICON_SIZE,
   ToolbarIconButton
 } from "../ui_primitives";
+import Logo from "../Logo";
 import NotificationButton from "../panels/NotificationButton";
 import SettingsHeaderButton from "../panels/SettingsHeaderButton";
+import LanguageSetting from "../settings/LanguageSetting";
 import OpenMenu from "./OpenMenu";
 import { useNewTabMenuStore } from "../../stores/NewTabMenuStore";
 import WorkspaceTabItem from "./WorkspaceTabItem";
@@ -293,6 +296,9 @@ const WorkspaceTabBar = React.memo(function WorkspaceTabBar() {
   const renameDocument = useRenameDocument();
 
   const workflowManagerStore = useWorkflowManagerStore();
+  const automaticWorkflowIds = useWorkflowManager((state) =>
+    state.openWorkflows.filter(hasAutomaticTitle).map(({ id }) => id)
+  );
 
   const activeProjectId = useWorkspaceTabsStore(
     (state) => state.activeProjectId
@@ -479,6 +485,7 @@ const WorkspaceTabBar = React.memo(function WorkspaceTabBar() {
           {/* The sheet this opens is mobile's one navigation surface:
             document categories plus the More panel's app pages. */}
           <MobileRailLauncher />
+          <Logo />
           <ProjectSelector mobile />
           <div className="right-actions">
             <ActivityIndicator />
@@ -490,6 +497,7 @@ const WorkspaceTabBar = React.memo(function WorkspaceTabBar() {
           <MobileDocumentSelector
             tabs={visibleTabs}
             activeTabId={activeTabId}
+            automaticWorkflowIds={automaticWorkflowIds}
             typeColor={TYPE_COLOR}
             typeGlyph={TYPE_GLYPH}
             homeIsActive={homeIsActive}
@@ -512,12 +520,14 @@ const WorkspaceTabBar = React.memo(function WorkspaceTabBar() {
       css={tabBarStyles}
       className="workspace-tabbar"
     >
+      <Logo />
       <ProjectSelector />
       <div className="tabs" ref={tabsRef}>
         {visibleTabs.map((tab) => (
           <Fragment key={tab.id}>
             <WorkspaceTabItem
               tab={tab}
+              automaticWorkflowTitle={tab.type === "workflow" && automaticWorkflowIds.includes(tab.ref)}
               isActive={tab.id === activeTabId}
               isEditing={editingTabId === tab.id}
               canRename={tabCanRename(tab.type)}
@@ -553,6 +563,7 @@ const WorkspaceTabBar = React.memo(function WorkspaceTabBar() {
       {openMenu}
 
       <div className="right-actions">
+        <LanguageSetting compact />
         <ActivityIndicator />
         <NotificationButton />
         <SettingsHeaderButton />

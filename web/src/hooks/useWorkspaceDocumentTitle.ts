@@ -1,15 +1,10 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useWorkspaceTabsStore } from "../stores/WorkspaceTabsStore";
+import { useWorkflowManager } from "../contexts/WorkflowManagerContext";
+import useGlobalChatStore from "../stores/GlobalChatStore";
+import { hasAutomaticTitle } from "../utils/automaticTitle";
 import { tabDisplayTitle } from "../components/workspace/tabTypeIdentity";
-
-/** The browser tab title for a workspace tab title, or the app name alone. */
-export const workspaceDocumentTitle = (
-  tabTitle: string | null | undefined
-): string => {
-  const title = tabTitle?.trim();
-  return title ? `${title} · NodeTool` : "NodeTool";
-};
+import { useWisaDocumentTitle } from "./useWisaDocumentTitle";
 
 /**
  * Keep the browser tab title on the active workspace tab. Every open tab
@@ -21,8 +16,10 @@ export const useWorkspaceDocumentTitle = (): void => {
   const activeTab = useWorkspaceTabsStore((state) =>
     state.tabs.find((tab) => tab.id === state.activeTabId)
   );
-  const activeTitle = activeTab ? tabDisplayTitle(activeTab, t) : null;
-  useEffect(() => {
-    document.title = workspaceDocumentTitle(activeTitle);
-  }, [activeTitle]);
+  const automaticWorkflow = useWorkflowManager((state) => activeTab?.type === "workflow" &&
+    hasAutomaticTitle(state.openWorkflows.find(({ id }) => id === activeTab.ref)));
+  const automaticChat = useGlobalChatStore((state) => activeTab?.type === "chat" &&
+    hasAutomaticTitle(state.threads[activeTab.ref]));
+  const activeTitle = activeTab ? tabDisplayTitle(activeTab, t, automaticWorkflow || automaticChat) : null;
+  useWisaDocumentTitle(activeTitle);
 };

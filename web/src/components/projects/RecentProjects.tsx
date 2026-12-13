@@ -54,7 +54,7 @@ const RecentProjectCard = memo(
     detail: ProjectDetail;
     onOpen: (detail: ProjectDetail) => void;
   }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { project, documents } = detail;
     const still = documents.find((doc) => doc.thumbnails.length > 0)
       ?.thumbnails[0];
@@ -121,7 +121,7 @@ const RecentProjectCard = memo(
             ) : null}
             <Caption color="secondary">
               {t("pass3_32.projects.home.recentProjects.edited", {
-                time: relativeTime(project.updatedAt)
+                time: relativeTime(project.updatedAt, i18n.resolvedLanguage)
               })}
             </Caption>
           </FlexColumn>

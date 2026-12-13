@@ -58,11 +58,13 @@ export const useRenameDocument = (): RenameDocument => {
   return useCallback<RenameDocument>(
     async ({ type, ref, currentName }, newName) => {
       const trimmed = newName.trim();
-      if (trimmed.length === 0 || trimmed === currentName) {
+      const strategy = renameStrategy(type);
+      if (!trimmed || strategy === null) {
         return;
       }
-      const strategy = renameStrategy(type);
-      if (strategy === null) {
+      if (trimmed === currentName) {
+        // An explicit name ends draft-title translation, even if the saved text did not change.
+        setTitle(ref, type, trimmed);
         return;
       }
 

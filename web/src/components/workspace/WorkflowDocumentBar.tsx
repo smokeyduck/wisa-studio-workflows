@@ -49,6 +49,7 @@ type EditorViewMode = "graph" | "chain";
 
 /** The workflow's save readout: autosaved, so it has no Save button. */
 const useWorkflowSaveStatus = (workflowId: string) => {
+  const { t } = useTranslation();
   const dirty = useWorkflowDirty(workflowId);
   const saveState = useWorkflowManager(
     (state) => state.workflowSaveStates?.[workflowId]
@@ -73,12 +74,12 @@ const useWorkflowSaveStatus = (workflowId: string) => {
       addNotification({
         type: "error",
         alert: true,
-        content: `Failed to save workflow: ${
-          error instanceof Error ? error.message : "Server unreachable"
-        }`
+        content: t("screens4_2.commandMenu.errors.saveWorkflow", {
+          error: error instanceof Error ? error.message : t("screens4_2.commandMenu.errors.unknown")
+        })
       });
     });
-  }, [addNotification, getWorkflow, saveWorkflow, workflowId]);
+  }, [addNotification, getWorkflow, saveWorkflow, t, workflowId]);
   return { status, retry };
 };
 

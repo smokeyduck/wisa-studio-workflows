@@ -74,6 +74,13 @@ describe('formatDateAndTime utilities', () => {
       expect(relativeTime(new Date(now.getTime() - 500))).toBe('just now');
     });
 
+    test('uses the requested locale without changing the English default', () => {
+      const earlier = new Date(Date.now() - 120_000);
+      expect(relativeTime(earlier, 'vi')).toBe('2 phút trước');
+      expect(relativeTime(earlier, 'en')).toBe('2 min ago');
+      expect(relativeTime(new Date(), 'vi')).toBe('bây giờ');
+    });
+
     test('handles string dates', () => {
       const hourAgo = new Date(Date.now() - 3600 * 1000);
       expect(relativeTime(hourAgo.toISOString())).toBe('1 hour ago');
