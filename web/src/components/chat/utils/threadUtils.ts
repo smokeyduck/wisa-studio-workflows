@@ -5,14 +5,15 @@ import { isString } from "../../../utils/typePredicates";
 /** Server-assigned title, else the opening user message, else a placeholder. */
 export const threadPreview = (
   title: string | null | undefined,
-  messages: Message[] | undefined
+  messages: Message[] | undefined,
+  emptyTitle = "New conversation"
 ): string => {
   if (title) {
     return title;
   }
   const firstUserMessage = messages?.find((msg) => msg.role === "user");
   if (!firstUserMessage) {
-    return "New conversation";
+    return emptyTitle;
   }
   const { content } = firstUserMessage;
   let text: string;
@@ -25,7 +26,7 @@ export const threadPreview = (
     text = "[Media message]";
   }
   if (!text) {
-    return "New conversation";
+    return emptyTitle;
   }
   return text.length > 50 ? `${text.substring(0, 50)}...` : text;
 };

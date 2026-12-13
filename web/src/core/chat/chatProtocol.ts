@@ -76,6 +76,7 @@ import {
 } from "./threadRuntime";
 import { applyMediaPrediction } from "./mediaPrediction";
 import { isNumber, isString } from "../../utils/typePredicates";
+import { hasAutomaticTitle, markAutomaticTitle } from "../../utils/automaticTitle";
 import { notifySystem } from "../../utils/systemNotification";
 import {
   THOUGHT_CLOSE,
@@ -311,13 +312,14 @@ const noopUpdate: ReducerResult = { update: {} };
 const updateThreadTimestamp = (
   threadId: string,
   threads: GlobalChatState["threads"]
-) => ({
-  ...threads,
-  [threadId]: {
-    ...threads[threadId],
-    updated_at: new Date().toISOString()
+) => {
+  const thread = threads[threadId];
+  const updated = { ...thread, updated_at: new Date().toISOString() };
+  if (hasAutomaticTitle(thread)) {
+    markAutomaticTitle(updated);
   }
-});
+  return { ...threads, [threadId]: updated };
+};
 
 const generateTitleFromFirstUserMessage = (
   threadId: string,
@@ -685,8 +687,8 @@ const applyChunk = (
     const { summarizeThread, updateThreadTitle } = get();
     // The server titles a thread from its first message, so only an untitled
     // thread needs it. Asking again would overwrite a title the user set.
-    const currentTitle = get().threads[threadId]?.title;
-    const needsTitle = !currentTitle || currentTitle === "New conversation" || currentTitle === "New Thread";
+    const thread = get().threads[threadId];
+    const needsTitle = !thread?.title || hasAutomaticTitle(thread);
     const messagesAfterUpdate = get().messageCache[threadId] || [];
     const assistantMessages = messagesAfterUpdate.filter(
       (msg) => msg.role === "assistant"

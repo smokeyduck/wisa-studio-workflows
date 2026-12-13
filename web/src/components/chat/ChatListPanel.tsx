@@ -17,6 +17,7 @@ import CategorySearchBar from "../node_menu/CategorySearchBar";
 import ThreadList from "./thread/ThreadList";
 import type { ThreadInfo } from "./types/thread.types";
 import { threadPreview } from "./utils/threadUtils";
+import { hasAutomaticTitle } from "../../utils/automaticTitle";
 import {
   EmptyState,
   FlexColumn,
@@ -151,7 +152,11 @@ const ChatListPanel = ({ projectId }: ChatListPanelProps) => {
   const getThreadPreview = useCallback(
     (threadId: string) =>
       threads[threadId]
-        ? threadPreview(threads[threadId].title, messageCache[threadId])
+        ? threadPreview(
+            hasAutomaticTitle(threads[threadId]) ? undefined : threads[threadId].title,
+            messageCache[threadId],
+            t("i18n-next5.conversation.newConversation")
+          )
         : t("i18n-next11.chat.emptyConversation"),
     [threads, messageCache, t]
   );
@@ -163,20 +168,21 @@ const ChatListPanel = ({ projectId }: ChatListPanelProps) => {
       if ((thread.project_id ?? "default") !== projectId) {
         continue;
       }
-      const preview = threadPreview(thread.title, messageCache[id]);
+      const title = hasAutomaticTitle(thread) ? undefined : thread.title ?? undefined;
+      const preview = threadPreview(title, messageCache[id], t("i18n-next5.conversation.newConversation"));
       if (needle && !preview.toLowerCase().includes(needle)) {
         continue;
       }
       result[id] = {
         id: thread.id,
-        title: thread.title ?? undefined,
+        title,
         kind: thread.kind,
         updatedAt: thread.updated_at,
         messages: messageCache[id] ?? []
       };
     }
     return result;
-  }, [threads, messageCache, filterValue, projectId]);
+  }, [threads, messageCache, filterValue, projectId, t]);
 
   const handleSelectThread = useCallback(
     (id: string) => {

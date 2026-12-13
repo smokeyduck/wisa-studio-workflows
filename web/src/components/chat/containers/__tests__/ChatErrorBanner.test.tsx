@@ -1,6 +1,8 @@
 import React from "react";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { I18nextProvider } from "react-i18next";
+import { createAppI18n } from "../../../../i18n/i18n";
 import { ThemeProvider } from "@mui/material/styles";
 import type { ProviderCallFailed } from "@nodetool-ai/protocol";
 import mockTheme from "../../../../__mocks__/themeMock";
@@ -16,7 +18,7 @@ jest.mock("../../../../hooks/useModelsByProvider", () => ({
 
 jest.mock("../../../support/ProviderFailureReportButton", () => ({
   __esModule: true,
-  default: () => <button type="button">Report</button>
+  default: ({ errorText }: { errorText: string }) => <button type="button" data-diagnostic={errorText}>Report</button>
 }));
 
 import ChatErrorBanner from "../ChatErrorBanner";
@@ -96,6 +98,23 @@ describe("ChatErrorBanner", () => {
     renderBanner({ error: "401 Incorrect API key provided" });
     expect(screen.getByText("The provider refused your API key.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Open API keys" })).toBeInTheDocument();
+  });
+
+  it("localizes transport errors without modifying report details", async () => {
+    const locale = createAppI18n("vi");
+    const detail = "WebSocket error occurred";
+    render(
+      <I18nextProvider i18n={locale}>
+        <ThemeProvider theme={mockTheme}>
+          <ChatErrorBanner error={{ kind: "connection", detail }} onDismiss={jest.fn()} />
+        </ThemeProvider>
+      </I18nextProvider>
+    );
+    expect(screen.getByText("Kết nối với dịch vụ trò chuyện bị gián đoạn. Hãy thử lại.")).toBeVisible();
+    expect(screen.queryByText(detail)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Report" })).toHaveAttribute("data-diagnostic", detail);
+    await act(() => locale.changeLanguage("en"));
+    expect(screen.getByText("The connection to Chat was interrupted. Try again.")).toBeVisible();
   });
 
   it("keeps the plain banner for a failure that is not about the provider account", () => {

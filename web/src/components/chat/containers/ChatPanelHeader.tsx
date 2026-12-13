@@ -20,6 +20,7 @@ import { useNotificationStore } from "../../../stores/NotificationStore";
 import ThreadList from "../thread/ThreadList";
 import type { ThreadInfo } from "../types/thread.types";
 import { threadPreview } from "../utils/threadUtils";
+import { hasAutomaticTitle } from "../../../utils/automaticTitle";
 import { useWorkspaceTabsStore } from "../../../stores/WorkspaceTabsStore";
 
 interface ChatPanelHeaderProps {
@@ -79,7 +80,11 @@ const ChatPanelHeader: React.FC<ChatPanelHeaderProps> = ({
   const getThreadPreview = useCallback(
     (threadId: string) =>
       threads?.[threadId]
-        ? threadPreview(threads[threadId].title, messageCache[threadId])
+        ? threadPreview(
+            hasAutomaticTitle(threads[threadId]) ? undefined : threads[threadId].title,
+            messageCache[threadId],
+            t("i18n-next5.conversation.newConversation")
+          )
         : t("i18n-next11.chat.emptyConversation"),
     [threads, messageCache, t]
   );
@@ -97,7 +102,7 @@ const ChatPanelHeader: React.FC<ChatPanelHeaderProps> = ({
           id,
           {
             id: thread.id,
-            title: thread.title ?? undefined,
+            title: hasAutomaticTitle(thread) ? undefined : thread.title ?? undefined,
             updatedAt: thread.updated_at,
             messages: messageCache[id] || []
           }

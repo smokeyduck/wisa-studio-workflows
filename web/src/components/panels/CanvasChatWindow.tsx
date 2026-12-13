@@ -45,6 +45,7 @@ import ChatThreadView from "../chat/thread/ChatThreadView";
 import ThreadList from "../chat/thread/ThreadList";
 import type { ThreadInfo } from "../chat/types/thread.types";
 import { threadPreview } from "../chat/utils/threadUtils";
+import { hasAutomaticTitle } from "../../utils/automaticTitle";
 import type { Message } from "../../stores/ApiTypes";
 import { useWorkspaceTabsStore } from "../../stores/WorkspaceTabsStore";
 import { useDraggable } from "../../hooks/useDraggable";
@@ -408,7 +409,6 @@ const CanvasChatWindow: React.FC<CanvasChatWindowProps> = ({
     threadWorkflowId,
     workflowId,
     messageCache,
-    title,
     createNewThread,
     switchThread,
     deleteThread
@@ -419,9 +419,6 @@ const CanvasChatWindow: React.FC<CanvasChatWindowProps> = ({
       threadWorkflowId: state.threadWorkflowId,
       workflowId: state.workflowId,
       messageCache: state.messageCache,
-      title: state.currentThreadId
-        ? (state.threads[state.currentThreadId]?.title ?? null)
-        : null,
       createNewThread: state.createNewThread,
       switchThread: state.switchThread,
       deleteThread: state.deleteThread
@@ -483,7 +480,11 @@ const CanvasChatWindow: React.FC<CanvasChatWindowProps> = ({
   const getThreadPreview = useCallback(
     (threadId: string) =>
       threads[threadId]
-        ? threadPreview(threads[threadId].title, messageCache[threadId])
+        ? threadPreview(
+            hasAutomaticTitle(threads[threadId]) ? undefined : threads[threadId].title,
+            messageCache[threadId],
+            t("i18n-next5.conversation.newConversation")
+          )
         : t("i18n-next5.conversation.emptyPreview"),
     [threads, messageCache, t]
   );
@@ -510,7 +511,7 @@ const CanvasChatWindow: React.FC<CanvasChatWindowProps> = ({
       }
       result[id] = {
         id: thread.id,
-        title: thread.title ?? undefined,
+        title: hasAutomaticTitle(thread) ? undefined : thread.title ?? undefined,
         updatedAt: thread.updated_at,
         messages: messageCache[id] || []
       };
@@ -599,7 +600,7 @@ const CanvasChatWindow: React.FC<CanvasChatWindowProps> = ({
             whiteSpace: "nowrap"
           }}
         >
-          {title || t("i18n-next5.conversation.title")}
+          {currentThreadId ? getThreadPreview(currentThreadId) : t("i18n-next5.conversation.title")}
         </Text>
         <FlexRow gap={SPACING.micro} align="center" sx={{ ml: "auto", flexShrink: 0 }}>
           <Tooltip title={t("i18n-next5.conversation.openWorkspaceTab")}>

@@ -19,6 +19,7 @@ import {
   useProviderCallFailureStore
 } from "../../../stores/ProviderCallFailureStore";
 import type { LanguageModel } from "../../../stores/ApiTypes";
+import type { ChatConnectionError } from "../../../stores/GlobalChatStore";
 import ProviderFailureReportButton from "../../support/ProviderFailureReportButton";
 import { openSettingsTab } from "../../workspace/openPageTab";
 import {
@@ -41,7 +42,7 @@ import {
 } from "../../../utils/providerFailure";
 
 interface ChatErrorBannerProps {
-  error: string;
+  error: string | ChatConnectionError;
   onDismiss: () => void;
   /** Omitted when there is nothing to retry, or a turn is already running. */
   onRetry?: () => void;
@@ -72,27 +73,33 @@ const ChatErrorBanner = ({
 }: ChatErrorBannerProps) => {
   const { t } = useTranslation();
   const failures = useProviderCallFailureStore((state) => state.failures);
+  const providerError = typeof error === "string" ? error : null;
+  const message = typeof error === "string" ? error : t(`i18n-next11.chat.${error.kind}`);
+  const detail = typeof error === "string" ? error : error.detail;
 
   const { summary, repeats } = useMemo((): {
     summary: ProviderFailureSummary;
     repeats: number;
   } => {
+    if (providerError === null) {
+      return { summary: summarizeProviderErrorText(""), repeats: 1 };
+    }
     const latest = latestRecentFailure(failures);
     // The store holds failures from every surface. Trust the frame only when
     // the banner's text is about the same call: it names the model, or it
     // carries the provider's message.
     const sameCall =
       latest !== undefined &&
-      ((latest.model ? error.includes(latest.model) : false) ||
-        error.includes(latest.message.slice(0, 60)));
+      ((latest.model ? providerError.includes(latest.model) : false) ||
+        providerError.includes(latest.message.slice(0, 60)));
     if (latest && sameCall) {
       return {
         summary: summarizeProviderCallFailure(latest),
         repeats: trailingRepeatCount(failures)
       };
     }
-    return { summary: summarizeProviderErrorText(error), repeats: 1 };
-  }, [failures, error]);
+    return { summary: summarizeProviderErrorText(providerError), repeats: 1 };
+  }, [failures, providerError]);
 
   const alternative = useAlternativeLanguageModel(
     onModelChange ? summary : null,
@@ -146,9 +153,9 @@ const ChatErrorBanner = ({
             size="small"
             sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}
           >
-            {error}
+            {message}
           </Text>
-          <ProviderFailureReportButton errorText={error} />
+          <ProviderFailureReportButton errorText={detail} />
           {retryButton}
         </FlexRow>
       </AlertBanner>
@@ -176,7 +183,7 @@ const ChatErrorBanner = ({
           sx={{ overflowWrap: "anywhere" }}
           className="chat-error-detail"
         >
-          {error}
+          {message}
         </Caption>
         <FlexRow align="center" gap={SPACING.sm} wrap>
           {alternative && (
@@ -201,7 +208,7 @@ const ChatErrorBanner = ({
             </EditorButton>
           )}
           {retryButton}
-          <ProviderFailureReportButton errorText={error} />
+          <ProviderFailureReportButton errorText={detail} />
         </FlexRow>
       </FlexColumn>
     </AlertBanner>

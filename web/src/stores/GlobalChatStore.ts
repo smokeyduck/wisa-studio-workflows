@@ -61,6 +61,7 @@ import {
   type ThreadRuntime
 } from "../core/chat/threadRuntime";
 import { isObjectLike, isString } from "../utils/typePredicates";
+import { markAutomaticTitle } from "../utils/automaticTitle";
 import {
   creationProjectId,
   tabId,
@@ -226,13 +227,18 @@ export type ChatSendOutcome =
   | { ok: true; threadId: string }
   | { ok: false; reason: "no_model" | "not_connected"; error: string };
 
+export interface ChatConnectionError {
+  kind: "connection" | "remoteConnection" | "authentication";
+  detail: string;
+}
+
 export interface GlobalChatState {
   // Connection state + mirror of the CURRENT thread's runtime (see
   // core/chat/threadRuntime.ts). Multi-thread consumers read `threadRuntime`.
   status: ChatStatus;
   statusMessage: string | null;
   progress: { current: number; total: number };
-  error: string | null;
+  error: string | ChatConnectionError | null;
   /**
    * Per-thread generation runtime, keyed by thread id. Every thread streams
    * independently; the top-level fields above mirror the current thread.
@@ -980,14 +986,8 @@ const useGlobalChatStore = create<GlobalChatState>()(
           eventUnsubscribes.push(
             globalWebSocketManager.subscribeEvent("error", (error: Error) => {
               console.error("WebSocket error:", error);
-              let errorMessage = error.message;
-
-              if (!isLocalhost) {
-                errorMessage += " This may be due to an authentication issue.";
-              }
-
               set({
-                error: errorMessage
+                error: { kind: isLocalhost ? "connection" : "remoteConnection", detail: error.message }
               });
             })
           );
@@ -999,7 +999,7 @@ const useGlobalChatStore = create<GlobalChatState>()(
                 if (code === 1008 || code === 4001 || code === 4003) {
                   // Authentication errors
                   set({
-                    error: "Authentication failed. Please log in again."
+                    error: { kind: "authentication", detail: _reason ?? `WebSocket close ${code}` }
                   });
                 }
               }
@@ -1474,6 +1474,9 @@ const useGlobalChatStore = create<GlobalChatState>()(
           created_at: now,
           updated_at: now
         };
+        if (!safeTitle) {
+          markAutomaticTitle(localThread);
+        }
         const inheritedMode = get().lastPermissionMode;
 
         set((state) => {

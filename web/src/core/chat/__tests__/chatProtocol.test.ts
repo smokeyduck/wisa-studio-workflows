@@ -21,6 +21,7 @@ import { globalWebSocketManager } from "../../../lib/websocket/GlobalWebSocketMa
 import { useDocumentProposalStore } from "../../../stores/DocumentProposalStore";
 import useResultsStore from "../../../stores/ResultsStore";
 import { notifySystem } from "../../../utils/systemNotification";
+import { markAutomaticTitle } from "../../../utils/automaticTitle";
 
 jest.mock("../../../lib/tools/frontendTools", () => ({
   FrontendToolRegistry: {
@@ -362,12 +363,12 @@ describe("chatProtocol", () => {
       });
     });
 
-    it("keeps a title the user set instead of asking the server for one", async () => {
+    it.each(["Renamed by me", "New conversation", "New Thread"])("keeps the user title %s instead of asking the server for one", async (title) => {
       let capturedState: GlobalChatState = partialChatState({
         status: "connected",
         currentThreadId: "thread-1",
         threads: {
-          "thread-1": { id: "thread-1", title: "Renamed by me", updated_at: new Date().toISOString() }
+          "thread-1": { id: "thread-1", title, updated_at: new Date().toISOString() }
         },
         messageCache: {
           "thread-1": [{ role: "user", type: "message", content: "Hello world" }]
@@ -389,12 +390,12 @@ describe("chatProtocol", () => {
       expect(capturedState.summarizeThread).not.toHaveBeenCalled();
     });
 
-    it.each(["New conversation", "New Thread"])("asks the server for a title while the thread has the default %s", async (title) => {
+    it("asks the server for a title while the thread has an app-owned draft title", async () => {
       let capturedState: GlobalChatState = partialChatState({
         status: "connected",
         currentThreadId: "thread-1",
         threads: {
-          "thread-1": { id: "thread-1", title, updated_at: new Date().toISOString() }
+          "thread-1": markAutomaticTitle({ id: "thread-1", title: "New conversation", updated_at: new Date().toISOString() })
         },
         messageCache: {
           "thread-1": [{ role: "user", type: "message", content: "Hello world" }]

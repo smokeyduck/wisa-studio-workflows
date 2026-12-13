@@ -24,6 +24,7 @@ import {
 import useGlobalChatStore from "../../../stores/GlobalChatStore";
 import MediaControlChip from "./MediaControlChip";
 import ModelChip, { type ModelPickerHandle } from "./ModelChip";
+import { modelDisplayName } from "../../../i18n/modelDisplay";
 import ModeProviderSetupBanner from "./ModeProviderSetupBanner";
 import SelectModelBanner from "./SelectModelBanner";
 import { useModeProviderSetup } from "./useModeProviderSetup";
@@ -670,7 +671,7 @@ const MediaChatComposer: React.FC<MediaChatComposerProps> = ({
 
   const chatProviderLabel = useMemo(() => {
     if (!isModelSelected(chatModel)) return t("i18n-next54.composer.selectModel");
-    return chatModel.name || chatModel.id;
+    return modelDisplayName(chatModel, t);
   }, [chatModel, t]);
 
   const isDisabled = disabled || isBusy;
