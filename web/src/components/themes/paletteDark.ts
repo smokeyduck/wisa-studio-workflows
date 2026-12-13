@@ -1,4 +1,5 @@
-import { PaletteOptions } from "@mui/material/styles";
+import type { PaletteOptions } from "@mui/material/styles";
+import { WISA_PALETTE } from "./wisaPalette";
 
 declare module "@mui/material/styles" {
   interface PaletteOptions {
@@ -176,6 +177,8 @@ declare module "@mui/material/styles" {
   }
 }
 
+const wisa = WISA_PALETTE.dark;
+
 export const paletteDark: PaletteOptions = {
   error: {
     main: "#FF5555",
@@ -231,7 +234,7 @@ export const paletteDark: PaletteOptions = {
   c_node: "#029486",
   c_folder: "#d6ae67",
   c_progress: "#556611",
-  c_link: "#93C5FD",
+  c_link: wisa.accent,
   c_link_visited: "#A5B4FC",
   c_scroll_bg: "transparent",
   c_scroll_hover: "#3A3D44",
@@ -242,7 +245,7 @@ export const paletteDark: PaletteOptions = {
   c_node_header_bg_group: "#2A2D33",
   c_bg_loop: "#2563EB22",
   c_bg_group: "#A0A0A030",
-  c_editor_bg_color: "#08090A",
+  c_editor_bg_color: wisa.canvas,
   c_editor_grid_color: "#1F2126",
   c_editor_axis_color: "#17181B",
   c_selection_rect: "#cdcdcd33",
@@ -262,8 +265,8 @@ export const paletteDark: PaletteOptions = {
   c_provider_api: "#93C5FD",
   c_provider_local: "#86EFAC",
   c_provider_hf: "#C4B5FD",
-  c_app_header: "#0A0B0D",
-  c_tabs_header: "#101113",
+  c_app_header: wisa.pane,
+  c_tabs_header: wisa.pane,
   c_gray0: "#08090A",
   c_gray1: "#1B1D21",
   c_gray2: "#27292E",
@@ -271,14 +274,14 @@ export const paletteDark: PaletteOptions = {
   c_gray4: "#5C606A",
   c_gray5: "#808590",
   c_gray6: "#9CA0A8",
-  c_hl1: "#3d68a8",
-  c_hl2: "#2a4d80",
+  c_hl1: wisa.accent,
+  c_hl2: wisa.accentHover,
 
   primary: {
-    main: "#3d68a8",
-    light: "#5b86c4",
-    dark: "#2a4d80",
-    contrastText: "#fff"
+    main: wisa.accent,
+    light: wisa.accentHover,
+    dark: wisa.accentHover,
+    contrastText: wisa.pane
   },
   secondary: {
     main: "#E879F9",
@@ -287,12 +290,12 @@ export const paletteDark: PaletteOptions = {
     contrastText: "#0B1220"
   },
   background: {
-    default: "#08090A",
-    paper: "#101113"
+    default: wisa.canvas,
+    paper: wisa.pane
   },
   text: {
-    primary: "#F7F8F8",
-    secondary: "#8A8F98",
+    primary: wisa.text,
+    secondary: wisa.mutedText,
     disabled: "rgba(247, 248, 248, 0.38)"
   },
   action: {
@@ -322,8 +325,8 @@ export const paletteDark: PaletteOptions = {
     activatedOpacity: 0.24
   },
   Paper: {
-    default: "#101113",
-    paper: "#101113",
+    default: wisa.pane,
+    paper: wisa.pane,
     overlay: "#17181B"
   },
   divider: "rgba(255, 255, 255, 0.08)",

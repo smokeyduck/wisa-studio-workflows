@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { trpc } from "../../trpc/client";
+import { wisaDocumentTitle } from "../../hooks/useWisaDocumentTitle";
 import { GamePlayer } from "../game/GamePlayerPage";
 import { EmptyState, LoadingSpinner } from "../ui_primitives";
 import ReportBugButton from "../support/ReportBugButton";
@@ -23,7 +24,7 @@ export default function ExampleGamePlayView() {
   useEffect(() => {
     if (!name) return;
     const previousTitle = window.document.title;
-    window.document.title = `${name} · NodeTool`;
+    window.document.title = wisaDocumentTitle(name);
     return () => {
       window.document.title = previousTitle;
     };

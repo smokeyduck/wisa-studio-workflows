@@ -26,6 +26,37 @@ describe("theme contrast", () => {
     expect(nodetoolThemeFor("default")).toBe(ThemeNodetool);
   });
 
+  it.each([
+    ["light", "#FAF9F7", "#F5F4F1", "#222220", "#86693E", "#705630"],
+    ["dark", "#1C1C1B", "#171716", "#F2F1EE", "#CFB689", "#F1E0BD"]
+  ] as const)("uses the WISA pane, canvas, text and accent in %s mode", (scheme, pane, canvas, text, accent, hover) => {
+    const palette = schemePalette(ThemeNodetool, scheme)!;
+    expect(palette.background.paper).toBe(pane);
+    expect(palette.background.default).toBe(canvas);
+    expect(palette.c_app_header).toBe(pane);
+    expect(palette.c_editor_bg_color).toBe(canvas);
+    expect(palette.text.primary).toBe(text);
+    expect(palette.primary.main).toBe(accent);
+    expect(palette.primary.dark).toBe(hover);
+
+    for (const surface of [pane, canvas]) {
+      expect(contrastRatio(palette.text.primary, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(palette.text.secondary, surface)).toBeGreaterThanOrEqual(4.5);
+      // The accent is both inline control text and the keyboard focus ring.
+      expect(contrastRatio(palette.primary.main, surface)).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const fill of [palette.primary.main, palette.primary.light, palette.primary.dark]) {
+      expect(contrastRatio(palette.primary.contrastText, fill)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("keeps light soft mode readable on its dimmer canvas", () => {
+    const palette = schemePalette(nodetoolThemeFor("default", "soft"), "light")!;
+    expect(contrastRatio(palette.primary.main, palette.c_editor_bg_color!)).toBeGreaterThanOrEqual(4.5);
+    expect(palette.primary.dark).not.toBe(palette.primary.main);
+    expect(contrastRatio(palette.primary.contrastText, palette.primary.dark)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("reuses one theme per text size and contrast", () => {
     expect(nodetoolThemeFor("large", "soft")).toBe(
       nodetoolThemeFor("large", "soft")
@@ -48,7 +79,6 @@ describe("theme contrast", () => {
     expect(luminance(softLight!.background.default)).toBeLessThan(
       luminance(standardLight!.background.default)
     );
-    // Accents stay the same so selection and status colors still read.
     expect(softDark?.primary.main).toBe(standardDark?.primary.main);
   });
 

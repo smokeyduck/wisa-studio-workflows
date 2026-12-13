@@ -466,21 +466,26 @@ Colors never appear as hardcoded hex or rgb values in component code. Every colo
 
 ### Semantic Palette (MUI standard)
 
+The [WISA foundation values](../web/src/components/themes/wisaPalette.ts) map
+onto these semantic tokens. Light soft contrast uses `#705630` for accent
+text and controls on its dimmer canvas. Filled primary controls use `#222220`
+on hover in this mode.
+
 | Token | Dark | Light | Use |
 |---|---|---|---|
-| `theme.vars.palette.primary.main` | `#3d68a8` | `#2F62C4` | Primary actions, links |
-| `theme.vars.palette.primary.light` | `#5b86c4` | `#4F7FD8` | Hover on primary |
-| `theme.vars.palette.primary.dark` | `#2a4d80` | `#244E9E` | Active / pressed primary |
+| `theme.vars.palette.primary.main` | `#CFB689` | `#86693E` | Primary actions, links, focus rings |
+| `theme.vars.palette.primary.light` | `#F1E0BD` | `#705630` | Hover on primary |
+| `theme.vars.palette.primary.dark` | `#F1E0BD` | `#705630` | Filled primary action on hover |
 | `theme.vars.palette.secondary.main` | `#E879F9` | `#B13BCF` | Secondary actions |
 | `theme.vars.palette.error.main` | `#FF5555` | `#D92D20` | Errors, destructive |
 | `theme.vars.palette.warning.main` | `#FFB86C` | `#DC6803` | Warnings |
 | `theme.vars.palette.info.main` | `#22D3EE` | `#0E7490` | Information |
 | `theme.vars.palette.success.main` | `#50FA7B` | `#16A34A` | Success states |
-| `theme.vars.palette.text.primary` | `#F7F8F8` | `#18181B` | Main text |
-| `theme.vars.palette.text.secondary` | `#8A8F98` | `#5B5B66` | Secondary / muted text |
+| `theme.vars.palette.text.primary` | `#F2F1EE` | `#222220` | Main text |
+| `theme.vars.palette.text.secondary` | `#9D9C96` | `#71706B` | Secondary / muted text |
 | `theme.vars.palette.text.disabled` | `rgba(247,248,248,0.38)` | `#A1A1AA` | Disabled text |
-| `theme.vars.palette.background.default` | `#08090A` | `#F5F5F6` | Page background |
-| `theme.vars.palette.background.paper` | `#101113` | `#FFFFFF` | Surface / card background |
+| `theme.vars.palette.background.default` | `#171716` | `#F5F4F1` | Canvas and page background |
+| `theme.vars.palette.background.paper` | `#1C1C1B` | `#FAF9F7` | Pane and card background |
 | `theme.vars.palette.divider` | `rgba(255,255,255,0.08)` | `#E4E4E7` | Borders, dividers |
 
 ### Custom Semantic Colors (`c_*`)
@@ -489,13 +494,13 @@ NodeTool-specific colors for editor and UI chrome. Reference via `theme.vars.pal
 
 | Token | Use | Dark | Light |
 |---|---|---|---|
-| `c_app_header` | App header background | `#0A0B0D` | `#FFFFFF` |
-| `c_tabs_header` | Tab bar background | `#101113` | `#F5F5F6` |
+| `c_app_header` | App header background | `#1C1C1B` | `#FAF9F7` |
+| `c_tabs_header` | Tab bar background | `#1C1C1B` | `#FAF9F7` |
 | `c_node_menu` | Node context menu bg | `#17181B` | `#FFFFFF` |
 | `c_node_bg` | Workflow node background | `#1B1D21` | `#FFFFFF` |
 | `c_node_header_bg` | Node header background | `#141518` | `#FFFFFF` |
 | `c_node_bg_group` | Group node background | `#22252A` | `#FAFAFB` |
-| `c_editor_bg_color` | Canvas background | `#08090A` | `#F6F6F8` |
+| `c_editor_bg_color` | Canvas background | `#171716` | `#F5F4F1` |
 | `c_editor_grid_color` | Canvas grid lines | `#1F2126` | `#D9D9DF` |
 | `c_editor_axis_color` | Canvas axis lines | `#17181B` | `#E4E4E7` |
 | `c_selection` | Node selection ring | `#8EACA777` | `#2F62C440` |
@@ -505,7 +510,7 @@ NodeTool-specific colors for editor and UI chrome. Reference via `theme.vars.pal
 | `c_attention` | Attention / highlight | `#E35BFF` | `#B13BCF` |
 | `c_delete` | Destructive action | `#FF2222` | `#D92D20` |
 | `c_progress` | Progress indicator | `#556611` | `#16A34A` |
-| `c_link` | Hyperlink | `#93C5FD` | `#2F62C4` |
+| `c_link` | Hyperlink | `#CFB689` | `#86693E` |
 | `c_link_visited` | Visited link | `#A5B4FC` | `#6B4FBB` |
 | `c_scroll_bg` | Scrollbar track | `transparent` | `transparent` |
 | `c_scroll_thumb` | Scrollbar thumb | `#27292E` | `#D4D4D8` |
@@ -531,8 +536,8 @@ Semantic grey aliases (`c_gray0` … `c_gray6`) map to the same scale.
 
 | Token | Use | Dark | Light |
 |---|---|---|---|
-| `Paper.default` | Default paper | `#101113` | `#FFFFFF` |
-| `Paper.paper` | Nested paper | `#101113` | `#FAFAFB` |
+| `Paper.default` | Default paper | `#1C1C1B` | `#FAF9F7` |
+| `Paper.paper` | Nested paper | `#1C1C1B` | `#FAF9F7` |
 | `Paper.overlay` | Popover / overlay bg | `#17181B` | `#F2F2F4` |
 | `glass.blur` | Backdrop filter | `blur(16px) saturate(180%)` | `blur(20px) saturate(180%)` |
 | `glass.backgroundDialog` | Dialog glass bg | `rgba(0,0,0,0.2)` | `rgba(255,255,255,0.72)` |

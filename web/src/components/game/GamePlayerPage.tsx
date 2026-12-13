@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import type { GameDocument } from "@nodetool-ai/protocol/game.js";
 
 import { trpc } from "../../trpc/client";
+import { wisaDocumentTitle } from "../../hooks/useWisaDocumentTitle";
 import { Box, Caption, EditorButton, EmptyState, FlexColumn, FlexRow, LoadingSpinner, SPACING, Text } from "../ui_primitives";
 import ErrorBanner from "../support/ErrorBanner";
 import { useGamePlaySession } from "./useGamePlaySession";
@@ -44,7 +45,7 @@ export function GamePlayer({ gameId, name, document, active = true, setsDocument
   useEffect(() => {
     if (!setsDocumentTitle) return;
     const previousTitle = window.document.title;
-    window.document.title = `${name} · NodeTool`;
+    window.document.title = wisaDocumentTitle(name);
     return () => { window.document.title = previousTitle; };
   }, [name, setsDocumentTitle]);
 

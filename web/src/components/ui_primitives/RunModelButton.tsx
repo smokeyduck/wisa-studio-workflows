@@ -30,7 +30,7 @@ const styles = (theme: Theme) =>
       fontSize: theme.fontSizeSmall,
       fontWeight: 600,
       letterSpacing: "0.01em",
-      color: theme.vars.palette.common.black,
+      color: theme.vars.palette.primary.contrastText,
       backgroundColor: theme.vars.palette.primary.main,
       borderRadius: BORDER_RADIUS.sm,
       padding: `${getSpacingPx(SPACING.xs)} ${getSpacingPx(SPACING.lg)}`,
@@ -44,12 +44,12 @@ const styles = (theme: Theme) =>
       },
       "&.Mui-disabled": {
         opacity: 0.55,
-        color: theme.vars.palette.common.black,
+        color: theme.vars.palette.primary.contrastText,
         backgroundColor: theme.vars.palette.primary.main
       },
       "&.running": {
         backgroundColor: theme.vars.palette.primary.dark,
-        color: theme.vars.palette.common.white
+        color: theme.vars.palette.primary.contrastText
       },
       "& .MuiButton-startIcon": {
         margin: 0

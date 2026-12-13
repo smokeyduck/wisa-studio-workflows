@@ -315,9 +315,7 @@ const TutorialsPage: React.FC = () => {
     <div className="page-enter" css={styles(theme)}>
       <PageHeader
         variant="bar"
-        icon={
-          <Logo small width="26px" height="26px" fontSize="1em" borderRadius={BORDER_RADIUS.sm} />
-        }
+        icon={<Logo decorative />}
         title={t("pass3_41.tutorialsPage.title")}
         subtitle={t("pass3_41.tutorialsPage.subtitle")}
         hideSubtitleOnMobile

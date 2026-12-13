@@ -177,7 +177,7 @@ export const RunWorkflowButton = memo(
         }
         return {
           backgroundColor: theme.vars.palette.primary.main,
-          color: theme.vars.palette.grey[0],
+          color: theme.vars.palette.primary.contrastText,
           "&:hover": {
             backgroundColor: theme.vars.palette.primary.dark
           }

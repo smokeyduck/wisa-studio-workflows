@@ -1,4 +1,5 @@
 import type { ColorSystemOptions } from "@mui/material/styles";
+import { WISA_PALETTE } from "./wisaPalette";
 
 declare module "@mui/material/styles" {
   interface PaletteOptions {
@@ -144,9 +145,8 @@ declare module "@mui/material/styles" {
   }
 }
 
-// Light scheme: cool neutral greys, white working surfaces on a soft grey
-// shell, hairline borders instead of heavy fills, and the same brand blue as
-// the dark scheme (tuned darker so text and icons on white pass WCAG AA).
+const wisa = WISA_PALETTE.light;
+
 export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   error: {
     main: "#D92D20",
@@ -202,7 +202,7 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   c_node: "#0D9488",
   c_folder: "#D99A3B",
   c_progress: "#16A34A",
-  c_link: "#2F62C4",
+  c_link: wisa.accent,
   c_link_visited: "#6B4FBB",
   c_scroll_bg: "transparent",
   c_scroll_hover: "#A1A1AA",
@@ -213,7 +213,7 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   c_node_header_bg_group: "#F5F5F6",
   c_bg_loop: "#2F62C40D",
   c_bg_group: "#71717A12",
-  c_editor_bg_color: "#F6F6F8",
+  c_editor_bg_color: wisa.canvas,
   c_editor_grid_color: "#D9D9DF",
   c_editor_axis_color: "#E4E4E7",
   c_selection_rect: "rgba(47, 98, 196, 0.08)",
@@ -233,8 +233,8 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   c_provider_api: "#2F62C4",
   c_provider_local: "#047857",
   c_provider_hf: "#7C3AED",
-  c_app_header: "#FFFFFF",
-  c_tabs_header: "#F5F5F6",
+  c_app_header: wisa.pane,
+  c_tabs_header: wisa.pane,
   c_gray0: "#FFFFFF",
   c_gray1: "#F5F5F6",
   c_gray2: "#E4E4E7",
@@ -242,8 +242,8 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   c_gray4: "#A1A1AA",
   c_gray5: "#71717A",
   c_gray6: "#52525B",
-  c_hl1: "#2F62C4",
-  c_hl2: "#244E9E",
+  c_hl1: wisa.accent,
+  c_hl2: wisa.accentHover,
 
   // Provider badge colors (light) - single token per provider type
   providerApi: "#2F62C4",
@@ -251,10 +251,10 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   providerHf: "#7C3AED",
 
   primary: {
-    main: "#2F62C4",
-    light: "#4F7FD8",
-    dark: "#244E9E",
-    contrastText: "#FFFFFF"
+    main: wisa.accent,
+    light: wisa.accentHover,
+    dark: wisa.accentHover,
+    contrastText: wisa.pane
   },
   secondary: {
     main: "#B13BCF",
@@ -263,12 +263,12 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
     contrastText: "#FFFFFF"
   },
   background: {
-    default: "#F5F5F6",
-    paper: "#FFFFFF"
+    default: wisa.canvas,
+    paper: wisa.pane
   },
   text: {
-    primary: "#18181B",
-    secondary: "#5B5B66",
+    primary: wisa.text,
+    secondary: wisa.mutedText,
     disabled: "#A1A1AA"
   },
   action: {
@@ -285,21 +285,21 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
 
     disabledBackground: "rgba(24, 24, 27, 0.08)",
 
-    focus: "rgba(47, 98, 196, 0.32)",
+    focus: "rgba(134, 105, 62, 0.32)",
     focusOpacity: 0.32,
 
     activatedOpacity: 0.12
   },
   Paper: {
-    default: "#FFFFFF",
-    paper: "#FAFAFB",
+    default: wisa.pane,
+    paper: wisa.pane,
     overlay: "#F2F2F4"
   },
   divider: "#E4E4E7",
   // MUI derives these from fixed grey indices that assume a light-to-dark
   // scale. The NodeTool grey scale runs dark-to-light in this scheme, so the
   // defaults would draw near-black chip outlines and switch tracks.
-  AppBar: { defaultBg: "#FFFFFF" },
+  AppBar: { defaultBg: wisa.pane },
   Avatar: { defaultBg: "#CDCDD3" },
   Button: { inheritContainedBg: "#EEEEF0", inheritContainedHoverBg: "#E4E4E7" },
   Chip: {

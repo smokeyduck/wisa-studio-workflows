@@ -1,11 +1,11 @@
 import type { ColorSystemOptions, PaletteOptions } from "@mui/material/styles";
 import { paletteDark } from "./paletteDark";
 import { paletteLight } from "./paletteLight";
+import { WISA_PALETTE } from "./wisaPalette";
 
 /**
  * Soft contrast variants of the dark and light palettes (Settings >
- * Appearance > Contrast). Only surface and text tokens change; accents,
- * status colors and scrims are the shipped values.
+ * Appearance > Contrast). Status colors and scrims keep their standard values.
  *
  * Dark: the canvas sits at #1C1E22 instead of near-black, panels and cards
  * are a step lighter than the canvas so their edges stay visible, and body
@@ -73,6 +73,14 @@ export const paletteDarkSoft: PaletteOptions = {
 
 export const paletteLightSoft: NonNullable<ColorSystemOptions["palette"]> = {
   ...paletteLight,
+  // Standard bronze reads at 4.25:1 on this canvas. Use deeper bronze for
+  // accent text and keep a distinct fill on hover.
+  primary: {
+    ...paletteLight.primary,
+    main: WISA_PALETTE.light.accentHover,
+    dark: WISA_PALETTE.light.text
+  },
+  c_link: WISA_PALETTE.light.accentHover,
   grey: {
     ...paletteLight.grey,
     700: "#D9DADF",

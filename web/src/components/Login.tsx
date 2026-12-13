@@ -6,6 +6,7 @@ import { memo, useCallback, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import useAuth from "../stores/useAuth";
 import GoogleAuthButton from "./buttons/GoogleAuthButton";
+import Logo from "./Logo";
 import { getRuntimeConfig, isSsoMode } from "../lib/runtimeConfig";
 import {
   Text,
@@ -24,7 +25,6 @@ import {
 
 const STUDIO_URL = "https://nodetool.ai/studio";
 const CONTENT_WIDTH = "380px";
-const LOGO_SIZE = "64px";
 
 const styles = (theme: Theme) =>
   css({
@@ -33,11 +33,6 @@ const styles = (theme: Theme) =>
     ".login-card": {
       width: "100%",
       maxWidth: CONTENT_WIDTH
-    },
-    ".logo": {
-      display: "block",
-      width: LOGO_SIZE,
-      height: LOGO_SIZE
     },
     ".alpha-badge": {
       color: theme.vars.palette.warning.main,
@@ -108,7 +103,7 @@ function SsoLogin() {
     >
       <Card className="login-card" variant="outlined" padding="spacious">
         <FlexColumn align="center" gap={SPACING.xl}>
-          <img className="logo" src="/logo192.png" alt="NodeTool" />
+          <Logo size="large" />
           <Text component="h1" size="big" className="headline">
             {t("screen_remaining.login.ssoTitle")}
           </Text>
@@ -160,7 +155,7 @@ function Login() {
     >
       <Card className="login-card" variant="outlined" padding="spacious">
         <FlexColumn align="center" gap={SPACING.xl}>
-          <img className="logo" src="/logo192.png" alt="NodeTool" />
+          <Logo size="large" />
           <FlexColumn align="center" gap={SPACING.md}>
             <Caption className="alpha-badge" size="smaller" color="warning">
               {t("screen_remaining.login.cloudAlpha")}

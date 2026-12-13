@@ -10,6 +10,7 @@ import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import DataObjectIcon from "@mui/icons-material/DataObject";
 import TableChartIcon from "@mui/icons-material/TableChart";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
+import CheckIcon from "@mui/icons-material/Check";
 import { Asset } from "../../stores/ApiTypes";
 import {
   DeleteButton,
@@ -21,6 +22,7 @@ import {
   SHADOW,
   SPACING,
   getSpacingPx,
+  ICON_SIZE,
   Z_INDEX,
   focusRing,
   reducedMotion,
@@ -81,20 +83,17 @@ const styles = (theme: Theme) =>
       ...reducedMotion({ transition: MOTION.none })
     },
     "&.selected .asset": selectedTileStyles(theme),
-    "&.selected::before": {
-      content: '""',
+    ".asset-selection-check": {
       position: "absolute",
-      top: "0.6em",
-      right: "0.6em",
-      width: "1.4em",
-      height: "1.4em",
+      top: getSpacingPx(SPACING.md),
+      right: getSpacingPx(SPACING.md),
+      width: ICON_SIZE.md,
+      height: ICON_SIZE.md,
+      padding: getSpacingPx(SPACING.micro),
       borderRadius: BORDER_RADIUS.circle,
       backgroundColor: theme.vars.palette.primary.main,
-      backgroundImage:
-        "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M9 16.17 4.83 12l-1.41 1.41L9 19 21 7l-1.41-1.41z'/></svg>\")",
-      backgroundSize: "70% 70%",
-      backgroundPosition: "center",
-      backgroundRepeat: "no-repeat",
+      color: theme.vars.palette.primary.contrastText,
+      pointerEvents: "none",
       zIndex: Z_INDEX.raised,
       boxShadow: SHADOW(theme).sm
     },
@@ -521,6 +520,7 @@ const AssetItem: React.FC<AssetItemProps> = (props) => {
       aria-label={asset.name}
       onKeyDown={handleItemKeyDown}
     >
+      {isSelected && <CheckIcon className="asset-selection-check" />}
       {showDeleteButton && (
         <div className="asset-delete-overlay" css={deleteButtonOverlayStyle}>
           <DeleteButton

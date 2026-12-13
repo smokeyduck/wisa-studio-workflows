@@ -260,7 +260,7 @@ export const CircularActionButton = memo(
       const iconColor = color
         ? getThemeColor(theme, color)
         : backgroundColor === "primary"
-          ? theme.vars.palette.common.black
+          ? theme.vars.palette.primary.contrastText
           : theme.vars.palette.grey[0];
 
       const buttonStyles: SxProps<Theme> = {

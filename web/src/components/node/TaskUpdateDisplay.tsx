@@ -51,7 +51,7 @@ const styles = (theme: Theme) =>
       textTransform: "uppercase",
       letterSpacing: "0.3px",
       backgroundColor: theme.vars.palette.primary.dark,
-      color: theme.vars.palette.primary.light,
+      color: theme.vars.palette.primary.contrastText,
       border: `1px solid ${theme.vars.palette.primary.main}`
     },
 
