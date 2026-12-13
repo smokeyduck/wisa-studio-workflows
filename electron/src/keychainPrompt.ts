@@ -1,6 +1,7 @@
 import { dialog } from "electron";
 import { logMessage } from "./logger";
 import { readSettingsAsync, updateSetting } from "./settings";
+import { formatDesktopText as t } from "./desktopLocale";
 
 /**
  * Settings key recording whether the user has seen the one-time
@@ -87,12 +88,12 @@ export async function showKeychainExplanationIfNeeded(
   try {
     await dialog.showMessageBox({
       type: "info",
-      title,
-      message: opts.force
+      title: t(title),
+      message: t(opts.force
         ? "NodeTool could not access your system keychain"
-        : "NodeTool needs access to your system keychain",
-      detail,
-      buttons: ["Continue"],
+        : "NodeTool needs access to your system keychain"),
+      detail: t(detail),
+      buttons: [t("Continue")],
       defaultId: 0,
     });
   } catch (error) {

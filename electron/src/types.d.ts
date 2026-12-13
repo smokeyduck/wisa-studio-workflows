@@ -1,3 +1,4 @@
+import type { DesktopLanguageRequest, DesktopLanguageState, LocalePreference } from "@nodetool-ai/protocol/interface-locale";
 import type {
   NodePackActionResult,
   NodePackInstallStatus
@@ -216,6 +217,9 @@ declare global {
 
       // Settings
       settings: {
+        getLocale: (request: DesktopLanguageRequest) => Promise<DesktopLanguageState | null>;
+        setLocale: (locale: LocalePreference) => Promise<boolean>;
+        onLogViewerLocale: (callback: (locale: "vi" | "en") => void) => () => void;
         getCloseBehavior: () => Promise<WindowCloseAction>;
         setCloseBehavior: (action: WindowCloseAction) => Promise<void>;
         getSystemInfo: () => Promise<SystemInfo>;
@@ -518,6 +522,9 @@ export enum IpcChannels {
   SHELL_OPEN_EXTERNAL = "shell-open-external",
   SHELL_BEEP = "shell-beep",
   // Settings channels
+  SETTINGS_GET_LOCALE = "settings-get-locale",
+  LOG_VIEWER_LOCALE = "log-viewer-locale",
+  SETTINGS_SET_LOCALE = "settings-set-locale",
   SETTINGS_GET_CLOSE_BEHAVIOR = "settings-get-close-behavior",
   SETTINGS_SET_CLOSE_BEHAVIOR = "settings-set-close-behavior",
   SETTINGS_GET_AUTO_UPDATES = "settings-get-auto-updates",
@@ -970,6 +977,8 @@ export interface IpcRequest {
   };
   [IpcChannels.SHELL_BEEP]: void;
   // Settings
+  [IpcChannels.SETTINGS_GET_LOCALE]: DesktopLanguageRequest;
+  [IpcChannels.SETTINGS_SET_LOCALE]: LocalePreference;
   [IpcChannels.SETTINGS_GET_CLOSE_BEHAVIOR]: void;
   [IpcChannels.SETTINGS_SET_CLOSE_BEHAVIOR]: WindowCloseAction;
   [IpcChannels.SETTINGS_GET_AUTO_UPDATES]: void;
@@ -1090,6 +1099,8 @@ export interface IpcResponse {
   [IpcChannels.SHELL_OPEN_EXTERNAL]: void;
   [IpcChannels.SHELL_BEEP]: void;
   // Settings
+  [IpcChannels.SETTINGS_GET_LOCALE]: DesktopLanguageState | null;
+  [IpcChannels.SETTINGS_SET_LOCALE]: boolean;
   [IpcChannels.SETTINGS_GET_CLOSE_BEHAVIOR]: WindowCloseAction;
   [IpcChannels.SETTINGS_SET_CLOSE_BEHAVIOR]: void;
   [IpcChannels.SETTINGS_GET_AUTO_UPDATES]: boolean;
@@ -1146,6 +1157,7 @@ export interface IpcResponse {
 export interface IpcEvents {
   [IpcChannels.BOOT_MESSAGE]: string;
   [IpcChannels.SERVER_LOG]: string;
+  [IpcChannels.LOG_VIEWER_LOCALE]: "vi" | "en";
   [IpcChannels.SERVER_STARTED]: void;
   [IpcChannels.SERVER_ERROR]: { message: string };
   [IpcChannels.UPDATE_PROGRESS]: UpdateProgressData;

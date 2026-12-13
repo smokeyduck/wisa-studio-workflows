@@ -5,6 +5,8 @@ import * as config from "../config";
 const isString = (value: unknown): value is string =>
   typeof value === "string";
 
+// The filesystem fixtures and npm lockfile paths are POSIX on every host.
+jest.mock("path", () => jest.requireActual<typeof import("path")>("path").posix);
 jest.mock("child_process", () => ({
   spawn: jest.fn(),
   spawnSync: jest.fn()

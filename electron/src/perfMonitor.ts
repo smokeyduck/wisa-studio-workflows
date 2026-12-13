@@ -11,6 +11,8 @@
 
 import { app, BrowserWindow, webContents } from "electron";
 import { hardenWebContents } from "./windowSecurity";
+import { getDesktopDisplayLocale } from "./desktopLocale";
+import { translateDesktopMessage as t } from "./desktopMessages";
 
 interface MetricRow {
   label: string;
@@ -21,11 +23,12 @@ interface MetricRow {
 
 let perfWindow: BrowserWindow | null = null;
 
-const PAGE_HTML = `<!doctype html>
-<html>
+function pageHtml(locale: string): string {
+  return `<!doctype html>
+<html lang="${locale}">
 <head>
 <meta charset="utf-8" />
-<title>Performance Monitor</title>
+<title>${t(locale, "Performance Monitor")}</title>
 <style>
   body { margin: 0; background: #111; color: #ddd; font: 13px/1.5 -apple-system, system-ui, sans-serif; }
   table { width: 100%; border-collapse: collapse; }
@@ -40,9 +43,9 @@ const PAGE_HTML = `<!doctype html>
 <body>
 <table>
   <thead>
-    <tr><th>Process</th><th class="num">PID</th><th class="num">CPU %</th><th class="num">Memory</th></tr>
+    <tr><th>${t(locale, "Process")}</th><th class="num">PID</th><th class="num">CPU %</th><th class="num">${t(locale, "Memory")}</th></tr>
   </thead>
-  <tbody id="rows"><tr><td colspan="4" style="padding:16px;color:#777">Collecting…</td></tr></tbody>
+  <tbody id="rows"><tr><td colspan="4" style="padding:16px;color:#777">${t(locale, "Collecting…")}</td></tr></tbody>
 </table>
 <script>
   window.__updateMetrics = function (rows) {
@@ -60,15 +63,16 @@ const PAGE_HTML = `<!doctype html>
 </script>
 </body>
 </html>`;
+}
 
 /** One row per OS process, labeled and sorted by CPU (descending). */
-function collectMetrics(): MetricRow[] {
+function collectMetrics(locale: string): MetricRow[] {
   // Label renderer pids with what they're showing.
   const rendererLabels = new Map<number, string>();
   for (const wc of webContents.getAllWebContents()) {
     try {
       const pid = wc.getOSProcessId();
-      const title = wc.getTitle() || wc.getURL() || "renderer";
+      const title = wc.getTitle() || wc.getURL() || t(locale, "renderer");
       const existing = rendererLabels.get(pid);
       rendererLabels.set(pid, existing ? `${existing}, ${title}` : title);
     } catch {
@@ -81,9 +85,9 @@ function collectMetrics(): MetricRow[] {
     .map((m) => {
       let label: string = m.type;
       if (m.type === "Browser") {
-        label = "Main process";
+        label = t(locale, "Main process");
       } else if (m.type === "Tab") {
-        label = rendererLabels.get(m.pid) ?? "Renderer";
+        label = rendererLabels.get(m.pid) ?? t(locale, "Renderer");
       } else if (m.name) {
         label = `${m.type}: ${m.name}`;
       } else if (m.serviceName) {
@@ -106,10 +110,11 @@ export function openPerformanceMonitorWindow(): void {
     return;
   }
 
+  const locale = getDesktopDisplayLocale();
   const window = new BrowserWindow({
     width: 700,
     height: 420,
-    title: "Performance Monitor",
+    title: t(locale, "Performance Monitor"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -120,12 +125,12 @@ export function openPerformanceMonitorWindow(): void {
   window.setBackgroundColor("#111111");
   hardenWebContents(window.webContents);
   void window.loadURL(
-    `data:text/html;charset=utf-8,${encodeURIComponent(PAGE_HTML)}`
+    `data:text/html;charset=utf-8,${encodeURIComponent(pageHtml(locale))}`
   );
 
   const push = (): void => {
     if (window.isDestroyed()) return;
-    const rows = collectMetrics();
+    const rows = collectMetrics(locale);
     window.webContents
       .executeJavaScript(
         `window.__updateMetrics?.(${JSON.stringify(rows)})`,

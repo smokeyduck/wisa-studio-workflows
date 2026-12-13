@@ -3,6 +3,8 @@
 jest.mock('../types.d', () => ({
   IpcChannels: {
     GET_SERVER_STATE: 'get-server-state',
+    SETTINGS_GET_LOCALE: 'settings-get-locale',
+    SETTINGS_SET_LOCALE: 'settings-set-locale',
     OPEN_LOG_FILE: 'open-log-file',
     WINDOW_CLOSE: 'window-close',
     WINDOW_MINIMIZE: 'window-minimize',
@@ -57,10 +59,20 @@ jest.mock('../shortcuts', () => ({
 
 jest.mock('../tray', () => ({
   updateTrayMenu: jest.fn(),
+  emitServerStateChanged: jest.fn(),
+}));
+
+jest.mock('../menu', () => ({ buildMenu: jest.fn() }));
+jest.mock('../desktopLocale', () => ({
+  ...jest.requireActual('../desktopLocale'),
+  getDesktopDisplayLocale: jest.fn(),
+  readDesktopLanguageState: jest.fn(),
+  setDesktopLocale: jest.fn(),
 }));
 
 jest.mock('../window', () => ({
   openSettingsInMainWindow: jest.fn(),
+  refreshLogViewerLocale: jest.fn(),
 }));
 
 jest.mock('../packageManager', () => ({
@@ -116,6 +128,10 @@ import path from 'path';
 import { ipcMain, BrowserWindow, clipboard, shell, dialog } from 'electron';
 import { getServerState, openLogFile, showItemInFolder, initializeBackendServer, restartServer } from '../server';
 import { logMessage } from '../logger';
+import { readDesktopLanguageState, setDesktopLocale } from '../desktopLocale';
+import { setMainWindow } from '../state';
+import { buildMenu } from '../menu';
+import { emitServerStateChanged } from '../tray';
 import { registerWorkflowShortcut, unregisterWorkflowShortcut, setupWorkflowShortcuts } from '../shortcuts';
 import {
   fetchAvailablePackages,
@@ -257,6 +273,45 @@ describe('IPC utilities', () => {
 });
 
 describe('initializeIpcHandlers', () => {
+  it('limits locale changes and migration to the trusted primary renderer', async () => {
+    initializeIpcHandlers();
+    const read = invokeHandlerFor('settings-get-locale');
+    const write = invokeHandlerFor('settings-set-locale');
+    const mainFrame = { url: 'http://127.0.0.1:7777/workspace' };
+    const sender = { mainFrame };
+    const unrelatedSender = { mainFrame };
+    const request = { browserLocale: 'vi', legacyPreference: 'auto' };
+    const state = { preference: null, systemLocale: 'vi' } as const;
+    jest.mocked(readDesktopLanguageState).mockReturnValue(state);
+    setMainWindow({ webContents: sender } as unknown as BrowserWindow);
+    try {
+      for (const event of [
+        { sender, senderFrame: null },
+        { sender, senderFrame: { ...mainFrame } },
+        { sender: unrelatedSender, senderFrame: mainFrame },
+      ]) {
+        await expect(read(event, request)).resolves.toBeNull();
+        await expect(write(event, 'vi')).resolves.toBe(false);
+      }
+      const primary = { sender, senderFrame: mainFrame };
+      mainFrame.url = 'https://example.com/workspace';
+      await expect(read(primary, request)).resolves.toBeNull();
+      await expect(write(primary, 'en')).resolves.toBe(false);
+      mainFrame.url = 'http://127.0.0.1:7777/workspace';
+      await expect(read(primary, { ...request, legacyPreference: {} })).resolves.toBeNull();
+      expect(readDesktopLanguageState).not.toHaveBeenCalled();
+      expect(setDesktopLocale).not.toHaveBeenCalled();
+      await expect(read(primary, request)).resolves.toEqual(state);
+      expect(readDesktopLanguageState).toHaveBeenCalledWith('vi', 'auto');
+      await expect(write(primary, 'vi')).resolves.toBe(true);
+      expect(setDesktopLocale).toHaveBeenCalledWith('vi');
+      expect(buildMenu).toHaveBeenCalledTimes(1);
+      expect(emitServerStateChanged).toHaveBeenCalledTimes(1);
+    } finally {
+      setMainWindow(null);
+    }
+  });
+
   it('registers handlers and triggers clipboard functions', async () => {
     clipboardMock.readText.mockReturnValue('clipboard');
     // The handler returns whatever getServerState gave it, verbatim.

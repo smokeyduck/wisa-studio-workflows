@@ -1,4 +1,5 @@
 import React from 'react';
+import { bootText } from "../desktopMessages";
 
 interface UpdateNotificationProps {
   version: string;
@@ -38,8 +39,8 @@ const UpdateNotification: React.FC<UpdateNotificationProps> = ({
     >
       <p style={{ margin: 0, color: 'white', marginBottom: '10px' }}>
         {downloaded
-          ? `Version ${version} has been downloaded and will be installed on restart.`
-          : `Version ${version} is available. Downloading in the background...`}
+          ? bootText("Version {version} has been downloaded and will be installed on restart.", { version })
+          : bootText("Version {version} is available. Downloading in the background...", { version })}
       </p>
       <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
         {!downloaded && (
@@ -53,7 +54,7 @@ const UpdateNotification: React.FC<UpdateNotificationProps> = ({
               display: 'inline-block',
             }}
           >
-            View Release Notes
+            {bootText("View Release Notes")}
           </a>
         )}
         {downloaded && (
@@ -72,10 +73,11 @@ const UpdateNotification: React.FC<UpdateNotificationProps> = ({
             onMouseEnter={(e) => (e.currentTarget.style.background = '#3a8eef')}
             onMouseLeave={(e) => (e.currentTarget.style.background = '#4a9eff')}
           >
-            Restart to Update
+            {bootText("Restart to Update")}
           </button>
         )}
         <button
+          aria-label={bootText("Dismiss update notice")}
           onClick={onClose}
           style={{
             background: 'transparent',

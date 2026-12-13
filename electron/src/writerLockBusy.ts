@@ -7,6 +7,8 @@
 import { dialog } from "electron";
 import path from "path";
 import type { WriterLockBusySignal } from "@nodetool-ai/config/writer-lock-signal";
+import { getDesktopDisplayLocale } from "./desktopLocale";
+import { translateDesktopMessage } from "./desktopMessages";
 
 export interface WriterLockBusyNotice {
   readonly title: string;
@@ -17,58 +19,62 @@ export interface WriterLockBusyNotice {
 }
 
 /** The holder's text, by the `appName` it writes in the lock record. */
-function holderText(appName: string | undefined, pid: number | undefined): { message: string; action: string } {
+function holderText(locale: string, appName: string | undefined, pid: number | undefined): { message: string; action: string } {
+  const t = (english: string, values?: Readonly<Record<string, string | number>>): string =>
+    translateDesktopMessage(locale, english, values);
   switch (appName) {
     case "nodetool-daemon":
       // The daemon serves every native app and leaves 30 seconds after its last client.
       return {
-        message: "Another NodeTool app, such as NodeTool Timeline, has this data folder open.",
-        action: "Quit the other NodeTool apps, wait about 30 seconds, then try again.",
+        message: t("Another NodeTool app, such as NodeTool Timeline, has this data folder open."),
+        action: t("Quit the other NodeTool apps, wait about 30 seconds, then try again."),
       };
     case "nodetool-timeline":
       return {
-        message: "NodeTool Timeline has this data folder open.",
-        action: "Quit NodeTool Timeline, then try again.",
+        message: t("NodeTool Timeline has this data folder open."),
+        action: t("Quit NodeTool Timeline, then try again."),
       };
     case "nodetool-server":
       return {
-        message: "Another NodeTool server has this data folder open.",
+        message: t("Another NodeTool server has this data folder open."),
         action: pid
-          ? `Stop the server with process ID ${pid}, then try again.`
-          : "Stop the other NodeTool server, then try again.",
+          ? t("Stop the server with process ID {pid}, then try again.", { pid })
+          : t("Stop the other NodeTool server, then try again."),
       };
     case "nodetool-cli":
       return {
-        message: "A NodeTool command has this data folder open.",
-        action: "Wait for the command to finish, or stop it, then try again.",
+        message: t("A NodeTool command has this data folder open."),
+        action: t("Wait for the command to finish, or stop it, then try again."),
       };
     case undefined:
       return {
-        message: "Another app has this data folder open.",
-        action: pid ? `Quit the app with process ID ${pid}, then try again.` : "Quit the other app, then try again.",
+        message: t("Another app has this data folder open."),
+        action: pid ? t("Quit the app with process ID {pid}, then try again.", { pid }) : t("Quit the other app, then try again."),
       };
     default:
       return {
-        message: `${appName} has this data folder open.`,
-        action: pid ? `Quit ${appName} (process ID ${pid}), then try again.` : `Quit ${appName}, then try again.`,
+        message: t("{appName} has this data folder open.", { appName }),
+        action: pid ? t("Quit {appName} (process ID {pid}), then try again.", { appName, pid }) : t("Quit {appName}, then try again.", { appName }),
       };
   }
 }
 
-export function describeWriterLockBusy(signal: WriterLockBusySignal): WriterLockBusyNotice {
+export function describeWriterLockBusy(signal: WriterLockBusySignal, locale = "en"): WriterLockBusyNotice {
   return {
-    title: "Data Folder in Use",
-    ...holderText(signal.holder?.appName, signal.holder?.pid),
+    title: translateDesktopMessage(locale, "Data Folder in Use"),
+    ...holderText(locale, signal.holder?.appName, signal.holder?.pid),
     folder: path.dirname(signal.lockPath),
   };
 }
 
-export async function showWriterLockBusyDialog(notice: WriterLockBusyNotice): Promise<void> {
+export async function showWriterLockBusyDialog(signal: WriterLockBusySignal): Promise<void> {
+  const locale = getDesktopDisplayLocale();
+  const notice = describeWriterLockBusy(signal, locale);
   await dialog.showMessageBox({
     type: "warning",
     title: notice.title,
     message: notice.message,
-    detail: `${notice.action}\n\nData folder: ${notice.folder}`,
-    buttons: ["OK"],
+    detail: `${notice.action}\n\n${translateDesktopMessage(locale, "Data folder: {folder}", { folder: notice.folder })}`,
+    buttons: [translateDesktopMessage(locale, "OK")],
   });
 }

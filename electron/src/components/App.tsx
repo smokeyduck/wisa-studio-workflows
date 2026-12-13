@@ -4,6 +4,7 @@ import LogContainer from "./LogContainer";
 import UpdateNotification from "./UpdateNotification";
 import "./index.css";
 import PackageUpdatesNotification from "./PackageUpdatesNotification";
+import { bootText } from "../desktopMessages";
 import type {
   PackageUpdateInfo,
   ServerState,
@@ -214,7 +215,7 @@ const App: React.FC = () => {
     setShowBootMessage(true);
     setShowLogs(true);
     void window.api.server.restart().catch((error: unknown) => {
-      const message = error instanceof Error ? error.message : "Failed to restart backend server.";
+      const message = error instanceof Error ? error.message : bootText("Failed to restart backend server.");
       setServerStatus("error");
       setServerError(message);
       setBootMessage(message);

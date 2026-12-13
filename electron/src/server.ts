@@ -49,6 +49,7 @@ import { Watchdog } from "./watchdog";
 import { runExclusive } from "./exclusive";
 import { probeHttpOk, waitForHttpOk } from "./httpProbe";
 import { describeWriterLockBusy, showWriterLockBusyDialog } from "./writerLockBusy";
+import { formatDesktopText } from "./desktopLocale";
 import { applyElectronDaemonEnv } from "./daemon";
 import {
   ensureActiveVaultDirs,
@@ -216,10 +217,10 @@ async function findExistingServerPid(): Promise<number | null> {
 async function promptUserAboutExistingServer(pid: number): Promise<boolean> {
   const result = await dialog.showMessageBox({
     type: "question",
-    title: "NodeTool Server Already Running",
-    message: "A NodeTool server is already running.",
-    detail: `An existing NodeTool server process (PID ${pid}) was detected. Would you like to stop it and start a new server, or connect to the existing server?`,
-    buttons: ["Stop and Start New", "Use Existing Server"],
+    title: formatDesktopText("NodeTool Server Already Running"),
+    message: formatDesktopText("A NodeTool server is already running."),
+    detail: formatDesktopText("An existing NodeTool server process (PID {pid}) was detected. Would you like to stop it and start a new server, or connect to the existing server?", { pid }),
+    buttons: [formatDesktopText("Stop and Start New"), formatDesktopText("Use Existing Server")],
     defaultId: 0,
     cancelId: 1,
   });
@@ -236,10 +237,10 @@ async function promptUserAboutExistingServer(pid: number): Promise<boolean> {
 async function promptUserAboutUnknownServer(pid: number, port: number): Promise<boolean> {
   const result = await dialog.showMessageBox({
     type: "warning",
-    title: "Port In Use",
-    message: `Port ${port} is used by another server.`,
-    detail: `Process ${pid} answers on port ${port} but was not started by this copy of NodeTool, so NodeTool will not connect to it. NodeTool can start its own server on another port, or try to stop that process first.`,
-    buttons: ["Start on Another Port", "Stop It and Start New"],
+    title: formatDesktopText("Port In Use"),
+    message: formatDesktopText("Port {port} is used by another server.", { port }),
+    detail: formatDesktopText("Process {pid} answers on port {port} but was not started by this copy of NodeTool, so NodeTool will not connect to it. NodeTool can start its own server on another port, or try to stop that process first.", { pid, port }),
+    buttons: [formatDesktopText("Start on Another Port"), formatDesktopText("Stop It and Start New")],
     defaultId: 0,
     cancelId: 0,
   });
@@ -342,7 +343,10 @@ async function startServer(): Promise<void> {
     const message = `Node.js backend not found at ${backendEntryPoint}. Run 'npm run build:packages' first.`;
     logMessage(message, "error");
     if (!process.env.CI) {
-      dialog.showErrorBox("Backend Not Found", message);
+      dialog.showErrorBox(
+        formatDesktopText("Backend Not Found"),
+        formatDesktopText("Node.js backend not found at {entry}. Run 'npm run build:packages' first.", { entry: backendEntryPoint })
+      );
     }
     throw new Error(message);
   }
@@ -360,7 +364,7 @@ async function startServer(): Promise<void> {
       `app again, or point Vite elsewhere with PROXY_API_TARGET.`;
     logMessage(message, "error");
     if (!process.env.CI) {
-      dialog.showErrorBox("Port In Use", message);
+      dialog.showErrorBox(formatDesktopText("Port In Use"), message);
     }
     throw new Error(message);
   }
@@ -603,13 +607,14 @@ function handleServerOutput(data: Buffer): void {
     const message =
       "The server cannot start because the port is already in use. Please close any applications using the port and try again.";
     logMessage("Port is blocked, server startup failed", "error");
-    serverState.error = message;
+    const displayMessage = formatDesktopText(message);
+    serverState.error = displayMessage;
     serverState.status = "error";
     serverState.isStarted = false;
     if (!process.env.CI) {
-      dialog.showErrorBox("Server Error", message);
+      dialog.showErrorBox(formatDesktopText("Server Error"), displayMessage);
     }
-    emitServerError(message);
+    emitServerError(displayMessage);
   }
 
   if (output.includes("Application startup complete.")) {
@@ -852,7 +857,7 @@ async function initializeBackendServerNow(): Promise<void> {
       serverState.error = summary;
       emitServerError(summary);
       if (!process.env.CI) {
-        await showWriterLockBusyDialog(notice);
+        await showWriterLockBusyDialog(backendWriterLockBusy);
       }
       // A caller that shows the error, such as the splash's Retry, names the holder too.
       throw new Error(summary, { cause: error });
@@ -866,16 +871,17 @@ async function initializeBackendServerNow(): Promise<void> {
 }
 
 /**
- * Waits for the server to become available by polling the health endpoint
- * @param timeout - Maximum time to wait in milliseconds (default: 30000)
+ * Waits for database health before challenging the server. The liveness
+ * route can return 200 while SQLite is still opening or running migrations.
+ * @param timeout - Maximum time to wait in milliseconds (default: 60000)
  * @throws Error if server doesn't become available within timeout period
  */
 async function waitForServer(timeout: number = 60000): Promise<void> {
   if (shutdownRequested) {
     return;
   }
-  const readyUrl = getServerUrl("/ready");
-  await waitForHttpOk(readyUrl, {
+  const healthUrl = getServerUrl("/health");
+  await waitForHttpOk(healthUrl, {
     timeoutMs: timeout,
     requestTimeoutMs: 3000,
     pollIntervalMs: 250,
@@ -884,7 +890,7 @@ async function waitForServer(timeout: number = 60000): Promise<void> {
   if (shutdownRequested) {
     return;
   }
-  logMessage(`Server endpoint is available at ${readyUrl}`);
+  logMessage(`Server endpoint is healthy at ${healthUrl}`);
   const port = serverState.serverPort ?? 7777;
   if (!(await serverProvesItself(port))) {
     throw new Error(

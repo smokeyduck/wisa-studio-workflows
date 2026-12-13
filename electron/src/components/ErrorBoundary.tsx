@@ -1,4 +1,5 @@
 import React, { Component, ReactNode } from 'react';
+import { bootText } from "../desktopMessages";
 
 interface Props {
   children: ReactNode;
@@ -38,7 +39,7 @@ class ErrorBoundary extends Component<Props, State> {
 
       return (
         <div className="error-boundary-fallback">
-          <h2>Something went wrong</h2>
+          <h2>{bootText("Something went wrong")}</h2>
           <details style={{ whiteSpace: 'pre-wrap' }}>
             {this.state.error?.toString()}
           </details>

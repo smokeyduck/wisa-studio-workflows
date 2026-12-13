@@ -21,6 +21,7 @@ export default {
     '^@nodetool-ai/protocol/missing-runtime-package$': '<rootDir>/../packages/protocol/src/missing-runtime-package.ts',
     '^@nodetool-ai/protocol/runtime-npm-packages$': '<rootDir>/../packages/protocol/src/runtime-npm-packages.ts',
     '^@nodetool-ai/protocol/python-packs$': '<rootDir>/../packages/protocol/src/python-packs.ts',
+    '^@nodetool-ai/protocol/interface-locale$': '<rootDir>/../packages/protocol/src/interface-locale.ts',
     '^@nodetool-ai/protocol/sandbox-package$': '<rootDir>/../packages/protocol/src/sandbox-package.ts',
     '^@nodetool-ai/node-sdk/sandbox-pack-discovery$': '<rootDir>/../packages/node-sdk/src/sandbox-pack-discovery.ts',
     '^@nodetool-ai/websocket/trpc$': '<rootDir>/src/__mocks__/websocket-trpc.ts',

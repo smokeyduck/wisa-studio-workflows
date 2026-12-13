@@ -32,6 +32,7 @@ import type {
 } from "./types";
 import { isString } from "./typePredicates";
 import { runExclusive } from "./exclusive";
+import { formatDesktopText as t } from "./desktopLocale";
 
 /** The directory `npm install` runs in (parent of `node_modules`). */
 export function getNodePackInstallRoot(): string {
@@ -158,20 +159,20 @@ export async function installNodePack(
     if (record.mode === "unknown") {
       return {
         success: false,
-        message: `Installed ${spec} with lifecycle scripts disabled, but its manifest is not a supported NodeTool pack.`,
+        message: t("Installed {spec} with lifecycle scripts disabled, but its manifest is not a supported NodeTool pack.", { spec }),
         installation
       };
     }
     if (!record.active) {
       return {
         success: false,
-        message: `Installed ${spec} with lifecycle scripts disabled. It stays inactive until you approve trust, which verifies the recorded artifact integrity and then runs the pack's lifecycle scripts.`,
+        message: t("Installed {spec} with lifecycle scripts disabled. It stays inactive until you approve trust, which verifies the recorded artifact integrity and then runs the pack's lifecycle scripts.", { spec }),
         installation
       };
     }
     return {
       success: true,
-      message: `Installed ${spec} with lifecycle scripts disabled. Its sandbox modules are cataloged after the server restarts.`,
+      message: t("Installed {spec} with lifecycle scripts disabled. Its sandbox modules are cataloged after the server restarts.", { spec }),
       installation
     };
   } catch (error) {
@@ -207,19 +208,19 @@ async function approveNodePack(name: string): Promise<NodePackActionResult> {
   const ledger = await readLedger();
   const recorded = ledger.packs[name];
   if (recorded === undefined) {
-    return { success: false, message: `${name} was not installed by NodeTool, so there is no recorded artifact to verify.` };
+    return { success: false, message: t("{name} was not installed by NodeTool, so there is no recorded artifact to verify.", { name }) };
   }
   if (recorded.mode === "unknown") {
     return {
       success: false,
-      message: `${name} does not declare a supported NodeTool manifest. Trust cannot be granted to an unknown pack.`,
+      message: t("{name} does not declare a supported NodeTool manifest. Trust cannot be granted to an unknown pack.", { name }),
       installation: nodePackInstallStatus(recorded)
     };
   }
   if (recorded.mode === "sandbox-only") {
     return {
       success: false,
-      message: `${name} is sandbox-only. It runs no host code and needs no lifecycle scripts.`,
+      message: t("{name} is sandbox-only. It runs no host code and needs no lifecycle scripts.", { name }),
       installation: nodePackInstallStatus(recorded)
     };
   }
@@ -228,7 +229,7 @@ async function approveNodePack(name: string): Promise<NodePackActionResult> {
   if (current.mode !== recorded.mode) {
     return {
       success: false,
-      message: `${name} changed from ${recorded.mode} to ${current.mode} since it was installed. Reinstall it before approving trust.`,
+      message: t("{name} changed from {before} to {after} since it was installed. Reinstall it before approving trust.", { name, before: recorded.mode, after: current.mode }),
       installation: nodePackInstallStatus(current)
     };
   }
@@ -236,7 +237,7 @@ async function approveNodePack(name: string): Promise<NodePackActionResult> {
   if (drift !== undefined) {
     return {
       success: false,
-      message: `${name} is not the artifact that was installed: ${drift}. Reinstall it before approving trust.`,
+      message: t("{name} is not the artifact that was installed: {drift}. Reinstall it before approving trust.", { name, drift }),
       installation: nodePackInstallStatus(current)
     };
   }
@@ -259,7 +260,10 @@ async function approveNodePack(name: string): Promise<NodePackActionResult> {
   await writeLedgerRecord(approved);
   return {
     success: true,
-    message: `Approved ${name} and ran lifecycle scripts for it and ${rebuildTargets.length - 1} dependenc${rebuildTargets.length === 2 ? "y" : "ies"}. Add it to the pack allowlist in Settings → Packages, then restart the server to load it.`,
+    message: t(rebuildTargets.length === 2
+      ? "Approved {name} and ran lifecycle scripts for it and {count} dependency. Add it to the pack allowlist in Settings → Packages, then restart the server to load it."
+      : "Approved {name} and ran lifecycle scripts for it and {count} dependencies. Add it to the pack allowlist in Settings → Packages, then restart the server to load it.",
+    { name, count: rebuildTargets.length - 1 }),
     installation: nodePackInstallStatus(approved)
   };
 }
@@ -545,7 +549,7 @@ export async function uninstallNodePack(
     });
     return {
       success: true,
-      message: `Uninstalled ${name}. Restart the server to apply.`
+      message: t("Uninstalled {name}. Restart the server to apply.", { name })
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

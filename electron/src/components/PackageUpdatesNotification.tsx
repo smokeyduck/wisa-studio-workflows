@@ -1,5 +1,6 @@
 import React from "react";
 import type { PackageUpdateInfo } from "../types";
+import { bootText } from "../desktopMessages";
 
 interface PackageUpdatesNotificationProps {
   updates: PackageUpdateInfo[];
@@ -68,10 +69,10 @@ const PackageUpdatesNotification: React.FC<PackageUpdatesNotificationProps> = ({
   return (
     <div style={containerStyle}>
       <div style={headerStyle}>
-        <p style={titleStyle}>New Nodetool packs available</p>
+        <p style={titleStyle}>{bootText("New Nodetool packs available")}</p>
         <button
           type="button"
-          aria-label="Dismiss package update notice"
+          aria-label={bootText("Dismiss package update notice")}
           style={closeButtonStyle}
           onClick={onDismiss}
         >
@@ -88,7 +89,7 @@ const PackageUpdatesNotification: React.FC<PackageUpdatesNotificationProps> = ({
           </li>
         ))}
       </ul>
-      <p style={hintStyle}>Update them in Settings → Package Manager.</p>
+      <p style={hintStyle}>{bootText("Update them in Settings → Package Manager.")}</p>
     </div>
   );
 };

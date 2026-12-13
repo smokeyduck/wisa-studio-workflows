@@ -59,6 +59,7 @@ import {
 } from "./packageManager";
 import { IpcChannels } from "./types.d";
 import { updateSetting, readSettingsAsync } from "./settings";
+import { formatDesktopText as t } from "./desktopLocale";
 import { isElectronDevMode, getWebDevServerUrl } from "./devMode";
 import { configureCertificateTrust } from "./certificateTrust";
 import { disposeVstHost } from "./vstHost";
@@ -176,8 +177,7 @@ function showUnexpectedErrorDialog(title: string, message: string): void {
       type: "error",
       title,
       message,
-      detail:
-        "An unexpected error occurred in the main process. Some features may not work correctly.",
+      detail: t("An unexpected error occurred in the main process. Some features may not work correctly."),
     })
     .finally(() => {
       // Avoid spamming dialogs if multiple errors occur in quick succession.
@@ -229,7 +229,7 @@ async function checkAndInstallExpectedPackages(): Promise<boolean> {
       `Found ${packagesNeedingUpdate.length} package(s) needing update: ${packagesNeedingUpdate.map((p) => p.packageName).join(", ")}`,
     );
 
-    emitBootMessage(`Updating ${packagesNeedingUpdate.length} package(s)...`);
+    emitBootMessage(t("Updating {count} package(s)...", { count: packagesNeedingUpdate.length }));
 
     const result = await installExpectedPackages();
 
@@ -372,12 +372,12 @@ async function initialize(): Promise<void> {
 
     if (validationResult.errors.length > 0) {
       logMessage("Critical permission errors detected", "error");
-      const permissionMessage =
-        "Critical permission errors detected:\n\n" +
-        validationResult.errors.join("\n") +
-        "\n\nPlease ensure the application has proper permissions to these locations.";
+      const permissionMessage = t(
+        "Critical permission errors detected:\n\n{details}\n\nPlease ensure the application has proper permissions to these locations.",
+        { details: validationResult.errors.join("\n") },
+      );
 
-      dialog.showErrorBox("Permission Error", permissionMessage);
+      dialog.showErrorBox(t("Permission Error"), permissionMessage);
       app.quit();
       return;
     }
@@ -453,8 +453,8 @@ async function initialize(): Promise<void> {
 
     if (!process.env.CI) {
       dialog.showErrorBox(
-        "Initialization Error",
-        `Failed to initialize: ${message}`,
+        t("Initialization Error"),
+        t("Failed to initialize: {error}", { error: message }),
       );
       app.quit();
     } else {
@@ -578,14 +578,13 @@ app.on("window-all-closed", async () => {
   // Show dialog to ask user
   const result = await dialog.showMessageBox({
     type: "question",
-    title: "Close NodeTool",
-    message: "What would you like to do?",
-    detail:
-      "NodeTool can continue running in the background to keep services available.",
-    buttons: ["Quit", "Keep Running in Background"],
+    title: t("Close NodeTool"),
+    message: t("What would you like to do?"),
+    detail: t("NodeTool can continue running in the background to keep services available."),
+    buttons: [t("Quit"), t("Keep Running in Background")],
     defaultId: 1,
     cancelId: 1,
-    checkboxLabel: "Remember my choice",
+    checkboxLabel: t("Remember my choice"),
     checkboxChecked: false,
   });
 
@@ -611,7 +610,7 @@ app.on("activate", handleActivation);
 
 process.on("uncaughtException", (error: Error) => {
   const message = logUnexpectedError("Uncaught Exception", error);
-  showUnexpectedErrorDialog("Unexpected Error", message);
+  showUnexpectedErrorDialog(t("Unexpected Error"), message);
 
   if (shouldForceQuit(error)) {
     forceQuit(`Uncaught Exception: ${message}`);
@@ -622,7 +621,7 @@ process.on(
   "unhandledRejection",
   (reason: unknown) => {
     const message = logUnexpectedError("Unhandled Promise Rejection", reason);
-    showUnexpectedErrorDialog("Unexpected Error", message);
+    showUnexpectedErrorDialog(t("Unexpected Error"), message);
 
     if (shouldForceQuit(reason)) {
       forceQuit(`Unhandled Promise Rejection: ${message}`);

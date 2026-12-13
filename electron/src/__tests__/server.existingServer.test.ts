@@ -33,7 +33,14 @@ jest.mock("fs/promises", () => ({
   access: jest.fn().mockResolvedValue(undefined),
   unlink: jest.fn().mockResolvedValue(undefined)
 }));
-jest.mock("child_process", () => ({ ...jest.requireActual("child_process"), execFileSync: jest.fn(() => "4242\n") }));
+jest.mock("child_process", () => ({
+  ...jest.requireActual("child_process"),
+  execFileSync: jest.fn((command: string) =>
+    command === "netstat"
+      ? "  TCP  127.0.0.1:7777  0.0.0.0:0  LISTENING  4242\r\n"
+      : "4242\n"
+  )
+}));
 // Port 7777 is taken; every other port is free.
 jest.mock("net", () => ({
   createServer: () => {
@@ -146,6 +153,32 @@ test("a listener that proves it was started by this app can be reused", async ()
   expect(state.serverState.serverPort).toBe(7777);
   state.serverState.isStarted = true;
   expect(proof.trustedLocalOrigin()).toBe("http://127.0.0.1:7777");
+});
+
+test("waits for database health before challenging the newly started backend", async () => {
+  const { server, proof } = load();
+  installHealth(proof, { 7777: "no-proof", 7778: "proof" });
+  jest.mocked(electronMock.dialog.showMessageBox).mockResolvedValue({ response: 0 });
+  const { waitForHttpOk } = require("../httpProbe");
+  const { emitServerStarted } = require("../events");
+  let healthy = false;
+  jest.mocked(waitForHttpOk).mockImplementation(async (url: string) => {
+    expect(url).toBe("http://127.0.0.1:7778/health");
+    expect(emitServerStarted).not.toHaveBeenCalled();
+    healthy = true;
+  });
+  const fetchHealth = global.fetch;
+  global.fetch = jest.fn(async (...args: Parameters<typeof fetch>) => {
+    if (new URL(String(args[0])).port === "7778") {
+      expect(healthy).toBe(true);
+    }
+    return fetchHealth(...args);
+  });
+
+  await server.initializeBackendServer();
+
+  expect(waitForHttpOk).toHaveBeenCalledTimes(1);
+  expect(emitServerStarted).toHaveBeenCalledTimes(1);
 });
 
 test("a started server that cannot prove itself is never reported as started", async () => {

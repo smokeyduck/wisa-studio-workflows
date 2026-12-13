@@ -6,6 +6,7 @@ import { shell } from "electron";
 import { logMessage, LOG_FILE } from "./logger";
 import { getCondaEnvPath, getDefaultAssetsPath } from "./config";
 import { assertSafeOpenablePath } from "./utils";
+import { formatDesktopText as t } from "./desktopLocale";
 import type { FileExplorerResult, ModelDirectory, SystemDirectory } from "./types";
 
 const DEFAULT_HF_SUBDIR = path.join(".cache", "huggingface", "hub");
@@ -158,8 +159,7 @@ export async function openPathInExplorer(
     );
     return {
       status: "error",
-      message:
-        "Cannot open path: No safe directories (like Ollama or Hugging Face cache) could be determined.",
+      message: t("Cannot open path: No safe directories (like Ollama or Hugging Face cache) could be determined."),
     };
   }
 
@@ -176,7 +176,7 @@ export async function openPathInExplorer(
     );
     return {
       status: "error",
-      message: "Path could not be resolved on this system.",
+      message: t("Path could not be resolved on this system."),
     };
   }
 
@@ -190,7 +190,7 @@ export async function openPathInExplorer(
     );
     return {
       status: "error",
-      message: "Access denied: Path is outside the allowed directories.",
+      message: t("Access denied: Path is outside the allowed directories."),
     };
   }
 
@@ -216,8 +216,7 @@ export async function openPathInExplorer(
     );
     return {
       status: "error",
-      message:
-        "An internal error occurred while attempting to open the path. Please check logs for details.",
+      message: t("An internal error occurred while attempting to open the path. Please check logs for details."),
     };
   }
 }
@@ -240,7 +239,7 @@ export async function openModelDirectory(
     );
     return {
       status: "error",
-      message: `${label} directory is not available on this system.`,
+      message: t("{label} directory is not available on this system.", { label: t(label) }),
     };
   }
 
@@ -313,7 +312,7 @@ export async function openSystemDirectory(
   } else {
     return {
       status: "error",
-      message: `Unknown system directory type: ${target}`,
+      message: t("Unknown system directory type: {target}", { target }),
     };
   }
 
@@ -324,7 +323,7 @@ export async function openSystemDirectory(
     );
     return {
       status: "error",
-      message: `${label} directory is not available on this system.`,
+      message: t("{label} directory is not available on this system.", { label: t(label) }),
     };
   }
 
@@ -349,7 +348,7 @@ export async function openSystemDirectory(
     );
     return {
       status: "error",
-      message: `An internal error occurred while attempting to open the ${label} folder.`,
+      message: t("An internal error occurred while attempting to open the {label} folder.", { label: t(label) }),
     };
   }
 }

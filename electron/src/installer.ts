@@ -19,6 +19,7 @@ import { InstallToLocationData, IpcChannels } from "./types.d";
 import { createIpcMainHandler } from "./ipc";
 import { isString } from "./typePredicates";
 import { getDesktopRuntimeHost } from "./runtimeHost";
+import { formatDesktopText as t } from "./desktopLocale";
 
 interface InstallationPreferences {
   location: string;
@@ -112,8 +113,8 @@ createIpcMainHandler(IpcChannels.SELECT_CUSTOM_LOCATION, async (_event) => {
   const defaultLocation = getDefaultInstallLocation();
   const { filePaths, canceled } = await dialog.showOpenDialog({
     properties: ["openDirectory", "createDirectory"],
-    title: "Select the folder to install the Python environment to",
-    buttonLabel: "Select Folder",
+    title: t("Select the folder to install the Python environment to"),
+    buttonLabel: t("Select Folder"),
     defaultPath: defaultLocation,
   });
 

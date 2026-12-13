@@ -13,13 +13,14 @@ import { emitBootMessage, emitServerLog, emitUpdateProgress } from "./events";
 import { logMessage } from "./logger";
 import { getDefaultInstallLocation } from "./python";
 import { readSettings, updateSetting } from "./settings";
+import { formatDesktopText as t } from "./desktopLocale";
 
 /** Ask where to create the conda environment. */
 async function promptForCondaInstallFolder(): Promise<string> {
   const { filePaths, canceled } = await dialog.showOpenDialog({
     properties: ["openDirectory", "createDirectory"],
-    title: "Select where to install the conda environment",
-    buttonLabel: "Select Folder",
+    title: t("Select where to install the conda environment"),
+    buttonLabel: t("Select Folder"),
     defaultPath: getDefaultInstallLocation(),
   });
   if (canceled || !filePaths?.[0]) {

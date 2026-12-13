@@ -1,5 +1,8 @@
-import { BrowserWindow, dialog, session } from 'electron';
-import { createWindow, handleActivation, forceQuit, _resetPermissionHandlersForTesting } from '../window';
+import { app, BrowserWindow, dialog, session } from 'electron';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createWindow, createLogViewerWindow, refreshLogViewerLocale, handleActivation, forceQuit, _resetPermissionHandlersForTesting } from '../window';
+import { IpcChannels } from '../types.d';
 import { setMainWindow, getMainWindow } from '../state';
 import { logMessage } from '../logger';
 
@@ -44,6 +47,7 @@ jest.mock('electron', () => {
   return {
     app: {
       getPath: jest.fn().mockImplementation((name) => `/mock/${name}`),
+      getAppPath: jest.fn().mockReturnValue(process.cwd()),
       getName: jest.fn().mockReturnValue('nodetool-test'),
       getVersion: jest.fn().mockReturnValue('0.0.0-test'),
       on: jest.fn(),
@@ -84,6 +88,10 @@ jest.mock('electron', () => {
   };
 });
 
+jest.mock('../types.d', () => ({
+  IpcChannels: { LOG_VIEWER_LOCALE: 'log-viewer-locale' },
+}));
+
 jest.mock('../logger', () => ({
   logMessage: jest.fn(),
 }));
@@ -105,6 +113,7 @@ jest.mock('../main', () => ({
 }));
 
 jest.mock('path', () => ({
+  ...jest.requireActual('path'),
   join: jest.fn().mockImplementation((...args) => args.join('/')),
 }));
 
@@ -133,6 +142,29 @@ interface MockWindow {
   restore: jest.Mock;
   show: jest.Mock;
 }
+
+it('publishes locale only to a tracked window still at the exact Log Viewer page', () => {
+  const trusted = pathToFileURL(path.resolve(app.getAppPath(), 'dist-web', 'pages', 'logs.html')).href;
+  const send = jest.fn();
+  const once = jest.fn();
+  const getURL = jest.fn().mockReturnValue(`${trusted}?locale=en`);
+  const window = {
+    setBackgroundColor: jest.fn(), loadFile: jest.fn(), isDestroyed: () => false, once,
+    webContents: { send, getURL, on: jest.fn(), setWindowOpenHandler: jest.fn() }
+  };
+  (BrowserWindow as unknown as jest.Mock).mockReturnValueOnce(window);
+  createLogViewerWindow();
+  refreshLogViewerLocale();
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(send).toHaveBeenCalledWith(IpcChannels.LOG_VIEWER_LOCALE, expect.stringMatching(/^(vi|en)$/));
+  getURL.mockReturnValue('file:///another/location/pages/logs.html?locale=en');
+  refreshLogViewerLocale();
+  expect(send).toHaveBeenCalledTimes(1);
+  getURL.mockReturnValue(trusted);
+  once.mock.calls.find(([event]) => event === 'closed')?.[1]();
+  refreshLogViewerLocale();
+  expect(send).toHaveBeenCalledTimes(1);
+});
 
 describe('Window Module', () => {
   let mockWindow: MockWindow;

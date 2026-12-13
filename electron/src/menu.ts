@@ -7,6 +7,7 @@ import { getSystemInfo } from "./systemInfo";
 import { openPerformanceMonitorWindow } from "./perfMonitor";
 import { logMessage } from "./logger";
 import { listVaults, getActiveVaultId } from "./vaults";
+import { desktopRoleLabel, formatDesktopText as t } from "./desktopLocale";
 
 const DISCORD_INVITE_URL = "https://discord.gg/WmQTWZRcYE";
 
@@ -42,10 +43,10 @@ const buildVaultSubmenu = (): MenuItemConstructorOptions[] => {
         .catch((error) => {
           logMessage(`Failed to switch vault: ${String(error)}`, "error");
           dialog.showErrorBox(
-            "Switch Vault",
-            `Could not switch vault: ${
-              error instanceof Error ? error.message : String(error)
-            }`,
+            t("Switch Vault"),
+            t("Could not switch vault: {error}", {
+              error: error instanceof Error ? error.message : String(error),
+            }),
           );
         });
     },
@@ -55,7 +56,7 @@ const buildVaultSubmenu = (): MenuItemConstructorOptions[] => {
     ...vaultItems,
     { type: "separator" },
     {
-      label: "Manage Vaults…",
+      label: t("Manage Vaults…"),
       click: () => openSettingsInMainWindow(),
     },
   ];
@@ -102,22 +103,22 @@ const buildMenu = () => {
     {
       label: process.platform === "darwin" ? "NodeTool" : "",
       submenu: [
-        { role: "about" },
+        { role: "about", ...desktopRoleLabel("About NodeTool") },
         { type: "separator" },
-        { role: "services" },
+        { role: "services", ...desktopRoleLabel("Services") },
         { type: "separator" },
-        { role: "hide" },
-        { role: "hideOthers" },
-        { role: "unhide" },
+        { role: "hide", ...desktopRoleLabel("Hide NodeTool") },
+        { role: "hideOthers", ...desktopRoleLabel("Hide Others") },
+        { role: "unhide", ...desktopRoleLabel("Show All") },
         { type: "separator" },
-        { role: "quit" },
+        { role: "quit", ...desktopRoleLabel("Quit NodeTool") },
       ],
     },
     {
-      label: "File",
+      label: t("File"),
       submenu: [
         {
-          label: "Save",
+          label: t("Save"),
           accelerator: "CmdOrCtrl+S",
           click: () => {
             sendMenuEvent({
@@ -126,12 +127,12 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Settings",
+          label: t("Settings"),
           click: () => openSettingsInMainWindow(),
         },
         { type: "separator" },
         {
-          label: "New Workflow",
+          label: t("New Workflow"),
           accelerator: "CmdOrCtrl+T",
           click: () => {
             sendMenuEvent({
@@ -140,7 +141,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Close Tab",
+          label: t("Close Tab"),
           accelerator: "CmdOrCtrl+W",
           click: () => {
             sendMenuEvent({
@@ -150,19 +151,19 @@ const buildMenu = () => {
         },
         { type: "separator" },
         {
-          label: "Publish to Cloud…",
+          label: t("Publish to Cloud…"),
           enabled: cloudTransferEnabled,
           click: () => sendMenuEvent({ type: "publishToCloud" }),
         },
         {
-          label: "Synchronize…",
+          label: t("Synchronize…"),
           enabled: cloudTransferEnabled,
           click: () => sendMenuEvent({ type: "synchronizeProject" }),
         },
       ],
     },
     {
-      label: "Edit",
+      label: t("Edit"),
       submenu: [
         // Standard editing uses roles with no `click`. A `click` overrides the
         // role, and the previous hand-written handlers all targeted
@@ -170,16 +171,16 @@ const buildMenu = () => {
         // the app window instead, and DevTools got nothing. Roles route to
         // whichever webContents has focus, and the renderer still sees the key
         // event for its own canvas copy/paste, exactly as it does in a browser.
-        { role: "undo" },
-        { role: "redo" },
+        { role: "undo", ...desktopRoleLabel("Undo") },
+        { role: "redo", ...desktopRoleLabel("Redo") },
         { type: "separator" },
-        { role: "cut" },
-        { role: "copy" },
-        { role: "paste" },
-        { role: "selectAll" },
+        { role: "cut", ...desktopRoleLabel("Cut") },
+        { role: "copy", ...desktopRoleLabel("Copy") },
+        { role: "paste", ...desktopRoleLabel("Paste") },
+        { role: "selectAll", ...desktopRoleLabel("Select All") },
         { type: "separator" },
         {
-          label: "Duplicate",
+          label: t("Duplicate"),
           accelerator: "CmdOrCtrl+D",
           click: () => {
             sendMenuEvent({
@@ -188,7 +189,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Duplicate Vertical",
+          label: t("Duplicate Vertical"),
           accelerator: "CmdOrCtrl+Shift+D",
           click: () => {
             sendMenuEvent({
@@ -197,7 +198,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Group",
+          label: t("Group"),
           accelerator: "CmdOrCtrl+G",
           click: () => {
             sendMenuEvent({
@@ -209,7 +210,7 @@ const buildMenu = () => {
         {
           // No accelerator: this used to claim CmdOrCtrl+A, which Select All
           // already owns. The duplicate never fired.
-          label: "Align",
+          label: t("Align"),
           click: () => {
             sendMenuEvent({
               type: "align",
@@ -217,7 +218,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Align with Spacing",
+          label: t("Align with Spacing"),
           accelerator: "Shift+CmdOrCtrl+A",
           click: () => {
             sendMenuEvent({
@@ -228,13 +229,13 @@ const buildMenu = () => {
       ],
     },
     {
-      label: "View",
+      label: t("View"),
       submenu: [
-        { role: "reload" },
-        { role: "toggleDevTools" },
+        { role: "reload", ...desktopRoleLabel("Reload") },
+        { role: "toggleDevTools", ...desktopRoleLabel("Toggle Developer Tools") },
         { type: "separator" },
         {
-          label: "Fit View",
+          label: t("Fit View"),
           accelerator: "CmdOrCtrl+0",
           click: () => {
             sendMenuEvent({
@@ -244,20 +245,20 @@ const buildMenu = () => {
         },
         { type: "separator" },
         {
-          label: "Reset Browser Zoom",
+          label: t("Reset Browser Zoom"),
           role: "resetZoom",
         },
         {
-          label: "Browser Zoom In",
+          label: t("Browser Zoom In"),
           role: "zoomIn",
         },
         {
-          label: "Browser Zoom Out",
+          label: t("Browser Zoom Out"),
           role: "zoomOut",
         },
         { type: "separator" },
         {
-          label: "Snap to Grid",
+          label: t("Snap to Grid"),
           type: "checkbox",
           checked: snapToGridChecked,
           click: () => {
@@ -267,22 +268,22 @@ const buildMenu = () => {
           },
         },
         { type: "separator" },
-        { role: "togglefullscreen" },
+        { role: "togglefullscreen", ...desktopRoleLabel("Toggle Full Screen") },
       ],
     },
     {
-      label: "Tools",
+      label: t("Tools"),
       submenu: [
         {
-          label: "Log Viewer",
+          label: t("Log Viewer"),
           click: () => createLogViewerWindow(),
         },
         {
-          label: "Performance Monitor",
+          label: t("Performance Monitor"),
           click: () => openPerformanceMonitorWindow(),
         },
         {
-          label: "Model Manager",
+          label: t("Model Manager"),
           click: () => {
             sendMenuEvent({
               type: "openModelManager",
@@ -290,7 +291,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Package Manager",
+          label: t("Package Manager"),
           click: () => {
             sendMenuEvent({
               type: "openPackageManager",
@@ -298,7 +299,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Help",
+          label: t("Help"),
           click: () => {
             sendMenuEvent({
               type: "openHelp",
@@ -306,7 +307,7 @@ const buildMenu = () => {
           },
         },
         {
-          label: "Downloads",
+          label: t("Downloads"),
           click: () => {
             sendMenuEvent({
               type: "openDownloads",
@@ -316,36 +317,37 @@ const buildMenu = () => {
       ],
     },
     {
-      label: "Vaults",
+      label: t("Vaults"),
       submenu: buildVaultSubmenu(),
     },
     {
-      label: "Window",
-      submenu: [{ role: "minimize" }],
+      label: t("Window"),
+      submenu: [{ role: "minimize", ...desktopRoleLabel("Minimize") }],
     },
     {
       role: "help",
+      ...desktopRoleLabel("Help"),
       submenu: [
         {
-          label: "Learn More",
+          label: t("Learn More"),
           click: async () => {
             await shell.openExternal("https://nodetool.ai");
           },
         },
         {
-          label: "Documentation",
+          label: t("Documentation"),
           click: async () => {
             await shell.openExternal("https://docs.nodetool.ai");
           },
         },
         {
-          label: "Join the Discord",
+          label: t("Join the Discord"),
           click: async () => {
             await shell.openExternal(DISCORD_INVITE_URL);
           },
         },
         {
-          label: "Keyboard Shortcuts",
+          label: t("Keyboard Shortcuts"),
           accelerator: "CmdOrCtrl+/",
           click: () => {
             sendMenuEvent({
@@ -355,7 +357,7 @@ const buildMenu = () => {
         },
         { type: "separator" },
         {
-          label: "System Information",
+          label: t("System Information"),
           click: async () => {
             await showSystemInfoDialog();
           },
@@ -375,32 +377,32 @@ async function showSystemInfoDialog(): Promise<void> {
     
     const message = `NodeTool ${info.appVersion}
 
-Application
+${t("Application")}
   Electron: ${info.electronVersion}
   Chrome: ${info.chromeVersion}
   Node.js: ${info.nodeVersion}
 
-Operating System
-  OS: ${info.os}
-  Version: ${info.osVersion}
-  Architecture: ${info.arch}
+${t("Operating System")}
+  ${t("OS")}: ${info.os}
+  ${t("Version")}: ${info.osVersion}
+  ${t("Architecture")}: ${info.arch}
 
-Installation Paths
-  Application: ${info.installPath}
-  Conda Environment: ${info.condaEnvPath}
-  Data: ${info.dataPath}
-  Logs: ${info.logsPath}
+${t("Installation Paths")}
+  ${t("Application")}: ${info.installPath}
+  ${t("Conda Environment")}: ${info.condaEnvPath}
+  ${t("Data")}: ${info.dataPath}
+  ${t("Logs")}: ${info.logsPath}
 
-Features & Versions
-  Python: ${info.pythonVersion || "Not available"}
-  CUDA: ${info.cudaAvailable ? (info.cudaVersion || "Available") : "Not available"}`;
+${t("Features & Versions")}
+  Python: ${info.pythonVersion || t("Not available")}
+  CUDA: ${info.cudaAvailable ? (info.cudaVersion || t("Available")) : t("Not available")}`;
 
     const dialogOptions = {
       type: "info" as const,
-      title: "System Information",
+      title: t("System Information"),
       message: `NodeTool ${info.appVersion}`,
       detail: message,
-      buttons: ["OK", "Copy to Clipboard"],
+      buttons: [t("OK"), t("Copy to Clipboard")],
     };
 
     const showDialog = mainWindow && !mainWindow.isDestroyed()
@@ -412,7 +414,7 @@ Features & Versions
       clipboard.writeText(message);
     }
   } catch (error) {
-    dialog.showErrorBox("Error", `Failed to gather system information: ${error}`);
+    dialog.showErrorBox(t("Error"), t("Failed to gather system information: {error}", { error: String(error) }));
   }
 }
 

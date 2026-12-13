@@ -10,6 +10,7 @@ import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { desktopLanguageRequestSchema } from "@nodetool-ai/protocol/interface-locale";
 import {
   getServerState,
   openLogFile,
@@ -32,7 +33,7 @@ import {
   normalizeUpdateChannel,
   setUpdateChannel,
 } from "./settings";
-import { openSettingsInMainWindow } from "./window";
+import { openSettingsInMainWindow, refreshLogViewerLocale } from "./window";
 import { isTrustedAppOrigin } from "./windowSecurity";
 import {
   createVault,
@@ -42,6 +43,7 @@ import {
 } from "./vaults";
 import { applyVaultSwitch } from "./vaultSwitch";
 import { setMenuCloudTransfer, setMenuSnapToGrid } from "./menu";
+import { formatDesktopText as t, getDesktopDisplayLocale, readDesktopLanguageState, setDesktopLocale } from "./desktopLocale";
 import { installMcpBundle } from "./mcpBundle";
 import { getVstHost, setVstEventWindowFilter } from "./vstHost";
 import { getCloudAccount, getCloudSockets } from "./cloudAccount";
@@ -872,7 +874,7 @@ export function initializeIpcHandlers(): void {
   createIpcMainHandler(IpcChannels.NODE_PACK_INSTALL, async (_event, req) => {
     const parsed = nodePackInstallRequestSchema.safeParse(req);
     if (!parsed.success) {
-      return { success: false, message: "Invalid node-pack install request." };
+      return { success: false, message: t("Invalid node-pack install request.") };
     }
     logMessage(`Installing node pack: ${parsed.data.spec}`);
     return await installNodePack(parsed.data.spec);
@@ -880,7 +882,7 @@ export function initializeIpcHandlers(): void {
   createIpcMainHandler(IpcChannels.NODE_PACK_UNINSTALL, async (_event, req) => {
     const parsed = nodePackUninstallRequestSchema.safeParse(req);
     if (!parsed.success) {
-      return { success: false, message: "Invalid node-pack uninstall request." };
+      return { success: false, message: t("Invalid node-pack uninstall request.") };
     }
     logMessage(`Uninstalling node pack: ${parsed.data.name}`);
     return await uninstallNodePack(parsed.data.name);
@@ -888,7 +890,7 @@ export function initializeIpcHandlers(): void {
   createIpcMainHandler(IpcChannels.NODE_PACK_TRUST, async (_event, req) => {
     const parsed = nodePackTrustRequestSchema.safeParse(req);
     if (!parsed.success) {
-      return { success: false, message: "Invalid node-pack trust request." };
+      return { success: false, message: t("Invalid node-pack trust request.") };
     }
     logMessage(`Approving node pack trust: ${parsed.data.name}`);
     return await trustNodePack(parsed.data.name);
@@ -921,7 +923,7 @@ export function initializeIpcHandlers(): void {
     IpcChannels.RUNTIME_PACKAGE_INSTALL,
     async (_event, data: { packageId: string; installLocation?: string }) => {
       if (!isRuntimePackageId(data.packageId)) {
-        return { success: false, message: `Unknown package ID: ${data.packageId}` };
+        return { success: false, message: t("Unknown package ID: {id}", { id: data.packageId }) };
       }
       // The location becomes CONDA_ENV, from which the app later runs `uv`.
       // Take only a folder the user picked in this process's own dialog.
@@ -931,7 +933,7 @@ export function initializeIpcHandlers(): void {
       ) {
         return {
           success: false,
-          message: "Choose the install location with the folder picker",
+          message: t("Choose the install location with the folder picker"),
         };
       }
       logMessage(`Installing runtime package: ${data.packageId}`);
@@ -946,7 +948,7 @@ export function initializeIpcHandlers(): void {
     IpcChannels.RUNTIME_PACKAGE_UNINSTALL,
     async (_event, data: { packageId: string }) => {
       if (!isRuntimePackageId(data.packageId)) {
-        return { success: false, message: `Unknown package ID: ${data.packageId}` };
+        return { success: false, message: t("Unknown package ID: {id}", { id: data.packageId }) };
       }
       logMessage(`Uninstalling runtime package: ${data.packageId}`);
       const { uninstallRuntimePackage } = await import("./packageManager");
@@ -958,7 +960,7 @@ export function initializeIpcHandlers(): void {
     IpcChannels.RUNTIME_PACKAGE_UPDATE,
     async (_event, data: { packageId: string }) => {
       if (!isRuntimePackageId(data.packageId)) {
-        return { success: false, message: `Unknown package ID: ${data.packageId}` };
+        return { success: false, message: t("Unknown package ID: {id}", { id: data.packageId }) };
       }
       logMessage(`Updating runtime package: ${data.packageId}`);
       const { updateRuntimePackage } = await import("./packageManager");
@@ -975,8 +977,8 @@ export function initializeIpcHandlers(): void {
     async () => {
       const { filePaths, canceled } = await dialog.showOpenDialog({
         properties: ["openDirectory", "createDirectory"],
-        title: "Select folder for the conda environment",
-        buttonLabel: "Select Folder",
+        title: t("Select folder for the conda environment"),
+        buttonLabel: t("Select Folder"),
       });
       if (canceled || !filePaths?.[0]) {
         return null;
@@ -1207,6 +1209,47 @@ export function initializeIpcHandlers(): void {
       ),
   );
 
+  // Only the main local renderer can read or set the app-wide preference.
+  const isLocaleSender = (event: Electron.IpcMainInvokeEvent): boolean => {
+    const frame = event.senderFrame;
+    return Boolean(frame && event.sender === getMainWindow()?.webContents &&
+      frame === event.sender.mainFrame && isTrustedAppOrigin(frame.url));
+  };
+  createIpcMainHandler(IpcChannels.SETTINGS_GET_LOCALE, async (event, request) => {
+    if (!isLocaleSender(event)) {
+      return null;
+    }
+    const parsed = desktopLanguageRequestSchema.safeParse(request);
+    if (!parsed.success) {
+      return null;
+    }
+    const previous = getDesktopDisplayLocale();
+    const state = readDesktopLanguageState(parsed.data.browserLocale, parsed.data.legacyPreference);
+    if (getDesktopDisplayLocale() !== previous) {
+      const { buildMenu } = await import("./menu");
+      buildMenu();
+      emitServerStateChanged();
+      refreshLogViewerLocale();
+    }
+    return state;
+  });
+  createIpcMainHandler(IpcChannels.SETTINGS_SET_LOCALE, async (event, locale) => {
+    if (!isLocaleSender(event)) {
+      return false;
+    }
+    try {
+      setDesktopLocale(locale);
+      const { buildMenu } = await import("./menu");
+      buildMenu();
+      emitServerStateChanged();
+      refreshLogViewerLocale();
+      return true;
+    } catch (error) {
+      logMessage(`Could not save interface language: ${String(error)}`, "warn");
+      return false;
+    }
+  });
+
   // Settings handlers
   createIpcMainHandler(IpcChannels.SETTINGS_GET_CLOSE_BEHAVIOR, async () => {
     const settings = await readSettingsAsync();
@@ -1328,7 +1371,7 @@ export function initializeIpcHandlers(): void {
       }
 
       const { canceled, filePaths } = await dialog.showOpenDialog({
-        title: request.title || "Select File",
+        title: request.title || t("Select File"),
         defaultPath: request.defaultPath,
         filters: request.filters,
         properties,
@@ -1343,9 +1386,9 @@ export function initializeIpcHandlers(): void {
     async (_event, request) => {
       logMessage("Opening native folder dialog");
       const { canceled, filePaths } = await dialog.showOpenDialog({
-        title: request.title || "Select Folder",
+        title: request.title || t("Select Folder"),
         defaultPath: request.defaultPath,
-        buttonLabel: request.buttonLabel || "Select Folder",
+        buttonLabel: request.buttonLabel || t("Select Folder"),
         properties: ["openDirectory", "createDirectory"],
       });
 

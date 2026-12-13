@@ -2,12 +2,15 @@ import { app, BrowserWindow, session, dialog, WebContents, type Session } from "
 import { setMainWindow, getMainWindow, serverState } from "./state";
 import { IpcChannels } from "./types.d";
 import path from "path";
+import { pathToFileURL } from "node:url";
 import { logMessage } from "./logger";
 import { isAppQuitting } from "./main";
 import { isElectronDevMode, getWebDevServerUrl } from "./devMode";
 import { hardenWebContents, isTrustedAppOrigin } from "./windowSecurity";
 import { LOCAL_CLIENT_TOKEN_HEADER, getLocalClientToken } from "./localClientToken";
 import { handleCloudMediaScheme } from "./cloudAccount";
+import { formatDesktopText, getDesktopDisplayLocale } from "./desktopLocale";
+import { translateDesktopMessage } from "./desktopMessages";
 
 /**
  * Shared secure webPreferences for all windows.
@@ -67,12 +70,17 @@ function createWindow(): BrowserWindow {
 
   window.setBackgroundColor("#111111");
 
+  const locale = getDesktopDisplayLocale();
+  const splashPath = path.join("dist-web", "index.html");
   if (isElectronDevMode()) {
-    window.loadURL(
-      "data:text/html,<html><body style='margin:0;background:#111;color:#ddd;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;'>Starting NodeTool...</body></html>",
-    );
+    const language = locale === "vi" ? "vi" : "en";
+    const title = translateDesktopMessage(locale, "Starting NodeTool...");
+    const splash = `<html lang="${language}"><meta charset="utf-8"><body style="margin:0;background:#111;color:#ddd;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;">${title}</body></html>`;
+    window.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(splash)}`);
+  } else if (locale === "vi") {
+    window.loadFile(splashPath, { query: { locale } });
   } else {
-    window.loadFile(path.join("dist-web", "index.html"));
+    window.loadFile(splashPath);
   }
 
   registerDevToolsShortcut(window);
@@ -92,6 +100,22 @@ function createWindow(): BrowserWindow {
   return window;
 }
 
+const logViewerWindows = new Set<BrowserWindow>();
+const LOG_VIEWER_PAGE = path.join("dist-web", "pages", "logs.html");
+
+function sendLogViewerLocale(window: BrowserWindow): void {
+  if (window.isDestroyed()) { return; }
+  const url = window.webContents.getURL();
+  const expected = pathToFileURL(path.resolve(app.getAppPath(), LOG_VIEWER_PAGE)).href;
+  if (url.split(/[?#]/, 1)[0] === expected) {
+    window.webContents.send(IpcChannels.LOG_VIEWER_LOCALE, getDesktopDisplayLocale() === "vi" ? "vi" : "en");
+  }
+}
+
+function refreshLogViewerLocale(): void {
+  logViewerWindows.forEach(sendLogViewerLocale);
+}
+
 /**
  * Creates a window that opens the Log Viewer
  * @returns {BrowserWindow} The created window instance
@@ -104,7 +128,11 @@ function createLogViewerWindow(): BrowserWindow {
   });
 
   window.setBackgroundColor("#111111");
-  window.loadFile(path.join("dist-web", "pages", "logs.html"));
+  const locale = getDesktopDisplayLocale();
+  logViewerWindows.add(window);
+  window.once("closed", () => logViewerWindows.delete(window));
+  window.webContents.on("did-finish-load", () => sendLogViewerLocale(window));
+  window.loadFile(LOG_VIEWER_PAGE, { query: { locale } });
 
   registerDevToolsShortcut(window);
   hardenWebContents(window.webContents);
@@ -278,7 +306,7 @@ function reloadMainWindow(): void {
  */
 function forceQuit(errorMessage: string): never {
   logMessage(`Force quitting application: ${errorMessage}`, "error");
-  dialog.showErrorBox("Critical Error", errorMessage);
+  dialog.showErrorBox(formatDesktopText("Critical Error"), errorMessage);
   process.exit(1);
 }
 
@@ -358,6 +386,7 @@ export {
   webAppUrl,
   createWindow,
   createLogViewerWindow,
+  refreshLogViewerLocale,
   openSettingsInMainWindow,
   reloadMainWindow,
   forceQuit,

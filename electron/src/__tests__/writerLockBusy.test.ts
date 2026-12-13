@@ -70,3 +70,15 @@ test.each<[string, WriterLockMetadata | undefined, string, string]>([
     folder: path.dirname(lockPath),
   });
 });
+
+test("localizes the display copy without changing holder data or the diagnostic", () => {
+  const holder = { pid: 42, appName: "custom-{tool}" };
+  const signal = { lockPath, holder };
+  expect(describeWriterLockBusy(signal, "vi")).toEqual({
+    title: "Thư mục dữ liệu đang được sử dụng",
+    message: "custom-{tool} đang mở thư mục dữ liệu này.",
+    action: "Thoát custom-{tool} (mã tiến trình 42) rồi thử lại.",
+    folder: path.dirname(lockPath),
+  });
+  expect(describeWriterLockBusy(signal).action).toBe("Quit custom-{tool} (process ID 42), then try again.");
+});

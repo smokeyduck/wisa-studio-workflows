@@ -10,14 +10,16 @@ import {
   getServerState,
 } from "./server";
 import { readSettingsAsync, updateSetting } from "./settings";
+import { formatDesktopText as t } from "./desktopLocale";
 import { EventEmitter } from "events";
 
 let trayInstance: Electron.Tray | null = null;
 
 function formatNodeToolStatus(connected: boolean, port?: number): string {
-  return connected
-    ? `NodeTool: Running${port ? ` on ${port}` : ""}`
-    : "NodeTool: Stopped";
+  if (!connected) {
+    return t("NodeTool: Stopped");
+  }
+  return port ? t("NodeTool: Running on {port}", { port }) : t("NodeTool: Running");
 }
 
 /**
@@ -178,10 +180,10 @@ function getCloseBehaviorMenuItems(settings: Record<string, unknown>): Electron.
   return [
     { type: "separator" },
     {
-      label: "On Close Behavior",
+      label: t("On Close Behavior"),
       submenu: [
         {
-          label: "Ask Every Time",
+          label: t("Ask Every Time"),
           type: "radio",
           checked: !currentAction || currentAction === "ask",
           click: () => {
@@ -191,7 +193,7 @@ function getCloseBehaviorMenuItems(settings: Record<string, unknown>): Electron.
           },
         },
         {
-          label: "Quit Application",
+          label: t("Quit Application"),
           type: "radio",
           checked: currentAction === "quit",
           click: () => {
@@ -201,7 +203,7 @@ function getCloseBehaviorMenuItems(settings: Record<string, unknown>): Electron.
           },
         },
         {
-          label: "Keep Running in Background",
+          label: t("Keep Running in Background"),
           type: "radio",
           checked: currentAction === "background",
           click: () => {
@@ -234,7 +236,7 @@ async function updateTrayMenu(): Promise<void> {
       enabled: false,
     },
     {
-      label: "Start Service",
+      label: t("Start Service"),
       enabled: !connected,
       click: async () => {
         await initializeBackendServer();
@@ -242,7 +244,7 @@ async function updateTrayMenu(): Promise<void> {
       },
     },
     {
-      label: "Stop Service",
+      label: t("Stop Service"),
       enabled: connected,
       click: async () => {
         try {
@@ -257,32 +259,32 @@ async function updateTrayMenu(): Promise<void> {
     },
     { type: "separator" },
     {
-      label: "Show NodeTool",
+      label: t("Show NodeTool"),
       enabled: true,
       click: async () => focusNodeTool(),
     },
     { type: "separator" },
     {
-      label: "Log Viewer",
+      label: t("Log Viewer"),
       click: () => createLogViewerWindow(),
     },
     {
-      label: "Settings",
+      label: t("Settings"),
       click: () => openSettingsInMainWindow(),
     },
     {
-      label: "Open Log File",
+      label: t("Open Log File"),
       click: () => {
         shell.openPath(LOG_FILE);
       },
     },
     ...getCloseBehaviorMenuItems(settings),
     { type: "separator" },
-    { label: "Quit NodeTool", role: "quit" },
+    { label: t("Quit NodeTool"), role: "quit" },
   ]);
 
   trayInstance.setContextMenu(contextMenu);
-  trayInstance.setToolTip("NodeTool Desktop");
+  trayInstance.setToolTip(t("NodeTool Desktop"));
 }
 
 export { createTray };

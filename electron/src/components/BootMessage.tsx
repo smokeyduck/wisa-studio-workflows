@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { ServerStatus } from "../types";
 import logoUrl from "../assets/logo.png";
+import { bootText as t } from "../desktopMessages";
 
 interface UpdateProgressData {
   componentName: string;
@@ -146,9 +147,9 @@ const ProviderCarousel: React.FC = () => {
   return (
     <div className="provider-carousel-container">
       <div className="provider-carousel-header">
-        <h3 className="provider-carousel-title">Supported Providers</h3>
+        <h3 className="provider-carousel-title">{t("Supported Providers")}</h3>
         <p className="provider-carousel-subtitle">
-          NodeTool integrates with these AI providers. Sign up to get API keys.
+          {t("NodeTool integrates with these AI providers. Sign up to get API keys.")}
         </p>
       </div>
 
@@ -157,7 +158,7 @@ const ProviderCarousel: React.FC = () => {
           className="provider-carousel-nav provider-carousel-prev" 
           onClick={prevSlide}
           type="button"
-          aria-label="Previous provider"
+          aria-label={t("Previous provider")}
         >
           ‹
         </button>
@@ -167,10 +168,10 @@ const ProviderCarousel: React.FC = () => {
             <div className="provider-carousel-card-header">
               <h4 className="provider-carousel-name">{currentProvider.name}</h4>
             </div>
-            <p className="provider-carousel-description">{currentProvider.description}</p>
+            <p className="provider-carousel-description">{t(currentProvider.description)}</p>
             <div className="provider-carousel-capabilities">
               {currentProvider.capabilities.map((cap) => (
-                <span key={cap} className="provider-carousel-tag">{cap}</span>
+                <span key={cap} className="provider-carousel-tag">{t(cap)}</span>
               ))}
             </div>
             <button
@@ -178,7 +179,7 @@ const ProviderCarousel: React.FC = () => {
               onClick={() => handleOpenProvider(currentProvider.signupUrl)}
               type="button"
             >
-              Get API Key →
+              {t("Get API Key →")}
             </button>
           </div>
         </div>
@@ -187,7 +188,7 @@ const ProviderCarousel: React.FC = () => {
           className="provider-carousel-nav provider-carousel-next" 
           onClick={nextSlide}
           type="button"
-          aria-label="Next provider"
+          aria-label={t("Next provider")}
         >
           ›
         </button>
@@ -200,7 +201,7 @@ const ProviderCarousel: React.FC = () => {
             className={`provider-carousel-dot ${index === currentIndex ? 'active' : ''}`}
             onClick={() => goToSlide(index)}
             type="button"
-            aria-label={`Go to ${PROVIDERS[index].name}`}
+            aria-label={t("Go to {name}", { name: PROVIDERS[index].name })}
           />
         ))}
       </div>
@@ -219,7 +220,7 @@ const BootMessage: React.FC<BootMessageProps> = ({
   onReinstall,
 }) => {
   const isError = status === "error" || Boolean(errorMessage);
-  const resolvedMessage = errorMessage ?? message;
+  const resolvedMessage = errorMessage ?? t(message);
   const isInstalling = showUpdateSteps && !isError;
 
   return (
@@ -238,25 +239,24 @@ const BootMessage: React.FC<BootMessageProps> = ({
 
         {isError && (
           <div className="boot-error">
-            <div className="boot-error-title">Backend failed to start</div>
+            <div className="boot-error-title">{t("Backend failed to start")}</div>
             <div className="boot-error-message">
-              {resolvedMessage ||
-                "An unexpected error occurred while starting the backend server."}
+              {resolvedMessage || t("An unexpected error occurred while starting the backend server.")}
             </div>
             <div className="boot-actions">
               {onRetry && (
                 <button className="boot-action primary" onClick={onRetry}>
-                  Retry start
+                  {t("Retry start")}
                 </button>
               )}
               {onOpenLogs && (
                 <button className="boot-action" onClick={onOpenLogs}>
-                  Open logs
+                  {t("Open logs")}
                 </button>
               )}
               {onReinstall && (
                 <button className="boot-action" onClick={onReinstall}>
-                  Reinstall environment
+                  {t("Reinstall environment")}
                 </button>
               )}
             </div>
@@ -268,7 +268,7 @@ const BootMessage: React.FC<BootMessageProps> = ({
             <div className="progress-container">
               <div className="progress-label">
                 <span className="action-label">
-                  {progressData.action} {progressData.componentName}
+                  {t(progressData.action)} {progressData.componentName}
                 </span>
                 <span>
                   <span className="progress-percentage">

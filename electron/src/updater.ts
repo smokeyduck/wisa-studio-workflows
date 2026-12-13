@@ -12,6 +12,7 @@ import {
   readSettingsAsync,
 } from "./settings";
 import { errorMessage } from "./utils";
+import { formatDesktopText as t } from "./desktopLocale";
 
 /** How often a running app checks for a newer release after the launch check. */
 const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000;
@@ -250,8 +251,8 @@ function setupAutoUpdaterEvents(): void {
 
       if (Notification.isSupported()) {
         const notification = new Notification({
-          title: "NodeTool Update Available",
-          body: `Version ${info.version} is available. Downloading in the background...`,
+          title: t("NodeTool Update Available"),
+          body: t("Version {version} is available. Downloading in the background...", { version: info.version }),
         });
         notification.on("click", () => {
           const win = getMainWindow();
@@ -308,8 +309,8 @@ function setupAutoUpdaterEvents(): void {
       // Show native notification
       if (Notification.isSupported()) {
         const notification = new Notification({
-          title: "NodeTool Update Ready",
-          body: `Version ${info.version} has been downloaded. Click to restart and install.`,
+          title: t("NodeTool Update Ready"),
+          body: t("Version {version} has been downloaded. Click to restart and install.", { version: info.version }),
         });
         notification.on("click", () => {
           logMessage("User clicked update notification — restarting to install");

@@ -12,6 +12,7 @@
  */
 
 import { contextBridge, ipcRenderer, webUtils } from "electron";
+import type { DesktopLanguageRequest, LocalePreference } from "@nodetool-ai/protocol/interface-locale";
 
 import {
   IpcChannels,
@@ -1036,6 +1037,9 @@ const api = {
   // ============================================================================
   settings: {
     /** Get the window close behavior setting (Windows only) */
+    getLocale: (request: DesktopLanguageRequest) => ipcRenderer.invoke(IpcChannels.SETTINGS_GET_LOCALE, request),
+    setLocale: (locale: LocalePreference) => ipcRenderer.invoke(IpcChannels.SETTINGS_SET_LOCALE, locale),
+    onLogViewerLocale: createEventSubscription(IpcChannels.LOG_VIEWER_LOCALE),
     getCloseBehavior: () =>
       ipcRenderer.invoke(IpcChannels.SETTINGS_GET_CLOSE_BEHAVIOR),
 

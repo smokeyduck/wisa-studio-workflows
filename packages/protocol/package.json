@@ -114,6 +114,12 @@
       "import": "./dist/bridge-protocol.js",
       "default": "./dist/bridge-protocol.js"
     },
+    "./interface-locale": {
+      "nodetool-dev": "./src/interface-locale.ts",
+      "types": "./dist/interface-locale.d.ts",
+      "import": "./dist/interface-locale.js",
+      "default": "./dist/interface-locale.js"
+    },
     "./sandbox-package": {
       "nodetool-dev": "./src/sandbox-package.ts",
       "types": "./dist/sandbox-package.d.ts",

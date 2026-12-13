@@ -37,6 +37,7 @@ import {
 } from "./types";
 import type { RuntimePackageId, RuntimePackageStatus } from "./types.d";
 import { getDesktopRuntimeHost, getDesktopRuntimeRegistry } from "./runtimeHost";
+import { formatDesktopText as t } from "./desktopLocale";
 
 /**
  * Package Manager Module
@@ -541,14 +542,14 @@ export async function installExpectedPackages(): Promise<ExpectedPackagesResult>
  */
 export function validateRepoId(repoId: string) {
   if (!repoId) {
-    return { valid: false, error: "Repository ID cannot be empty" };
+    return { valid: false, error: t("Repository ID cannot be empty") };
   }
 
   const pattern = /^[a-zA-Z0-9][-a-zA-Z0-9_]*\/[a-zA-Z0-9][-a-zA-Z0-9_]*$/;
   if (!pattern.test(repoId)) {
     return {
       valid: false,
-      error: `Invalid repository ID format: ${repoId}. Must be in the format <owner>/<project>`,
+      error: t("Invalid repository ID format: {id}. Must be in the format <owner>/<project>", { id: repoId }),
     };
   }
 
@@ -603,7 +604,7 @@ export async function installRuntimePackage(
 ): Promise<{ success: boolean; message: string }> {
   const pkg = RUNTIME_PACKAGES[packageId];
   if (!pkg) {
-    return { success: false, message: `Unknown runtime: ${packageId}` };
+    return { success: false, message: t("Unknown runtime: {id}", { id: packageId }) };
   }
 
   if (installLocation) {
@@ -618,7 +619,7 @@ export async function installRuntimePackage(
     return { success: true, message: `${pkg.name} installed successfully` };
   }
   logMessage(`Failed to install runtime package ${packageId}: ${result.message}`, "error");
-  return { success: false, message: `Failed to install: ${result.message}` };
+  return { success: false, message: t("Failed to install: {detail}", { detail: result.message }) };
 }
 
 /**
@@ -640,7 +641,7 @@ export async function uninstallRuntimePackage(
 ): Promise<{ success: boolean; message: string }> {
   const pkg = RUNTIME_PACKAGES[packageId];
   if (!pkg) {
-    return { success: false, message: `Unknown runtime: ${packageId}` };
+    return { success: false, message: t("Unknown runtime: {id}", { id: packageId }) };
   }
 
   try {
@@ -650,6 +651,6 @@ export async function uninstallRuntimePackage(
     return { success: true, message: `${pkg.name} removed successfully` };
   } catch (error: unknown) {
     logMessage(`Failed to uninstall runtime package ${packageId}: ${errorMsg(error)}`, "error");
-    return { success: false, message: `Failed to uninstall: ${errorMsg(error)}` };
+    return { success: false, message: t("Failed to uninstall: {detail}", { detail: errorMsg(error) }) };
   }
 }

@@ -1,7 +1,15 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import "./logs.css";
+import { translateDesktopMessage } from "../src/desktopMessages";
 
 const LogViewer: React.FC = () => {
+  const [locale, setLocale] = useState(() => new URLSearchParams(window.location.search).get("locale") === "vi" ? "vi" : "en");
+  const t = (message: string, values?: Record<string, string>) => translateDesktopMessage(locale, message, values);
+  useEffect(() => window.api?.settings?.onLogViewerLocale?.(setLocale), []);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = translateDesktopMessage(locale, "Server Logs");
+  }, [locale]);
   const [logs, setLogs] = useState<string[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [autoScroll, setAutoScroll] = useState(true);
@@ -206,12 +214,12 @@ const LogViewer: React.FC = () => {
     return () => document.removeEventListener("mouseup", handleMouseUp);
   }, [handleMouseUp]);
 
-  const statusBarText = useMemo(() => {
-    let text = `Showing ${filteredLogs.length} of ${logs.length} logs`;
-    if (selectedIndices.size > 0) text += ` • ${selectedIndices.size} selected`;
-    if (copied) text += " • Copied to clipboard!";
-    return text;
-  }, [filteredLogs.length, logs.length, selectedIndices.size, copied]);
+  const formatCount = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+  const statusBarText = [
+    t("Showing {shown} of {total} logs", { shown: formatCount.format(filteredLogs.length), total: formatCount.format(logs.length) }),
+    selectedIndices.size > 0 ? t("{count} selected", { count: formatCount.format(selectedIndices.size) }) : null,
+    copied ? t("Copied to clipboard!") : null
+  ].filter(Boolean).join(" • ");
 
   return (
     <div className="container">
@@ -220,23 +228,25 @@ const LogViewer: React.FC = () => {
             <input
               type="text"
               className="search-input"
-              placeholder="Search logs..."
+              placeholder={t("Search logs...")}
+              aria-label={t("Search logs...")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
 
           <div className="filter-container">
-            <label>Level:</label>
+            <label htmlFor="log-level">{t("Level:")}</label>
             <select
+              id="log-level"
               className="filter-select"
               value={logLevel}
               onChange={(e) => setLogLevel(e.target.value as "all" | "info" | "warn" | "error")}
             >
-              <option value="all">All</option>
-              <option value="info">Info</option>
-              <option value="warn">Warning</option>
-              <option value="error">Error</option>
+              <option value="all">{t("All")}</option>
+              <option value="info">{t("Info")}</option>
+              <option value="warn">{t("Warning")}</option>
+              <option value="error">{t("Error")}</option>
             </select>
           </div>
 
@@ -247,18 +257,18 @@ const LogViewer: React.FC = () => {
                 checked={autoScroll}
                 onChange={(e) => setAutoScroll(e.target.checked)}
               />
-              Auto-scroll
+              {t("Auto-scroll")}
             </label>
             {selectedIndices.size > 0 && (
               <button className="btn btn-outline" onClick={clearSelection}>
-                Clear Selection ({selectedIndices.size})
+                {t("Clear Selection ({count})", { count: formatCount.format(selectedIndices.size) })}
               </button>
             )}
             <button className={`btn btn-secondary ${allCopied ? 'copied' : ''}`} onClick={handleCopyLogs}>
-              {allCopied ? '✓ Copied!' : 'Copy All'}
+              {t(allCopied ? "✓ Copied!" : "Copy All")}
             </button>
             <button className="btn btn-danger" onClick={handleClearLogs}>
-              Clear
+              {t("Clear logs")}
             </button>
           </div>
         </div>
@@ -266,7 +276,7 @@ const LogViewer: React.FC = () => {
         <div className="logs-container" ref={logsContainerRef} onScroll={handleScroll}>
           {filteredLogs.length === 0 ? (
             <div className="empty-state">
-              <div>No logs to display</div>
+              <div>{t("No logs to display")}</div>
             </div>
           ) : (
             filteredLogs.map((log, index) => (
@@ -276,7 +286,7 @@ const LogViewer: React.FC = () => {
                 onMouseDown={(e) => handleLogMouseDown(e, index)}
                 onMouseEnter={() => handleLogMouseEnter(index)}
                 onClick={(e) => handleLogClick(index, e)}
-                title="Click to select • Shift+Click for range • Cmd/Ctrl+Click to toggle • Drag to select range"
+                title={t("Click to select • Shift+Click for range • Cmd/Ctrl+Click to toggle • Drag to select range")}
               >
                 <span className="log-text">{log}</span>
               </div>
@@ -287,7 +297,7 @@ const LogViewer: React.FC = () => {
 
         <div className="status-bar">
           <span>{statusBarText}</span>
-          <span>{autoScroll ? "Auto-scroll: ON" : "Auto-scroll: OFF"}</span>
+          <span>{t(autoScroll ? "Auto-scroll: ON" : "Auto-scroll: OFF")}</span>
         </div>
     </div>
   );
