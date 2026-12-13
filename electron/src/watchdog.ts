@@ -237,6 +237,10 @@ export class Watchdog {
       checkCount++;
       const healthy = await this.isReady();
       if (healthy) {
+        // A foreign listener can answer /ready after our child fails to bind.
+        if (!(await this.isPidAlive())) {
+          throw new Error(`${this.opts.name} watchdog: process died before health check passed (pid=${this.processPid})`);
+        }
         logMessage(
           `${this.opts.name} watchdog: health check passed after ${checkCount} attempts (${Date.now() - start}ms total)`
         );

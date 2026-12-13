@@ -14,10 +14,12 @@
  *     synchronous and best-effort).
  *   - Output handler delegation (`onOutput` callback contract).
  *
- * We do NOT test the health-probe loop end-to-end (timing-sensitive).
+ * Readiness responses are stubbed independently of TCP connectivity.
  */
 
 import { EventEmitter } from "events";
+import { createServer } from "net";
+import { z } from "zod";
 
 jest.mock("electron", () => {
   const { EventEmitter: EE } = require("events");
@@ -400,6 +402,38 @@ describe("Watchdog: supervision", () => {
     monitorTick(): Promise<void>;
     isPidAlive(): Promise<boolean>;
   }
+
+  test("does not start when another process answers readiness after the spawned backend exits", async () => {
+    const listener = createServer();
+    await new Promise<void>((resolve, reject) => {
+      listener.once("error", reject);
+      listener.listen(0, "127.0.0.1", resolve);
+    });
+    const { port } = z.object({ port: z.number() }).parse(listener.address());
+    const child = Object.assign(new EventEmitter(), { pid: 1234, kill: jest.fn() });
+    jest.mocked(spawn).mockReturnValueOnce(child);
+    probeHttpOk.mockImplementationOnce(async () => {
+      child.emit("exit", 1, null);
+      return true;
+    });
+    const wd = new Watchdog({
+      name: "nodetool",
+      command: "/mock/node",
+      args: [],
+      pidFilePath: "/tmp/x.pid",
+      healthUrl: `http://127.0.0.1:${port}/health`,
+    });
+    jest.spyOn(internals(wd), "isPidAlive").mockResolvedValue(false);
+    try {
+      const start = wd.start();
+      process.nextTick(() => child.emit("spawn"));
+      await expect(start).rejects.toThrow("process died before health check passed");
+      expect(probeHttpOk).toHaveBeenCalledWith(`http://127.0.0.1:${port}/ready`, expect.anything());
+    } finally {
+      await wd.stopGracefully();
+      await new Promise<void>((resolve) => listener.close(() => resolve()));
+    }
+  });
 
   test("a 503 from /health with a live /ready never restarts the backend", async () => {
     probeHttpOk.mockImplementation(async (url: string) => !url.endsWith("/health"));

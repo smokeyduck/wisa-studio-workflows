@@ -218,11 +218,13 @@ const resolveXdgCacheDir = (
 const getProcessEnv = (): ProcessEnv => {
   const condaPath: string = getCondaEnvPath();
 
-  // Sanitize base env to include only string values
+  // Windows environment keys are case-insensitive, but this plain object is not.
+  // Keep one PATH so child_process does not discard the inherited Path entry.
   const baseEnv: { [key: string]: string } = {};
   for (const [key, value] of Object.entries(process.env)) {
     if (isString(value)) {
-      baseEnv[key] = value;
+      const envKey = process.platform === "win32" && key.toUpperCase() === "PATH" ? "PATH" : key;
+      baseEnv[envKey] = value;
     }
   }
   if (baseEnv.NODETOOL_EXTRA_CA_CERTS) {

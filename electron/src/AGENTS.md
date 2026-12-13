@@ -9,7 +9,7 @@ Desktop application wrapping the NodeTool web UI with native capabilities (local
 ## Prerequisites
 
 - **Use the Node version in [`.nvmrc`](../../.nvmrc).** The development launcher checks that version and passes its executable to the backend. The backend runs on vanilla Node with built-in `node:sqlite`, and remaining native packages ship ABI-stable N-API prebuilds.
-- Use `nvm use` from the repo root (reads `.nvmrc`).
+- `npm run electron:dev` uses the current Node executable if it matches `.nvmrc`. Otherwise, npm fetches or reuses the pinned version from its cache for that launch. It does not change the system Node installation.
 - **electron-builder does not rebuild native modules** (`npmRebuild: false` in `electron-builder.json`). The app `files` exclude native backend modules, and `afterPack` (`scripts/after-pack.cjs`) only rebuilds any foreign-arch node-gyp module when cross-packaging.
 - **One macOS backend bundle feeds both the arm64 and x64 apps.** The release job stages it on an arm64 runner, so npm installs only arm64 per-arch packages. `afterPack` retargets the x64 app: it swaps each foreign-arch package (`@napi-rs/canvas-darwin-*`, `@img/sharp-*`, `@msgpackr-extract/*`, `@esbuild/*`) for its counterpart from the registry, prunes `node-web-audio-api` prebuilds, and rebuilds node-gyp modules whose Mach-O arch differs. A foreign-arch package with no declared counterpart fails the build.
 
@@ -43,8 +43,10 @@ A large library that only some nodes use belongs in `RUNTIME_PACKAGES` (`package
 ```bash
 # From repo root:
 npm run electron            # Build web + Electron, then start
-npm run electron:dev        # Start against web Vite server (requires active conda env)
+npm run electron:dev        # Start Vite and Electron, which starts the backend
 ```
+
+On Windows, starting dev mode replaces the previous dev session for the same checkout. The launcher stops the old Electron watchdog before cleaning up its backend and Vite. If another application owns port 7777 or 3000, quit it before retrying. The launcher does not stop unrelated applications.
 
 ### Tests
 

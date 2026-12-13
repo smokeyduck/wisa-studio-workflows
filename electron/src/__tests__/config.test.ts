@@ -349,6 +349,17 @@ describe('Config', () => {
       expect(result.XDG_CACHE_HOME).toBeUndefined();
     });
 
+    it('preserves the Windows Path from PowerShell under one PATH key', () => {
+      Object.defineProperty(process, 'platform', { value: 'win32' });
+      const powershellDir = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0';
+      delete process.env.PATH;
+      process.env.Path = powershellDir;
+
+      const result = getProcessEnv();
+      expect(Object.keys(result).filter((key) => key.toUpperCase() === 'PATH')).toEqual(['PATH']);
+      expect(result.PATH?.split(path.delimiter).at(-1)).toBe(powershellDir);
+    });
+
     it('should return process environment with conda paths on Unix', () => {
       Object.defineProperty(process, 'platform', {
         value: 'linux'
@@ -472,9 +483,10 @@ describe('Config', () => {
       // has no node on PATH — nodetool-ai/nodetool#6090.
       const resources = fs.mkdtempSync(path.join(os.tmpdir(), 'nt-res-'));
       const runtimeDir = path.join(resources, 'backend', 'runtime');
+      mockReadSettings.mockReturnValue({ CONDA_ENV: path.join(resources, 'conda') });
       fs.mkdirSync(runtimeDir, { recursive: true });
-      fs.writeFileSync(path.join(runtimeDir, 'node'), '#!/bin/sh\n', { mode: 0o755 });
-      Object.defineProperty(process, 'platform', { value: 'linux' });
+      const nodeBinary = process.platform === 'win32' ? 'node.exe' : 'node';
+      fs.writeFileSync(path.join(runtimeDir, nodeBinary), '', { mode: 0o755 });
       const originalPackaged = app.isPackaged;
       const originalResources = (process as any).resourcesPath;
       (app as any).isPackaged = true;

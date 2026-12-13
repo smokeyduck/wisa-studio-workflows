@@ -7,19 +7,14 @@ if (-not $WebDevServerUrl) {
     $WebDevServerUrl = "http://127.0.0.1:3000"
 }
 
-$WebServerPid = $null
+$ErrorActionPreference = "Stop"
+$WebProc = $null
 
-function Cleanup {
-    if ($WebServerPid) {
-        # /T kills the whole tree — stopping only npm.cmd would orphan the
-        # Vite node child it spawned.
-        & taskkill /PID $WebServerPid /T /F 2>$null | Out-Null
+function Stop-WebServer {
+    if ($WebProc -and -not $WebProc.HasExited) {
+        # Stop the tree, not only npm.cmd, which would orphan Vite.
+        & taskkill /PID $WebProc.Id /T /F 2>$null | Out-Null
     }
-}
-
-trap {
-    Cleanup
-    exit 1
 }
 
 # Conda is optional — only Python nodes need it, and the backend starts
@@ -38,57 +33,47 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-Write-Host "Starting web Vite server on $WebDevServerUrl..."
+try {
+    Write-Host "Starting web Vite server on $WebDevServerUrl..."
+    $WebUri = [Uri]$WebDevServerUrl
+    $WebDir = Join-Path $PSScriptRoot "..\web"
+    # Share the console so Vite's output and startup errors stay visible.
+    $WebProc = Start-Process -FilePath "npm.cmd" -ArgumentList @(
+        "run", "dev", "--", "--host", $WebUri.Host, "--port", "$($WebUri.Port)", "--strictPort"
+    ) -WorkingDirectory $WebDir -NoNewWindow -PassThru
 
-# Start-Process, not Start-Job: under Windows PowerShell 5.1 a job runs in a
-# separate process rooted at the user's home directory, so `Set-Location web`
-# fails there and Vite never starts — silently, because nothing reads the
-# job's error stream. -NoNewWindow shares this console, so Vite's output and
-# any startup error stay visible.
-$WebUri = [Uri]$WebDevServerUrl
-$WebDir = Join-Path $PSScriptRoot "..\web"
-$WebProc = Start-Process -FilePath "npm.cmd" -ArgumentList @(
-    "run",
-    "dev",
-    "--",
-    "--host",
-    $WebUri.Host,
-    "--port",
-    "$($WebUri.Port)",
-    "--strictPort"
-) -WorkingDirectory $WebDir -NoNewWindow -PassThru
-
-$WebServerPid = $WebProc.Id
-
-Write-Host "Waiting for Vite server..."
-$MaxAttempts = 300
-$Ready = $false
-
-for ($i = 0; $i -lt $MaxAttempts; $i++) {
-    Start-Sleep -Seconds 1
-    try {
-        $Response = Invoke-WebRequest -Uri $WebDevServerUrl -Method HEAD -UseBasicParsing -ErrorAction Stop
-        if ($Response.StatusCode -eq 200) {
-            $Ready = $true
-            break
-        }
-    } catch {
-        # Server not ready yet
+    Write-Host "Building Electron main/preload bundle while Vite starts..."
+    npm.cmd --prefix electron run vite:build
+    if ($LASTEXITCODE -ne 0) {
+        throw "Electron main/preload build failed (exit $LASTEXITCODE)."
     }
+
+    Write-Host "Waiting for Vite server..."
+    $Deadline = [DateTime]::UtcNow.AddMinutes(5)
+    $Ready = $false
+    while ([DateTime]::UtcNow -lt $Deadline) {
+        if ($WebProc.HasExited) {
+            throw "Vite exited before it was ready (exit $($WebProc.ExitCode))."
+        }
+        try {
+            $Response = Invoke-WebRequest -Uri $WebDevServerUrl -Method HEAD -UseBasicParsing -TimeoutSec 2
+            if ($Response.StatusCode -eq 200) {
+                $Ready = $true
+                break
+            }
+        } catch {
+            Start-Sleep -Milliseconds 500
+        }
+    }
+    if (-not $Ready -or $WebProc.HasExited) {
+        throw "Vite server did not become ready at $WebDevServerUrl."
+    }
+
+    Write-Host "Starting Electron in dev mode..."
+    $env:NT_ELECTRON_DEV_MODE = "1"
+    $env:NT_WEB_DEV_SERVER_URL = $WebDevServerUrl
+    npm.cmd --prefix electron run start:devmode
+    exit $LASTEXITCODE
+} finally {
+    Stop-WebServer
 }
-
-if (-not $Ready) {
-    Write-Error "ERROR: Vite server did not become ready at $WebDevServerUrl."
-    Cleanup
-    exit 1
-}
-
-Write-Host "Building Electron main/preload bundle..."
-npm --prefix electron run vite:build
-
-Write-Host "Starting Electron in dev mode..."
-$env:NT_ELECTRON_DEV_MODE = "1"
-$env:NT_WEB_DEV_SERVER_URL = $WebDevServerUrl
-npm --prefix electron run start:devmode
-
-Cleanup
