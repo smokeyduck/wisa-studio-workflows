@@ -12,6 +12,7 @@ import { colorForType } from "../../config/data_types";
 import { useFavoriteNodesStore } from "../../stores/FavoriteNodesStore";
 import type { NodeMetadata } from "../../stores/ApiTypes";
 import { nodeTypeDisplayName } from "../../constants/nodeTypes";
+import { nodeMetadataDisplay, nodeNamespaceCaption } from "../../i18n/nodeMetadataDisplay";
 
 const rowStyles = (theme: Theme) =>
   css({
@@ -90,7 +91,8 @@ interface NodeLibraryRowProps {
  */
 const NodeLibraryRow = memo<NodeLibraryRowProps>(
   ({ node, onDragStart, onDragEnd, onClick, onHover }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const { title } = nodeMetadataDisplay(node, i18n.language);
     const theme = useTheme();
     const outputType =
       node.outputs.length > 0 ? node.outputs[0].type.type : "";
@@ -173,13 +175,13 @@ const NodeLibraryRow = memo<NodeLibraryRowProps>(
           node.deprecated
             ? replacementTitle
               ? t("i18n-next50-node-menu.library.deprecatedTitleWithReplacement", {
-                  title: node.title,
+                  title,
                   replacement: replacementTitle
                 })
               : t("i18n-next50-node-menu.library.deprecatedTitle", {
-                  title: node.title
+                  title
                 })
-            : node.title
+            : title
         }
       >
         <IconForType
@@ -191,7 +193,7 @@ const NodeLibraryRow = memo<NodeLibraryRowProps>(
         />
         <div className="nl-row-text">
           <Text className="nl-row-title" component="div">
-            {node.title}
+            {title}
             {node.deprecated && (
               <Caption component="span" sx={{ marginLeft: getSpacingPx(SPACING.sm), color: "warning.main" }}>
                 {t("i18n-next50-node-menu.library.deprecated")}
@@ -200,7 +202,7 @@ const NodeLibraryRow = memo<NodeLibraryRowProps>(
           </Text>
           {node.namespace && (
             <Caption className="nl-row-namespace" component="div">
-              {node.namespace}
+              {nodeNamespaceCaption(node.namespace, i18n.language)}
             </Caption>
           )}
         </div>

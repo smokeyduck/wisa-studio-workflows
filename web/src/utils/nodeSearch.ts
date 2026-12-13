@@ -11,6 +11,8 @@ import { rankNodeMetadata, searchTermsFromQuery } from "./nodeRanking";
 import { QUICK_ACTION_NODE_TYPES } from "../config/quickActionNodeTypes";
 import { BM25Index, buildNodeBM25Index } from "./bm25";
 import { matchBasicNodes } from "../config/basicNodes";
+import { nodeMetadataDisplay, snippetCategoryDisplay } from "../i18n/nodeMetadataDisplay";
+import { findSnippetByNodeType } from "../config/snippetMetadata";
 
 export type SearchResultGroup = {
   title: string;
@@ -83,7 +85,13 @@ const addCandidateBoost = (
 let globalPrefixTree: PrefixTreeSearch | null = null;
 let globalBM25Index: BM25Index | null = null;
 let globalSearchEntries: SearchEntry[] | null = null;
+let globalVietnameseIndex: BM25Index | null = null;
+let globalVietnameseTitles = new Map<string, string[]>();
 let globalIndexesHash: string = "";
+
+function foldVietnamese(text: string): string {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").trim();
+}
 
 // WeakMap memo so we don't re-hash the metadata array on every keystroke
 // when the caller passes the same array reference (the common case).
@@ -138,12 +146,15 @@ function ensureIndexes(nodes: NodeMetadata[]) {
     globalPrefixTree &&
     globalBM25Index &&
     globalSearchEntries &&
+    globalVietnameseIndex &&
     globalIndexesHash === nodesHash
   ) {
     return {
       prefixTree: globalPrefixTree,
       bm25: globalBM25Index,
-      entries: globalSearchEntries
+      entries: globalSearchEntries,
+      vietnamese: globalVietnameseIndex,
+      vietnameseTitles: globalVietnameseTitles
     };
   }
 
@@ -176,12 +187,35 @@ function ensureIndexes(nodes: NodeMetadata[]) {
   const prefixTree = new PrefixTreeSearch(PREFIX_TREE_FIELDS);
   prefixTree.indexNodes(nodes);
   const bm25 = buildNodeBM25Index(nodes, extras);
+  const vietnamese = new BM25Index([
+    { name: "title", weight: 4 },
+    { name: "description", weight: 0.8 }
+  ]);
+  const vietnameseTitles = new Map<string, string[]>();
+  vietnamese.index(nodes.flatMap((node) => {
+    const display = nodeMetadataDisplay(node, "vi");
+    if (display === node) {
+      return [];
+    }
+    const title = display.title === node.title ? "" : foldVietnamese(display.title);
+    if (title) {
+      const ids = vietnameseTitles.get(title) ?? [];
+      ids.push(node.node_type);
+      vietnameseTitles.set(title, ids);
+    }
+    const snippet = findSnippetByNodeType(node.node_type);
+    const category = snippet ? snippetCategoryDisplay(snippet.category, "vi") : "";
+    const description = display.description === node.description ? "" : display.description;
+    return [{ id: node.node_type, fields: { title, description: foldVietnamese(`${description} ${category}`) } }];
+  }));
 
   globalPrefixTree = prefixTree;
   globalBM25Index = bm25;
   globalSearchEntries = entries;
+  globalVietnameseIndex = vietnamese;
+  globalVietnameseTitles = vietnameseTitles;
   globalIndexesHash = nodesHash;
-  return { prefixTree, bm25, entries };
+  return { prefixTree, bm25, entries, vietnamese, vietnameseTitles };
 }
 
 /**
@@ -362,6 +396,14 @@ export function rankSearchNodes(
       candidateBoosts,
       collectBM25CandidateBoosts(nodes, expandedSearchTerms)
     );
+    const { vietnamese, vietnameseTitles } = ensureIndexes(nodes);
+    const folded = foldVietnamese(term);
+    for (const result of vietnamese.search(folded, 200)) {
+      addCandidateBoost(candidateBoosts, result.id, result.score * BM25_BOOST_SCALE);
+    }
+    for (const id of vietnameseTitles.get(folded) ?? []) {
+      addCandidateBoost(candidateBoosts, id, 16);
+    }
   }
 
   let ranked = rankNodeMetadata(nodes, expandedSearchTerms, {

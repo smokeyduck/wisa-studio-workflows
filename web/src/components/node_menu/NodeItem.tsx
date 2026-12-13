@@ -25,6 +25,7 @@ import { useFavoriteNodesStore } from "../../stores/FavoriteNodesStore";
 import { useNotificationStore } from "../../stores/NotificationStore";
 import { NOTIFICATION_TIMEOUT_SHORT } from "../../config/constants";
 import { formatNodeDocumentation } from "../../stores/formatNodeDocumentation";
+import { nodeMetadataDisplay, useNodeDescriptions } from "../../i18n/nodeMetadataDisplay";
 import { findSnippetByNodeType } from "../../config/snippetMetadata";
 
 interface NodeItemProps {
@@ -55,7 +56,9 @@ const NodeItem = memo(function NodeItem({
   showDescriptionTooltip = false,
   ref
 }: NodeItemProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const descriptions = useNodeDescriptions(i18n.language);
+  const display = nodeMetadataDisplay(node, i18n.language, descriptions);
   const theme = useTheme();
   // Rows re-render on every keystroke in the node search; a fresh slotProps
   // object per row would defeat the memo on Tooltip and re-serialize its sx.
@@ -107,15 +110,12 @@ const NodeItem = memo(function NodeItem({
   );
 
   const parsedDescription = useMemo(() => {
-    if (!node.description) {
-      return null;
-    }
-    return formatNodeDocumentation(node.description);
-  }, [node.description]);
+    return display.description ? formatNodeDocumentation(display.description) : null;
+  }, [display.description]);
 
   const tooltipContent = useMemo(() => {
     if (!parsedDescription) {
-      return node.title;
+      return display.title;
     }
     return (
       <Box sx={{ maxWidth: 300 }}>
@@ -172,7 +172,7 @@ const NodeItem = memo(function NodeItem({
         )}
       </Box>
     );
-  }, [parsedDescription, node.title]);
+  }, [parsedDescription, display.title, t]);
 
   const onMouseEnter = useCallback(() => {
     setHoveredNode(node);
@@ -311,7 +311,7 @@ const NodeItem = memo(function NodeItem({
         }}
       >
         <HighlightText
-          text={node.title}
+          text={display.title}
           query={searchTerm}
           matchStyle="primary"
         />
@@ -434,8 +434,8 @@ const NodeItem = memo(function NodeItem({
             sx={favoriteButtonSx}
             aria-label={
               isFavorite
-                ? t("i18n-next50-node-menu.favorites.remove", { name: node.title })
-                : t("i18n-next50-node-menu.favorites.add", { name: node.title })
+                ? t("i18n-next50-node-menu.favorites.remove", { name: display.title })
+                : t("i18n-next50-node-menu.favorites.add", { name: display.title })
             }
           />
         )}

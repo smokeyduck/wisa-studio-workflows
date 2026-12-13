@@ -60,6 +60,7 @@ import PlanningUpdateDisplay from "./PlanningUpdateDisplay";
 import NodeChunkDisplay from "./NodeChunkDisplay";
 import NodeResizeHandle from "./NodeResizeHandle";
 import { baseNodePropsEqual } from "./baseNodePropsEqual";
+import { nodeMetadataDisplay } from "../../i18n/nodeMetadataDisplay";
 
 import { useNodeFocusStore } from "../../stores/NodeFocusStore";
 import { useNodes } from "../../contexts/NodeContext";
@@ -373,7 +374,7 @@ const getHeaderColors = (
 };
 
 const BaseNode: React.FC<NodeProps<Node<NodeData>>> = (props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const isDarkMode = useIsDarkMode();
   const { id, type, data, selected, parentId, dragging, height: nodeHeight } = props;
@@ -480,17 +481,14 @@ const BaseNode: React.FC<NodeProps<Node<NodeData>>> = (props) => {
     });
   }, [nodeType.isOutputNode, type, metadata.outputs]);
 
-  const displayTitle = useMemo(() => {
-    const propertyName = isString(data.properties?.name)
-      ? data.properties.name
-      : undefined;
-    return resolveNodeHeaderTitle(
-      type,
-      data.title,
-      metadata.title,
-      propertyName
-    );
-  }, [data.properties?.name, data.title, metadata.title, type]);
+  const propertyName = isString(data.properties?.name) ? data.properties.name : undefined;
+  const headerTitle = resolveNodeHeaderTitle(type, data.title, metadata.title, propertyName);
+  const displayTitle = resolveNodeHeaderTitle(
+    type,
+    data.title,
+    nodeMetadataDisplay(metadata, i18n.language).title,
+    propertyName
+  );
   const showCodeBadge = isCodeNode(type);
   const isCodeTitleEditable = isCodeNodeTitleEditable(type, data);
 
@@ -776,7 +774,8 @@ const BaseNode: React.FC<NodeProps<Node<NodeData>>> = (props) => {
         selected={selected}
         data={data}
         backgroundColor={headerColor}
-        title={displayTitle}
+        title={headerTitle}
+        displayTitle={displayTitle}
         metadataTitle={metadata.title}
         hasParent={hasParent}
         iconType={

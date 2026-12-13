@@ -4,6 +4,7 @@ import { useTheme } from "@mui/material/styles";
 import type { Theme } from "@mui/material/styles";
 import React, { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { nodeNamespaceCaption } from "../../i18n/nodeMetadataDisplay";
 import {
   Text,
   EditorButton,
@@ -381,7 +382,8 @@ const InfoBox = memo(function InfoBox({
   searchResults: NodeMetadata[];
   allSearchMatches: NodeMetadata[];
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const path = nodeNamespaceCaption(selectedPathString, i18n.language);
   const buildContextMessage = () => {
     if (searchTerm.length > minSearchTermLength) {
       const matchCount = searchResults.length;
@@ -389,7 +391,7 @@ const InfoBox = memo(function InfoBox({
       if (selectedPathString) {
         return t("i18n-next74.nodeMenu.namespacePanel.resultsInPath", {
           count: matchCount,
-          path: selectedPathString,
+          path,
           term: searchTerm,
           total: totalMatches
         });
@@ -402,7 +404,7 @@ const InfoBox = memo(function InfoBox({
     if (selectedPathString) {
       return t("i18n-next74.nodeMenu.namespacePanel.nodesInPath", {
         count: searchResults.length,
-        path: selectedPathString
+        path
       });
     }
     return t("i18n-next74.nodeMenu.namespacePanel.nodesMatchFilters", {

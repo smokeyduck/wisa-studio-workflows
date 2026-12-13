@@ -1,6 +1,7 @@
 /**
  * @jest-environment node
  */
+import { nodeMetadataDisplay } from "../../i18n/nodeMetadataDisplay";
 import type { NodeMetadata } from "../../stores/ApiTypes";
 import { rankSearchNodes } from "../nodeSearch";
 
@@ -31,6 +32,32 @@ describe("rankSearchNodes", () => {
     const results = rankSearchNodes(nodes, "image");
     expect(results.length).toBeGreaterThan(0);
     expect(results.every((r) => r.searchInfo !== undefined)).toBe(true);
+  });
+
+  it.each(["Số nguyên", "so nguyen", "Integer"])("finds a built-in with %s while returning its original metadata", (query) => {
+    const integer = makeNode({ node_type: "nodetool.constant.Integer", title: "Integer", namespace: "nodetool.constant" });
+    const others = [makeNode({ node_type: "nodetool.constant.Float", title: "Float", namespace: "nodetool.constant" }), makeNode()];
+    const [first] = rankSearchNodes([integer, ...others], query);
+    expect(first).toMatchObject(integer);
+    expect(first.properties).toBe(integer.properties);
+    expect(integer).not.toHaveProperty("searchInfo");
+  });
+
+  it.each([
+    ["fal.image_to_image.Flux2Klein9BEdit", "Flux 2Klein 9B Edit", "FLUX.2 Klein 9B — Chỉnh sửa ảnh"],
+    ["replicate.image.generate.Qwen_Image_Edit_Plus_Lora_Skin", "Qwen Image Edit Plus Lora Skin", "Qwen Image Edit Plus Skin LoRA — Chỉnh da tự nhiên"]
+  ])("finds and displays the reviewed provider title for %s without running a node", (node_type, title, vietnamese) => {
+    const metadata = Object.freeze(makeNode({ node_type, title }));
+    const candidates = [makeNode(), metadata];
+    for (const query of [title, vietnamese]) {
+      const [result] = rankSearchNodes(candidates, query);
+      expect(result.node_type).toBe(node_type);
+      expect(result.title).toBe(title);
+      expect(nodeMetadataDisplay(result, "vi").title).toBe(vietnamese);
+      expect(nodeMetadataDisplay(result, "en").title).toBe(title);
+    }
+    const changed = { ...metadata, title: `${title} (v2)` };
+    expect(nodeMetadataDisplay(changed, "vi").title).toBe(changed.title);
   });
 
   it("returns empty for no matches", () => {

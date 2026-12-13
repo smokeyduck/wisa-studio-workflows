@@ -1,10 +1,11 @@
 import React, { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import useNodeMenuStore from "../../stores/NodeMenuStore";
 import RenderNamespaces from "./RenderNamespaces";
 import { NamespaceTree } from "../../hooks/useNamespaceTree";
 import NamespaceIcon from "./NamespaceIcon";
 import { useActivateOnKey } from "../../hooks/useActivateOnKey";
-import { getNamespaceDisplayName } from "../../utils/nodeProvider";
+import { nodeNamespaceLabel } from "../../i18n/nodeMetadataDisplay";
 
 interface NamespaceItemProps {
   namespace: string;
@@ -16,18 +17,6 @@ interface NamespaceItemProps {
   tree: NamespaceTree;
 }
 
-const formatNamespaceLabel = (value: string): string => {
-  const displayName = getNamespaceDisplayName(value);
-  if (displayName) {
-    return displayName;
-  }
-  const normalized = value.replaceAll("_", " ");
-  if (normalized.toLowerCase() === "openai") {
-    return "OpenAI";
-  }
-  return normalized;
-};
-
 const NamespaceItem: React.FC<NamespaceItemProps> = ({
   namespace,
   path,
@@ -37,7 +26,9 @@ const NamespaceItem: React.FC<NamespaceItemProps> = ({
   hasChildren,
   tree
 }) => {
+  const { i18n } = useTranslation();
   const setSelectedPath = useNodeMenuStore((state) => state.setSelectedPath);
+  const label = nodeNamespaceLabel(path, i18n.language);
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLLIElement>) => {
@@ -75,8 +66,8 @@ const NamespaceItem: React.FC<NamespaceItemProps> = ({
       >
         <div className="namespace-item">
           {isTopLevel && <NamespaceIcon namespace={namespace} />}
-          <span className="namespace-label">
-            {formatNamespaceLabel(namespace)}
+          <span className={`namespace-label${label !== nodeNamespaceLabel(path, "en") ? " localized" : ""}`}>
+            {label}
           </span>
         </div>
       </li>

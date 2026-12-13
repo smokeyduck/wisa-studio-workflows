@@ -18,6 +18,7 @@ interface NodeHeaderProps {
   id: string;
   metadataTitle: string;
   title?: string;
+  displayTitle?: string;
   hasParent?: boolean;
   showMenu?: boolean;
   data: NodeData;
@@ -119,6 +120,7 @@ const NodeHeaderImpl: React.FC<NodeHeaderProps> = ({
   id,
   metadataTitle,
   title,
+  displayTitle,
   hasParent,
   backgroundColor,
   iconType,
@@ -227,7 +229,7 @@ const NodeHeaderImpl: React.FC<NodeHeaderProps> = ({
   );
 
   const hasIcon = Boolean(iconType);
-  const resolvedTitle = title ?? metadataTitle;
+  const resolvedTitle = displayTitle ?? title ?? metadataTitle;
 
   // Neutral header — category color intentionally dropped to keep chrome quiet.
   const headerStyle: React.CSSProperties | undefined = useMemo(() => {

@@ -5,6 +5,8 @@ import {
   generateSnippetMetadata
 } from "../snippetMetadata";
 import { CODE_SNIPPETS } from "../codeSnippets";
+import { nodeMetadataDisplay } from "../../i18n/nodeMetadataDisplay";
+import viDescriptions from "../../i18n/nodeDescriptionsVi.json";
 import {
   inferInputKeysFromCode,
   inferOutputKeysFromCode
@@ -111,6 +113,21 @@ describe("snippetMetadata", () => {
         expect(entry.outputs.length).toBeGreaterThanOrEqual(1);
       }
     });
+  });
+
+  it("translates only the generated snippet summary with matching tags", () => {
+    const id = "nodetool.validation.validate_string";
+    const snippet = findSnippetByNodeType(id)!;
+    const source = generateSnippetMetadata()[id];
+    const sourceBytes = JSON.stringify(source);
+    const descriptions = viDescriptions as unknown as Readonly<Record<string, readonly [string, string]>>;
+    const vietnamese = nodeMetadataDisplay(source, "vi", descriptions);
+    expect(vietnamese.description).toMatch(/^Chạy đồng thời các phép kiểm tra chuỗi/);
+    expect(vietnamese.description).toContain(`\n    ${snippet.tags.join(", ")}`);
+    expect(nodeMetadataDisplay(source, "en", descriptions).description).toBe(source.description);
+    const changedTags = { ...source, description: `${source.description}, local search tag` };
+    expect(nodeMetadataDisplay(changedTags, "vi", descriptions).description).toBe(changedTags.description);
+    expect(JSON.stringify(source)).toBe(sourceBytes);
   });
 
   describe("declared slot types", () => {

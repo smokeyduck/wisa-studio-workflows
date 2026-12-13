@@ -100,10 +100,12 @@ const namespacePanelStyles = (theme: Theme) =>
       userSelect: "none"
     },
     "& .namespace-item .namespace-label": {
-      textTransform: "capitalize",
       overflow: "hidden",
       textOverflow: "ellipsis",
       minWidth: 0
+    },
+    "& .namespace-item .namespace-label:not(.localized)": {
+      textTransform: "capitalize"
     },
     "& .namespace-item .namespace-icon": {
       color: theme.vars.palette.text.secondary
@@ -248,7 +250,7 @@ const NamespacePanel: React.FC<NamespacePanelProps> = ({ namespaceTree }) => {
           >
             <div className="namespace-item">
               <HomeNamespaceIcon />
-              <span className="namespace-label">
+              <span className="namespace-label localized">
                 {searchTerm.length > minSearchTermLength
                   ? t("i18n-next74.nodeMenu.namespacePanel.allResults")
                   : t("i18n-next74.nodeMenu.namespacePanel.home")}

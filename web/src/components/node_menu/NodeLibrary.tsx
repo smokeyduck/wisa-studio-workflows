@@ -619,7 +619,7 @@ const NodeLibrary = memo<NodeLibraryProps>(
         </div>
 
         <div className="nl-footer">
-          <span>{category.label}</span>
+          <span>{t(`nodeLibrary.categories.${category.id}`, { defaultValue: category.label })}</span>
           {!isMobile && (
             <span className="nl-footer-hint">
               <span className="nl-kbd">{t("nodeLibrary.drag")}</span> {t("nodeLibrary.toAdd")}
