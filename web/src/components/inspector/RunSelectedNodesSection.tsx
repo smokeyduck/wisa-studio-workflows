@@ -90,9 +90,10 @@ const styles = (theme: Theme) =>
       flex: "0 1 auto",
       overflow: "hidden",
       textOverflow: "ellipsis",
-      whiteSpace: "nowrap"
+      whiteSpace: "normal",
+      textAlign: "center"
     },
-    "@container (max-width: 240px)": {
+    "@container (max-width: 300px)": {
       "&": {
         gridTemplateColumns: "minmax(0, 1fr)"
       }
@@ -176,7 +177,7 @@ const RunSelectedNodesSectionInternal: React.FC = () => {
         </Tooltip>
         {inSequence && runProgress !== null ? (
           <Caption size="smaller" color="muted">
-            {`Run ${runProgress.current}/${runProgress.total}`}
+            {t("wisaDesktop.runProgress", { current: runProgress.current, total: runProgress.total })}
           </Caption>
         ) : null}
       </FlexColumn>

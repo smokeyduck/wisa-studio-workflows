@@ -34,7 +34,11 @@ const getNotificationButtonLabel = (unreadCount: number, t: (key: string, option
 };
 
 const NotificationButton: React.FC = React.memo(() => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const dateTime = useMemo(() => new Intl.DateTimeFormat(i18n.language || "en", {
+    dateStyle: "short",
+    timeStyle: "medium"
+  }), [i18n.language]);
   const [notificationAnchor, setNotificationAnchor] =
     useState<null | HTMLElement>(null);
   const { notifications, lastDisplayedTimestamp, updateLastDisplayedTimestamp } =
@@ -123,7 +127,7 @@ const NotificationButton: React.FC = React.memo(() => {
                   key={notification.id}
                   role="listitem"
                   className={`notification-item notification-type-${notification.type}`}
-                  aria-label={`${notification.type} notification: ${notification.content}`}
+                  aria-label={t(`wisaDesktop.notification.${notification.type}`, { message: notification.content })}
                   sx={{
                     p: 2,
                     mb: 1.5,
@@ -167,7 +171,7 @@ const NotificationButton: React.FC = React.memo(() => {
                       mt: 0.5
                     }}
                   >
-                    {notification.timestamp.toLocaleString()}
+                    {dateTime.format(notification.timestamp)}
                   </Caption>
                   <CopyButton
                     value={notification.content}

@@ -4,6 +4,7 @@ import { css } from "@emotion/react";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRouteError } from "react-router-dom";
+import Logo from "./components/Logo";
 import { CopyButton, Text, EditorButton, Box, MOTION, BORDER_RADIUS, Z_INDEX, getSpacingPx, SPACING } from "./components/ui_primitives";
 import { useTheme } from "@mui/material/styles";
 import type { Theme } from "@mui/material/styles";
@@ -28,12 +29,6 @@ const errorBoundaryStyles = (theme: Theme) =>
       alignItems: "center",
       gap: getSpacingPx(SPACING.lg),
       marginBottom: getSpacingPx(SPACING.xxxl)
-    },
-
-    ".logo": {
-      width: 72,
-      height: 72,
-      opacity: 0.85
     },
 
     ".heading": {
@@ -69,7 +64,7 @@ const errorBoundaryStyles = (theme: Theme) =>
 
     ".reload-button": {
       backgroundColor: theme.vars.palette.primary.main,
-      color: theme.vars.palette.grey[1000],
+      color: theme.vars.palette.primary.contrastText,
       padding: `${getSpacingPx(SPACING.md)} ${getSpacingPx(SPACING.xxxl)}`,
       fontSize: "var(--fontSizeNormal)",
       fontWeight: 500,
@@ -213,7 +208,7 @@ const ErrorBoundary: React.FC = () => {
   return (
     <Box css={errorBoundaryStyles(theme)}>
       <Box className="hero">
-        <img src="/logo192.png" alt={t("screen_remaining.errorBoundary.logoAlt")} className="logo" />
+        <Logo size="large" />
         <Text className="heading">{t("screen_remaining.errorBoundary.heading")}</Text>
         <Text className="subtext">
           {t("screen_remaining.errorBoundary.description")}

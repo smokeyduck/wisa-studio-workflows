@@ -361,7 +361,7 @@ export const PanelBodyContent = memo(function PanelBodyContent({
 });
 
 const PanelBottom: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const cssStyles = useMemo(() => styles(theme), [theme]);
   const path = useLocation().pathname;
@@ -533,10 +533,10 @@ const PanelBottom: React.FC = () => {
                   loses focus, so the counts follow the active tab instead. */}
               {workflowActive && currentWorkflowId && (
                 <span className="meta-pair">
-                  <span className="meta-value">{nodeCount}</span>
+                  <span className="meta-value">{nodeCount.toLocaleString(i18n.language)}</span>
                   <span className="meta-key">{t("i18n-next31.panels.nodes", { count: nodeCount })}</span>
                   <span className="sep" aria-hidden>·</span>
-                  <span className="meta-value">{edgeCount}</span>
+                  <span className="meta-value">{edgeCount.toLocaleString(i18n.language)}</span>
                   <span className="meta-key">{t("i18n-next31.panels.edges", { count: edgeCount })}</span>
                 </span>
               )}

@@ -3,6 +3,8 @@
  * control writes settings. It renders only in a Comfy workflow.
  */
 import React, { memo, useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { COMFY_RUN_MODE } from "@nodetool-ai/protocol";
 
 import { useNodes } from "../../contexts/NodeContext";
@@ -32,14 +34,19 @@ const hostOf = (url: string): string => {
 export const comfyTargetLabel = (
   target: string | undefined,
   serverUrl: string | undefined,
-  workerUrl: string | undefined
+  workerUrl: string | undefined,
+  t?: TFunction
 ): string => {
   const kind = target || (serverUrl ? "server" : "cloud");
   if (kind === "server") {
-    return serverUrl ? `Server: ${hostOf(serverUrl)}` : "Server: not set";
+    return serverUrl
+      ? (t?.("wisaDesktop.comfy.serverHost", { host: hostOf(serverUrl) }) ?? `Server: ${hostOf(serverUrl)}`)
+      : (t?.("wisaDesktop.comfy.serverUnset") ?? "Server: not set");
   }
   if (kind === "worker") {
-    return workerUrl ? `Worker: ${hostOf(workerUrl)}` : "Worker: not set";
+    return workerUrl
+      ? (t?.("wisaDesktop.comfy.worker", { name: hostOf(workerUrl) }) ?? `Worker: ${hostOf(workerUrl)}`)
+      : (t?.("wisaDesktop.comfy.workerUnset") ?? "Worker: not set");
   }
   return "Comfy Cloud";
 };
@@ -52,6 +59,7 @@ const ComfyTargetSelector: React.FC = memo(function ComfyTargetSelector() {
 });
 
 const TargetMenu: React.FC = () => {
+  const { t } = useTranslation();
   const target = useRemoteSettingsStore((s) => s.getSettingValue("COMFY_TARGET"));
   const serverUrl = useRemoteSettingsStore((s) =>
     s.getSettingValue("COMFY_SERVER_URL")
@@ -95,16 +103,16 @@ const TargetMenu: React.FC = () => {
       try {
         await updateSettings(settings, secrets);
       } catch (error) {
-        notifyError("The Comfy target could not change", error);
+        notifyError(t("wisaDesktop.comfy.changeFailed"), error);
         return;
       }
       try {
         await reloadComfyNodeCatalog();
       } catch (error) {
-        notifyError("The Comfy target changed, but its nodes could not load", error);
+        notifyError(t("wisaDesktop.comfy.reloadFailed"), error);
       }
     },
-    [updateSettings, addNotification]
+    [updateSettings, addNotification, t]
   );
 
   // A Comfy preset pod has no worker bridge, so it is a server with a URL.
@@ -119,7 +127,7 @@ const TargetMenu: React.FC = () => {
           addNotification({
             type: "warning",
             alert: true,
-            content: `${instance.profile_name} is running, but ComfyUI is not ready yet. The target did not change. Try again when ComfyUI has started.`
+            content: t("wisaDesktop.comfy.notReady", { name: instance.profile_name })
           });
           return;
         }
@@ -134,7 +142,7 @@ const TargetMenu: React.FC = () => {
         { COMFY_WORKER_TOKEN: instance.token ?? "" }
       );
     },
-    [apply, addNotification]
+    [apply, addNotification, t]
   );
 
   const saveServer = useCallback(() => {
@@ -150,13 +158,13 @@ const TargetMenu: React.FC = () => {
         size="small"
         aria-haspopup="menu"
         aria-expanded={Boolean(anchor)}
-        title="Where this Comfy workflow runs"
+        title={t("wisaDesktop.comfy.where")}
         onClick={(event: React.MouseEvent<HTMLElement>) => {
           setDraftUrl(serverUrl ?? "");
           setAnchor(event.currentTarget);
         }}
       >
-        {comfyTargetLabel(target, serverUrl, workerUrl)}
+        {comfyTargetLabel(target, serverUrl, workerUrl, t)}
       </EditorButton>
       <EditorMenu
         anchorEl={anchor}
@@ -168,7 +176,7 @@ const TargetMenu: React.FC = () => {
       >
         <MenuItemPrimitive
           label="Comfy Cloud"
-          secondary="Comfy's GPUs, with your COMFY_API_KEY"
+          secondary={t("wisaDesktop.comfy.cloudHelp")}
           checkable="radio"
           checked={kind === "cloud"}
           onClick={() => void apply({ COMFY_TARGET: "cloud" })}
@@ -176,7 +184,7 @@ const TargetMenu: React.FC = () => {
         {running.map((instance) => (
           <MenuItemPrimitive
             key={instance.id}
-            label={`Worker: ${instance.profile_name}`}
+            label={t("wisaDesktop.comfy.worker", { name: instance.profile_name })}
             secondary={hostOf(instance.ws_url)}
             checkable="radio"
             checked={kind === "worker" && workerUrl === instance.ws_url}
@@ -184,8 +192,8 @@ const TargetMenu: React.FC = () => {
           />
         ))}
         <MenuItemPrimitive
-          label="ComfyUI server"
-          secondary={serverUrl ? hostOf(serverUrl) : "Enter a URL below"}
+          label={t("wisaDesktop.comfy.server")}
+          secondary={serverUrl ? hostOf(serverUrl) : t("wisaDesktop.comfy.enterUrl")}
           checkable="radio"
           checked={kind === "server"}
           disabled={!draftUrl.trim()}
@@ -199,7 +207,7 @@ const TargetMenu: React.FC = () => {
         >
           <TextInput
             compact
-            label="ComfyUI server URL"
+            label={t("wisaDesktop.comfy.url")}
             hideLabel
             placeholder="http://127.0.0.1:8188"
             value={draftUrl}
@@ -209,7 +217,7 @@ const TargetMenu: React.FC = () => {
             }}
           />
           <EditorButton size="small" disabled={!draftUrl.trim()} onClick={saveServer}>
-            Use
+            {t("wisaDesktop.comfy.use")}
           </EditorButton>
         </FlexRow>
       </EditorMenu>

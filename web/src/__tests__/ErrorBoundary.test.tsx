@@ -29,6 +29,8 @@ jest.mock("../components/ui_primitives", () => ({
   BORDER_RADIUS: jest.requireActual("../components/ui_primitives/tokens")
     .BORDER_RADIUS,
   Z_INDEX: jest.requireActual("../components/ui_primitives/tokens").Z_INDEX,
+  ResponsiveImage: jest.requireActual("../components/ui_primitives/ResponsiveImage")
+    .ResponsiveImage,
   CopyButton: ({ value }: { value: string }) => (
     <button data-testid="copy-button">Copy: {String(value).substring(0, 20)}</button>
   ),
@@ -185,9 +187,8 @@ describe("ErrorBoundary", () => {
       </ThemeProvider>
     );
 
-    const logo = screen.getByAltText("NodeTool logo");
-    expect(logo).toBeInTheDocument();
-    expect(logo).toHaveAttribute("src", "/logo192.png");
+    const logo = screen.getByRole("img", { name: "WISA Studio" });
+    expect(logo).toHaveAttribute("src", "/wisa-logo.png");
   });
 
   it("renders CopyButton with stack trace", async () => {
