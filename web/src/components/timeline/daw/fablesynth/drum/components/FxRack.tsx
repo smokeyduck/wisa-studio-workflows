@@ -82,7 +82,7 @@ export function FxRack({ scope = 'pad', onScope }: FxRackProps) {
           <button type="button" className={scope === 'group' ? 'active' : ''} aria-pressed={scope === 'group'} onClick={() => onScope('group')}>{t('i18n-next48.fx.group')}</button>
         </div>}
         <span className="dr-fx-padname">{scope === 'pad' ? `PAD ${String(selectedPad + 1).padStart(2, '0')}` : t('i18n-next107.drum.fx.allPads')}</span>
-        <span className="dr-fx-flow" aria-hidden="true">EQ › OTT › COMP › DRIVE › CHORUS › DELAY › REVERB</span>
+        <span className="dr-fx-flow" aria-hidden="true">{t("timelineCopy.synth.drumFxFlow")}</span>
       </div>
       {scope === 'group' && <KitMixPanel />}
       <div className="fx-rack">

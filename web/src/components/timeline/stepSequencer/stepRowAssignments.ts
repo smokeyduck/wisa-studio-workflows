@@ -119,7 +119,7 @@ export function assignmentGroups(track: TimelineTrack | undefined, t: TFunction)
     return {
       id: `device.${target.deviceId}.${target.param}`,
       label: `${s.group} · ${s.label}`,
-      name: s.label,
+      name: s.defaultName ?? s.label,
       assignment: { type: "automation", target: { kind: "device", deviceId: target.deviceId, param: target.param } }
     };
   };

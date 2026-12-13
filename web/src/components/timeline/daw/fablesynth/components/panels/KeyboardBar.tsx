@@ -37,7 +37,7 @@ function MonoToggle() {
       aria-pressed={on}
       onClick={() => setParam('master.mono', on ? 0 : 1)}
     >
-      MONO
+      {t("timelineCopy.synth.mono")}
     </button>
   );
 }

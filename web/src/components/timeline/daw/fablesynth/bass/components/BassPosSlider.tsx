@@ -90,7 +90,7 @@ export function BassPosSlider({ paramId, accent }: BassPosSliderProps) {
         <div className="bl-pos-fill" style={{ height: `${pct}%` }} />
         <div className="bl-pos-handle" style={{ bottom: `${pct}%` }} />
       </div>
-      <span className="bl-pos-label">POS</span>
+      <span className="bl-pos-label">{t("i18n-next44-fablesynth-controls.vSlider.position")}</span>
     </div>
   );
 }

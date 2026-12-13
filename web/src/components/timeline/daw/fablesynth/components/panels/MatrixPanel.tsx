@@ -158,7 +158,7 @@ export function MatrixPanel() {
             <ModSelect value={r.aux} options={AUX_OPTIONS} label={t('i18n-next45-fablesynth-effects.matrix.routeAuxSource', { route: r.slot })} onChange={(v) => updateSlot(r.slot, { aux: v })} />
             <button className={`mx-pol${r.bi ? ' on' : ''}`} aria-pressed={r.bi}
               aria-label={t('i18n-next45-fablesynth-effects.matrix.routePolarity', { route: r.slot })} title={t('i18n-next45-fablesynth-effects.matrix.polarityTitle')}
-              onClick={() => updateSlot(r.slot, { pol: polarityFor(r.src, !r.bi) })}>{r.bi ? 'BI' : 'UNI'}</button>
+              onClick={() => updateSlot(r.slot, { pol: polarityFor(r.src, !r.bi) })}>{r.bi ? t("timelineCopy.synth.bipolar") : t("timelineCopy.synth.unipolar")}</button>
             <button className="mx-del" aria-label={t('i18n-next45-fablesynth-effects.matrix.removeRoute', { route: r.slot })} title={t('i18n-next45-fablesynth-effects.common.remove')} onClick={() => clearSlot(r.slot)}>×</button>
           </div>
         ))}

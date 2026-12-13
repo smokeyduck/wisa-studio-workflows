@@ -5,6 +5,7 @@
  * and whose telemetry engine is the effect's running `fable-fx` worklet.
  */
 
+import { useTranslation } from "react-i18next";
 import type * as React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -17,7 +18,7 @@ import type { FxPanelAdapter, FxTelemetryEngine } from "../fablesynth/components
 import { PARAMS } from "../fablesynth/params";
 import { SC_SOURCES } from "../fablesynth/engine/sidechain";
 import { FxKnob, FxPower, FxStepper } from "./FxControls";
-import { FABLE_FX_LABELS, FABLE_FX_ON_PARAM, resolvedFableFxParams } from "./fableFxParams";
+import { fableEffectLabel, FABLE_FX_ON_PARAM, resolvedFableFxParams } from "./fableFxParams";
 import type { FableFxHandle } from "./fableFxUnit";
 
 const SILENT: FxTelemetryEngine = {
@@ -44,6 +45,7 @@ export interface FableFxDevice {
 }
 
 export function useFableFxDevice(trackId: string | null, effectId: string): FableFxDevice {
+  const { t } = useTranslation();
   const effect = useTimelineStore((s) =>
     findEffect(
       trackId === null ? s.master?.effects : s.tracks.find((t) => t.id === trackId)?.effects,
@@ -177,7 +179,7 @@ export function useFableFxDevice(trackId: string | null, effectId: string): Fabl
       return (
         <FxPower
           on={on}
-          label={id === onParam ? FABLE_FX_LABELS[kind] : id}
+          label={id === onParam ? fableEffectLabel(kind, t) : id}
           onToggle={() => (id === onParam ? patch({ enabled: !on }) : set(id, on ? 0 : 1))}
         />
       );
@@ -201,7 +203,7 @@ export function useFableFxDevice(trackId: string | null, effectId: string): Fabl
       renderPower: power,
       renderStepper: stepper
     };
-  }, [effect, kind, params, engine, setParam, write, set, end, patch, onParam, tap, trackId, bpm]);
+  }, [effect, kind, params, engine, setParam, write, set, end, patch, onParam, tap, trackId, bpm, t]);
 
   return { effect, adapter };
 }

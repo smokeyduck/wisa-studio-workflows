@@ -99,7 +99,7 @@ export const EffectDevicePopover: React.FC<EffectDevicePopoverProps> = memo(
 
     if (!open || !effect) return null;
     const View = fxView(effectViewKey(effect));
-    const title = effectTitle(effect);
+    const title = effectTitle(effect, t);
     // Open toward the roomier side of the window, so the device sits beside
     // its strip instead of being pushed back over it.
     const vertical = opensUpward(open.anchor) ? "top" : "bottom";
@@ -110,8 +110,8 @@ export const EffectDevicePopover: React.FC<EffectDevicePopoverProps> = memo(
             width allows for. */}
         <FlexColumn sx={{ p: View ? SPACING.xs : SPACING.md, overflow: "auto" }}>
           {View ? (
-            <PanelErrorBoundary panelName={`${title} device`}>
-              <Suspense fallback={<LoadingSpinner size="small" text={`Loading ${title}`} />}>
+            <PanelErrorBoundary panelName={t("timelineCopy.mixer.effectDevice", { title })}>
+              <Suspense fallback={<LoadingSpinner size="small" text={t("batch2_26.daw.devices.loading", { label: title })} />}>
                 <View trackId={open.trackId} effectId={effect.id} />
               </Suspense>
             </PanelErrorBoundary>
@@ -134,7 +134,7 @@ export const EffectDevicePopover: React.FC<EffectDevicePopoverProps> = memo(
           hideBackdrop
           disableScrollLock
           maxWidth={false}
-          aria-label={`${title} device`}
+          aria-label={t("timelineCopy.mixer.effectDevice", { title })}
           data-testid="mixer-effect-window"
         >
           <FlexColumn sx={{ width: View ? effectViewWidth(effect) : "max-content", maxWidth: "100%" }}>
@@ -155,7 +155,7 @@ export const EffectDevicePopover: React.FC<EffectDevicePopoverProps> = memo(
         paperSx={{ width: View ? effectViewWidth(effect) : "max-content" }}
         maxWidth="100vw"
         maxHeight="90vh"
-        aria-label={`${title} device`}
+        aria-label={t("timelineCopy.mixer.effectDevice", { title })}
       >
         <PanelHeader title={title} onClose={onClose} />
         {deviceBody}

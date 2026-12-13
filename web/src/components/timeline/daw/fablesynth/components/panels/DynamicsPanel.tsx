@@ -16,10 +16,10 @@ export function DynamicsPanel({ kind, adapter }: { kind: 'ott' | 'comp'; adapter
   return <section className={`panel panel-dynamics${on ? '' : ' dynamics-bypassed'}`} style={{ gridArea: kind }} aria-label={kind === 'ott' ? t('i18n-next45-fablesynth-effects.dynamics.ottAriaLabel') : t('i18n-next45-fablesynth-effects.dynamics.compressorAriaLabel')}>
     <div className="panel-head">
       {power(fxId(prefix, `fx.${kind}.on`))}
-      <h2>{kind === 'ott' ? 'OTT' : 'COMP'}</h2>
+      <h2>{kind === 'ott' ? 'OTT' : t("timelineCopy.synth.compressorShort")}</h2>
       <span className="dynamics-caption">{on ? kind === 'ott' ? t('i18n-next45-fablesynth-effects.dynamics.threeBand') : `${(params[fxId(prefix, 'fx.comp.ratio')] ?? 4).toFixed(1)}:1 · ${t('i18n-next45-fablesynth-effects.dynamics.softKnee')}` : t('i18n-next45-fablesynth-effects.common.bypass')}</span>
       {kind === 'comp' && <button type="button" className={`comp-auto-toggle${autoOpen ? ' on' : ''}`} aria-pressed={autoOpen}
-        title={t('i18n-next45-fablesynth-effects.dynamics.autoCompTitle')} onClick={() => setAutoOpen(o => !o)}>AUTO</button>}
+        title={t('i18n-next45-fablesynth-effects.dynamics.autoCompTitle')} onClick={() => setAutoOpen(o => !o)}>{t("i18n-next44-fablesynth-controls.dynamics.auto")}</button>}
       <span className="dynamics-legend">{kind === 'ott' ? t('i18n-next45-fablesynth-effects.dynamics.levelGain') : <><i /> {t('i18n-next45-fablesynth-effects.dynamics.input')} <i className="legend-out" /> {t('i18n-next45-fablesynth-effects.dynamics.output')}</>}</span>
     </div>
     <DynamicsView kind={kind} telemetryEngine={adapter.engine} telemetryParams={params} prefix={prefix} />

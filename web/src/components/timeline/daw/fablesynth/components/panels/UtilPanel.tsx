@@ -10,7 +10,7 @@ export function UtilPanel() {
       <div className="util-block">
         <div className="panel-head">
           <span className="ph-power"><PowerButton paramId="sub.on" /></span>
-          <h2>SUB</h2>
+          <h2>{t("i18n-cont-music-09.fableSynth.sections.sub")}</h2>
           <span className="ph-stepper"><Stepper paramId="sub.shape" /></span>
         </div>
         <div className="util-knobs">

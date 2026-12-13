@@ -75,9 +75,9 @@ export function PresetBrowser({ onClose }: { onClose: () => void }) {
     renderDetail: (color) => (
       <>
         <PresetGlyph className="pbr-big" data={live} tables={tables} color={color} fill />
-        <div className="pbr-legend"><span>{t('i18n-next24.presetBrowser.wave')}</span><span>{t('i18n-next24.presetBrowser.filter')}</span><span>ENV</span><span>LFO</span></div>
+        <div className="pbr-legend"><span>{t('i18n-next24.presetBrowser.wave')}</span><span>{t('i18n-next24.presetBrowser.filter')}</span><span>{t("i18n-cont-music-09.fableSynth.sections.envelope")}</span><span>LFO</span></div>
         <dl className="pbr-kv">
-          <dt>{t('i18n-next24.presetBrowser.wave')}</dt><dd>{TABLE_NAMES[live.table] ?? 'USER'} · {fmtPct(live.pos)}</dd>
+          <dt>{t('i18n-next24.presetBrowser.wave')}</dt><dd>{TABLE_NAMES[live.table] ?? t("i18n-next24.wavetable.user")} · {fmtPct(live.pos)}</dd>
           <dt>{t('i18n-next24.presetBrowser.filter')}</dt><dd>{live.filterType < 0 ? t('i18n-next24.presetBrowser.off') : `${FILTER_TYPES[live.filterType]} · ${fmtHz(live.cutoff)}`}</dd>
           <dt>{t('i18n-next24.presetBrowser.resonance')}</dt><dd>{fmtPct(live.res)}</dd>
           <dt>A / D / R</dt><dd>{fmtSec(live.env[0])} / {fmtSec(live.env[1])} / {fmtSec(live.env[3])}</dd>

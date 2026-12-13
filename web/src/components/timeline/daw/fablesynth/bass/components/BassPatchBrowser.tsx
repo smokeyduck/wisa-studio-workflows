@@ -79,7 +79,7 @@ export function BassPatchBrowser({ onClose }: { onClose: () => void }) {
         <PresetGlyph className="pbr-big" data={live} tables={tables} color={color} fill />
         <div className="pbr-legend"><span>{t("i18n-next20.bassPatchBrowser.wave")}</span><span>{t("i18n-next20.bassPatchBrowser.filter")}</span><span>{t("i18n-next20.bassPatchBrowser.env")}</span><span>{t("i18n-next20.bassPatchBrowser.lfo")}</span></div>
         <dl className="pbr-kv">
-          <dt>{t("i18n-next20.bassPatchBrowser.wave")}</dt><dd>{TABLE_NAMES[live.table] ?? 'USER'} · {fmtPct(live.pos)}</dd>
+          <dt>{t("i18n-next20.bassPatchBrowser.wave")}</dt><dd>{TABLE_NAMES[live.table] ?? t("i18n-next24.wavetable.user")} · {fmtPct(live.pos)}</dd>
           <dt>{t("i18n-next20.bassPatchBrowser.filter")}</dt><dd>{BASS_FILTER_TYPES[live.filterType]} · {fmtHz(live.cutoff)}</dd>
           <dt>{t("i18n-next20.bassPatchBrowser.reso")}</dt><dd>{fmtPct(live.res)}</dd>
           <dt>{t("i18n-next20.bassPatchBrowser.envelope")}</dt><dd>{fmtSec(live.env[0])} / {fmtSec(live.env[1])} / {fmtSec(live.env[3])}</dd>

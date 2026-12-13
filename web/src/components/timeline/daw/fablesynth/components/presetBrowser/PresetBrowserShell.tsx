@@ -192,10 +192,10 @@ export function PresetBrowserShell<I extends BrowserItem, S extends BrowserSnaps
             return (
               <div key={e.value} className={`pbr-row${sel ? ' sel' : ''}`}>
                 <button type="button" className="pbr-pick" onClick={() => select(e)} aria-current={sel}>
-                  <span className="pbr-num">{e.user ? 'USR' : String(+e.value.slice(1) + 1).padStart(3, '0')}</span>
+                  <span className="pbr-num">{e.user ? t("timelineCopy.synth.userShort") : String(+e.value.slice(1) + 1).padStart(3, '0')}</span>
                   <span className="pbr-text">
                     <span className="pbr-name">{e.name}</span>
-                    <span className="pbr-tags">{e.user ? 'user' : [e.role, ...e.tags].filter(Boolean).join(' · ')}</span>
+                    <span className="pbr-tags">{e.user ? t("i18n-next24.presetBrowser.user") : [e.role, ...e.tags].filter(Boolean).join(' · ')}</span>
                   </span>
                   {a.renderGlyph(e, sel ? rowOn : ROW_DIM)}
                 </button>

@@ -171,6 +171,10 @@ export type ParamType = 'bool' | 'enum';
 export interface ParamDef {
   id: string;
   label?: string;
+  /** Catalog keys for display only. The engine keeps its raw short label. */
+  labelKey?: string;
+  shortLabelKey?: string;
+  labelNumber?: number;
   min?: number;
   max?: number;
   def: number;
@@ -187,16 +191,16 @@ function oscParams(prefix: string, defOn: number, defTable: number): ParamDef[] 
   return [
     { id: `${prefix}.on`, type: 'bool', def: defOn },
     { id: `${prefix}.table`, type: 'enum', options: TABLE_NAMES, def: defTable },
-    { id: `${prefix}.pos`, label: 'POS', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.oct`, label: 'OCT', min: -3, max: 3, def: 0, curve: 'int', fmt: fmtSigned },
-    { id: `${prefix}.semi`, label: 'SEMI', min: -12, max: 12, def: 0, curve: 'int', fmt: fmtSigned },
-    { id: `${prefix}.fine`, label: 'FINE', min: -100, max: 100, def: 0, curve: 'int', fmt: fmtSigned },
-    { id: `${prefix}.unison`, label: 'UNI', min: 1, max: 16, def: 1, curve: 'int', fmt: (v) => String(Math.round(v)) },
-    { id: `${prefix}.detune`, label: 'DETUNE', min: 0, max: 1, def: 0.2, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.spread`, label: 'SPREAD', min: 0, max: 1, def: 0.6, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.blend`, label: 'BLEND', min: 0, max: 1, def: 1.0, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.level`, label: 'LEVEL', min: 0, max: 1, def: 0.75, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.pan`, label: 'PAN', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtPan },
+    { id: `${prefix}.pos`, label: 'POS', labelKey: 'i18n-next44-fablesynth-controls.vSlider.position', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.oct`, label: 'OCT', labelKey: 'i18n-cont-music-09.harmony.octaveShort', shortLabelKey: 'timelineCopy.parameters.oct.short', min: -3, max: 3, def: 0, curve: 'int', fmt: fmtSigned },
+    { id: `${prefix}.semi`, label: 'SEMI', labelKey: 'timelineCopy.parameters.semi.full', shortLabelKey: 'timelineCopy.parameters.semi.short', min: -12, max: 12, def: 0, curve: 'int', fmt: fmtSigned },
+    { id: `${prefix}.fine`, label: 'FINE', labelKey: 'timelineCopy.parameters.fine.full', shortLabelKey: 'timelineCopy.parameters.fine.short', min: -100, max: 100, def: 0, curve: 'int', fmt: fmtSigned },
+    { id: `${prefix}.unison`, label: 'UNI', labelKey: 'timelineCopy.parameters.uni.full', shortLabelKey: 'timelineCopy.parameters.uni.short', min: 1, max: 16, def: 1, curve: 'int', fmt: (v) => String(Math.round(v)) },
+    { id: `${prefix}.detune`, label: 'DETUNE', labelKey: 'timelineCopy.parameters.detune.full', shortLabelKey: 'timelineCopy.parameters.detune.short', min: 0, max: 1, def: 0.2, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.spread`, label: 'SPREAD', labelKey: 'timelineCopy.parameters.spread.full', shortLabelKey: 'timelineCopy.parameters.spread.short', min: 0, max: 1, def: 0.6, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.blend`, label: 'BLEND', labelKey: 'timelineCopy.parameters.blend.full', shortLabelKey: 'timelineCopy.parameters.blend.short', min: 0, max: 1, def: 1.0, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.level`, label: 'LEVEL', labelKey: 'timelineCopy.parameters.level.full', shortLabelKey: 'timelineCopy.parameters.level.short', min: 0, max: 1, def: 0.75, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.pan`, label: 'PAN', labelKey: 'timelineCopy.parameters.pan.full', shortLabelKey: 'timelineCopy.parameters.pan.short', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtPan },
   ];
 }
 
@@ -206,22 +210,22 @@ function filterParams(prefix: string, defOn: number, defType: number, defCut: nu
   return [
     { id: `${prefix}.on`, type: 'bool', def: defOn },
     { id: `${prefix}.type`, type: 'enum', options: FILTER_TYPES, def: defType },
-    { id: `${prefix}.cutoff`, label: 'CUTOFF', min: 20, max: 20000, def: defCut, curve: 'log', fmt: fmtHz },
-    { id: `${prefix}.res`, label: 'RES', min: 0, max: 1, def: 0.18, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.drive`, label: 'DRIVE', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
-    { id: `${prefix}.env`, label: 'ENV', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtBi },
-    { id: `${prefix}.key`, label: 'KEY', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.cutoff`, label: 'CUTOFF', labelKey: 'timelineCopy.parameters.cutoff.full', shortLabelKey: 'timelineCopy.parameters.cutoff.short', min: 20, max: 20000, def: defCut, curve: 'log', fmt: fmtHz },
+    { id: `${prefix}.res`, label: 'RES', labelKey: 'timelineCopy.parameters.res.full', shortLabelKey: 'timelineCopy.parameters.res.short', min: 0, max: 1, def: 0.18, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.drive`, label: 'DRIVE', labelKey: 'timelineCopy.parameters.drive.full', shortLabelKey: 'timelineCopy.parameters.drive.short', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.env`, label: 'ENV', labelKey: 'i18n-cont-music-09.fableSynth.sections.envelope', shortLabelKey: 'timelineCopy.parameters.env.short', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtBi },
+    { id: `${prefix}.key`, label: 'KEY', labelKey: 'timelineCopy.parameters.key.full', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
   ];
 }
 
 function lfoParams(prefix: string, defRate: number): ParamDef[] {
   return [
     { id: `${prefix}.shape`, type: 'enum', options: LFO_SHAPES, def: 0 },
-    { id: `${prefix}.rate`, label: 'RATE', min: 0.02, max: 30, def: defRate, curve: 'log', fmt: (v) => v.toFixed(2) + ' Hz' },
+    { id: `${prefix}.rate`, label: 'RATE', labelKey: 'timelineCopy.parameters.rate.full', min: 0.02, max: 30, def: defRate, curve: 'log', fmt: (v) => v.toFixed(2) + ' Hz' },
     { id: `${prefix}.sync`, type: 'bool', def: 0 },
     { id: `${prefix}.syncrate`, type: 'enum', options: LFO_DIVS, def: 2 },
-    { id: `${prefix}.rise`, label: 'RISE', min: 0, max: 5, def: 0, curve: 'lin', fmt: fmtSec },
-    { id: `${prefix}.phase`, label: 'PHASE', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+    { id: `${prefix}.rise`, label: 'RISE', labelKey: 'timelineCopy.parameters.rise.full', shortLabelKey: 'timelineCopy.parameters.rise.short', min: 0, max: 5, def: 0, curve: 'lin', fmt: fmtSec },
+    { id: `${prefix}.phase`, label: 'PHASE', labelKey: 'timelineCopy.parameters.phase.full', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
     { id: `${prefix}.retrig`, type: 'bool', def: 1 },
   ];
 }
@@ -232,7 +236,7 @@ function matParams(n: number): ParamDef[] {
   return [
     { id: `mat${n}.src`, type: 'enum', options: MOD_SOURCES, def: 0 },
     { id: `mat${n}.dst`, type: 'enum', options: MOD_DESTS, def: 0 },
-    { id: `mat${n}.amt`, label: 'AMT', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtBi },
+    { id: `mat${n}.amt`, label: 'AMT', labelKey: 'timelineCopy.parameters.amt.full', shortLabelKey: 'timelineCopy.parameters.amt.short', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtBi },
   ];
 }
 
@@ -242,24 +246,24 @@ export const PARAM_DEFS: ParamDef[] = [
 
   { id: 'sub.on', type: 'bool', def: 0 },
   { id: 'sub.shape', type: 'enum', options: SUB_SHAPES, def: 0 },
-  { id: 'sub.oct', label: 'OCT', min: -2, max: -1, def: -1, curve: 'int', fmt: fmtSigned },
-  { id: 'sub.level', label: 'LEVEL', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'sub.oct', label: 'OCT', labelKey: 'i18n-cont-music-09.harmony.octaveShort', shortLabelKey: 'timelineCopy.parameters.oct.short', min: -2, max: -1, def: -1, curve: 'int', fmt: fmtSigned },
+  { id: 'sub.level', label: 'LEVEL', labelKey: 'timelineCopy.parameters.level.full', shortLabelKey: 'timelineCopy.parameters.level.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
   { id: 'noise.on', type: 'bool', def: 0 },
   { id: 'noise.type', type: 'enum', options: NOISE_TYPES, def: 0 },
-  { id: 'noise.level', label: 'LEVEL', min: 0, max: 1, def: 0.25, curve: 'lin', fmt: fmtPct },
+  { id: 'noise.level', label: 'LEVEL', labelKey: 'timelineCopy.parameters.level.full', shortLabelKey: 'timelineCopy.parameters.level.short', min: 0, max: 1, def: 0.25, curve: 'lin', fmt: fmtPct },
 
   ...filterParams('filter', 1, 1, 9000),
   { id: 'filter.route', type: 'enum', options: FILTER_ROUTES, def: 0 },
   ...filterParams('filter2', 0, 0, 2000),
 
-  { id: 'env1.a', label: 'ATK', min: 0.001, max: 8, def: 0.004, curve: 'log', fmt: fmtSec },
-  { id: 'env1.d', label: 'DEC', min: 0.005, max: 10, def: 0.25, curve: 'log', fmt: fmtSec },
-  { id: 'env1.s', label: 'SUS', min: 0, max: 1, def: 0.8, curve: 'lin', fmt: fmtPct },
-  { id: 'env1.r', label: 'REL', min: 0.005, max: 12, def: 0.3, curve: 'log', fmt: fmtSec },
-  { id: 'env2.a', label: 'ATK', min: 0.001, max: 8, def: 0.01, curve: 'log', fmt: fmtSec },
-  { id: 'env2.d', label: 'DEC', min: 0.005, max: 10, def: 0.35, curve: 'log', fmt: fmtSec },
-  { id: 'env2.s', label: 'SUS', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
-  { id: 'env2.r', label: 'REL', min: 0.005, max: 12, def: 0.3, curve: 'log', fmt: fmtSec },
+  { id: 'env1.a', label: 'ATK', labelKey: 'timelineCopy.parameters.atk.full', shortLabelKey: 'timelineCopy.parameters.atk.short', min: 0.001, max: 8, def: 0.004, curve: 'log', fmt: fmtSec },
+  { id: 'env1.d', label: 'DEC', labelKey: 'timelineCopy.parameters.dec.full', shortLabelKey: 'timelineCopy.parameters.dec.short', min: 0.005, max: 10, def: 0.25, curve: 'log', fmt: fmtSec },
+  { id: 'env1.s', label: 'SUS', labelKey: 'timelineCopy.parameters.sus.full', shortLabelKey: 'timelineCopy.parameters.sus.short', min: 0, max: 1, def: 0.8, curve: 'lin', fmt: fmtPct },
+  { id: 'env1.r', label: 'REL', labelKey: 'timelineCopy.parameters.rel.full', shortLabelKey: 'timelineCopy.parameters.rel.short', min: 0.005, max: 12, def: 0.3, curve: 'log', fmt: fmtSec },
+  { id: 'env2.a', label: 'ATK', labelKey: 'timelineCopy.parameters.atk.full', shortLabelKey: 'timelineCopy.parameters.atk.short', min: 0.001, max: 8, def: 0.01, curve: 'log', fmt: fmtSec },
+  { id: 'env2.d', label: 'DEC', labelKey: 'timelineCopy.parameters.dec.full', shortLabelKey: 'timelineCopy.parameters.dec.short', min: 0.005, max: 10, def: 0.35, curve: 'log', fmt: fmtSec },
+  { id: 'env2.s', label: 'SUS', labelKey: 'timelineCopy.parameters.sus.full', shortLabelKey: 'timelineCopy.parameters.sus.short', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+  { id: 'env2.r', label: 'REL', labelKey: 'timelineCopy.parameters.rel.full', shortLabelKey: 'timelineCopy.parameters.rel.short', min: 0.005, max: 12, def: 0.3, curve: 'log', fmt: fmtSec },
 
   ...lfoParams('lfo1', 2),
   ...lfoParams('lfo2', 5),
@@ -269,103 +273,103 @@ export const PARAM_DEFS: ParamDef[] = [
   // Four-band EQ. Keep the original gain IDs and defaults for existing patches;
   // additional controls are appended below to preserve parameter indices.
   { id: 'fx.eq.on', type: 'bool', def: 0 },
-  { id: 'fx.eq.low', label: 'LOW', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
-  { id: 'fx.eq.mid', label: 'MID', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
-  { id: 'fx.eq.mfreq', label: 'FREQ', min: 20, max: 20000, def: 900, curve: 'log', fmt: fmtHz },
-  { id: 'fx.eq.high', label: 'HIGH', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
+  { id: 'fx.eq.low', label: 'LOW', labelKey: 'timelineCopy.parameters.low.full', shortLabelKey: 'timelineCopy.parameters.low.short', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
+  { id: 'fx.eq.mid', label: 'MID', labelKey: 'timelineCopy.parameters.mid.full', shortLabelKey: 'timelineCopy.parameters.mid.short', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
+  { id: 'fx.eq.mfreq', label: 'FREQ', labelKey: 'timelineCopy.parameters.freq.full', min: 20, max: 20000, def: 900, curve: 'log', fmt: fmtHz },
+  { id: 'fx.eq.high', label: 'HIGH', labelKey: 'timelineCopy.parameters.high.full', shortLabelKey: 'timelineCopy.parameters.high.short', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
 
   { id: 'fx.drive.on', type: 'bool', def: 0 },
-  { id: 'fx.drive.amt', label: 'AMOUNT', min: 0, max: 1, def: 0.3, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.drive.mix', label: 'MIX', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.drive.amt', label: 'AMOUNT', labelKey: 'timelineCopy.parameters.amount.full', shortLabelKey: 'timelineCopy.parameters.amount.short', min: 0, max: 1, def: 0.3, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.drive.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
   { id: 'fx.chorus.on', type: 'bool', def: 0 },
-  { id: 'fx.chorus.rate', label: 'RATE', min: 0.05, max: 8, def: 0.6, curve: 'log', fmt: (v) => v.toFixed(2) + ' Hz' },
-  { id: 'fx.chorus.depth', label: 'DEPTH', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.chorus.mix', label: 'MIX', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.chorus.rate', label: 'RATE', labelKey: 'timelineCopy.parameters.rate.full', min: 0.05, max: 8, def: 0.6, curve: 'log', fmt: (v) => v.toFixed(2) + ' Hz' },
+  { id: 'fx.chorus.depth', label: 'DEPTH', labelKey: 'timelineCopy.parameters.depth.full', shortLabelKey: 'timelineCopy.parameters.depth.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.chorus.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
   { id: 'fx.delay.on', type: 'bool', def: 0 },
-  { id: 'fx.delay.time', label: 'TIME', min: 0.02, max: 1.5, def: 0.36, curve: 'log', fmt: fmtSec },
-  { id: 'fx.delay.fb', label: 'FDBK', min: 0, max: 0.92, def: 0.35, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.delay.mix', label: 'MIX', min: 0, max: 1, def: 0.3, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.delay.time', label: 'TIME', labelKey: 'timelineCopy.parameters.time.full', shortLabelKey: 'timelineCopy.parameters.time.short', min: 0.02, max: 1.5, def: 0.36, curve: 'log', fmt: fmtSec },
+  { id: 'fx.delay.fb', label: 'FDBK', labelKey: 'timelineCopy.parameters.fdbk.full', min: 0, max: 0.92, def: 0.35, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.delay.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 0.3, curve: 'lin', fmt: fmtPct },
   { id: 'fx.reverb.on', type: 'bool', def: 0 },
-  { id: 'fx.reverb.size', label: 'SIZE', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.reverb.mix', label: 'MIX', min: 0, max: 1, def: 0.3, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.reverb.size', label: 'SIZE', labelKey: 'timelineCopy.parameters.size.full', shortLabelKey: 'timelineCopy.parameters.size.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.reverb.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 0.3, curve: 'lin', fmt: fmtPct },
 
   // Leveling "glue" compressor — the last FX. Defaults ON so patches sit at
   // roughly the same loudness (WebAudio DynamicsCompressor semantics).
   { id: 'fx.comp.on', type: 'bool', def: 1 },
-  { id: 'fx.comp.thr', label: 'THRESH', min: -40, max: 0, def: -18, curve: 'lin', fmt: (v) => Math.round(v) + ' dB' },
-  { id: 'fx.comp.gain', label: 'MAKEUP', min: 0, max: 12, def: 4, curve: 'lin', fmt: (v) => '+' + v.toFixed(1) + ' dB' },
+  { id: 'fx.comp.thr', label: 'THRESH', labelKey: 'timelineCopy.parameters.thresh.full', min: -40, max: 0, def: -18, curve: 'lin', fmt: (v) => Math.round(v) + ' dB' },
+  { id: 'fx.comp.gain', label: 'MAKEUP', labelKey: 'timelineCopy.parameters.makeup.full', shortLabelKey: 'timelineCopy.parameters.makeup.short', min: 0, max: 12, def: 4, curve: 'lin', fmt: (v) => '+' + v.toFixed(1) + ' dB' },
 
   // Final visible gain stage: after FX, before DC blocking and limiting.
-  { id: 'master.volume', label: 'OUTPUT', min: 0, max: 1, def: 0.75, curve: 'lin', fmt: fmtPct },
-  { id: 'master.glide', label: 'GLIDE', min: 0, max: 0.5, def: 0, curve: 'lin', fmt: fmtSec },
+  { id: 'master.volume', label: 'OUTPUT', labelKey: 'i18n-cont-music-09.fableSynth.sections.output', shortLabelKey: 'timelineCopy.parameters.output.short', min: 0, max: 1, def: 0.75, curve: 'lin', fmt: fmtPct },
+  { id: 'master.glide', label: 'GLIDE', labelKey: 'timelineCopy.parameters.glide.full', shortLabelKey: 'timelineCopy.parameters.glide.short', min: 0, max: 0.5, def: 0, curve: 'lin', fmt: fmtSec },
   { id: 'master.mono', type: 'bool', def: 0 },
 
   // Note sequencer. seq.bpm also drives the worklet's virtual transport, so
   // synced LFOs phase-lock to the sequencer tempo while it plays.
   { id: 'seq.bpm', label: 'BPM', min: 60, max: 200, def: 120, curve: 'int', fmt: (v) => String(Math.round(v)) },
-  { id: 'seq.swing', label: 'SWING', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
-  { id: 'seq.root', label: 'ROOT', min: 24, max: 72, def: 48, curve: 'int', fmt: fmtNote },
+  { id: 'seq.swing', label: 'SWING', labelKey: 'timelineCopy.parameters.swing.full', shortLabelKey: 'timelineCopy.parameters.swing.short', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+  { id: 'seq.root', label: 'ROOT', labelKey: 'i18n-next20.chordEditor.root', shortLabelKey: 'timelineCopy.parameters.root.short', min: 24, max: 72, def: 48, curve: 'int', fmt: fmtNote },
 
   // Appended to retain all established WT-1 parameter IDs. Dynamics has
   // automatic level matching; fx.comp.gain remains serialized only.
   { id: 'fx.ott.on', type: 'bool', def: 0 },
-  { id: 'fx.ott.depth', label: 'DEPTH', min: 0, max: 1, def: 0.35, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.ott.time', label: 'TIME', min: 0.01, max: 10, def: 1, curve: 'log', fmt: fmtPct },
-  { id: 'fx.ott.up', label: 'UPWARD', min: 0, max: 2, def: 1, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.ott.down', label: 'DOWNWARD', min: 0, max: 2, def: 1, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.ott.depth', label: 'DEPTH', labelKey: 'timelineCopy.parameters.depth.full', shortLabelKey: 'timelineCopy.parameters.depth.short', min: 0, max: 1, def: 0.35, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.ott.time', label: 'TIME', labelKey: 'timelineCopy.parameters.time.full', shortLabelKey: 'timelineCopy.parameters.time.short', min: 0.01, max: 10, def: 1, curve: 'log', fmt: fmtPct },
+  { id: 'fx.ott.up', label: 'UPWARD', labelKey: 'timelineCopy.parameters.upward.full', min: 0, max: 2, def: 1, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.ott.down', label: 'DOWNWARD', labelKey: 'timelineCopy.parameters.downward.full', min: 0, max: 2, def: 1, curve: 'lin', fmt: fmtPct },
 
   // Web parametric EQ extension: shelves + two bells, all freely tunable.
-  { id: 'fx.eq.lfreq', label: 'FREQ', min: 20, max: 20000, def: 120, curve: 'log', fmt: fmtHz },
-  { id: 'fx.eq.m2freq', label: 'FREQ', min: 20, max: 20000, def: 2500, curve: 'log', fmt: fmtHz },
-  { id: 'fx.eq.hfreq', label: 'FREQ', min: 20, max: 20000, def: 6000, curve: 'log', fmt: fmtHz },
-  { id: 'fx.eq.mid2', label: 'GAIN', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
+  { id: 'fx.eq.lfreq', label: 'FREQ', labelKey: 'timelineCopy.parameters.freq.full', min: 20, max: 20000, def: 120, curve: 'log', fmt: fmtHz },
+  { id: 'fx.eq.m2freq', label: 'FREQ', labelKey: 'timelineCopy.parameters.freq.full', min: 20, max: 20000, def: 2500, curve: 'log', fmt: fmtHz },
+  { id: 'fx.eq.hfreq', label: 'FREQ', labelKey: 'timelineCopy.parameters.freq.full', min: 20, max: 20000, def: 6000, curve: 'log', fmt: fmtHz },
+  { id: 'fx.eq.mid2', label: 'GAIN', labelKey: 'timelineCopy.parameters.gain.full', shortLabelKey: 'timelineCopy.parameters.gain.short', min: -15, max: 15, def: 0, curve: 'lin', fmt: fmtDb },
   ...(['l', 'm', 'm2', 'h'] as const).flatMap((band, i): ParamDef[] => [
     { id: `fx.eq.${band}q`, label: 'Q', min: 0.2, max: 12, def: i === 0 || i === 3 ? Math.SQRT1_2 : 0.9, curve: 'log', fmt: v => v.toFixed(2) },
     { id: `fx.eq.${band}type`, type: 'enum', options: ['LOW SHELF', 'BELL', 'HIGH SHELF'], def: i === 0 ? 0 : i === 3 ? 2 : 1 },
     { id: `fx.eq.${band}on`, type: 'bool', def: 1 },
   ]),
   // Tape echo extension; keep the original delay IDs and saved timings.
-  { id: 'fx.delay.tone', label: 'TONE', min: 400, max: 12000, def: 4500, curve: 'log', fmt: fmtHz },
-  { id: 'fx.delay.sat', label: 'SAT', min: 0, max: 1, def: 0.2, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.delay.wow', label: 'WOW', min: 0, max: 1, def: 0.18, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.delay.flutter', label: 'FLUTTER', min: 0, max: 1, def: 0.12, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.delay.width', label: 'WIDTH', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.delay.tone', label: 'TONE', labelKey: 'timelineCopy.parameters.tone.full', min: 400, max: 12000, def: 4500, curve: 'log', fmt: fmtHz },
+  { id: 'fx.delay.sat', label: 'SAT', labelKey: 'timelineCopy.parameters.sat.full', shortLabelKey: 'timelineCopy.parameters.sat.short', min: 0, max: 1, def: 0.2, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.delay.wow', label: 'WOW', labelKey: 'timelineCopy.parameters.wow.full', shortLabelKey: 'timelineCopy.parameters.wow.short', min: 0, max: 1, def: 0.18, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.delay.flutter', label: 'FLUTTER', labelKey: 'timelineCopy.parameters.flutter.full', shortLabelKey: 'timelineCopy.parameters.flutter.short', min: 0, max: 1, def: 0.12, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.delay.width', label: 'WIDTH', labelKey: 'timelineCopy.parameters.width.full', shortLabelKey: 'timelineCopy.parameters.width.short', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
   { id: 'fx.delay.mode', type: 'enum', options: ['PING PONG', 'STEREO'], def: 0 },
   { id: 'fx.delay.sync', type: 'bool', def: 0 },
   { id: 'fx.delay.div', type: 'enum', options: ['1/4', '1/4.', '1/8', '1/8.', '1/8T', '1/16'], def: 3 },
   // Dynamics and drive extensions. Neutral defaults preserve existing patches.
-  { id: 'fx.comp.att', label: 'ATTACK', min: 0.0001, max: 0.1, def: 0.003, curve: 'log', fmt: v => v < 0.01 ? (v * 1000).toFixed(1) + ' ms' : fmtSec(v) },
-  { id: 'fx.comp.rel', label: 'RELEASE', min: 0.01, max: 2, def: 0.25, curve: 'log', fmt: fmtSec },
-  { id: 'fx.comp.ratio', label: 'RATIO', min: 1, max: 20, def: 4, curve: 'log', fmt: v => v.toFixed(1) + ':1' },
-  { id: 'fx.drive.tone', label: 'TONE', min: -1, max: 1, def: 0, curve: 'lin', fmt: v => v === 0 ? 'NEUTRAL' : `${Math.round(Math.abs(v) * 100)}% ${v < 0 ? 'DARK' : 'BRIGHT'}` },
+  { id: 'fx.comp.att', label: 'ATTACK', labelKey: 'timelineCopy.parameters.attack.full', shortLabelKey: 'timelineCopy.parameters.attack.short', min: 0.0001, max: 0.1, def: 0.003, curve: 'log', fmt: v => v < 0.01 ? (v * 1000).toFixed(1) + ' ms' : fmtSec(v) },
+  { id: 'fx.comp.rel', label: 'RELEASE', labelKey: 'timelineCopy.parameters.release.full', shortLabelKey: 'timelineCopy.parameters.release.short', min: 0.01, max: 2, def: 0.25, curve: 'log', fmt: fmtSec },
+  { id: 'fx.comp.ratio', label: 'RATIO', labelKey: 'timelineCopy.parameters.ratio.full', shortLabelKey: 'timelineCopy.parameters.ratio.short', min: 1, max: 20, def: 4, curve: 'log', fmt: v => v.toFixed(1) + ':1' },
+  { id: 'fx.drive.tone', label: 'TONE', labelKey: 'timelineCopy.parameters.tone.full', min: -1, max: 1, def: 0, curve: 'lin', fmt: v => v === 0 ? 'NEUTRAL' : `${Math.round(Math.abs(v) * 100)}% ${v < 0 ? 'DARK' : 'BRIGHT'}` },
   { id: 'fx.drive.type', type: 'enum', options: ['SOFT', 'TAPE', 'HARD'], def: 0 },
   // LAB page (native LabFx). Stages default off; the web engine does not
   // render them yet but keeps the values so sessions round-trip.
   { id: 'fx.crush.on', type: 'bool', def: 0 },
-  { id: 'fx.crush.bits', label: 'BITS', min: 1, max: 16, def: 6, curve: 'lin', fmt: v => v.toFixed(1) },
-  { id: 'fx.crush.rate', label: 'RATE', min: 200, max: 48000, def: 6000, curve: 'log', fmt: fmtHz },
-  { id: 'fx.crush.chaos', label: 'CHAOS', min: 0, max: 1, def: 0.2, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.crush.mix', label: 'MIX', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.crush.bits', label: 'BITS', labelKey: 'timelineCopy.parameters.bits.full', min: 1, max: 16, def: 6, curve: 'lin', fmt: v => v.toFixed(1) },
+  { id: 'fx.crush.rate', label: 'RATE', labelKey: 'timelineCopy.parameters.rate.full', min: 200, max: 48000, def: 6000, curve: 'log', fmt: fmtHz },
+  { id: 'fx.crush.chaos', label: 'CHAOS', labelKey: 'timelineCopy.parameters.chaos.full', shortLabelKey: 'timelineCopy.parameters.chaos.short', min: 0, max: 1, def: 0.2, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.crush.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
   { id: 'fx.reso.on', type: 'bool', def: 0 },
-  { id: 'fx.reso.note', label: 'NOTE', min: 24, max: 84, def: 48, curve: 'int', fmt: fmtNote },
+  { id: 'fx.reso.note', label: 'NOTE', labelKey: 'timelineCopy.parameters.note.full', min: 24, max: 84, def: 48, curve: 'int', fmt: fmtNote },
   { id: 'fx.reso.chord', type: 'enum', options: ['OCTAVES', 'FIFTHS', 'MINOR 7', 'MAJOR 9', 'SUS 4', 'TRITONE'], def: 2 },
-  { id: 'fx.reso.decay', label: 'DECAY', min: 0, max: 1, def: 0.7, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.reso.mix', label: 'MIX', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.reso.decay', label: 'DECAY', labelKey: 'timelineCopy.parameters.decay.full', shortLabelKey: 'timelineCopy.parameters.decay.short', min: 0, max: 1, def: 0.7, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.reso.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
   { id: 'fx.shift.on', type: 'bool', def: 0 },
-  { id: 'fx.shift.hz', label: 'SHIFT', min: -1000, max: 1000, def: 60, curve: 'lin', fmt: v => fmtSigned(v) + ' Hz' },
-  { id: 'fx.shift.fb', label: 'SPIRAL', min: 0, max: 0.9, def: 0.5, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.shift.spread', label: 'SPREAD', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.shift.mix', label: 'MIX', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.shift.hz', label: 'SHIFT', labelKey: 'timelineCopy.parameters.shift.full', shortLabelKey: 'timelineCopy.parameters.shift.short', min: -1000, max: 1000, def: 60, curve: 'lin', fmt: v => fmtSigned(v) + ' Hz' },
+  { id: 'fx.shift.fb', label: 'SPIRAL', labelKey: 'timelineCopy.parameters.spiral.full', shortLabelKey: 'timelineCopy.parameters.spiral.short', min: 0, max: 0.9, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.shift.spread', label: 'SPREAD', labelKey: 'timelineCopy.parameters.spread.full', shortLabelKey: 'timelineCopy.parameters.spread.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.shift.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
   { id: 'fx.spray.on', type: 'bool', def: 0 },
-  { id: 'fx.spray.pitch', label: 'PITCH', min: -24, max: 24, def: 12, curve: 'int', fmt: v => fmtSigned(v) + ' st' },
-  { id: 'fx.spray.density', label: 'DENSITY', min: 1, max: 40, def: 12, curve: 'log', fmt: v => v.toFixed(1) + '/s' },
-  { id: 'fx.spray.scatter', label: 'SCATTER', min: 0, max: 1, def: 0.4, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.spray.mix', label: 'MIX', min: 0, max: 1, def: 0.45, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.spray.pitch', label: 'PITCH', labelKey: 'i18n-next107.drum.padPatchBrowser.pitch', min: -24, max: 24, def: 12, curve: 'int', fmt: v => fmtSigned(v) + ' st' },
+  { id: 'fx.spray.density', label: 'DENSITY', labelKey: 'timelineCopy.parameters.density.full', min: 1, max: 40, def: 12, curve: 'log', fmt: v => v.toFixed(1) + '/s' },
+  { id: 'fx.spray.scatter', label: 'SCATTER', labelKey: 'timelineCopy.parameters.scatter.full', shortLabelKey: 'timelineCopy.parameters.scatter.short', min: 0, max: 1, def: 0.4, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.spray.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 0.45, curve: 'lin', fmt: fmtPct },
   { id: 'fx.glitch.on', type: 'bool', def: 0 },
   { id: 'fx.glitch.div', type: 'enum', options: ['1/4', '1/8', '1/16', '1/32', '1/64'], def: 2 },
-  { id: 'fx.glitch.chance', label: 'CHANCE', min: 0, max: 1, def: 0.35, curve: 'lin', fmt: fmtPct },
-  { id: 'fx.glitch.drift', label: 'DRIFT', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtBi },
-  { id: 'fx.glitch.mix', label: 'MIX', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.glitch.chance', label: 'CHANCE', labelKey: 'timelineCopy.parameters.chance.full', shortLabelKey: 'timelineCopy.parameters.chance.short', min: 0, max: 1, def: 0.35, curve: 'lin', fmt: fmtPct },
+  { id: 'fx.glitch.drift', label: 'DRIFT', labelKey: 'timelineCopy.parameters.drift.full', shortLabelKey: 'timelineCopy.parameters.drift.short', min: -1, max: 1, def: 0, curve: 'lin', fmt: fmtBi },
+  { id: 'fx.glitch.mix', label: 'MIX', labelKey: 'timelineCopy.parameters.mix.full', shortLabelKey: 'timelineCopy.parameters.mix.short', min: 0, max: 1, def: 1, curve: 'lin', fmt: fmtPct },
 
   // Per-route polarity, appended so established parameter indices stay stable.
   ...Array.from({ length: 16 }, (_, i): ParamDef =>
@@ -376,14 +380,14 @@ export const PARAM_DEFS: ParamDef[] = [
   // source that scales the route by the aux's unipolar value (0 = none).
   ...lfoParams('lfo3', 1),
   ...lfoParams('lfo4', 0.5),
-  { id: 'env3.a', label: 'ATK', min: 0.001, max: 8, def: 0.01, curve: 'log', fmt: fmtSec },
-  { id: 'env3.d', label: 'DEC', min: 0.005, max: 10, def: 0.35, curve: 'log', fmt: fmtSec },
-  { id: 'env3.s', label: 'SUS', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
-  { id: 'env3.r', label: 'REL', min: 0.005, max: 12, def: 0.3, curve: 'log', fmt: fmtSec },
+  { id: 'env3.a', label: 'ATK', labelKey: 'timelineCopy.parameters.atk.full', shortLabelKey: 'timelineCopy.parameters.atk.short', min: 0.001, max: 8, def: 0.01, curve: 'log', fmt: fmtSec },
+  { id: 'env3.d', label: 'DEC', labelKey: 'timelineCopy.parameters.dec.full', shortLabelKey: 'timelineCopy.parameters.dec.short', min: 0.005, max: 10, def: 0.35, curve: 'log', fmt: fmtSec },
+  { id: 'env3.s', label: 'SUS', labelKey: 'timelineCopy.parameters.sus.full', shortLabelKey: 'timelineCopy.parameters.sus.short', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+  { id: 'env3.r', label: 'REL', labelKey: 'timelineCopy.parameters.rel.full', shortLabelKey: 'timelineCopy.parameters.rel.short', min: 0.005, max: 12, def: 0.3, curve: 'log', fmt: fmtSec },
   ...Array.from({ length: MACRO_COUNT }, (_, i): ParamDef =>
-    ({ id: `macro${i + 1}`, label: `MACRO ${i + 1}`, min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct })),
-  { id: 'perf.modwheel', label: 'MOD WHL', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
-  { id: 'perf.aftertouch', label: 'AFTERTCH', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+    ({ id: `macro${i + 1}`, label: `MACRO ${i + 1}`, labelKey: 'timelineCopy.parameters.macro.full', shortLabelKey: 'timelineCopy.parameters.macro.short', labelNumber: i + 1, min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct })),
+  { id: 'perf.modwheel', label: 'MOD WHL', labelKey: 'timelineCopy.parameters.mod_whl.full', shortLabelKey: 'timelineCopy.parameters.mod_whl.short', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
+  { id: 'perf.aftertouch', label: 'AFTERTCH', labelKey: 'timelineCopy.parameters.aftertch.full', shortLabelKey: 'timelineCopy.parameters.aftertch.short', min: 0, max: 1, def: 0, curve: 'lin', fmt: fmtPct },
   ...Array.from({ length: 16 }, (_, i): ParamDef =>
     ({ id: `mat${i + 1}.aux`, type: 'enum', options: MOD_SOURCES, def: 0 })),
 
@@ -392,10 +396,10 @@ export const PARAM_DEFS: ParamDef[] = [
   // segment by a power curve: 50% is linear, the exponent doubles every 12%.
   ...[1, 2, 3].flatMap((n): ParamDef[] => [
     { id: `env${n}.model`, type: 'enum', options: ENV_MODELS, def: 0 },
-    { id: `env${n}.h`, label: 'HOLD', min: 0, max: 8, def: 0, curve: 'lin', fmt: fmtSec },
-    { id: `env${n}.ac`, label: 'A CRV', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
-    { id: `env${n}.dc`, label: 'D CRV', min: 0, max: 1, def: 0.67, curve: 'lin', fmt: fmtPct },
-    { id: `env${n}.rc`, label: 'R CRV', min: 0, max: 1, def: 0.67, curve: 'lin', fmt: fmtPct },
+    { id: `env${n}.h`, label: 'HOLD', labelKey: 'timelineCopy.parameters.hold.full', min: 0, max: 8, def: 0, curve: 'lin', fmt: fmtSec },
+    { id: `env${n}.ac`, label: 'A CRV', labelKey: 'timelineCopy.parameters.a_crv.full', shortLabelKey: 'timelineCopy.parameters.a_crv.short', min: 0, max: 1, def: 0.5, curve: 'lin', fmt: fmtPct },
+    { id: `env${n}.dc`, label: 'D CRV', labelKey: 'timelineCopy.parameters.d_crv.full', shortLabelKey: 'timelineCopy.parameters.d_crv.short', min: 0, max: 1, def: 0.67, curve: 'lin', fmt: fmtPct },
+    { id: `env${n}.rc`, label: 'R CRV', labelKey: 'timelineCopy.parameters.r_crv.full', shortLabelKey: 'timelineCopy.parameters.r_crv.short', min: 0, max: 1, def: 0.67, curve: 'lin', fmt: fmtPct },
   ]),
   // Mono note change: LEGATO keeps the envelopes running (the original WT-1
   // mono); off retriggers envelopes, per-note LFOs and RANDOM (Serum MONO).
@@ -406,9 +410,9 @@ export const PARAM_DEFS: ParamDef[] = [
   // Lookahead peak limiter. Only the timeline's limiter insert runs it; WT-1
   // has no limiter stage and ignores these ids. Appended to keep positions.
   { id: 'fx.limit.on', type: 'bool', def: 1 },
-  { id: 'fx.limit.gain', label: 'INPUT', min: 0, max: 24, def: 0, curve: 'lin', fmt: (v) => '+' + v.toFixed(1) + ' dB' },
-  { id: 'fx.limit.ceil', label: 'CEILING', min: -12, max: 0, def: -1, curve: 'lin', fmt: (v) => v.toFixed(1) + ' dB' },
-  { id: 'fx.limit.rel', label: 'RELEASE', min: 0.01, max: 1, def: 0.1, curve: 'log', fmt: fmtSec },
+  { id: 'fx.limit.gain', label: 'INPUT', labelKey: 'timelineCopy.parameters.input.full', shortLabelKey: 'timelineCopy.parameters.input.short', min: 0, max: 24, def: 0, curve: 'lin', fmt: (v) => '+' + v.toFixed(1) + ' dB' },
+  { id: 'fx.limit.ceil', label: 'CEILING', labelKey: 'timelineCopy.parameters.ceiling.full', shortLabelKey: 'timelineCopy.parameters.ceiling.short', min: -12, max: 0, def: -1, curve: 'lin', fmt: (v) => v.toFixed(1) + ' dB' },
+  { id: 'fx.limit.rel', label: 'RELEASE', labelKey: 'timelineCopy.parameters.release.full', shortLabelKey: 'timelineCopy.parameters.release.short', min: 0.01, max: 1, def: 0.1, curve: 'log', fmt: fmtSec },
 ];
 
 export const PARAMS: Record<string, ParamDef> = Object.fromEntries(PARAM_DEFS.map((d) => [d.id, d]));

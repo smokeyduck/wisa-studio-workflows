@@ -10,6 +10,8 @@ import type { TFunction } from "i18next";
 import { findInstrumentPreset, INSTRUMENT_DEVICE_ID, type AutomationLane } from "@nodetool-ai/timeline";
 
 import mockTheme from "../../../../__mocks__/themeMock";
+import { createAppI18n } from "../../../../i18n/i18n";
+import { assignmentGroups } from "../../stepSequencer/stepRowAssignments";
 import { getTimelineTemporal, useTimelineStore } from "../../../../stores/timeline/TimelineStore";
 import { useTimelineUIStore } from "../../../../stores/timeline/TimelineUIStore";
 import { AutomationLaneView } from "../automation/AutomationLaneView";
@@ -207,6 +209,30 @@ describe("automationTargetSpecs", () => {
     // Switches, menus and whole-number knobs do not sweep.
     expect(byKey.has(`device:${INSTRUMENT_DEVICE_ID}:filter.on`)).toBe(false);
     expect(byKey.has(`device:${INSTRUMENT_DEVICE_ID}:oscA.oct`)).toBe(false);
+  });
+
+  it("localizes a device target menu without changing its saved default or target IDs", async () => {
+    const locale = createAppI18n("en");
+    const track = {
+      id: "audio-1",
+      name: "Nhạc: A + B",
+      type: "audio" as const,
+      index: 0,
+      visible: true,
+      locked: false,
+      effects: [{ id: "filter-1", type: "filter" as const, enabled: true, mode: "lowpass" as const, frequency: 800, q: 1 }]
+    };
+    const getChoice = () => assignmentGroups(track, locale.t).flatMap(({ choices }) => choices)
+      .find(({ id }) => id === "device.filter-1.frequency");
+    const english = getChoice();
+    await locale.changeLanguage("vi");
+    const vietnamese = getChoice();
+    expect(vietnamese?.label).toContain("Tần số");
+    expect(vietnamese?.label).not.toBe(english?.label);
+    expect(vietnamese?.name).toBe("Frequency");
+    expect(vietnamese?.name).toBe(english?.name);
+    expect(vietnamese?.assignment).toEqual({ type: "automation", target: { kind: "device", deviceId: "filter-1", param: "frequency" } });
+    expect(track.name).toBe("Nhạc: A + B");
   });
 
   it("lists clip properties on a picture track, at the value that changes nothing", () => {

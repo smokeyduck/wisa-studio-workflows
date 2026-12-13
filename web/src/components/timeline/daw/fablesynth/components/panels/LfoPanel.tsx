@@ -20,6 +20,7 @@ function Toggle({ id, label }: { id: string; label: string }) {
 }
 
 function LfoBlock({ id, src, accentKey, picker }: { id: string; src: number; accentKey: 'a' | 'b'; picker: React.ReactNode }) {
+  const { t } = useTranslation();
   const shape = useStore((s) => s.params[`${id}.shape`]);
   const rate = useStore((s) => s.params[`${id}.rate`]);
   const sync = useStore((s) => s.params[`${id}.sync`]);
@@ -36,8 +37,8 @@ function LfoBlock({ id, src, accentKey, picker }: { id: string; src: number; acc
         <h2>LFO</h2>
         {picker}
         <div className="lfo-toggles">
-          <Toggle id={`${id}.sync`} label="SYNC" />
-          <Toggle id={`${id}.retrig`} label="TRIG" />
+          <Toggle id={`${id}.sync`} label={t("i18n-next45-fablesynth-effects.echo.sync")} />
+          <Toggle id={`${id}.retrig`} label={t("timelineCopy.synth.lfoTrigger")} />
         </div>
         <span className="ph-stepper"><Stepper paramId={`${id}.shape`} /></span>
       </div>

@@ -8,6 +8,7 @@
  * with no view falls back to the editor the track panels already have.
  */
 
+import type { TFunction } from "i18next";
 import React, { Suspense, memo, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { css } from "@emotion/react";
@@ -42,8 +43,8 @@ import {
 } from "../../../ui_primitives";
 import { TrackInstrumentPanel } from "../../Tracks/TrackInstrumentPanel";
 import { TrackEffectParams } from "../../Tracks/TrackEffectsPanel";
-import { AUDIO_EFFECT_TYPES, DEVICE_WIDTHS, EFFECT_LABELS } from "../../Tracks/trackEffectsConstants";
-import { FABLE_FX_KINDS, FABLE_FX_LABELS, makeFableEffect } from "../fx/fableFxParams";
+import { AUDIO_EFFECT_TYPES, DEVICE_WIDTHS, trackEffectLabel } from "../../Tracks/trackEffectsConstants";
+import { FABLE_FX_KINDS, fableEffectLabel, makeFableEffect } from "../fx/fableFxParams";
 import { fxView, instrumentView } from "../devices/deviceViews";
 import "../devices/registerDeviceViews";
 import { DeviceCard, type DeviceCardProps } from "./DeviceCard";
@@ -76,9 +77,8 @@ export function effectViewKey(effect: TrackEffect): string {
   return effect.type === "fable" ? `fable:${effect.kind}` : effect.type;
 }
 
-export function effectTitle(effect: TrackEffect): string {
-  if (effect.type === "fable") return FABLE_FX_LABELS[effect.kind];
-  return (EFFECT_LABELS as Record<string, string>)[effect.type] ?? effect.type;
+export function effectTitle(effect: TrackEffect, t: TFunction): string {
+  return effect.type === "fable" ? fableEffectLabel(effect.kind, t) : trackEffectLabel(effect.type, t);
 }
 
 const NATIVE_TYPES = AUDIO_EFFECT_TYPES.filter((type) => type !== "fable");
@@ -240,7 +240,7 @@ const EffectDevice: React.FC<{
 }> = memo(({ target, effect, index, ops, collapsed, onToggleCollapsed, layout }) => {
   const { t } = useTranslation();
   const View = fxView(effectViewKey(effect));
-  const title = effectTitle(effect);
+  const title = effectTitle(effect, t);
   const trackId = target.kind === "track" ? target.trackId : null;
   const patch = useCallback(
     (p: Partial<TrackEffect>) => ops.update(effect.id, p),
@@ -286,10 +286,11 @@ const InstrumentDevice: React.FC<{
   onToggleCollapsed: (id: string) => void;
   layout: DeviceCardLayout;
 }> = memo(({ track, collapsed, onToggleCollapsed, layout }) => {
+  const { t } = useTranslation();
   const type = track.instrument?.type;
   const View = instrumentView(type);
   const vstPlugin = track.instrument?.type === "vst" ? track.instrument.plugin : null;
-  const title = track.instrument?.type === "juce" ? track.instrument.device : vstPlugin ? vstPlugin.name : (type && INSTRUMENT_NAMES[type]) || type || "Instrument";
+  const title = track.instrument?.type === "juce" ? track.instrument.device : vstPlugin ? vstPlugin.name : (type && INSTRUMENT_NAMES[type]) || type || t("i18n-next59.instrument.type");
   return (
     <DeviceCard
       title={title}
@@ -334,7 +335,7 @@ const AddEffectCard: React.FC<{ onAdd: (effect: TrackEffect["type"] | TrackEffec
           {NATIVE_TYPES.map((type) => (
             <MenuItemPrimitive
               key={type}
-              label={(EFFECT_LABELS as Record<string, string>)[type] ?? type}
+              label={trackEffectLabel(type, t)}
               onClick={() => {
                 close();
                 onAdd(type);
@@ -344,7 +345,7 @@ const AddEffectCard: React.FC<{ onAdd: (effect: TrackEffect["type"] | TrackEffec
           {FABLE_FX_KINDS.map((kind) => (
             <MenuItemPrimitive
               key={`fable:${kind}`}
-              label={FABLE_FX_LABELS[kind]}
+              label={fableEffectLabel(kind, t)}
               onClick={() => {
                 close();
                 onAdd(makeFableEffect(kind));

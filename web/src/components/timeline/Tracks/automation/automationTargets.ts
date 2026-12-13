@@ -9,6 +9,7 @@
  * and the audio graph already address any `device` target by id.
  */
 
+import { parameterLabel } from "../../daw/fablesynth/parameterLabels";
 import type { TFunction } from "i18next";
 import {
   automationParamColorRole,
@@ -29,11 +30,11 @@ import { bl1ParamRecord } from "../../daw/devices/bl1Params";
 import { dr1PadNames, dr1ParamsFromInstrument } from "../../daw/devices/dr1Params";
 import { wt1ParamsFromInstrument } from "../../daw/devices/wt1Params";
 import {
-  FABLE_FX_LABELS,
+  fableEffectLabel,
   fableFxParamIds,
   resolvedFableFxParams
 } from "../../daw/fx/fableFxParams";
-import { EFFECT_LABELS } from "../trackEffectsConstants";
+import { trackEffectLabel } from "../trackEffectsConstants";
 import { MIXER_RANGE } from "./automationLayout";
 
 export interface AutomationTargetSpec {
@@ -41,6 +42,8 @@ export interface AutomationTargetSpec {
   /** `automationTargetKey(target)`. */
   key: string;
   label: string;
+  /** Locale-independent default name for persisted device-automation rows. */
+  defaultName?: string;
   /** The device or section the control belongs to, for grouping a picker. */
   group: string;
   min: number;
@@ -71,9 +74,9 @@ function automatableDef(def: ParamDef): boolean {
   return !def.id.startsWith("seq.");
 }
 
-function fableLabel(id: string, def: ParamDef): string {
+function fableLabel(id: string, label: string | undefined): string {
   const parts = id.split(".");
-  const field = def.label ?? parts[parts.length - 1].toUpperCase();
+  const field = label ?? parts[parts.length - 1].toUpperCase();
   const section = parts.slice(0, -1).filter((part) => !/^pad\d+$/.test(part));
   return [...section.map((part) => part.toUpperCase()), field].join(" ");
 }
@@ -83,13 +86,15 @@ function fableSpec(
   group: string,
   def: ParamDef,
   values: Record<string, number>,
+  t: TFunction,
   id = def.id
 ): AutomationTargetSpec {
   const target: AutomationTarget = { kind: "device", deviceId, param: id };
   return {
     target,
     key: automationTargetKey(target),
-    label: fableLabel(id, def),
+    label: fableLabel(id, parameterLabel(t, def)),
+    defaultName: fableLabel(id, def.label),
     group,
     min: def.min!,
     max: def.max!,
@@ -99,18 +104,18 @@ function fableSpec(
   };
 }
 
-function instrumentSpecs(instrument: MidiInstrument | undefined): AutomationTargetSpec[] {
+function instrumentSpecs(instrument: MidiInstrument | undefined, t: TFunction): AutomationTargetSpec[] {
   switch (instrument?.type) {
     case "wavetable": {
       const values = wt1ParamsFromInstrument(instrument);
       return PARAM_DEFS.filter(automatableDef).map((def) =>
-        fableSpec(INSTRUMENT_DEVICE_ID, `WT-1 · ${def.id.split(".")[0].toUpperCase()}`, def, values)
+        fableSpec(INSTRUMENT_DEVICE_ID, `WT-1 · ${def.id.split(".")[0].toUpperCase()}`, def, values, t)
       );
     }
     case "bass": {
       const values = bl1ParamRecord(instrument);
       return BASS_PARAM_DEFS.filter(automatableDef).map((def) =>
-        fableSpec(INSTRUMENT_DEVICE_ID, `BL-1 · ${def.id.split(".")[0].toUpperCase()}`, def, values)
+        fableSpec(INSTRUMENT_DEVICE_ID, `BL-1 · ${def.id.split(".")[0].toUpperCase()}`, def, values, t)
       );
     }
     case "drum": {
@@ -119,7 +124,7 @@ function instrumentSpecs(instrument: MidiInstrument | undefined): AutomationTarg
       return DRUM_PARAM_DEFS.filter(automatableDef).map((def) => {
         const pad = /^pad(\d+)\./.exec(def.id);
         const group = pad ? `DR-1 · ${names[Number(pad[1])]}` : "DR-1";
-        return fableSpec(INSTRUMENT_DEVICE_ID, group, def, values);
+        return fableSpec(INSTRUMENT_DEVICE_ID, group, def, values, t);
       });
     }
     default:
@@ -164,29 +169,48 @@ const EFFECT_FIELDS: Partial<Record<TrackEffect["type"], FieldRange[]>> = {
   ]
 };
 
-function effectSpecs(effects: readonly TrackEffect[]): AutomationTargetSpec[] {
+const EFFECT_FIELD_LABEL_KEYS: Readonly<Partial<Record<string, string>>> = {
+  gainDb: "i18n-cont-music-09.effects.parameters.gainDb",
+  lowFreq: "timelineCopy.automation.lowFreq",
+  lowGainDb: "timelineCopy.automation.lowGainDb",
+  midFreq: "timelineCopy.automation.midFreq",
+  midQ: "pass3_23.audioEffects.knobs.midQ",
+  midGainDb: "timelineCopy.automation.midGainDb",
+  highFreq: "timelineCopy.automation.highFreq",
+  highGainDb: "timelineCopy.automation.highGainDb",
+  frequency: "i18n-cont-music-09.effects.parameters.frequency",
+  thresholdDb: "i18n-cont-music-09.effects.parameters.thresholdDb",
+  ratio: "i18n-cont-music-09.effects.compressor.ratio",
+  attackMs: "i18n-cont-music-09.effects.parameters.attackMs",
+  releaseMs: "i18n-cont-music-09.effects.parameters.releaseMs",
+  kneeDb: "i18n-cont-music-09.effects.parameters.kneeDb"
+};
+
+function effectSpecs(effects: readonly TrackEffect[], t: TFunction): AutomationTargetSpec[] {
   const specs: AutomationTargetSpec[] = [];
   effects.forEach((effect, index) => {
     if (effect.type === "fable") {
-      const group = `${index + 1}. ${FABLE_FX_LABELS[effect.kind]}`;
+      const group = `${index + 1}. ${fableEffectLabel(effect.kind, t)}`;
       const values = resolvedFableFxParams(effect);
       for (const id of fableFxParamIds(effect.kind)) {
         const def = PARAMS[id];
-        if (def && automatableDef(def)) specs.push(fableSpec(effect.id, group, def, values));
+        if (def && automatableDef(def)) specs.push(fableSpec(effect.id, group, def, values, t));
       }
       return;
     }
     const fields = EFFECT_FIELDS[effect.type];
     if (!fields) return;
-    const group = `${index + 1}. ${EFFECT_LABELS[effect.type]}`;
+    const group = `${index + 1}. ${trackEffectLabel(effect.type, t)}`;
     const own = effect as unknown as Record<string, unknown>;
     for (const range of fields) {
       const target: AutomationTarget = { kind: "device", deviceId: effect.id, param: range.field };
       const value = own[range.field];
+      const labelKey = EFFECT_FIELD_LABEL_KEYS[range.field];
       specs.push({
         target,
         key: automationTargetKey(target),
-        label: range.label,
+        label: labelKey ? t(labelKey, { defaultValue: range.label }) : range.label,
+        defaultName: range.label,
         group,
         min: range.min,
         max: range.max,
@@ -281,12 +305,12 @@ function clipSpecs(t: TFunction): AutomationTargetSpec[] {
 export function automationTargetSpecs(track: TimelineTrack, t: TFunction): AutomationTargetSpec[] {
   switch (track.type) {
     case "audio":
-      return [...mixerSpecs(track, t), ...effectSpecs(track.effects ?? [])];
+      return [...mixerSpecs(track, t), ...effectSpecs(track.effects ?? [], t)];
     case "midi":
       return [
         ...mixerSpecs(track, t),
-        ...instrumentSpecs(track.instrument),
-        ...effectSpecs(track.effects ?? [])
+        ...instrumentSpecs(track.instrument, t),
+        ...effectSpecs(track.effects ?? [], t)
       ];
     case "video":
     case "overlay":

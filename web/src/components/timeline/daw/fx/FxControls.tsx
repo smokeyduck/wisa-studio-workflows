@@ -6,6 +6,7 @@
  * one undo entry.
  */
 
+import { parameterLabel } from "../fablesynth/parameterLabels";
 import type * as React from "react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -54,6 +55,7 @@ export function FxKnob({
   accent,
   label
 }: FxKnobProps): React.ReactElement {
+  const { t } = useTranslation();
   const norm = clamp01(valueToNorm(def, value));
   const elRef = useRef<HTMLDivElement>(null);
   const normRef = useRef(norm);
@@ -138,7 +140,7 @@ export function FxKnob({
       ? arcPath(40, 40, 33, A0 + (A1 - A0) * valueToNorm(def, 0), deg)
       : arcPath(40, 40, 33, A0, deg);
   const valueText = def.fmt ? def.fmt(value) : value.toFixed(2);
-  const labelText = label ?? def.label ?? "";
+  const labelText = label ?? parameterLabel(t, def, true) ?? "";
 
   return (
     <div
@@ -147,7 +149,7 @@ export function FxKnob({
       data-accent={accent}
       tabIndex={0}
       role="slider"
-      aria-label={labelText || def.id}
+      aria-label={label || parameterLabel(t, def) || def.id}
       aria-valuemin={def.min}
       aria-valuemax={def.max}
       aria-valuenow={value}

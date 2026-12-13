@@ -142,6 +142,7 @@ function LabCard({ card, adapter }: { card: (typeof CARDS)[number]; adapter: FxP
   const latest = useRef(params); latest.current = params;
   const on = params[id('on')] > 0.5;
   const label = caption(card.kind, k => params[id(k)] ?? 0);
+  const title = t(`timelineCopy.synth.lab.${card.kind}`, { defaultValue: card.title });
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -165,10 +166,10 @@ function LabCard({ card, adapter }: { card: (typeof CARDS)[number]; adapter: FxP
   }, [card.kind, adapter.prefix]); // animation reads the latest parameters without restarting on every knob move
 
   return (
-    <section className={`lab-card${on ? '' : ' lab-bypassed'}`} data-accent={card.accent} aria-label={card.title}>
-      <div className="panel-head">{adapter.renderPower(id('on'))}<h2>{card.title}</h2><span className="lab-state">{on ? label : t('i18n-next45-fablesynth-effects.common.bypass')}</span></div>
+    <section className={`lab-card${on ? '' : ' lab-bypassed'}`} data-accent={card.accent} aria-label={title}>
+      <div className="panel-head">{adapter.renderPower(id('on'))}<h2>{title}</h2><span className="lab-state">{on ? label : t('i18n-next45-fablesynth-effects.common.bypass')}</span></div>
       <p className="lab-tagline">{t(`i18n-next45-fablesynth-effects.lab.tagline.${card.kind}`)}</p>
-      <canvas ref={canvas} className="lab-view" role="img" aria-label={t('i18n-next45-fablesynth-effects.lab.chartAriaLabel', { name: card.title })} />
+      <canvas ref={canvas} className="lab-view" role="img" aria-label={t('i18n-next45-fablesynth-effects.lab.chartAriaLabel', { name: title })} />
       {card.stepper ? adapter.renderStepper?.(id(card.stepper)) ?? null : null}
       <div className="lab-knobs">{card.knobs.map(k => <span key={k}>{adapter.renderKnob(id(k), k, card.accent)}</span>)}</div>
     </section>

@@ -19,7 +19,7 @@ import { LimiterPanel } from "../fablesynth/components/panels/LimiterPanel";
 import { ReverbPanel } from "../fablesynth/components/panels/ReverbPanel";
 import { TapeEchoPanel } from "../fablesynth/components/panels/TapeEchoPanel";
 import type { FxPanelAdapter } from "../fablesynth/components/panels/fxAdapter";
-import { FABLE_FX_LABELS } from "./fableFxParams";
+import { fableEffectLabel } from "./fableFxParams";
 import { useFableFxDevice } from "./useFableFxDevice";
 import "./fxBase.css";
 
@@ -60,7 +60,7 @@ function FableFxDevice({
       className="fablesynth fable-fx-device"
       data-kind={kind}
       data-testid={`fable-fx-${effectId}`}
-      aria-label={t("i18n-next77.fxDevice.ariaLabel", { name: FABLE_FX_LABELS[kind] })}
+      aria-label={t("i18n-next77.fxDevice.ariaLabel", { name: fableEffectLabel(kind, t) })}
     >
       {renderPanel(kind, adapter)}
     </div>

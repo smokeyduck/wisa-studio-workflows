@@ -4,6 +4,7 @@
  * add-effect menu shows.
  */
 
+import type { TFunction } from "i18next";
 import {
   createTimeOrderedUuid,
   FABLE_EFFECT_KINDS,
@@ -26,6 +27,22 @@ export const FABLE_FX_LABELS: Record<FableEffectKind, string> = {
   reverb: "Reverb",
   limiter: "Limiter"
 };
+
+const FABLE_FX_LABELS_KEYS: Partial<Record<FableEffectKind, string>> = {
+  comp: "i18n-cont-music-09.effects.labels.comp",
+  drive: "i18n-cont-music-09.effects.labels.drive",
+  lab: "timelineCopy.effects.lab",
+  chorus: "i18n-cont-music-09.effects.labels.chorus",
+  echo: "timelineCopy.effects.echo",
+  reverb: "i18n-cont-music-09.effects.labels.reverb",
+  limiter: "i18n-cont-music-09.effects.labels.limiter"
+};
+
+export function fableEffectLabel(kind: FableEffectKind, t: TFunction): string {
+  const key = FABLE_FX_LABELS_KEYS[kind];
+  const label = FABLE_FX_LABELS[kind] ?? kind;
+  return key ? t(key, { defaultValue: label }) : label;
+}
 
 /** FableSynth parameter id prefixes per kind (`fx.delay.` is the tape echo). */
 const PREFIXES: Record<FableEffectKind, readonly string[]> = {

@@ -4,6 +4,7 @@
  * Extracted from TrackEffectsPanel.tsx to keep the panel component focused on
  * rendering/interaction. These are pure data keyed by TrackEffect["type"].
  */
+import type { TFunction } from "i18next";
 import type { FableEffectKind, TrackEffect } from "@nodetool-ai/timeline";
 
 /** Device-rack width (px) per effect type. */
@@ -35,6 +36,20 @@ export const EFFECT_LABELS = {
   chromaKey: "Chroma key",
   vst: "Plug-in"
 } satisfies Record<TrackEffect["type"], string>;
+
+const EFFECT_LABELS_KEYS: Partial<Record<TrackEffect["type"], string>> = {
+  gain: "i18n-cont-music-09.effects.labels.gain",
+  eq3: "i18n-cont-music-09.effects.labels.eq3",
+  filter: "i18n-cont-music-09.effects.labels.filter",
+  compressor: "i18n-cont-music-09.effects.labels.compressor",
+  vst: "timelineCopy.effects.vst"
+};
+
+export function trackEffectLabel(kind: TrackEffect["type"], t: TFunction): string {
+  const key = EFFECT_LABELS_KEYS[kind];
+  const label = EFFECT_LABELS[kind] ?? kind;
+  return key ? t(key, { defaultValue: label }) : label;
+}
 
 /**
  * Built-in effect types the add menus offer on audio tracks. The FableSynth

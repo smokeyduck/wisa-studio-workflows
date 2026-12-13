@@ -15,7 +15,7 @@ export function LimiterPanel({ adapter }: { adapter: FxPanelAdapter }) {
   return <section className={`panel panel-limiter${on ? '' : ' limiter-bypassed'}`} aria-label={t('i18n-next45-fablesynth-effects.limiter.ariaLabel')}>
     <div className="panel-head">
       {power(id('on'))}
-      <h2>LIMIT</h2>
+      <h2>{t("timelineCopy.synth.limit")}</h2>
       <span className="limiter-state">{on ? t('i18n-next45-fablesynth-effects.limiter.caption', { ceiling: ceiling.toFixed(1) }) : t('i18n-next45-fablesynth-effects.common.bypass')}</span>
     </div>
     <LimiterView engine={adapter.engine} on={on} ceiling={ceiling} />

@@ -1,3 +1,4 @@
+import { parameterLabel } from '../parameterLabels';
 import { useControlMenu } from './ControlMenu';
 // SVG rotary knob. Drag vertically (shift = fine), scroll wheel, double-click
 // to reset, arrow keys when focused. Bipolar params sweep from 12 o'clock.
@@ -195,7 +196,7 @@ export function Knob({ paramId, size = 'md', accent, label }: KnobProps) {
   const valueText = def.fmt ? def.fmt(value) : value.toFixed(2);
   const ringBi = ring ? routeBipolar(ring.src, ring.pol) : false;
   const text = ring ? routeLabel(ring.src, ring.amt, ringBi) : valueText;
-  const labelText = label ?? def.label ?? '';
+  const labelText = label ?? parameterLabel(t, def, true) ?? '';
 
   return (
     <div
@@ -205,7 +206,7 @@ export function Knob({ paramId, size = 'md', accent, label }: KnobProps) {
       data-accent={accent}
       tabIndex={0}
       role="slider"
-      aria-label={t('i18n-next44-fablesynth-controls.knob.control', { label: label || def.label || def.id })}
+      aria-label={t('i18n-next44-fablesynth-controls.knob.control', { label: label || parameterLabel(t, def) || def.id })}
       aria-valuemin={def.min}
       aria-valuemax={def.max}
       aria-valuenow={value}

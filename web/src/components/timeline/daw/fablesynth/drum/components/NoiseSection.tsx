@@ -15,14 +15,14 @@ export function NoiseSection() {
       <div className="panel-head">
         <span className="dr-led dr-led-b" aria-hidden="true" />
         <h2>{t('i18n-next107.drum.noise.title')}</h2>
-        <span className="st-value dr-noise-type">METAL</span>
+        <span className="st-value dr-noise-type">{t("timelineCopy.synth.metal")}</span>
       </div>
       <NoiseView color={color} />
       <div className="knob-row dr-noise-knobs">
         <DrumKnob paramId={colorId} size="sm" accent="b" />
         <DrumKnob paramId={pad(sel, 'noise.level')} size="sm" accent="b" />
-        <DrumKnob paramId={pad(sel, 'ring.freq')} size="sm" accent="b" label="FREQ" />
-        <DrumKnob paramId={pad(sel, 'ring.mix')} size="sm" accent="b" label="MIX" />
+        <DrumKnob paramId={pad(sel, 'ring.freq')} size="sm" accent="b" label={t("timelineCopy.synth.metalFreq")} />
+        <DrumKnob paramId={pad(sel, 'ring.mix')} size="sm" accent="b" label={t("timelineCopy.synth.metalMix")} />
       </div>
     </section>
   );

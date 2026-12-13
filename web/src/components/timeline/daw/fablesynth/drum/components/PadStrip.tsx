@@ -13,7 +13,7 @@ export function PadStrip() {
       <div className="panel-head">
         <h2>{t('i18n-next107.drum.pad.title')}</h2>
         <div className="padstrip-steppers">
-          <DrumStepper paramId={pad(sel, 'choke')} label="CHOKE" />
+          <DrumStepper paramId={pad(sel, 'choke')} label={t("timelineCopy.synth.choke")} />
         </div>
       </div>
       <div className="knob-row padstrip-knobs">

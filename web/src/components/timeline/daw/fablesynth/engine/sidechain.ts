@@ -12,7 +12,7 @@ export const SC_SOURCES = ['OFF', 'KICK', 'TRACK 1', 'TRACK 2', 'TRACK 3', 'TRAC
 export const DRUM_SC_SOURCES = ['OFF', ...Array.from({ length: 16 }, (_, i) => `PAD ${String(i + 1).padStart(2, '0')}`), 'TRACK 2', 'TRACK 3', 'TRACK 4'];
 
 /** Key high-pass: 20 Hz is effectively flat; ~120 Hz keys on the kick's click. */
-export const SC_HP_DEF = { label: 'KEY HP', min: 20, max: 500, def: 20, curve: 'log' as const, fmt: (v: number) => `${Math.round(v)} Hz` };
+export const SC_HP_DEF = { label: 'KEY HP', labelKey: 'timelineCopy.parameters.key_hp.full', shortLabelKey: 'timelineCopy.parameters.key_hp.short', min: 20, max: 500, def: 20, curve: 'log' as const, fmt: (v: number) => `${Math.round(v)} Hz` };
 
 /** True when a source needs the SQ-4 key input (not a DR-1 internal pad). */
 export const isExternalSource = (sources: readonly string[], index: number) => index > 0 && !sources[index]?.startsWith('PAD');

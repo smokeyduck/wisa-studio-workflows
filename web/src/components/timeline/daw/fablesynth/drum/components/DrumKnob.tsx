@@ -1,3 +1,4 @@
+import { parameterLabel } from '../../parameterLabels';
 import type * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -98,7 +99,7 @@ export function DrumKnob({ paramId, size = 'md', accent, label }: DrumKnobProps)
     arcD = arcPath(40, 40, 33, A0, deg);
   }
   const text = def.fmt ? def.fmt(value) : value.toFixed(2);
-  const labelText = label ?? def.label ?? '';
+  const labelText = label ?? parameterLabel(t, def, true) ?? '';
 
   return (
     <div
@@ -107,7 +108,7 @@ export function DrumKnob({ paramId, size = 'md', accent, label }: DrumKnobProps)
       data-accent={accent}
       tabIndex={0}
       role="slider"
-      aria-label={t('i18n-next48.knob.control', { label: label || def.label || def.id })}
+      aria-label={t('i18n-next48.knob.control', { label: label || parameterLabel(t, def) || def.id })}
       aria-valuemin={def.min}
       aria-valuemax={def.max}
       aria-valuenow={value}

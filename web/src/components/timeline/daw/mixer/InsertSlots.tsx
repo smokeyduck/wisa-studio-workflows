@@ -28,8 +28,8 @@ import {
   Tooltip,
   thinScrollbarStyles
 } from "../../../ui_primitives";
-import { AUDIO_EFFECT_TYPES, EFFECT_LABELS } from "../../Tracks/trackEffectsConstants";
-import { FABLE_FX_KINDS, FABLE_FX_LABELS, makeFableEffect } from "../fx/fableFxParams";
+import { AUDIO_EFFECT_TYPES, trackEffectLabel } from "../../Tracks/trackEffectsConstants";
+import { FABLE_FX_KINDS, fableEffectLabel, makeFableEffect } from "../fx/fableFxParams";
 import { effectTitle } from "../dock/DeviceChainView";
 
 export interface InsertSlotsProps {
@@ -152,7 +152,7 @@ export const InsertSlots: React.FC<InsertSlotsProps> = memo(
         {effects.length > 0 && (
           <div className="inserts__list" role="list" aria-label={t("i18n-next77.mixer.inserts.label", { channel })}>
             {effects.map((effect) => {
-              const title = effectTitle(effect);
+              const title = effectTitle(effect, t);
               return (
                 <div
                   key={effect.id}
@@ -211,7 +211,7 @@ export const InsertSlots: React.FC<InsertSlotsProps> = memo(
           {NATIVE_TYPES.map((type) => (
             <MenuItemPrimitive
               key={type}
-              label={(EFFECT_LABELS as Record<string, string>)[type] ?? type}
+              label={trackEffectLabel(type, t)}
               onClick={() => add(type)}
             />
           ))}
@@ -219,7 +219,7 @@ export const InsertSlots: React.FC<InsertSlotsProps> = memo(
           {FABLE_FX_KINDS.map((kind) => (
             <MenuItemPrimitive
               key={`fable:${kind}`}
-              label={FABLE_FX_LABELS[kind]}
+              label={fableEffectLabel(kind, t)}
               onClick={() => add(makeFableEffect(kind))}
             />
           ))}

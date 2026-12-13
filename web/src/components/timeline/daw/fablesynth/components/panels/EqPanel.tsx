@@ -87,7 +87,7 @@ export function EqPanel({ adapter }: { adapter: FxPanelAdapter }) {
         <h2>EQ</h2>
         <span className="eq-caption">{on ? t('i18n-next15.wavetable.fourBand') : t('i18n-next15.wavetable.bypass')}</span>
         <button type="button" className={`eq-auto-toggle${autoOpen ? ' on' : ''}`} aria-pressed={autoOpen}
-          title={t("i18n-next15.wavetable.autoEqTitle")} onClick={() => setAutoOpen(o => !o)}>AUTO</button>
+          title={t("i18n-next15.wavetable.autoEqTitle")} onClick={() => setAutoOpen(o => !o)}>{t("i18n-next44-fablesynth-controls.dynamics.auto")}</button>
         <div className="eq-bands" role="group" aria-label={t("i18n-next15.wavetable.selectEqBand")}>
           {bands.map((b, i) => <button key={i} type="button" aria-label={t("i18n-next15.wavetable.selectEqBandNumber", { count: i + 1 })}
             aria-pressed={selected === i} className={b.on ? '' : 'band-off'} onClick={() => select(i)}>{i + 1}</button>)}
@@ -154,7 +154,7 @@ export function EqPanel({ adapter }: { adapter: FxPanelAdapter }) {
       <div className="eq-band-tools">
         <button className="eq-enable" aria-label={t("i18n-next15.wavetable.enableEqBand", { count: selected + 1 })} aria-pressed={band.on}
           onClick={() => setParam(keys.on, band.on ? 0 : 1)}><span />{t("i18n-next15.wavetable.bandNumber", { count: selected + 1 })}</button>
-        <select aria-label={`EQ band ${selected + 1} shape`} value={band.type} onChange={e => setParam(keys.type, Number(e.target.value))}>
+        <select aria-label={t("timelineCopy.synth.eqBandShape", { band: selected + 1 })} value={band.type} onChange={e => setParam(keys.type, Number(e.target.value))}>
           <option value={0}>{t("i18n-next15.wavetable.lowShelf")}</option><option value={1}>{t("i18n-next15.wavetable.bell")}</option><option value={2}>{t("i18n-next15.wavetable.highShelf")}</option>
         </select>
         <button className="eq-reset" onClick={() => resetBand(selected)} title={t("i18n-next15.wavetable.resetSelectedBand")}>{t("i18n-next15.wavetable.reset")}</button>

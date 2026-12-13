@@ -491,7 +491,7 @@ export const ChannelStripView: React.FC<ChannelStripViewProps> = memo((props) =>
             fromPosition={faderPositionToDb}
             defaultValue={0}
             marks={FADER_MARKS}
-            label={`${channel.name} volume`}
+            label={t("timelineCopy.mixer.channelVolume", { channel: channel.name })}
             valueText={formatDb}
             onChangeStart={props.onVolumeStart}
             onChange={props.onVolume}
@@ -501,7 +501,7 @@ export const ChannelStripView: React.FC<ChannelStripViewProps> = memo((props) =>
             <LevelMeter
               read={props.readLevels}
               toPosition={dbToFaderPosition}
-              label={`${channel.name} level`}
+              label={t("timelineCopy.mixer.channelLevel", { channel: channel.name })}
             />
           </div>
         </div>

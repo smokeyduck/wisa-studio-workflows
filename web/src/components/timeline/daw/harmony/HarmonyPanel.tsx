@@ -206,7 +206,7 @@ function ClipHarmonyEditor({ clip, tracks, tempo }: ClipHarmonyEditorProps): Rea
           key={i}
           type="button"
           title={title}
-          aria-label={`${label} step ${i + 1}`}
+          aria-label={t("timelineCopy.harmony.rhythmStep", { label, step: i + 1 })}
           aria-pressed={on}
           className={`${on ? "on" : ""}${i % 4 === 0 ? " beat" : ""}`}
           onClick={() => update({ [key]: values.map((v, j) => (j === i ? !v : v)) })}
