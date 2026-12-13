@@ -49,6 +49,8 @@ export interface Model3DUnavailable {
   reason: Model3DUnavailableReason;
   /** One line for the preview placeholder and the inspector. */
   message: string;
+  /** Data for translating the inspector message without rebuilding the session. */
+  detail?: { httpStatus: number } | { error: string };
 }
 
 /** What the pool knows about one clip's session right now. */
@@ -169,12 +171,18 @@ function probeRenderSupport(): boolean {
   }
 }
 
+class Model3DFetchError extends Error {
+  constructor(readonly status: number) {
+    super(`the model could not be fetched (HTTP ${status})`);
+  }
+}
+
 async function fetchGlb(url: string): Promise<Uint8Array> {
   // Revalidate: a model saved in place keeps its url, and a cached copy would
   // draw the set as it was before the edit.
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
-    throw new Error(`the model could not be fetched (HTTP ${response.status})`);
+    throw new Model3DFetchError(response.status);
   }
   return new Uint8Array(await response.arrayBuffer());
 }
@@ -385,10 +393,12 @@ export class Model3DLayerSource {
       }
       this.settle(clipId, entry, { status: "ready", session });
     } catch (error) {
+      const detail = messageOf(error);
       this.settle(clipId, entry, {
         status: "unavailable",
         reason: "load_failed",
-        message: `This 3D clip could not be drawn: ${messageOf(error)}`
+        message: `This 3D clip could not be drawn: ${detail}`,
+        detail: error instanceof Model3DFetchError ? { httpStatus: error.status } : { error: detail }
       });
     }
   }

@@ -12,7 +12,8 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 
 import type { DockLayoutState } from "../../stores/dock/DockLayoutStore";
-import { capitalizeLabel, type DockPanelRegistration } from "../../stores/dock/DockLayout";
+import type { DockPanelRegistration } from "./panelRegistry";
+import { dockEditorTitle, dockPanelTitle, dockPresetTitle } from "./dockLabels";
 import { ContextMenu, Dialog, EditorButton, FlexColumn, ListSubheader, MenuItemPrimitive, SPACING, TextInput } from "../ui_primitives";
 import ErrorBanner from "../support/ErrorBanner";
 import { useAlertNotifier } from "../../hooks/useAlertNotifier";
@@ -29,7 +30,7 @@ export interface DockWorkspaceOption {
 
 interface DockLayoutMenuProps {
   readonly store: StoreApi<DockLayoutState>;
-  readonly panels: readonly Pick<DockPanelRegistration, "id" | "title">[];
+  readonly panels: readonly Pick<DockPanelRegistration, "id" | "title" | "titleKey">[];
   /**
    * Workspaces listed before the layouts. With them the button names the
    * selected workspace and the menu is the editor's one Workspace menu.
@@ -81,7 +82,7 @@ export function DockLayoutMenu({ store, panels, workspaces }: DockLayoutMenuProp
     <EditorButton ref={button} size="small" data-dock-layout-menu aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)}
       startIcon={<DashboardOutlinedIcon />} endIcon={<ArrowDropDownIcon />}
       sx={{ color: "text.secondary", "&:hover": { color: "text.primary" } }}>
-      {workspaces?.find((entry) => entry.selected)?.label ?? current ?? t("batch2_2.layout.layout")}
+      {workspaces?.find((entry) => entry.selected)?.label ?? (current === null ? t("batch2_2.layout.layout") : custom ? current : dockPresetTitle(current, t))}
     </EditorButton>
     <ContextMenu open={open} anchorEl={button.current} onClose={close} aria-label={t("batch2_2.layout.layout")}>
       {workspaces && workspaces.length > 0 && <ListSubheader>{t("i18n-next6.topBar.workspace")}</ListSubheader>}
@@ -89,9 +90,9 @@ export function DockLayoutMenu({ store, panels, workspaces }: DockLayoutMenuProp
         icon={entry.selected ? <CheckIcon /> : <span />} shortcut={entry.shortcut}
         onClick={() => { close(); entry.onSelect(); }} />)}
       <ListSubheader>{t("batch2_2.layout.layouts")}</ListSubheader>
-      {[...model.presets, ...customLayouts.map((entry) => entry.name)].map((layoutName) => <MenuItemPrimitive key={layoutName}
-        label={layoutName} selected={layoutName === current} icon={layoutName === current ? <CheckIcon /> : <span />}
-        onClick={() => { close(); act(() => store.getState().selectLayout(layoutName)); }} />)}
+      {[...model.presets.map((name) => ({ name, label: dockPresetTitle(name, t) })), ...customLayouts.map(({ name }) => ({ name, label: name }))].map(({ name, label }) => <MenuItemPrimitive key={name}
+        label={label} selected={name === current} icon={name === current ? <CheckIcon /> : <span />}
+        onClick={() => { close(); act(() => store.getState().selectLayout(name)); }} />)}
       <MenuItemPrimitive dividerBefore label={t("batch2_2.layout.resetToSaved")} icon={<RestartAltIcon />} disabled={current === null}
         tooltip={current === null ? t("batch2_2.layout.chooseFirst") : undefined}
         onClick={() => { close(); act(() => store.getState().resetLayout()); }} />
@@ -104,7 +105,7 @@ export function DockLayoutMenu({ store, panels, workspaces }: DockLayoutMenuProp
       {panels.length > 0 && <ListSubheader>{t("batch2_2.layout.panels")}</ListSubheader>}
       {panels.map((panel) => {
         const shown = !hidden.includes(panel.id);
-        return <MenuItemPrimitive key={panel.id} label={panel.title}
+        return <MenuItemPrimitive key={panel.id} label={dockPanelTitle(panel, t)}
           icon={shown ? <VisibilityOutlinedIcon /> : <VisibilityOffOutlinedIcon />}
           disabled={model.requiredPanels.includes(panel.id)} secondary={shown ? undefined : t("batch2_2.layout.hidden")}
           onClick={() => act(() => store.getState().dispatch({ type: shown ? "hide" : "reveal", panelId: panel.id }))} />;
@@ -116,7 +117,7 @@ export function DockLayoutMenu({ store, panels, workspaces }: DockLayoutMenuProp
       <FlexColumn gap={SPACING.md}>
         <TextInput label={t("batch2_2.layout.nameLabel")} autoFocus value={name} onChange={(event) => setName(event.target.value)}
           onKeyDown={(event) => { if (event.key === "Enter" && name.trim()) { event.preventDefault(); confirmName(); } }} />
-        {error && <ErrorBanner report={{ source: "panel-crash", summary: t("batch2_2.layout.reportSummary", { editor: capitalizeLabel(model.editorLabel) }), errorText: error }}>{error}</ErrorBanner>}
+        {error && <ErrorBanner report={{ source: "panel-crash", summary: t("batch2_2.layout.reportSummary", { editor: dockEditorTitle(model.editorLabel, t) }), errorText: error }}>{error}</ErrorBanner>}
       </FlexColumn>
     </Dialog>
   </>;

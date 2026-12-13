@@ -23,8 +23,11 @@ import React, {
   createContext,
   useContext,
   useEffect,
-  useMemo
+  useLayoutEffect,
+  useMemo,
+  useRef
 } from "react";
+import { getI18n, I18nContext } from "react-i18next";
 import type { TemporalState } from "../temporal";
 
 import { createInstanceHook } from "../instanceStoreHook";
@@ -33,7 +36,8 @@ import {
   timelineTemporalOf,
   type TimelineStoreApi,
   type TimelineStoreState,
-  type TimelinePartializedState
+  type TimelinePartializedState,
+  type TimelineTrackNames
 } from "./TimelineStore";
 import {
   createTimelineUIStore,
@@ -62,8 +66,8 @@ export interface TimelineInstance {
  * `TimelineProvider` via its `instance` prop instead of letting the provider
  * create — and hide — its own.
  */
-export const createTimelineInstance = (): TimelineInstance => ({
-  doc: createTimelineStore(),
+export const createTimelineInstance = (trackNames?: TimelineTrackNames): TimelineInstance => ({
+  doc: createTimelineStore({}, trackNames),
   ui: createTimelineUIStore(),
   playback: createTimelinePlaybackStore()
 });
@@ -202,10 +206,21 @@ export const TimelineProvider = ({
   instance: providedInstance,
   children
 }: TimelineProviderProps) => {
-  const instance = useMemo(
-    () => providedInstance ?? createTimelineInstance(),
-    [providedInstance]
-  );
+  // TranslationProvider can replace the i18n instance without replacing the document store.
+  const i18n = useContext(I18nContext)?.i18n ?? getI18n();
+  const localeRef = useRef(i18n);
+  useLayoutEffect(() => { localeRef.current = i18n; }, [i18n]);
+  const instance = useMemo(() => providedInstance ?? createTimelineInstance({
+    defaultName: (kind, number) => {
+      const locale = localeRef.current;
+      if (!locale) {
+        return undefined;
+      }
+      const type = locale.t(`i18n-next59.tracks.types.${kind}`);
+      return number === undefined ? type : locale.t("wisaDesktop.trackName.numbered", { type, number });
+    },
+    copyName: (name) => localeRef.current?.t("wisaDesktop.trackName.copy", { name })
+  }), [providedInstance]);
 
   useEffect(() => attachUiPruning(instance.doc, instance.ui), [instance]);
 

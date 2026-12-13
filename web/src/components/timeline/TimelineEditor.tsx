@@ -25,11 +25,9 @@ import { UnsupportedTimeline } from "./UnsupportedTimeline";
  * workspaces, the side panels and the status bar are Expert mode's. The
  * choice is kept per user (`stores/timeline/TimelineEditorMode`).
  *
- * On phones there is no room for a dock: the preview takes the full width, so
- * preview and tracks — the two surfaces you need simultaneously to edit — stay
- * stacked and both usable. Inspector / Assistant / History / Script move into
- * a bottom sheet opened from the status bar, mirroring how mobile video
- * editors slide property panels over the timeline.
+ * When the editor is too narrow for the dock, the preview and tracks stack
+ * at full width. Other panels move into a bottom sheet opened from the status
+ * bar without changing the saved dock.
  *
  * Loading: shows LoadingSpinner centred in the preview region.
  * Not-found / error: shows EmptyState in the preview only; route and editor
@@ -50,6 +48,7 @@ import {
   AlertBanner,
   Button,
   ConflictBanner,
+  CloseButton,
   Dialog,
   EditorButton,
   EmptyState,
@@ -199,15 +198,18 @@ import "./fonts.css";
 
 /** Phone drag handle — 6px is under any reasonable touch target. */
 const TOUCH_HANDLE_HEIGHT_PX = SPACING.xxl * 4;
-/** Phone layout only: on desktop the dock sizes the Timeline panel. */
+// Each dock side can take a third of the width. Leave about 360 CSS px for the center.
+const MIN_TIMELINE_DOCK_WIDTH_PX = 1080;
 /** Width of Simple mode's assistant column, in px. Matches the other editors. */
 const SIMPLE_ASSISTANT_WIDTH = 340;
 
 const DEFAULT_TRACKS_HEIGHT_PX = 240;
 const MIN_TRACKS_HEIGHT_PX = 80;
 const MAX_TRACKS_HEIGHT_PX = 600;
-/** The preview row never shrinks below this while the tracks panel grows. */
+/** Reserve less preview space in a short compact editor so at least one track can fit below the ruler. */
 const MIN_PREVIEW_HEIGHT_PX = 160;
+const MIN_COMPACT_PREVIEW_HEIGHT_PX = 128;
+const MIN_COMPACT_TRACKS_VIEWPORT_PX = 120;
 const TRACKS_HEIGHT_STORAGE_KEY = "nodetool.timeline.tracksHeight";
 /** What an archive export's failure notification calls it. */
 const clampTracksHeight = (height: number): number =>
@@ -396,32 +398,42 @@ PreviewRegion.displayName = "PreviewRegion";
 type InspectorTab = TimelineUIState["panelTab"];
 
 const INSPECTOR_TABS = [
-  { value: "inspector", label: "Inspector", icon: <TuneOutlinedIcon fontSize="small" /> },
-  { value: "effectControls", label: "Effect Controls", icon: <LayersOutlinedIcon fontSize="small" /> },
-  { value: "motion", label: "Motion", icon: <AnimationOutlinedIcon fontSize="small" /> },
-  { value: "color", label: "Color", icon: <PaletteOutlinedIcon fontSize="small" /> },
-  { value: "ai", label: "AI", icon: <AutoFixHighOutlinedIcon fontSize="small" /> },
-  { value: "instrument", label: "Instruments", icon: <PianoOutlinedIcon fontSize="small" /> },
-  { value: "source", label: "Source", icon: <MovieFilterOutlinedIcon fontSize="small" /> },
-  { value: "agent", label: "Assistant", icon: <AutoAwesomeIcon fontSize="small" /> },
-  { value: "history", label: "History", icon: <HistoryOutlinedIcon fontSize="small" /> }
+  { value: "inspector", label: "Inspector", labelKey: "batch2_27.panels.inspector", icon: <TuneOutlinedIcon fontSize="small" /> },
+  { value: "effectControls", label: "Effect Controls", labelKey: "batch2_27.panels.effectControls", icon: <LayersOutlinedIcon fontSize="small" /> },
+  { value: "motion", label: "Motion", labelKey: "batch2_27.panels.motion", icon: <AnimationOutlinedIcon fontSize="small" /> },
+  { value: "color", label: "Color", labelKey: "batch2_27.panels.color", icon: <PaletteOutlinedIcon fontSize="small" /> },
+  { value: "ai", label: "AI", labelKey: null, icon: <AutoFixHighOutlinedIcon fontSize="small" /> },
+  { value: "instrument", label: "Instruments", labelKey: "batch2_27.panels.instruments", icon: <PianoOutlinedIcon fontSize="small" /> },
+  { value: "source", label: "Source", labelKey: "screen_editor.source", icon: <MovieFilterOutlinedIcon fontSize="small" /> },
+  { value: "agent", label: "Assistant", labelKey: "batch2_27.panels.assistant", icon: <AutoAwesomeIcon fontSize="small" /> },
+  { value: "history", label: "History", labelKey: "batch2_16.toolbar.history", icon: <HistoryOutlinedIcon fontSize="small" /> }
 ];
 
 const SCRIPT_TAB = {
   value: "script",
   label: "Script",
+  labelKey: "screen_remaining.studio.script",
   icon: <SubtitlesOutlinedIcon fontSize="small" />
+};
+
+const STORYBOARD_TAB = {
+  value: "storyboard",
+  label: "Storyboard",
+  labelKey: "batch2_27.panels.storyboard",
+  icon: <MovieCreationOutlinedIcon fontSize="small" />
 };
 
 const SHOT_TAB = {
   value: "shot",
   label: "Shot",
+  labelKey: "batch2_27.panels.shot",
   icon: <MovieCreationOutlinedIcon fontSize="small" />
 };
 
 const CODE_TAB = {
   value: "code",
   label: "Code",
+  labelKey: "batch2_27.panels.code",
   icon: <CodeIcon fontSize="small" />
 };
 
@@ -444,20 +456,29 @@ const useContextualPanelFlags = (): {
 
 const useAvailableInspectorTabs = (
   tab: InspectorTab,
-  hasScript = false,
-  hasCode = false
+  hasScript: boolean,
+  hasCode: boolean,
+  dawActive: boolean
 ): { tabs: TabItem[]; activeTab: InspectorTab } => {
+  const { t } = useTranslation();
   const { hasMidiTrack, hasSourceAsset, hasShotClip } = useContextualPanelFlags();
   const tabs = INSPECTOR_TABS.filter((item) =>
     (item.value !== "instrument" || hasMidiTrack) &&
-    (item.value !== "source" || hasSourceAsset)
+    (item.value !== "source" || (hasSourceAsset && !dawActive))
   );
   // Shot follows the clip panels, as it does in the dock.
   if (hasShotClip) tabs.splice(5, 0, SHOT_TAB);
-  if (hasScript) tabs.push(SCRIPT_TAB);
+  if (hasScript && !dawActive) tabs.push(SCRIPT_TAB);
+  if (!dawActive) tabs.push(STORYBOARD_TAB);
   if (hasCode) tabs.push(CODE_TAB);
   const activeTab = tabs.some((item) => item.value === tab) ? tab : "inspector";
-  return { tabs, activeTab };
+  return {
+    tabs: tabs.map(({ labelKey, ...item }) => ({
+      ...item,
+      label: labelKey ? t(labelKey, { defaultValue: item.label }) : item.label
+    })),
+    activeTab
+  };
 };
 
 /** The dock panel each `panelTab` request opens. The phone sheet shows the tab itself. */
@@ -473,40 +494,42 @@ const PANEL_TAB_DOCK_ID: Record<InspectorTab, TimelinePanelId> = {
   agent: "assistant",
   history: "history",
   script: "transcript",
+  storyboard: "storyboard",
   code: "code"
 };
 
 /**
- * Phone-only bottom sheet holding the panels that don't fit beside the
- * preview: Inspector, Assistant, History, and the Script transcript when the
- * sequence has one. Opened from the status bar; the tabs sit in the sheet
- * header so switching panels never costs a close/reopen.
+ * Holds the panels that don't fit beside the preview. The tabs sit in the
+ * sheet header so switching panels never costs a close/reopen.
  *
  * `MobileBottomSheet` unmounts its content on close (`keepMounted: false`), so
  * the tab choice is held here — reopening lands where the user left off.
  */
-const MobilePanelSheet: React.FC<{
+const CompactPanelSheet: React.FC<{
   open: boolean;
   onClose: () => void;
   sequenceId: string | undefined;
   tab: InspectorTab;
   onTabChange: (tab: InspectorTab) => void;
-}> = memo(({ open, onClose, sequenceId, tab, onTabChange }) => {
+  dawActive: boolean;
+}> = memo(({ open, onClose, sequenceId, tab, onTabChange, dawActive }) => {
   const { t } = useTranslation();
   const hasScript = useHasScript();
   const hasCode = useTimelineHasCode(sequenceId);
-  const { tabs, activeTab } = useAvailableInspectorTabs(tab, hasScript, hasCode);
-  useEffect(() => {
-    if (activeTab !== tab) onTabChange(activeTab);
-  }, [activeTab, tab, onTabChange]);
-
+  const { tabs, activeTab } = useAvailableInspectorTabs(tab, hasScript, hasCode, dawActive);
+  const label = t("i18n-next119.timeline.panels");
   const tabRail = (
-    <TabGroup
-      tabs={tabs}
-      value={activeTab}
-      onChange={(value) => onTabChange(value as InspectorTab)}
-      size="small"
-    />
+    <FlexRow align="center">
+      <TabGroup
+        aria-label={label}
+        tabs={tabs}
+        value={activeTab}
+        onChange={(value) => onTabChange(value as InspectorTab)}
+        size="small"
+        sx={{ flex: 1, minWidth: 0 }}
+      />
+      <CloseButton onClick={onClose} buttonSize="small" tooltip={t("i18n-next87.mobileBottomSheet.close")} />
+    </FlexRow>
   );
 
   return (
@@ -519,7 +542,7 @@ const MobilePanelSheet: React.FC<{
       maxHeight="62vh"
       showDragHandle
       showClose={false}
-      ariaLabel={t("i18n-next119.timeline.panels")}
+      ariaLabel={label}
     >
       <FlexColumn fullWidth sx={{ height: "52vh", minHeight: 0 }}>
         {activeTab === "inspector" ? (
@@ -542,6 +565,8 @@ const MobilePanelSheet: React.FC<{
           <TimelineAgentPanel />
         ) : activeTab === "script" ? (
           <TimelineScriptPanel />
+        ) : activeTab === "storyboard" ? (
+          <TimelineStoryboardPanel />
         ) : activeTab === "code" ? (
           <CodePanel />
         ) : (
@@ -551,7 +576,7 @@ const MobilePanelSheet: React.FC<{
     </MobileBottomSheet>
   );
 });
-MobilePanelSheet.displayName = "MobilePanelSheet";
+CompactPanelSheet.displayName = "CompactPanelSheet";
 
 /**
  * Zoom + generation-count status bar, isolated from the editor shell.
@@ -642,34 +667,50 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
     [editorMode, storeEditorMode]
   );
   const simpleMode = editorMode === "simple";
-  /** Phones and Simple mode stack the preview over the tracks, with no dock. */
-  const stacked = isMobile || simpleMode;
-  // Simple mode docks the assistant at the right edge on desktop, as the
-  // other editors do. Phones keep the stacked editor alone.
+  const editorRef = useRef<HTMLDivElement>(null);
+  const [editorNarrow, setEditorNarrow] = useState(false);
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor) { return; }
+    const update = (width: number) => {
+      // A tab hidden by the workspace has no measured width.
+      if (width > 0) { setEditorNarrow(width < MIN_TIMELINE_DOCK_WIDTH_PX); }
+    };
+    update(editor.clientWidth);
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) { update(entry.contentRect.width); }
+    });
+    observer.observe(editor);
+    return () => observer.disconnect();
+  }, []);
+  const compact = isMobile || editorNarrow;
+  const stacked = compact || simpleMode;
+  // Simple mode docks the assistant only when the editor has enough room.
   const [simpleAssistantOpen, setSimpleAssistantOpen] = useState(true);
   const toggleSimpleAssistant = useCallback(
     () => setSimpleAssistantOpen((open) => !open),
     []
   );
-  const simpleAssistantShown = simpleMode && !isMobile && simpleAssistantOpen;
+  const simpleAssistantShown = simpleMode && !compact && simpleAssistantOpen;
   const [generateOpen, setGenerateOpen] = useState(false);
   const openGenerate = useCallback(() => setGenerateOpen(true), []);
   const closeGenerate = useCallback(() => setGenerateOpen(false), []);
 
-  // Phone panel sheet (Inspector / Assistant / History / Script).
+  const hasPanelSheet = compact && !simpleMode;
   const [panelSheetOpen, setPanelSheetOpen] = useState(false);
-  // Backs the phone MobilePanelSheet's tab switcher, so a dirty-Code leave
-  // confirms exactly once. On desktop the Code panel stays mounted while
-  // another tab is active, so leaving it loses nothing.
+  // A dirty-Code leave needs confirmation in the sheet. In the dock the
+  // Code panel stays mounted when switching tabs.
   const { panelTab, setPanelTab, confirmDialog: codeTabConfirmDialog } =
     useGuardedPanelTab();
   const panelTabRequest = useTimelineUIStore((s) => s.panelTabRequest);
-  useEffect(() => { if (isMobile && panelTab === "instrument") setPanelSheetOpen(true); }, [isMobile, panelTab]);
+  useEffect(() => {
+    if (!hasPanelSheet) { setPanelSheetOpen(false); }
+  }, [hasPanelSheet]);
   const openPanelSheet = useCallback(() => setPanelSheetOpen(true), []);
   const closePanelSheet = useCallback(() => setPanelSheetOpen(false), []);
   const hasSelection = useTimelineUIStore((s) => s.selectedClipIds.size > 0);
   const pianoRollOpen = useTimelineUIStore((s) => s.pianoRollClipId !== null);
-  const pianoRollFullScreen = isMobile && pianoRollOpen;
+  const pianoRollFullScreen = compact && pianoRollOpen;
 
   // The document bar's Code item — shown only when this timeline embeds authoring
   // code, opens the Code panel (dock on desktop, sheet on phone).
@@ -878,8 +919,12 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
       const columnHeight = column.clientHeight;
       // An unlaid-out column (hidden tab, jsdom) measures 0: keep the cap.
       if (columnHeight <= 0) return;
-      const available =
-        columnHeight - MIN_PREVIEW_HEIGHT_PX - TOUCH_HANDLE_HEIGHT_PX;
+      const usableHeight = columnHeight - TOUCH_HANDLE_HEIGHT_PX;
+      const regularTracksHeight = usableHeight - MIN_PREVIEW_HEIGHT_PX;
+      const available = compact
+        ? Math.min(usableHeight - MIN_COMPACT_PREVIEW_HEIGHT_PX,
+          Math.max(regularTracksHeight, MIN_COMPACT_TRACKS_VIEWPORT_PX))
+        : regularTracksHeight;
       setMaxTracksHeight(
         Math.max(MIN_TRACKS_HEIGHT_PX, Math.min(MAX_TRACKS_HEIGHT_PX, available))
       );
@@ -888,7 +933,7 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
     const observer = new ResizeObserver(update);
     observer.observe(column);
     return () => observer.disconnect();
-  }, [stacked]);
+  }, [compact, stacked]);
   const effectiveTracksHeight = Math.min(tracksHeight, maxTracksHeight);
   /** Apply and remember a height the user chose (drag, keys, reset). */
   const commitTracksHeight = useCallback((height: number) => {
@@ -1131,8 +1176,9 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
     const id = PANEL_TAB_DOCK_ID[panelTab];
     // A request comes from editing (a double-click, Match Frame), so focus
     // stays on the timeline and Delete and the arrows keep acting there.
-    if (dock && availablePanels.current.has(id)) dock.openPanel(id);
-  }, [dock, panelTab, panelTabRequest]);
+    if (dock && availablePanels.current.has(id)) { dock.openPanel(id); }
+    if (hasPanelSheet && panelTab === "instrument") { openPanelSheet(); }
+  }, [dock, hasPanelSheet, openPanelSheet, panelTab, panelTabRequest]);
 
   // The tracks panel keeps its room when a clip editor or an expanded
   // instrument needs more of it. The canvas adds the room to what it shows and
@@ -1217,7 +1263,7 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
   // Simple / Expert sits in the ⋮ menu, as it does on phones. The Studio page
   // has no View/Edit and keeps the switch.
   const modeControls =
-    isMobile || tab ? undefined : (
+    compact || tab ? undefined : (
       <TimelineModeSwitch mode={editorMode} onChange={setEditorMode} />
     );
 
@@ -1235,7 +1281,7 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
       editorMode={editorMode}
       onSetEditorMode={setEditorMode}
       onToggleAssistant={
-        isMobile || sequenceUnavailable ? undefined : toggleSimpleAssistant
+        compact || sequenceUnavailable ? undefined : toggleSimpleAssistant
       }
       assistantVisible={simpleAssistantOpen}
       onExportVideo={sequenceUnavailable ? undefined : handleExportVideo}
@@ -1256,10 +1302,10 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
       dawMode={dawMode}
       onSetDawMode={sequenceUnavailable ? undefined : setDawMode}
       onToggleTranscript={
-        !isMobile && hasScript && !dawMode ? toggleTranscript : undefined
+        !compact && hasScript && !dawMode ? toggleTranscript : undefined
       }
       transcriptVisible={transcriptVisible}
-      onToggleSidePanel={isMobile ? undefined : toggleSidePanel}
+      onToggleSidePanel={compact ? undefined : toggleSidePanel}
       sidePanelVisible={sidePanelVisible}
       onExportVideo={sequenceUnavailable ? undefined : handleExportVideo}
       isExporting={isExporting}
@@ -1308,7 +1354,7 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
     <FieldDensityContext.Provider value="compact">
     <TimelineDockContext.Provider value={dock}>
     <TimelineSimpleModeContext.Provider value={simpleMode}>
-    <FlexColumn fullWidth fullHeight css={editorStyles(theme)}>
+    <FlexColumn ref={editorRef} fullWidth fullHeight css={editorStyles(theme)}>
       {documentBar}
       {conflictBanner}
       {linkedScriptId ? <LinkedScriptSync scriptId={linkedScriptId} /> : null}
@@ -1431,14 +1477,13 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
       {!simpleMode && (
       <TimelineStatusBar
         actionSlot={
-          isMobile ? (
+          hasPanelSheet ? (
             <ToolbarIconButton
               onClick={openPanelSheet}
               tooltip={t("i18n-next25.timeline.panels")}
               aria-label={t("i18n-next25.timeline.openPanels")}
-              // Tinted while a clip is selected: that's when the Inspector has
-              // something to show, and it's the only hint on a phone that
-              // tapping a clip led somewhere.
+              aria-expanded={panelSheetOpen}
+              // Tinted while a clip is selected and the Inspector has content.
               sx={{ color: hasSelection ? "primary.main" : undefined }}
             >
               <TuneOutlinedIcon fontSize="small" />
@@ -1448,14 +1493,14 @@ const TimelineEditorBody: React.FC<TimelineEditorProps> = memo(({
       />
       )}
 
-      {/* ── Phone panel sheet ─────────────────────────────────────── */}
-      {isMobile && !simpleMode && (
-        <MobilePanelSheet
+      {hasPanelSheet && (
+        <CompactPanelSheet
           open={panelSheetOpen}
           onClose={closePanelSheet}
           sequenceId={sequenceId}
           tab={panelTab}
           onTabChange={setPanelTab}
+          dawActive={dawActive}
         />
       )}
 

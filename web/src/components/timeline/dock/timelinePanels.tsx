@@ -23,24 +23,23 @@ type TimelinePanelRegistration = DockPanelRegistration & { readonly id: Timeline
 const icon = { fontSize: "small" } as const;
 
 /** The panels the timeline dock can hold. In DAW mode the program panel holds the DAW workspace. */
-export function timelinePanelRegistrations(dawMode: boolean, t?: TFunction): readonly TimelinePanelRegistration[] {
-  const translate = (key: string, fallback: string): string => t ? t(key) : fallback;
+export function timelinePanelRegistrations(dawMode: boolean): readonly TimelinePanelRegistration[] {
   return [
-    { id: "program", title: dawMode ? translate("batch2_27.panels.daw", "DAW") : translate("batch2_27.panels.program", "Program"), icon: <LiveTvOutlinedIcon {...icon} />, defaultRegion: "viewport" },
-    { id: "source", title: translate("batch2_27.panels.source", "Source"), icon: <MovieFilterOutlinedIcon {...icon} />, defaultRegion: "viewport" },
-    { id: "tracks", title: translate("batch2_27.panels.timeline", "Timeline"), icon: <ViewTimelineOutlinedIcon {...icon} />, defaultRegion: "bottom" },
-    { id: "transcript", title: translate("batch2_27.panels.script", "Script"), icon: <SubtitlesOutlinedIcon {...icon} />, defaultRegion: "left" },
-    { id: "storyboard", title: translate("batch2_27.panels.storyboard", "Storyboard"), icon: <DashboardOutlinedIcon {...icon} />, defaultRegion: "left" },
-    { id: "inspector", title: translate("batch2_27.panels.inspector", "Inspector"), icon: <TuneOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "effectControls", title: translate("batch2_27.panels.effectControls", "Effect Controls"), icon: <LayersOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "motion", title: translate("batch2_27.panels.motion", "Motion"), icon: <AnimationOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "color", title: translate("batch2_27.panels.color", "Color"), icon: <PaletteOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "shot", title: translate("batch2_27.panels.shot", "Shot"), icon: <MovieCreationOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "instruments", title: translate("batch2_27.panels.instruments", "Instruments"), icon: <PianoOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "assistant", title: translate("batch2_27.panels.assistant", "Assistant"), icon: <AutoAwesomeIcon {...icon} />, defaultRegion: "right" },
-    { id: "ai", title: translate("batch2_27.panels.ai", "AI"), icon: <AutoFixHighOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "history", title: translate("batch2_27.panels.history", "History"), icon: <HistoryOutlinedIcon {...icon} />, defaultRegion: "right" },
-    { id: "code", title: translate("batch2_27.panels.code", "Code"), icon: <CodeIcon {...icon} />, defaultRegion: "right" }
+    { id: "program", title: dawMode ? "DAW" : "Program", titleKey: dawMode ? undefined : "batch2_27.panels.program", icon: <LiveTvOutlinedIcon {...icon} />, defaultRegion: "viewport" },
+    { id: "source", title: "Source", titleKey: "batch2_27.panels.source", icon: <MovieFilterOutlinedIcon {...icon} />, defaultRegion: "viewport" },
+    { id: "tracks", title: "Timeline", titleKey: "batch2_27.panels.timeline", icon: <ViewTimelineOutlinedIcon {...icon} />, defaultRegion: "bottom" },
+    { id: "transcript", title: "Script", titleKey: "batch2_27.panels.script", icon: <SubtitlesOutlinedIcon {...icon} />, defaultRegion: "left" },
+    { id: "storyboard", title: "Storyboard", titleKey: "batch2_27.panels.storyboard", icon: <DashboardOutlinedIcon {...icon} />, defaultRegion: "left" },
+    { id: "inspector", title: "Inspector", titleKey: "batch2_27.panels.inspector", icon: <TuneOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "effectControls", title: "Effect Controls", titleKey: "batch2_27.panels.effectControls", icon: <LayersOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "motion", title: "Motion", titleKey: "batch2_27.panels.motion", icon: <AnimationOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "color", title: "Color", titleKey: "batch2_27.panels.color", icon: <PaletteOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "shot", title: "Shot", titleKey: "batch2_27.panels.shot", icon: <MovieCreationOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "instruments", title: "Instruments", titleKey: "batch2_27.panels.instruments", icon: <PianoOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "assistant", title: "Assistant", titleKey: "batch2_27.panels.assistant", icon: <AutoAwesomeIcon {...icon} />, defaultRegion: "right" },
+    { id: "ai", title: "AI", icon: <AutoFixHighOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "history", title: "History", titleKey: "batch2_27.panels.history", icon: <HistoryOutlinedIcon {...icon} />, defaultRegion: "right" },
+    { id: "code", title: "Code", titleKey: "batch2_27.panels.code", icon: <CodeIcon {...icon} />, defaultRegion: "right" }
   ];
 }
 

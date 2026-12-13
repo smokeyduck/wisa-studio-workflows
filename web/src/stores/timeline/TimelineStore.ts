@@ -2506,13 +2506,19 @@ function adoptServerSequence(
 
 // ── Factory ────────────────────────────────────────────────────────────────
 
+export interface TimelineTrackNames {
+  defaultName: (type: TimelineTrack["type"], number?: number) => string | undefined;
+  copyName: (name: string) => string | undefined;
+}
+
 export const createTimelineStore = (
   initial: Partial<
     Pick<
       TimelineStoreState,
       "tracks" | "clips" | "markers" | "mediaTracks" | "durationMs"
     >
-  > = {}
+  > = {},
+  trackNames?: TimelineTrackNames
 ) =>
   create<TimelineStoreState>()(
     temporal(
@@ -2889,9 +2895,10 @@ export const createTimelineStore = (
           }),
 
         insertTrack: (type, atIndex, name) => {
+          const number = get().tracks.length + 1;
           const track = makeTrack({
             type,
-            name: name ?? `${type} ${get().tracks.length + 1}`
+            name: name ?? trackNames?.defaultName(type, number) ?? `${type} ${number}`
           });
           // A midi track is nothing without a voice: a clip on an
           // instrument-less track would render silence. `makeTrack` in
@@ -2922,7 +2929,7 @@ export const createTimelineStore = (
           const copy = makeTrack({
             ...structuredClone(source),
             id: createTimeOrderedUuid(),
-            name: `${source.name} copy`,
+            name: trackNames?.copyName(source.name) ?? `${source.name} copy`,
             effects: source.effects?.map((e) => ({
               ...structuredClone(e),
               id: createTimeOrderedUuid()
@@ -2964,7 +2971,7 @@ export const createTimelineStore = (
 
           const track = makeTrack({
             type: "audio",
-            name: "Audio",
+            name: trackNames?.defaultName("audio") ?? "Audio",
             index: get().tracks.length
           });
           set((state) => ({ tracks: [...state.tracks, track] }));

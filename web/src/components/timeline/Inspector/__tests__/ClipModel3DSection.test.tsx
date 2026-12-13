@@ -14,6 +14,7 @@ import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "@mui/material/styles";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { I18nextProvider } from "react-i18next";
 import {
   DEFAULT_MODEL3D_STYLE,
   MODEL3D_FREE_CAMERA_PROPERTIES,
@@ -28,6 +29,8 @@ import {
 
 import mockTheme from "../../../../__mocks__/themeMock";
 import { TimelineInspector } from "../TimelineInspector";
+import { createAppI18n } from "../../../../i18n/i18n";
+import type { Model3DUnavailable } from "../../preview/Model3DLayerSource";
 import { TimelineProvider } from "../../../../stores/timeline/TimelineInstance";
 import { useTimelineStore } from "../../../../stores/timeline/TimelineStore";
 import { useTimelineUIStore } from "../../../../stores/timeline/TimelineUIStore";
@@ -42,19 +45,22 @@ const mockSession = {
 /** Held open until a test lets the session resolve. */
 let mockRelease: () => void = () => undefined;
 let mockLoaded = false;
+let mockFailure: Model3DUnavailable | undefined;
+let mockLoadCount = 0;
 let mockPending: Promise<void>;
 const mockInvalidated: string[] = [];
 
 jest.mock("../../preview/Model3DLayerSource", () => ({
   Model3DLayerSource: class {
     async load() {
+      mockLoadCount++;
       await mockPending;
       mockLoaded = true;
       return mockSession;
     }
     state() {
       return mockLoaded
-        ? { status: "ready", session: mockSession }
+        ? mockFailure ?? { status: "ready", session: mockSession }
         : { status: "loading" };
     }
     invalidateAsset(assetId: string) {
@@ -121,8 +127,8 @@ function seedVideoClip() {
   return clip;
 }
 
-const renderInspector = () =>
-  render(
+const renderInspector = (locale?: ReturnType<typeof createAppI18n>) => {
+  const inspector = (
     <ThemeProvider theme={mockTheme}>
       <QueryClientProvider
         client={
@@ -137,6 +143,8 @@ const renderInspector = () =>
       </QueryClientProvider>
     </ThemeProvider>
   );
+  return render(locale ? <I18nextProvider i18n={locale}>{inspector}</I18nextProvider> : inspector);
+};
 
 /** Let the faked session resolve, and flush the state it settles. */
 async function resolveSession() {
@@ -149,6 +157,8 @@ async function resolveSession() {
 beforeEach(() => {
   localStorage.clear();
   mockLoaded = false;
+  mockFailure = undefined;
+  mockLoadCount = 0;
   mockPending = new Promise<void>((resolve) => {
     mockRelease = resolve;
   });
@@ -207,6 +217,28 @@ describe("ClipModel3DSection", () => {
     await user.click(screen.getByRole("option", { name: "Walk" }));
 
     expect(clipById(clip.id)?.model3dStyle?.animation.clipName).toBe("Walk");
+  });
+
+  it.each<[Model3DUnavailable, string]>([
+    [{ status: "unavailable", reason: "no_webgl", message: "This browser has no WebGL, so 3D clips cannot be drawn here." }, "Trình duyệt này không hỗ trợ WebGL nên không thể hiển thị clip 3D ở đây."],
+    [{ status: "unavailable", reason: "load_failed", message: "This 3D clip could not be drawn: the model could not be fetched (HTTP 404)", detail: { httpStatus: 404 } }, "Không hiển thị được đoạn 3D này: không tải được mô hình (HTTP 404)"]
+  ])("localizes an unavailable model without reloading the session (%j)", async (failure, translated) => {
+    const locale = createAppI18n("en");
+    const user = userEvent.setup();
+    mockFailure = failure;
+    renderInspector(locale);
+    const clip = seedModel3DClip();
+    await user.click(screen.getByRole("button", { name: /^3d model$/i }));
+    await resolveSession();
+    expect(screen.getAllByText(failure.message).length).toBeGreaterThan(0);
+    const loadCount = mockLoadCount;
+    await act(() => locale.changeLanguage("vi"));
+    expect(screen.getAllByText(translated).length).toBeGreaterThan(0);
+    expect(mockLoadCount).toBe(loadCount);
+    expect(clipById(clip.id)?.name).toBe("Robot");
+    await act(() => locale.changeLanguage("en"));
+    expect(screen.getAllByText(failure.message).length).toBeGreaterThan(0);
+    expect(mockLoadCount).toBe(loadCount);
   });
 
   // The four camera channels are keyframed from their own rows, each with a

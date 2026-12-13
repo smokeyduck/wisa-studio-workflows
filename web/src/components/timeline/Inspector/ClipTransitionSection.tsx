@@ -285,7 +285,10 @@ export const ClipTransitionSection: React.FC<ClipTransitionSectionProps> = memo(
                 <InspectorSelect
                   label={t("pass3_27.clipTransition.directionAria")}
                   value={readString(transition, "direction") ?? "left"}
-                  options={DIRECTION_OPTIONS}
+                  options={DIRECTION_OPTIONS.map((option) => ({
+                    ...option,
+                    label: t(`pass3_23.animations.paramOptions.direction.${option.value}`, { defaultValue: option.label })
+                  }))}
                   onChange={(direction) => patchField({ direction })}
                   disabled={locked}
                 />

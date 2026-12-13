@@ -9,6 +9,7 @@
  * than drawn, so a 120 BPM 4/4 ruler is testable without a canvas.
  */
 
+import type { TFunction } from "i18next";
 import {
   MAX_BEAT_GRID_POINTS,
   barDurationMs,
@@ -85,6 +86,18 @@ export const GRID_DIVISION_OPTIONS: readonly {
     label: division
   }))
 ];
+
+export function localizedGridDivisionOptions(t: TFunction): typeof GRID_DIVISION_OPTIONS {
+  return GRID_DIVISION_OPTIONS.map((option) => {
+    if (option.value === "bar") {
+      return { ...option, label: t("timeline.readout.bar", { defaultValue: option.label }) };
+    }
+    if (option.value === "beat") {
+      return { ...option, label: t("timelineCopy.grid.beat", { defaultValue: option.label }) };
+    }
+    return option;
+  });
+}
 
 /** One line the bars ruler draws. A bar line carries the bar number. */
 export interface BarRulerTick {

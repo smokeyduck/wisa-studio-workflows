@@ -288,6 +288,13 @@ const groupTitleSx = {
   color: "text.secondary"
 } as const;
 
+const GESTURE_LABEL_KEYS: Readonly<Partial<Record<string, string>>> = {
+  "drag edge": "timelineCopy.shortcutGestures.dragEdge",
+  "click edge": "timelineCopy.shortcutGestures.clickEdge",
+  "drag": "timelineCopy.shortcutGestures.drag",
+  "drag clip": "timelineCopy.shortcutGestures.dragClip"
+};
+
 const ShortcutRow: React.FC<{ row: Row; preset: TimelineKeyboardPreset }> = ({
   row,
   preset
@@ -314,7 +321,10 @@ const ShortcutRow: React.FC<{ row: Row; preset: TimelineKeyboardPreset }> = ({
         {combos.map((keys, i) => (
           <React.Fragment key={keys.join("+")}>
             {i > 0 && <Caption color="secondary">{t("i18n-next59.shortcuts.or")}</Caption>}
-            <ShortcutHint shortcut={keys} />
+            <ShortcutHint shortcut={row.action ? keys : keys.map((key) => {
+              const labelKey = GESTURE_LABEL_KEYS[key];
+              return labelKey ? t(labelKey, { defaultValue: key }) : key;
+            })} />
           </React.Fragment>
         ))}
       </FlexRow>

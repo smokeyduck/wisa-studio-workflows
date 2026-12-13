@@ -112,6 +112,7 @@ const DockTabStripBase = forwardRef<HTMLDivElement, DockTabStripProps>(function 
             role="tab"
             id={panelIdPrefix ? dockTabElementId(panelIdPrefix, tab.id) : undefined}
             aria-selected={active}
+            aria-label={tab.label}
             aria-controls={panelIdPrefix ? `${panelIdPrefix}-panel` : undefined}
             tabIndex={active ? 0 : -1}
             data-dock-tab={tab.id}
@@ -183,7 +184,7 @@ const DockTabStripBase = forwardRef<HTMLDivElement, DockTabStripProps>(function 
             }}
           >
             {tab.icon && <span className="dock-tab-icon" aria-hidden>{tab.icon}</span>}
-            <Box component="span" sx={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{tab.label}</Box>
+            <Box component="span" title={tab.label} sx={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{tab.label}</Box>
             {closable && <Box component="button" type="button" className="dock-tab-close" tabIndex={-1}
               aria-label={t("i18n-next91.dockTabStrip.closeTab", { label: tab.label })}
               title={t("i18n-next91.dockTabStrip.closeTab", { label: tab.label })}

@@ -14,6 +14,7 @@ import type { ActiveLayer } from "@nodetool-ai/timeline/render";
 
 import {
   Model3DLayerSource,
+  type Model3DUnavailable,
   type Model3DRenderSession
 } from "../preview/Model3DLayerSource";
 import { useAssetUrl } from "../Tracks/useAssetUrl";
@@ -31,6 +32,7 @@ export interface Model3DSessionNames {
   bounds?: Model3DRenderSession["bounds"];
   /** Why there are no names — shown in place of the pickers. */
   message?: string;
+  unavailableState?: Model3DUnavailable;
 }
 
 const LOADING: Model3DSessionNames = {
@@ -120,7 +122,7 @@ export function useModel3DSessionNames(
           bounds: state.session.bounds
         });
       } else if (state?.status === "unavailable") {
-        setNames(unavailable(state.message));
+        setNames({ ...unavailable(state.message), unavailableState: state });
       } else {
         setNames(unavailable("This clip's model could not be loaded."));
       }

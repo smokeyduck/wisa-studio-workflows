@@ -4,13 +4,15 @@
  * reframe and tracking, and the Inspector no longer does.
  */
 
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { ThemeProvider } from "@mui/material/styles";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { makeClip, makeTrack } from "@nodetool-ai/timeline";
 import type { TimelineClip } from "@nodetool-ai/timeline";
+import { I18nextProvider } from "react-i18next";
 
+import { createAppI18n } from "../../../../i18n/i18n";
 import mockTheme from "../../../../__mocks__/themeMock";
 import { TimelineInspector } from "../TimelineInspector";
 import {
@@ -98,6 +100,29 @@ describe("AI panel", () => {
 });
 
 describe("Inspector", () => {
+  it("localizes clip types and read-only durations without changing clip data", async () => {
+    const i18n = createAppI18n("vi");
+    renderPanel(<I18nextProvider i18n={i18n}><TimelineInspector /></I18nextProvider>);
+    const [, imageId] = seed([
+      { mediaType: "text", name: "Text", durationMs: 3000 },
+      { mediaType: "image", name: "Image", durationMs: 12500 }
+    ], [0]);
+    const original = JSON.stringify(useTimelineStore.getState().clips);
+
+    expect(screen.getByTitle("Text")).toBeVisible();
+    expect(screen.getByText("Văn bản · 3,00 giây")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Nội dung đa phương tiện" }));
+    expect(screen.getByText("Văn bản", { exact: true })).toBeVisible();
+
+    await act(() => i18n.changeLanguage("en"));
+    expect(screen.getByText("Text · 3.00 sec")).toBeVisible();
+    await act(() => i18n.changeLanguage("vi"));
+    expect(screen.getByText("Văn bản · 3,00 giây")).toBeVisible();
+    act(() => useTimelineUIStore.getState().setSelection([imageId]));
+    expect(screen.getByText("Ảnh · 12,5 giây")).toBeVisible();
+    expect(JSON.stringify(useTimelineStore.getState().clips)).toBe(original);
+  });
+
   it("keeps what the clip is and leaves the other panels' sections out", () => {
     renderPanel(<TimelineInspector />);
     seed([{ mediaType: "video" }], [0]);

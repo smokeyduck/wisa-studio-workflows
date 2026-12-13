@@ -16,6 +16,7 @@ import { DOCK_REGIONS, type DockLayoutGroup, type DockRegion } from "../../store
 import { Box, ContextMenu, DockDropOverlay, DockTabStrip, FlexColumn, MenuItemPrimitive, ToolbarIconButton, dockTabElementId } from "../ui_primitives";
 import type { DockPresentation } from "./useDockPresentation";
 import type { DockDrag } from "./DockCanvas";
+import { dockEditorTitle, dockPanelTitle } from "./dockLabels";
 import { DOCK_REGION_AXIS, dockDropAction, dockMoveToRegion } from "./dockTargets";
 
 interface DockGroupProps {
@@ -48,7 +49,10 @@ export function DockGroup({ group, region, presentation, store, setSlot, drag = 
   const [focused, setFocused] = useState(false);
   const slotRef = useCallback((slot: HTMLElement | null) => setSlot(group.id, slot), [group.id, setSlot]);
   if (!active) { return null; }
-  const title = (id: string): string => metadata.registry.find((entry) => entry.id === id)?.title ?? id;
+  const title = (id: string): string => {
+    const panel = metadata.registry.find((entry) => entry.id === id);
+    return panel ? dockPanelTitle(panel, t) : id;
+  };
   const icon = (id: string): ReactNode => metadata.registry.find((entry) => entry.id === id)?.icon;
   const dispatch = store.getState().dispatch;
   const target = drag?.target && drag.target.kind !== "region" && drag.target.groupId === group.id ? drag.target : null;
@@ -74,7 +78,7 @@ export function DockGroup({ group, region, presentation, store, setSlot, drag = 
     onFocusCapture={() => setFocused(true)}
     onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) { setFocused(false); } }}
     sx={{ flex: 1, minHeight: 0, minWidth: 0, overflow: "hidden", bgcolor: "background.paper" }}>
-    {!tabless && <DockTabStrip ariaLabel={t("batch2_2.dock.panelTabs", { region: t(`batch2_2.dock.regions.${region}`), editor: model.editorLabel })} panelIdPrefix={idPrefix} focused={focused}
+    {!tabless && <DockTabStrip ariaLabel={t("batch2_2.dock.panelTabs", { region: t(`batch2_2.dock.regions.${region}`), editor: dockEditorTitle(model.editorLabel, t, model.editorLabel) })} panelIdPrefix={idPrefix} focused={focused}
       tabs={eligible.map((id) => ({ id, label: title(id), icon: icon(id), closable: !required.has(id) }))}
       activeId={active} dropIndex={dropIndex}
       onActivate={(panelId) => { if (panelId !== active) { dispatch({ type: "activate", panelId }); } }}
@@ -111,7 +115,7 @@ export function DockGroup({ group, region, presentation, store, setSlot, drag = 
       {DOCK_REGIONS.filter((entry) => entry !== region).map((entry, index) => <MenuItemPrimitive key={entry} dividerBefore={index === 0}
         label={t("batch2_2.dock.moveToRegion", { region: t(`batch2_2.dock.regions.${entry}`) })} icon={<LoginOutlinedIcon />}
         onClick={() => run(() => dispatch(dockMoveToRegion(store.getState().layout, menuPanel, entry)))} />)}
-      {hiddenPanels.map((entry, index) => <MenuItemPrimitive key={entry.id} dividerBefore={index === 0} label={t("batch2_2.dock.addPanelTab", { panel: entry.title })} icon={<AddIcon />}
+      {hiddenPanels.map((entry, index) => <MenuItemPrimitive key={entry.id} dividerBefore={index === 0} label={t("batch2_2.dock.addPanelTab", { panel: dockPanelTitle(entry, t) })} icon={<AddIcon />}
         onClick={() => run(() => {
           dispatch(dockDropAction(store.getState().layout, entry.id, { kind: "tab", region, groupId: group.id, index: eligible.length }, visible)
             ?? { type: "reveal", panelId: entry.id });

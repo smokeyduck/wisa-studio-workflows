@@ -155,23 +155,23 @@ Layouts persist per user in browser storage under `nodetool.timeline-layout.v1`.
 The full key adds `:user:<id>` for a signed-in user and `:anonymous` otherwise,
 so layouts do not follow the user to another browser.
 
-## Phone layout
+## Compact layout
 
-Below the `sm` breakpoint (`useTimelineIsMobile`, matching `MobileClassProvider`
-and the sketch editor) the shell drops to one column:
+The shell uses one column below the `sm` viewport breakpoint or when the editor
+itself measures less than 1080 CSS pixels wide. This leaves room for preview and
+tracks when a window is zoomed or another Workspace pane takes up space. The
+saved dock layout and active dock tabs return when the editor widens:
 
 - **TimelineDocumentBar** keeps Export as its one button. The Workspace menu
   and the panel toggles leave, and Video / DAW moves into the ⋮ menu with
   Settings, Save as asset and the other exports.
 - **Preview** takes the full width. Inspector, Effect Controls, Motion,
-  Color, AI, Assistant, History, and the script transcript move into a bottom
-  sheet opened from the status bar, so
-  preview and tracks — the two you need at once — stay stacked and both usable.
-- **Track headers** narrow to 132px and drop the reorder grip (HTML5 drag
-  doesn't fire from touch) and the type glyph (the V1 / A1 chip already carries
-  the type). The control row scrolls: an audio track has six toggles and the
-  header fits four.
-- **Toolbar** buttons go icon-only on a 44px row.
+  Color, AI, Assistant, History, and the storyboard and script transcript are
+  available in the Panels sheet from the status bar. Use the arrow keys in
+  its tab strip and Enter to select a panel. Escape closes the sheet and
+  returns focus to the Panels button.
+- **Phone track headers** narrow to 132px, omit the drag grip and type glyph,
+  and let controls scroll. Phones also use an icon-only toolbar.
 
 Touch gestures, since a phone has no right-click, no hover, and no Ctrl+wheel:
 

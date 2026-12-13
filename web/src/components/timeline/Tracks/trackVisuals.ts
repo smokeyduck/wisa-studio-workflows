@@ -6,6 +6,7 @@
  * file means the header dot, the chip prefix, and the clip tint can't drift
  * out of sync.
  */
+import type { TFunction } from "i18next";
 import type { Theme } from "@mui/material/styles";
 import type { TimelineTrack, TimelineClip } from "@nodetool-ai/timeline";
 
@@ -39,6 +40,19 @@ const TRACK_TYPES = {
 
 export function trackTypeMeta(type: TrackTypeKey): TrackTypeMeta {
   return TRACK_TYPES[type] ?? TRACK_TYPES.video;
+}
+
+const TRACK_TYPE_LABEL_KEYS: Partial<Record<TrackTypeKey, string>> = {
+  audio: "screen_editor.nodeType.audio",
+  overlay: "batch2_22.overlay",
+  subtitle: "screen_editor.text",
+  chord: "i18n-cont-music-09.harmony.newChordTrackName"
+};
+
+export function trackTypeLabel(type: TrackTypeKey, t: TFunction): string {
+  const { label } = trackTypeMeta(type);
+  const key = TRACK_TYPE_LABEL_KEYS[type];
+  return key ? t(key, { defaultValue: label }) : label;
 }
 
 /** The dot/border/text accent for a track row. */

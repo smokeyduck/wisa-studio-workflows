@@ -1305,7 +1305,7 @@ export const ClipBody: React.FC<ClipBodyProps> = memo(
               <StatusIndicator
                 status={statusInfo.status}
                 pulse={statusInfo.pulse}
-                tooltip={statusInfo.label}
+                tooltip={t(`pass3_28.timeline.inspector.generatedClipHeader.status.${clip.status}`, { defaultValue: statusInfo.label })}
                 size="small"
               />
             </div>

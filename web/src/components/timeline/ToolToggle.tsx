@@ -44,7 +44,7 @@ import {
 import { useTimelineUIStore } from "../../stores/timeline/TimelineUIStore";
 import type { TimelineTool } from "../../stores/timeline/TimelineUIStore";
 import { useSettingsStore } from "../../stores/SettingsStore";
-import { GRID_DIVISION_OPTIONS } from "./Tracks/tempoGrid";
+import { localizedGridDivisionOptions } from "./Tracks/tempoGrid";
 import { formatActionShortcut } from "./timelineKeymap";
 import type { TimelineAction } from "./timelineKeymap";
 
@@ -509,7 +509,7 @@ export const ToolToggle: React.FC<ToolToggleProps> = memo(({ compact = false }) 
         hideLabel
         size="small"
         value={gridDivision}
-        options={GRID_DIVISION_OPTIONS}
+        options={localizedGridDivisionOptions(t)}
         onChange={handleGridChange}
         css={gridSelectStyles}
       />

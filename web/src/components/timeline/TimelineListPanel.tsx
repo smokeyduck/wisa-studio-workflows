@@ -192,9 +192,10 @@ export const CreateTimelineButton = memo(function CreateTimelineButton() {
 
   const handleCreate = useCallback(async () => {
     try {
+      const name = t("documentEditor.embed.untitledTimeline");
       const timeline = await createTimeline.mutateAsync({
         id: newDocumentId(),
-        name: t("i18n-next65.timeline.listPanel.untitled"),
+        name,
         projectId: creationProjectId()
       });
       if (location.pathname.startsWith("/workspace")) {
@@ -202,7 +203,8 @@ export const CreateTimelineButton = memo(function CreateTimelineButton() {
           type: "timeline",
           ref: timeline.id,
           mode: "edit",
-          title: timeline.name || t("i18n-next65.timeline.listPanel.untitled"),
+          title: timeline.name || name,
+          automaticTitle: !timeline.name || timeline.name === name,
           projectId: timeline.projectId
         });
       } else {
@@ -378,6 +380,7 @@ const TimelineListPanel = ({ projectId }: TimelineListPanelProps) => {
   const createTimeline = useCreateTimeline();
   const updateTimeline = trpc.timeline.update.useMutation({
     onSuccess: (updated) => {
+      useWorkspaceTabsStore.getState().setTitle(updated.id, "timeline", updated.name);
       utils.timeline.get.setData({ id: updated.id }, updated);
       void utils.timeline.list.invalidate();
     }

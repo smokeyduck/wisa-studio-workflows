@@ -88,7 +88,7 @@ import {
 } from "./trackHeight";
 import { useTimelineLayoutStore } from "../../../stores/timeline/TimelineLayoutStore";
 import { useTimelineSimpleMode } from "../../../stores/timeline/TimelineEditorMode";
-import { trackTypeMeta, trackTypeAccent } from "./trackVisuals";
+import { trackTypeMeta, trackTypeAccent, trackTypeLabel } from "./trackVisuals";
 export const TRACK_HEADER_WIDTH_PX = DEFAULT_TRACK_HEADER_WIDTH_PX;
 /**
  * Phone header width. 192px is half a 390px viewport — the lanes get less room
@@ -460,11 +460,12 @@ export const TrackHeader: React.FC<TrackHeaderProps> = memo(
     const authoredHeightPx = trackRowHeightPx(track, dawMode);
     const heightPx = authoredHeightPx * verticalZoom;
     const meta = trackTypeMeta(track.type);
+    const typeLabel = trackTypeLabel(track.type, t);
     // Sentence case in menu labels; acronyms such as MIDI stay upper case.
     const menuTypeLabel =
-      meta.label === meta.label.toUpperCase()
-        ? meta.label
-        : meta.label.toLowerCase();
+      typeLabel === typeLabel.toUpperCase()
+        ? typeLabel
+        : typeLabel.toLowerCase();
     const accent = trackTypeAccent(theme, track.type);
     const TypeIcon = meta.Icon;
 
@@ -1054,7 +1055,7 @@ export const TrackHeader: React.FC<TrackHeaderProps> = memo(
                   </div>
                 </Tooltip>
                 )}
-                <div css={typeGlyphCss} aria-hidden title={meta.label}>
+                <div css={typeGlyphCss} aria-hidden title={typeLabel}>
                   <TypeIcon />
                 </div>
               </>
@@ -1074,8 +1075,8 @@ export const TrackHeader: React.FC<TrackHeaderProps> = memo(
               {track.type === "chord" || simple ? (
                 <span
                   css={indexChipCss}
-                  aria-label={t("i18n-next6.trackHeader.trackTypeIndex", { type: meta.label, index: typedIndex })}
-                  title={t("i18n-next6.trackHeader.typeIndex", { type: meta.label, index: typedIndex })}
+                  aria-label={t("i18n-next6.trackHeader.trackTypeIndex", { type: typeLabel, index: typedIndex })}
+                  title={t("i18n-next6.trackHeader.typeIndex", { type: typeLabel, index: typedIndex })}
                 >
                   {meta.prefix}
                   {typedIndex}
@@ -1093,7 +1094,7 @@ export const TrackHeader: React.FC<TrackHeaderProps> = memo(
                     css={targetChipCss}
                     onClick={() => setTrackTargeted(track.id, !targeted)}
                     onPointerDown={stopPointerPropagation}
-                    aria-label={t("i18n-next6.trackHeader.targetTrack", { type: meta.label.toLowerCase(), index: typedIndex })}
+                    aria-label={t("i18n-next6.trackHeader.targetTrack", { type: typeLabel.toLowerCase(), index: typedIndex })}
                     aria-pressed={targeted}
                     data-testid={`track-target-${track.id}`}
                   >

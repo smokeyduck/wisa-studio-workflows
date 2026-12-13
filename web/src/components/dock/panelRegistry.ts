@@ -6,6 +6,8 @@ export type { DockRegion };
 /** A dockable panel as the registry stores it. Editors extend this with their own filter fields. */
 export interface DockPanelRegistration extends StoreDockPanelRegistration {
   readonly icon: ReactNode;
+  /** Built-in caption. Extensions without a key keep their registered title. */
+  readonly titleKey?: string;
 }
 
 export interface DockPanelRegistry<R extends DockPanelRegistration = DockPanelRegistration> {

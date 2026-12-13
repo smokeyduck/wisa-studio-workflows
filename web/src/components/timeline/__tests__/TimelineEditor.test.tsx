@@ -461,23 +461,58 @@ describe("TimelineEditor", () => {
 
     describe("with a measured dock", () => {
       const originalObserver = globalThis.ResizeObserver;
+      const observers = new Set<(width: number) => void>();
       beforeEach(() => {
         // jsdom lays nothing out, which would clamp the bottom region to its minimum.
         class MeasuredObserver {
           constructor(private readonly callback: ResizeObserverCallback) {}
-          observe(): void {
+          private readonly resize = (width: number) => {
             this.callback(
-              [{ contentRect: { width: 1600, height: 1000 } } as unknown as ResizeObserverEntry],
+              [{ contentRect: { width, height: 1000 } } as unknown as ResizeObserverEntry],
               this as unknown as ResizeObserver
             );
+          };
+          observe(): void {
+            observers.add(this.resize);
+            this.resize(1600);
           }
-          unobserve(): void {}
-          disconnect(): void {}
+          unobserve(): void { this.disconnect(); }
+          disconnect(): void { observers.delete(this.resize); }
         }
         globalThis.ResizeObserver = MeasuredObserver as unknown as typeof ResizeObserver;
       });
       afterEach(() => {
         globalThis.ResizeObserver = originalObserver;
+      });
+
+      it("stacks the preview and tracks when the editor narrows and restores the selected dock tab", async () => {
+        const user = userEvent.setup();
+        renderEditor();
+        await user.click(screen.getByRole("tab", { name: "Motion" }));
+        const selected = screen.getByRole("tab", { name: "Motion" });
+        expect(selected).toHaveAttribute("aria-selected", "true");
+        const layoutKey = "nodetool.timeline-layout.v1:anonymous";
+        const before = localStorage.getItem(layoutKey);
+        expect(before).toContain("motion");
+
+        act(() => { [...observers].forEach((resize) => resize(560)); });
+        expect(document.querySelector("[data-dock-canvas]")).not.toBeInTheDocument();
+        expect(screen.getByTestId("preview-area")).toBeVisible();
+        expect(screen.getByTestId("tracks-region")).toBeVisible();
+        const panels = screen.getByRole("button", { name: "Open panels" });
+        panels.focus();
+        await user.keyboard("{Enter}");
+        const inspector = await screen.findByRole("tab", { name: "Inspector" });
+        inspector.focus();
+        await user.keyboard("{ArrowRight}{Enter}");
+        expect(screen.getByRole("tab", { name: "Effect Controls" })).toHaveAttribute("aria-selected", "true");
+        await user.keyboard("{Escape}");
+        await waitFor(() => expect(panels).toHaveFocus());
+
+        act(() => { [...observers].forEach((resize) => resize(1600)); });
+        expect(screen.queryByRole("button", { name: "Open panels" })).not.toBeInTheDocument();
+        expect(screen.getByRole("tab", { name: "Motion" })).toHaveAttribute("aria-selected", "true");
+        expect(localStorage.getItem(layoutKey)).toBe(before);
       });
 
       it("grows the timeline panel with ArrowUp keyboard press", () => {

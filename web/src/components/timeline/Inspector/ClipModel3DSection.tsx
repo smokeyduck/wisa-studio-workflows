@@ -613,14 +613,19 @@ const NamePickerRow: React.FC<NamePickerRowProps> = memo(
       );
     }
     if (session.status === "unavailable") {
+      const state = session.unavailableState;
+      const detail = state?.detail;
+      const error = detail && ("httpStatus" in detail
+        ? t("timelineCopy.model3d.http", { status: detail.httpStatus })
+        : detail.error);
+      const message = state?.reason === "no_webgl"
+        ? t("timelineCopy.model3d.noWebGL")
+        : error !== undefined
+          ? t("timelineCopy.model3d.drawFailed", { error })
+          : session.message ?? t("pass3_25.timeline.inspector.model3d.unavailable");
       return (
         <InspectorRow label={label}>
-          <InspectorStaticValue
-            value={
-              session.message ??
-              t("pass3_25.timeline.inspector.model3d.unavailable")
-            }
-          />
+          <InspectorStaticValue value={message} />
         </InspectorRow>
       );
     }

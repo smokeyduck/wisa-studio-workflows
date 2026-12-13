@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
 import type { DockLayoutState } from "../../stores/dock/DockLayoutStore";
-import { DOCK_REGIONS, capitalizeLabel, type DockLayoutGroup, type DockRegion } from "../../stores/dock/DockLayout";
+import { DOCK_REGIONS, type DockLayoutGroup, type DockRegion } from "../../stores/dock/DockLayout";
 import { Box, dockZoneAt, FlexColumn, FlexRow, ResizeHandle, SPACING, TabGroup, TYPOGRAPHY, Z_INDEX, BORDER_RADIUS, SHADOW } from "../ui_primitives";
 import { StablePanelHost } from "./StablePanelHost";
 import { DockGroup } from "./DockGroup";
+import { dockEditorTitle, dockPanelTitle } from "./dockLabels";
 import type { DockPresentation } from "./useDockPresentation";
 import { DOCK_REGION_AXIS, DOCK_REGION_ZONES, dockDropAction, type DockDropTarget } from "./dockTargets";
 
@@ -96,7 +97,7 @@ export function DockCanvas({ presentation, store, maximizeRef, eagerPanels, extr
   useEffect(() => { maximize.current?.set(null); }, [layoutEpoch]);
   // A panel mounts when first shown and stays mounted, so its state survives being tabbed away.
   const everShown = useRef(new Set<string>());
-  const label = store.getState().model.editorLabel;
+  const label = dockEditorTitle(store.getState().model.editorLabel, t);
   useEffect(() => {
     const node = root.current;
     if (!node) { return; }
@@ -129,7 +130,10 @@ export function DockCanvas({ presentation, store, maximizeRef, eagerPanels, extr
     ? (["viewport", "left", "right", "bottom"] as const).flatMap((region) => metadata.layout.regions[region].filter(groupShown).map((group) => ({ group, region })))
     : [];
   const compactEntry = compactGroups.find((entry) => entry.group.id === compactGroupId) ?? compactGroups[0];
-  const panelTitle = (id: string): string => metadata.registry.find((entry) => entry.id === id)?.title ?? id;
+  const panelTitle = (id: string): string => {
+    const panel = metadata.registry.find((entry) => entry.id === id);
+    return panel ? dockPanelTitle(panel, t) : id;
+  };
 
   // Docking drag: hit-test the element under the pointer each move, commit on release.
   const dragRef = useRef<DockDrag | null>(null);
@@ -219,7 +223,7 @@ export function DockCanvas({ presentation, store, maximizeRef, eagerPanels, extr
   for (const id of everShown.current) {
     if (!presentation.views.some((view) => view.id === id)) { everShown.current.delete(id); }
   }
-  const dragTitle = drag ? metadata.registry.find((entry) => entry.id === drag.panelId)?.title ?? drag.panelId : "";
+  const dragTitle = drag ? panelTitle(drag.panelId) : "";
   const edgeTarget = (region: DockRegion): ReactNode => drag && !regionShown(region) && region !== "viewport"
     ? <Box data-dock-edge={region} aria-hidden sx={{
       flexShrink: 0, alignSelf: "stretch", bgcolor: drag.target?.kind === "region" && drag.target.region === region ? "action.selected" : "action.hover",
@@ -242,7 +246,7 @@ export function DockCanvas({ presentation, store, maximizeRef, eagerPanels, extr
     {compactEntry
       ? <FlexColumn sx={{ flex: 1, minHeight: 0, minWidth: 0 }}>
         {compactGroups.length > 1 && <TabGroup size="small" variant="scrollable" scrollButtons={false}
-          aria-label={t("batch2_2.dock.regionPanels", { editor: capitalizeLabel(label), region: t("batch2_2.dock.regions.viewport") })}
+          aria-label={t("batch2_2.dock.regionPanels", { editor: label, region: t("batch2_2.dock.regions.viewport") })}
           value={compactEntry.group.id} onChange={setCompactGroupId}
           tabs={compactGroups.map(({ group }) => ({ value: group.id, label: group.panels.filter(visible).map(panelTitle).join(" · ") }))}
           sx={{ flexShrink: 0, borderBottom: 1, borderColor: "divider" }} />}
@@ -258,16 +262,16 @@ export function DockCanvas({ presentation, store, maximizeRef, eagerPanels, extr
         {regionShown("left") && <><FlexColumn sx={{ width: left, minWidth: 0, flexShrink: 0 }}>
           <DockRegionView region="left" label={label} groups={metadata.layout.regions.left.filter(groupShown)} store={store} renderGroup={renderGroup} />
         </FlexColumn>
-        <ResizeHandle orientation="vertical" ariaLabel={t("batch2_2.dock.resizePanels", { editor: capitalizeLabel(label), region: t("batch2_2.dock.regions.left") })} value={left} min={100} max={widthMaximum} onResize={(delta) => resize("left", left, delta)} /></>}
+        <ResizeHandle orientation="vertical" ariaLabel={t("batch2_2.dock.resizePanels", { editor: label, region: t("batch2_2.dock.regions.left") })} value={left} min={100} max={widthMaximum} onResize={(delta) => resize("left", left, delta)} /></>}
         <FlexColumn sx={{ flex: 1, minHeight: 0, minWidth: 0 }}>
           <DockRegionView region="viewport" label={label} groups={metadata.layout.regions.viewport.filter(groupShown)} store={store} renderGroup={renderGroup} />
-          {regionShown("bottom") && <><ResizeHandle orientation="horizontal" invert ariaLabel={t("batch2_2.dock.resizePanels", { editor: capitalizeLabel(label), region: t("batch2_2.dock.regions.bottom") })} value={bottom} min={80} max={bottomMaximum} onResize={(delta) => resize("bottom", bottom - extraBottom, delta)} />
+          {regionShown("bottom") && <><ResizeHandle orientation="horizontal" invert ariaLabel={t("batch2_2.dock.resizePanels", { editor: label, region: t("batch2_2.dock.regions.bottom") })} value={bottom} min={80} max={bottomMaximum} onResize={(delta) => resize("bottom", bottom - extraBottom, delta)} />
             <FlexColumn sx={{ height: bottom, minHeight: 0, flexShrink: 0 }}>
               <DockRegionView region="bottom" label={label} groups={metadata.layout.regions.bottom.filter(groupShown)} store={store} renderGroup={renderGroup} />
             </FlexColumn></>}
           {edgeTarget("bottom")}
         </FlexColumn>
-        {regionShown("right") && <><ResizeHandle orientation="vertical" invert ariaLabel={t("batch2_2.dock.resizePanels", { editor: capitalizeLabel(label), region: t("batch2_2.dock.regions.right") })} value={right} min={100} max={widthMaximum} onResize={(delta) => resize("right", right, delta)} />
+        {regionShown("right") && <><ResizeHandle orientation="vertical" invert ariaLabel={t("batch2_2.dock.resizePanels", { editor: label, region: t("batch2_2.dock.regions.right") })} value={right} min={100} max={widthMaximum} onResize={(delta) => resize("right", right, delta)} />
           <FlexColumn sx={{ width: right, minWidth: 0, flexShrink: 0 }}>
             <DockRegionView region="right" label={label} groups={metadata.layout.regions.right.filter(groupShown)} store={store} renderGroup={renderGroup} />
           </FlexColumn></>}
@@ -316,7 +320,7 @@ function DockRegionView({ region, label, groups, store, renderGroup }: DockRegio
   const length = Math.max(0, (axis === "row" ? size.width : size.height) - handleLength * Math.max(0, groups.length - 1));
   const weights = groups.map((group) => group.weight ?? 1);
   const total = weights.reduce((sum, weight) => sum + weight, 0) || 1;
-  return <Layout ref={measure} component="section" role="region" aria-label={t("batch2_2.dock.regionPanels", { editor: capitalizeLabel(label), region: t(`batch2_2.dock.regions.${region}`) })} data-dock-region={region}
+  return <Layout ref={measure} component="section" role="region" aria-label={t("batch2_2.dock.regionPanels", { editor: label, region: t(`batch2_2.dock.regions.${region}`) })} data-dock-region={region}
     sx={{ flex: 1, minHeight: 0, minWidth: 0, overflow: "hidden" }}>
     {groups.map((group, index) => {
       const next = groups[index + 1];

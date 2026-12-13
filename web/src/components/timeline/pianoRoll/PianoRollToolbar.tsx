@@ -47,7 +47,7 @@ import type {
   PianoRollTool
 } from "../../../stores/timeline/TimelineUIStore";
 import type { TempoGridDivision } from "@nodetool-ai/timeline";
-import { GRID_DIVISION_OPTIONS } from "../Tracks/tempoGrid";
+import { localizedGridDivisionOptions } from "../Tracks/tempoGrid";
 import { PianoRollMenus, type PianoRollMenusProps } from "./PianoRollMenus";
 import { PIANO_ROLL_TOOLS } from "./pianoRollTools";
 
@@ -137,7 +137,7 @@ export const PianoRollToolbar: React.FC<PianoRollToolbarProps> = memo(
     const L = (key: string) => t(`pass3_20.pianoRoll.logic.${key}`);
     const snapOptions = [
       { value: "smart", label: L("snap.smart") },
-      ...GRID_DIVISION_OPTIONS
+      ...localizedGridDivisionOptions(t)
     ];
     const toggle = (
       id: string,

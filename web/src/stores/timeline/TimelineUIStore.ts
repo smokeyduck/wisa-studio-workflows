@@ -522,6 +522,7 @@ export interface TimelineUIState {
     | "agent"
     | "history"
     | "script"
+    | "storyboard"
     | "code";
   /**
    * Counts every request to show `panelTab`, including one for the tab that is

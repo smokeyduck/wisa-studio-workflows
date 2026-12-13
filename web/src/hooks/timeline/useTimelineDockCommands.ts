@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useStore, type StoreApi } from "zustand";
 
 import { useSettingsStore } from "../../stores/SettingsStore";
@@ -8,6 +9,7 @@ import { TIMELINE_WORKSPACES } from "../../stores/timeline/TimelineDockLayout";
 import { useTimelineIsActive } from "../../stores/timeline/TimelineInstance";
 import type { TimelineDockController } from "../../components/timeline/dock/timelineDockController";
 import { timelinePanelRegistrations } from "../../components/timeline/dock/timelinePanels";
+import { dockPanelTitle, dockPresetTitle } from "../../components/dock/dockLabels";
 import { formatActionShortcut, type TimelineAction } from "../../components/timeline/timelineKeymap";
 import { useContextCommands } from "../useContextCommands";
 
@@ -30,6 +32,7 @@ export function useTimelineDockCommands(
   controller: TimelineDockController | null,
   store: StoreApi<DockLayoutState>
 ): void {
+  const { t } = useTranslation();
   const active = useTimelineIsActive();
   const preset = useSettingsStore((state) => state.settings.timelineKeyboardPreset);
   const savedLayouts = useStore(store, (state) => state.customLayouts);
@@ -41,33 +44,33 @@ export function useTimelineDockCommands(
     for (const panel of timelinePanelRegistrations(false)) {
       list.push({
         id: `dock.open.${panel.id}`,
-        label: `Open ${panel.title}`,
-        keywords: ["panel", "window", "focus", "show", panel.id],
+        label: t("dockChrome.timelineCommands.openPanel", { panel: dockPanelTitle(panel, t) }),
+        keywords: ["panel", "window", "focus", "show", panel.id, panel.title],
         run: () => { controller.openPanel(panel.id, { focus: true }); }
       });
     }
     list.push(
-      { id: "dock.maximize", label: "Maximize or restore panel group", keywords: ["panel", "frame", "full"], shortcut: key("maximizePanel"),
+      { id: "dock.maximize", label: t("dockChrome.timelineCommands.maximize"), keywords: ["panel", "frame", "full"], shortcut: key("maximizePanel"),
         run: controller.toggleMaximize },
-      { id: "dock.fullscreen", label: "Program monitor full screen", keywords: ["preview", "fullscreen"], shortcut: key("toggleProgramFullscreen"),
+      { id: "dock.fullscreen", label: t("dockChrome.timelineCommands.fullScreen"), keywords: ["preview", "fullscreen"], shortcut: key("toggleProgramFullscreen"),
         run: controller.toggleProgramFullscreen },
-      { id: "dock.reset", label: "Reset workspace", keywords: ["layout", "saved"], shortcut: key("resetWorkspace"),
+      { id: "dock.reset", label: t("dockChrome.timelineCommands.reset"), keywords: ["layout", "saved"], shortcut: key("resetWorkspace"),
         run: controller.resetWorkspace }
     );
     TIMELINE_WORKSPACES.forEach((name, index) => {
       list.push({
-        id: `dock.workspace.${index}`, label: `Workspace: ${name}`, keywords: ["layout", "preset", "switch"],
+        id: `dock.workspace.${index}`, label: t("dockChrome.timelineCommands.workspace", { name: dockPresetTitle(name, t) }), keywords: ["layout", "preset", "switch", name],
         shortcut: key(TIMELINE_WORKSPACE_ACTIONS[index]), run: () => controller.switchWorkspace(index)
       });
     });
     for (const saved of savedLayouts) {
       list.push({
-        id: `dock.saved.${saved.name}`, label: `Workspace: ${saved.name}`, keywords: ["layout", "saved", "switch"],
+        id: `dock.saved.${saved.name}`, label: t("dockChrome.timelineCommands.workspace", { name: saved.name }), keywords: ["layout", "saved", "switch"],
         run: () => { store.getState().selectLayout(saved.name); }
       });
     }
     return list;
-  }, [controller, preset, savedLayouts, store]);
+  }, [controller, preset, savedLayouts, store, t]);
 
-  useContextCommands("Workspace", commands, active);
+  useContextCommands(t("i18n-next6.topBar.workspace"), commands, active);
 }

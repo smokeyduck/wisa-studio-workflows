@@ -94,7 +94,7 @@ const clamp = (value: number, min: number, max: number) =>
 // ── Component ──────────────────────────────────────────────────────────────
 
 const TimelineInspectorContent: React.FC = memo(() => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
 
   const selectedClipIds = useTimelineUIStore((s) => s.selectedClipIds);
@@ -289,18 +289,27 @@ const TimelineInspectorContent: React.FC = memo(() => {
     [track, theme]
   );
 
+  const locale = i18n.resolvedLanguage;
+  const clipType = clip ? t(`pass3_30.timelineInspector.clipTypes.${clip.mediaType}`) : "";
   const identityMeta = useMemo<string[]>(() => {
-    if (!clip) return [];
-    const parts: string[] = [
-      clip.mediaType.charAt(0).toUpperCase() + clip.mediaType.slice(1)
-    ];
-    const secs = clip.durationMs / 1000;
-    parts.push(secs < 10 ? `${secs.toFixed(2)}s` : `${secs.toFixed(1)}s`);
+    if (!clip) {
+      return [];
+    }
+    const seconds = clip.durationMs / 1000;
+    const digits = seconds < 10 ? 2 : 1;
+    const duration = new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit: "second",
+      unitDisplay: "short",
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    }).format(seconds);
+    const parts = [clipType, duration];
     if (clip.width && clip.height) {
       parts.push(`${clip.width}×${clip.height}`);
     }
     return parts;
-  }, [clip]);
+  }, [clip, clipType, locale]);
 
   // ── Empty / multi-selection states ──────────────────────────────────────
 
@@ -501,7 +510,7 @@ const TimelineInspectorContent: React.FC = memo(() => {
         >
           <FlexColumn css={sectionContentStyles(theme)}>
             <InspectorRow label={t("pass3_30.timelineInspector.fields.type")}>
-              <InspectorStaticValue value={clip.mediaType} />
+              <InspectorStaticValue value={clipType} />
             </InspectorRow>
             <InspectorRow label={t("pass3_30.timelineInspector.fields.asset")}>
               <InspectorStaticValue value={clip.currentAssetId ?? "—"} />
