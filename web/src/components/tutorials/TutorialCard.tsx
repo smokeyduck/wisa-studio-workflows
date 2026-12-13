@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import { Card, MOTION, BORDER_RADIUS, SPACING, getSpacingPx, SHADOW, EYEBROW } from "../ui_primitives";
 import type { Tutorial } from "./tutorialsData";
+import { builtinHelpDisplay } from "../../i18n/builtinHelpDisplay";
 
 const styles = (
   theme: Theme,
@@ -153,7 +154,8 @@ const TutorialCardInner: React.FC<TutorialCardProps> = ({
   onClick
 }) => {
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const title = builtinHelpDisplay("tutorials", tutorial.title, i18n.language);
   return (
     <Card
       component="button"
@@ -164,7 +166,7 @@ const TutorialCardInner: React.FC<TutorialCardProps> = ({
       sx={styles(theme, tutorial.accent, active, compact)}
       onClick={() => onClick(tutorial.id)}
       aria-label={t("pass3_41.tutorialCard.playTutorial", {
-        title: tutorial.title
+        title
       })}
       aria-pressed={active}
     >
@@ -184,7 +186,7 @@ const TutorialCardInner: React.FC<TutorialCardProps> = ({
             <span className="duration-inline">{tutorial.durationLabel}</span>
           )}
         </span>
-        <h3 className="title">{tutorial.title}</h3>
+        <h3 className="title">{title}</h3>
         <p className="tagline">{tutorial.tagline}</p>
       </span>
     </Card>

@@ -30,6 +30,7 @@ import { openPageTab } from "../workspace/openPageTab";
 import { useGuidedFlowStarters } from "../workspace/useGuidedFlowStarters";
 import { TutorialCard } from "./TutorialCard";
 import { TUTORIALS, getTutorial } from "./tutorialsData";
+import { builtinHelpDisplay } from "../../i18n/builtinHelpDisplay";
 import { resolveStaticMediaUri } from "../../utils/resolveMediaUri";
 
 const styles = (theme: Theme) =>
@@ -216,7 +217,7 @@ const styles = (theme: Theme) =>
   });
 
 const TutorialsPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -230,6 +231,7 @@ const TutorialsPage: React.FC = () => {
   );
 
   const active = getTutorial(params.get("id"));
+  const activeTitle = active ? builtinHelpDisplay("tutorials", active.title, i18n.language) : "";
 
   // The videos stream from the docs site, so none is requested until someone
   // asks for one — the poster ships with the app and carries the stage. Keyed
@@ -362,7 +364,7 @@ const TutorialsPage: React.FC = () => {
                 poster={resolveStaticMediaUri(active.poster) ?? undefined}
                 autoplay={started}
                 muted
-                label={active.title}
+                label={activeTitle}
               />
               {!started && (
                 <button
@@ -370,7 +372,7 @@ const TutorialsPage: React.FC = () => {
                   className="tut-play"
                   onClick={start}
                   aria-label={t("pass3_41.tutorialsPage.playVideo", {
-                    title: active.title
+                    title: activeTitle
                   })}
                 >
                   <PlayArrowRoundedIcon />
@@ -386,9 +388,9 @@ const TutorialsPage: React.FC = () => {
             </div>
 
             <Text component="h2" size="big" className="tut-title">
-              {active.title}
+              {activeTitle}
             </Text>
-            <p className="tut-desc">{active.description}</p>
+            <p className="tut-desc">{builtinHelpDisplay("tutorials", active.description, i18n.language)}</p>
 
             <section className="tut-learn">
               <Text component="h2" size="normal" weight={600}>

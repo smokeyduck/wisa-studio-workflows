@@ -63,6 +63,7 @@ import {
   providerMatchesSearch,
   type ProviderMeta
 } from "./providerCatalog";
+import { builtinHelpDisplay } from "../../i18n/builtinHelpDisplay";
 
 
 // For multi-field credentials, find the parent provider (the one with fields array)
@@ -280,7 +281,7 @@ const ApiKeyProviderCard = memo(function ApiKeyProviderCard({
           {/* What it makes, in the same words on every row (review F6). A
               service that makes nothing keeps its description. */}
           <Caption size="small" sx={{ lineHeight: 1.5 }}>
-            {makesLabel ?? meta.description}
+            {makesLabel ?? builtinHelpDisplay("providers", meta.description, i18n.language)}
           </Caption>
           {(meta.noteKey || meta.note) && (
             <Caption
@@ -289,7 +290,7 @@ const ApiKeyProviderCard = memo(function ApiKeyProviderCard({
                 lineHeight: 1.4
               }}
             >
-              {meta.noteKey ? t(meta.noteKey) : meta.note}
+              {meta.noteKey ? t(meta.noteKey) : builtinHelpDisplay("providers", meta.note ?? "", i18n.language)}
             </Caption>
           )}
         </FlexColumn>
@@ -685,7 +686,7 @@ export const APIKeysTabContent = memo(function APIKeysTabContent({
   searchTerm = ""
 }: APIKeysTabContentProps) {
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const secrets = useSecretsStore((state) => state.secrets);
   const safeSecrets = useMemo(() => secrets ?? [], [secrets]);
 
@@ -1190,7 +1191,7 @@ export const APIKeysTabContent = memo(function APIKeysTabContent({
               <FlexColumn gap={SPACING.lg}>
                 {meta?.combinedCredential ? (
                   <TextInput
-                    label={meta.combinedCredential.label}
+                    label={builtinHelpDisplay("providers", meta.combinedCredential.label, i18n.language)}
                     type="password"
                     value={formValue}
                     onChange={(e) => {
@@ -1198,19 +1199,21 @@ export const APIKeysTabContent = memo(function APIKeysTabContent({
                       setFormError(null);
                     }}
                     fullWidth
-                    placeholder={meta.combinedCredential.placeholder}
+                    placeholder={builtinHelpDisplay("providers", meta.combinedCredential.placeholder, i18n.language)}
                     autoFocus
                     variant="outlined"
                     size="small"
                     helperText={t("i18n-cont-settings-01.apiKeys.higgsfieldCredentialHelp")}
-                    errorMessage={formError ?? undefined}
+                    errorMessage={formError === meta.combinedCredential.errorMessage
+                      ? builtinHelpDisplay("providers", formError, i18n.language)
+                      : formError ?? undefined}
                   />
                 ) : isMultiField ? (
                   <>
                     {meta?.fields?.map((field, index, fields) => (
                       <TextInput
                         key={field.key}
-                        label={field.label}
+                        label={builtinHelpDisplay("providers", field.label, i18n.language)}
                         type={field.secret ? "password" : "text"}
                         value={formValues[field.key] || ""}
                         onChange={(e) => {
@@ -1221,7 +1224,9 @@ export const APIKeysTabContent = memo(function APIKeysTabContent({
                           setFormError(null);
                         }}
                         fullWidth
-                        placeholder={t("i18n-cont-settings-01.apiKeys.fieldPlaceholder", { label: field.label.toLowerCase() })}
+                        placeholder={t("i18n-cont-settings-01.apiKeys.fieldPlaceholder", {
+                          label: builtinHelpDisplay("providers", field.label, i18n.language).toLocaleLowerCase(i18n.language)
+                        })}
                         autoFocus={field.key === meta.fields?.[0]?.key}
                         variant="outlined"
                         size="small"
