@@ -13,6 +13,13 @@ export const ASPECT_OPTIONS = [
   { value: "21:9", label: "21:9 — Cinematic" }
 ] as const;
 
+export function storyboardAspectOptions(translate: (key: string) => string): { value: string; label: string }[] {
+  return ASPECT_OPTIONS.map(({ value }) => ({
+    value,
+    label: translate(`pass3_13.video.look.aspectOptions.${value.replace(":", "_")}`)
+  }));
+}
+
 /** What a board is shot at unless the creator says otherwise. */
 export const DEFAULT_ASPECT_RATIO = "16:9";
 

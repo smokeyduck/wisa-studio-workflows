@@ -134,7 +134,7 @@ const SpeakerCard = ({
     { value: "", label: t("i18n-next62.scriptCastPanel.noEntity") },
     ...(entities ?? []).map((e) => ({
       value: e.id,
-      label: `${e.name} · ${e.kind}`
+      label: `${e.name} · ${t(`screen_storyboard.entities.kinds.${e.kind}`, { defaultValue: e.kind })}`
     }))
   ];
   const voiceSummary = speaker.voice

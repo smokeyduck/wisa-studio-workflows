@@ -59,7 +59,7 @@ import ViewTimelineOutlinedIcon from "@mui/icons-material/ViewTimelineOutlined";
 import { useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 
-import { ASPECT_OPTIONS } from "./aspectOptions";
+import { storyboardAspectOptions } from "./aspectOptions";
 import {
   CLIP_TASK_LABELS,
   STILL_MODEL_TASKS,
@@ -1794,7 +1794,7 @@ const StoryboardBoardInner: React.FC<StoryboardBoardProps> = ({
                         label={t("screens4_20.storyboardBoard.aspectRatio")}
                         value={aspectRatio}
                         onChange={(value) => setAspectRatio(boardId, value)}
-                        options={ASPECT_OPTIONS}
+                        options={storyboardAspectOptions(t)}
                       />
                       <SelectField
                         label={t("screens4_20.storyboardBoard.shotsLabel")}

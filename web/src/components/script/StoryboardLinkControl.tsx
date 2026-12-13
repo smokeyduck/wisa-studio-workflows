@@ -12,6 +12,7 @@
  */
 
 import { memo, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 
 import {
@@ -32,6 +33,7 @@ interface StoryboardLinkControlProps {
 const StoryboardLinkControlInner = ({
   scriptId
 }: StoryboardLinkControlProps) => {
+  const { t } = useTranslation();
   const storyboardId = useScriptStoryboardLink(scriptId);
   const openTab = useWorkspaceTabsStore((state) => state.openTab);
   const { derive, deriving, error } = useDeriveStoryboard();
@@ -51,9 +53,9 @@ const StoryboardLinkControlInner = ({
       type: "storyboard",
       ref: storyboardId,
       mode: "edit",
-      title: "Storyboard"
+      title: t("batch2_27.panels.storyboard")
     });
-  }, [openTab, storyboardId]);
+  }, [openTab, storyboardId, t]);
 
   return (
     <FlexColumn gap={SPACING.xs}>
@@ -65,15 +67,15 @@ const StoryboardLinkControlInner = ({
         disabled={deriving}
         tooltip={
           storyboardId
-            ? "Open the storyboard derived from this script"
-            : "Derive a storyboard: one shot per line, linked to it"
+            ? t("scriptStoryboardControl.openHint")
+            : t("scriptStoryboardControl.createHint")
         }
       >
         {storyboardId
-          ? "Open storyboard"
+          ? t("i18n-next53.appBuilder.storyboard.openStoryboard")
           : deriving
-            ? "Creating…"
-            : "Create storyboard"}
+            ? t("screen_assets.collections.creating")
+            : t("pass3_32.projects.home.createCards.storyboard.title")}
       </EditorButton>
       {error && (
         <AlertBanner severity="error" compact>

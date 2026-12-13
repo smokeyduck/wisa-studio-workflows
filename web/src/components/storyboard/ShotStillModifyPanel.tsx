@@ -44,7 +44,7 @@ import {
 } from "../ui_primitives";
 import ImageModelSelect from "../properties/ImageModelSelect";
 import ShotMaskPainter, { maskFileFromStrokes } from "./ShotMaskPainter";
-import { ASPECT_OPTIONS } from "./aspectOptions";
+import { ASPECT_OPTIONS, storyboardAspectOptions } from "./aspectOptions";
 import { imageValue, modelFieldSx } from "./shotRenderModels";
 import {
   adjustedStill,
@@ -623,7 +623,7 @@ const ShotStillModifyPanelInner: React.FC<ShotStillModifyPanelProps> = ({
               size="small"
               value={aspect}
               onChange={(value) => setAspect(String(value))}
-              options={[...ASPECT_OPTIONS]}
+              options={storyboardAspectOptions(t)}
             />
           </FormField>
           <FormField

@@ -63,7 +63,7 @@ import {
 } from "../../hooks/storyboard/useRenderOneTake";
 import { useVideoModelsByProvider } from "../../hooks/useModelsByProvider";
 import type { VideoModelValue } from "../../stores/ApiTypes";
-import { ASPECT_OPTIONS } from "./aspectOptions";
+import { storyboardAspectOptions } from "./aspectOptions";
 import { modelFieldSx } from "./shotRenderModels";
 
 const OneTakeRenderDialog = React.lazy(() => import("./OneTakeRenderDialog"));
@@ -219,15 +219,15 @@ const OneTakePanelInner: React.FC<OneTakePanelProps> = ({
 
   const aspectOptions = useMemo(() => {
     const declared = catalogModel?.aspect_ratios;
+    const choices = storyboardAspectOptions(t);
     const values: { value: string; label: string }[] =
       declared && declared.length > 0
         ? declared.map((value) => ({
             value,
             label:
-              ASPECT_OPTIONS.find((option) => option.value === value)?.label ??
-              value
+              choices.find((option) => option.value === value)?.label ?? value
           }))
-        : ASPECT_OPTIONS.map((option) => ({ ...option }));
+        : choices;
     return [
       {
         value: "",
