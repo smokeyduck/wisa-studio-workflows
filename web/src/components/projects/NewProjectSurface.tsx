@@ -25,6 +25,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
+import { modelDisplayName } from "../../i18n/modelDisplay";
 import {
   DEFAULT_NATIVE_GAME_TEMPLATE,
   isModelSelected,
@@ -2727,7 +2728,7 @@ const NewProjectSurface = ({
                     >
                       {isModelSelected(selectedModel)
                         ? t("pass3_32.projects.home.selectedModel", {
-                            name: selectedModel?.name || selectedModel?.id
+                            name: modelDisplayName(selectedModel, t)
                           })
                         : t("pass3_32.projects.home.selectModel")}
                     </EditorButton>

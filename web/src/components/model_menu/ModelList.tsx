@@ -41,6 +41,7 @@ import {
   modelRowKey
 } from "../../utils/modelNormalization";
 import { getProviderDisplayName } from "../../utils/providerDisplay";
+import { modelDisplayName, modelExecutionCopy } from "../../i18n/modelDisplay";
 
 import type { Theme } from "@mui/material/styles";
 
@@ -325,6 +326,9 @@ function ModelList<TModel extends ModelSelectorModel>({
       // A model whose provider package is missing cannot run yet.
       const available = availability.available && !pendingInstall;
       const execution = executionForDisplay(m);
+      const providerName = getProviderDisplayName(m.provider);
+      const executionCopy = modelExecutionCopy(execution, providerName, t, m.execution);
+      const displayName = modelDisplayName(m, t);
       const downloadTargets =
         onModelDownload && !pendingInstall ? modelDownloadTargets(m) : [];
       const needsDownload = downloadTargets.length > 0;
@@ -338,7 +342,7 @@ function ModelList<TModel extends ModelSelectorModel>({
         : needsDownload
         ? ""
         : execution.state !== "ready"
-          ? (execution.reason ?? t("screen_modelMenu.modelNotReady"))
+          ? (executionCopy.reason ?? t("screen_modelMenu.modelNotReady"))
           : !providerEnabled && !hasKey
             ? t("screen_modelMenu.enableProviderAndAddKey")
             : !providerEnabled
@@ -348,7 +352,7 @@ function ModelList<TModel extends ModelSelectorModel>({
                 : "";
       // A file inside a repository shows the file, then the model it belongs
       // to. Any other model shows its name, then its provider.
-      const detail = m.path ? m.name : getProviderDisplayName(m.provider);
+      const detail = m.path ? displayName : providerName;
       const badge = rowBadge?.(m) ?? null;
       return (
         <Tooltip disableInteractive title={tooltipTitle}>
@@ -386,7 +390,7 @@ function ModelList<TModel extends ModelSelectorModel>({
               )}
               <Box component="span" className="model-name" sx={NAME_SX}>
                 <HighlightedModelName
-                  name={m.path || m.name}
+                  name={m.path || displayName}
                   searchTerm={searchTerm}
                   primaryColor={theme.vars.palette.primary.main}
                 />
@@ -436,16 +440,16 @@ function ModelList<TModel extends ModelSelectorModel>({
               />
             ) : (
               <Tooltip
-                title={execution.reason ?? execution.label}
+                title={executionCopy.reason ?? executionCopy.label}
                 placement="top"
               >
                 <Chip
                   className={`badge-execution badge-${execution.kind}`}
-                  label={execution.label}
+                  label={executionCopy.label}
                   compact
                   color={executionColor(execution)}
                   tabIndex={0}
-                  aria-label={t("screen_modelMenu.executionStatusLabel", { label: execution.label, reason: execution.reason ?? execution.label })}
+                  aria-label={t("screen_modelMenu.executionStatusLabel", { label: executionCopy.label, reason: executionCopy.reason ?? executionCopy.label })}
                   sx={{ flexShrink: 0 }}
                 />
               </Tooltip>
