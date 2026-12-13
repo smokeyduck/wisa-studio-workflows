@@ -14,10 +14,14 @@
 
 import React, { memo, useMemo } from "react";
 import { css } from "@emotion/react";
+import { useTranslation } from "react-i18next";
 import { useTheme } from "@mui/material/styles";
 import type { Theme } from "@mui/material/styles";
 
 import { Property } from "../../stores/ApiTypes";
+import { useOptionalNodes } from "../../contexts/NodeContext";
+import useMetadataStore from "../../stores/MetadataStore";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import type { Edge } from "@xyflow/react";
 import HandleOnlyField from "./HandleOnlyField";
 import { NODE_HEADER_MIN_HEIGHT } from "./NodeHeader";
@@ -120,6 +124,13 @@ const HandleColumnImpl: React.FC<HandleColumnProps> = ({
 }) => {
   const theme = useTheme();
   const cssStyles = useMemo(() => styles(theme), [theme]);
+  const { i18n } = useTranslation();
+  const nodeType = useOptionalNodes((state) => state.findNode(id)?.type, undefined);
+  const metadata = useMetadataStore((state) => nodeType ? state.getMetadata(nodeType) : undefined);
+  const fields = useNodeFields(i18n.language, Boolean(metadata));
+  // Only registry properties may get a translated caption. A synthetic
+  // handle (e.g. a Compositor layer) can use the same name as a built-in.
+  const staticProperties = useMemo(() => new Set(metadata?.properties), [metadata]);
 
   if (properties.length === 0) {
     return null;
@@ -142,6 +153,9 @@ const HandleColumnImpl: React.FC<HandleColumnProps> = ({
           key={property.name}
           id={id}
           property={property}
+          displayName={nodeType && staticProperties.has(property)
+            ? nodeFieldDisplay(fields, nodeType, "properties", property).label
+            : undefined}
           isConnected={isConnected(property.name)}
         />
       ))}

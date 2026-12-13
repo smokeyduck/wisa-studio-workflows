@@ -38,6 +38,7 @@ type HandleTooltipProps = {
   typeMetadata: TypeMetadata;
   paramName: string;
   displayName?: string;
+  help?: string;
   className?: string;
   children: React.ReactNode;
   handlePosition: "left" | "right";
@@ -51,6 +52,7 @@ const HandleTooltip = memo(function HandleTooltip({
   typeMetadata,
   paramName,
   displayName,
+  help,
   className = "",
   children,
   handlePosition,
@@ -318,6 +320,7 @@ const HandleTooltip = memo(function HandleTooltip({
           style={{ color: tooltipColor }}
         >
           <div className="property-handle-tooltip-type">{displayType}</div>
+          {help && <div>{help}</div>}
         </div>
       )}
       {/* Mounted only while open: every handle on the canvas renders this

@@ -3,6 +3,9 @@
  */
 
 import { render, screen, waitFor, act, fireEvent } from '@testing-library/react';
+import { I18nextProvider, useTranslation } from "react-i18next";
+import { createAppI18n } from "../../i18n/i18n";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import { asMock } from "../../test-utils/doubles";
 import { HandleTooltip } from '../HandleTooltip';
 import { TypeMetadata } from '../../stores/ApiTypes';
@@ -119,6 +122,27 @@ describe('HandleTooltip', () => {
         expect(tooltip).toHaveAttribute('aria-live', 'polite');
       });
     });
+  });
+
+  it.each([
+    ["duration", "Duration", "Duration of the fade-in effect in seconds.", "Thời lượng hiệu ứng tăng dần, tính bằng giây."],
+    ["audio", "Audio", "The audio file to apply fade-in to.", "Tệp âm thanh cần tăng dần âm lượng lúc bắt đầu."]
+  ])("shows reviewed help for the %s property without changing the port name", async (name, title, original, translated) => {
+    const locale = createAppI18n("vi");
+    const PropertyHandle = () => {
+      const { i18n } = useTranslation();
+      const fields = useNodeFields(i18n.language);
+      const display = nodeFieldDisplay(fields, "nodetool.audio.FadeIn", "properties", {
+        name, title, description: original
+      });
+      return <HandleTooltip {...defaultProps} variant="property" paramName={name} displayName={display.label} help={display.help ?? original} />;
+    };
+    render(<I18nextProvider i18n={locale}><PropertyHandle /></I18nextProvider>);
+    fireEvent.mouseEnter(screen.getByTestId("test-child"));
+    const tooltip = await screen.findByRole("tooltip", {}, { timeout: 2500 });
+    await waitFor(() => expect(tooltip).toHaveTextContent(translated));
+    await act(() => locale.changeLanguage("en"));
+    expect(tooltip).toHaveTextContent(original);
   });
 
   describe('Keyboard Navigation', () => {

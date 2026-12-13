@@ -11,6 +11,8 @@ import { hexToRgba } from "../../utils/ColorUtils";
 import useNodeMenuStore from "../../stores/NodeMenuStore";
 import { titleizeString } from "../../utils/titleizeString";
 import { formatNodeDocumentation } from "../../stores/formatNodeDocumentation";
+import { nodeMetadataDisplay, useNodeDescriptions } from "../../i18n/nodeMetadataDisplay";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import { HighlightText } from "../ui_primitives";
 import {
   formatFalUnitPricingShort,
@@ -181,18 +183,27 @@ const NodeInfo: React.FC<NodeInfoProps> = ({
   menuWidth = 300,
   showConnections = true
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const descriptions = useNodeDescriptions(i18n.language);
+  const fields = useNodeFields(i18n.language, showConnections);
+  const display = nodeMetadataDisplay(nodeMetadata, i18n.language, descriptions);
   const searchTerm = useNodeMenuStore((state) => state.searchTerm);
   const setSearchTerm = useNodeMenuStore((state) => state.setSearchTerm);
 
   const description = useMemo(
     () =>
       formatNodeDocumentation(
-        nodeMetadata?.description || "",
+        display.description,
         searchTerm,
-        nodeMetadata.searchInfo
+        display.description === nodeMetadata.description ? nodeMetadata.searchInfo : undefined
       ),
-    [nodeMetadata, searchTerm]
+    [display.description, nodeMetadata, searchTerm]
+  );
+
+  // Clickable tags must stay in the same language as the indexed keywords.
+  const searchTags = useMemo(
+    () => display.description === nodeMetadata.description ? description.tags : formatNodeDocumentation(nodeMetadata.description).tags,
+    [description.tags, display.description, nodeMetadata.description]
   );
 
   const handleTagClick = useCallback(
@@ -231,7 +242,7 @@ const NodeInfo: React.FC<NodeInfoProps> = ({
     <div css={nodeInfoStyles(theme)} style={{ width: menuWidth }}>
       <div className="title-container">
         <Text className="node-title">
-          {titleizeString(nodeMetadata.title)}
+          {display.title === nodeMetadata.title ? titleizeString(display.title) : display.title}
         </Text>
       </div>
       <div className="node-description">
@@ -242,11 +253,14 @@ const NodeInfo: React.FC<NodeInfoProps> = ({
         />
       </div>
       <Text className="node-tags">
-        {renderTags(description.tags.join(", "))}
+        {renderTags(searchTags.join(", "))}
       </Text>
       <Text component="div" className="node-usecases">
         {description.useCases.raw && (
           <>
+            <Text component="h4" size="smaller" color="secondary">
+              {t("i18n-next50-node-menu.nodeItem.useCases")}
+            </Text>
             <HighlightText
               text={description.useCases.raw}
               query={searchTerm}
@@ -317,20 +331,22 @@ const NodeInfo: React.FC<NodeInfoProps> = ({
             <Text component="h4" size="smaller" color="secondary">
               {t("i18n-next50-node-menu.nodeInfo.inputs")}
             </Text>
-            {nodeMetadata.properties.map((property) => (
-              <div key={property.name} className="item">
+            {nodeMetadata.properties.map((property) => {
+              const copy = nodeFieldDisplay(fields, nodeMetadata.node_type, "properties", property);
+              const help = copy.help ?? property.description;
+              return <div key={property.name} className="item">
                 <Tooltip
                   placement="top-start"
-                  title={property.description}
+                  title={help}
                 >
                   <Text
                     size="small"
                     weight={400}
                     className={
-                      property.description ? "property description" : "property"
+                      help ? "property description" : "property"
                     }
                   >
-                    {property.name}
+                    {copy.label ?? property.name}
                   </Text>
                 </Tooltip>
                 <Tooltip
@@ -348,8 +364,8 @@ const NodeInfo: React.FC<NodeInfoProps> = ({
                     {property.type.type}
                   </Text>
                 </Tooltip>
-              </div>
-            ))}
+              </div>;
+            })}
           </div>
           <div className="outputs">
             <Text component="h4" size="smaller" color="secondary">
@@ -358,7 +374,7 @@ const NodeInfo: React.FC<NodeInfoProps> = ({
             {nodeMetadata.outputs.map((property) => (
               <div key={property.name} className="item">
                 <Text size="small" weight={400} className="property">
-                  {property.name}
+                  {nodeFieldDisplay(fields, nodeMetadata.node_type, "outputs", property).label ?? property.name}
                 </Text>
                 <Tooltip
                   placement="top-end"

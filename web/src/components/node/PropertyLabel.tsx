@@ -16,12 +16,14 @@ import {
 } from "../../contexts/InspectorPropertyHeaderContext";
 import { FlexRow } from "../ui_primitives";
 import { PropertyHandleTooltipContext } from "../../contexts/PropertyHandleTooltipContext";
+import { PropertyDisplayContext } from "../../contexts/PropertyDisplayContext";
 import { TOOLTIP_DESCRIPTION_DELAY } from "../../config/constants";
 
 interface PropertyLabelProps {
   id: string;
   name: string;
   description?: string | null;
+  displayName?: string;
   isDynamicProperty?: boolean;
   /**
    * Whether to display the tooltip. Defaults to true. When set to false the
@@ -86,6 +88,9 @@ const rootStyles = (theme: Theme, density: "compact" | "normal") =>
       textTransform: "capitalize",
       letterSpacing: "0.01em",
       userSelect: "none"
+    },
+    "& label.localized-property-label": {
+      textTransform: "none"
     },
     ".inspector-header-toolbar .inspector-reset-button": {
       padding: 0,
@@ -154,6 +159,7 @@ const PropertyLabel: React.FC<PropertyLabelProps> = ({
   id,
   name,
   description,
+  displayName,
   showTooltip = true,
   isDynamicProperty = false,
   density = "normal",
@@ -165,12 +171,12 @@ const PropertyLabel: React.FC<PropertyLabelProps> = ({
   const contextHandleTooltipType = useContext(PropertyHandleTooltipContext);
   const resolvedHandleTooltipType = handleTooltipType ?? contextHandleTooltipType;
   const scope = useEditorScope();
-  const formattedName = useMemo(() => {
-    if (isDynamicProperty) {
-      return name;
-    }
-    return titleizeString(name);
-  }, [name, isDynamicProperty]);
+  const display = useContext(PropertyDisplayContext);
+  const copy = display?.name === name && !isDynamicProperty ? display : null;
+  const localizedName = displayName ?? copy?.label;
+  const localizedHelp = copy?.sourceHelp === description ? copy?.help : undefined;
+  const help = localizedHelp ?? description;
+  const formattedName = localizedName ?? (isDynamicProperty ? name : titleizeString(name));
 
   const isInspector = scope === "inspector";
   const headerActions = useInspectorHeaderActions();
@@ -187,15 +193,20 @@ const PropertyLabel: React.FC<PropertyLabelProps> = ({
   const descriptionCss = useMemo(() => inlineDescriptionStyles(theme), [theme]);
 
   const label = (
-    <label draggable={false} htmlFor={id}>
+    <label className={localizedName ? "localized-property-label" : undefined} draggable={false} htmlFor={id}>
       {formattedName}
     </label>
   );
 
-  const labelWithTooltip = resolvedHandleTooltipType ? (
+  // The Inspector clips its label cell to leave room for header actions.
+  // Portal the description so it can be read outside that clipped cell.
+  const inlineTooltipType = isInspector && showTooltip && help ? undefined : resolvedHandleTooltipType;
+  const labelWithTooltip = inlineTooltipType ? (
     <HandleTooltip
-      typeMetadata={resolvedHandleTooltipType}
+      typeMetadata={inlineTooltipType}
       paramName={name}
+      displayName={localizedName}
+      help={showTooltip ? help ?? undefined : undefined}
       handlePosition={handleTooltipPosition}
       variant="property"
     >
@@ -203,7 +214,8 @@ const PropertyLabel: React.FC<PropertyLabelProps> = ({
     </HandleTooltip>
   ) : (
     <Tooltip
-      title={showTooltip ? description || "" : ""}
+      describeChild
+      title={showTooltip ? help || "" : ""}
       delay={TOOLTIP_DESCRIPTION_DELAY}
       placement="left"
       slotProps={{
@@ -250,8 +262,8 @@ const PropertyLabel: React.FC<PropertyLabelProps> = ({
       ) : (
         labelWithTooltip
       )}
-      {shouldShowInlineDescription && description && (
-        <span css={descriptionCss}>{description}</span>
+      {shouldShowInlineDescription && help && (
+        <span css={descriptionCss}>{help}</span>
       )}
     </>
   );

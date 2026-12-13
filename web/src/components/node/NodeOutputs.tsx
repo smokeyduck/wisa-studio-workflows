@@ -11,6 +11,8 @@ import { useNodes } from "../../contexts/NodeContext";
 import { shallow } from "zustand/shallow";
 import { SPACING, Z_INDEX } from "../ui_primitives";
 import { inferredCodeOutputNames } from "../../utils/codeNodeHandles";
+import { useTranslation } from "react-i18next";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import { ANY_TYPE } from "../../utils/dynamicSlots";
 import { isString } from "../../utils/typePredicates";
 
@@ -59,7 +61,10 @@ const NodeOutputsImpl: React.FC<NodeOutputsProps> = ({
   outputs
 }) => {
   const theme = useTheme();
+  const { i18n } = useTranslation();
+  const fields = useNodeFields(i18n.language);
   const cssStyles = useMemo(() => styles(theme), [theme]);
+  const staticOutputs = useMemo(() => new Set(outputs), [outputs]);
 
   const nodeSlice = useNodes(
     (state) => {
@@ -108,6 +113,9 @@ const NodeOutputsImpl: React.FC<NodeOutputsProps> = ({
           key={output.name}
           id={id}
           output={output}
+          displayName={nodeSlice.nodeType && staticOutputs.has(output)
+            ? nodeFieldDisplay(fields, nodeSlice.nodeType, "outputs", output).label
+            : undefined}
         />
       ))}
     </div>

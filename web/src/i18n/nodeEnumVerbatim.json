@@ -1,0 +1,36 @@
+{
+  "fal.image_to_3d.Reconviagen05": {
+    "multi_image_strategy": [
+      0,
+      {
+        "0": "average_right"
+      }
+    ]
+  },
+  "fal.image_to_video.ViduTemplateToVideo": {
+    "template": [
+      0,
+      {
+        "48": "i_know"
+      }
+    ]
+  },
+  "fal.video_to_video.LightxRecamera": {
+    "mode": [
+      0,
+      {
+        "1": "bullet"
+      }
+    ]
+  },
+  "replicate.image.generate.P_Image_Edit": {
+    "replicate_weights": [
+      0,
+      {
+        "4": "white_to_scene",
+        "14": "photous",
+        "19": "white_film_to_rendering"
+      }
+    ]
+  }
+}

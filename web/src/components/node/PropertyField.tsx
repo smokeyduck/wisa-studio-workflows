@@ -9,6 +9,8 @@ import { useShallow } from "zustand/react/shallow";
 import { Property } from "../../stores/ApiTypes";
 import PropertyInput from "./PropertyInput";
 import PropertyLabel from "./PropertyLabel";
+import { PropertyDisplayContext } from "../../contexts/PropertyDisplayContext";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import { Slugify, isCollectType } from "../../utils/TypeHandler";
 import { useContextMenuActions } from "../../stores/ContextMenuStore";
 import isEqual from "../../utils/isEqual";
@@ -98,7 +100,12 @@ const PropertyField: React.FC<PropertyFieldProps> = ({
   conditionalUnavailable = false,
   onValueChange
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const fields = useNodeFields(i18n.language, !isDynamicProperty);
+  const translated = nodeFieldDisplay(fields, nodeType, "properties", property);
+  const display = translated.label || translated.help
+    ? { ...translated, name: property.name, sourceHelp: property.description }
+    : null;
   const { connectType, connectDirection, connectNodeId } = useConnectionStore(
     useShallow((state) => ({
       connectType: state.connectType,
@@ -196,6 +203,7 @@ const PropertyField: React.FC<PropertyFieldProps> = ({
   }${isConnected ? " is-connected" : ""}`;
 
   const inner = (
+    <PropertyDisplayContext.Provider value={display}>
     <div
       ref={fieldRef}
       className={fieldClass}
@@ -207,6 +215,7 @@ const PropertyField: React.FC<PropertyFieldProps> = ({
           <HandleTooltip
             typeMetadata={property.type}
             paramName={property.name}
+            displayName={display?.label}
             className={classConnectable}
             handlePosition="left"
             enableHover={true}
@@ -272,6 +281,7 @@ const PropertyField: React.FC<PropertyFieldProps> = ({
         </div>
       )}
     </div>
+    </PropertyDisplayContext.Provider>
   );
 
   const field = validationError ? (

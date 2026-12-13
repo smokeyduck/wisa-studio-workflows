@@ -6,6 +6,7 @@ import Select from "../inputs/Select";
 import PropertyLabel from "../node/PropertyLabel";
 import { isString } from "../../utils/typePredicates";
 import { isComfyNodeType } from "@nodetool-ai/protocol";
+import { nodeEnumDisplay, nodeEnumValues, nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 
 const formatEnumLabel = (value: string | number): string => {
   if (!isString(value)) {
@@ -21,12 +22,6 @@ const formatEnumLabel = (value: string | number): string => {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 };
 
-// Extended property type to include legacy values/enum fields
-interface EnumPropertyExtra {
-  values?: (string | number)[];
-  enum?: (string | number)[];
-}
-
 const EnumProperty: React.FC<PropertyProps<string | number>> = ({
   property,
   propertyIndex,
@@ -34,33 +29,29 @@ const EnumProperty: React.FC<PropertyProps<string | number>> = ({
   value,
   onChange,
   tabIndex,
-  changed
+  changed,
+  isDynamicProperty
 }) => {
-  const { t } = useTranslation("translation", { keyPrefix: "i18n-next40" });
+  const { t, i18n } = useTranslation("translation", { keyPrefix: "i18n-next40" });
   const id = useMemo(
     () => `enum-${property.name}-${propertyIndex}`,
     [property.name, propertyIndex]
   );
 
-  const values = useMemo(() => {
-    const extras = property.json_schema_extra as EnumPropertyExtra | undefined;
-    return property.type.values ||
-           (property.type.type_args?.[0]?.values) ||
-           extras?.values ||
-           extras?.enum ||
-           (property as EnumPropertyExtra).values ||
-           (property as EnumPropertyExtra).enum;
-  }, [property]);
+  const { sourceIndex, values } = useMemo(() => nodeEnumValues(property), [property]);
 
-  // ComfyUI values are file and sampler names people know verbatim, such as
-  // juggernautXL_ragnarokBy.safetensors or dpmpp_2m_sde, so they stay as is.
+  // ComfyUI file and sampler names stay verbatim.
   const verbatim = isComfyNodeType(nodeType);
+  const fields = useNodeFields(i18n.language, !verbatim && !isDynamicProperty);
+  const label = nodeFieldDisplay(fields, nodeType, "properties", property).label;
   const options = useMemo(() => {
-    return values?.map((val: string | number) => ({
-      label: verbatim ? String(val) : formatEnumLabel(val),
+    return values?.map((val, index) => ({
+      label: verbatim
+        ? String(val)
+        : (isDynamicProperty ? undefined : nodeEnumDisplay(fields, nodeType, property.name, sourceIndex, index, val)) ?? formatEnumLabel(val),
       value: String(val)
     })) || [];
-  }, [values, verbatim]);
+  }, [values, verbatim, fields, nodeType, property.name, sourceIndex, isDynamicProperty]);
 
   // Select works on strings. Map the picked option back to the declared value
   // so an int enum such as [2, 4] keeps writing numbers.
@@ -76,6 +67,7 @@ const EnumProperty: React.FC<PropertyProps<string | number>> = ({
     <div className="enum-property">
       <PropertyLabel
         name={property.name}
+        displayName={label}
         description={property.description}
         id={id}
       />
@@ -83,7 +75,7 @@ const EnumProperty: React.FC<PropertyProps<string | number>> = ({
         value={value === undefined || value === null ? "" : String(value)}
         onChange={handleChange}
         options={options}
-        label={property.name}
+        label={label ?? property.name}
         placeholder={t("property.select")}
         tabIndex={tabIndex}
         changed={changed}

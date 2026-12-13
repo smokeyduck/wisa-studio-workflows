@@ -217,7 +217,7 @@ const PropertyDropzone = ({
         height: "28px",
         "&:hover": {
           backgroundColor: theme.vars.palette.primary.main,
-          color: theme.vars.palette.common.white
+          color: theme.vars.palette.primary.contrastText
         }
       }
     });

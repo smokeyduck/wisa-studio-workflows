@@ -25,6 +25,8 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { NodeMetadata } from "../../stores/ApiTypes";
 import useNodeMenuStore from "../../stores/NodeMenuStore";
 import { formatNodeDocumentation } from "../../stores/formatNodeDocumentation";
+import { nodeMetadataDisplay, nodeNamespaceCaption, useNodeDescriptions } from "../../i18n/nodeMetadataDisplay";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import { colorForType } from "../../config/data_types";
 import { IconForType } from "../../config/IconForType";
 import { HighlightText } from "../ui_primitives";
@@ -242,7 +244,9 @@ const SearchResultItem = memo(function SearchResultItem({
   compact = false,
   ref
 }: SearchResultItemProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const descriptions = useNodeDescriptions(i18n.language, !compact);
+  const display = nodeMetadataDisplay(node, i18n.language, descriptions);
   const theme = useTheme();
   const outputType = node.outputs.length > 0 ? node.outputs[0].type.type : "";
   const providerKind = getProviderKindForNamespace(node.namespace);
@@ -254,11 +258,11 @@ const SearchResultItem = memo(function SearchResultItem({
         defaultValue: basic.label
       })
     : undefined;
-  const title = basicLabel ?? node.title;
-  // "Text" adds a node titled "String", so the tag names the node it adds.
+  const title = basicLabel ?? display.title;
+  // A shortcut can use a different title from the node it adds.
   const basicTag =
-    basicLabel && basicLabel !== node.title
-      ? t("i18n-next50-node-menu.search.basicNode", { title: node.title })
+    basicLabel && basicLabel !== display.title
+      ? t("i18n-next50-node-menu.search.basicNode", { title: display.title })
       : t("i18n-next50-node-menu.search.basic");
   const searchTerm = useNodeMenuStore((state) => state.searchTerm);
   const isFavorite = useFavoriteNodesStore((state) =>
@@ -285,8 +289,8 @@ const SearchResultItem = memo(function SearchResultItem({
 
   const { description, tags } = useMemo(
     () =>
-      formatNodeDocumentation(node.description, searchTerm, node.searchInfo),
-    [node.description, searchTerm, node.searchInfo]
+      formatNodeDocumentation(display.description, searchTerm, display.description === node.description ? node.searchInfo : undefined),
+    [display.description, node, searchTerm]
   );
 
   const matchingTags = useMemo(() => {
@@ -298,6 +302,7 @@ const SearchResultItem = memo(function SearchResultItem({
   }, [searchTerm, tags]);
 
   const [isExpanded, setIsExpanded] = useState(false);
+  const fieldCopy = useNodeFields(i18n.language, isExpanded);
 
   const handleClick = useCallback(() => {
     onClick(node);
@@ -482,7 +487,7 @@ const SearchResultItem = memo(function SearchResultItem({
         <div className="result-header-right">
           <Text className="result-namespace" component="div">
             <HighlightText
-              text={node.namespace}
+              text={nodeNamespaceCaption(node.namespace, i18n.language)}
               query={searchTerm}
               matchStyle="primary"
             />
@@ -533,7 +538,7 @@ const SearchResultItem = memo(function SearchResultItem({
                       borderColor: colorForType(prop.type.type)
                     }}
                   >
-                    {prop.name}
+                    {nodeFieldDisplay(fieldCopy, node.node_type, "properties", prop).label ?? prop.name}
                   </span>
                 ))}
                 {node.properties.length > 6 && (
@@ -559,7 +564,7 @@ const SearchResultItem = memo(function SearchResultItem({
                       borderColor: colorForType(output.type.type)
                     }}
                   >
-                    {output.type.type}
+                    {nodeFieldDisplay(fieldCopy, node.node_type, "outputs", output).label ?? output.type.type}
                   </span>
                 ))}
               </Box>

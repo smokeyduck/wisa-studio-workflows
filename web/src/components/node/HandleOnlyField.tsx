@@ -34,6 +34,7 @@ interface HandleOnlyFieldProps {
   id: string;
   /** The property whose target handle we render */
   property: Property;
+  displayName?: string;
   /** True when an edge is already connected to this handle */
   isConnected?: boolean;
 }
@@ -41,6 +42,7 @@ interface HandleOnlyFieldProps {
 const HandleOnlyFieldImpl: React.FC<HandleOnlyFieldProps> = ({
   id,
   property,
+  displayName,
   isConnected = false
 }) => {
   const { connectType, connectDirection, connectNodeId } = useConnectionStore(
@@ -77,6 +79,7 @@ const HandleOnlyFieldImpl: React.FC<HandleOnlyFieldProps> = ({
       <HandleTooltip
         typeMetadata={property.type}
         paramName={property.name}
+        displayName={displayName}
         className={classConnectable}
         handlePosition="left"
         enableHover={true}

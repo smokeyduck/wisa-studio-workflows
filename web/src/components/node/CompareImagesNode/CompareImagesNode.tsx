@@ -2,6 +2,8 @@
 import { css } from "@emotion/react";
 
 import React, { memo, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { nodeFieldDisplay, useNodeFields } from "../../../i18n/nodeFieldDisplay";
 import { Handle, NodeProps, Position } from "@xyflow/react";
 import { Box, CheckerDropzone, Z_INDEX, BORDER_RADIUS } from "../../ui_primitives";
 import CompareIcon from "@mui/icons-material/Compare";
@@ -112,11 +114,17 @@ interface CompareImagesNodeProps extends NodeProps {
 
 const CompareImagesNode: React.FC<CompareImagesNodeProps> = (props) => {
   const theme = useTheme();
+  const { i18n } = useTranslation();
+  const fields = useNodeFields(i18n.language);
   const cssStyles = useMemo(() => styles(theme), [theme]);
   const hasParent = props.parentId !== undefined;
   const nodeMetadata = useMetadataStore((state) =>
     state.getMetadata(props.type)
   );
+  const inputLabel = (name: "image_a" | "image_b") => {
+    const property = nodeMetadata?.properties.find((property) => property.name === name);
+    return property ? nodeFieldDisplay(fields, props.type, "properties", property).label : undefined;
+  };
 
   // The `comparison` snapshot is one of the node's regular outputs and
   // flows through the same channel as score/equal. Reads the final
@@ -188,6 +196,7 @@ const CompareImagesNode: React.FC<CompareImagesNodeProps> = (props) => {
           <HandleTooltip
             typeMetadata={imageTypeMetadata}
             paramName="image_a"
+            displayName={inputLabel("image_a")}
             handlePosition="left"
             enableHover={false}
             nodeId={props.id}
@@ -207,6 +216,7 @@ const CompareImagesNode: React.FC<CompareImagesNodeProps> = (props) => {
           <HandleTooltip
             typeMetadata={imageTypeMetadata}
             paramName="image_b"
+            displayName={inputLabel("image_b")}
             handlePosition="left"
             enableHover={false}
             nodeId={props.id}

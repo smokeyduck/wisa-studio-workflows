@@ -28,6 +28,7 @@ import NodeResizeHandle from "./NodeResizeHandle";
 import { CopyButton, ToolbarIconButton, Container, MOTION, BORDER_RADIUS, SPACING, getSpacingPx, Z_INDEX, SHADOW } from "../ui_primitives";
 import TextEditorModal from "../properties/TextEditorModal";
 import useMetadataStore from "../../stores/MetadataStore";
+import { nodeFieldDisplay, useNodeFields } from "../../i18n/nodeFieldDisplay";
 import { useNodeStoreRef, useNodes } from "../../contexts/NodeContext";
 import { isHandleConnected } from "../../hooks/nodes/edgeIndex";
 import { colorForType } from "../../config/data_types";
@@ -157,7 +158,8 @@ const styles = (theme: Theme) =>
 const ConstantStringNode: React.FC<NodeProps<Node<NodeData>>> = (props) => {
   const { id, type, data, selected } = props;
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const fields = useNodeFields(i18n.language);
   const cssStyles = useMemo(() => styles(theme), [theme]);
   // The text area exists only while editing; a static preview stands in
   // for it otherwise, so the body never catches a pan or a zoom.
@@ -185,6 +187,9 @@ const ConstantStringNode: React.FC<NodeProps<Node<NodeData>>> = (props) => {
   if (!metadata) {
     throw new Error("Metadata not loaded for " + type);
   }
+
+  const valueProperty = metadata.properties.find((property) => property.name === "value");
+  const valueLabel = valueProperty ? nodeFieldDisplay(fields, type, "properties", valueProperty).label : undefined;
 
   const isConnected = useNodes(
     useMemo(
@@ -367,6 +372,7 @@ const ConstantStringNode: React.FC<NodeProps<Node<NodeData>>> = (props) => {
           <HandleTooltip
             typeMetadata={valuePropType}
             paramName="value"
+            displayName={valueLabel}
             className="is-connectable"
             handlePosition="left"
             enableHover={false}

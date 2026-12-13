@@ -9,6 +9,8 @@ import { useNodes } from "../contexts/NodeContext";
 import { useTheme } from "@mui/material/styles";
 import type { Theme } from "@mui/material/styles";
 import { NodeMetadata, TypeMetadata, Property } from "../stores/ApiTypes";
+import { nodeMetadataDisplay, nodeNamespaceCaption, useNodeDescriptions } from "../i18n/nodeMetadataDisplay";
+import { nodeFieldDisplay, useNodeFields } from "../i18n/nodeFieldDisplay";
 import { findOutputHandle } from "../utils/handleUtils";
 import { normalizeDynamicSlot, slotType } from "../utils/dynamicSlots";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
@@ -475,7 +477,9 @@ const TypeLabel: React.FC<{ type?: TypeMetadata | null }> = ({ type }) => {
 };
 
 const Inspector: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const descriptions = useNodeDescriptions(i18n.language);
+  const fieldCopy = useNodeFields(i18n.language);
   const selectedNodes = useNodes(
     (state) => state.getSelectedNodes(),
     areNodesEqualIgnoringPosition
@@ -819,6 +823,7 @@ const Inspector: React.FC = () => {
     );
   }
 
+  const display = nodeMetadataDisplay(metadata, i18n.language, descriptions);
   return (
     <EditorUiProvider scope="inspector">
       <Box className="inspector" css={inspectorStyles}>
@@ -832,8 +837,8 @@ const Inspector: React.FC = () => {
             />
           </div>
           <div className="inspector-head-text">
-            <div className="inspector-title" title={metadata.title}>
-              {metadata.title}
+            <div className="inspector-title" title={display.title}>
+              {display.title}
             </div>
             {metadata.namespace ? (
               <div className="inspector-namespace">
@@ -847,7 +852,7 @@ const Inspector: React.FC = () => {
                     className="inspector-namespace-button"
                   >
                     <span className="inspector-namespace-text">
-                      {metadata.namespace}
+                      {nodeNamespaceCaption(metadata.namespace, i18n.language)}
                     </span>
                   </button>
                 </Tooltip>
@@ -1038,7 +1043,7 @@ const Inspector: React.FC = () => {
                   ) : (
                     metadata.properties.map((property) => (
                       <div key={`io-in-${property.name}`} className="io-row">
-                        <span className="io-row-name">{property.name}</span>
+                        <span className="io-row-name">{nodeFieldDisplay(fieldCopy, metadata.node_type, "properties", property).label ?? property.name}</span>
                         <TypeLabel type={property.type} />
                       </div>
                     ))
@@ -1055,7 +1060,7 @@ const Inspector: React.FC = () => {
                   ) : (
                     metadata.outputs.map((output) => (
                       <div key={`io-out-${output.name}`} className="io-row">
-                        <span className="io-row-name">{output.name}</span>
+                        <span className="io-row-name">{nodeFieldDisplay(fieldCopy, metadata.node_type, "outputs", output).label ?? output.name}</span>
                         <TypeLabel type={output.type} />
                       </div>
                     ))
@@ -1067,7 +1072,7 @@ const Inspector: React.FC = () => {
             {activeTab === "help" && (
               <div className="help-section">
                 {(() => {
-                  const raw = (metadata.description || "").trim();
+                  const raw = display.description.trim();
                   if (!raw) {
                     return (
                       <Caption size="smaller" color="muted">
@@ -1083,9 +1088,9 @@ const Inspector: React.FC = () => {
                     /,/.test(tagLine) &&
                     tagLine.length <= 120 &&
                     !/[.!?]\s*$/.test(tagLine);
-                  const body = looksLikeTags
+                  const body = (looksLikeTags
                     ? [lines[0], ...lines.slice(2)].join("\n").trim()
-                    : raw;
+                    : raw).replace(/^\s*Use cases:/m, `${t("i18n-next50-node-menu.nodeItem.useCases")}:`);
                   const tags = looksLikeTags
                     ? tagLine.split(",").map((t) => t.trim()).filter(Boolean)
                     : [];
