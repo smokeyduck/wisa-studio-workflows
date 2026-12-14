@@ -866,7 +866,7 @@ class MidiFiles {
       // The plug-in is native code on the machine that chose it; only the
       // desktop editor's export can host it. Refuse rather than render silence.
       throw new Error(
-        `Track "${track?.name ?? clip.trackId}" plays a VST instrument, which renders only in the NodeTool desktop app's export. Export from the desktop editor, or mute the track.`
+        `Track "${track?.name ?? clip.trackId}" plays a VST instrument, which renders only in the Wisa desktop app's export. Export from the desktop editor, or mute the track.`
       );
     }
     const controls =

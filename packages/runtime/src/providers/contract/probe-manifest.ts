@@ -1,9 +1,9 @@
 /**
  * The provider contract probe manifest.
  *
- * A cassette proves NodeTool still handles a response a provider gave us *once*.
+ * A cassette proves Wisa still handles a response a provider gave us *once*.
  * It cannot notice that the provider changed the response today. Each entry
- * here names one response shape NodeTool depends on, the production decoder
+ * here names one response shape Wisa depends on, the production decoder
  * that reads it, a checked-in raw HTTP response fixture, and — where a live
  * call is cheap enough to make nightly — the single request that fetches
  * today's version of it.

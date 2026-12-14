@@ -1,5 +1,5 @@
 /**
- * Image build specification for NodeTool Docker images.
+ * Image build specification for Wisa Docker images.
  *
  * This module provides a Zod schema and loader for `nodetool-image.yaml` files
  * that declaratively describe what goes into a Docker image.

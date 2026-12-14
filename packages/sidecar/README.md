@@ -1,6 +1,6 @@
 # @nodetool-ai/sidecar
 
-Local provider sidecar for native NodeTool apps. Serves tier 1 generation
+Local provider sidecar for native Wisa apps. Serves tier 1 generation
 commands, model and credit tRPC routes, and provider MCP tools on loopback while
 persisting all data through `nodetool-daemon` (`@nodetool-ai/daemon-store`).
 

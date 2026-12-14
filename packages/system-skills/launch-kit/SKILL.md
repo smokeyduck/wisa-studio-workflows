@@ -1,6 +1,6 @@
 ---
 name: launch-kit
-description: "Produce a NodeTool campaign with shared product and cast entities, stills, and multiple video cuts. Use for a coordinated asset set."
+description: "Produce a Wisa campaign with shared product and cast entities, stills, and multiple video cuts. Use for a coordinated asset set."
 ---
 
 **Load `/storyboard-core` first.** It carries the loop, the tool contract and

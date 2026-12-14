@@ -35,7 +35,7 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 
 // ── Document ────────────────────────────────────────────────────────────────
 
-/** One declared port: the name the body reads or writes, and its NodeTool type. */
+/** One declared port: the name the body reads or writes, and its Wisa type. */
 export const jsScriptPort = z.object({
   name: z.string().min(1),
   /** A TypeMetadata type name ("str", "int", "list[str]", "ImageRef", …). */

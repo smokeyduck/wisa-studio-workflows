@@ -20,7 +20,7 @@ import { workflows } from "./schema/workflows.js";
 import { games } from "./schema/games.js";
 import { projects } from "./schema/projects.js";
 
-/** Who made a workspace's folder: NodeTool, or the user who brought it. */
+/** Who made a workspace's folder: Wisa, or the user who brought it. */
 export type WorkspaceOrigin = "created" | "adopted";
 
 export class Workspace extends DBModel {
@@ -271,7 +271,7 @@ export class Workspace extends DBModel {
   }
 
   /**
-   * True when this workspace is the folder NodeTool manages for the user,
+   * True when this workspace is the folder Wisa manages for the user,
    * rather than one they pointed at themselves.
    *
    * A managed workspace is the only one a cloud deployment exposes: its path is

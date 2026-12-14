@@ -125,7 +125,7 @@ const nodesRoutes: FastifyPluginAsync<RouteOptions> = async (app, opts) => {
 
   /**
    * Comfy workflows (`run_mode: "comfy"`): the selected server's node catalog as
-   * NodeTool node metadata. Per user, unlike `/api/nodes/metadata`.
+   * Wisa node metadata. Per user, unlike `/api/nodes/metadata`.
    */
   app.get("/api/comfy/nodes", async (req, reply) => {
     await bridge(req, reply, (request) =>

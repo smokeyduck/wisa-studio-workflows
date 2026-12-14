@@ -327,7 +327,7 @@ export function buildAuthoringBelt(opts: AuthorGraphOptions): Tool[] {
 }
 
 /**
- * The system-prompt preamble: what the agent has to know to author a NodeTool
+ * The system-prompt preamble: what the agent has to know to author a Wisa
  * workflow, plus how this particular run ends. The DSL mechanics are NOT here
  * — the CodeAct prompt renders `GRAPH_DSL_PROMPT_SECTION` itself once the pack
  * is on the session allowlist, and saying it twice only invites the model to

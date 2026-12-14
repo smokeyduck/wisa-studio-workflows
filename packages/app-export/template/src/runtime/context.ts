@@ -1,7 +1,7 @@
 /**
  * What widgets read from the running app. A widget hands over its binding
  * string exactly as stored; resolution against the graph happens here, which
- * is why renaming a node in NodeTool never broke the app.
+ * is why renaming a node in Wisa never broke the app.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
 import {

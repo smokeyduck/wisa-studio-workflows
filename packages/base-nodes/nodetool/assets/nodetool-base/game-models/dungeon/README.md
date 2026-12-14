@@ -6,7 +6,7 @@ dark iron, worn timber and amber fire. These original models use the
 
 ![Dungeon model catalog](overview.png)
 
-## Use in NodeTool
+## Use in Wisa
 
 Open **Dungeon and Ruins Starter Pack** in the workflow examples. Run it to
 expose each GLB as a named output, or connect a model constant to another node.

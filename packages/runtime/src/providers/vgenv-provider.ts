@@ -164,7 +164,7 @@ export class VgenvProvider extends BaseProvider {
       model: API_MODEL,
       tier: parseTier(params.model.id),
       prompt: params.prompt ?? "",
-      // /v2 rewrites prompts by default. NodeTool sends what the user wrote.
+      // /v2 rewrites prompts by default. Wisa sends what the user wrote.
       prompt_optimization: { mode: "raw" }
     };
     if (params.durationSeconds && params.durationSeconds > 0) {

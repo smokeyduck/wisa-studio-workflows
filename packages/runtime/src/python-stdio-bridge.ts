@@ -482,7 +482,7 @@ export class PythonStdioBridge extends PythonBridgeBase {
     const configuredPython = configuredEnv === null ? null : safeProcessPlatform() === "win32"
       ? join(configuredEnv, "python.exe") : join(configuredEnv, "bin", "python");
     if (configuredPython && existsSync(configuredPython)) {
-      const candidate = { command: configuredPython, source: "configured NodeTool env" };
+      const candidate = { command: configuredPython, source: "configured Wisa env" };
       if (env.NODETOOL_HOST === "source") { candidates.push(candidate); }
       else { candidates.unshift(candidate); }
     }

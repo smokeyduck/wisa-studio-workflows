@@ -1,6 +1,6 @@
 ---
 name: motion-graphics
-description: Build and review a NodeTool timeline piece — the motion agent's entry point. Covers the build loop, choosing between the code pack and edit ops, the revise-by-editing-the-script loop, and the review pass. Use for title cards, kinetic text, lower thirds, clip entrances and exits, and layered motion.
+description: Build and review a Wisa timeline piece — the motion agent's entry point. Covers the build loop, choosing between the code pack and edit ops, the revise-by-editing-the-script loop, and the review pass. Use for title cards, kinetic text, lower thirds, clip entrances and exits, and layered motion.
 featured: true
 ---
 
@@ -78,7 +78,7 @@ Two ways to touch a timeline document. Pick by what changed, not by habit.
 the timeline, writes the whole document and validates again. It throws on any
 validation error and returns `{timeline_id, warnings}` plus `code`. A cut
 with hundreds of keyframed clips costs a handful of API calls this way,
-instead of one `edit_timeline` op per clip. NodeTool's shipped example
+instead of one `edit_timeline` op per clip. Wisa's shipped example
 timelines (Cadence, Kite, Prism, Serein, Voltra, Tidewater, T minus 30) are built with it. Its
 full signatures, options and gotchas are the pack's own skill — read
 `nodetool.packs.docs("@nodetool-ai/sandbox-timeline")` before writing scenes,

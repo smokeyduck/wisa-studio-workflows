@@ -258,7 +258,7 @@ function codeOutputHandles(graph: GraphData, node: NodeDescriptor): string[] {
 /**
  * Sandbox specifiers a Code node's body imports. Nothing declares packages —
  * the imports are the declaration — so the body is where the check reads them.
- * NodeTool's own guest modules are not packs and never count.
+ * Wisa's own guest modules are not packs and never count.
  */
 function codePackageSpecifiers(node: NodeDescriptor): string[] {
   const code = node.properties?.["code"];

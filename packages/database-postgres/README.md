@@ -1,7 +1,7 @@
 # PostgreSQL persistence
 
 Independently installed PostgreSQL adapter for the execution server repository.
-Uses postgres.js, Drizzle, and the PostgreSQL schemas shared by full NodeTool.
+Uses postgres.js, Drizzle, and the PostgreSQL schemas shared by full Wisa.
 The SQLite executable does not depend on this package.
 
 ```typescript

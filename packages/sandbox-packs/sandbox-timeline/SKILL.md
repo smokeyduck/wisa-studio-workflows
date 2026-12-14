@@ -8,7 +8,7 @@ description: Author a motion-graphics timeline as code — scenes, layout contai
 Specifier: `@nodetool-ai/sandbox-timeline`. One module. It builds a whole
 timeline document in plain JavaScript and saves it through
 `nodetool.timelines`, so a cut with hundreds of keyframed clips costs a
-handful of API calls instead of one `edit` op per clip. NodeTool's shipped
+handful of API calls instead of one `edit` op per clip. Wisa's shipped
 example timelines (Cadence, Kite, Prism, Voltra, Tidewater, T minus 30) are built with
 it.
 

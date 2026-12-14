@@ -7,7 +7,7 @@
  * already knows:
  *
  * - **Bot-minted** (`POST /api/integrations/:provider/link/start`, service
- *   token): the bridge knows the external account, not the NodeTool user. The
+ *   token): the bridge knows the external account, not the Wisa user. The
  *   code carries `externalId` and is redeemed by a signed-in browser, which
  *   supplies the user.
  * - **Web-minted** (`integrations.createLinkCode` over tRPC, user session): the
@@ -67,7 +67,7 @@ export class LinkCodeStore {
     this.ttlMs = options.ttlMs ?? LINK_CODE_TTL_MS;
   }
 
-  /** Mint a code bound to an external account, awaiting a NodeTool user. */
+  /** Mint a code bound to an external account, awaiting a Wisa user. */
   mintForExternalAccount(provider: string, externalId: string): MintedLinkCode {
     return this.mint({
       kind: "external",
@@ -77,7 +77,7 @@ export class LinkCodeStore {
     });
   }
 
-  /** Mint a code bound to a NodeTool user, awaiting an external account. */
+  /** Mint a code bound to a Wisa user, awaiting an external account. */
   mintForUser(provider: string, userId: string): MintedLinkCode {
     return this.mint({
       kind: "user",

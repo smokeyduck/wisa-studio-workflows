@@ -93,7 +93,7 @@ function safeShellQuote(s: string): string {
 /**
  * Generates docker run command from deployment settings.
  *
- * Handles conversion of NodeTool deployment configuration into a docker run
+ * Handles conversion of Wisa deployment configuration into a docker run
  * command suitable for single container deployment.
  */
 export class DockerRunGenerator {

@@ -51,7 +51,7 @@ beforeEach(() => {
 });
 
 describe("the CodeAct surface", () => {
-  // The bridged file tools are rooted under the NodeTool data dir, and
+  // The bridged file tools are rooted under the Wisa data dir, and
   // constructing the server creates that directory. Point it at a temp dir so
   // the suite never touches the developer's real workspace.
   let dataDir: string;

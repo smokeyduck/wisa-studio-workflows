@@ -6,7 +6,7 @@
  * and model prices in the core model-pricing package:
  *
  *   1. `<provider>-node-type-pricing.json` — `byNodeType` map keyed by the
- *      runtime NodeTool `node_type`, used by the frontend to attach a
+ *      runtime Wisa `node_type`, used by the frontend to attach a
  *      `<provider>_unit_pricing` field onto each `NodeMetadata`.
  *   2. `<provider>-unit-pricing.json` — raw price catalog keyed by the
  *      provider's own endpoint/model identifier. Mostly useful for diffing
@@ -61,7 +61,7 @@ export interface UnitPricingCatalog {
 export interface PricingBundleSpec {
   /** Provider identifier — `endpoint_id` for FAL, `owner/name:version` for Replicate, etc. */
   endpointId: string;
-  /** Runtime NodeTool node type, e.g. `fal.image_to_image.FluxKontextPro`. */
+  /** Runtime Wisa node type, e.g. `fal.image_to_image.FluxKontextPro`. */
   nodeType: string;
 }
 

@@ -15,7 +15,7 @@
  *   editor, the agent tools and the file reconcile share: create, delete, move
  *   and set content, each with its author.
  * - {@link convertOutsideWrite} turns a write that did not come through the
- *   editor into block operations against the content NodeTool last saved.
+ *   editor into block operations against the content Wisa last saved.
  * - {@link mergeBlockDocuments} merges an outside write into a dirty draft per
  *   block. The draft wins where both changed a block (ADR 0001).
  *
@@ -605,7 +605,7 @@ export function applyBlockOps(
 
 /**
  * Turn a write that did not come through the editor into block operations
- * (R22). `source` is compared with `base`, the content NodeTool last saved; an
+ * (R22). `source` is compared with `base`, the content Wisa last saved; an
  * unchanged block produces no operation and keeps its id.
  */
 export function convertOutsideWrite(

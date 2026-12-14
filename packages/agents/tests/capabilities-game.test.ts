@@ -332,7 +332,7 @@ describe("native game capabilities", () => {
       cached: false
     });
     expect(result.build_path).toMatch(new RegExp(`^game-builds/${created.game.id}/${created.game.revision}-web-[a-f0-9]{64}$`));
-    expect(await readFile(join(directory, result.entry_path), "utf8")).toContain("NodeTool Game");
+    expect(await readFile(join(directory, result.entry_path), "utf8")).toContain("Wisa Game");
     const builtDocument = JSON.parse(await readFile(join(directory, result.build_path, "game.json"), "utf8")) as GameDocument;
     expect(builtDocument.id).toBe(created.game.id);
     expect(builtDocument.revision).toBe(created.game.revision);

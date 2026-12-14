@@ -624,7 +624,7 @@ function isWithinRoot(root: string, target: string): boolean {
 }
 
 /**
- * Refuse a resolved path inside the directory NodeTool reserves in every
+ * Refuse a resolved path inside the directory Wisa reserves in every
  * workspace, or in the folder of another project inside the workspace. The
  * local-path twin of the checks every `Workspace` operation runs, for the
  * tools that still resolve a real path instead of using the interface.
@@ -824,7 +824,7 @@ export class ProcessingContext implements RuntimeNodeContext {
    */
   readonly persistOutputAssets: boolean;
   readonly environment: Record<string, string>;
-  /** Bearer token for authenticated calls back to the owning NodeTool API. */
+  /** Bearer token for authenticated calls back to the owning Wisa API. */
   readonly authToken: string | null;
   /** Read-only sandbox module catalog supplied by the execution host. */
   readonly sandboxModuleCatalog: SandboxModuleCatalog | null;
@@ -3319,7 +3319,7 @@ export class ProcessingContext implements RuntimeNodeContext {
     );
   }
 
-  /** Base URL of the NodeTool API, without trailing slashes. */
+  /** Base URL of the Wisa API, without trailing slashes. */
   private apiBaseUrl(): string {
     const url =
       this.environment.NODETOOL_API_URL ??
@@ -3690,7 +3690,7 @@ export class ProcessingContext implements RuntimeNodeContext {
 
   // The four wrappers below and `normalizeOutputValue` are HOLDOUTs
   // (anti-slop/no-unknown-returns): they rewrite an arbitrary workflow value —
-  // any node output, at any nesting depth — and NodeTool has no named union
+  // any node output, at any nesting depth — and Wisa has no named union
   // for that value domain.
   async assetsToDataUri(value: unknown): Promise<unknown> {
     return this.normalizeOutputValue(value, "data_uri");

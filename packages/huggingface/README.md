@@ -1,6 +1,6 @@
 # @nodetool-ai/huggingface
 
-HuggingFace integration for [NodeTool](https://nodetool.ai) — cache scanning, model discovery, artifact inspection, and downloads.
+HuggingFace integration for [Wisa](https://nodetool.ai) — cache scanning, model discovery, artifact inspection, and downloads.
 
 Scan the local HuggingFace cache, search the Hub, inspect safetensors layouts to classify model types, and download repos or GGUF files for llama.cpp with progress reporting.
 
@@ -53,5 +53,5 @@ Cache paths follow the standard `HF_HOME` / `~/.cache/huggingface` layout. Authe
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

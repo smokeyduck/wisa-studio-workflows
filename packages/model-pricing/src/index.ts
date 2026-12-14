@@ -88,7 +88,7 @@ function isText<T>(value: T): value is T & string {
 }
 
 /**
- * Endpoints whose catalog id is a prefix of the ids NodeTool offers: the FAL
+ * Endpoints whose catalog id is a prefix of the ids Wisa offers: the FAL
  * provider expands Topaz's and BiRefNet's `model` enums into one selectable
  * model per variant (`fal-ai/topaz/upscale/image/Redefine`), while the
  * generated catalog is keyed by the endpoint FAL bills — which prices every variant the same. Without this
@@ -232,7 +232,7 @@ export function getModelUnitPrice(
   model: SelectedModel,
   params?: ModelPriceParams
 ): ModelParamPrice | null {
-  // NodeTool's managed models price at their delegate's rate: translate the
+  // Wisa's managed models price at their delegate's rate: translate the
   // curated id to the underlying provider+model before the catalog lookups,
   // so credit estimates for the metered provider are real numbers.
   if (model.provider === "nodetool") {

@@ -1,7 +1,7 @@
 /**
  * In-house S3 client: SigV4-signed REST calls over fetch.
  *
- * Covers the operations NodeTool uses — Put/Get/Head/Delete/Copy object,
+ * Covers the operations Wisa uses — Put/Get/Head/Delete/Copy object,
  * ListObjectsV2, ListBuckets, presigned GET — against AWS S3 and
  * S3-compatible endpoints (MinIO, R2) via endpoint override + path-style
  * addressing. Bodies are buffered (that matches every call site today);

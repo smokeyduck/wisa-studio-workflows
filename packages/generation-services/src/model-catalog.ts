@@ -70,8 +70,8 @@ export function readyProviderExecution(
     label: "Server",
     reason:
       provider.access === "local_service"
-        ? `Runs through ${provider.displayName} on the NodeTool host.`
-        : "Runs on the NodeTool host.",
+        ? `Runs through ${provider.displayName} on the Wisa host.`
+        : "Runs on the Wisa host.",
     execution_site: "nodetool_host",
     runtime_name:
       provider.access === "local_service" ? provider.displayName : null
@@ -114,8 +114,8 @@ function resolveAdapterTarget(
       state: "ready",
       label: "Server",
       reason: provider
-        ? `Runs through ${provider.displayName} on the NodeTool host.`
-        : "Runs on the NodeTool host.",
+        ? `Runs through ${provider.displayName} on the Wisa host.`
+        : "Runs on the Wisa host.",
       execution_site: "nodetool_host",
       runtime_name: provider?.displayName ?? null
     };
@@ -124,7 +124,7 @@ function resolveAdapterTarget(
     kind: "server",
     state: "download_required",
     label: "Server",
-    reason: "Download the model files to the NodeTool host before use.",
+    reason: "Download the model files to the Wisa host before use.",
     execution_site: "nodetool_host",
     runtime_name: provider?.displayName ?? null
   };
@@ -222,7 +222,7 @@ export function resolveModelExecutionAvailability(
           kind: "server",
           state: "download_required",
           label: "Server",
-          reason: "Download the model files to the NodeTool host before use.",
+          reason: "Download the model files to the Wisa host before use.",
           execution_site: "nodetool_host"
         }
       };

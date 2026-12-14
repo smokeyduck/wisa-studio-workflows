@@ -1,10 +1,10 @@
 ---
 name: nodetool-js-scripting
-description: "Write JavaScript that runs in NodeTool's QuickJS sandbox: Code node bodies, saved JS script documents, sandbox package imports, and calling nodes from code."
+description: "Write JavaScript that runs in Wisa's QuickJS sandbox: Code node bodies, saved JS script documents, sandbox package imports, and calling nodes from code."
 featured: true
 ---
 
-# Write NodeTool sandbox JavaScript
+# Write Wisa sandbox JavaScript
 
 Three places take the same guest JavaScript, with the same globals, the same
 imports and the same limits.
@@ -196,7 +196,7 @@ every limit is overridable per invocation and clamped to a ceiling.
 
 ## Verify from a shell
 
-These are the `nodetool` CLI. From a NodeTool checkout the same commands run
+These are the `nodetool` CLI. From a Wisa checkout the same commands run
 as `npm run dev:nodetool -- <command>`.
 
 ```bash
@@ -213,7 +213,7 @@ harness gate runs.
 
 ## Reference
 
-In a NodeTool checkout, these repository sources go further:
+In a Wisa checkout, these repository sources go further:
 
 - `docs/javascript-sandbox.md` — the guest surface, marshaling, limits,
   concurrency and the security model.

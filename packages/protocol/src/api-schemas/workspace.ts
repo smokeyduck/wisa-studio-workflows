@@ -9,7 +9,7 @@ export const workspaceResponse = z.object({
   name: z.string(),
   path: z.string(),
   is_default: z.boolean(),
-  /** True when NodeTool owns this folder (the default one it creates itself). */
+  /** True when Wisa owns this folder (the default one it creates itself). */
   is_managed: z.boolean(),
   is_accessible: z.boolean(),
   created_at: z.string(),

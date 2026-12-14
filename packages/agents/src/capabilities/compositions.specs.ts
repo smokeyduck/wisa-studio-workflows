@@ -19,7 +19,7 @@ export const LIST_COMPOSITIONS_SCHEMA: JsonSchema = {
       type: "string",
       enum: ["shipped", "user"],
       description:
-        'Only the templates NodeTool ships ("shipped") or only the ones this ' +
+        'Only the templates Wisa ships ("shipped") or only the ones this ' +
         'user saved ("user"). Omit for both.'
     },
     query: {
@@ -39,7 +39,7 @@ export const listCompositionsSpec: CapabilitySpec = {
   name: "list_compositions",
   description:
     "List the timeline compositions available to this user: the templates " +
-    "NodeTool ships (title card, lower third, caption bar, callout, CTA end " +
+    "Wisa ships (title card, lower third, caption bar, callout, CTA end " +
     "card, logo sting) and the ones saved from a timeline. Each row carries " +
     "the id, name, description, parameter names and whether it is shipped or " +
     "the user's. Insert one with the edit_timeline op insert_composition.",

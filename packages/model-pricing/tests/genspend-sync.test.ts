@@ -210,7 +210,7 @@ describe("resolveOfferingPrices", () => {
     expect(t2v).toMatchObject({ unitPrice: 0.09, match: "catalog" });
   });
 
-  it("ignores a variant spec naming a model NodeTool does not ship", () => {
+  it("ignores a variant spec naming a model Wisa does not ship", () => {
     const result = resolve(
       model(),
       offering({
@@ -232,7 +232,7 @@ describe("resolveOfferingPrices", () => {
       })
     ]);
 
-    // GenSpend often fills the field with its own slug; that names no NodeTool
+    // GenSpend often fills the field with its own slug; that names no Wisa
     // model, so it must resolve to nothing rather than to a guess.
     const echoed = resolve(
       model({ slug: "no-name-match", name: "Nothing Like This" }),
@@ -470,7 +470,7 @@ describe("resolveOfferingPrices", () => {
     expect(result).toMatchObject({ entries: [], reason: "blocked" });
   });
 
-  it("reports a provider NodeTool cannot run instead of pricing it", () => {
+  it("reports a provider Wisa cannot run instead of pricing it", () => {
     const result = resolve(
       model(),
       offering({ provider: { slug: "wavespeed", name: "WaveSpeed" } })
@@ -496,7 +496,7 @@ describe("resolveOfferingPrices", () => {
     expect(result).toMatchObject({ entries: [], reason: "ambiguous" });
   });
 
-  it("maps every GenSpend provider slug to a real NodeTool provider id", () => {
+  it("maps every GenSpend provider slug to a real Wisa provider id", () => {
     expect(PROVIDER_IDS_BY_GENSPEND_SLUG.fal).toBe("fal_ai");
     expect(PROVIDER_IDS_BY_GENSPEND_SLUG.google).toBe("gemini");
     expect(PROVIDER_IDS_BY_GENSPEND_SLUG.wavespeed).toBeUndefined();
@@ -507,7 +507,7 @@ describe("buildPriceIndex", () => {
   const build = (models: unknown[], aliases = {}) =>
     buildPriceIndex({ models, index, aliases });
 
-  it("keys prices by NodeTool provider id and provider-native model id", () => {
+  it("keys prices by Wisa provider id and provider-native model id", () => {
     const { prices } = build([model()]);
     expect(prices["atlascloud:bytedance/seedance-2.0/text-to-video"]).toMatchObject({
       unit_price: 0.09,
@@ -527,7 +527,7 @@ describe("buildPriceIndex", () => {
     expect(entry?.billing_unit ?? "images").toBe("images");
   });
 
-  it("drops offerings that are unavailable, unpriced, or from a provider NodeTool cannot run", () => {
+  it("drops offerings that are unavailable, unpriced, or from a provider Wisa cannot run", () => {
     const { prices, coverage } = build([
       model({
         offerings: [
@@ -601,7 +601,7 @@ describe("buildPriceIndex", () => {
 
   it("assumes the dearer tier when two models share one provider id", () => {
     // Providers that select tier by parameter give Pro and Standard the same
-    // callable id, so one NodeTool node could run either. A budget gate that
+    // callable id, so one Wisa node could run either. A budget gate that
     // took the cheaper of the two would let a Pro run through under-reserved.
     const { prices } = build([
       model({

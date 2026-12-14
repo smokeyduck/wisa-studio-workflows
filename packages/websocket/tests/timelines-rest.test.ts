@@ -424,7 +424,7 @@ describe("timeline zip routes", () => {
     });
 
     expect(res.statusCode).toBe(400);
-    expect(res.json().detail).toContain("neither a NodeTool timeline");
+    expect(res.json().detail).toContain("neither a Wisa timeline");
   });
 
   it("defaults the project to `default` when the form omits it", async () => {

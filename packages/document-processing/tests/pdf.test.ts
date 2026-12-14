@@ -6,9 +6,9 @@ describe("shared PDF text parser", () => {
   it("extracts the actual text layer from PDF bytes", async () => {
     const pdf = await PDFDocument.create();
     const font = await pdf.embedFont(StandardFonts.Helvetica);
-    pdf.addPage().drawText("NodeTool document fixture", { font });
+    pdf.addPage().drawText("Wisa document fixture", { font });
     const result = await extractPdfText(Buffer.from(await pdf.save()));
     expect(result.pages).toBe(1);
-    expect(result.text).toContain("NodeTool document fixture");
+    expect(result.text).toContain("Wisa document fixture");
   });
 });

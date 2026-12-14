@@ -1,6 +1,6 @@
 # @nodetool-ai/nodes-utils
 
-Shared helpers for node packages: platform tags and lazy Node-only module loaders for [NodeTool](https://nodetool.ai).
+Shared helpers for node packages: platform tags and lazy Node-only module loaders for [Wisa](https://nodetool.ai).
 
 A small utility crate every `*-nodes` package depends on instead of duplicating helpers or pulling the whole base-nodes barrel: platform-tagging helpers that stamp `static platforms` onto node arrays, lazy loaders for `node:` built-ins so non-portable paths don't block module init on non-Node runtimes, template variable substitution, Buffer-free base64, and the destination rules every `Save*File` node shares.
 
@@ -79,5 +79,5 @@ const target = await writeSavedFile({
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

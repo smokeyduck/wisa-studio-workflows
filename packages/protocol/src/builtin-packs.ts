@@ -1,5 +1,5 @@
 /**
- * Catalog of the first-party node packs that ship with NodeTool.
+ * Catalog of the first-party node packs that ship with Wisa.
  *
  * Shared between the server (which registers the packs at bootstrap) and the
  * Electron package manager (which lets users enable/disable them), so both

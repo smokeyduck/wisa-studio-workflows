@@ -1,6 +1,6 @@
 ---
 name: sandbox-supabase
-description: Read and write Supabase tables from a Code node or CodeAct action, with NodeTool's PostgREST request builder running on the host
+description: Read and write Supabase tables from a Code node or CodeAct action, with Wisa's PostgREST request builder running on the host
 ---
 
 # Supabase in the sandbox

@@ -2,7 +2,7 @@
  * IdentityClient — the bridge's half of the identity layer (design §5).
  *
  * The bridge holds exactly one credential: the service token that identifies
- * it to the NodeTool server. It never sees a user password, an OAuth code, or
+ * it to the Wisa server. It never sees a user password, an OAuth code, or
  * a long-lived user token. To act as a linked user it exchanges the Telegram
  * user id for a short-lived delegated token, and caches that token until
  * shortly before it expires.
@@ -21,7 +21,7 @@ export const TOKEN_EXPIRY_SLACK_MS = 5 * 60 * 1000;
 export const TELEGRAM_PROVIDER = "telegram";
 
 export interface IdentityClientOptions {
-  /** NodeTool server base URL, no trailing slash. */
+  /** Wisa server base URL, no trailing slash. */
   readonly apiUrl: string;
   /** `NODETOOL_INTEGRATION_TOKEN` — the bridge's service token. */
   readonly integrationToken: string;
@@ -35,12 +35,12 @@ export interface IdentityClientOptions {
   readonly expirySlackMs?: number;
 }
 
-/** A delegated token good for acting as the linked NodeTool user. */
+/** A delegated token good for acting as the linked Wisa user. */
 export interface LinkedIdentity {
   readonly unlinked: false;
   /** Bearer token for `/ws`, `/trpc` and asset URLs. */
   readonly token: string;
-  /** The NodeTool user the token authenticates as. */
+  /** The Wisa user the token authenticates as. */
   readonly userId: string;
   /** Absolute expiry, in ms since the epoch. */
   readonly expiresAtMs: number;
@@ -118,7 +118,7 @@ function stringField(body: unknown, field: string): string | null {
 
 /** The server's `{error}` string, or a generic line naming the status. */
 function errorMessage(body: unknown, status: number): string {
-  return stringField(body, "error") ?? `NodeTool server answered ${status}`;
+  return stringField(body, "error") ?? `Wisa server answered ${status}`;
 }
 
 export class IdentityClient {
@@ -218,7 +218,7 @@ export class IdentityClient {
    * exist. `/link/start` binds a code to `(provider, external_id)` and
    * `/link/complete` requires a `user_id` in the body, so only the
    * bot-initiated direction closes — the bridge knows the Telegram id, never
-   * the NodeTool user id. The direction needs the route to accept
+   * the Wisa user id. The direction needs the route to accept
    * `{external_id, code}` and read the user off a code the web side minted,
    * which is what the M1 T1.4 change to that route adds.
    *
@@ -280,7 +280,7 @@ export class IdentityClient {
       });
     } catch (err) {
       throw new IdentityError(
-        `Cannot reach the NodeTool server at ${this.apiUrl}: ${(err as Error).message}`,
+        `Cannot reach the Wisa server at ${this.apiUrl}: ${(err as Error).message}`,
         null,
         { cause: err }
       );

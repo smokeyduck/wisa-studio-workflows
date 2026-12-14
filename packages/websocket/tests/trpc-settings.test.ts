@@ -645,7 +645,7 @@ describe("settings router", () => {
     it("reports a provider with no probe as unverifiable, not valid", async () => {
       mockCheck().mockResolvedValue({
         status: "unverifiable",
-        message: "NodeTool has no quick check for FAL_API_KEY."
+        message: "Wisa has no quick check for FAL_API_KEY."
       });
 
       const caller = createCaller(makeCtx());

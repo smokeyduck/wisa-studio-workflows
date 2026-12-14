@@ -727,7 +727,7 @@ function sandboxScript(
   body: string[]
 ): string {
   return [
-    commentLine(`"${name}", exported from NodeTool as a sandbox script.`),
+    commentLine(`"${name}", exported from Wisa as a sandbox script.`),
     "// Run it as a JS script document or paste it into a Code node. Each node",
     "// runs on the host and is billed to the run that calls it.",
     commentLine(`Inputs: ${portList(inputs)}`),
@@ -756,9 +756,9 @@ function nodeScript(
   while (indented.length > 0 && indented[indented.length - 1] === "") indented.pop();
   return [
     "#!/usr/bin/env node",
-    commentLine(`"${name}", exported from NodeTool as a Node.js script.`),
+    commentLine(`"${name}", exported from Wisa as a Node.js script.`),
     "//",
-    "// Needs Node.js 22 or newer and the NodeTool node runtime:",
+    "// Needs Node.js 22 or newer and the Wisa node runtime:",
     "//   npm install @nodetool-ai/dsl",
     "// Run it with the workflow inputs as a JSON object:",
     `//   node script.mjs '${JSON.stringify(example)}'`,

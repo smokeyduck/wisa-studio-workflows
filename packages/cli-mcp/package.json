@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli-mcp",
   "version": "0.8.21",
-  "description": "Independent NodeTool mcp command module",
+  "description": "Independent Wisa mcp command module",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

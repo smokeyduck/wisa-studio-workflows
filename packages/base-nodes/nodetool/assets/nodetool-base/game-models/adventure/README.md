@@ -6,7 +6,7 @@ trees, treasure and modular scenery. These original models use the
 
 ![Adventure model catalog](overview.png)
 
-## Use in NodeTool
+## Use in Wisa
 
 Open **Low-poly Adventure Starter Pack** in the workflow examples. Run it to
 expose each GLB as a named output, or connect a model constant to another node.

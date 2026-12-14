@@ -798,7 +798,7 @@ describe.each(["local", "storage"] as const)(
     });
 
     describe("a manifest is untrusted input", () => {
-      it("leaves out entries with a path outside the folder, in .nodetool/, or a directory, and with an ID NodeTool does not generate", async () => {
+      it("leaves out entries with a path outside the folder, in .nodetool/, or a directory, and with an ID Wisa does not generate", async () => {
         await produceFolder();
         emptyDatabase();
         await folder(kind).write("Generated/sub/inner.png", red);
@@ -956,7 +956,7 @@ describe.each(["local", "storage"] as const)(
         expect((await timelinesOf()).map((row) => row.id)).toEqual([made.timeline.id]);
       });
 
-      it("does not replace a string that only looks like a reference when the ID is not one NodeTool generates", async () => {
+      it("does not replace a string that only looks like a reference when the ID is not one Wisa generates", async () => {
         await produceFolder();
         // A workflow file another machine wrote with the ID of a node type.
         const file = JSON.parse((await folder(kind).readText(WORKFLOW_PATH)) ?? "{}") as {

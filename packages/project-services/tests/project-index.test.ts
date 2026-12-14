@@ -1173,7 +1173,7 @@ describe("reconcile triggers", () => {
     return row.id;
   }
 
-  it("a write NodeTool reports reconciles the written paths only, and lists no directory", async () => {
+  it("a write Wisa reports reconciles the written paths only, and lists no directory", async () => {
     const workspaceId = await recordFolder();
     const workspace = folder("storage");
     await workspace.write("art/new.png", PNG);
@@ -1189,7 +1189,7 @@ describe("reconcile triggers", () => {
     expect((await rowsOf()).map((row) => row.workspace_path)).toEqual(["art/new.png"]);
   });
 
-  it("a write NodeTool reports without a path scans the whole folder", async () => {
+  it("a write Wisa reports without a path scans the whole folder", async () => {
     const workspaceId = await recordFolder();
     const workspace = folder("storage");
     await workspace.write("art/new.png", PNG);

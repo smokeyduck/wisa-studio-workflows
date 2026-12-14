@@ -11,7 +11,7 @@
  *
  * Sync: off unless both `NODETOOL_ERROR_TRACE_SYNC_URL` and
  * `NODETOOL_ERROR_TRACE_SYNC_TOKEN` are set. Then locally captured traces are
- * pushed every few minutes to that NodeTool server's `errorTraces.ingest`
+ * pushed every few minutes to that Wisa server's `errorTraces.ingest`
  * procedure, authenticated by the access token. The receiving server stores
  * them under the token's user and redacts them again; on the hosted service
  * that database is Supabase. A local install never holds database
@@ -94,9 +94,9 @@ export function captureError(
 // ── Sync ─────────────────────────────────────────────────────────────
 
 export interface ErrorTraceSyncConfig {
-  /** Base URL of the receiving NodeTool server, e.g. https://api.nodetool.ai */
+  /** Base URL of the receiving Wisa server, e.g. https://api.nodetool.ai */
   url: string;
-  /** A NodeTool access token for the account the traces belong to. */
+  /** A Wisa access token for the account the traces belong to. */
   token: string;
 }
 

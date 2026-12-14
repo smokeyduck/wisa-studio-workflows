@@ -1,6 +1,6 @@
 ---
 name: nodetool-browser-agent
-description: "Do or automate web tasks in NodeTool: search, read pages, extract data, click through sites, fill in forms, or drive the user's signed-in Chrome. Use for navigation, extraction, forms, or multi-step web tasks in chat, in a workflow Agent node, or with nodetool agent run. For nodetool.web calls inside a code action use api-web."
+description: "Do or automate web tasks in Wisa: search, read pages, extract data, click through sites, fill in forms, or drive the user's signed-in Chrome. Use for navigation, extraction, forms, or multi-step web tasks in chat, in a workflow Agent node, or with nodetool agent run. For nodetool.web calls inside a code action use api-web."
 featured: true
 ---
 
@@ -30,7 +30,7 @@ local or self-hosted server). A cloud deployment has none of them.
 
 1. `browser_status` reports which browser is live: a headless Chrome the server
    launched (no sign-ins), or the user's own Chrome attached through the
-   NodeTool extension.
+   Wisa extension.
 2. `browser_navigate {url}` loads a page.
 3. `browser_view` returns the URL, title, numbered interactive elements and a
    screenshot. Every action addresses an element by its `index` from the most
@@ -54,7 +54,7 @@ cookies.
 ## The user's signed-in browser
 
 `browser_restart {transport: "extension"}` drives the user's own Chrome tab,
-with their accounts, after they click "Attach to this tab" in the NodeTool
+with their accounts, after they click "Attach to this tab" in the Wisa
 extension. Call `browser_status` first: an unattached extension otherwise
 shows up as a 30-second timeout on the first action.
 

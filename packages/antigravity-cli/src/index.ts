@@ -33,7 +33,7 @@ const manifestSchema = z.object({
   sha512: z.string().regex(/^[a-fA-F0-9]{128}$/)
 });
 
-/** Location of NodeTool's managed Antigravity executable. */
+/** Location of Wisa's managed Antigravity executable. */
 export function getAntigravityBinaryPath(): string {
   return join(getNodetoolDataDir(), "bin", "antigravity", "agy");
 }

@@ -1,5 +1,5 @@
 /**
- * @nodetool-ai/sdk — TypeScript SDK for the NodeTool server.
+ * @nodetool-ai/sdk — TypeScript SDK for the Wisa server.
  *
  * Surfaces:
  *   - `createNodetoolClient()` — typed tRPC client (full AppRouter coverage)

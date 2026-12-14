@@ -120,7 +120,7 @@ describe("logProviderRequestFailure", () => {
     expect((calls[0].args[0] as Record<string, unknown>).status).toBe(422);
   });
 
-  it("falls back to NodeTool args when no wire payload was recorded", () => {
+  it("falls back to Wisa args when no wire payload was recorded", () => {
     const { logger, calls } = fakeLogger();
     logProviderRequestFailure(
       {

@@ -45,10 +45,10 @@ export const PLAN_CODE_INPUT = "input";
 export const PLAN_CODE_OUTPUT = "output";
 
 export const WORKFLOW_PLAN_TOOL_DESCRIPTION =
-  "The steps a NodeTool workflow needs to do the task, each mapped to a node type that exists in the registry.";
+  "The steps a Wisa workflow needs to do the task, each mapped to a node type that exists in the registry.";
 
 export const WORKFLOW_PLANNER_SYSTEM_PROMPT = [
-  "You plan NodeTool workflows. You do not build them.",
+  "You plan Wisa workflows. You do not build them.",
   "",
   "Return the inputs the workflow takes, the steps it runs in order, and the",
   "outputs it produces. Every step names one node type from the candidate list",

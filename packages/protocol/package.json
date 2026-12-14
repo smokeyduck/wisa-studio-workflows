@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/protocol",
   "version": "0.8.21",
-  "description": "Shared message types and protocol definitions for the NodeTool workflow runtime",
+  "description": "Shared message types and protocol definitions for the Wisa workflow runtime",
   "type": "module",
   "sideEffects": false,
   "engines": {

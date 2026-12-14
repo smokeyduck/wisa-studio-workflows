@@ -97,7 +97,7 @@ function htmlPage(): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NodeTool Pipeline Tester</title>
+  <title>Wisa Pipeline Tester</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -544,7 +544,7 @@ function App() {
       }}>
         <Box sx={{ maxWidth: 1700, mx: 'auto' }}>
           <Stack spacing={0.75} sx={{ mb: 2 }}>
-            <Typography variant="h4" sx={{ fontWeight: 300 }}>NodeTool Pipeline Tester</Typography>
+            <Typography variant="h4" sx={{ fontWeight: 300 }}>Wisa Pipeline Tester</Typography>
             <Typography variant="body2" color="text.secondary">
               Compose a quick test workflow, run it over websocket, and inspect outputs.
             </Typography>

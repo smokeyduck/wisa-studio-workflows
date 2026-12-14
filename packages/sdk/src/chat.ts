@@ -1,5 +1,5 @@
 /**
- * ChatSocket — typed wrapper around the unified NodeTool chat WebSocket.
+ * ChatSocket — typed wrapper around the unified Wisa chat WebSocket.
  *
  * Wire format: msgpack frames by default (length-tagged, binary), with a JSON
  * text fallback if msgpack encoding fails. Inbound frames are decoded and

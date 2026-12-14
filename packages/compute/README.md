@@ -1,6 +1,6 @@
 # @nodetool-ai/compute
 
-Remote compute orchestration for [NodeTool](https://nodetool.ai) — provisions and reaps GPU workers on RunPod and Vast.ai.
+Remote compute orchestration for [Wisa](https://nodetool.ai) — provisions and reaps GPU workers on RunPod and Vast.ai.
 
 This package manages the lifecycle of remote GPU workers: it provisions instances from worker profiles, tracks their connections, reconciles desired against actual state, and runs a reaper that tears down idle or orphaned instances. Providers for RunPod and Vast.ai sit behind a common `WorkerProvider` interface.
 
@@ -42,5 +42,5 @@ reaper.stop();
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

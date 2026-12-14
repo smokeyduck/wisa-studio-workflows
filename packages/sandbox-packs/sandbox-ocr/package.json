@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-ocr",
   "version": "0.8.21",
-  "description": "Read text out of images inside the NodeTool sandbox, from tesseract.js running on the host",
+  "description": "Read text out of images inside the Wisa sandbox, from tesseract.js running on the host",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

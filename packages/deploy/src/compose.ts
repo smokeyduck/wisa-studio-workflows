@@ -48,7 +48,7 @@ interface ComposeDict {
 /**
  * Generates docker-compose.yml configuration from deployment settings.
  *
- * This class handles the conversion of NodeTool deployment configuration
+ * This class handles the conversion of Wisa deployment configuration
  * into a docker-compose.yml file suitable for deployment.
  */
 export class ComposeGenerator {

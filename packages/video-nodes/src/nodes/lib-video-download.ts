@@ -319,7 +319,7 @@ export class YtDlpDownloadLibNode extends BaseNode {
     const overwrite = Boolean(this.overwrite ?? false);
     const rateLimitKbps = Number(this.rate_limit_kbps ?? 0);
 
-    // Split before any network call, so a selector NodeTool cannot mux fails
+    // Split before any network call, so a selector Wisa cannot mux fails
     // fast. Audio and metadata modes ignore it.
     const components =
       mode !== "audio" && mode !== "metadata"
@@ -417,7 +417,7 @@ export class YtDlpDownloadLibNode extends BaseNode {
           baseArgs.push("--limit-rate", `${Math.trunc(rateLimitKbps)}K`);
 
         // yt-dlp never merges or converts here: those run ffmpeg, which
-        // NodeTool does not ship. Each format is its own call, and the mux
+        // Wisa does not ship. Each format is its own call, and the mux
         // and the mp3 encode run in process.
         let calls = 0;
         const download = async (selector: string): Promise<string> => {

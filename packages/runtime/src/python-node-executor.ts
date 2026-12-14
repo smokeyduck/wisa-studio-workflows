@@ -165,7 +165,7 @@ function isMediaRefList(value: unknown): value is MediaRefValue[] {
  * the node lists them in `required_settings`, keyed by node-type namespace.
  * Hugging Face nodes read `HF_TOKEN` for gated repositories (FLUX Control,
  * Kontext, pyannote) and most do not declare it, so without this a token
- * stored in NodeTool settings never reaches the worker and the gated download
+ * stored in Wisa settings never reaches the worker and the gated download
  * fails. Scoped to the `huggingface.` namespace so other Python packages do
  * not receive a credential they never asked for.
  */

@@ -135,7 +135,7 @@ async function runTool(name: string, args: Record<string, unknown>, context: Mcp
 
 /** The MCP server of one request, with the provider tools on `context`. */
 function mcpServer(context: McpContext, dropped: AbortSignal): McpServer {
-  const server = new McpServer({ name: "NodeTool Sidecar", version: "1.0.0" });
+  const server = new McpServer({ name: "Wisa Sidecar", version: "1.0.0" });
   for (const { spec } of PROVIDER_MCP_TOOLS) {
     server.registerTool(
       spec.name,
@@ -209,7 +209,7 @@ export async function serveMcp(
     return;
   }
   if (context === null) {
-    answerJson(response, 503, rpcError(-32000, "The sidecar is not connected to the NodeTool daemon yet."));
+    answerJson(response, 503, rpcError(-32000, "The sidecar is not connected to the Wisa daemon yet."));
     return;
   }
   const body = await readBody(request);

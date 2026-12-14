@@ -916,7 +916,7 @@ describe("KieProvider — music editing (Suno upload endpoints)", () => {
     expect(submitted[0]).toMatchObject({
       style: "soul",
       lyrics: "oh yeah",
-      title: "NodeTool",
+      title: "Wisa",
       negativeTags: "low quality, distorted"
     });
   });

@@ -6,7 +6,7 @@ and coral hazards. These original models use the
 
 ![Platformer model catalog](overview.png)
 
-## Use in NodeTool
+## Use in Wisa
 
 Open **Platformer Playground Starter Pack** in the workflow examples. Run it
 to expose each GLB as a named output, or connect a model constant to another

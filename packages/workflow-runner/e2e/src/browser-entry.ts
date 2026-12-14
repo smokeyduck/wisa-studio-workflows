@@ -1,7 +1,7 @@
 /**
  * Browser entry point for the workflow-runner E2E suite.
  *
- * Proves NodeTool's **kernel + GPU pool** execute inside a real
+ * Proves Wisa's **kernel + GPU pool** execute inside a real
  * (headless) browser. Imports `@nodetool-ai/kernel` (whose actor
  * runtime has no static `node:fs/promises` / `node:os` deps) and
  * `@nodetool-ai/gpu/pool` + `/webgpu` for the shader executor and the

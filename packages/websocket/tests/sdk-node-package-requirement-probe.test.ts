@@ -11,7 +11,7 @@ const requirement: SdkV1Requirement = {
   message: null
 };
 
-describe("NodeTool SDK v1 node package probe", () => {
+describe("Wisa SDK v1 node package probe", () => {
   it("uses exact package identities in the principal's local inventory", async () => {
     const listInstalledPackageIds = vi.fn(async () => [
       "@nodetool-ai/image-nodes"

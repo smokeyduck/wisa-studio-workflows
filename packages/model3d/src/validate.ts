@@ -125,7 +125,7 @@ function checkDocument(json: GltfJson): Model3DValidation {
   const version = json.asset?.version;
   if (version !== "2.0") {
     error(
-      `asset.version is ${version === undefined ? "missing" : `"${version}"`}; NodeTool reads glTF 2.0.`,
+      `asset.version is ${version === undefined ? "missing" : `"${version}"`}; Wisa reads glTF 2.0.`,
       "asset.version"
     );
   }

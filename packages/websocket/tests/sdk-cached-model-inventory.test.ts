@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createNodeToolSdkV1CachedModelInventory } from "../src/sdk/sdk-cached-model-inventory.js";
 
-describe("NodeTool SDK v1 cached model inventory", () => {
+describe("Wisa SDK v1 cached model inventory", () => {
   it("normalizes Python and TypeScript-shaped cached records", async () => {
     const listModels = vi.fn((_userId: string) => [
       {

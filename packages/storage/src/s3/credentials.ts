@@ -1,7 +1,7 @@
 /**
  * AWS credential resolution for the in-house S3 client.
  *
- * Covers the sources NodeTool actually uses:
+ * Covers the sources Wisa actually uses:
  *  - explicit credentials passed to `S3Client`
  *  - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_SESSION_TOKEN`
  *  - shared credentials file profiles (`~/.aws/credentials`, `AWS_PROFILE`)

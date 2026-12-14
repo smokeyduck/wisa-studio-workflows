@@ -14,7 +14,7 @@ import { SubmitCodeTool } from "../src/tools/submit-code-tool.js";
 const port = (name: string, type: unknown) => ({ name, type });
 
 describe("canonicalPortType", () => {
-  it("maps JSON Schema and TypeScript spellings onto NodeTool names", () => {
+  it("maps JSON Schema and TypeScript spellings onto Wisa names", () => {
     expect(canonicalPortType("integer")).toBe("int");
     expect(canonicalPortType("string")).toBe("str");
     expect(canonicalPortType("boolean")).toBe("bool");
@@ -23,7 +23,7 @@ describe("canonicalPortType", () => {
     expect(canonicalPortType("Integer")).toBe("int");
   });
 
-  it("leaves NodeTool's own names alone", () => {
+  it("leaves Wisa's own names alone", () => {
     for (const type of CORE_PORT_TYPES) {
       expect(canonicalPortType(type)).toBeUndefined();
     }
@@ -36,7 +36,7 @@ describe("canonicalPortType", () => {
 });
 
 describe("checkPortTypes", () => {
-  it("accepts a submission typed with NodeTool names", () => {
+  it("accepts a submission typed with Wisa names", () => {
     expect(
       checkPortTypes({
         inputs: [port("rows", { type: "list" })],

@@ -1,6 +1,6 @@
 # @nodetool-ai/server
 
-Private entry point that starts the NodeTool HTTP and WebSocket server with every built-in node pack bundled. It is not published to npm.
+Private entry point that starts the Wisa HTTP and WebSocket server with every built-in node pack bundled. It is not published to npm.
 
 The package has two files:
 

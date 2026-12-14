@@ -23,7 +23,7 @@ const CONFIG = {
   providerId: "groq" as const,
   apiKey: "secret-key",
   baseURL: "https://api.example.com/v1",
-  defaultHeaders: { "X-Title": "NodeTool" }
+  defaultHeaders: { "X-Title": "Wisa" }
 };
 
 function makeProvider(fetchMock: unknown): OpenAICompatProvider {
@@ -68,7 +68,7 @@ describe("OpenAICompatProvider.generateMessage (non-streaming)", () => {
         method: "POST",
         headers: expect.objectContaining({
           Authorization: "Bearer secret-key",
-          "X-Title": "NodeTool"
+          "X-Title": "Wisa"
         })
       })
     );
@@ -510,7 +510,7 @@ describe("OpenAICompatProvider.listCompatModels", () => {
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: "Bearer secret-key",
-          "X-Title": "NodeTool"
+          "X-Title": "Wisa"
         })
       })
     );

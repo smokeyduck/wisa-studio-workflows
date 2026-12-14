@@ -1,5 +1,5 @@
 /**
- * Authentication module for NodeTool server deployments.
+ * Authentication module for Wisa server deployments.
  *
  * Provides simple token-based authentication for securing server endpoints
  * when deployed in Docker or other production environments.

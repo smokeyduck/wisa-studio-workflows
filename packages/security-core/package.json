@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/security-core",
   "version": "0.8.21",
-  "description": "Dependency-free NodeTool secret cryptography",
+  "description": "Dependency-free Wisa secret cryptography",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

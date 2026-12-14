@@ -749,7 +749,7 @@ export class ImageVariationNode extends BaseNode {
 }
 
 /**
- * Build an image ref from raw base64. NodeTool's media refs carry **raw**
+ * Build an image ref from raw base64. Wisa's media refs carry **raw**
  * base64 in `data` (matching `audioRefFromBytes` and the Gemini nodes); the
  * asset-saving path (`decodeAssetBytes`) and downstream providers decode the
  * field directly, so a `data:` prefix would corrupt the bytes.

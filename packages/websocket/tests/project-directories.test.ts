@@ -164,7 +164,7 @@ describe.each(["local", "cloud"] as const)(
       }
     });
 
-    it("a directory made outside NodeTool is a folder after reconcile, with the media inside it", async () => {
+    it("a directory made outside Wisa is a folder after reconcile, with the media inside it", async () => {
       const { project, folder } = await projectWithFolder(USER, "Film");
       const workspace = folderOf(folder);
       await workspace.write("footage/day1/shot.png", PNG);

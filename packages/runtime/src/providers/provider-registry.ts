@@ -119,10 +119,10 @@ export function unregisterProvider(providerId: string): boolean {
 /**
  * Environment variable names accepted in place of a credential key, in order.
  *
- * A provider's own SDK often reads a different name than NodeTool's registered
+ * A provider's own SDK often reads a different name than Wisa's registered
  * key, so a machine set up for that SDK looks unconfigured here and the run
  * fails with a 401 that names the wrong thing. Only names the vendor itself
- * documents, or names a NodeTool release already accepted, belong in this
+ * documents, or names a Wisa release already accepted, belong in this
  * list — it is an interop shim, not a guessing game.
  */
 const CREDENTIAL_ENV_ALIASES: Record<string, readonly string[]> = {

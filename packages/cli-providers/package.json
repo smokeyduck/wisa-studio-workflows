@@ -13,7 +13,7 @@
     "access": "public"
   },
   "name": "@nodetool-ai/cli-providers",
-  "description": "Shared NodeTool command provider adapters",
+  "description": "Shared Wisa command provider adapters",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

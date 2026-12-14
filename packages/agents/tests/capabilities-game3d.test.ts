@@ -299,7 +299,7 @@ describe("native game tools in 3D", () => {
     const built = readRecord(await run.invoke("build_native_game", { game_id: created.document.id }));
     expect(built).toMatchObject({ game_id: created.document.id, revision: created.document.revision, cached: false });
     if (typeof built.build_path !== "string" || typeof built.entry_path !== "string") { throw new Error("Build paths missing"); }
-    expect(await readFile(join(directory, built.entry_path), "utf8")).toContain("NodeTool 3D Game");
+    expect(await readFile(join(directory, built.entry_path), "utf8")).toContain("Wisa 3D Game");
     const manifest = JSON.parse(await readFile(join(directory, built.build_path, "manifest.json"), "utf8"));
     expect(manifest).toMatchObject({ dimension: "3d", sourceRevision: created.document.revision });
     expect(manifest.files["emscripten-module.wasm"]).toHaveLength(64);

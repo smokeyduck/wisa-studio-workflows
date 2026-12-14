@@ -76,7 +76,7 @@ export const requestSecretSchema = z.object({
 export const listSettingsSpec: CapabilitySpec = {
   name: LIST_SETTINGS_TOOL_NAME,
   description:
-    "List NodeTool's configuration settings with their group, description, allowed values, and current value. " +
+    "List Wisa's configuration settings with their group, description, allowed values, and current value. " +
     "Secrets are listed by list_secrets instead, and never carry a value here.",
   inputSchema: zodToJsonSchema(listSettingsSchema),
   zodSchema: listSettingsSchema,
@@ -107,7 +107,7 @@ export const getSettingSpec: CapabilitySpec = {
 export const setSettingSpec: CapabilitySpec = {
   name: SET_SETTING_TOOL_NAME,
   description:
-    "Change one configuration setting for this user. Only a setting NodeTool declares can be set, and a " +
+    "Change one configuration setting for this user. Only a setting Wisa declares can be set, and a " +
     "setting that declares allowed values accepts only those. Cannot set a secret — call request_secret, " +
     "which asks the user to enter it themselves.",
   inputSchema: zodToJsonSchema(setSettingSchema),
@@ -128,7 +128,7 @@ export const setSettingSpec: CapabilitySpec = {
 export const listSecretsSpec: CapabilitySpec = {
   name: LIST_SECRETS_TOOL_NAME,
   description:
-    "List the credentials NodeTool knows about and whether each one is configured on this install. " +
+    "List the credentials Wisa knows about and whether each one is configured on this install. " +
     "Values are never returned. Use this to find out what is missing before asking for it.",
   inputSchema: zodToJsonSchema(listSecretsSchema),
   zodSchema: listSecretsSchema,
@@ -139,7 +139,7 @@ export const listSecretsSpec: CapabilitySpec = {
 export const requestSecretSpec: CapabilitySpec = {
   name: REQUEST_SECRET_TOOL_NAME,
   description:
-    "Ask the user to enter a credential. This opens a dialog in their NodeTool client where they type the " +
+    "Ask the user to enter a credential. This opens a dialog in their Wisa client where they type the " +
     "value; it is saved directly from there. You never send the value and never receive it — the answer is " +
     "only whether they saved one. This is the only way to set a secret. Read it afterwards with " +
     "nodetool.secrets.get, which works only if this run declares the name in its secret scope.",

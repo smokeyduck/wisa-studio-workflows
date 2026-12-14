@@ -222,7 +222,7 @@ describe("collapseComfyGraph", () => {
     expect(runner.properties.output_slots).toEqual(["s:output"]);
   });
 
-  it("leaves graphs with other NodeTool nodes alone", () => {
+  it("leaves graphs with other Wisa nodes alone", () => {
     const graph = {
       nodes: [
         { id: "a", type: "comfy.LoadImage" },
@@ -260,7 +260,7 @@ describe("exposeComfyInterface", () => {
     expect(save?.dynamic_outputs).toEqual({ output: { type: "image", optional: true, type_args: [] } });
   });
 
-  it("leaves a NodeTool graph unchanged", () => {
+  it("leaves a Wisa graph unchanged", () => {
     const plain = { nodes: [{ id: "a", type: "nodetool.image.Blur" }], edges: [] };
     expect(exposeComfyInterface(plain)).toBe(plain);
   });

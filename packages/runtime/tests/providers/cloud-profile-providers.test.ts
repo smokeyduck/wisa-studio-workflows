@@ -112,7 +112,7 @@ describe("cloud profile provider pruning", () => {
 
   it("drops the managed provider for a self-hosted server", async () => {
     // docker-compose sets both: production, but the full catalog. A
-    // self-hoster has no claim on NodeTool's platform keys.
+    // self-hoster has no claim on Wisa's platform keys.
     process.env["NODETOOL_ENV"] = "production";
     process.env["NODETOOL_NODE_PROFILE"] = "full";
     vi.resetModules();

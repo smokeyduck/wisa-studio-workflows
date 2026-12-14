@@ -1,6 +1,6 @@
 /**
  * Google Flow (`flow.google.com`) image and video generation through the user's
- * own logged-in Chrome tab, driven by the NodeTool Chrome extension. No API
+ * own logged-in Chrome tab, driven by the Wisa Chrome extension. No API
  * key: requests run on the user's signed-in Google account and Flow AI credits.
  *
  * Generations are submitted through Flow's own Angular Material composer with a
@@ -1025,7 +1025,7 @@ function buildPromptText(prompt: string, negativePrompt?: string | null): string
 
 /**
  * Google Flow (`flow.google.com`) image and video provider driven through the
- * user's signed-in Chrome tab via the NodeTool extension. Local installs only.
+ * user's signed-in Chrome tab via the Wisa extension. Local installs only.
  */
 export class GoogleFlowProvider extends BaseProvider {
   static override requiredSecrets(): string[] {

@@ -1,6 +1,6 @@
 # @nodetool-ai/code-nodes
 
-Code-execution nodes for [NodeTool](https://nodetool.ai).
+Code-execution nodes for [Wisa](https://nodetool.ai).
 
 Run JavaScript inside visual AI workflows in a QuickJS WASM sandbox.
 
@@ -21,5 +21,5 @@ reference: [JavaScript Sandbox](https://docs.nodetool.ai/javascript-sandbox).
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli-apps",
   "version": "0.8.21",
-  "description": "Independent apps command feature for NodeTool",
+  "description": "Independent apps command feature for Wisa",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

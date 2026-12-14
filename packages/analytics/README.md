@@ -1,6 +1,6 @@
 # @nodetool-ai/analytics
 
-Opt-in, anonymous product analytics for NodeTool: the shared event schema, the
+Opt-in, anonymous product analytics for Wisa: the shared event schema, the
 privacy validator, bucketing helpers, and the client core with its storage
 adapters. Importing it has no side effects and sends nothing.
 

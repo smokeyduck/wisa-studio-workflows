@@ -100,7 +100,7 @@ interface NodeToolSdkV1PreflightService {
 }
 
 /**
- * Binds NodeTool's workflow authorization and requirement lookup to the same
+ * Binds Wisa's workflow authorization and requirement lookup to the same
  * authenticated principal. This remains transport-independent and unrouted.
  */
 export function createNodeToolSdkV1PreflightService(

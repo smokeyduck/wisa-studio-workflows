@@ -7,7 +7,7 @@
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "description": "Generated node metadata and exact pack ownership for NodeTool",
+  "description": "Generated node metadata and exact pack ownership for Wisa",
   "scripts": {
     "build": "node ../../scripts/build-typescript-workspace.mjs && node build.mjs",
     "test": "node ../../scripts/run-vitest.mjs run",

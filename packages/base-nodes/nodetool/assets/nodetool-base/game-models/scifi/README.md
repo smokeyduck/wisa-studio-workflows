@@ -1,12 +1,12 @@
 # Sci-fi game models
 
 Build a station from modular walls, floors and ramps, then add robots, cargo
-and collectible crystals. These original models ship with NodeTool and use the
+and collectible crystals. These original models ship with Wisa and use the
 [repository license](../../../../../../../LICENSE.txt).
 
 ![Sci-fi model catalog](overview.png)
 
-## Use in NodeTool
+## Use in Wisa
 
 Open **Sci-fi Game Model Starter Pack** in the workflow examples. Run it to
 expose each GLB as a named output, or connect a model constant to another node.

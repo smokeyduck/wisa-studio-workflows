@@ -43,7 +43,7 @@ and the research it follows (CodeAct, ICML 2024): docs/codeact-design.md.
   (`extractErrorPayload` in `tool-api.ts`). A `missing_pack` refusal is no
   exception: it throws `missing_pack: <pack and install step>`, and a guest
   that wants to continue catches it.
-- The core set goes top level. Every NodeTool tool that mirrors a Claude Agent
+- The core set goes top level. Every Wisa tool that mirrors a Claude Agent
   SDK built-in (`CORE_TOOL_NAMES` in `@nodetool-ai/runtime` — the file set,
   `glob`/`grep`, `web_search`, `browser`/`http_request`/`download_file`,
   `todo_write`, `run_subtask`) is offered to the provider as an ordinary tool
@@ -66,12 +66,12 @@ and the research it follows (CodeAct, ICML 2024): docs/codeact-design.md.
   keeps every tool, so an action still composes them.
 - The MCP mount subtracts. It offers `DIRECT_TOOL_NAMES` **minus every key of
   `SDK_NATIVE_TOOL_REPLACEMENTS`**, because an MCP client (Claude Code,
-  ChatGPT) *is* the host agent that table describes: offering NodeTool's
+  ChatGPT) *is* the host agent that table describes: offering Wisa's
   workspace-scoped `read_file` beside the client's own would put two tools of
   one name and two different roots in front of one model. What survives has no
   host equivalent — discovery, the server-side reach that runs behind
-  NodeTool's SSRF guard and secrets (`download_file`, `list_directory`), and
-  `run_subtask`, whose child gets the NodeTool belt rather than the client's.
+  Wisa's SSRF guard and secrets (`download_file`, `list_directory`), and
+  `run_subtask`, whose child gets the Wisa belt rather than the client's.
   `browser`, `http_request` and `todo_write` are also left off the mount
   (`MCP_SANDBOX_ONLY_TOOL_NAMES`) and stay reachable inside an action. It is a
   `belt.filter`, so a session
@@ -87,12 +87,12 @@ and the research it follows (CodeAct, ICML 2024): docs/codeact-design.md.
   serve the call. The path-scoped five are substituted
   only when the caller passes a `workspaceDir`, which becomes the session
   `cwd` — without it the SDK would resolve paths outside the run's workspace,
-  so NodeTool's contained versions stay. `list_directory`, `browser`,
+  so Wisa's contained versions stay. `list_directory`, `browser`,
   `http_request`, `download_file` and `run_subtask` are never substituted: no
   built-in covers what they do (`Task` would hand the child SDK tools, not the
-  NodeTool belt). Neither is `todo_write`: `TodoWrite` keeps the list inside
+  Wisa belt). Neither is `todo_write`: `TodoWrite` keeps the list inside
   the SDK session, and the chat's task list is drawn from the `todo_update`
-  that NodeTool's version posts. See `packages/runtime/src/providers/core-tools.ts`.
+  that Wisa's version posts. See `packages/runtime/src/providers/core-tools.ts`.
 - Progressive disclosure: resident tools (`CODEACT_RESIDENT_TOOL_NAMES` —
   the search family incl. `web_search`/`search_nodes`/`run_search`/
   `asset_search`/`grep`/`glob`, the Claude-agent file set

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli-execution",
   "version": "0.8.21",
-  "description": "Shared NodeTool execution host helpers",
+  "description": "Shared Wisa execution host helpers",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

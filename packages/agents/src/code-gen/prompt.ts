@@ -33,7 +33,7 @@ export interface CodeGenPromptInput {
 
 const AUTHORING_RULES = `# Your job
 
-Write the body of one JavaScript function for a NodeTool Code node, then submit
+Write the body of one JavaScript function for a Wisa Code node, then submit
 it with the submit_code tool. The submitted arguments are the only thing that
 counts: text you write outside the tool call, including fenced code blocks, is
 discarded.
@@ -58,7 +58,7 @@ the declared outputs.
   for values that persist across runs. A one-shot transformation needs neither.
 - Pass media and asset reference objects through unchanged. They are handles the
   rest of the workflow resolves; never re-encode one as base64 or a data URL.
-- Declare a type per port, using NodeTool's own names: \`${CORE_PORT_TYPES.join(
+- Declare a type per port, using Wisa's own names: \`${CORE_PORT_TYPES.join(
   "`, `"
 )}\`, or an asset/node type. They are not JSON Schema names — an integer is
   \`int\`, a string is \`str\`, a boolean is \`bool\`, an object is \`dict\`, an

@@ -1,7 +1,7 @@
 # @nodetool-ai/generation-services
 
 Shared media generation services that run on `ProcessingContextModelInterfaces`.
-Both the full NodeTool server (`@nodetool-ai/websocket`) and the local provider
+Both the full Wisa server (`@nodetool-ai/websocket`) and the local provider
 sidecar (`@nodetool-ai/sidecar`) execute the same generation handlers, durable
 attempt lifecycle, cost tracking, and recovery worker through their respective
 store implementations.

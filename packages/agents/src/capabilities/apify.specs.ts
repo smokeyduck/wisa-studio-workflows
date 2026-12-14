@@ -51,7 +51,7 @@ export const searchApifyActorsSpec: CapabilitySpec = {
   name: "search_apify_actors",
   description:
     "Search the Apify Actor Store for an actor that provides a capability " +
-    "NodeTool does not have natively — crawling, browser automation, " +
+    "Wisa does not have natively — crawling, browser automation, " +
     "structured extraction, maps and business listings, social media, media " +
     "downloads, screenshots, transcripts. Returns a compact list: id, what " +
     "it does, publisher, popularity, and pricing model. Inspect an " +
@@ -150,7 +150,7 @@ export const runApifyActorSpec: CapabilitySpec = {
   name: "run_apify_actor",
   description:
     "Run an Apify actor and return its results. This is the general escape " +
-    "hatch for external capabilities NodeTool has no node for. Prefer the " +
+    "hatch for external capabilities Wisa has no node for. Prefer the " +
     "cheapest thing that works: a content crawl beats an HTML scrape beats a " +
     "full browser run, and a browser actor costs many times what a fetch " +
     "does. Use search_apify_actors if you do not know which actor to use, " +
@@ -158,7 +158,7 @@ export const runApifyActorSpec: CapabilitySpec = {
     "invent actor ids or input fields. Runs cost money and count against " +
     "this session's budget. Results come back as a dataset preview plus the " +
     "ids needed to read more; files the actor produced are imported as " +
-    "NodeTool assets.",
+    "Wisa assets.",
   inputSchema: RUN_APIFY_ACTOR_SCHEMA,
   category: "external",
   userMessage: (params) =>
@@ -235,7 +235,7 @@ export const getApifyRecordSpec: CapabilitySpec = {
   description:
     "Read one record from a run's key-value store — where actors put " +
     "non-tabular output such as a screenshot, a rendered PDF, or the OUTPUT " +
-    "key. Text and JSON come back inline; binary is imported as a NodeTool " +
+    "key. Text and JSON come back inline; binary is imported as a Wisa " +
     "asset and returned as a URL, because Apify's own URLs expire.",
   inputSchema: {
     type: "object",

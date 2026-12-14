@@ -86,7 +86,7 @@ export const onePasswordRouter = router({
 
   /**
    * Save the account and sign in once, which is when the 1Password app asks
-   * the user to approve NodeTool. A failed sign-in keeps nothing.
+   * the user to approve Wisa. A failed sign-in keeps nothing.
    */
   connect: protectedProcedure
     .input(onePasswordConnectInput)

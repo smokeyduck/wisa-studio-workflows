@@ -1,6 +1,6 @@
 # @nodetool-ai/chat
 
-Chat message processing for [NodeTool](https://nodetool.ai) — tool-call orchestration and streaming responses.
+Chat message processing for [Wisa](https://nodetool.ai) — tool-call orchestration and streaming responses.
 
 This package drives a chat turn end to end: it streams a provider response, runs any tool calls the model emits, loops until the turn settles, and reports progress through callbacks.
 
@@ -39,5 +39,5 @@ await processChat({
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

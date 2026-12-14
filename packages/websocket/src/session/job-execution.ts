@@ -857,7 +857,7 @@ export class JobExecutionManager {
   }
 
   /**
-   * The slice of a run that spends through NodeTool's managed provider —
+   * The slice of a run that spends through Wisa's managed provider —
    * the only spend the credit balance meters. BYOK nodes are excluded on
    * purpose: their cost rides the user's own keys.
    */
@@ -1301,7 +1301,7 @@ export class JobExecutionManager {
 
   /**
    * Gate a run on the user's credit balance — but only the part of the run
-   * that spends through NodeTool's managed provider. A graph with no
+   * that spends through Wisa's managed provider. A graph with no
    * `nodetool` models passes untouched (BYOK stays unmetered); one with them
    * is refused when it names a model this server does not sell, or when the
    * balance is empty or can't cover the estimate. Estimates are floors, so an

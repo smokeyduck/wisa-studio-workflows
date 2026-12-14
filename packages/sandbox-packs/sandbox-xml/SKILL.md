@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-xml`. Import it at the top of the body.
 
 fast-xml-parser reads a bare `window`, which the guest does not have, so it
 cannot be compiled in. This pack is a **host module**: the import resolves to a
-generated facade over NodeTool's own implementation.
+generated facade over Wisa's own implementation.
 
 ## parse — XML to a plain object
 

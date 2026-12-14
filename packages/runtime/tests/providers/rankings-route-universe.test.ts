@@ -1,5 +1,5 @@
 /**
- * The model-rankings sync ranks only what NodeTool's providers list, so the
+ * The model-rankings sync ranks only what Wisa's providers list, so the
  * route universe it reads (`scripts/rankings/routes.mjs`) must really come from
  * the runtime providers. This pins that against the real provider classes — no
  * network, no key — and pins what happens when a provider lists nothing.

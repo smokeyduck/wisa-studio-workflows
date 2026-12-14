@@ -1,8 +1,8 @@
 /**
- * Curated "cloud" node + provider profile for the commercial NodeTool cloud
+ * Curated "cloud" node + provider profile for the commercial Wisa cloud
  * product.
  *
- * The full NodeTool catalog ships ~3,500 nodes across ~60 namespaces — far
+ * The full Wisa catalog ships ~3,500 nodes across ~60 namespaces — far
  * more than a small team can support at a high quality bar, and much of it
  * (filesystem, databases, scraping, messaging, office-doc tooling, local model
  * runtimes) is developer/automation plumbing that dilutes the "creative AI
@@ -248,16 +248,16 @@ export const NON_CLOUD_PROVIDER_IDS: readonly string[] = [
   // A personal account reached by spawning the local `copilot` CLI.
   "copilot",
   // A logged-in Dreamina tab in the user's own Chrome, reached through the
-  // NodeTool extension.
+  // Wisa extension.
   "dreamina",
   // A logged-in chatgpt.com tab in the user's own Chrome, reached through the
-  // NodeTool extension.
+  // Wisa extension.
   "chatgpt",
   // A logged-in gemini.google.com tab in the user's own Chrome, reached through
-  // the NodeTool extension.
+  // the Wisa extension.
   "gemini_web",
   // A logged-in flow.google.com tab in the user's own Chrome, reached through
-  // the NodeTool extension.
+  // the Wisa extension.
   "google_flow",
   // Test double, dev-gated at registration.
   "fake"
@@ -268,11 +268,11 @@ export const NON_CLOUD_PROVIDER_IDS: readonly string[] = [
  * {@link NON_CLOUD_PROVIDER_IDS}.
  *
  * Same rule, reversed: a provider belongs here when only the commercial cloud
- * can reach it. `nodetool` runs curated delegates on NodeTool's own platform
+ * can reach it. `nodetool` runs curated delegates on Wisa's own platform
  * keys and meters the spend against a credit balance, so it is the platform's
  * wallet, not a key the user pastes into settings. A local install has neither
  * the keys nor an account to bill, and a self-hosted server has no claim on
- * NodeTool's; offering it there is a provider card that can only ever produce
+ * Wisa's; offering it there is a provider card that can only ever produce
  * an error.
  */
 export const CLOUD_ONLY_PROVIDER_IDS: readonly string[] = ["nodetool"];

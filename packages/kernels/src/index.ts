@@ -1,5 +1,5 @@
 /**
- * The NodeTool kernel library: the per-sample and per-pixel loops of batch
+ * The Wisa kernel library: the per-sample and per-pixel loops of batch
  * and streaming nodes, in C++ (`native/kernels`). A node keeps its type,
  * properties and validation in TypeScript and calls these functions for the
  * loop (rule N7 of docs/plans/graph-runner-realtime.md).

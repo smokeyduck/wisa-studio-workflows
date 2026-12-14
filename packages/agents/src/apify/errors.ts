@@ -33,7 +33,7 @@ export type ApifyErrorKind =
   | "run_aborted"
   /** Reading a dataset or key-value record failed. */
   | "dataset_failed"
-  /** Importing an actor-produced file into NodeTool storage failed. */
+  /** Importing an actor-produced file into Wisa storage failed. */
   | "asset_download_failed"
   /** Apify asked us to slow down. */
   | "rate_limited"
@@ -41,7 +41,7 @@ export type ApifyErrorKind =
   | "budget_exceeded"
   /** Transport-level failure before any Apify response. */
   | "network"
-  /** The surrounding NodeTool run was cancelled. */
+  /** The surrounding Wisa run was cancelled. */
   | "cancelled";
 
 /**

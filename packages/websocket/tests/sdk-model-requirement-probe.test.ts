@@ -16,7 +16,7 @@ function modelRequirement(
   };
 }
 
-describe("NodeTool SDK v1 model requirement probe", () => {
+describe("Wisa SDK v1 model requirement probe", () => {
   it("checks only the recorded provider and model type", async () => {
     const listModelIds = vi.fn(async () => ["model-1", "model-2"]);
     const probe = createNodeToolSdkV1ModelProbe({

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/gpu",
   "version": "0.8.21",
-  "description": "Canonical blend-mode catalog and shared WGSL blend functions for NodeTool compositors (sketch, timeline, Compositor node)",
+  "description": "Canonical blend-mode catalog and shared WGSL blend functions for Wisa compositors (sketch, timeline, Compositor node)",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

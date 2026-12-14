@@ -127,7 +127,7 @@ export function workspaceFromRow(row: WorkspaceRow): Workspace | null {
 }
 
 /**
- * The workspace NodeTool writes its own files through: the folder's reserved
+ * The workspace Wisa writes its own files through: the folder's reserved
  * `.nodetool/` directory, as a workspace rooted there.
  *
  * A run's {@link Workspace} refuses every path in that directory, which is

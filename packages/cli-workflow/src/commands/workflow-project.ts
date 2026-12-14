@@ -88,7 +88,7 @@ function workflowSource(name: string, identifier: string, file: string): string 
  *
  *   npx tsc --noEmit               type-check the graph
  *   npx nodetool run ${file}${" ".repeat(Math.max(1, 14 - file.length))}run it locally
- *   npm run push                   save it as a workflow in NodeTool
+ *   npm run push                   save it as a workflow in Wisa
  *
  * Inputs are typed parameters (t.*), outputs are the keys of the returned
  * object. Node factories come from the generated namespaces (text, image,
@@ -111,8 +111,8 @@ export const ${identifier} = workflow(
 function agentsGuide(name: string, file: string): string {
   return `# ${name}
 
-A NodeTool workflow written as TypeScript with \`@nodetool-ai/dsl\`. The
-graph in \`${file}\` is the same graph the NodeTool editor opens.
+A Wisa workflow written as TypeScript with \`@nodetool-ai/dsl\`. The
+graph in \`${file}\` is the same graph the Wisa editor opens.
 
 ## Loop
 
@@ -123,7 +123,7 @@ graph in \`${file}\` is the same graph the NodeTool editor opens.
    nodes: unknown node types, missing models, dangling edges.
 4. \`npx nodetool run ${file}\` — runs it locally and prints the outputs.
    \`--json\` prints them as JSON.
-5. \`npm run push\` (\`nodetool dsl push ${file}\`) — saves it to the NodeTool
+5. \`npm run push\` (\`nodetool dsl push ${file}\`) — saves it to the Wisa
    library under the name in \`package.json\` (\`nodetool.workflows\`).
    Pushing again updates the workflow with the same name.
 
@@ -139,7 +139,7 @@ The \`nodetool\` commands need the workflow feature:
   (\`node.outputs.slot\`) or a literal to any input.
 - Inputs are symbolic. Do not use JavaScript \`if\`, \`for\` or string
   interpolation on them. Use \`choose\`, \`map\` and the \`template\` tag.
-- Find node types with \`npx nodetool node list\` or the NodeTool MCP
+- Find node types with \`npx nodetool node list\` or the Wisa MCP
   \`search_nodes\` tool. A factory is the node type's last segment in
   camelCase, under the namespace's last segment.
 

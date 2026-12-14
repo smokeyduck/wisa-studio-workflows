@@ -1,5 +1,5 @@
 /**
- * Docker image builder for NodeTool.
+ * Docker image builder for Wisa.
  *
  * Generates Dockerfiles from an ImageBuildSpec and runs `docker build`.
  * Layer ordering is designed for optimal Docker cache utilization:

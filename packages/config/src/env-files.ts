@@ -1,5 +1,5 @@
 /**
- * The env files every NodeTool command-line entry point loads before it
+ * The env files every Wisa command-line entry point loads before it
  * runs: the `nodetool` CLI and standalone command executables such as
  * `nodetool-mcp`.
  */

@@ -3,7 +3,7 @@
  * `project-folders`): the life of one asset in a temporary project folder,
  * end to end, with no browser and no network.
  *
- * Create it through the server write path, rename it outside NodeTool, copy
+ * Create it through the server write path, rename it outside Wisa, copy
  * and hard-link it, delete it and bring it back. Every step asserts what a
  * user sees: the asset keeps its ID, a copy never takes over a row, and a lost
  * file marks the row offline instead of removing it (PRD T4, US5 to US7, D9).

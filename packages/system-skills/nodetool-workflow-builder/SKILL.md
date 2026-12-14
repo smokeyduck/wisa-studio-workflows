@@ -1,17 +1,17 @@
 ---
 name: nodetool-workflow-builder
-description: "Create or edit NodeTool workflow graphs, connections, and properties using UI, headless tools, or requested workflow files."
+description: "Create or edit Wisa workflow graphs, connections, and properties using UI, headless tools, or requested workflow files."
 featured: true
 ---
 
-# Build NodeTool workflows
+# Build Wisa workflows
 
 Create or edit a workflow that produces the requested outputs from the specified
 inputs. Preserve existing nodes and connections outside the requested change.
 
 ## A graph is one surface among several
 
-NodeTool holds several document kinds, and most of them are not graphs. Build a
+Wisa holds several document kinds, and most of them are not graphs. Build a
 graph when the user asked for one, when the job has to re-run on new inputs, or
 when the result must be callable over the API. Otherwise route the request.
 
@@ -322,7 +322,7 @@ nodetool workflows get <id>
 nodetool jobs list
 nodetool serve --port 7777
 
-# From a NodeTool checkout
+# From a Wisa checkout
 npm run workflow -- ./workflow.json --input text='hello' --show-messages
 ```
 

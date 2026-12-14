@@ -1,5 +1,5 @@
 /**
- * Custom OpenTelemetry span exporters for NodeTool.
+ * Custom OpenTelemetry span exporters for Wisa.
  *
  * - {@link JsonlFileSpanExporter}  — appends one JSON line per span to a file
  * - {@link StdoutSpanExporter}     — writes spans to stdout in `json` (JSONL)

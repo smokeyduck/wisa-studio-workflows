@@ -57,7 +57,7 @@ export function wrapChatSocket(socket: ChatSocket): BridgeChatSocket {
 }
 
 export interface BridgeClientFactoryOptions {
-  /** NodeTool server base URL. */
+  /** Wisa server base URL. */
   readonly apiUrl: string;
   readonly fetch?: typeof fetch;
 }

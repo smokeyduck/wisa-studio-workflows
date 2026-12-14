@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-diff`. Import it at the top of the body.
 
 The `diff` library schedules with `setTimeout`, and the guest has no timers, so
 it cannot be compiled in. This pack is a **host module**: the import resolves to
-a generated facade over NodeTool's own implementation.
+a generated facade over Wisa's own implementation.
 
 ## unified — a unified diff of two texts
 

@@ -276,7 +276,7 @@ export type BrowserCaptureMediaOutput = z.infer<
 >;
 
 /**
- * Inject an existing NodeTool asset into a page `<input type="file">`.
+ * Inject an existing Wisa asset into a page `<input type="file">`.
  *
  * The agent addresses the file input the same way every other element action
  * does (index from the most recent browser_view, or viewport coordinates) and

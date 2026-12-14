@@ -1,12 +1,12 @@
 # Sunrush Kart
 
-A single-player, three-lap coastal kart race built with the native NodeTool
+A single-player, three-lap coastal kart race built with the native Wisa
 3D engine. Five rivals compete with the player on an elevated harbor circuit.
 The source game, models, music, and sound effects can be rebuilt locally.
 
 ## Play
 
-Install Sunrush Kart from NodeTool's Examples page to copy the game, models,
+Install Sunrush Kart from Wisa's Examples page to copy the game, models,
 and audio into your project.
 
 To play a standalone export, run these commands from the repository root, after `npm run build:packages`:
@@ -18,7 +18,7 @@ cp -R packages/game-runtime/samples/sunrush-kart/licenses dist/sunrush-kart/lice
 python -m http.server 8090 --directory dist/sunrush-kart --bind 127.0.0.1
 ```
 
-Open <http://localhost:8090>. The export uses the NodeTool runtime and needs
+Open <http://localhost:8090>. The export uses the Wisa runtime and needs
 no server API or external network resources. Export into an empty directory.
 Keep an earlier build by renaming its directory before exporting again.
 
@@ -78,7 +78,7 @@ OTT insert, dotted-eighth tape delay, and small reverb. The drum track uses
 light OTT, and the mallets use the same delay division with a wider stereo
 image and reverb. All inserts are editable FableSynth devices.
 
-The game builder reads that document and calls NodeTool's timeline MIDI
+The game builder reads that document and calls Wisa's timeline MIDI
 browser renderer through [tools/music.mjs](tools/music.mjs), including the
 AudioWorklet instruments and effects used by the editor. It renders
 three cycles and extracts the middle cycle so instrument and effect tails

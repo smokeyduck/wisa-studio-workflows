@@ -1,6 +1,6 @@
 # @nodetool-ai/websocket
 
-The Fastify HTTP + WebSocket server — the main NodeTool API (default port 7777).
+The Fastify HTTP + WebSocket server — the main Wisa API (default port 7777).
 Hosts the unified websocket runner for workflow and chat operations plus the
 tRPC routers and REST endpoints.
 

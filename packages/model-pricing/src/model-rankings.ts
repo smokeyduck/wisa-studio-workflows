@@ -34,7 +34,7 @@ export interface TaskRank {
 
 /**
  * What the artifact records for one provider route. `tasks` is keyed by
- * NodeTool's own `supportedTasks` vocabulary (`text_to_image`,
+ * Wisa's own `supportedTasks` vocabulary (`text_to_image`,
  * `image_to_video`, `text_to_speech`, …) and stays an open string key: the
  * vocabulary grows in `@nodetool-ai/protocol`, and a task this snapshot
  * predates must read as "unranked", not as a type error.

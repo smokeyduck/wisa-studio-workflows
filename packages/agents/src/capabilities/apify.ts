@@ -5,7 +5,7 @@
  * The point of this module is what it is *not*: it is not a YouTube node, a
  * Maps node, and a screenshot node. Apify publishes thousands of actors, and
  * wrapping them one at a time produces a wrapper backlog that never catches
- * up. So NodeTool exposes the primitive — find an actor, read its input
+ * up. So Wisa exposes the primitive — find an actor, read its input
  * contract, run it, read what it produced — and lets an agent compose the rest.
  *
  * What that buys, and what it costs, both come from the same fact: an actor is
@@ -19,7 +19,7 @@
  *   replaced that.
  * - **The network stays here.** The guest gets normalized values and asset
  *   URLs. Every HTTP call — to Apify, and to any file an actor produced —
- *   happens on the host, through `safeFetch`, past NodeTool's SSRF screen.
+ *   happens on the host, through `safeFetch`, past Wisa's SSRF screen.
  * - **The policy is separate from the gate.** `policy.ts` answers "may this
  *   actor run at all, and can this session afford it"; the ordinary capability
  *   gate answers "may this session act externally". Both apply.
@@ -390,7 +390,7 @@ const runApifyActor: CapabilityExport = {
 
       // Files the actor produced sit in Apify's storage under URLs that
       // expire in days. Import them now, while the run's result is in hand,
-      // so the caller gets a NodeTool `asset_url` instead of a link that is
+      // so the caller gets a Wisa `asset_url` instead of a link that is
       // dead next week — and never has to fetch the bytes itself.
       const recordUrls =
         dataset === undefined ? [] : collectRecordUrls(dataset.items);

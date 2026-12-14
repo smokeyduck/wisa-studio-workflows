@@ -1,5 +1,5 @@
 /**
- * Framework-independent runtime core for NodeTool mini apps.
+ * Framework-independent runtime core for Wisa mini apps.
  *
  * An application is a UI document plus typed bindings to workflow operations
  * and resources. All computation stays in workflow graphs; the only logic this

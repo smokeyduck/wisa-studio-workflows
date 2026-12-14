@@ -56,7 +56,7 @@ export const EXTRA_WORKSPACE_PATHS: Readonly<
 };
 
 /**
- * Mobile is deliberately not a root workspace, so its dependency on NodeTool
+ * Mobile is deliberately not a root workspace, so its dependency on Wisa
  * packages is absent from its package.json — see MOBILE_DEPS in
  * scripts/test-affected.mjs, which this mirrors.
  */

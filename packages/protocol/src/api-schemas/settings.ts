@@ -157,7 +157,7 @@ export type ProviderCreditResponse = z.infer<typeof providerCreditSchema>;
 export const providerCreditsOutput = z.array(
   z.object({
     provider: z.string(),
-    /** Whether NodeTool can read this provider's balance. */
+    /** Whether Wisa can read this provider's balance. */
     supported: z.boolean(),
     /** Null when nothing is known. */
     credit: providerCreditSchema.nullable()

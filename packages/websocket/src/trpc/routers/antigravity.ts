@@ -21,7 +21,7 @@ let installation: Promise<string> | null = null;
 
 function unavailableReason(): string | null {
   if (isCloudProfile() || process.env["NODETOOL_ENV"] === "production") {
-    return "Antigravity installation is available only in a local NodeTool instance.";
+    return "Antigravity installation is available only in a local Wisa instance.";
   }
   try {
     getAntigravityPlatform();

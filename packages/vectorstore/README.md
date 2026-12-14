@@ -1,6 +1,6 @@
 # @nodetool-ai/vectorstore
 
-SQLite-vec vector store for [NodeTool](https://nodetool.ai) — embeddings, collections, and semantic search for RAG.
+SQLite-vec vector store for [Wisa](https://nodetool.ai) — embeddings, collections, and semantic search for RAG.
 
 A backend-agnostic vector provider abstraction with a local SQLite-vec implementation (plus Pinecone and Supabase providers), document chunking, and embedding functions for OpenAI, Ollama, Gemini, Mistral, Cohere, Voyage, and Jina.
 
@@ -58,5 +58,5 @@ The default provider is chosen from the environment (`createVectorProviderFromEn
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

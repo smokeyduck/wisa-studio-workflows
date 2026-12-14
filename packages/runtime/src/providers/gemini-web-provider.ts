@@ -1,6 +1,6 @@
 /**
  * Gemini through the user's own logged-in gemini.google.com tab, driven by
- * the NodeTool Chrome extension: chat, image generation and video generation.
+ * the Wisa Chrome extension: chat, image generation and video generation.
  * No API key: requests run on the user's Google account and its Gemini plan.
  *
  * A turn is submitted through the page's own composer, so the site computes

@@ -1,6 +1,6 @@
 /**
  * MCP OAuth 2.1 authorization server + resource-server discovery routes
- * (`docs/mcp-oauth-design.md`). NodeTool is both the AS and the RS for
+ * (`docs/mcp-oauth-design.md`). Wisa is both the AS and the RS for
  * `/mcp` — this plugin registers the seven endpoints that make that work:
  *
  *   GET  /.well-known/oauth-protected-resource/mcp   (RFC 9728)
@@ -414,7 +414,7 @@ export const oauthAsRoutes: FastifyPluginAsync = async (app) => {
         "invalid_scope",
         isNativeClient
           ? "the nodetool-native client requests scope native"
-          : "scope native is reserved for the NodeTool desktop apps"
+          : "scope native is reserved for the Wisa desktop apps"
       );
     }
 

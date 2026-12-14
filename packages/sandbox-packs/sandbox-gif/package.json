@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-gif",
   "version": "0.8.21",
-  "description": "Encode an animated GIF from RGBA frames inside the NodeTool sandbox, from gifenc",
+  "description": "Encode an animated GIF from RGBA frames inside the Wisa sandbox, from gifenc",
   "license": "MIT",
   "dependencies": {
     "gifenc": "^1.0.3"

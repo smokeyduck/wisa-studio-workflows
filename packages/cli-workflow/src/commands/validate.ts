@@ -144,7 +144,7 @@ const CODE_LEGEND: Readonly<Record<string, string>> = {
   missing_secret:
     "a node declares a credential this install cannot resolve — the run may fail when the node executes",
   slot_type_alias:
-    "a dynamic slot is typed with a JSON-Schema/TypeScript name instead of NodeTool's, so the handle will not connect",
+    "a dynamic slot is typed with a JSON-Schema/TypeScript name instead of Wisa's, so the handle will not connect",
   code_syntax: "a Code node's body is not valid JavaScript",
   code_module:
     "a Code node's body uses `export`, a dynamic import, or an import the sandbox loader cannot serve",

@@ -1,17 +1,17 @@
 /**
- * Comfy workflows: NodeTool graphs whose nodes are ComfyUI node classes.
+ * Comfy workflows: Wisa graphs whose nodes are ComfyUI node classes.
  *
- * A workflow with `run_mode: "comfy"` is edited in the NodeTool graph editor
- * but never runs node by node in the NodeTool kernel. The whole graph is
+ * A workflow with `run_mode: "comfy"` is edited in the Wisa graph editor
+ * but never runs node by node in the Wisa kernel. The whole graph is
  * compiled to ComfyUI's API ("prompt") format and submitted as one job to
  * Comfy Cloud through the Comfy API v2. This module holds the pure parts of
  * that path, shared by the server and the web client:
  *
  * - {@link comfyObjectInfoToMetadata} turns ComfyUI's `/api/object_info`
- *   catalog into NodeTool node metadata, one `comfy.<ClassName>` type per
+ *   catalog into Wisa node metadata, one `comfy.<ClassName>` type per
  *   ComfyUI node class, so the editor can place and wire them.
- * - {@link buildComfyPrompt} compiles a NodeTool graph of `comfy.*` nodes to
- *   an API-format prompt. Prompt keys are the NodeTool node ids, so progress
+ * - {@link buildComfyPrompt} compiles a Wisa graph of `comfy.*` nodes to
+ *   an API-format prompt. Prompt keys are the Wisa node ids, so progress
  *   Comfy reports for a prompt node maps straight back to the editor node.
  * - {@link comfyPromptToGraph} imports an API-format prompt as a graph.
  * - {@link collapseComfyGraph} replaces a Comfy graph with the single runner
@@ -24,7 +24,7 @@ import { isNumber, isString } from "./predicates.js";
 /** The run mode that marks a workflow as a Comfy workflow. */
 export const COMFY_RUN_MODE = "comfy";
 
-/** Node type prefix of ComfyUI node classes in a NodeTool graph. */
+/** Node type prefix of ComfyUI node classes in a Wisa graph. */
 export const COMFY_NODE_PREFIX = "comfy.";
 
 /** Edge type prefix of ComfyUI's typed sockets (MODEL, LATENT, IMAGE, ...). */
@@ -315,7 +315,7 @@ function orderedInputs(
   return names.filter((n) => n in group).map((n) => [n, group[n]]);
 }
 
-/** NodeTool metadata for one ComfyUI node class. */
+/** Wisa metadata for one ComfyUI node class. */
 /**
  * `requiredSettings` names the settings a run on the selected target needs:
  * `COMFY_API_KEY` for Comfy Cloud, none for the user's own server or worker.
@@ -402,7 +402,7 @@ export function comfyEntryToMetadata(
   return metadata;
 }
 
-/** NodeTool metadata for every class in a ComfyUI `/api/object_info` map. */
+/** Wisa metadata for every class in a ComfyUI `/api/object_info` map. */
 export function comfyObjectInfoToMetadata(
   info: ComfyObjectInfo,
   options: ComfyMetadataOptions = {}
@@ -477,7 +477,7 @@ function isLink(value: unknown): value is [string | number, number] {
 }
 
 /**
- * Import an API-format prompt as a NodeTool graph of `comfy.*` nodes, laid out
+ * Import an API-format prompt as a Wisa graph of `comfy.*` nodes, laid out
  * left to right by dependency depth.
  */
 export function comfyPromptToGraph(

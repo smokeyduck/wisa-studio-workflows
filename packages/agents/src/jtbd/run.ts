@@ -100,7 +100,7 @@ function safeTest(test: () => boolean): boolean {
 }
 
 /** The prompt under test when a job names none. */
-export const DEFAULT_JOB_SYSTEM_PROMPT = `You are an agent operating NodeTool through its tools.
+export const DEFAULT_JOB_SYSTEM_PROMPT = `You are an agent operating Wisa through its tools.
 
 Get the user's job done end to end. Discover what a tool does before guessing at
 its arguments, read each result before the next call, and stop calling tools once

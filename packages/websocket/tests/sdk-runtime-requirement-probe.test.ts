@@ -13,7 +13,7 @@ function runtime(id: string): SdkV1Requirement {
   };
 }
 
-describe("NodeTool SDK v1 runtime requirement probe", () => {
+describe("Wisa SDK v1 runtime requirement probe", () => {
   it("reports the server's own runtimes as available", async () => {
     const probe = createNodeToolSdkV1RuntimeProbe({
       getPythonBridgeReady: () => false,

@@ -587,7 +587,7 @@ function checkClip(
   return issues;
 }
 
-/** The families NodeTool ships, for the `font_not_portable` message. */
+/** The families Wisa ships, for the `font_not_portable` message. */
 const BUNDLED_FONT_GRAMMAR = BUNDLED_FONT_FAMILIES.join(", ");
 
 /**
@@ -614,7 +614,7 @@ function fontPortabilityIssues(clip: TimelineClip): TimelineDebugIssue[] {
     issues.push({
       severity: "warning",
       code: "font_not_portable",
-      message: `Clip "${clipLabel(clip)}" is set in "${family}", which NodeTool does not ship — every host resolves it against its own installed fonts, so the editor preview and the render can differ. Bundled families: ${BUNDLED_FONT_GRAMMAR}.`,
+      message: `Clip "${clipLabel(clip)}" is set in "${family}", which Wisa does not ship — every host resolves it against its own installed fonts, so the editor preview and the render can differ. Bundled families: ${BUNDLED_FONT_GRAMMAR}.`,
       path,
       ...at
     });

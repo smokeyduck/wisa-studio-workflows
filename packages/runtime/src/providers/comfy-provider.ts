@@ -3,10 +3,10 @@
  *
  * Owns all Node.js / pure-JS ComfyUI execution transports — native ComfyUI
  * HTTP/WebSocket (`/prompt` + `/ws`), Comfy API v2 (`@comfyorg/sdk`),
- * Comfy Cloud (`comfyCloudFetch`), and NodeTool ComfyUI workers
+ * Comfy Cloud (`comfyCloudFetch`), and Wisa ComfyUI workers
  * (`WebsocketPythonBridge` + worker v2 API) — behind plain-JSON + `Uint8Array`
  * methods so guest-sandboxed `lib.comfy.*` nodes can run identically in both
- * the full NodeTool server and the native QuickJS graph runner via the
+ * the full Wisa server and the native QuickJS graph runner via the
  * sidecar provider bridge.
  */
 
@@ -1536,7 +1536,7 @@ export class ComfyProvider extends BaseProvider {
   }
 
   /**
-   * Run a ComfyUI API-format workflow on a NodeTool ComfyUI worker, using
+   * Run a ComfyUI API-format workflow on a Wisa ComfyUI worker, using
    * API v2 when the worker advertises `comfy.api_v2` or the WebSocket bridge
    * `comfy.execute` call otherwise.
    */

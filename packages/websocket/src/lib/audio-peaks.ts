@@ -8,7 +8,7 @@
  * (managed or external) in place, and only a small per-block maximum array is
  * held while it runs.
  *
- * Results are cached on disk under the NodeTool cache directory, keyed by the
+ * Results are cached on disk under the Wisa cache directory, keyed by the
  * asset id, the file's size and mtime (or the row's `updated_at` and size when
  * the backend keeps no local file), and the peak count. A file changed in
  * place gets a new key, so a stale waveform is never served.

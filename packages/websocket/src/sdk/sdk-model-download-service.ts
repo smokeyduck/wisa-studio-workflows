@@ -120,7 +120,7 @@ function matchesSnapshot(
 }
 
 /**
- * Additive SDK lifecycle adapter over NodeTool's existing local model
+ * Additive SDK lifecycle adapter over Wisa's existing local model
  * downloaders. It retains only operation metadata needed for reconnectable
  * snapshots; bytes, cache layout, credentials, and cancellation remain owned
  * by the existing Hugging Face and Transformers.js implementations.

@@ -113,7 +113,7 @@ export type WorkflowDslExporter = (
 ) => string;
 
 /**
- * What a delete did to the project's folder. A folder NodeTool created is
+ * What a delete did to the project's folder. A folder Wisa created is
  * `trashed`, `moved_aside` to `<projects dir>/.trash` when the OS trash is out
  * of reach, or `removed` from object storage. A folder the user brought is
  * `kept` with every file except `.nodetool/`. `path` is where the folder is

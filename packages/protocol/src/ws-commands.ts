@@ -577,7 +577,7 @@ export const aceStepDownloadModelsDataSchema = z
 
 /**
  * Why the binary cannot be installed on this host. `unsupported-platform`:
- * NodeTool builds ace-server for Apple silicon only. `digest-unset`: no build
+ * Wisa builds ace-server for Apple silicon only. `digest-unset`: no build
  * has published the archive digest yet, so the installer refuses.
  * `no-install-dir`: the host has no install directory (a hosted server).
  */

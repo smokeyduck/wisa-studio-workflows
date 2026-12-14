@@ -513,7 +513,7 @@ describe.each(["local", "cloud"] as const)(
       const b = await projectWithFolder(USER, "Film B");
       const caller = createCaller(makeCtx());
       const fox = await createFox(caller, a.project.id, "first");
-      // Edited outside NodeTool, and nothing reconciles it before the move.
+      // Edited outside Wisa, and nothing reconciles it before the move.
       await editOnDisk(a.folder, "first", "edited before the move");
 
       await caller.projects.assignDocument({

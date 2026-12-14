@@ -722,7 +722,7 @@ describe("model execution on SQLite and PostgreSQL", () => {
       const grant = await McpOauthGrant.create({
         user_id: OWNER,
         client_id: "nodetool-native",
-        client_name: "NodeTool desktop apps",
+        client_name: "Wisa desktop apps",
         scope: "native",
         resource: "https://nodetool.example",
         kind: "native",
@@ -760,7 +760,7 @@ describe("model execution on SQLite and PostgreSQL", () => {
       const grant = await McpOauthGrant.create({
         user_id: OWNER,
         client_id: "nodetool-native",
-        client_name: "NodeTool desktop apps",
+        client_name: "Wisa desktop apps",
         scope: "native",
         resource: "https://nodetool.example",
         kind: "native",

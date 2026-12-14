@@ -324,7 +324,7 @@ export class KlingProvider extends BaseProvider {
       throw new Error(`Kling ${spec.id} does not support reference-to-video. Use Kling 4.0, 4.0 Flash, 3.0 Omni or O1`);
     }
     if (inputs.videos.some((video) => video.length > 0) || (inputs.audios ?? []).some((audio) => audio.length > 0)) {
-      throw new Error("Kling reads reference videos and audio from a public URL only, so NodeTool sends reference images only");
+      throw new Error("Kling reads reference videos and audio from a public URL only, so Wisa sends reference images only");
     }
     const images = inputs.images.filter((image) => image.length > 0);
     if (images.length === 0) throw new Error("Kling reference-to-video requires at least one reference image");

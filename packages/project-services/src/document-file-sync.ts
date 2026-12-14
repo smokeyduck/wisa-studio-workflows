@@ -11,12 +11,12 @@
  * adapter and nothing here. A sketch file is a zip, read and written through
  * the adapter's {@link DocumentFileCodec}.
  *
- * NodeTool to file: the model calls {@link documentFileSync} after it saved
+ * Wisa to file: the model calls {@link documentFileSync} after it saved
  * or deleted a row. A save writes the file and records its path and the hash
  * of its content on the row. A rename renames the file, a delete deletes it,
  * and a name another file has gets a numeric suffix.
  *
- * File to NodeTool: {@link reconcileDocumentFiles} compares the files with the
+ * File to Wisa: {@link reconcileDocumentFiles} compares the files with the
  * rows and applies this table. It runs with the asset reconcile, on the same
  * triggers.
  *
@@ -30,9 +30,9 @@
  * | New file with an unknown ID | Create the document in this project. |
  * | New file whose ID belongs to another file | Assign a new ID and rewrite the file. |
  *
- * `file_hash` is the hash of the file as NodeTool last wrote or imported it.
+ * `file_hash` is the hash of the file as Wisa last wrote or imported it.
  * A file with that hash was not touched since, so it can be replaced. A file
- * with any other hash holds an edit NodeTool has not seen, and nothing here
+ * with any other hash holds an edit Wisa has not seen, and nothing here
  * replaces it without keeping it: a save keeps the file's content as a
  * version before it writes, and leaves a file that fails validation alone.
  *
@@ -46,7 +46,7 @@
  * change and leave one version.
  *
  * A file is hashed in full on every scan. Document files are small, and the
- * hash is the only thing that tells an outside edit from NodeTool's own
+ * hash is the only thing that tells an outside edit from Wisa's own
  * write.
  *
  * A project folder can hold the folder of another project (`NestedFolders`).
@@ -131,7 +131,7 @@ export interface DocumentFileOwner {
 /**
  * Why a version is kept. `before-import`: the row as it was before a file
  * edit was imported. `replaced-file`: the content of a file edit that a save
- * in NodeTool is about to replace.
+ * in Wisa is about to replace.
  */
 export type DocumentSnapshotReason = "before-import" | "replaced-file";
 
@@ -147,7 +147,7 @@ export type DocumentFileContent<Fields> =
 export interface DocumentFileAdapter<Row extends DocumentRow, Fields> {
   /** The kind, as logs name it: `workflow`. */
   kind: string;
-  /** The directory NodeTool writes new files in: `Workflows`. */
+  /** The directory Wisa writes new files in: `Workflows`. */
   directory: string;
   /** The end of every file name of this kind: `.workflow.json`. */
   suffix: string;
@@ -601,7 +601,7 @@ async function recordFileState<Row extends DocumentRow, Fields>(
   }
 }
 
-// ── NodeTool to file ────────────────────────────────────────────────────────
+// ── Wisa to file ────────────────────────────────────────────────────────
 
 /**
  * Set while a reconcile stores what it read from a file. The model's save
@@ -622,7 +622,7 @@ export function withoutDocumentFileWrites<T>(task: () => Promise<T>): Promise<T>
 
 /**
  * Writes the file of `row` in the folder of `projectId` as a save would,
- * keeping an edit NodeTool has not seen as a version first. Call it under the
+ * keeping an edit Wisa has not seen as a version first. Call it under the
  * folder lock. `editReplaced` tells whether the file held such an edit, which
  * is now a version and no longer the file.
  */
@@ -653,7 +653,7 @@ export async function writeDocumentFileUnderLock<Row extends DocumentRow, Fields
  * untouched, so saving without a change leaves it byte-identical.
  *
  * The file on disk is compared with `file_hash` first. A file with another
- * hash holds an edit NodeTool has not seen. When it is valid, its content is
+ * hash holds an edit Wisa has not seen. When it is valid, its content is
  * kept as a version and the file is then written. When it is not, the file
  * is left as it is, its error is recorded, and `"kept"` is returned: the row
  * is saved and the user's file is not lost.
@@ -685,7 +685,7 @@ async function writeDocumentFile<Row extends DocumentRow, Fields>(
       path = null;
       current = null;
     } else if (current !== text && hash !== row.file_hash) {
-      // The file was edited since NodeTool last wrote or imported it.
+      // The file was edited since Wisa last wrote or imported it.
       const refusal = await keepUnseenEdit(adapter, row, parsed, text);
       if (refusal !== null) {
         await recordFileState(adapter, row, projectId, { file_error: refusal });
@@ -801,7 +801,7 @@ async function holdsDocument(
 }
 
 /**
- * The edit NodeTool has not seen in the file `row` has at `path`, when the
+ * The edit Wisa has not seen in the file `row` has at `path`, when the
  * file is `row`'s own and was changed since it had the hash `fileHash`. Null
  * when there is no file, the file is another document's, or it is untouched.
  */
@@ -823,7 +823,7 @@ async function unseenEditAt<Row extends DocumentRow, Fields>(
 
 /**
  * Why `row` cannot leave the project whose folder is `workspace`: its file
- * there holds an edit NodeTool has not seen and the edit is not valid. A move
+ * there holds an edit Wisa has not seen and the edit is not valid. A move
  * deletes the file, and an edit that cannot be read can be kept in no
  * version. Null when the row may leave. Nothing is written but `file_error`.
  */
@@ -858,7 +858,7 @@ async function refusalToLeave<Row extends DocumentRow, Fields>(
 
 /**
  * Delete the file `row` had at `path` in the project it left, where the row
- * recorded the hash `fileHash` for it. An edit NodeTool has not seen is kept
+ * recorded the hash `fileHash` for it. An edit Wisa has not seen is kept
  * as a version first. A file whose edit is not valid is left in place: no
  * version can keep it, and deleting it would lose it.
  */
@@ -1036,7 +1036,7 @@ export function documentFileSync<Row extends DocumentRow, Fields>(
           // The document changed project. The row forgets the path before
           // the file in the folder it left is deleted. A file left behind
           // would be found there as a new document. An edit to that file
-          // NodeTool has not seen is kept as a version.
+          // Wisa has not seen is kept as a version.
           const left = await forgetLeftFile(row, previous);
           await removeLeftBehind(row, previous, left);
         }
@@ -1128,11 +1128,11 @@ export class DocumentFileRestoreError extends Error {
 /**
  * Write the file of `row` again from the row, and return the file state it
  * records. This is Restore on a document whose file is missing. The file has
- * the text NodeTool writes for the row, so a document that did not change
+ * the text Wisa writes for the row, so a document that did not change
  * since its file was last written gets a byte-identical file back.
  *
  * The rules of a save hold: a file that is now at the path and holds an edit
- * NodeTool has not seen is kept as a version before it is replaced, and an
+ * Wisa has not seen is kept as a version before it is replaced, and an
  * invalid one is not replaced at all. Throws
  * {@link DocumentFileRestoreError} then, and when the document has no folder
  * to write to. Throws `ProjectFolderUnavailableError` when its folder cannot
@@ -1165,7 +1165,7 @@ export async function restoreDocumentFile<Row extends DocumentRow, Fields>(
   };
 }
 
-// ── File to NodeTool ────────────────────────────────────────────────────────
+// ── File to Wisa ────────────────────────────────────────────────────────
 
 /** Per project: when each waiting copy (`path`, NUL, hash) was first seen. */
 const waitingCopies = new Map<string, Map<string, number>>();
@@ -1179,7 +1179,7 @@ export interface DocumentReconcileOptions extends ReconcileOptions {
    * What a reconcile of the same folder found a moment ago. The document
    * files are then taken from it and the folder is not listed again. A row
    * whose file is not in it is looked at once more before it counts as
-   * missing, since NodeTool may have written the file since.
+   * missing, since Wisa may have written the file since.
    */
   scanned?: ScannedFolder;
   /**
@@ -1290,7 +1290,7 @@ async function recordInvalid<Row extends DocumentRow, Fields>(
  * Whether `row` holds other content than its untouched file, or a name the
  * file does not carry, so that the file is to be written from the row.
  *
- * A file NodeTool wrote has the row's text, which is compared first. A file
+ * A file Wisa wrote has the row's text, which is compared first. A file
  * that was imported keeps the layout it was written in, so its content is
  * compared in the stored shape. A file name that differs from the row's
  * name only by a collision suffix or by case is the name the row was given.
@@ -1465,7 +1465,7 @@ async function reconcileKind<Row extends DocumentRow, Fields>(
     owned.add(path);
     present.set(row.id, row);
     if (file.hash === row.file_hash) {
-      // The file is as NodeTool last wrote or imported it. The row may hold
+      // The file is as Wisa last wrote or imported it. The row may hold
       // other content since, or another name, and the file is then written.
       if (await rowIsNewer(adapter, row, file)) {
         const outcome = await writeDocumentFile(adapter, workspace, projectId, row);
@@ -1479,7 +1479,7 @@ async function reconcileKind<Row extends DocumentRow, Fields>(
       await recordFileState(adapter, row, projectId, { file_error: null });
       continue;
     }
-    // Any other hash is an edit NodeTool has not seen, also for a row that
+    // Any other hash is an edit Wisa has not seen, also for a row that
     // was never synced with this folder (`file_hash` is null).
     const parsed = parseDocumentFile(adapter, file.text);
     if (!parsed.ok) {

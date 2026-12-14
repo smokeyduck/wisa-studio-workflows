@@ -19,7 +19,7 @@ interface CreateNodeToolSdkV1CapabilitiesProviderOptions {
   assetUriSchemes: Resolvable<readonly string[]>;
   /**
    * Every advertised limit must already be enforced by the current transport
-   * or lifecycle service. The upload limit may be omitted because NodeTool's
+   * or lifecycle service. The upload limit may be omitted because Wisa's
    * storage layer exposes its authoritative configured value.
    */
   limits: Omit<SdkV1CapabilityLimits, "maxUploadBytes"> & {

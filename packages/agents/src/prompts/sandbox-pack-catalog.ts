@@ -1,7 +1,7 @@
 /**
  * The sandbox packs a prompt may advertise.
  *
- * NodeTool ships twenty packs, but a pack becomes importable only once it is
+ * Wisa ships twenty packs, but a pack becomes importable only once it is
  * installed, like any third-party pack. A prompt that lists all twenty on a
  * fresh machine sends the agent after an import that fails with "Sandbox
  * module ... is not installed." So the list comes from the live catalog, and

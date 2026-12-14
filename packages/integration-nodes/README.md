@@ -1,6 +1,6 @@
 # @nodetool-ai/integration-nodes
 
-External-API integration nodes for [NodeTool](https://nodetool.ai).
+External-API integration nodes for [Wisa](https://nodetool.ai).
 
 Connect visual AI workflows to the outside world: email, Discord and Telegram
 triggers, ComfyUI workflows, stable-diffusion.cpp image generation, and a
@@ -57,7 +57,7 @@ from a Code node instead, with no app password.
 
 **ComfyUI** (`lib.comfy.*`) — `RunWorkflow` runs an API-format ComfyUI workflow
 against any reachable ComfyUI server, streaming each output file as its save node
-finishes. `RunWorkflowOnWorker` runs the same workflow on a NodeTool worker that
+finishes. `RunWorkflowOnWorker` runs the same workflow on a Wisa worker that
 fronts a loopback-only ComfyUI, proxied over the worker bridge's `comfy.*`
 messages. `RunWorkflowOnCloud` runs it on Comfy Cloud through the official
 `@comfyorg/sdk` (Comfy API v2, `COMFY_API_KEY`), streaming outputs the same way
@@ -78,7 +78,7 @@ are unavailable. See [Use external servers in a workflow](../../docs/mcp-server.
 Generate images locally with `lib.stable_diffusion_cpp.GenerateImage`. Build
 and start [stable-diffusion.cpp's sd-server](https://github.com/leejet/stable-diffusion.cpp/tree/master/examples/server)
 with your model, then set the node's Server URL to `http://127.0.0.1:1234`
-(or the server's address as seen from NodeTool's backend).
+(or the server's address as seen from Wisa's backend).
 
 For a checkpoint model, a typical launch is:
 
@@ -87,14 +87,14 @@ sd-server -m /path/to/model.safetensors --listen-ip 127.0.0.1 --listen-port 1234
 ```
 
 Models with separate diffusion weights, VAE and text encoders need the matching
-server flags. NodeTool connects to the running server and does not install the
+server flags. Wisa connects to the running server and does not install the
 binary, download weights or switch models.
 
 The node uses the native `/sdcpp/v1/img_gen` async API. Use an `sd-server` build
 that exposes that endpoint. Set Prompt and sampling controls, or connect Input
 Image for image-to-image generation. Mask and Reference Images are optional
 and require a model that supports them. `output` contains the first image,
-and `images` contains the complete batch as NodeTool image refs.
+and `images` contains the complete batch as Wisa image refs.
 
 Advanced Parameters accepts native request fields such as structured `lora`,
 `hires` and `vae_tiling_params`. These override generation controls, including
@@ -130,7 +130,7 @@ run's declared secret scope.
 
 ## Configuration
 
-Set the keys for the services you use in NodeTool's secret store (Settings → API
+Set the keys for the services you use in Wisa's secret store (Settings → API
 Keys) or as environment variables:
 
 - Mail: `GOOGLE_MAIL_USER` and `GOOGLE_APP_PASSWORD`
@@ -144,5 +144,5 @@ tools and sandbox imports at once (`@nodetool-ai/sandbox-nodetool/google`).
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

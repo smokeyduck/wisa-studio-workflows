@@ -180,7 +180,7 @@ function styleReinforce(p: Palette): string {
 
 const CONCEPT_SYSTEM = `You are an icon designer for a workflow gallery.
 
-You receive the raw JSON of a NodeTool workflow. Read its "name", "description",
+You receive the raw JSON of a Wisa workflow. Read its "name", "description",
 "tags", and graph.nodes[].type, then describe ONE app-icon scene that captures
 what the workflow does as a small flow of symbols.
 

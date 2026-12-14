@@ -1,5 +1,5 @@
 /**
- * Migration runner for the NodeTool database migration system.
+ * Migration runner for the Wisa database migration system.
  *
  * Port of Python's `nodetool.migrations.runner`.
  *

@@ -303,7 +303,7 @@ describe("projects.openFolder and projects.relocate", () => {
       path: moved,
       origin: "created",
       is_accessible: true,
-      // The moved folder still carries the record that NodeTool created it.
+      // The moved folder still carries the record that Wisa created it.
       on_delete: "trash"
     });
     expect(
@@ -382,7 +382,7 @@ describe("projects.openFolder and projects.relocate", () => {
 
     await expect(
       caller().projects.openFolder({ path: folder })
-    ).rejects.toThrow(/not a NodeTool project file/);
+    ).rejects.toThrow(/not a Wisa project file/);
     expect(
       await readFile(join(folder, ".nodetool", "project.json"), "utf8")
     ).toBe("{ not json");
@@ -410,7 +410,7 @@ describe("projects.openFolder and projects.relocate", () => {
       path: renamed,
       origin: "created",
       is_accessible: true,
-      // The renamed folder still carries the record that NodeTool created it.
+      // The renamed folder still carries the record that Wisa created it.
       on_delete: "trash"
     });
     const resolved = await resolveProjectWorkspace(created.id, "user-1");

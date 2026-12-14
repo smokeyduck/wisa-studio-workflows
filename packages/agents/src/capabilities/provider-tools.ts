@@ -46,7 +46,7 @@ export interface ProviderToolAnnotations {
 /**
  * The annotations of {@link PROVIDER_MCP_TOOLS}, by name, for every mount
  * that lists them. The model tools only read the configured providers. The
- * text tools send the prompt or the audio to a provider outside NodeTool.
+ * text tools send the prompt or the audio to a provider outside Wisa.
  */
 export const PROVIDER_TOOL_ANNOTATIONS: Readonly<Record<string, ProviderToolAnnotations>> = {
   find_model: { readOnlyHint: true },

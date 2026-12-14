@@ -1026,6 +1026,6 @@
   },
   "$id": "https://nodetool.ai/schemas/sdk/v1/lifecycle.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Draft public NodeTool SDK v1 capabilities, preflight, jobs, events, results, and asset-reference components.",
-  "title": "NodeTool SDK v1 lifecycle profiles"
+  "description": "Draft public Wisa SDK v1 capabilities, preflight, jobs, events, results, and asset-reference components.",
+  "title": "Wisa SDK v1 lifecycle profiles"
 }

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/audio-nodes",
   "version": "0.8.21",
-  "description": "NodeTool audio nodes — audio I/O, DSP, effects",
+  "description": "Wisa audio nodes — audio I/O, DSP, effects",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

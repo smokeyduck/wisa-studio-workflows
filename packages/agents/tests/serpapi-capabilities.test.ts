@@ -3,7 +3,7 @@
  *
  * The claim being tested is the design claim: an agent that has never heard of
  * `google_scholar` can find it, read its contract, and call it correctly,
- * without a line of NodeTool code that knows what Scholar is. So the tests walk
+ * without a line of Wisa code that knows what Scholar is. So the tests walk
  * that path — list, schema, search — over a real playground response, and then
  * check the two things that make the surface safe to hand to a model: the key
  * never crosses into guest code, and a parameter the engine does not have is

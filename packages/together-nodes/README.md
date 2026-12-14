@@ -1,6 +1,6 @@
 # @nodetool-ai/together-nodes
 
-Together AI media nodes for [NodeTool](https://nodetool.ai) — one workflow node
+Together AI media nodes for [Wisa](https://nodetool.ai) — one workflow node
 per Together [serverless model](https://docs.together.ai/docs/serverless/models),
 covering:
 
@@ -25,7 +25,7 @@ npm install @nodetool-ai/together-nodes
 
 ## Configuration
 
-Set `TOGETHER_API_KEY` in NodeTool's secret store (Settings → API Keys) or as an
+Set `TOGETHER_API_KEY` in Wisa's secret store (Settings → API Keys) or as an
 environment variable. Node code never reads the key.
 
 ## Architecture
@@ -41,7 +41,7 @@ poll) and records each call as a generation. Result URLs download through
   fields. **Single source of truth.**
 - `src/together-factory.ts` — turns each manifest entry into a `BaseNode`
   subclass; `process()` resolves asset inputs (SSRF-guarded), dispatches on
-  modality to the base executors, and persists the result via NodeTool storage.
+  modality to the base executors, and persists the result via Wisa storage.
 - `src/together-base.ts` — asset→bytes resolution and the per-modality
   executors, which build each request and call the provider.
 - `src/index.ts` — `registerTogetherNodes(registry)` + exports.
@@ -66,5 +66,5 @@ templates in that script, then re-run `gen:manifest`.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

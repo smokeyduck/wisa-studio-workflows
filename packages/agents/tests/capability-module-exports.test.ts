@@ -103,7 +103,7 @@ describe("mountCapabilityModules — imported export names", () => {
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.error).toContain("is not a NodeTool capability module");
+    expect(result.error).toContain("is not a Wisa capability module");
   });
 });
 

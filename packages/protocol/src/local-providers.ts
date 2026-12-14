@@ -44,7 +44,7 @@ export const LOCAL_PROVIDERS: readonly LocalProviderSpec[] = [
     install: { kind: "runtime", id: "acestep" },
     installLabel: "ACE-Step",
     capabilities: ["text_to_music", "music_cover", "music_inpaint"],
-    // NodeTool builds ace-server for Apple silicon only.
+    // Wisa builds ace-server for Apple silicon only.
     platforms: ["darwin"]
   },
   {

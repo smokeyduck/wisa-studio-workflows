@@ -1,5 +1,5 @@
 /**
- * `nodetool mcp install | uninstall | status | config` — register NodeTool as
+ * `nodetool mcp install | uninstall | status | config` — register Wisa as
  * an MCP server in local agent harnesses. `nodetool mcp serve` stays in
  * nodetool.ts, beside the node registry setup it needs.
  */
@@ -80,15 +80,15 @@ function addLaunchOptions(command: Command): Command {
     )
     .option(
       "--http",
-      `Connect to a running NodeTool server over HTTP (${DEFAULT_HTTP_URL})`
+      `Connect to a running Wisa server over HTTP (${DEFAULT_HTTP_URL})`
     )
     .option("--url <url>", "Connect over HTTP to this MCP URL");
 }
 
 const TIMELINE_HELP =
-  "Register the native timeline app's MCP relay (entry nodetool-timeline) instead of the NodeTool server";
+  "Register the native timeline app's MCP relay (entry nodetool-timeline) instead of the Wisa server";
 const NODE_EDITOR_HELP =
-  "Register the native node editor's MCP relay (entry nodetool-node-editor) instead of the NodeTool server";
+  "Register the native node editor's MCP relay (entry nodetool-node-editor) instead of the Wisa server";
 
 function addNativeRelayOptions(command: Command, verb: string): Command {
   return command
@@ -182,13 +182,13 @@ async function installNativeRelay(
 function printNextSteps(labels: string[], launch: McpLaunch): void {
   console.log("\nNext:");
   console.log(`  1. Restart ${labels.join(", ")} to load the server.`);
-  console.log('  2. Ask the agent: "Use NodeTool to list my workflows."');
+  console.log('  2. Ask the agent: "Use Wisa to list my workflows."');
   console.log(
     "  3. Add provider keys to ~/.nodetool/.env, one per line: OPENAI_API_KEY=sk-…"
   );
   if (launch.transport === "http") {
     console.log(
-      "\nAn HTTP entry works only while NodeTool runs (Studio or nodetool serve)."
+      "\nAn HTTP entry works only while Wisa runs (Studio or nodetool serve)."
     );
   }
   console.log();
@@ -200,7 +200,7 @@ export function registerMcpClientCommands(mcp: Command): void {
       mcp
         .command("install")
         .description(
-          "Register NodeTool with Claude Code, Codex, OpenCode, and Antigravity. " +
+          "Register Wisa with Claude Code, Codex, OpenCode, and Antigravity. " +
             "Without a target flag, installs for every client found on this machine."
         ),
       "Install for"
@@ -261,7 +261,7 @@ export function registerMcpClientCommands(mcp: Command): void {
           console.error(
             `\nThe server did not start: ${error instanceof Error ? error.message : String(error)}\n` +
               (launch.transport === "http"
-                ? "Start NodeTool (Studio or nodetool serve), or install the stdio server without --http."
+                ? "Start Wisa (Studio or nodetool serve), or install the stdio server without --http."
                 : "Fix the error above, or skip this check with --no-verify.")
           );
           process.exitCode = 1;
@@ -290,7 +290,7 @@ export function registerMcpClientCommands(mcp: Command): void {
     addTargetOptions(
       mcp
         .command("uninstall")
-        .description("Remove the NodeTool MCP server from agent harness configs"),
+        .description("Remove the Wisa MCP server from agent harness configs"),
       "Uninstall from"
     ),
     "Removes only that entry."
@@ -329,7 +329,7 @@ export function registerMcpClientCommands(mcp: Command): void {
 
   mcp
     .command("status")
-    .description("Show where NodeTool is registered as an MCP server")
+    .description("Show where Wisa is registered as an MCP server")
     .option("--check", "Start each registered server and list its tools")
     .option("--timeline", "List the nodetool-timeline relay entries instead")
     .option("--node-editor", "List the nodetool-node-editor relay entries instead")

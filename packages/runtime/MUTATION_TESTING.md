@@ -148,7 +148,7 @@ score then reflects test quality over *behavioural* code:
   prices a 0/undefined cache count identically to an absent one, so toggling the
   `> 0` / `&&` guards is behaviour-preserving; the discount/premium themselves
   are pinned by the cache tests.
-- **`GENAI_PROVIDER_MAP` value strings** — the NodeTool→genai-prices provider-id
+- **`GENAI_PROVIDER_MAP` value strings** — the Wisa→genai-prices provider-id
   remapping's only observable effect is which entry of the external (volatile,
   intentionally un-pinned) price catalog is hit; asserting it would couple a unit
   test to those tables.

@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-tokens`. Import it at the top of the body.
 
 One encoding's BPE ranks are several megabytes, well past the 1 MB cap on a
 compiled guest module, so this pack is a **host module**: the import resolves to
-a generated facade over NodeTool's own implementation. The ranks load once per
+a generated facade over Wisa's own implementation. The ranks load once per
 process per encoding.
 
 This is what the removed `nodetool.text.CountTokens` node did.

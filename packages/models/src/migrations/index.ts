@@ -1,5 +1,5 @@
 /**
- * Database migration system for NodeTool.
+ * Database migration system for Wisa.
  *
  * Port of Python's `nodetool.migrations` package.
  * Supports both SQLite and PostgreSQL/Supabase backends.

@@ -1,8 +1,8 @@
 # @nodetool-ai/fal-nodes
 
-FAL AI nodes for [NodeTool](https://nodetool.ai).
+FAL AI nodes for [Wisa](https://nodetool.ai).
 
-Run [fal.ai](https://fal.ai) models inside NodeTool workflows: FLUX and other text-to-image and image-to-image models, text-to-video and image-to-video, text-to-speech, speech-to-text, audio generation, and image-to-3D. The pack generates every node from a bundled manifest, so it tracks the fal.ai endpoint catalog.
+Run [fal.ai](https://fal.ai) models inside Wisa workflows: FLUX and other text-to-image and image-to-image models, text-to-video and image-to-video, text-to-speech, speech-to-text, audio generation, and image-to-3D. The pack generates every node from a bundled manifest, so it tracks the fal.ai endpoint catalog.
 
 ## Install
 
@@ -32,9 +32,9 @@ Remaining categories: `audio_to_audio`, `audio_to_video`, `video_to_audio`, `vid
 
 ## Configuration
 
-Set `FAL_API_KEY` in NodeTool's secret store (Settings → API Keys) or as the `FAL_API_KEY` or `FAL_KEY` environment variable. The nodes call fal.ai through NodeTool's `fal_ai` provider, which holds the key.
+Set `FAL_API_KEY` in Wisa's secret store (Settings → API Keys) or as the `FAL_API_KEY` or `FAL_KEY` environment variable. The nodes call fal.ai through Wisa's `fal_ai` provider, which holds the key.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

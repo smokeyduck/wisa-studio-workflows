@@ -128,7 +128,7 @@ describe("buildProviderCallFailure", () => {
     expect(JSON.stringify(failure?.request)).toContain("a red fox");
   });
 
-  it("marks the NodeTool args when no wire payload was recorded", () => {
+  it("marks the Wisa args when no wire payload was recorded", () => {
     const failure = buildProviderCallFailure({
       ...base,
       error: httpError(500),

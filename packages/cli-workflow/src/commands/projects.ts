@@ -288,7 +288,7 @@ export function registerProjectCommands(program: Command): void {
             console.error(`  failed: ${failure.kind} ${failure.name}: ${failure.reason}`);
           }
           if (status.state === "paused") {
-            console.error("  The migration was paused in NodeTool. Resume it there.");
+            console.error("  The migration was paused in Wisa. Resume it there.");
           } else if (unfinished) {
             console.error(
               "  Some files are not ready to move yet. Run this command again later to finish."
@@ -322,7 +322,7 @@ function printMigrationPlan(
   console.log(`Location: ${plan.location.path}`);
   if (plan.location.error) console.log(`  ${plan.location.error}`);
   if (plan.location.permission_prompt) {
-    console.log("  macOS asks for permission before NodeTool can write here.");
+    console.log("  macOS asks for permission before Wisa can write here.");
   }
   console.log(`Projects that get a folder: ${plan.projects}`);
   console.log(`Files to move: ${plan.assets}`);

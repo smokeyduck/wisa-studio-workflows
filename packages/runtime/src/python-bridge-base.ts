@@ -309,7 +309,7 @@ export abstract class PythonBridgeBase
           pending.reject(
             new Error(
               `The installed nodetool-core speaks bridge protocol v${workerVersion}, ` +
-                `but this Nodetool build requires at least v${MIN_BRIDGE_PROTOCOL_VERSION}. ` +
+                `but this Wisa build requires at least v${MIN_BRIDGE_PROTOCOL_VERSION}. ` +
                 `Please reinstall the Python environment from Settings → Packages ` +
                 `(Reinstall environment) — it will fetch nodetool-core>=${MIN_NODETOOL_CORE_VERSION}.`
             )

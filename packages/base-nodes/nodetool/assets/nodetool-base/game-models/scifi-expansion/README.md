@@ -7,12 +7,12 @@ These original models use the [repository license](../../../../../../../LICENSE.
 
 ![Sci-fi expansion catalog](overview.png)
 
-## Use in NodeTool
+## Use in Wisa
 
 Open **Sci-fi Outpost Expansion** in the workflow examples. Run it to expose
 each GLB as a named output, or connect a model constant to another node.
 For a native game, upload a GLB to the project and follow the
-[starter pack import instructions](../scifi/README.md#use-in-nodetool).
+[starter pack import instructions](../scifi/README.md#use-in-wisa).
 
 All models in this set are static. The rover has no vehicle controller, the
 turret has no targeting or firing behavior, and the airlock has no opening

@@ -1,5 +1,5 @@
 /**
- * Control Node Tool for Agent-based Control Edge System
+ * Control Wisa for Agent-based Control Edge System
  *
  * Port of src/nodetool/agents/tools/control_tool.py
  *

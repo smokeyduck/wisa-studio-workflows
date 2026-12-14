@@ -1230,7 +1230,7 @@ export class KieProvider extends BaseProvider {
     const lyrics = params.lyrics?.trim();
     if (lyrics) input.lyrics = lyrics;
     // The add-* endpoints require a title and negative tags.
-    if (has("title")) input.title = "NodeTool";
+    if (has("title")) input.title = "Wisa";
     if (has("negativeTags")) input.negativeTags = "low quality, distorted";
     for (const f of fields) {
       if (f.required && input[f.name] === undefined) {

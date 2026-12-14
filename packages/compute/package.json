@@ -50,7 +50,7 @@
     "dist",
     "README.md"
   ],
-  "description": "Remote compute orchestration for NodeTool — provisions and reaps GPU workers on RunPod and Vast.ai",
+  "description": "Remote compute orchestration for Wisa — provisions and reaps GPU workers on RunPod and Vast.ai",
   "keywords": [
     "nodetool",
     "ai",

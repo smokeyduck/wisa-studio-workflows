@@ -479,7 +479,7 @@ const MESSAGE_BRANCH_DDL: readonly string[] = [
 
 /**
  * A project's folder is one workspace row, and the row records whether
- * NodeTool made the folder or the user brought it.
+ * Wisa made the folder or the user brought it.
  */
 const PROJECT_FOLDER_DDL: readonly string[] = [
   "ALTER TABLE projects ADD COLUMN workspace_id TEXT",
@@ -3930,7 +3930,7 @@ export const migrations: MigrationDef[] = [
   },
 
   // ── Create external_identities ──────────────────────────────────────
-  // Messaging-platform accounts bound to NodeTool users. `provider` is a
+  // Messaging-platform accounts bound to Wisa users. `provider` is a
   // column, so a second adapter adds a string rather than a table.
   {
     version: "20260818_000000",

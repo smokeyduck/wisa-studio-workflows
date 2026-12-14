@@ -106,7 +106,7 @@ const portParam = z.strictObject({
   type: z
     .string()
     .describe(
-      'NodeTool type name: "str", "int", "float", "bool", "list[str]", …'
+      'Wisa type name: "str", "int", "float", "bool", "list[str]", …'
     )
 });
 

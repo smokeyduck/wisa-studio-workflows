@@ -218,7 +218,7 @@ const KIND_BY_PORT_TYPE: Readonly<Record<string, WorkflowInputKind>> = {
 
 /**
  * The bindable surface of a JS script: its declared ports. A script has no
- * nodes, so each port's name stands in for a node id, the way NodeTool binds
+ * nodes, so each port's name stands in for a node id, the way Wisa binds
  * script operations. A port type no widget edits is offered as text.
  */
 export function extractScriptIO(document: BundleJsScriptDocument | undefined): WorkflowIO {

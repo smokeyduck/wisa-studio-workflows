@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-csv`. Import it at the top of the body.
 
 papaparse imports `node:stream`, so it cannot be compiled into the guest. This
 pack is a **host module**: the import resolves to a generated facade whose two
-exports call NodeTool's own implementation. Both are `async` — a host call is a
+exports call Wisa's own implementation. Both are `async` — a host call is a
 round trip.
 
 ## parse — CSV text to records

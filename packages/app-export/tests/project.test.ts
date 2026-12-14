@@ -68,7 +68,7 @@ describe("buildStandaloneProject", () => {
     expect(parseApplicationBundle(JSON.parse(file("app.bundle.json")))).toEqual(bundle);
   });
 
-  it("pins the NodeTool packages to the exporting version", () => {
+  it("pins the Wisa packages to the exporting version", () => {
     const pkg = JSON.parse(file("package.json")) as {
       name: string;
       dependencies: Record<string, string>;
@@ -179,9 +179,9 @@ describe("exportWarnings", () => {
     expect(warnings).toEqual([
       'Operation "Score" names a script the bundle does not carry.',
       'Operation "Run" names a workflow the bundle does not carry.',
-      "Resource bindings read NodeTool documents, which the exported app has no database for.",
+      "Resource bindings read Wisa documents, which the exported app has no database for.",
       'Widget type "Mystery" is unknown and renders as a note.',
-      "Timeline widgets show a note instead of the NodeTool editor."
+      "Timeline widgets show a note instead of the Wisa editor."
     ]);
   });
 });
@@ -277,7 +277,7 @@ describe("package assets", () => {
   it("warns about sample files it could not copy", () => {
     const project = buildStandaloneProject(bundle);
     expect(project.warnings).toContain(
-      "1 sample file(s) from NodeTool's packages were not found and load as empty: package://nodetool-base/recipe-inputs/coffee.jpg"
+      "1 sample file(s) from Wisa's packages were not found and load as empty: package://nodetool-base/recipe-inputs/coffee.jpg"
     );
   });
 });

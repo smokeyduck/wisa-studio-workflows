@@ -9,7 +9,7 @@ describe("SDK execution target readiness", () => {
 
     await expect(resolve(undefined)).resolves.toEqual({
       id: "nodetool-server",
-      name: "NodeTool server",
+      name: "Wisa server",
       ready: true,
       message: null
     });

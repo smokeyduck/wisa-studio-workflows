@@ -20,7 +20,7 @@ import { TypeMetadata } from "@nodetool-ai/protocol";
 import { isNonEmptyString, isObjectValue, isString } from "./predicates.js";
 
 /**
- * Render a slot declaration's type as a NodeTool type string
+ * Render a slot declaration's type as a Wisa type string
  * (`"image"`, `"list[str]"`, …), or `undefined` when the declaration
  * carries no usable type.
  *
@@ -113,7 +113,7 @@ function inferValueType(value: unknown): TypeMetadata | undefined {
     );
   }
 
-  // Asset/model refs carry their NodeTool type inline (`{ type: "image", … }`).
+  // Asset/model refs carry their Wisa type inline (`{ type: "image", … }`).
   const tag = (value as Record<string, unknown>).type;
   if (isNonEmptyString(tag)) {
     return TypeMetadata.fromString(tag);

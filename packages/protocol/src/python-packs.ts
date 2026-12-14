@@ -66,13 +66,13 @@ export const PYTHON_NODE_PACKS: readonly PythonNodePack[] = [
     name: "Core",
     repo_id: "nodetool-ai/nodetool-core",
     description:
-      "Essential NodeTool core nodes and shared runtime components. Install this package in every NodeTool environment.",
+      "Essential Wisa core nodes and shared runtime components. Install this package in every Wisa environment.",
     namespaces: []
   },
   {
     name: "MLX",
     repo_id: "nodetool-ai/nodetool-mlx",
-    description: "Apple Silicon MLX nodes for NodeTool.",
+    description: "Apple Silicon MLX nodes for Wisa.",
     namespaces: ["nodetool.nodes.mlx"],
     platforms: ["darwin-arm64"],
     // MLX ships macOS 14+ wheels only.

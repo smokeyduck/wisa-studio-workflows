@@ -69,7 +69,7 @@ export interface FontSpecStyle {
  * The family list comes from {@link resolveFontFamily}, so every host — the
  * editor preview, the browser export, the server render and the agent's frame
  * preview — sets the same string on its context and a bundled family resolves
- * to the face NodeTool ships rather than to whatever the machine has.
+ * to the face Wisa ships rather than to whatever the machine has.
  */
 export function textFontSpec(style: FontSpecStyle): string {
   const fontSize = Math.max(1, style.fontSizePx);

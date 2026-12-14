@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/automation-nodes",
   "version": "0.8.21",
-  "description": "NodeTool automation/system nodes — browser control, OS, workspace FS, triggers",
+  "description": "Wisa automation/system nodes — browser control, OS, workspace FS, triggers",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

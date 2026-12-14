@@ -1,5 +1,5 @@
 /**
- * What sandboxed code can reach of NodeTool's own API, and what it cannot.
+ * What sandboxed code can reach of Wisa's own API, and what it cannot.
  *
  * The capability registry (`@nodetool-ai/agents`, `src/capabilities/`) is the
  * whole surface a guest has: the `nodetool.*` imports, the agent toolbelt and
@@ -1539,7 +1539,7 @@ export const SANDBOX_API_COVERAGE: Readonly<
   },
   "bugReports.submit": {
     withheld:
-      "Files a bug report with the NodeTool team in the user's name. A run " +
+      "Files a bug report with the Wisa team in the user's name. A run " +
       "that could send one could put words in the user's mouth and upload " +
       "data they never reviewed."
   },

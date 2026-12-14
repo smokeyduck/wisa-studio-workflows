@@ -216,13 +216,13 @@ describe("ComfyCloudProvider — catalog", () => {
     expect(tasks["krea/krea-2"]).toEqual(["text_to_image", "image_to_image"]);
     // Mask-only image editors stay text-to-image only (IdeogramV3 edits with a mask).
     expect(tasks["ideogram/ideogram-v3"]).toEqual(["text_to_image"]);
-    // A mask or a driving audio NodeTool's call cannot carry: no task at all.
+    // A mask or a driving audio Wisa's call cannot carry: no task at all.
     expect(tasks["bfl/flux-pro-1.0-fill"]).toBeUndefined();
     expect(tasks["kling/videos-avatar-image2video"]).toBeUndefined();
     // Gemini Omni serves both kinds, as GeminiImage2 and GeminiVideoOmniV2 use it.
     const omni = COMFY_ROUTER_CATALOG.filter((e) => e.id === "gemini-interactions/gemini-omni-1.1-flash");
     expect(omni.map((e) => e.kind)).toEqual(["image", "video"]);
-    // 3D output and mask-only editors have no NodeTool task.
+    // 3D output and mask-only editors have no Wisa task.
     expect(tasks["meshy/meshy-6"]).toBeUndefined();
     expect(tasks["bria/image-edit-erase"]).toBeUndefined();
     // Reference-to-video, which ComfyUI's ByteDance2 and MiniMax H3 reference nodes offer.

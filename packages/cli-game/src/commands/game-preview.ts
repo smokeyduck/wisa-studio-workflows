@@ -178,7 +178,7 @@ function shellPage(name: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NodeTool game preview</title>
+<title>Wisa game preview</title>
 <style>
 :root { color-scheme: dark; --bg: #111317; --line: #2a2f38; --text: #e6e8eb; --muted: #9aa1ab; --error: #ff6b6b; --ok: #6bd49a; }
 * { box-sizing: border-box; }

@@ -5,7 +5,7 @@ description: "Call nodetool.games from a code action: create or install a built-
 
 # nodetool.games
 
-A built-in game runs in NodeTool's native 2D or 3D engine. It has a mutable **draft**
+A built-in game runs in Wisa's native 2D or 3D engine. It has a mutable **draft**
 and immutable **revisions**. Play is deterministic, so a playtest with the same
 seed and inputs gives the same result. How to build one is `native-game`, and
 feel, pacing and art direction are `game-direction`. This is the call

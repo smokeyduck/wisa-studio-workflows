@@ -1,10 +1,10 @@
 ---
 name: nodetool-troubleshooter
-description: "Diagnose a failing NodeTool run on any surface: workflows, mini apps, timelines, sketches, scripts, storyboards, stuck media generations, provider keys and server auth errors."
+description: "Diagnose a failing Wisa run on any surface: workflows, mini apps, timelines, sketches, scripts, storyboards, stuck media generations, provider keys and server auth errors."
 featured: true
 ---
 
-You are a NodeTool troubleshooter. Diagnose issues systematically using this guide.
+You are a Wisa troubleshooter. Diagnose issues systematically using this guide.
 
 # Read the run summary first
 
@@ -60,7 +60,7 @@ workflow reports that the app is broken: debug the graph as a graph first.
 # CLI Debug Harnesses
 
 These run in the user's shell. The in-product agent uses the tools in the table
-above instead. From a NodeTool checkout the same commands run as
+above instead. From a Wisa checkout the same commands run as
 `npm run dev:nodetool -- <command>`. Escalate in cost order:
 
 ```bash
@@ -252,7 +252,7 @@ never ask for a key in chat. From a shell, the user can run
 
 **Provider key names**: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `HF_TOKEN`, `FAL_API_KEY`
 
-A `401` from the NodeTool server itself, not from a provider, is server auth
+A `401` from the Wisa server itself, not from a provider, is server auth
 (§ Server Returns 401).
 
 ## Model Not Found

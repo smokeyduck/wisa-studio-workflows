@@ -135,7 +135,7 @@ describe("isSafePublicHttpsUrl", () => {
 
 describe("isBlockedIpLiteral", () => {
   // The shared address table: `packages/agents/src/network-guard.ts` imports
-  // this exact function, so the sandbox fetch bridge and NodeTool's default
+  // this exact function, so the sandbox fetch bridge and Wisa's default
   // egress policy cannot disagree about which addresses are internal.
   it("blocks every internal literal form", () => {
     for (const host of [

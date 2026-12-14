@@ -2,7 +2,7 @@
  * Which managed models credits may be spent on, and what a new user starts
  * with — the two knobs a production operator turns.
  *
- * NodeTool's `nodetool` provider runs curated delegates on platform-owned
+ * Wisa's `nodetool` provider runs curated delegates on platform-owned
  * keys, so every call through it spends the operator's money. The operator
  * therefore decides which of the catalog's entries are open for business:
  * `NODETOOL_CREDIT_MODELS` names them, and anything else is refused before a

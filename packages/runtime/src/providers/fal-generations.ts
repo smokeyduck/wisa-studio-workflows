@@ -14,7 +14,7 @@
  *    requires at least one endpoint id, so it serves a listing filtered by
  *    model and the second half of a single lookup.
  *
- * Both need an admin-scoped key; NodeTool reuses `FAL_API_KEY` and a key
+ * Both need an admin-scoped key; Wisa reuses `FAL_API_KEY` and a key
  * without that scope 401/403s. The caller gets that as a thrown error on a
  * direct read, and as a `note` with null costs when only the cost half fails.
  */

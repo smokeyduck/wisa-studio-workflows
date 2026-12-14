@@ -93,7 +93,7 @@ export type SketchBlendMode =
   | "exclusion"
   | "add";
 
-/** The blend modes NodeTool's compositor ships, in menu order. */
+/** The blend modes Wisa's compositor ships, in menu order. */
 export const SKETCH_BLEND_MODES = [
   "normal",
   "multiply",
@@ -113,7 +113,7 @@ export const SKETCH_BLEND_MODES = [
 const BLEND_MODES = SKETCH_BLEND_MODES;
 
 /**
- * NodeTool's blend-mode names onto Canvas2D `globalCompositeOperation`. All but
+ * Wisa's blend-mode names onto Canvas2D `globalCompositeOperation`. All but
  * two are spelled the same; `"normal"` is Canvas's default `"source-over"` and
  * `"add"` is its additive `"lighter"`.
  */

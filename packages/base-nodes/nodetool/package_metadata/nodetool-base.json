@@ -1,6 +1,6 @@
 {
   "name": "nodetool-base",
-  "description": "Nodetool Base nodes",
+  "description": "Wisa Base nodes",
   "version": "0.6.3-rc.41",
   "authors": [
     "Matthias Georgi <matti.georgi@gmail.com>"
@@ -890,7 +890,7 @@
     {
       "id": "creative-story-ideas",
       "name": "Creative Story Ideas",
-      "description": "A beginner-friendly template demonstrating core NodeTool concepts: inputs, templates, LLM agents, streaming, and outputs. Generate creative story ideas based on your preferences.",
+      "description": "A beginner-friendly template demonstrating core Wisa concepts: inputs, templates, LLM agents, streaming, and outputs. Generate creative story ideas based on your preferences.",
       "tags": [
         "start",
         "beginner",

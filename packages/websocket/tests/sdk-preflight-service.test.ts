@@ -30,7 +30,7 @@ function request(level: "static" | "availability" | "execution") {
   };
 }
 
-describe("NodeTool SDK v1 preflight service", () => {
+describe("Wisa SDK v1 preflight service", () => {
   it("does not construct availability dependencies for static preflight", async () => {
     const createRequirementResolver = vi.fn();
     const service = createNodeToolSdkV1PreflightService({

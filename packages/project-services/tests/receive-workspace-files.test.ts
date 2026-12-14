@@ -116,7 +116,7 @@ function workspaceSuite(name: string, init: () => Promise<void>): void {
     it("lists the owner's workspace files only, and serves their bytes (RW1, RW2)", async () => {
       const notes = new TextEncoder().encode("notes of the owner");
       await folder.write("notes/plan.txt", notes);
-      // An asset's file, a document's file, any workflow file and NodeTool's own files are not workspace files.
+      // An asset's file, a document's file, any workflow file and Wisa's own files are not workspace files.
       await folder.write("media/still.png", new Uint8Array(randomBytes(16)));
       await Asset.create<Asset>({
         user_id: OWNER,

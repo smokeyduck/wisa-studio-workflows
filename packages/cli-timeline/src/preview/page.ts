@@ -10,7 +10,7 @@ export function previewPage(): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NodeTool preview</title>
+<title>Wisa preview</title>
 <style>
 :root { color-scheme: dark; --bg: #111317; --panel: #1a1d23; --line: #2a2f38; --text: #e6e8eb; --muted: #9aa1ab; --accent: #6aa6ff; --error: #ff6b6b; --warn: #f3b24e; }
 * { box-sizing: border-box; }
@@ -239,7 +239,7 @@ function storyboardView(source) {
 
 function header(source) {
   document.getElementById("title").textContent = source.name;
-  document.title = source.name + " · NodeTool preview";
+  document.title = source.name + " · Wisa preview";
   document.getElementById("summary").textContent = source.kind === "timeline"
     ? "Timeline · " + source.width + "×" + source.height + " · " + source.fps + " fps · " + fmt(source.durationMs) + " · " + source.totalFrames + " frames · " + source.clips.length + " clips"
     : "Storyboard · " + source.shots.length + " shots · " + source.aspectRatio;

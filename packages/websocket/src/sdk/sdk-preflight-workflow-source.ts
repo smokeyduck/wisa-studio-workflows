@@ -20,7 +20,7 @@ interface CreateNodeToolSdkV1WorkflowSourceOptions {
 }
 
 /**
- * Adapts NodeTool's existing authorized workflow read and graph-derived
+ * Adapts Wisa's existing authorized workflow read and graph-derived
  * interface implementation to the transport-neutral preflight boundary.
  */
 export function createNodeToolSdkV1WorkflowSource(

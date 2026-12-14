@@ -47,7 +47,7 @@ export interface LayerVersion {
 /**
  * Discriminator for the kind of generation source backing a layer.
  *
- *   - "workflow": runs a NodeTool workflow via WorkflowRunner; the binding
+ *   - "workflow": runs a Wisa workflow via WorkflowRunner; the binding
  *     carries workflowId / selectedOutputNodeId / paramOverrides and uses
  *     dependency-hash bookkeeping to detect staleness.
  *   - "text-to-image" / "image-to-image": calls the runner's `generate_media`

@@ -183,7 +183,7 @@ describe("nodetool-mcp install --timeline", () => {
 });
 
 describe("nodetool-mcp install --node-editor", () => {
-  it("searches the NodeTool Node Editor bundle and dev builds", () => {
+  it("searches the Wisa Node Editor bundle and dev builds", () => {
     const list = relayCandidates({
       target: "node-editor",
       explicit: "/x/relay",
@@ -221,7 +221,7 @@ describe("nodetool-mcp install --node-editor", () => {
     const config = JSON.parse(readFileSync(join(home, ".claude.json"), "utf8"));
     expect(config.mcpServers["nodetool-node-editor"]).toMatchObject({
       command: relay,
-      args: ["--app", "node-editor", "--title", "NodeTool Node Editor"]
+      args: ["--app", "node-editor", "--title", "Wisa Node Editor"]
     });
     expect(config.mcpServers["nodetool-timeline"]).toMatchObject({
       command: relay,
@@ -231,7 +231,7 @@ describe("nodetool-mcp install --node-editor", () => {
     expect(probeMcpLaunch).toHaveBeenLastCalledWith({
       transport: "stdio",
       command: relay,
-      args: ["--app", "node-editor", "--title", "NodeTool Node Editor"]
+      args: ["--app", "node-editor", "--title", "Wisa Node Editor"]
     });
     expect(await run(["uninstall", "--node-editor", "--claude"])).toBeUndefined();
     expect(readNativeRelayEntry("node-editor", "claude", home)).toBeNull();

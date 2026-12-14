@@ -207,7 +207,7 @@ function stripNulls(
 // ---------------------------------------------------------------------------
 
 export interface SqliteVecProviderOptions {
-  /** Path to the SQLite database file. Defaults to NodeTool's config path. */
+  /** Path to the SQLite database file. Defaults to Wisa's config path. */
   dbPath?: string;
   /**
    * Re-use an existing store instance instead of creating one. Useful in tests

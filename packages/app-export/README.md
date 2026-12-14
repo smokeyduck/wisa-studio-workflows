@@ -1,14 +1,14 @@
 # @nodetool-ai/app-export
 
-Exports a NodeTool mini app as a standalone JavaScript project. The project
-runs the app without a NodeTool server: `npm install && npm run dev`.
+Exports a Wisa mini app as a standalone JavaScript project. The project
+runs the app without a Wisa server: `npm install && npm run dev`.
 
 The CLI (`nodetool apps export-project`), the server
 (`GET /api/applications/:id/export-project`) and the web command menu
 ("Export App as Standalone Project") all build the project here.
 
 The same widgets also render mini apps inside MCP hosts. `mcp-app/` replaces
-the project's `src/runtime/server.ts` with calls to NodeTool MCP tools, and
+the project's `src/runtime/server.ts` with calls to Wisa MCP tools, and
 `npm run build-mcp-app` bundles it with the template's widgets into one HTML
 page, `src/mcp-app-renderer.generated.ts`. The package exports that page as
 `@nodetool-ai/app-export/mcp-app`, and the MCP server serves it as
@@ -21,7 +21,7 @@ so rebuild it after editing `mcp-app/` or `template/src/`. See
 | Path | Role |
 | --- | --- |
 | `app.bundle.json` | The app's `ApplicationBundle`: the UI document and every workflow graph and JS script it runs |
-| `src/` | A Vite + React UI that renders the document. Bindings, run policies, conditions and the message fold come from `@nodetool-ai/app-runtime`, so the app behaves as it does in NodeTool |
+| `src/` | A Vite + React UI that renders the document. Bindings, run policies, conditions and the message fold come from `@nodetool-ai/app-runtime`, so the app behaves as it does in Wisa |
 | `server/index.mjs` | One Node process: the UI (Vite middleware with `--dev`, `dist/` otherwise) plus `POST /api/run`, `POST /api/upload`, `GET /api/storage/*`, `GET /api/models` and `GET /api/package-assets/*` |
 | `server/runner.mjs` | Runs a bundled graph by its key through `ExecutionSession` from `@nodetool-ai/execution`, and a bundled JS script through `runCodeBody` from `@nodetool-ai/agents`. The browser cannot send code of its own |
 | `server/store.mjs` | The model interfaces a run calls for persistence, kept in files: generated assets, timelines, scripts, storyboards and sketches. No database is needed |
@@ -57,7 +57,7 @@ checked by this server.
 project's README repeats them.
 
 - Resource bindings, `ResourcePicker`, `ResourceGallery` and the storyboard
-  editors need NodeTool documents and render a note.
+  editors need Wisa documents and render a note.
 - `Sketch`, `Timeline` and `Storyboard` widgets render a note instead of the
   editor.
 - Nodes that read the entity library, job history or asset folders, and

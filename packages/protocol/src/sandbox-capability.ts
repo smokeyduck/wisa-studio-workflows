@@ -2,7 +2,7 @@
  * The platform's own guest surface: the facade generator that expresses one
  * capability module as importable guest JavaScript.
  *
- * A **capability module** is one namespace of NodeTool's own API — workflows,
+ * A **capability module** is one namespace of Wisa's own API — workflows,
  * models, media — reached from the guest as
  * `import { list_workflows } from "@nodetool-ai/sandbox-nodetool/workflows"`.
  * The mechanics mirror `sandbox-host.ts` exactly: a generated ESM facade over a

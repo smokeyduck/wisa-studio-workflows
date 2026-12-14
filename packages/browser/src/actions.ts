@@ -548,7 +548,7 @@ export async function browserCaptureMedia(
 }
 
 /**
- * Inject a NodeTool asset (resolved to bytes host-side) into a page file input.
+ * Inject a Wisa asset (resolved to bytes host-side) into a page file input.
  *
  * Tries native `DOM.setFileInputFiles` against a temp file this process writes
  * — reachable by the local host Chrome and the sandbox container's Chrome — and

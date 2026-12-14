@@ -1,6 +1,6 @@
 # @nodetool-ai/blender-nodes
 
-Headless Blender nodes for NodeTool: render glTF scenes to images, image
+Headless Blender nodes for Wisa: render glTF scenes to images, image
 sequences and render passes, and prepare meshes for a game engine.
 
 The nodes shell out to a Blender binary, resolved by `blender-binary.ts` from

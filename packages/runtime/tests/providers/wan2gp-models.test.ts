@@ -14,7 +14,7 @@ import {
 } from "../../src/providers/wan2gp-models.js";
 
 /**
- * A stand-in for Wan2GP's interpreter running NodeTool's helper. It logs each
+ * A stand-in for Wan2GP's interpreter running Wisa's helper. It logs each
  * run and answers `catalog <path>` and `prepare <model>` with the helper's
  * protocol, with Wan2GP's own chatter on stderr and stdout.
  */

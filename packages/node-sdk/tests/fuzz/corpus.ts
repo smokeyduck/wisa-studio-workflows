@@ -385,7 +385,7 @@ export function seedRegistry(): GraphValidationRegistry {
 /**
  * A catalog that answers by specifier name, so a seed body picks the status
  * each import resolves to: `left-pad` is not found, `fsx` has moved, `ready-pack`
- * and `skipped-pack` raise nothing, and the NodeTool packs fail for another reason.
+ * and `skipped-pack` raise nothing, and the Wisa packs fail for another reason.
  */
 export function seedCatalog(): SandboxModuleCatalog {
   const outcome = (specifier: string): SandboxModuleStatus => {

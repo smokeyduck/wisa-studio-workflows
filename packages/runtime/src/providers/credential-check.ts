@@ -416,7 +416,7 @@ async function checkOnce(
   if (!probe) {
     return {
       status: "unverifiable",
-      message: `NodeTool has no quick check for ${secretKey} — the key was taken as given.`
+      message: `Wisa has no quick check for ${secretKey} — the key was taken as given.`
     };
   }
   if (!value) {

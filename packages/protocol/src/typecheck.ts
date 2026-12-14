@@ -1,7 +1,7 @@
 /**
  * Type validation — T-META-3.
  *
- * Validates a runtime value against a NodeTool type string.
+ * Validates a runtime value against a Wisa type string.
  */
 
 import { TypeMetadata } from "./type-metadata.js";

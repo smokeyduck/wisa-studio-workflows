@@ -9,7 +9,7 @@ OpenAPI schemas.
 2. `src/schema-fetcher.ts` fetches schemas from
    `https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=...` and caches
    them in `.codegen-cache/`.
-3. `src/schema-parser.ts` converts provider OpenAPI schemas to NodeTool specs.
+3. `src/schema-parser.ts` converts provider OpenAPI schemas to Wisa specs.
 4. `src/node-generator.ts` applies local config overrides.
 5. `npm run generate:fal` writes `packages/fal-nodes/src/fal-manifest.json`.
 

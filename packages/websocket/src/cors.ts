@@ -11,7 +11,7 @@
  *
  * Defaults cover the known web dev server and the server's own origin
  * (localhost / 127.0.0.1 / [::1] on any port), the Electron renderer
- * (`file://`), and the first-party NodeTool product domains
+ * (`file://`), and the first-party Wisa product domains
  * (`https://nodetool.ai` and its subdomains, e.g. `app.nodetool.ai`).
  * Additional origins are granted via the `NODETOOL_ALLOWED_ORIGINS` env var
  * (comma-separated). Set it to `*` to restore allow-all behaviour for trusted
@@ -31,7 +31,7 @@ const DEFAULT_ALLOWED_ORIGIN_PATTERNS: RegExp[] = [
   // `file://` document that sends `Origin: null` is handled by the
   // missing-origin branch in isOriginAllowed, not this pattern.)
   /^file:\/\//,
-  // First-party NodeTool product: https://nodetool.ai and any subdomain
+  // First-party Wisa product: https://nodetool.ai and any subdomain
   // (app.nodetool.ai, api.nodetool.ai, …). HTTPS only — no port allowed so a
   // look-alike like `nodetool.ai.evil.com` cannot match.
   /^https:\/\/([a-z0-9-]+\.)*nodetool\.ai$/

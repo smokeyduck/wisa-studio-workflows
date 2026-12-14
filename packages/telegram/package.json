@@ -53,7 +53,7 @@
     "dist",
     "README.md"
   ],
-  "description": "Telegram bridge for NodeTool — private-chat turns onto the server's unified agent loop",
+  "description": "Telegram bridge for Wisa — private-chat turns onto the server's unified agent loop",
   "keywords": [
     "nodetool",
     "ai",

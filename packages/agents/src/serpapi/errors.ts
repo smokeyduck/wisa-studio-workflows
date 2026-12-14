@@ -26,7 +26,7 @@ export type SerpApiErrorKind =
   | "rate_limited"
   /** Transport-level failure before any SerpAPI response. */
   | "network"
-  /** The surrounding NodeTool run was cancelled. */
+  /** The surrounding Wisa run was cancelled. */
   | "cancelled";
 
 /**

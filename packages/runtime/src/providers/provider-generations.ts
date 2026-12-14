@@ -2,7 +2,7 @@
  * The provider-side generation record: what a provider itself knows about the
  * media calls an account made, read back from the provider's own API.
  *
- * NodeTool keeps its own record of every generation this installation ran —
+ * Wisa keeps its own record of every generation this installation ran —
  * the `predictions` table behind `nodetool generations`
  * (docs/media-generation-tracking-design.md). That record is local: it cannot
  * see a generation made from another machine, from the provider's own web UI,

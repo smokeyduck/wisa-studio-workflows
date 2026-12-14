@@ -148,7 +148,7 @@ function tick(): Promise<void> {
 }
 
 describe("thread id derivation", () => {
-  it("hashes the NodeTool user into the id", () => {
+  it("hashes the Wisa user into the id", () => {
     expect(deriveThreadId("55", UID8, 3)).toBe(`telegram-55-${UID8}-3`);
     expect(userHash8("user-1")).not.toBe(userHash8("user-2"));
     expect(UID8).toHaveLength(8);

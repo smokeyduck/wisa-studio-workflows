@@ -9,7 +9,7 @@
  * #5101 left standing, deliberately, because the fix is a product decision and
  * not a drive-by.
  *
- * The decision: media refs follow NodeTool's default egress policy —
+ * The decision: media refs follow Wisa's default egress policy —
  * {@link safeFetch}, https to a public host, every redirect hop re-checked.
  * A self-hosted install that genuinely serves media off its own LAN
  * (`http://nas.local/clip.mp4`) opts out with

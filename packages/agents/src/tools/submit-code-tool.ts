@@ -36,7 +36,7 @@ import { isString } from "../utils/type-guards.js";
 const PORT_TYPE_SCHEMA = {
   type: "object" as const,
   description:
-    "NodeTool type metadata, e.g. {\"type\": \"str\"} or " +
+    "Wisa type metadata, e.g. {\"type\": \"str\"} or " +
     "{\"type\": \"list\", \"type_args\": [{\"type\": \"str\"}]}.",
   properties: {
     type: {
@@ -239,7 +239,7 @@ export class SubmitCodeTool extends Tool {
     this.lastCode = submission.code;
 
     // A port type lands verbatim on the node and decides handle compatibility,
-    // so an `integer` where NodeTool means `int` produces a node that looks
+    // so an `integer` where Wisa means `int` produces a node that looks
     // right and will not connect. The transport schema can't catch it — custom
     // type names are open-ended — but the feedback round can.
     const typeErrors = checkPortTypes(submission);

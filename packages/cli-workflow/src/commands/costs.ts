@@ -2,7 +2,7 @@
  * `nodetool costs` — inspect provider spend tracked in the local DB.
  *
  * Reads the local SQLite `predictions` table directly (in-process), so it works
- * without a running server. Every provider call NodeTool makes is recorded as a
+ * without a running server. Every provider call Wisa makes is recorded as a
  * Prediction — LLM calls with token counts, image/video/audio generation with
  * the billing unit, quantity and unit price behind the charge.
  *

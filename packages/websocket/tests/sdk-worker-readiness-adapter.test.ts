@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createNodeToolSdkV1WorkerReadinessAdapter } from "../src/sdk/sdk-worker-readiness-adapter.js";
 
-describe("NodeTool SDK v1 worker readiness adapter", () => {
+describe("Wisa SDK v1 worker readiness adapter", () => {
   it("reads only the selected persisted worker", async () => {
     const listWorkers = vi.fn(async () => [
       {

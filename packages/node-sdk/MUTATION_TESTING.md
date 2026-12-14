@@ -1,6 +1,6 @@
 # Mutation Testing — `@nodetool-ai/node-sdk`
 
-node-sdk is the type-system core of NodeTool: `BaseNode`, the `NodeRegistry`,
+node-sdk is the type-system core of Wisa: `BaseNode`, the `NodeRegistry`,
 node validation, platform gating, the third-party pack trust model, and the
 TS↔Python metadata bridge. A silent regression here mis-registers nodes, lets
 unsupported nodes onto a platform, or corrupts metadata for every downstream

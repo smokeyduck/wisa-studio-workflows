@@ -33,7 +33,7 @@ function wan2gpDir(): string {
   return dir;
 }
 
-/** The first of `names` in the NodeTool conda environment, then on PATH. */
+/** The first of `names` in the Wisa conda environment, then on PATH. */
 function findExecutable(names: readonly string[]): string | null {
   const windows = process.platform === "win32";
   const dirs: string[] = [];

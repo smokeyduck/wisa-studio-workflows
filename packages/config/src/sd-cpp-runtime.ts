@@ -1,5 +1,5 @@
 /**
- * The stable-diffusion.cpp `sd-server` runtime: the release NodeTool pins,
+ * The stable-diffusion.cpp `sd-server` runtime: the release Wisa pins,
  * where it is installed, and the installer the desktop Package Manager and
  * `nodetool runtime add sd-cpp` share.
  *

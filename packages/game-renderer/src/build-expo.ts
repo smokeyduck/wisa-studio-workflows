@@ -31,7 +31,7 @@ export const EXPO_GAME_HTML = "assets/game/game.html";
 /** Bytes of game files one page may carry. Phones hold the whole page, base64 encoded, in memory. */
 export const MAX_EXPO_GAME_BYTES = 128 * 1024 * 1024;
 
-const DEFAULT_NAME = "NodeTool Game";
+const DEFAULT_NAME = "Wisa Game";
 const DEFAULT_VERSION = "1.0.0";
 const ICON_SIZE = 1024;
 // Android masks an adaptive icon's foreground to the middle two thirds of the layer.
@@ -47,7 +47,7 @@ const JAVA_RESERVED = new Set(["abstract", "assert", "boolean", "break", "byte",
 export type ExpoOrientation = "default" | "portrait" | "landscape";
 
 export interface ExpoAppOptions {
-  /** Home screen name. Defaults to "NodeTool Game". */
+  /** Home screen name. Defaults to "Wisa Game". */
   readonly name?: string;
   /** iOS bundle identifier and Android package. Defaults to `ai.nodetool.game.<name>`. */
   readonly identifier?: string;
@@ -400,9 +400,9 @@ registerRootComponent(App);
 `;
   const readme = `# ${metadata.name}
 
-A mobile build of a NodeTool ${metadata.dimension.toUpperCase()} game (revision \`${metadata.sourceRevision}\`) for iOS and Android, made with [Expo](https://expo.dev) SDK 56.
+A mobile build of a Wisa ${metadata.dimension.toUpperCase()} game (revision \`${metadata.sourceRevision}\`) for iOS and Android, made with [Expo](https://expo.dev) SDK 56.
 
-\`${EXPO_GAME_HTML}\` is the whole game as one page: the web player, the game document, the script runtime and every asset. \`App.js\` shows that page full screen in a [WebView](https://github.com/react-native-webview/react-native-webview). The game runs offline. It needs no NodeTool server.
+\`${EXPO_GAME_HTML}\` is the whole game as one page: the web player, the game document, the script runtime and every asset. \`App.js\` shows that page full screen in a [WebView](https://github.com/react-native-webview/react-native-webview). The game runs offline. It needs no Wisa server.
 
 ## Try it on a phone
 
@@ -427,7 +427,7 @@ To build on your own computer instead, run \`npx expo run:android\` (Android Stu
 
 ## Change the app
 
-The name, version, orientation (\`${metadata.orientation}\`) and app identifier (\`${metadata.identifier}\`) are in \`app.json\`. Replace \`assets/icon.png\` and \`assets/adaptive-icon.png\` to change the icon, or export again from NodeTool with a new icon. Export again from NodeTool to update the game itself.
+The name, version, orientation (\`${metadata.orientation}\`) and app identifier (\`${metadata.identifier}\`) are in \`app.json\`. Replace \`assets/icon.png\` and \`assets/adaptive-icon.png\` to change the icon, or export again from Wisa with a new icon. Export again from Wisa to update the game itself.
 `;
   return {
     "package.json": `${JSON.stringify(packageJson, null, 2)}\n`,

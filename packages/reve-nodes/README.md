@@ -1,6 +1,6 @@
 # @nodetool-ai/reve-nodes
 
-[Reve](https://reve.com) image generation, editing, and remix nodes for NodeTool.
+[Reve](https://reve.com) image generation, editing, and remix nodes for Wisa.
 
 Wraps Reve's image API (https://api.reve.com/console/docs) and exposes three
 workflow nodes:

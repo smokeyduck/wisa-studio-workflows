@@ -1097,7 +1097,7 @@ describe("ClaudeAgentProvider", () => {
     expect(opts.allowedTools).toContain("mcp__nodetool_tools__echo");
     expect(opts.maxTurns).toBeGreaterThan(1);
     expect(opts.mcpServers).toBeTruthy();
-    // NodeTool defers no tool into the SDK, so its built-in ToolSearch always
+    // Wisa defers no tool into the SDK, so its built-in ToolSearch always
     // answers empty — a dead end a stuck model reaches for. Disable it.
     expect(opts.disallowedTools).toEqual(["ToolSearch"]);
 
@@ -1400,7 +1400,7 @@ describe("ClaudeAgentProvider", () => {
     expect(executed).toEqual(["read_file", "web_search"]);
   });
 
-  it("replaces NodeTool tools with the SDK built-ins that cover them", async () => {
+  it("replaces Wisa tools with the SDK built-ins that cover them", async () => {
     const { fn, calls } = fakeQuery([
       sysInit("sess-native"),
       assistantTextMsg("ok"),
@@ -1420,7 +1420,7 @@ describe("ClaudeAgentProvider", () => {
           { name: "read_file", description: "read" },
           { name: "grep", description: "grep" },
           { name: "web_search", description: "search" },
-          // No built-in covers these three, so they stay NodeTool's.
+          // No built-in covers these three, so they stay Wisa's.
           { name: "list_directory", description: "ls" },
           { name: "run_subtask", description: "delegate" },
           { name: "echo", description: "echo" }
@@ -1444,8 +1444,8 @@ describe("ClaudeAgentProvider", () => {
     expect(opts.strictMcpConfig).toBe(true);
   });
 
-  it("keeps NodeTool's todo_write so the task list reaches the chat UI", async () => {
-    // The SDK's TodoWrite keeps the list inside the session. NodeTool's
+  it("keeps Wisa's todo_write so the task list reaches the chat UI", async () => {
+    // The SDK's TodoWrite keeps the list inside the session. Wisa's
     // todo_write posts the `todo_update` the chat sidebar renders, so it must
     // stay an MCP tool and its call must reach the caller's dispatch.
     const { fn, calls } = fakeQuery([
@@ -1481,9 +1481,9 @@ describe("ClaudeAgentProvider", () => {
     expect(executed).toEqual(["todo_write"]);
   });
 
-  it("keeps the path-scoped NodeTool tools when no workspace is given", async () => {
+  it("keeps the path-scoped Wisa tools when no workspace is given", async () => {
     // The SDK's Read/Write/Glob/Grep resolve against cwd. Without a workspace
-    // to point cwd at, they would read somewhere else entirely, so NodeTool's
+    // to point cwd at, they would read somewhere else entirely, so Wisa's
     // workspace-contained versions must survive.
     const { fn, calls } = fakeQuery([
       sysInit("sess-nocwd"),
@@ -1626,7 +1626,7 @@ describe("ClaudeAgentProvider", () => {
     expect(opts.mcpServers).toBeUndefined();
     // The caller offered a tool, so the built-ins must not be disabled — and
     // the loop must still be allowed the turns to use them. ToolSearch is the
-    // one exception: it searches deferred tools, and NodeTool defers none.
+    // one exception: it searches deferred tools, and Wisa defers none.
     expect(opts.disallowedTools).toEqual(["ToolSearch"]);
     expect(opts.maxTurns).toBeGreaterThan(1);
   });

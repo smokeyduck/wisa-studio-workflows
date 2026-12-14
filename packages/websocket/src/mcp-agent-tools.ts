@@ -146,7 +146,7 @@ const MCP_SANDBOX_ONLY_TOOL_NAMES: ReadonlySet<string> = new Set([
 /**
  * Direct on this mount only. MCP has no system prompt, so the skill catalog a
  * chat turn carries never reaches a client. These two let the client's model
- * find and read NodeTool's skills, shipped and the user's own, without
+ * find and read Wisa's skills, shipped and the user's own, without
  * writing an action first.
  */
 export const MCP_SKILL_TOOL_NAMES: ReadonlySet<string> = new Set([
@@ -168,7 +168,7 @@ export const MCP_GENERATION_TOOL_NAMES: ReadonlySet<string> = new Set([
 
 /**
  * Per-user workspace directory the bridged file tools (read_file, write_file,
- * glob, grep, …) are rooted at. Kept under the NodeTool data dir rather than a
+ * glob, grep, …) are rooted at. Kept under the Wisa data dir rather than a
  * temp dir because an MCP session is long-lived and spans many calls — a file
  * written on one call has to still be there on the next. One directory per
  * user, so a multi-user mount cannot let one caller read another's files.
@@ -287,7 +287,7 @@ const MCP_VIEW_IMAGE_DESCRIPTION =
   "file:// URI.";
 
 /**
- * A URL a chat client can load without NodeTool credentials, for the image
+ * A URL a chat client can load without Wisa credentials, for the image
  * `view_image` answered with. A stored asset gets the signed URL its asset
  * listing carries. A public https:// URL is already one. Anything else (an
  * inline image, a disk file, a local server's relative `/api/storage` route)
@@ -312,7 +312,7 @@ async function publicImageUrl(
 /**
  * The signed https URL an asset listing carries for this asset, or null on a
  * server whose storage serves assets only through its own `/api/storage`
- * route, which a chat client cannot load without NodeTool credentials.
+ * route, which a chat client cannot load without Wisa credentials.
  */
 async function signedAssetUrl(asset: Asset): Promise<string | null> {
   const { get_url: url } = await toAssetResponse(asset);
@@ -321,7 +321,7 @@ async function signedAssetUrl(asset: Asset): Promise<string | null> {
 
 /**
  * The tool response for a direct tool's result. A binary tool answers with
- * the asset it saved as `asset://<id>.<ext>`, which only NodeTool's own chat
+ * the asset it saved as `asset://<id>.<ext>`, which only Wisa's own chat
  * resolves, and a remote MCP client renders only a public https URL. That URI
  * is swapped for the signed URL the asset's listing carries, in `asset_url`
  * and in the `display_markdown` that embeds it. A server with no signed URLs
@@ -471,7 +471,7 @@ export { MCP_SANDBOX_RESOURCE_URI };
 const RENDERER_ID_PROPERTY = {
   type: "string" as const,
   description:
-    "Target a specific connected NodeTool editor. Omit to use the " +
+    "Target a specific connected Wisa editor. Omit to use the " +
     "most-recently-active one. List ids with list_renderers()."
 };
 
@@ -503,7 +503,7 @@ async function executeFrontendTool(
 class ImportAssetTool extends Tool {
   readonly name = "import_asset";
   readonly description =
-    "Import a local file on a local MCP connection or an http(s) URL as a NodeTool asset. Returns its asset URI, size and media duration.";
+    "Import a local file on a local MCP connection or an http(s) URL as a Wisa asset. Returns its asset URI, size and media duration.";
   protected readonly jsonSchema: JsonSchema = {
     type: "object",
     properties: {
@@ -594,7 +594,7 @@ class ImportAssetTool extends Tool {
 class RenderDemoSurfaceTool extends Tool {
   readonly name = "render_demo_surface";
   readonly description =
-    "Render a NodeTool product surface as a silent video asset. Cast IDs: chat hero-brief or chat-agent-qa; storyboard hero-storyboard or storyboard-assistant; script script-assistant; sketch sketch-assistant; timeline hero-timeline or promo-timeline; graph promo-trailer. A range plays at recorded speed unless duration_ms compresses it. For exact frame matching at 30 fps, duration_ms may be a multiple of 1000/30; sample_span_frames selects the cast range's interpolation span independently of output length. Available from a NodeTool source checkout with the demo renderer installed.";
+    "Render a Wisa product surface as a silent video asset. Cast IDs: chat hero-brief or chat-agent-qa; storyboard hero-storyboard or storyboard-assistant; script script-assistant; sketch sketch-assistant; timeline hero-timeline or promo-timeline; graph promo-trailer. A range plays at recorded speed unless duration_ms compresses it. For exact frame matching at 30 fps, duration_ms may be a multiple of 1000/30; sample_span_frames selects the cast range's interpolation span independently of output length. Available from a Wisa source checkout with the demo renderer installed.";
   protected readonly jsonSchema: JsonSchema = {
     type: "object",
     properties: {
@@ -725,7 +725,7 @@ class RenderDemoSurfaceTool extends Tool {
       await stat(join(demoDir, "src/index.ts"));
     } catch {
       throw new Error(
-        "The demo renderer is unavailable on this NodeTool server."
+        "The demo renderer is unavailable on this Wisa server."
       );
     }
     const props: Record<string, unknown> = {};
@@ -823,8 +823,8 @@ class FrontendUiTool extends Tool {
       const rendererId = params["renderer_id"];
       throw new Error(
         isString(rendererId)
-          ? `No connected NodeTool renderer with id "${rendererId}".`
-          : `${this.name} needs a connected NodeTool editor; none is open.`
+          ? `No connected Wisa renderer with id "${rendererId}".`
+          : `${this.name} needs a connected Wisa editor; none is open.`
       );
     }
     return outcome.result;
@@ -835,7 +835,7 @@ class FrontendUiTool extends Tool {
 class ListRenderersTool extends Tool {
   readonly name = "list_renderers";
   readonly description =
-    "List connected NodeTool editor renderers that can run ui_* tools. Pass a " +
+    "List connected Wisa editor renderers that can run ui_* tools. Pass a " +
     "returned renderer_id to a ui_* tool to target that editor; omit it to use " +
     "the active one.";
   protected readonly jsonSchema: JsonSchema = {
@@ -1281,7 +1281,7 @@ export function registerAgentMcpTools(
           const rendererId = args["renderer_id"];
           if (isString(rendererId)) {
             throw new Error(
-              `No connected NodeTool renderer with id "${rendererId}".`
+              `No connected Wisa renderer with id "${rendererId}".`
             );
           }
 
@@ -1290,7 +1290,7 @@ export function registerAgentMcpTools(
           // connected renderer, so report the missing target clearly.
           if (isFrontendTool && !isWorkflowDocumentTool) {
             throw new Error(
-              `${tool.name} needs a connected NodeTool editor; none is open.`
+              `${tool.name} needs a connected Wisa editor; none is open.`
             );
           }
         }
@@ -1344,15 +1344,15 @@ export function registerAgentMcpTools(
   // forward one buys nothing. That argument holds here too. What does not hold
   // is the file/search half: `SDK_NATIVE_TOOL_REPLACEMENTS` already names the
   // tools a host agent covers with its own — and an MCP client (Claude Code,
-  // ChatGPT) is that host. Offering NodeTool's workspace-scoped `read_file`
+  // ChatGPT) is that host. Offering Wisa's workspace-scoped `read_file`
   // beside the client's own would put two tools of one name and two different
   // roots in front of the same model.
   //
   // What is left has no host equivalent: discovery (which providers, models
   // and node types this install has — a guess there is a hallucinated id that
   // fails at generation time, after the run was paid for), the server-side
-  // reach that runs behind NodeTool's own SSRF guard and secrets, and
-  // `run_subtask`, whose child gets the NodeTool belt rather than the client's.
+  // reach that runs behind Wisa's own SSRF guard and secrets, and
+  // `run_subtask`, whose child gets the Wisa belt rather than the client's.
   //
   // Derived from both tables rather than hand-listed, so a tool added to
   // either reaches this mount with no edit here.
@@ -1401,7 +1401,7 @@ export function registerAgentMcpTools(
   // catalog and the sandbox summary ride in the description — the only field
   // every MCP client is guaranteed to show the model. The short contract
   // leads: many clients truncate a long description.
-  // `title` is a display label for NodeTool's own chat UI, and the action path
+  // `title` is a display label for Wisa's own chat UI, and the action path
   // never reads it — `executeAction` takes `code` and discards the rest. On the
   // provider tool it is required because a system prompt teaches the contract
   // and the label is what the user watches. MCP has neither: a client whose
@@ -1470,9 +1470,9 @@ export function registerAgentMcpTools(
     "upload_asset",
     {
       description:
-        "Upload bytes to this user's NodeTool asset library. Pass content_base64 " +
+        "Upload bytes to this user's Wisa asset library. Pass content_base64 " +
         "from any MCP client, or an absolute file_path on a local connection. " +
-        "The path is on the NodeTool server, not on a remote MCP client's machine.",
+        "The path is on the Wisa server, not on a remote MCP client's machine.",
       inputSchema: UPLOAD_ASSET_SCHEMA
     },
     async ({ name, content_base64, file_path, content_type }) => {
@@ -1533,8 +1533,8 @@ export function registerAgentMcpTools(
     {
       description:
         "Get an asset owned by this user, of any type. Returns a signed public " +
-        "`url` that needs no NodeTool credentials, or on a local connection " +
-        "writes the bytes to an absolute output_path on the NodeTool server. It " +
+        "`url` that needs no Wisa credentials, or on a local connection " +
+        "writes the bytes to an absolute output_path on the Wisa server. It " +
         "never returns the bytes inline. To show the asset in the chat, embed an " +
         "image as a Markdown image (![name](url)) and link any other type " +
         "([name](url)). The url expires, so call this again for a fresh one.",
@@ -1590,11 +1590,11 @@ export function registerAgentMcpTools(
       "download_asset"
     ]));
   server.registerResource(
-    "NodeTool Capabilities",
+    "Wisa Capabilities",
     MCP_CAPABILITIES_RESOURCE_URI,
     {
       description:
-        "What this NodeTool session can do: the nodetool.* modules mounted for " +
+        "What this Wisa session can do: the nodetool.* modules mounted for " +
         "it, every tool an execute_code action can call, and each tool's " +
         "permission category.",
       mimeType: "application/json"
@@ -1612,7 +1612,7 @@ export function registerAgentMcpTools(
 
   const sandbox = buildMcpSandboxCatalog();
   server.registerResource(
-    "NodeTool Sandbox",
+    "Wisa Sandbox",
     MCP_SANDBOX_RESOURCE_URI,
     {
       description:

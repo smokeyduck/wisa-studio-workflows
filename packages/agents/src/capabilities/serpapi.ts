@@ -7,7 +7,7 @@
  * Scholar node, and a Walmart node. SerpAPI publishes one endpoint whose
  * `engine` parameter selects which of ~120 contracts applies, and wrapping them
  * one at a time produces a wrapper backlog that never catches up — the same
- * trade the Apify actor wrappers lost. So NodeTool exposes the primitive — list
+ * trade the Apify actor wrappers lost. So Wisa exposes the primitive — list
  * the engines, read one engine's contract, run it — and lets an agent compose
  * the rest. `list_serpapi_engines` and `get_serpapi_engine_schema` read
  * SerpAPI's own engine table, so an engine SerpAPI ships tomorrow is callable

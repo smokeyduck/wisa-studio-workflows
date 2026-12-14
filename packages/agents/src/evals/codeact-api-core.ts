@@ -94,7 +94,7 @@ const NODE_CATALOG: readonly NodeSpec[] = [
     evaluate: (props) => str(props["a"]) + str(props["b"])
   },
   {
-    // The one type here that NodeTool does not really ship. It is the middle
+    // The one type here that Wisa does not really ship. It is the middle
     // node of the world's pre-built workflows, which cases run by id; nothing
     // authors it, so the DSL pack never needs a wrapper for it.
     type: "nodetool.text.Uppercase",

@@ -758,7 +758,7 @@ describe("FalProvider — TTS", () => {
 
     expect((await inputFor("fal-ai/elevenlabs/tts/eleven-v3", "myClonedVoice01")).voice)
       .toBe("myClonedVoice01");
-    // A NodeTool voice name and a retired Default voice become ElevenLabs ids.
+    // A Wisa voice name and a retired Default voice become ElevenLabs ids.
     expect((await inputFor("fal-ai/elevenlabs/tts/eleven-v3", "Elara")).voice)
       .toBe("WQP7cQUF5aAS6Axh5yaa");
     expect((await inputFor("fal-ai/elevenlabs/tts/multilingual-v2", "Roger")).voice)
@@ -768,7 +768,7 @@ describe("FalProvider — TTS", () => {
     vi.unstubAllGlobals();
   });
 
-  it("offers the NodeTool ElevenLabs voices and Kling's voice_id presets", async () => {
+  it("offers the Wisa ElevenLabs voices and Kling's voice_id presets", async () => {
     const models = await createProvider("key").getAvailableTTSModels();
     const byId = new Map(models.map((m) => [m.id, m]));
     expect(byId.get("fal-ai/elevenlabs/tts/eleven-v3")?.voices).toContain("Elara");

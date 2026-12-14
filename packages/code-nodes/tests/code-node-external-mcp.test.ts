@@ -87,6 +87,6 @@ describe("CodeNode — external MCP tools", () => {
          await output("x", 1);`,
         context(null)
       )
-    ).rejects.toThrow(/not a NodeTool capability module/);
+    ).rejects.toThrow(/not a Wisa capability module/);
   }, 60_000);
 });

@@ -138,7 +138,7 @@ export function sandboxPackageDocsImpl(
 export function sandboxPackageListImpl(
   allowed: readonly string[],
   catalog: SandboxModuleCatalog | null | undefined,
-  /** True when the host mounts NodeTool's own capability modules. */
+  /** True when the host mounts Wisa's own capability modules. */
   withPlatformModules: boolean
 ): CapabilityImpl {
   return async (_run, params) => {
@@ -259,7 +259,7 @@ async function platformExports(
   if (module === undefined) {
     return {
       error: "module_not_resolved",
-      message: `"${specifier}" is not a NodeTool capability module. Call this tool with no specifier to list the ones this session mounts.`
+      message: `"${specifier}" is not a Wisa capability module. Call this tool with no specifier to list the ones this session mounts.`
     };
   }
   const [spec] = await capabilityModuleSpecs([module]);

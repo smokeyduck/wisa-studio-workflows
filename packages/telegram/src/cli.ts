@@ -11,7 +11,7 @@ import { TelegramConfigError, loadConfig } from "./config.js";
 import { registerCommands } from "./register-commands.js";
 import { startTelegramBot } from "./index.js";
 
-const USAGE = `nodetool-telegram — NodeTool's Telegram bridge
+const USAGE = `nodetool-telegram — Wisa's Telegram bridge
 
 Usage:
   nodetool-telegram [serve]        Long-poll for updates and run turns

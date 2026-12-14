@@ -1,5 +1,5 @@
 /**
- * The typefaces NodeTool ships, and the rule every host resolves a text
+ * The typefaces Wisa ships, and the rule every host resolves a text
  * clip's `fontFamily` through.
  *
  * A font family named in a document used to mean whatever the machine drawing
@@ -224,7 +224,7 @@ function quoteFamily(family: string): string {
 export interface ResolvedFontFamily {
   /** The CSS family list to set on a context, always ending in `sans-serif`. */
   family: string;
-  /** True when the head of the list is a face NodeTool ships (D8). */
+  /** True when the head of the list is a face Wisa ships (D8). */
   portable: boolean;
 }
 
@@ -270,7 +270,7 @@ export function fontFamilyRefusal(family: string | undefined): string | null {
   return (
     `"${head}" names no typeface — it is whatever the machine drawing the ` +
     "frame calls its default, so the editor preview, the render and the " +
-    "agent's frame preview each pick their own. Set a family NodeTool ships: " +
+    "agent's frame preview each pick their own. Set a family Wisa ships: " +
     `${BUNDLED_FONT_FAMILIES.join(", ")}. Omit fontFamily to get ` +
     `${DEFAULT_FONT_FAMILY}.`
   );

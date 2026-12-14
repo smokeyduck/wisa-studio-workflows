@@ -111,7 +111,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 /**
  * The URL a media value can be loaded from in this browser, or null. Refs that
- * point into a NodeTool install (`asset://`, `file://`, `memory://`) have no
+ * point into a Wisa install (`asset://`, `file://`, `memory://`) have no
  * meaning here, so they render as empty rather than as a broken element.
  * `package://` samples are served from the copies under assets/.
  */

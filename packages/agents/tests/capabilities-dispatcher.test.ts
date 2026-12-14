@@ -226,7 +226,7 @@ describe("the import path in the sandbox", () => {
     );
     expect(outcome.ok).toBe(false);
     expect(outcome.error).toContain(`${SANDBOX_CAPABILITY_PACK}/nowhere`);
-    expect(outcome.error).toContain("not a NodeTool capability module");
+    expect(outcome.error).toContain("not a Wisa capability module");
   });
 });
 

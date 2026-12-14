@@ -856,7 +856,7 @@ export async function decodeSketchOra(
   const jsonBytes = archive.get(SKETCH_DOCUMENT_ENTRY);
   if (!jsonBytes) {
     // Plain OpenRaster archive (e.g. Krita/GIMP) with no `nodetool/sketch.json`:
-    // return empty string so document-writer never mistakes it for a tracked NodeTool sketch.
+    // return empty string so document-writer never mistakes it for a tracked Wisa sketch.
     return "";
   }
   const jsonText = utf8Decoder.decode(jsonBytes);

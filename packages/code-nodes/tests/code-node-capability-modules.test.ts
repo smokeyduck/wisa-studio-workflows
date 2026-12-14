@@ -1,7 +1,7 @@
 /**
  * Platform modules inside `nodetool.code.Code`.
  *
- * `@nodetool-ai/sandbox-nodetool/<namespace>` is NodeTool's own guest surface,
+ * `@nodetool-ai/sandbox-nodetool/<namespace>` is Wisa's own guest surface,
  * not a pack: the host mounts it for the namespaces a body imports, and a Code
  * node body may therefore import one without declaring anything in `packages`.
  * These tests drive the mount itself — that the facade resolves, and that a
@@ -45,6 +45,6 @@ describe("CodeNode — capability modules", () => {
         await output("out", typeof anything);
         `
       )
-    ).rejects.toThrow(/not a NodeTool capability module/);
+    ).rejects.toThrow(/not a Wisa capability module/);
   }, 60_000);
 });

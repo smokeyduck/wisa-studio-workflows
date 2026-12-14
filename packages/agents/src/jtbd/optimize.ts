@@ -53,7 +53,7 @@ export interface OptimizationReport {
   costUsd: number;
 }
 
-const OPTIMIZER_SYSTEM_PROMPT = `You review transcripts of an AI agent operating NodeTool and propose one change that would make the next run go better.
+const OPTIMIZER_SYSTEM_PROMPT = `You review transcripts of an AI agent operating Wisa and propose one change that would make the next run go better.
 
 You are shown the job the agent was asked to do, the system prompt it was given, everything it said, every tool it called with the arguments and the result, and whether it achieved the job.
 

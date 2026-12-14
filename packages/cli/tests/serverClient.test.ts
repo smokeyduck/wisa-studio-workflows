@@ -33,13 +33,13 @@ describe("server client commands", () => {
     expect(await readStream(chunks())).toBe("ü");
   });
 
-  it("shows the wrong-server hint only for a 404 that no NodeTool route sent", async () => {
+  it("shows the wrong-server hint only for a 404 that no Wisa route sent", async () => {
     expect(isNodeToolNotFound({ error: "Workflow not found" })).toBe(true);
     expect(isNodeToolNotFound({ message: "Route GET:/api/x not found", error: "Not Found", statusCode: 404 })).toBe(false);
     const run = (body: unknown) => createProgram({ env: { NODETOOL_API_TOKEN: TOKEN }, stdout: () => {}, fetch: async () => Response.json(body, { status: 404 }) })
       .parseAsync(["node", "nodetool", "workflows", "get", "abc"]);
     await expect(run({ error: "Workflow not found" })).rejects.toThrow(/^Server returned 404: /);
-    await expect(run({ message: "Route GET:/x not found", error: "Not Found", statusCode: 404 })).rejects.toThrow(/no NodeTool route/);
+    await expect(run({ message: "Route GET:/x not found", error: "Not Found", statusCode: 404 })).rejects.toThrow(/no Wisa route/);
   });
 
   it("uploads an asset with its file name and content type", async () => {

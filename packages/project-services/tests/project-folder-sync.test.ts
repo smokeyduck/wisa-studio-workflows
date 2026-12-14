@@ -116,7 +116,7 @@ function folder(kind: Kind, projectId = PROJECT): Workspace {
   return workspace;
 }
 
-/** The folder's reserved directory, where NodeTool keeps its own files. */
+/** The folder's reserved directory, where Wisa keeps its own files. */
 function nodetoolDir(kind: Kind, projectId = PROJECT): Workspace {
   let workspace = nodetoolDirs.get(projectId);
   if (!workspace) {
@@ -625,7 +625,7 @@ describe("the folder watcher", () => {
       );
     });
 
-    it("ignores NodeTool's own directory and the directories the index never enters", async () => {
+    it("ignores Wisa's own directory and the directories the index never enters", async () => {
       await saveImage("a");
       await open();
       const workspace = folder("local");
@@ -867,7 +867,7 @@ describe.each(["local", "storage"] as const)(
       expect(isProjectAssetOffline(rows[0]!)).toBe(false);
     });
 
-    it("leaves out a path in NodeTool's own directory, in a skipped directory, or outside the folder", async () => {
+    it("leaves out a path in Wisa's own directory, in a skipped directory, or outside the folder", async () => {
       await saveImage("fox");
       const workspace = folder(kind);
       const stats = vi.spyOn(workspace, "stat");

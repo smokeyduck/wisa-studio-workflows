@@ -67,7 +67,7 @@ export interface FakeAceOptions {
   lengthScale?: number;
   /**
    * The `.gguf` file names the startup scan found (`ace-server.cpp:1706-1711`).
-   * Default: the five files of the NodeTool catalog.
+   * Default: the five files of the Wisa catalog.
    */
   models?: readonly string[];
   /** Delay the `{"id"}` answer of a submission, after the job is queued. */
@@ -115,7 +115,7 @@ const LATENTS_PER_SECOND = 25;
  */
 const PATCH_SIZE = 2;
 
-/** The NodeTool catalog (`@nodetool-ai/config` acestep-models.ts). */
+/** The Wisa catalog (`@nodetool-ai/config` acestep-models.ts). */
 export const FAKE_ACE_DEFAULT_MODELS: readonly string[] = [
   "Qwen3-Embedding-0.6B-Q8_0.gguf",
   "acestep-5Hz-lm-4B-Q8_0.gguf",

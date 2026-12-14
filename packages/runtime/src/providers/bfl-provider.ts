@@ -77,7 +77,7 @@ const IMAGE_SPECS: readonly ImageSpec[] = [
   { id: "flux-pro-1.1-ultra", name: "FLUX1.1 [pro] Ultra", path: "/v1/flux-pro-1.1-ultra", api: "ultra", maxReferences: 0, resolutions: [], aspectRatios: FREE_RATIOS, seed: true }
 ];
 
-/** NodeTool resolution → FLUX 3 Video `resolution`. 1080p and up run the video upsampler. */
+/** Wisa resolution → FLUX 3 Video `resolution`. 1080p and up run the video upsampler. */
 const VIDEO_RESOLUTIONS: Record<string, string> = { "720p": "hd", "1080p": "fhd", "1440p": "qhd", "4k": "uhd" };
 const VIDEO_RATIOS = ["21:9", "2:1", "16:9", "4:3", "1:1", "3:4", "9:16", "9:21"];
 const VIDEO_PATH = "/v1/flux-3-video";

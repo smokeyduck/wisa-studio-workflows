@@ -158,7 +158,7 @@ function writeNativeHostManifest(profileDir: string): void {
     path.join(dir, `${NATIVE_HOST_NAME}.json`),
     JSON.stringify({
       name: NATIVE_HOST_NAME,
-      description: "NodeTool browser bridge (integration test)",
+      description: "Wisa browser bridge (integration test)",
       path: wrapper,
       type: "stdio",
       allowed_origins: [`chrome-extension://${EXTENSION_ID}/`]

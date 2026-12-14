@@ -3523,6 +3523,6 @@
   },
   "$id": "https://nodetool.ai/schemas/sdk/v1/execution.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Public NodeTool SDK v1 MessagePack workflow-execution components.",
-  "title": "NodeTool SDK v1 execution profile"
+  "description": "Public Wisa SDK v1 MessagePack workflow-execution components.",
+  "title": "Wisa SDK v1 execution profile"
 }

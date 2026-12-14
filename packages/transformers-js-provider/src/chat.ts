@@ -29,7 +29,7 @@ interface ChatMessage {
 }
 
 /**
- * Convert NodeTool `Message[]` → transformers.js chat format. Drops `tool`
+ * Convert Wisa `Message[]` → transformers.js chat format. Drops `tool`
  * roles and any non-text content (transformers.js text-gen pipelines do not
  * accept multimodal inputs in the chat API surface).
  */

@@ -580,7 +580,7 @@ describe("projects.openFolder on a folder that was a project before", () => {
       expect(new Set([...originalIds, ...duplicateIds]).size).toBe(10);
       for (const id of duplicateIds) expect(id).toMatch(FULL_ID);
       // No file of the duplicate names an ID of the original, but for the
-      // record that NodeTool created the original's folder. That record
+      // record that Wisa created the original's folder. That record
       // names the original's project, so it does not apply to the duplicate.
       const duplicateFiles = await filesOf(duplicate);
       const createdRecord = path.join(".nodetool", "created.json");

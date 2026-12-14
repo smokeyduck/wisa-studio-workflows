@@ -201,7 +201,7 @@ describe("AzureOpenAIProvider MAI models", () => {
       model: "MAI-Transcribe-2.5",
       audio: new Uint8Array(Buffer.from("RIFF\0\0\0\0WAVEfmt ")),
       language: "en",
-      prompt: "Contoso, NodeTool",
+      prompt: "Contoso, Wisa",
       word_timestamps: true
     });
     expect(result.text).toBe("Hello Contoso");
@@ -219,7 +219,7 @@ describe("AzureOpenAIProvider MAI models", () => {
     expect(JSON.parse(String(form.get("definition")))).toEqual({
       enhancedMode: { enabled: true, model: "MAI-Transcribe-2.5", modelOptions: { timestamps: "word" } },
       locales: ["en"],
-      phraseList: { phrases: ["Contoso", "NodeTool"] }
+      phraseList: { phrases: ["Contoso", "Wisa"] }
     });
   });
 

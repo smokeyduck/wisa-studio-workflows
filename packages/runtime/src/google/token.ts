@@ -14,7 +14,7 @@ import type { ProcessingContext } from "../context.js";
 export const GOOGLE_ACCESS_TOKEN_KEY = "GOOGLE_ACCESS_TOKEN";
 
 const NOT_CONNECTED =
-  "No Google account connected. Sign in with Google to give NodeTool access " +
+  "No Google account connected. Sign in with Google to give Wisa access " +
   "to your Drive, Gmail, Docs, Sheets and Calendar.";
 
 /** Return the caller's Google access token, or throw a user-facing error. */

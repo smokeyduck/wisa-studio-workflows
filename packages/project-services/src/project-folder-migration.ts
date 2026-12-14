@@ -1316,7 +1316,7 @@ export async function runMigrationToEnd(
   }
   let stored = (await readStored(userId)) ?? NOT_STARTED;
   if (stored.state === "paused") {
-    refuse("The migration is paused. Resume it in NodeTool first");
+    refuse("The migration is paused. Resume it in Wisa first");
   }
   if (
     options.location !== undefined &&

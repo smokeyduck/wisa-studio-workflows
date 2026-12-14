@@ -1,4 +1,4 @@
-# NodeTool execution CLI
+# Wisa execution CLI
 
 The default CLI runs JSON workflows, starts the authenticated execution server,
 and manages workflows, jobs, binary assets, encrypted secrets and remote text

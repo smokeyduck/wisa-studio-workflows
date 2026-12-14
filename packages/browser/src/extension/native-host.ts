@@ -1,7 +1,7 @@
 /**
- * The Chrome native messaging host for the NodeTool extension.
+ * The Chrome native messaging host for the Wisa extension.
  *
- *   NodeTool extension ──stdio (length-prefixed JSON)── native host
+ *   Wisa extension ──stdio (length-prefixed JSON)── native host
  *                                                          │ unix socket, NDJSON
  *                                       backend / CLI / any local client
  *
@@ -215,7 +215,7 @@ export class NativeHost {
     this.toChrome({ kind: "detach", reason });
     this.releaseTimer = setTimeout(() => {
       for (const entry of this.waiting.splice(0)) {
-        this.sendTo(entry.client.id, { kind: "error", message: "Browser extension did not acknowledge tab release. Update the NodeTool extension and reconnect it." });
+        this.sendTo(entry.client.id, { kind: "error", message: "Browser extension did not acknowledge tab release. Update the Wisa extension and reconnect it." });
       }
     }, 5_000);
     this.releaseTimer.unref();

@@ -23,7 +23,7 @@ import type {
 
 export const OPENVERSE_API_BASE = "https://api.openverse.org/v1";
 
-const USER_AGENT = "NodeTool (+https://nodetool.ai)";
+const USER_AGENT = "Wisa (+https://nodetool.ai)";
 /** Openverse's anonymous page-size ceiling. Authenticated callers may ask for 50. */
 export const OPENVERSE_PAGE_SIZE = 20;
 const REQUEST_TIMEOUT_MS = 20_000;

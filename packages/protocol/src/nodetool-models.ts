@@ -1,5 +1,5 @@
 /**
- * The curated catalog behind the `nodetool` provider — NodeTool's own managed
+ * The curated catalog behind the `nodetool` provider — Wisa's own managed
  * models. Each entry names the delegate that actually serves it; the provider
  * runs the delegate on platform-owned keys and the spend is metered against
  * the user's credit balance. BYOK providers are untouched by any of this.
@@ -63,14 +63,14 @@ export const NODETOOL_PROVIDER_ID = "nodetool";
 export const NODETOOL_MODELS: readonly NodetoolModelDef[] = [
   {
     id: "nodetool/director",
-    name: "NodeTool Director",
+    name: "Wisa Director",
     kind: "language",
     blurb: "Writes and directs. Not user-selectable.",
     delegate: { provider: "anthropic", model: "claude-sonnet-5" }
   },
   {
     id: "nodetool/free",
-    name: "NodeTool Free",
+    name: "Wisa Free",
     kind: "language",
     blurb: "Free text models, chosen by OpenRouter. Uses no credits.",
     delegate: { provider: "openrouter", model: "openrouter/free" }
@@ -154,7 +154,7 @@ export const NODETOOL_MODELS: readonly NodetoolModelDef[] = [
   },
   {
     id: "nodetool/kokoro",
-    name: "NodeTool Voice",
+    name: "Wisa Voice",
     kind: "tts",
     blurb: "Eight voices for reading a script aloud.",
     tasks: ["text_to_speech"],

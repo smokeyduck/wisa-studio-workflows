@@ -1,8 +1,8 @@
 # @nodetool-ai/image-nodes
 
-Image-processing nodes for [NodeTool](https://nodetool.ai).
+Image-processing nodes for [Wisa](https://nodetool.ai).
 
-A pack of image nodes for NodeTool workflows: resize, crop, and composite images;
+A pack of image nodes for Wisa workflows: resize, crop, and composite images;
 color-grade and filter with a Sharp-based and WebGPU-shader pipeline; draw
 gradients and text; warp, mask, and key; and run AI image generation, upscaling,
 and background removal.
@@ -90,5 +90,5 @@ same sharp call.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

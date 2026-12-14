@@ -58,7 +58,7 @@
     "dist",
     "README.md"
   ],
-  "description": "NodeTool deployment toolkit — Docker image builds, SSH/compose provisioning, and self-hosted server management",
+  "description": "Wisa deployment toolkit — Docker image builds, SSH/compose provisioning, and self-hosted server management",
   "keywords": [
     "nodetool",
     "ai",

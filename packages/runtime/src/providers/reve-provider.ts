@@ -1,6 +1,6 @@
 /**
  * Reve Provider — exposes Reve's image API (create / edit) through the standard
- * {@link BaseProvider} interface so Reve models work from NodeTool's generic
+ * {@link BaseProvider} interface so Reve models work from Wisa's generic
  * image-generation nodes (model picker), and surfaces the `REVE_API_KEY` secret
  * in Settings → API Keys.
  *

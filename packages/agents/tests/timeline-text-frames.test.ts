@@ -21,7 +21,7 @@ import {
 } from "@nodetool-ai/timeline/scene";
 import { registerBundledFonts } from "@nodetool-ai/timeline/fonts/node";
 
-// Draw in the face NodeTool ships, the way every production rasterizer does
+// Draw in the face Wisa ships, the way every production rasterizer does
 // (`timeline-preview/rasterize.ts`, `video-nodes/.../rasterizers.ts`). Without
 // this the styles below are set in `Inter` and drawn in whatever the machine
 // falls back to, so every pixel assertion here measures a font the product

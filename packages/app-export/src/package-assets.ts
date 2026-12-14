@@ -1,7 +1,7 @@
 /**
  * Sample files a bundle references as `package://<package>/<path>`.
  *
- * Example apps seed inputs with files that ship inside NodeTool's node
+ * Example apps seed inputs with files that ship inside Wisa's node
  * packages. Those files are not on npm, so the exported project carries a copy
  * under `assets/<package>/<path>` and its server resolves the URIs from there.
  */

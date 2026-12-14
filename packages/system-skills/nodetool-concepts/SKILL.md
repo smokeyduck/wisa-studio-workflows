@@ -1,12 +1,12 @@
 ---
 name: nodetool-concepts
-description: "Explain how NodeTool works: projects, threads, memory, assets, generations, workflows and jobs, entities, each document kind, skills and model discovery."
+description: "Explain how Wisa works: projects, threads, memory, assets, generations, workflows and jobs, entities, each document kind, skills and model discovery."
 featured: true
 ---
 
-# NodeTool concepts
+# Wisa concepts
 
-NodeTool is a visual AI workspace where an agent and editable documents share
+Wisa is a visual AI workspace where an agent and editable documents share
 the work. It handles text, images, audio, video, data, 3D and games, with
 local models or connected providers. Use this skill to explain a concept, or
 to check how two of them relate, before you act on an assumption.
@@ -102,7 +102,7 @@ that can be snapshotted and restored.
   images.
 - A 3D model document holds glTF objects, transforms, materials, lights and
   cameras, and renders headlessly. A 3D model can also sit on a timeline.
-- A built-in game runs in NodeTool's own engine. It has a mutable draft and
+- A built-in game runs in Wisa's own engine. It has a mutable draft and
   immutable published revisions, asset slots for generated or imported art,
   audio and fonts, a deterministic playtest that can prove a level is
   winnable, and a build step that exports a standalone web player. Shipped

@@ -42,7 +42,7 @@ export interface HfHubModel {
 }
 
 export interface SearchHfHubOptions {
-  /** Nodetool HF model type (must map to a known query or be a GENERIC type with --task). */
+  /** Wisa HF model type (must map to a known query or be a GENERIC type with --task). */
   modelType: string;
   /** Optional HF Hub task filter (e.g. "text-to-speech"). Required for GENERIC_HF_TYPES. */
   task?: string;

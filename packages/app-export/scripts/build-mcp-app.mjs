@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Bundles the MCP Apps renderer (`mcp-app/`) into one self-contained HTML page
- * and embeds it in `src/mcp-app-renderer.generated.ts`. The NodeTool MCP
+ * and embeds it in `src/mcp-app-renderer.generated.ts`. The Wisa MCP
  * server serves that string as its `ui://` mini app resource, so the page can
  * load nothing at runtime: a host's sandbox allows inline script and style
  * only.
@@ -65,7 +65,7 @@ export async function renderMcpAppModule() {
     "<head>",
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1" />',
-    "<title>NodeTool app</title>",
+    "<title>Wisa app</title>",
     `<style>${inlineStyle(css.trim())}</style>`,
     "</head>",
     "<body>",

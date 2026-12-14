@@ -1,6 +1,6 @@
 # @nodetool-ai/app-runtime
 
-The runtime core for NodeTool mini apps, with no framework and no dependencies.
+The runtime core for Wisa mini apps, with no framework and no dependencies.
 A mini app is a UI document plus typed bindings to workflow operations — all
 computation stays in the graph, so the only semantics this layer owns are
 document parsing, binding resolution, instance state, the streaming fold, run

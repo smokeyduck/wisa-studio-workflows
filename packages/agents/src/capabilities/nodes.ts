@@ -266,7 +266,7 @@ const searchNodes: CapabilityExport = {
       return {
         total: 0,
         results: [],
-        // A bare empty list reads as "NodeTool cannot do this", and the model
+        // A bare empty list reads as "Wisa cannot do this", and the model
         // goes on guessing node types. Say which of the two filters that are
         // on by default could be hiding the answer, and where else to look.
         note:

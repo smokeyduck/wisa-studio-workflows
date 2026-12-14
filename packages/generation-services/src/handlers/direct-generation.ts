@@ -606,7 +606,7 @@ export class DirectGenerationService {
       return this.runDirectTextGenerationInner(req, provider);
     }
 
-    // NodeTool's managed provider: admit against the balance (including
+    // Wisa's managed provider: admit against the balance (including
     // in-flight reservations), hold the estimate for the duration of the call
     // so concurrent requests admit against each other, and record the real
     // token cost as a prediction row so the balance decrements.
@@ -887,7 +887,7 @@ export class DirectGenerationService {
       }
     }
 
-    // NodeTool's managed provider: admit against the balance (including
+    // Wisa's managed provider: admit against the balance (including
     // in-flight reservations), reserve the unit-price estimate for the
     // duration of the call, and record the spend as a prediction row so the
     // balance actually decrements. Cost is the larger of the delegate's own

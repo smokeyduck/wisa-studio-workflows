@@ -1,6 +1,6 @@
 # MCP commands
 
-Register NodeTool with detected MCP clients in one command:
+Register Wisa with detected MCP clients in one command:
 
 ```bash
 npx -y @nodetool-ai/cli-mcp install

@@ -26,7 +26,7 @@ export const ClientErrorCode = {
   missingCapability: "missing_capability",
   /** The daemon of the folder serves another database. Details: `{database}`. */
   otherDatabase: "other_database",
-  /** A NodeTool server holds `writer.lock`. Details: `{baseUrl}` when it publishes one. */
+  /** A Wisa server holds `writer.lock`. Details: `{baseUrl}` when it publishes one. */
   serverOwns: "server_owns",
   /** Another app holds `writer.lock`. Details: `{holder, pid}`. */
   writerLocked: "writer_locked",

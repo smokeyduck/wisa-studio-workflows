@@ -93,7 +93,7 @@ function fakeRendererRegistry() {
   };
 }
 
-// The bridged file tools are rooted under the NodeTool data dir, and
+// The bridged file tools are rooted under the Wisa data dir, and
 // constructing the server creates that directory. Point it at a temp dir so the
 // suite never touches the developer's real workspace.
 let dataDir: string;
@@ -573,7 +573,7 @@ describe("MCP server surface", () => {
     );
     expect(observation.ok).toBe(false);
     expect(observation.error).toContain(
-      'No connected NodeTool renderer with id "missing"'
+      'No connected Wisa renderer with id "missing"'
     );
   });
 
@@ -640,7 +640,7 @@ describe("MCP server surface", () => {
   });
 
   it("runs an action from a client that sends no title", async () => {
-    // The label is for NodeTool's own UI and the action path discards it, so
+    // The label is for Wisa's own UI and the action path discards it, so
     // requiring it on MCP only rejected callers over a field nobody reads.
     const client = await connectClient();
     const { tools } = await client.listTools();
@@ -1054,7 +1054,7 @@ describe("stdio HTTP forwarding", () => {
     const failed = await forwarder.reply(2);
 
     expect(failed.error).toMatchObject({
-      message: expect.stringContaining("NodeTool server request failed")
+      message: expect.stringContaining("Wisa server request failed")
     });
     expect(
       forwarder.posts.filter((post) => post.method === "tools/list")

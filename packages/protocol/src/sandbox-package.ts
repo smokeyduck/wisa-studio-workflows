@@ -92,7 +92,7 @@ export const SandboxModuleKind = {
 export type SandboxModuleKind =
   (typeof SandboxModuleKind)[keyof typeof SandboxModuleKind];
 
-/** The host-owned portion of a NodeTool pack manifest. */
+/** The host-owned portion of a Wisa pack manifest. */
 export const NodePackHostManifestSchema = z
   .object({
     apiVersion: z.number().optional(),
@@ -273,7 +273,7 @@ const wasmModuleSchema = z
  * A host module entry.
  *
  * `host` is an **id**, never an implementation: the pack ships no code for it,
- * and discovery admits the entry only when the id is in NodeTool's own registry
+ * and discovery admits the entry only when the id is in Wisa's own registry
  * *and* the declaring package is the one that registry pins to it
  * ({@link sandboxHostModuleViolation}). The schema alone cannot decide that —
  * it does not know the package name — so it only pins the shape.

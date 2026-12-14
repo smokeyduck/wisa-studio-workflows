@@ -22,7 +22,7 @@ export function isElevenLabsModelId(modelId: string): boolean {
 
 /**
  * The voice to send for `modelId`. ElevenLabs models take voice ids, so a
- * NodeTool voice name ("Elara") or a retired Default voice becomes the id
+ * Wisa voice name ("Elara") or a retired Default voice becomes the id
  * ElevenLabs serves now. Any other voice passes through unchanged. An empty
  * voice stays empty so the endpoint's own default applies.
  */
@@ -40,7 +40,7 @@ export function vendorVoice(
 /**
  * The preset voices to offer for a reseller model. An ElevenLabs model whose
  * endpoint takes any voice id (`acceptsAnyVoiceId`, or no declared list) lists
- * the NodeTool voice names first, so the picker offers the same voices as the
+ * the Wisa voice names first, so the picker offers the same voices as the
  * direct ElevenLabs provider, then any ids the reseller declares. An endpoint
  * with a closed list offers that list alone.
  */

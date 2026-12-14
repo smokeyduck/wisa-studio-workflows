@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-color",
   "version": "0.8.21",
-  "description": "Color conversion, mixing, and difference (deltaE) inside the NodeTool sandbox, from culori",
+  "description": "Color conversion, mixing, and difference (deltaE) inside the Wisa sandbox, from culori",
   "license": "MIT",
   "dependencies": {
     "culori": "^4.0.2"

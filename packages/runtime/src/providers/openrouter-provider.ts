@@ -42,7 +42,7 @@ const OPENROUTER_HEADERS: Record<string, string> = {
   // Stryker disable next-line StringLiteral
   "HTTP-Referer": "https://nodetool.ai",
   // Stryker disable next-line StringLiteral
-  "X-Title": "NodeTool"
+  "X-Title": "Wisa"
 };
 
 /** Known image-capable models on OpenRouter. */

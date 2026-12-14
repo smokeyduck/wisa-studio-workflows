@@ -1,5 +1,5 @@
 /**
- * The record of the Wan2GP server NodeTool started from an install, kept in
+ * The record of the Wan2GP server Wisa started from an install, kept in
  * that install as `server.json`.
  *
  * The backend starts the server, but the desktop app and the CLI install,

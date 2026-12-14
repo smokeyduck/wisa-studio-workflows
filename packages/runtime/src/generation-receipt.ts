@@ -42,9 +42,9 @@ export interface GenerationProviderRequestOptions {
   readonly callbackToken?: string;
   /** The durable host already owns this idempotency key. */
   readonly skipProvider?: boolean;
-  /** Existing NodeTool generation to use when the idempotency key was reused. */
+  /** Existing Wisa generation to use when the idempotency key was reused. */
   readonly existingGenerationId?: string;
-  /** NodeTool generation identity for concurrent binding callbacks. */
+  /** Wisa generation identity for concurrent binding callbacks. */
   readonly generationId?: string;
   /** This request is owned by a durable host and can be recovered after exit. */
   readonly durable?: boolean;

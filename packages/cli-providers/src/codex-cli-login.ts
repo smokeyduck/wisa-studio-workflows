@@ -2,9 +2,9 @@
  * Reuse the login of the Codex CLI (`codex login`) for the `codex` provider.
  *
  * The Codex CLI keeps its ChatGPT tokens in `$CODEX_HOME/auth.json`
- * (`~/.codex/auth.json` by default). NodeTool's `codex` provider signs in as
+ * (`~/.codex/auth.json` by default). Wisa's `codex` provider signs in as
  * the same OAuth client, so the command line can use that login when the user
- * has not connected Codex inside NodeTool. Only the command line reads this
+ * has not connected Codex inside Wisa. Only the command line reads this
  * file: it runs for the person who owns it, while a server serves other users.
  *
  * OpenAI rotates the refresh token on every refresh. A refreshed token pair is

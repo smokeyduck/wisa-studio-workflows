@@ -17,7 +17,7 @@
  * is the path of its PNG in the zip, and an envelope is the object
  * `{ "ntlayer": { ...envelope } }`, so no base64 stays in the JSON. A vector
  * layer keeps its SVG data URL. Reading the zip puts the images back, so the
- * rest of NodeTool sees the document the row holds.
+ * rest of Wisa sees the document the row holds.
  *
  * A zip without `nodetool/sketch.json`, saved by Krita or GIMP, is read from
  * `stack.xml` as plain raster layers. Its import keeps the sketch as it was
@@ -63,7 +63,7 @@ export const SKETCH_THUMBNAIL_ENTRY = "Thumbnails/thumbnail.png";
 export const SKETCH_THUMBNAIL_SIZE = 256;
 /** The name of the version that keeps a sketch as it was before an import. */
 export const SKETCH_FILE_EDIT_VERSION_NAME = "Before file edit";
-/** The name of the version that keeps a file edit a save in NodeTool replaced. */
+/** The name of the version that keeps a file edit a save in Wisa replaced. */
 export const SKETCH_FILE_REPLACED_VERSION_NAME = "File edit replaced by a save";
 
 /** The sketch fields a sketch file carries. */
@@ -96,7 +96,7 @@ const NTLAYER = "ntlayer:";
 const ENTRY_DATE = new Date(2000, 0, 1);
 const STORED = { level: 0 } as const;
 
-/** OpenRaster `composite-op` for a NodeTool blend mode. */
+/** OpenRaster `composite-op` for a Wisa blend mode. */
 const COMPOSITE_OPS: Record<string, string> = {
   normal: "svg:src-over",
   multiply: "svg:multiply",

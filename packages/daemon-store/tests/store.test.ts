@@ -5326,7 +5326,7 @@ describe("Wave-3 T6 generic rows.* & Task 4 port methods", () => {
     ]);
     await expect(decodeSketchOra(badLenDeflateOra)).rejects.toThrow(/expected/);
 
-    // Plain OpenRaster archive with no nodetool/sketch.json returns "" (not mistaken for tracked NodeTool sketch).
+    // Plain OpenRaster archive with no nodetool/sketch.json returns "" (not mistaken for tracked Wisa sketch).
     const plainOra = buildZipCustom([
       { name: "mimetype", raw: Buffer.from("image/openraster"), method: 0 },
       { name: "stack.xml", raw: Buffer.from('<image w="10" h="10"><stack/></image>'), method: 0 }

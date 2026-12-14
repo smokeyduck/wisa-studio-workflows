@@ -13,7 +13,7 @@
     "access": "public"
   },
   "name": "@nodetool-ai/cli-models",
-  "description": "NodeTool model discovery and Hugging Face cache commands",
+  "description": "Wisa model discovery and Hugging Face cache commands",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

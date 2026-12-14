@@ -58,8 +58,8 @@ const log = createLogger("nodetool.compute.manager");
 const LOCAL_USER_ID = "1";
 
 /**
- * Settings key holding the id of the worker instance the local NodeTool
- * instance has attached to. Singleton for the desktop MVP — any NodeTool
+ * Settings key holding the id of the worker instance the local Wisa
+ * instance has attached to. Singleton for the desktop MVP — any Wisa
  * instance reads it to re-point its Python bridge.
  */
 const ACTIVE_WORKER_KEY = "active_worker_instance_id";
@@ -341,7 +341,7 @@ export class WorkerManager {
     );
   }
 
-  /** The HTTP endpoint of a ComfyUI worker, or null for a NodeTool worker. */
+  /** The HTTP endpoint of a ComfyUI worker, or null for a Wisa worker. */
   async comfyEndpoint(instanceId: string): Promise<string | null> {
     const instance = await this.requireInstance(instanceId);
     const profile = await this.deps.getWorkerProfile(instance.profile_name);

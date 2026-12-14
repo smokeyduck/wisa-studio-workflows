@@ -3,9 +3,9 @@
  * availability. The shipped `nodetool-concepts` skill explains each one in
  * full; this is the part every turn needs.
  */
-export const NODETOOL_PRODUCT_KNOWLEDGE = `# NodeTool product knowledge
+export const NODETOOL_PRODUCT_KNOWLEDGE = `# Wisa product knowledge
 
-NodeTool is a visual AI workspace where an agent and editable documents share
+Wisa is a visual AI workspace where an agent and editable documents share
 the work, on local models or connected providers. The \`nodetool-concepts\`
 skill explains each concept in depth.
 

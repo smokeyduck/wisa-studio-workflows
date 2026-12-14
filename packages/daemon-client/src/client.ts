@@ -1289,7 +1289,7 @@ export class DaemonClient {
     if (entry.resent && error.code === "not_found") {
       this.settle(
         entry,
-        new DaemonError(ClientErrorCode.offline, "the connection to the NodeTool daemon was lost before the import was applied", {
+        new DaemonError(ClientErrorCode.offline, "the connection to the Wisa daemon was lost before the import was applied", {
           subject: "not_applied"
         })
       );
@@ -1330,8 +1330,8 @@ export class DaemonClient {
       this.settle(
         entry,
         violation
-          ? new DaemonError(ClientErrorCode.protocol, `the NodeTool daemon broke the wire protocol: ${reason}`)
-          : new DaemonError(ClientErrorCode.offline, `the connection to the NodeTool daemon was lost: ${reason}`, { subject: "outcome_unknown" })
+          ? new DaemonError(ClientErrorCode.protocol, `the Wisa daemon broke the wire protocol: ${reason}`)
+          : new DaemonError(ClientErrorCode.offline, `the connection to the Wisa daemon was lost: ${reason}`, { subject: "outcome_unknown" })
       );
     }
     this.open.clear();
@@ -1343,7 +1343,7 @@ export class DaemonClient {
         if (!entry.finished) {
           this.settle(
             entry,
-            new DaemonError(ClientErrorCode.offline, `the connection to the NodeTool daemon was lost: ${reason}`, { subject: "outcome_unknown" })
+            new DaemonError(ClientErrorCode.offline, `the connection to the Wisa daemon was lost: ${reason}`, { subject: "outcome_unknown" })
           );
         }
       }

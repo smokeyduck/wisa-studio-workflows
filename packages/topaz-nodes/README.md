@@ -1,8 +1,8 @@
 # @nodetool-ai/topaz-nodes
 
-Topaz Labs image and video enhancement nodes for [NodeTool](https://nodetool.ai).
+Topaz Labs image and video enhancement nodes for [Wisa](https://nodetool.ai).
 
-Run the [Topaz Labs](https://www.topazlabs.com) API inside NodeTool workflows: upscale, sharpen, denoise, restore, and matte images, plus enhance and frame-interpolate video.
+Run the [Topaz Labs](https://www.topazlabs.com) API inside Wisa workflows: upscale, sharpen, denoise, restore, and matte images, plus enhance and frame-interpolate video.
 
 ## Install
 
@@ -28,9 +28,9 @@ npm install @nodetool-ai/topaz-nodes
 
 ## Configuration
 
-Set `TOPAZ_API_KEY` in NodeTool's secret store (Settings → API Keys) or as an environment variable. The runtime's Topaz provider holds the key and sends every request. The nodes never read it.
+Set `TOPAZ_API_KEY` in Wisa's secret store (Settings → API Keys) or as an environment variable. The runtime's Topaz provider holds the key and sends every request. The nodes never read it.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

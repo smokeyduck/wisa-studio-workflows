@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-diff",
   "version": "0.8.21",
-  "description": "Unified text diffs inside the NodeTool sandbox, from the diff library running on the host",
+  "description": "Unified text diffs inside the Wisa sandbox, from the diff library running on the host",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nodetool-ai/nodetool",
-  "title": "NodeTool",
+  "title": "Wisa",
   "description": "Image, video and audio generation, workflows, a video timeline and a game engine over MCP",
   "websiteUrl": "https://docs.nodetool.ai/mcp-server",
   "repository": {

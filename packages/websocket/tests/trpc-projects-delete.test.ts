@@ -2,7 +2,7 @@
  * projects router: what delete and archive do to the project folder (PRD D12,
  * T7, US13).
  *
- * A folder NodeTool created goes to the trash, or its key prefix is deleted
+ * A folder Wisa created goes to the trash, or its key prefix is deleted
  * in object storage. A folder the user brought keeps every file except
  * `.nodetool/`. Workspace rows that are not the project folder go as rows and
  * their files stay. Archive touches nothing.
@@ -308,12 +308,12 @@ describe("projects router: delete and archive", () => {
 
   it("keeps every file of an adopted folder byte-identical and removes .nodetool/ (cloud)", async () => {
     const storage = useCloud();
-    // A managed key, where NodeTool creates folders itself, so only the
+    // A managed key, where Wisa creates folders itself, so only the
     // row's origin says this one was brought.
     const prefix = `${managedWorkspaceKey("user-1")}/projects/${"a".repeat(64)}`;
     const { project, row } = await adoptFolder("Brought", prefix);
     expect(row.isManaged()).toBe(true);
-    // Even with the record NodeTool leaves in folders it creates.
+    // Even with the record Wisa leaves in folders it creates.
     await markFolderCreated(row);
     await filesOf(row).write("footage/take.bin", BINARY);
     await filesOf(row).write("notes.md", "keep me\r\n");
@@ -337,8 +337,8 @@ describe("projects router: delete and archive", () => {
     expect(await filesOf(row).readText("notes.md")).toBe("keep me\r\n");
   });
 
-  it("keeps an adopted folder even when it carries NodeTool's record", async () => {
-    // A folder NodeTool created, then opened again as a project the user
+  it("keeps an adopted folder even when it carries Wisa's record", async () => {
+    // A folder Wisa created, then opened again as a project the user
     // brought. Only the row's origin says it was brought.
     const brought = join(projectsDir, "Old Shoot");
     await mkdir(brought, { recursive: true });
@@ -372,7 +372,7 @@ describe("projects router: delete and archive", () => {
   it("keeps a legacy folder that sits directly inside the projects directory", async () => {
     // A workspace the user added by hand before project folders existed, in
     // the directory that later became PROJECTS_DIR. Its row reads `created`
-    // and its place is where NodeTool creates folders, but NodeTool did not
+    // and its place is where Wisa creates folders, but Wisa did not
     // make it.
     const added = join(projectsDir, "site");
     await mkdir(added, { recursive: true });
@@ -409,12 +409,12 @@ describe("projects router: delete and archive", () => {
 
     expect(result.folder).toEqual({ action: "kept", path: own });
     expect(await digests(own)).toEqual(before);
-    // The folder NodeTool made is no longer the row's, so it is left alone.
+    // The folder Wisa made is no longer the row's, so it is left alone.
     expect(await exists(join(made, ".nodetool", "created.json"))).toBe(true);
   });
 
   it("keeps a folder whose record names another project", async () => {
-    // A copy of a folder NodeTool created for a different project.
+    // A copy of a folder Wisa created for a different project.
     const other = await caller().projects.create({ name: "Original" });
     const copy = join(projectsDir, "Copy");
     await mkdir(join(copy, ".nodetool"), { recursive: true });

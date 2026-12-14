@@ -1,6 +1,6 @@
 # @nodetool-ai/config
 
-Configuration and environment loading for [NodeTool](https://nodetool.ai) — settings, paths, logging, byte limits, and cross-runtime module loading.
+Configuration and environment loading for [Wisa](https://nodetool.ai) — settings, paths, logging, byte limits, and cross-runtime module loading.
 
 This is the base dependency for the backend: it loads and reads environment variables, resolves data/asset/database paths, registers typed settings, configures logging, and diagnoses the running environment. It also provides cross-runtime helpers for importing Node built-ins and optional modules from code that also runs in the browser.
 
@@ -17,7 +17,7 @@ npm install @nodetool-ai/config
 | `loadEnvironment` / `resetEnvironment` | function | Load and reset the process environment (dotenv) |
 | `getEnv` / `requireEnv` | function | Read an env var, optionally throwing if missing |
 | `getByteLimitEnv` | function | Parse a byte-size limit from an env var |
-| `settingCatalog` / `settingDefinition` | function | Read the catalog of every configuration knob NodeTool ships |
+| `settingCatalog` / `settingDefinition` | function | Read the catalog of every configuration knob Wisa ships |
 | `SettingCatalogEntry` | type | One catalog definition: env var, group, description, `isSecret` |
 | `configureLogging` / `getLogLevel` / `createLogger` | function | Configure logging and create named loggers |
 | `LogLevel` / `LoggingOptions` / `Logger` | type | Logging types |
@@ -46,5 +46,5 @@ const token = requireEnv("NODETOOL_TOKEN");
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

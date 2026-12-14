@@ -1,6 +1,6 @@
 # @nodetool-ai/models
 
-Data models for NodeTool, backed by [Drizzle ORM](https://orm.drizzle.team/).
+Data models for Wisa, backed by [Drizzle ORM](https://orm.drizzle.team/).
 
 Supports both **SQLite** (local / Electron) and **PostgreSQL / Supabase** (cloud).
 

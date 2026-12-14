@@ -193,7 +193,7 @@ the frame centre (`{x: 0, y: 0}` is centred, positive y moves down), and `scale`
 is a factor. Frame each image with `frame-composition` rules.
 
 **Type.** `add_text_clip` per headline, with the brand colour and a
-`fontFamily` NodeTool bundles: Inter, Space Grotesk, Bebas Neue, Playfair
+`fontFamily` Wisa bundles: Inter, Space Grotesk, Bebas Neue, Playfair
 Display, Lora or JetBrains Mono. When the brand font is not among them, use
 the closest bundled family and say so. Put an accent word in its own text clip
 in the accent colour, aligned to the line. What the copy says and when it

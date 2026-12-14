@@ -4,7 +4,7 @@
  * handler of `@nodetool-ai/generation-services`, called the way
  * `packages/websocket/src/session/commands.ts` calls it, with the daemon
  * store in place of the Drizzle one. Every other command answers that it
- * needs a NodeTool server.
+ * needs a Wisa server.
  */
 import {
   attachGeneration,

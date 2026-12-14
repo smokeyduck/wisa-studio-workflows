@@ -1,7 +1,7 @@
 /**
  * Wire types for the internal OpenAI-compatible Chat Completions client.
  *
- * These model only the fields NodeTool reads or writes — not the full OpenAI
+ * These model only the fields Wisa reads or writes — not the full OpenAI
  * schema. Gateways diverge from OpenAI in the long tail, so every response
  * field is optional and unknown extra request params ride the index signature.
  */

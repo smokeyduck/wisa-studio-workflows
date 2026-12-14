@@ -1,6 +1,6 @@
 # @nodetool-ai/dsl
 
-Type-safe TypeScript DSL for defining [NodeTool](https://nodetool.ai) workflows.
+Type-safe TypeScript DSL for defining [Wisa](https://nodetool.ai) workflows.
 
 Build a workflow graph in code — nodes, edges, and typed output handles — then run it or export it. Node factories are generated from the registry, so connections are checked at compile time.
 
@@ -81,5 +81,5 @@ See the [DSL guide](../../docs/developer/ts-dsl-guide.md) for before/after examp
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

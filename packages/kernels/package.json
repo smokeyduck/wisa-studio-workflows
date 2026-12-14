@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/kernels",
   "version": "0.8.21",
-  "description": "The NodeTool C++ kernel library (native/kernels) as WebAssembly, with a typed API for batch and streaming nodes",
+  "description": "The Wisa C++ kernel library (native/kernels) as WebAssembly, with a typed API for batch and streaming nodes",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

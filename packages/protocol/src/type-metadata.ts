@@ -1,7 +1,7 @@
 /**
  * TypeMetadata — T-META-1.
  *
- * Parses and represents NodeTool type strings like "list[int]", "union[str, int]",
+ * Parses and represents Wisa type strings like "list[int]", "union[str, int]",
  * "ImageRef", "any". Supports type compatibility checking.
  */
 

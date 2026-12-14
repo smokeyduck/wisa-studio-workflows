@@ -36,7 +36,7 @@ export const MEDIA_ONLY_EXEMPTIONS: Record<string, string> = {
   google_flow:
     "Google Flow image/video generation provider driven through flow.google.com; generateMessage(s) always throws.",
   nodetool:
-    "Delegating provider (NodeTool's managed models): it makes no wire calls " +
+    "Delegating provider (Wisa's managed models): it makes no wire calls " +
     "of its own — chat routes to the delegate named in NODETOOL_MODELS, whose " +
     "own cassette covers the contract. An id outside the curated catalog " +
     "(like the contract model) rejects cleanly.",
@@ -74,7 +74,7 @@ export const MEDIA_ONLY_EXEMPTIONS: Record<string, string> = {
 
 /**
  * Providers whose chat runs inside the user's own logged-in browser tab,
- * reached through the NodeTool extension. They make no HTTP calls of their
+ * reached through the Wisa extension. They make no HTTP calls of their
  * own, so `CassetteProvider` has nothing to record. Their unit tests drive a
  * fake tab instead (`tests/providers/<id>-provider.test.ts`). The contract
  * suite checks that each one needs no secrets and stays off the cloud profile.

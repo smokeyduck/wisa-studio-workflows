@@ -3,7 +3,7 @@
  * capability module, against a fake Apify.
  *
  * Nothing here reaches the network. The client takes an injected `fetch`, so
- * these are assertions about the exact requests NodeTool sends, the exact
+ * these are assertions about the exact requests Wisa sends, the exact
  * classification it puts on each failure, and what it refuses before sending
  * anything at all.
  *

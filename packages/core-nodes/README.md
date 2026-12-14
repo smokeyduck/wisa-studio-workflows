@@ -1,6 +1,6 @@
 # @nodetool-ai/core-nodes
 
-Core logic, control-flow, and input nodes for [NodeTool](https://nodetool.ai).
+Core logic, control-flow, and input nodes for [Wisa](https://nodetool.ai).
 
 The base building blocks for visual AI workflows: constants, control flow (if,
 switch, loops), workflow inputs, variables, subgraphs, and vector store
@@ -43,5 +43,5 @@ list variants.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

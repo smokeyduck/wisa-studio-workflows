@@ -4,7 +4,7 @@
  *   nodetool extension install   register the native host with your browsers
  *   nodetool extension status    say whether the extension is connected
  *
- * The bridge needs no server: Chrome starts the native host when the NodeTool
+ * The bridge needs no server: Chrome starts the native host when the Wisa
  * extension connects, and local clients reach it over a unix socket.
  */
 import type { Command } from "commander";
@@ -12,7 +12,7 @@ import type { Command } from "commander";
 export function registerExtensionCommands(program: Command): void {
   const extension = program
     .command("extension")
-    .description("Set up the NodeTool Chrome extension bridge (no server needed)");
+    .description("Set up the Wisa Chrome extension bridge (no server needed)");
 
   extension
     .command("install")

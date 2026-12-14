@@ -14,7 +14,7 @@
  * client has. A client is one connection, and it has one project open at a
  * time. A folder in object storage has no directory on this host and no
  * outside writer, so it is never watched. Its index is reconciled when the
- * project opens and after NodeTool's own writes.
+ * project opens and after Wisa's own writes.
  */
 import { watch as watchFileSystem } from "node:fs";
 import { sep } from "node:path";
@@ -296,7 +296,7 @@ export class ProjectFolderWatchers {
     if (path === null) {
       watched.whole = true;
     } else {
-      // NodeTool's own files and directories the index never enters.
+      // Wisa's own files and directories the index never enters.
       if (isIgnoredProjectPath(path)) return;
       watched.paths.add(path);
       if (watched.paths.size > WATCH_MAX_PATHS) watched.whole = true;

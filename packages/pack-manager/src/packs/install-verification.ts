@@ -23,7 +23,7 @@ export function projectPins(selection: Pick<InstallSelection, "catalog" | "packs
 
 /**
  * Check a pack project after npm installed it and before any install script
- * or import runs: release pins, one NodeTool version, no second CLI, and at
+ * or import runs: release pins, one Wisa version, no second CLI, and at
  * most one copy of each shared-identity library.
  */
 export function verifyProjectTree(tree: readonly TreePackage[], pins: ProjectPins, coreVersion: string): void {
@@ -33,7 +33,7 @@ export function verifyProjectTree(tree: readonly TreePackage[], pins: ProjectPin
     entries.push(entry);
     byName.set(entry.name, entries);
     if (entry.name === "@nodetool-ai/cli") { throw new Error(`Pack project contains another CLI core package: ${entry.path}`); }
-    if (entry.name.startsWith("@nodetool-ai/") && entry.version !== coreVersion) { throw new Error(`Wrong NodeTool version: ${entry.path}`); }
+    if (entry.name.startsWith("@nodetool-ai/") && entry.version !== coreVersion) { throw new Error(`Wrong Wisa version: ${entry.path}`); }
   }
   for (const pin of pins.pins) {
     const entries = (byName.get(pin.name) ?? []).filter((entry) => !pin.installPath || entry.path === pin.installPath);

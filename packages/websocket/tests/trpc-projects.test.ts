@@ -611,7 +611,7 @@ describe("projects router: project folders", () => {
 
   async function manifest(workspaceId: string): Promise<unknown> {
     const row = await Workspace.find("user-1", workspaceId);
-    // Read the way NodeTool writes it: the folder's own workspace refuses
+    // Read the way Wisa writes it: the folder's own workspace refuses
     // every path in `.nodetool/`.
     const nodetoolDir = row ? nodetoolDirFromRow(row) : null;
     const text = await nodetoolDir?.readText("project.json");

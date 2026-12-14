@@ -162,7 +162,7 @@ describe("NodetoolProvider", () => {
         },
         prompt: "a fox"
       })
-    ).rejects.toThrow(/Unknown NodeTool model/);
+    ).rejects.toThrow(/Unknown Wisa model/);
   });
 
   describe("the operator's model whitelist", () => {

@@ -434,7 +434,7 @@ export function maiVoiceSsml(args: {
 
 const SPEECH_REGION = /^[a-z0-9]+$/;
 
-/** Speech output formats keyed by NodeTool audio format. */
+/** Speech output formats keyed by Wisa audio format. */
 export const MAI_VOICE_FORMATS: Record<string, { header: string; mime: string }> = {
   mp3: { header: "audio-24khz-160kbitrate-mono-mp3", mime: "audio/mpeg" },
   wav: { header: "riff-24khz-16bit-mono-pcm", mime: "audio/wav" },

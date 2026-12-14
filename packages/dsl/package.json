@@ -5,7 +5,7 @@
     "node": ">=22.0.0"
   },
   "version": "0.8.21",
-  "description": "Type-safe TypeScript DSL for defining NodeTool workflows",
+  "description": "Type-safe TypeScript DSL for defining Wisa workflows",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",

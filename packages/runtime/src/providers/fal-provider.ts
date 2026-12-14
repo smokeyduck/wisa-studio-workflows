@@ -473,7 +473,7 @@ function setVoiceField(
   if (voice) {
     if (choices.length === 0) {
       // A free-form voice field takes any voice id. ElevenLabs endpoints get
-      // the id for a NodeTool voice name or a retired Default voice.
+      // the id for a Wisa voice name or a retired Default voice.
       b.set(name, vendorVoice(modelId, voice));
       return;
     }

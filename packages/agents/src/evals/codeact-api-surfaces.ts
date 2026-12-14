@@ -231,15 +231,15 @@ const HANDBOOK: CollectionDoc[] = [
 const WEB_PAGES: WebPage[] = [
   {
     url: "https://example.dev/nodetool/release-notes",
-    title: "NodeTool 4.2 release notes",
-    snippet: "Everything that shipped in the NodeTool 4.2 release.",
+    title: "Wisa 4.2 release notes",
+    snippet: "Everything that shipped in the Wisa 4.2 release.",
     text:
-      "NodeTool 4.2 release notes. Agent actions now run inside a QuickJS " +
+      "Wisa 4.2 release notes. Agent actions now run inside a QuickJS " +
       "sandbox. The release ships 58 packages and one desktop app."
   },
   {
     url: "https://example.dev/nodetool/pricing",
-    title: "NodeTool pricing",
+    title: "Wisa pricing",
     snippet: "Plans and per-seat prices.",
     text: "The team plan costs 20 euro per seat per month."
   },
@@ -413,7 +413,7 @@ function createWorld() {
             {
               id: "line_1",
               speaker: "Narrator",
-              text: "Welcome to NodeTool.",
+              text: "Welcome to Wisa.",
               status: "voiced",
               take: "asset://take_line_1",
               duration_seconds: 2
@@ -481,7 +481,7 @@ function createWorld() {
         }
       ]
     ]),
-    // NodeTool's own configuration. A setting has a declared shape; a secret
+    // Wisa's own configuration. A setting has a declared shape; a secret
     // has only a name and whether it exists — which is the whole point of the
     // split the `settings` capabilities enforce.
     settingCatalog: [
@@ -1289,7 +1289,7 @@ export function createSurfaceApiTools(recorder: CodeActToolRecorder): Tool[] {
             query,
             results: [
               {
-                title: "NodeTool 4.2 lands the CodeAct sandbox",
+                title: "Wisa 4.2 lands the CodeAct sandbox",
                 url: "https://news.example.dev/nodetool-4-2",
                 published: "2026-07-02"
               }
@@ -1418,7 +1418,7 @@ export function createSurfaceApiTools(recorder: CodeActToolRecorder): Tool[] {
     // -- settings ---------------------------------------------------------
     tool(
       "list_settings",
-      "List NodeTool's configuration settings.",
+      "List Wisa's configuration settings.",
       obj({ group: S }),
       (params) => {
         const group = str(params["group"]).toLowerCase();
@@ -2458,7 +2458,7 @@ export const CODEACT_API_SURFACE_CASES: readonly CodeActEvalCase[] = [
       "Search the web, open the page, and report facts only the page carries",
     namespaces: ["web"],
     objective:
-      "Find our NodeTool 4.2 release-notes page on the web and read it. " +
+      "Find our Wisa 4.2 release-notes page on the web and read it. " +
       "Finish with {url, version, sandbox}: the page's URL, the release " +
       "version, and the name of the JavaScript engine the release runs agent " +
       "actions in. The engine is not in the search snippet — you have to open " +

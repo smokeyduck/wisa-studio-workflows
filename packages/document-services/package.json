@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/document-services",
   "version": "0.8.21",
-  "description": "Shared document services for NodeTool hosts",
+  "description": "Shared document services for Wisa hosts",
   "type": "module",
   "sideEffects": false,
   "engines": {

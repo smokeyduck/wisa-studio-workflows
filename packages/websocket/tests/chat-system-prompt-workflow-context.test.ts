@@ -31,7 +31,7 @@ describe("buildChatAgentSystemPrompt — the workflow the turn is bound to", () 
   it.each(sources)("keeps product knowledge with surface guidance (%s)", (source) => {
     for (const mode of ["default", "auto", "plan"] as const) {
       const prompt = buildChatAgentSystemPrompt(mode, "Help edit this document.", { source });
-      expect(prompt.match(/# NodeTool product knowledge/g)).toHaveLength(1);
+      expect(prompt.match(/# Wisa product knowledge/g)).toHaveLength(1);
       expect(prompt).toContain("A project groups related work");
       expect(prompt).toContain("A workflow is a saved, repeatable graph");
       expect(prompt).toContain("characters, locations, styles, and props");

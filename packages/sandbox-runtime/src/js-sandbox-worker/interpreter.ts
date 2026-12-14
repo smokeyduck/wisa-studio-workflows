@@ -611,11 +611,11 @@ export function createGuestModuleHost(
     if (module.kind === "host") {
       // A host entry has no guest source of its own either: its specifier
       // resolves to a facade generated from the protocol registry, so the guest
-      // surface of a host module is decided by NodeTool, never by the pack.
+      // surface of a host module is decided by Wisa, never by the pack.
       const spec = sandboxHostModule(module.hostId);
       if (spec === undefined) {
         throw new Error(
-          `${module.specifier}: "${module.hostId}" is not a host module NodeTool implements`
+          `${module.specifier}: "${module.hostId}" is not a host module Wisa implements`
         );
       }
       specifiers.set(module.specifier, entryId);

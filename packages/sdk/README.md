@@ -1,6 +1,6 @@
 # `@nodetool-ai/sdk`
 
-TypeScript SDK for the NodeTool server.
+TypeScript SDK for the Wisa server.
 
 - **Fully-typed tRPC client** covering the entire `AppRouter` surface
   (threads, messages, models, workflows, jobs, assets, settings, …) —
@@ -12,7 +12,7 @@ TypeScript SDK for the NodeTool server.
 
 ## Install
 
-This package lives inside the NodeTool monorepo. From a workspace
+This package lives inside the Wisa monorepo. From a workspace
 that depends on it (`@nodetool-ai/sdk: "*"`), import directly:
 
 ```ts

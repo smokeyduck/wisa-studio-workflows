@@ -1,5 +1,5 @@
 /**
- * The `settings` capability module — NodeTool's own configuration, reachable
+ * The `settings` capability module — Wisa's own configuration, reachable
  * from sandboxed code as `@nodetool-ai/sandbox-nodetool/settings`.
  *
  * The catalog it reads is `@nodetool-ai/config`'s `settingCatalog()`, the same
@@ -99,7 +99,7 @@ function unknownSetting(key: string): Record<string, unknown> {
     .slice(0, 10);
   return refuse(
     "unknown_setting",
-    `NodeTool declares no setting named "${key}".` +
+    `Wisa declares no setting named "${key}".` +
       (near.length === 0
         ? " Call list_settings to see what it does declare."
         : ` Did you mean: ${near.join(", ")}?`)
@@ -266,7 +266,7 @@ const listSecrets: CapabilityExport = {
         storedKeys.has(def.envVar) ||
         (Boolean(process.env[def.envVar]) && mayUseServerCredential(def.envVar))
     }));
-    // A credential stored under a name NodeTool does not ship — a user's own,
+    // A credential stored under a name Wisa does not ship — a user's own,
     // or one a previous request_secret created. It is configured by
     // definition, and hiding it would have code ask for what already exists.
     for (const key of storedKeys) {

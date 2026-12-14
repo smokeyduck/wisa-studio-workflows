@@ -1,5 +1,5 @@
 /**
- * NodeTool's port type vocabulary, and the near-misses worth catching.
+ * Wisa's port type vocabulary, and the near-misses worth catching.
  *
  * A dynamic slot's type lands verbatim on the node's `dynamic_inputs` /
  * `dynamic_outputs`, and handle compatibility is decided by comparing those
@@ -11,12 +11,12 @@
  * Rejecting every unrecognized name would be wrong: asset and node-defined
  * types are legitimate and unbounded. What is worth rejecting is the specific
  * failure mode that actually occurs — JSON Schema and TypeScript spellings of
- * types NodeTool already has under another name.
+ * types Wisa already has under another name.
  */
 import type { TypeMetaLike } from "./type-compat.js";
 import { isObjectLike, isString } from "./type-predicates.js";
 
-/** Scalar and container types every NodeTool install understands. */
+/** Scalar and container types every Wisa install understands. */
 export const CORE_PORT_TYPES = [
   "any",
   "str",
@@ -37,7 +37,7 @@ export const CORE_PORT_TYPES = [
 ] as const;
 
 /**
- * Spellings that get reached for which NodeTool spells differently. JSON Schema
+ * Spellings that get reached for which Wisa spells differently. JSON Schema
  * (`integer`, `string`, `boolean`, `object`, `array`, `null`) and TypeScript
  * (`String`, `Number`, `Record`) both appear in practice.
  */
@@ -60,7 +60,7 @@ const ALIASES: ReadonlyMap<string, string> = new Map([
   ["void", "any"]
 ]);
 
-/** The NodeTool name for a known alias, case-insensitively. */
+/** The Wisa name for a known alias, case-insensitively. */
 export const canonicalPortType = (type: string): string | undefined =>
   ALIASES.get(type.trim().toLowerCase());
 

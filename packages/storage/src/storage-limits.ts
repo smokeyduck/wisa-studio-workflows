@@ -27,7 +27,7 @@ export function getMaxLocalUploadBytes(): number {
 }
 
 /**
- * An upload larger than a storage limit: NodeTool's own cap or the backend's
+ * An upload larger than a storage limit: Wisa's own cap or the backend's
  * (the Supabase project's global file size limit). Hosts map it to a 413.
  */
 export class UploadTooLargeError extends Error {

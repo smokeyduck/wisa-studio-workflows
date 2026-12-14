@@ -2,7 +2,7 @@
  * Bridge configuration: environment variables plus an optional
  * `telegram-bot.json`, validated at the boundary (design §11).
  *
- * Everything the bridge needs to reach Telegram and the NodeTool server is an
+ * Everything the bridge needs to reach Telegram and the Wisa server is an
  * env var; the JSON file carries only the tuning knobs an operator changes
  * without redeploying. Both are parsed with zod so a bad value fails at
  * startup naming the field, not on the first message.
@@ -16,7 +16,7 @@ import { z } from "zod";
 export interface TelegramBotConfig {
   /** Bot token from @BotFather. */
   readonly botToken: string;
-  /** Base URL of the NodeTool server, no trailing slash. */
+  /** Base URL of the Wisa server, no trailing slash. */
   readonly apiUrl: string;
   /** Service token the server recognizes as the messaging integration. */
   readonly integrationToken: string;

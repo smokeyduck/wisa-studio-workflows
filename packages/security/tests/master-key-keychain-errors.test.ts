@@ -3,7 +3,7 @@
  *
  * A KeychainAccessError must carry BOTH the specific failing operation ("Unable
  * to read/store master key…") and the actionable remediation hint ("Allow
- * NodeTool access…"). Operators rely on this text to distinguish a locked
+ * Wisa access…"). Operators rely on this text to distinguish a locked
  * keychain from other startup failures, so the full message — not just one half
  * of it — is part of the contract.
  */
@@ -46,7 +46,7 @@ describe("keychain access errors", () => {
     expect((error as Error).name).toBe("KeychainAccessError");
     expect((error as Error).message).toBe(
       "Unable to read master key from system keychain: Keychain locked. " +
-        "Allow NodeTool access to the system keychain when prompted. " +
+        "Allow Wisa access to the system keychain when prompted. " +
         HEADLESS_HINT
     );
   });
@@ -63,7 +63,7 @@ describe("keychain access errors", () => {
     expect(error).toBeInstanceOf(KeychainAccessError);
     expect((error as Error).message).toBe(
       "Unable to store master key in system keychain: Access denied. " +
-        "Allow NodeTool access to the system keychain when prompted. " +
+        "Allow Wisa access to the system keychain when prompted. " +
         HEADLESS_HINT
     );
   });

@@ -1,11 +1,11 @@
 /**
- * Bringing actor-produced bytes into NodeTool.
+ * Bringing actor-produced bytes into Wisa.
  *
  * An actor that makes a file — a screenshot, a downloaded video, a rendered
  * PDF — does not hand back the bytes. It hands back a URL into Apify's storage,
- * and those URLs expire. Returning one as if it were a NodeTool asset produces
+ * and those URLs expire. Returning one as if it were a Wisa asset produces
  * a workflow that works today and is broken next week, so anything worth
- * keeping is fetched through trusted host code and written to NodeTool storage
+ * keeping is fetched through trusted host code and written to Wisa storage
  * here.
  *
  * Three properties this file exists to hold:

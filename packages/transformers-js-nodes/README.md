@@ -1,6 +1,6 @@
 # @nodetool-ai/transformers-js-nodes
 
-Hugging Face Transformers.js nodes for [NodeTool](https://nodetool.ai).
+Hugging Face Transformers.js nodes for [Wisa](https://nodetool.ai).
 
 Run NLP, vision, and audio models locally in visual AI workflows via
 Transformers.js and ONNX Runtime — no API keys, no cloud. Models download from
@@ -28,5 +28,5 @@ All node types are under the `transformers.*` namespace.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

@@ -13,7 +13,7 @@
  * `BaseProvider.listGenerations` / `getGeneration` — generations this
  * installation never ran, and the price the provider billed rather than the
  * estimate. Those are the provider's rows, scoped by the account the API key
- * belongs to, not by NodeTool's user id.
+ * belongs to, not by Wisa's user id.
  *
  * Design: docs/media-generation-tracking-design.md § 10.
  */

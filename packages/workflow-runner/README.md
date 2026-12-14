@@ -1,6 +1,6 @@
 # @nodetool-ai/workflow-runner
 
-Portable workflow runner — turns a graph + NodeRegistry into a `(Request) => Response` handler for Vercel, Cloudflare Workers, or any Web-standard runtime, for [NodeTool](https://nodetool.ai).
+Portable workflow runner — turns a graph + NodeRegistry into a `(Request) => Response` handler for Vercel, Cloudflare Workers, or any Web-standard runtime, for [Wisa](https://nodetool.ai).
 
 Wraps the kernel `WorkflowRunner` with a transport- and runtime-agnostic surface: an async-generator streaming API and a Server-Sent-Events HTTP handler built on Web-standard `Request`/`Response`/`ReadableStream`. Runs on Vercel (Node + Edge), Cloudflare Workers, Bun, and Deno. A `./browser` entry runs graphs entirely in-browser.
 
@@ -53,5 +53,5 @@ for await (const message of runWorkflow({ graph, registry, params })) {
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

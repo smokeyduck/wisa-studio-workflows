@@ -1,6 +1,6 @@
 # whisper.cpp
 
-Local speech recognition providers and streaming transcription for NodeTool.
+Local speech recognition providers and streaming transcription for Wisa.
 
 Install `@fugood/whisper.node@1.1.3` through the desktop Package Manager.
 Download GGML ASR models from `ggerganov/whisper.cpp` through Models.

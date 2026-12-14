@@ -30,7 +30,7 @@ export function setDreaminaPageRunner(runner: DreaminaPageRunner | null): void {
 }
 
 /**
- * The tab the NodeTool extension attaches to. The shared tab unfreezes a
+ * The tab the Wisa extension attaches to. The shared tab unfreezes a
  * background tab before each script: a frozen page runs the script but not
  * its own request callbacks, so every request would stall.
  */

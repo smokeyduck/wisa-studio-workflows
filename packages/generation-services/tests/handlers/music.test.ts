@@ -140,7 +140,7 @@ describe("music mode without any decoder backend", () => {
     const refusal = run(memory, provider, "fal");
     await expect(refusal).rejects.toThrow(
       `Local mode cannot decode the output of the music model ${MODEL} yet. ` +
-        "A NodeTool server can: connect a server to use this model."
+        "A Wisa server can: connect a server to use this model."
     );
     // A permanent refusal: NOT_IMPLEMENTED is not retried, as INTERNAL_ERROR would be.
     await expect(refusal).rejects.toMatchObject({ code: "NOT_IMPLEMENTED" });

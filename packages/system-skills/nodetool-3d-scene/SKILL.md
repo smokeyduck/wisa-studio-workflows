@@ -1,10 +1,10 @@
 ---
 name: nodetool-3d-scene
-description: "Build, edit, validate or render a NodeTool 3D model: glTF primitives, transforms, lights, material colors, blockout sets with posed figures and named cameras, generated meshes, and headless Blender renders. For a playable 3D game, use native-game."
+description: "Build, edit, validate or render a Wisa 3D model: glTF primitives, transforms, lights, material colors, blockout sets with posed figures and named cameras, generated meshes, and headless Blender renders. For a playable 3D game, use native-game."
 featured: true
 ---
 
-# Work a NodeTool 3D model
+# Work a Wisa 3D model
 
 A 3D model is a `.glb` or `.gltf` **asset**, addressed by its asset id. The
 capabilities edit the stored glTF in place and save it back over the same asset,
@@ -189,7 +189,7 @@ is left out and reported as a `model3d_unavailable` degradation.
 
 ## Reference
 
-In a NodeTool checkout, these repository sources go further:
+In a Wisa checkout, these repository sources go further:
 
 - `docs/harnesses.md` § 3D scene tools
 - `docs/harnesses.md` § 3D clips in preview_timeline_frame

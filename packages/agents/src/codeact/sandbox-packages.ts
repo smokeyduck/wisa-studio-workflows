@@ -148,7 +148,7 @@ export function mountActionModules(
   allowed: readonly string[],
   catalog: SandboxModuleCatalog | null | undefined,
   /**
-   * Specifiers the host mounted itself — NodeTool's own capability modules.
+   * Specifiers the host mounted itself — Wisa's own capability modules.
    * They are not pack code and never went through consent, so they are neither
    * checked against the allowlist nor resolved through the catalog.
    */

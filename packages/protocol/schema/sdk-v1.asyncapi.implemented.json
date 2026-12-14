@@ -24,8 +24,8 @@
     }
   },
   "info": {
-    "description": "MessagePack WebSocket contract for NodeTool SDK v1 RPC and workflow execution. JSON text remains diagnostic compatibility behavior.",
-    "title": "NodeTool SDK WebSocket API",
+    "description": "MessagePack WebSocket contract for Wisa SDK v1 RPC and workflow execution. JSON text remains diagnostic compatibility behavior.",
+    "title": "Wisa SDK WebSocket API",
     "version": "1"
   },
   "operations": {

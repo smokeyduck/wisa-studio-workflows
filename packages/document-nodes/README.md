@@ -1,6 +1,6 @@
 # @nodetool-ai/document-nodes
 
-Editable document I/O nodes for [NodeTool](https://nodetool.ai).
+Editable document I/O nodes for [Wisa](https://nodetool.ai).
 
 List, load, and save editable documents in visual AI workflows.
 
@@ -17,5 +17,5 @@ npm install @nodetool-ai/document-nodes
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

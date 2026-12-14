@@ -1,6 +1,6 @@
 ---
 name: video-clone
-description: "Analyze a reference video and recreate its shot structure with a new product or cast in NodeTool."
+description: "Analyze a reference video and recreate its shot structure with a new product or cast in Wisa."
 ---
 
 **Load `/storyboard-core` first.** It carries the loop, the tool contract and

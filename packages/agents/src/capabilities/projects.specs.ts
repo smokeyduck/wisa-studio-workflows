@@ -167,7 +167,7 @@ export const deleteProjectSpec: CapabilitySpec = {
     "Permanently delete a project you own, with every document, " +
     "conversation, asset record and job in it. This cannot be undone. The " +
     "result's folder field says what happened to the project folder: a " +
-    "folder NodeTool created is trashed (moved to the OS trash), moved_aside " +
+    "folder Wisa created is trashed (moved to the OS trash), moved_aside " +
     "(moved to .trash in the projects folder) or removed (cloud storage), " +
     "and a folder the user brought is kept with every file except " +
     ".nodetool/. Tell the user where the folder is. Confirm with the user " +

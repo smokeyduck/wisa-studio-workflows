@@ -61,7 +61,7 @@ export function buildProtectedResourceMetadata(
     authorization_servers: [base],
     scopes_supported: ["mcp"],
     bearer_methods_supported: ["header"],
-    resource_name: "NodeTool MCP"
+    resource_name: "Wisa MCP"
   };
 }
 

@@ -343,7 +343,7 @@ describe("sketch zip", () => {
     const versions = await ImageDocumentVersion.listForDocument(row.id);
     expect(versions.length).toBe(before + 1);
     expect(versions.map((version) => version.name)).toContain("Before file edit");
-    // The file is written again in NodeTool's own form.
+    // The file is written again in Wisa's own form.
     expect((await zipAt("Sketches/Fox.sketch.ora"))["nodetool/sketch.json"]).toBeDefined();
   });
 

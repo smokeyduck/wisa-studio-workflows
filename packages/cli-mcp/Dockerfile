@@ -1,6 +1,6 @@
 # Image for MCP directories that build and inspect servers in a container,
 # such as Glama. It installs the published @nodetool-ai/cli-mcp package and
-# starts the NodeTool MCP server over stdio. It needs no secrets: tools that
+# starts the Wisa MCP server over stdio. It needs no secrets: tools that
 # call a provider report the missing key when they run.
 #
 #   docker build -t nodetool-mcp packages/cli-mcp

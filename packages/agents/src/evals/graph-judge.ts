@@ -60,9 +60,9 @@ const JUDGE_MAX_TOKENS = 900;
 const MAX_PROP_CHARS = 300;
 const MAX_GRAPH_CHARS = 14_000;
 
-const SYSTEM_PROMPT = `You review a NodeTool workflow graph that an agent authored for an objective.
+const SYSTEM_PROMPT = `You review a Wisa workflow graph that an agent authored for an objective.
 
-A NodeTool graph is a dataflow DAG. Each node has a type (for example
+A Wisa graph is a dataflow DAG. Each node has a type (for example
 nodetool.input.StringInput, nodetool.agents.Agent, nodetool.image.TextToImage,
 nodetool.code.Code, nodetool.output.Output) and properties. An edge carries one
 output handle of a node into one input property of another. Input nodes receive

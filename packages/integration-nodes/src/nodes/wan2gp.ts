@@ -1,6 +1,6 @@
 /**
  * Nodes for a Wan2GP server: the one the Package Manager installs, which
- * NodeTool starts on demand, or one the user runs and names in
+ * Wisa starts on demand, or one the user runs and names in
  * WAN2GP_MCP_URL.
  *
  * Every call goes through the `wangp` provider resolved from the processing

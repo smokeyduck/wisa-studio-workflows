@@ -16,7 +16,7 @@ export const GRAPH_PLANNER_EVAL_CASES: readonly GraphPlannerEvalCase[] = [
     description: "Single LLM step with one wired input and one output",
     objective:
       "Take the input text and produce a one-paragraph summary of it with an LLM step. Output the summary.",
-    inputs: { text: "NodeTool is a visual AI workflow platform..." },
+    inputs: { text: "Wisa is a visual AI workflow platform..." },
     expect: {
       requireConnected: true,
       requiredInputNames: ["text"],
@@ -59,7 +59,7 @@ export const GRAPH_PLANNER_EVAL_CASES: readonly GraphPlannerEvalCase[] = [
     description: "Two chained LLM steps, both results surfaced as outputs",
     objective:
       "Take the input text, summarize it in one paragraph with an LLM step, then translate that summary to German with a second LLM step. Output both the summary and the translation.",
-    inputs: { text: "NodeTool is a visual AI workflow platform..." },
+    inputs: { text: "Wisa is a visual AI workflow platform..." },
     expect: {
       requireConnected: true,
       requiredInputNames: ["text"],

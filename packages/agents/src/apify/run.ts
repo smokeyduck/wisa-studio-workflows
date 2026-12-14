@@ -5,7 +5,7 @@
  * The lifecycle is start → poll → collect, and each step exists to answer a
  * failure the others cannot. Polling rather than a synchronous run is what
  * makes the run *abortable*: the run id exists from the first response, so a
- * NodeTool cancellation has something concrete to abort on Apify's side rather
+ * Wisa cancellation has something concrete to abort on Apify's side rather
  * than merely abandoning an HTTP request while the actor keeps billing.
  *
  * Cancellation is the reason this file is not three inline calls in the

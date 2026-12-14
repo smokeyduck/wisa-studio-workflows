@@ -91,7 +91,7 @@ export function createSandboxHostDispatcher(
     const spec = sandboxHostModule(module.hostId);
     if (spec === undefined) {
       throw new SandboxHostModuleError(
-        `${module.specifier}: "${module.hostId}" is not a host module NodeTool implements`
+        `${module.specifier}: "${module.hostId}" is not a host module Wisa implements`
       );
     }
     // Discovery already refused a foreign claim; the dispatcher refuses it

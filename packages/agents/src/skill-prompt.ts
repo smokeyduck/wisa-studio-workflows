@@ -14,7 +14,7 @@
 export interface SkillCatalogEntry {
   name: string;
   description: string;
-  /** A skill that ships with NodeTool, as opposed to one the user wrote. */
+  /** A skill that ships with Wisa, as opposed to one the user wrote. */
   system?: boolean;
   /** A shipped skill the always-on catalog lists. */
   featured?: boolean;

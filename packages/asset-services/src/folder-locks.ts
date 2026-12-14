@@ -123,7 +123,7 @@ export function holdPaths(
   };
 }
 
-/** Whether a NodeTool change to the file at `path` is waiting for its row. */
+/** Whether a Wisa change to the file at `path` is waiting for its row. */
 export function isProjectAssetPathInFlux(
   userId: string,
   projectId: string,

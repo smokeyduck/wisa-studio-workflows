@@ -1,6 +1,6 @@
 /**
  * Live harness for the `nodetool` object model: drives real code actions in
- * the QuickJS sandbox against a RUNNING NodeTool server's MCP endpoint, so
+ * the QuickJS sandbox against a RUNNING Wisa server's MCP endpoint, so
  * every `nodetool.*` call goes through the actual server-side tools (node
  * registry, DB, providers).
  *

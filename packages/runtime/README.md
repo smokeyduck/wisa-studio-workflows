@@ -1,7 +1,7 @@
 # @nodetool-ai/runtime
 
 Processing context, LLM providers, message queue, agent memory, output
-normalization, and telemetry for the NodeTool runtime.
+normalization, and telemetry for the Wisa runtime.
 
 ## Responsibilities
 

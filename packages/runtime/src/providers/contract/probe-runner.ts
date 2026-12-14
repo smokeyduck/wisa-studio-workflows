@@ -5,7 +5,7 @@
  * names. The two ways a probe fails are reported apart: a **network failure**
  * means we never got a body to judge (DNS, timeout, 5xx, a non-JSON gateway
  * page), and a **schema failure** means the provider answered and the response
- * no longer decodes into what NodeTool needs. Only the second is a contract
+ * no longer decodes into what Wisa needs. Only the second is a contract
  * break; treating them alike would turn every flaky night into a false alarm.
  *
  * Nothing here writes a cassette, and nothing retains a response body: what a

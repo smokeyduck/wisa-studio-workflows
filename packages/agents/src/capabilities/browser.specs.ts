@@ -2,7 +2,7 @@
  * The `browser` module's specs — data only, no implementation.
  *
  * These drive one real Chrome page: either a headless one this process
- * launched, or — through the NodeTool Chrome extension's native-messaging
+ * launched, or — through the Wisa Chrome extension's native-messaging
  * relay — the tab the user is already signed in to. The action loop is the
  * same either way, which is why the transport is not a per-action argument:
  * `browser_status` reports which one is live and `browser_restart` switches it.
@@ -63,7 +63,7 @@ export const browserStatusSpec = spec(
   "read",
   "Report the live browser session without opening one: which transport is " +
     "selected (a headless Chrome this server launched, or the user's own " +
-    "signed-in Chrome behind the NodeTool extension), whether an extension " +
+    "signed-in Chrome behind the Wisa extension), whether an extension " +
     "is attached, and where an open session is pointed. Call this before a " +
     "task that needs the user's logged-in session — an unattached extension " +
     "otherwise shows up as a 30-second timeout on the first action.",
@@ -113,7 +113,7 @@ export const browserRestartSpec = spec(
   "execute",
   "Restart the browser session and optionally navigate afterwards. Also the " +
     "one place the transport changes: transport:'extension' drives the " +
-    "user's own signed-in Chrome through the NodeTool extension (they must " +
+    "user's own signed-in Chrome through the Wisa extension (they must " +
     "have clicked 'Attach to this tab'), transport:'local' drives a headless " +
     "Chrome with no login. Restarting the local transport clears cookies and " +
     "history; restarting the extension transport only re-attaches the " +
@@ -228,7 +228,7 @@ export const browserCaptureMediaSpec = spec(
   "capture_media",
   "external",
   "Capture generated media (image, video, or audio) from the current page " +
-    "into a NodeTool asset. Address it by element index (a <video>/<audio>/" +
+    "into a Wisa asset. Address it by element index (a <video>/<audio>/" +
     "<img> from browser_view), by an absolute or blob: URL, or by a " +
     "resource_url the page already fetched. Returns an asset reference.",
   {
@@ -260,7 +260,7 @@ export const browserCaptureMediaSpec = spec(
 export const browserUploadAssetSpec = spec(
   "upload_asset",
   "external",
-  'Inject an existing NodeTool asset into a page <input type="file"> (file ' +
+  'Inject an existing Wisa asset into a page <input type="file"> (file ' +
     "picker). Address the file input by element index (from browser_view) or " +
     "viewport coordinates, and name the asset by asset_id or uri. Optionally " +
     "override the file_name the website sees. Tries a native filesystem " +
@@ -270,7 +270,7 @@ export const browserUploadAssetSpec = spec(
     ...ELEMENT_REF_PROPS,
     asset_id: {
       type: "string",
-      description: "Id of the NodeTool asset to upload."
+      description: "Id of the Wisa asset to upload."
     },
     uri: {
       type: "string",

@@ -55,7 +55,7 @@ export interface ProjectManifest {
   name: string;
 }
 
-/** The file in the folder's reserved directory that says NodeTool made it. */
+/** The file in the folder's reserved directory that says Wisa made it. */
 const FOLDER_CREATED_FILE = "created.json";
 
 /** The contents of `.nodetool/created.json`. */
@@ -173,7 +173,7 @@ export function describeProjectFolder(row: WorkspaceRow): ProjectFolderInfo {
 
 /**
  * The folder's reserved directory. Run code cannot reach the manifest through
- * the folder's own workspace, so NodeTool writes it through this one.
+ * the folder's own workspace, so Wisa writes it through this one.
  */
 function requireNodetoolDir(row: WorkspaceRow): Workspace {
   const workspace = nodetoolDirFromRow(row);
@@ -221,14 +221,14 @@ export async function readProjectManifest(
   const manifest = projectManifestText.safeParse(text);
   if (!manifest.success) {
     throw new ProjectFolderError(
-      `The folder's ${PROJECT_MANIFEST_PATH} is not a NodeTool project file`
+      `The folder's ${PROJECT_MANIFEST_PATH} is not a Wisa project file`
     );
   }
   return manifest.data;
 }
 
 /**
- * Record that NodeTool created the folder behind `row`, for the row's project.
+ * Record that Wisa created the folder behind `row`, for the row's project.
  *
  * A workspace row's `origin` cannot say this alone: every row from before
  * project folders reads `created` from the column default, and so does a row
@@ -259,7 +259,7 @@ export async function unmarkFolderCreated(row: WorkspaceRow): Promise<void> {
 }
 
 /**
- * True when the folder behind `row` carries the record that NodeTool created
+ * True when the folder behind `row` carries the record that Wisa created
  * it for the row's project.
  *
  * A local folder is read from disk directly: opening its reserved directory
@@ -282,7 +282,7 @@ export async function isFolderMarkedCreated(
       mark.project_id === row.project_id
     );
   } catch {
-    // No record, or one that cannot be read: the folder is not NodeTool's.
+    // No record, or one that cannot be read: the folder is not Wisa's.
     return false;
   }
 }

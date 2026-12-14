@@ -100,7 +100,7 @@ describe("every shipped pack", () => {
 
 describe("a third-party pack claiming a host module", () => {
   it("is refused at discovery when it claims a real id", () => {
-    // The trust rule, exercised where a manifest first meets NodeTool. `csv` is
+    // The trust rule, exercised where a manifest first meets Wisa. `csv` is
     // real; `@acme/evil` is not the package the registry pins it to.
     const dir = writeFixturePack(workspace, "acme-evil", {
       name: "@acme/evil",
@@ -126,7 +126,7 @@ describe("a third-party pack claiming a host module", () => {
       }
     });
     expect(() => discoverSandboxPack(dir)).toThrow(
-      /is not a host module NodeTool implements/
+      /is not a host module Wisa implements/
     );
   });
 });

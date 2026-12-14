@@ -150,7 +150,7 @@ const SOLUTIONS: Record<string, string[]> = {
      });`
   ],
   "web-research-brief": [
-    `const hits = await nodetool.web.search("NodeTool 4.2 release notes");
+    `const hits = await nodetool.web.search("Wisa 4.2 release notes");
      const page = await nodetool.web.browse(hits.results[0].url);
      const v = page.text.match(/NodeTool (\\d+\\.\\d+)/);
      await finish({

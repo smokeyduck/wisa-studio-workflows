@@ -261,7 +261,7 @@ finishes the login one of two ways:
 
 `ClaudeCodeLogin` signs in with a Claude Pro/Max subscription using the same
 public OAuth client the `claude` CLI uses, and writes the result to the file the
-Claude Agent SDK authenticates from. A NodeTool login and a `claude login` are
+Claude Agent SDK authenticates from. A Wisa login and a `claude login` are
 therefore interchangeable: `ClaudeAgentProvider` needs no token plumbing, because
 the SDK's bundled binary reads the credentials itself.
 

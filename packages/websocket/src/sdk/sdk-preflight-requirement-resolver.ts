@@ -42,7 +42,7 @@ function unknown(message: string): SdkV1RequirementAvailability {
 }
 
 /**
- * Creates NodeTool's read-only availability resolver.
+ * Creates Wisa's read-only availability resolver.
  *
  * Credentials, providers, and assets reuse the same stores and provider
  * registry as normal execution. Other requirement kinds stay unknown unless

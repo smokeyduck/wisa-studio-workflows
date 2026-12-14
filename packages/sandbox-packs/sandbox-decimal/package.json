@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-decimal",
   "version": "0.8.21",
-  "description": "Arbitrary-precision decimal arithmetic inside the NodeTool sandbox, from decimal.js",
+  "description": "Arbitrary-precision decimal arithmetic inside the Wisa sandbox, from decimal.js",
   "license": "MIT",
   "dependencies": {
     "decimal.js": "^10.6.0"

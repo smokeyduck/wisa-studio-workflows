@@ -200,7 +200,7 @@ runs the mapped checks as usual.
 
 ## The core API is in-process (`src/tools/mcp-tools.ts`)
 
-The workflow/node/job/asset tools call NodeTool's own code, never HTTP. There
+The workflow/node/job/asset tools call Wisa's own code, never HTTP. There
 is no `NODETOOL_API_URL`, no `fetch`, and no server that has to be listening:
 
 | Concern | Where it comes from |

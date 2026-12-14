@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/antigravity-cli",
   "version": "0.8.21",
-  "description": "Managed Antigravity CLI installation for NodeTool",
+  "description": "Managed Antigravity CLI installation for Wisa",
   "license": "MIT",
   "repository": {
     "type": "git",

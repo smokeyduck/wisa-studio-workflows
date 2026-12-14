@@ -6,7 +6,7 @@
  * the params, so nobody who can reach this server can make it run code the
  * app does not ship.
  *
- * What NodeTool keeps in its database (generated assets, timelines, scripts,
+ * What Wisa keeps in its database (generated assets, timelines, scripts,
  * storyboards, sketches) is kept in files under the data folder instead, see
  * `store.mjs`.
  *
@@ -164,7 +164,7 @@ export function createRunner({ root, dataDir }) {
   /**
    * Run one JS script and hand `send` the messages the browser folds: what
    * the script relays while it runs, each `emit`, then its outputs and the
-   * job's end, the same stream NodeTool's own app runtime builds from a
+   * job's end, the same stream Wisa's own app runtime builds from a
    * script run.
    */
   async function runScript({ scriptKey, params, jobId, signal, send }) {
@@ -172,7 +172,7 @@ export function createRunner({ root, dataDir }) {
     if (!script) {
       throw new Error(`This app has no script "${scriptKey}"`);
     }
-    // Parsing fills the defaults NodeTool applies, the timeout among them.
+    // Parsing fills the defaults Wisa applies, the timeout among them.
     const document = parseCarriedScriptDocument(script.document);
     if (!document) {
       throw new Error(`Script "${script.name}" is not a valid script document`);

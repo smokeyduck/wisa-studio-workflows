@@ -114,7 +114,7 @@ export function messageLines(
   const heading =
     message.role === "user"
       ? chalk.cyan.bold("You")
-      : chalk.green.bold("NodeTool");
+      : chalk.green.bold("Wisa");
   return ["", heading, ...terminalLines(message.rendered ?? content, width)];
 }
 
@@ -222,7 +222,7 @@ export function Transcript({
   if (live) {
     lines.push(
       "",
-      chalk.green("NodeTool"),
+      chalk.green("Wisa"),
       ...terminalLines(terminalText(live), width)
     );
   }

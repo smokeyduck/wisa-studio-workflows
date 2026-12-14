@@ -15,7 +15,7 @@
  *   where `Date.now()` enters, which keeps the renderer's throttling rules
  *   exercisable by scripted tests.
  *
- * Nothing here imports the Telegram API or the NodeTool SDK: the socket, the
+ * Nothing here imports the Telegram API or the Wisa SDK: the socket, the
  * thread listing and the delivery of render ops are all injected.
  */
 
@@ -63,7 +63,7 @@ export interface BridgeChatSocket {
   onStateChange(listener: (state: string) => void): () => void;
 }
 
-/** A connected NodeTool client bound to one user's delegated token. */
+/** A connected Wisa client bound to one user's delegated token. */
 export interface BridgeClient {
   readonly socket: BridgeChatSocket;
   /** Thread ids owned by this user, for `n` recovery after a restart. */
@@ -79,7 +79,7 @@ export type MakeBridgeClient = (session: {
 export interface DeliveryContext {
   readonly chatId: string;
   readonly telegramUserId: string;
-  /** NodeTool user the turn runs as. */
+  /** Wisa user the turn runs as. */
   readonly userId: string;
   readonly threadId: string;
   /** Delegated token, so the adapter can fetch the user's own assets. */

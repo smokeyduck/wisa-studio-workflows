@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/analytics",
   "version": "0.8.21",
-  "description": "Opt-in, anonymous product analytics for NodeTool: the shared event schema, privacy validation, bucketing and client core",
+  "description": "Opt-in, anonymous product analytics for Wisa: the shared event schema, privacy validation, bucketing and client core",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

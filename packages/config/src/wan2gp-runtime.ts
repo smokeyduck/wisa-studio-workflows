@@ -1,12 +1,12 @@
 /**
- * The Wan2GP runtime: the release NodeTool pins, where it is installed, and
+ * The Wan2GP runtime: the release Wisa pins, where it is installed, and
  * the installer the desktop Package Manager and `nodetool runtime add wan2gp`
  * share.
  *
  * The source is the upstream GitHub archive of the pinned commit. Wan2GP's own
  * unattended installer (`setup.py install --env uv --auto`) then builds its
  * Python environment: it reads the GPU, picks the matching Python, PyTorch
- * and attention kernels, and installs Wan2GP's requirements with uv. NodeTool
+ * and attention kernels, and installs Wan2GP's requirements with uv. Wisa
  * starts the installed server on demand (`wan2gp-server.ts` in the runtime).
  * The last step writes the model catalog (`wan2gp-helper.ts`), so the model
  * menus list Wan2GP's models without starting it.

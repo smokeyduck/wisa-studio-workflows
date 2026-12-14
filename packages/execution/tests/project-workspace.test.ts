@@ -214,7 +214,7 @@ describe.each(["local", "cloud"] as const)("project folders for runs (%s)", (mod
     expect((await Project.get<Project>(project.id))?.workspace_id).toBe(rows[0].id);
   });
 
-  it("keeps .nodetool/ out of the run's reach and open to NodeTool's writer", async () => {
+  it("keeps .nodetool/ out of the run's reach and open to Wisa's writer", async () => {
     const { project, folder } = await projectWithFolder("Reserved");
     const resolved = await resolveProjectWorkspace(project.id, USER);
     if (!resolved.ok) throw new Error(resolved.reason);

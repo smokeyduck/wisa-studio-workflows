@@ -579,9 +579,9 @@ describe("AntigravityProvider.webSearch", () => {
       stdout: [
         searchStep,
         searchResult({
-          answer: " NodeTool is a workflow tool. ",
+          answer: " Wisa is a workflow tool. ",
           results: [
-            { title: "NodeTool", url: "https://nodetool.ai/", snippet: "Build AI workflows." },
+            { title: "Wisa", url: "https://nodetool.ai/", snippet: "Build AI workflows." },
             { title: "Dup", url: "https://nodetool.ai/", snippet: "again" },
             { title: "", url: "https://github.com/nodetool-ai/nodetool", snippet: "Repo" },
             { title: "Local", url: "file:///etc/passwd", snippet: "no" }
@@ -592,9 +592,9 @@ describe("AntigravityProvider.webSearch", () => {
     const provider = new AntigravityProvider({}, { runCli });
     const search = await provider.webSearch("what is nodetool");
 
-    expect(search.answer).toBe("NodeTool is a workflow tool.");
+    expect(search.answer).toBe("Wisa is a workflow tool.");
     expect(search.results).toEqual([
-      { title: "NodeTool", url: "https://nodetool.ai/", snippet: "Build AI workflows." },
+      { title: "Wisa", url: "https://nodetool.ai/", snippet: "Build AI workflows." },
       {
         title: "https://github.com/nodetool-ai/nodetool",
         url: "https://github.com/nodetool-ai/nodetool",

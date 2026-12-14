@@ -2,13 +2,13 @@
  * `@nodetool-ai/browser` — driving one real Chrome page.
  *
  * The page is either a headless Chrome this process launched or, through the
- * NodeTool Chrome extension's native-messaging relay, the tab the user is
+ * Wisa Chrome extension's native-messaging relay, the tab the user is
  * already signed in to. Nothing above {@link ensureSession} knows which: the
  * action loop is transport-agnostic, so the only two entry points that mention
  * transports are {@link browserStatus}, which reports the one in force, and
  * {@link browserRestart}, which changes it.
  *
- * The package deliberately knows nothing about NodeTool's agents, nodes,
+ * The package deliberately knows nothing about Wisa's agents, nodes,
  * assets or workflows. It takes plain inputs, returns plain data — a
  * screenshot comes back as base64, not as a persisted asset — so the layer
  * that has a `ProcessingContext` decides what to do with the bytes. That is

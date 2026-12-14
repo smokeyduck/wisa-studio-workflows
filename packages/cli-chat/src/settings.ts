@@ -76,7 +76,7 @@ export const DEFAULT_SETTINGS: ChatSettings = {
     "http_request",
     "browser",
     "take_screenshot",
-    // NodeTool MCP tools
+    // Wisa MCP tools
     "list_workflows",
     "get_workflow",
     "create_workflow",

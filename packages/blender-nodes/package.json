@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/blender-nodes",
   "version": "0.8.21",
-  "description": "NodeTool Blender headless nodes: render and mesh preparation over glTF",
+  "description": "Wisa Blender headless nodes: render and mesh preparation over glTF",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

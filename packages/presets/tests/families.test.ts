@@ -107,7 +107,7 @@ const WAN2GP_FAMILY: Readonly<Record<string, ModelFamily | null>> = {
   ltx2: "ltx",
   minimax_h3: "minimax"
 };
-// Wan2GP files these under a family whose prompting the NodeTool family does
+// Wan2GP files these under a family whose prompting the Wisa family does
 // not cover. They compile with default wording and a warning.
 const WAN2GP_EXCEPTIONS: Readonly<Record<string, ModelFamily | null>> = {
   // LTX-2 finetunes and LTX-Video 0.9, named without the `ltx2` line marker.

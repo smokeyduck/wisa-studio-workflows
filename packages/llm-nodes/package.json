@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/llm-nodes",
   "version": "0.8.21",
-  "description": "NodeTool LLM provider + agent nodes (OpenAI, Anthropic via agents SDK, Gemini, Mistral)",
+  "description": "Wisa LLM provider + agent nodes (OpenAI, Anthropic via agents SDK, Gemini, Mistral)",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

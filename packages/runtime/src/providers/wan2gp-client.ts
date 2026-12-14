@@ -784,7 +784,7 @@ export class Wan2GPClient {
     const item = wan2gpFirstGalleryItem(job);
     if (item.media_type === "world") {
       throw new Wan2GPError(
-        "Wan2GP returned an interactive world (.wgpworld), which NodeTool has no asset type for. Pick a model whose main output is an image, video, audio or 3D model."
+        "Wan2GP returned an interactive world (.wgpworld), which Wisa has no asset type for. Pick a model whose main output is an image, video, audio or 3D model."
       );
     }
     if (expected && !expected.includes(item.media_type)) {

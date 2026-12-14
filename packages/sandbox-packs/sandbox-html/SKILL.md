@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-html`. Import it at the top of the body.
 
 cheerio imports 25 Node builtins and turndown wants a DOM, so neither compiles
 into the guest. This pack is a **host module**: the import resolves to a
-generated facade over NodeTool's own implementation. Both exports are `async`.
+generated facade over Wisa's own implementation. Both exports are `async`.
 
 ## select — CSS selection
 

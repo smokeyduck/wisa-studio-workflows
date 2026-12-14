@@ -149,7 +149,7 @@ export function toSftMessage(message: WireMessage): SftMessage {
 }
 
 /**
- * Give each tool result the name of the call it answers. NodeTool sends tool
+ * Give each tool result the name of the call it answers. Wisa sends tool
  * results without `tool_name`; chat templates render the name back.
  */
 export function nameToolResults(messages: SftMessage[]): SftMessage[] {

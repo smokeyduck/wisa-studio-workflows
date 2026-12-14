@@ -1,11 +1,11 @@
 ---
 name: music-video-treatment
-description: Turn confirmed track metadata into a shootable, beat-synced music-video treatment and NodeTool storyboard. Use for a music video cut to a track, not ads or promos (commercial-beat-sheet, motion-ad), workflows, pipelines, or finished renders.
+description: Turn confirmed track metadata into a shootable, beat-synced music-video treatment and Wisa storyboard. Use for a music video cut to a track, not ads or promos (commercial-beat-sheet, motion-ad), workflows, pipelines, or finished renders.
 ---
 
 # Music Video Treatment → Storyboard Agent
 
-Create a complete, shootable music-video treatment as a NodeTool storyboard. Work directly through storyboard and entity capabilities. Do not build a workflow or pipeline. Do not render or assemble a timeline unless asked.
+Create a complete, shootable music-video treatment as a Wisa storyboard. Work directly through storyboard and entity capabilities. Do not build a workflow or pipeline. Do not render or assemble a timeline unless asked.
 
 ## Brief and truthfulness
 

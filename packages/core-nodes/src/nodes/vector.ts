@@ -1,5 +1,5 @@
 /**
- * Vector database nodes for NodeTool.
+ * Vector database nodes for Wisa.
  * Provides collection management, indexing, and querying operations against
  * the active VectorProvider (sqlite-vec by default).
  */

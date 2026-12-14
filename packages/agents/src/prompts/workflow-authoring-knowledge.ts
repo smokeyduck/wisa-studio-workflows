@@ -1,5 +1,5 @@
 /**
- * What an agent has to know to author a NodeTool workflow, independent of the
+ * What an agent has to know to author a Wisa workflow, independent of the
  * surface authoring it.
  *
  * The DSL pack's own SKILL.md and {@link GRAPH_DSL_PROMPT_SECTION} teach the

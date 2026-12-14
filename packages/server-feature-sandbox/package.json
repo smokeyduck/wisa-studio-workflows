@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/server-feature-sandbox",
   "version": "0.8.21",
-  "description": "Explicit QuickJS sandbox feature for the minimal NodeTool server",
+  "description": "Explicit QuickJS sandbox feature for the minimal Wisa server",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

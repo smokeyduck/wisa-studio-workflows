@@ -11,7 +11,7 @@
  * Both take the key as `Authorization: Token <key>`.
  *
  * Deepgram names a TTS voice and its model with one id, such as
- * `aura-2-thalia-en`. NodeTool lists the two Aura generations as models and
+ * `aura-2-thalia-en`. Wisa lists the two Aura generations as models and
  * their voices as `voices`, then sends the chosen voice as Deepgram's `model`.
  */
 

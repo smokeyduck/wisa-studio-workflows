@@ -65,7 +65,7 @@ npm run dev:nodetool -- eval <suite> --list        # list the cases of an eval s
 - A new capability needs an eval case or a test suite. A changed description,
   input schema, category or `needsToolCallId` needs its coverage mapping
   updated. `npm run capabilities:check` and `harness gate` enforce both.
-- The workflow, node, job and asset tools call NodeTool code in process. Do
+- The workflow, node, job and asset tools call Wisa code in process. Do
   not route them through HTTP.
 - There is one permission ladder and no separate plan-approval callback.
   `execute_plan` is approved as an `external` action. A headless host with

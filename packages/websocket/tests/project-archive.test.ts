@@ -417,7 +417,7 @@ describe("project files", () => {
     expect(manifest.skipped).toEqual([]);
   });
 
-  it("marks an imported folder as created by NodeTool, whoever made the exported one", async () => {
+  it("marks an imported folder as created by Wisa, whoever made the exported one", async () => {
     const seeded = await seedProject();
     seeded.workspace.origin = "adopted";
     await seeded.workspace.save();

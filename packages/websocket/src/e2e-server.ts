@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * E2E harness backend — runs the real NodeTool HTTP+WebSocket backend with an
+ * E2E harness backend — runs the real Wisa HTTP+WebSocket backend with an
  * in-memory SQLite database, tailored for the web E2E test runner
  * (`web/e2e-runner.html`). It is fully hermetic: every external provider is
  * faked so the shipped templates run in CI with no API keys and no network.

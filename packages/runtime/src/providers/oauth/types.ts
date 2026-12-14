@@ -6,7 +6,7 @@
  * cycles.
  */
 
-/** PKCE code-challenge method. NodeTool only supports the secure S256 variant. */
+/** PKCE code-challenge method. Wisa only supports the secure S256 variant. */
 export type CodeChallengeMethod = "S256";
 
 /** A PKCE verifier/challenge pair plus the method used to derive the challenge. */

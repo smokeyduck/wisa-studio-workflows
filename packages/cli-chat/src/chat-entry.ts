@@ -64,7 +64,7 @@ configureCliPackHost(import.meta.url);
 program
   .name("nodetool-chat")
   .description(
-    "NodeTool interactive chat CLI with multi-provider LLM support and agent mode"
+    "Wisa interactive chat CLI with multi-provider LLM support and agent mode"
   )
   .option(
     "-p, --provider <provider>",
@@ -87,7 +87,7 @@ program
   .option("--tools <tools>", "Comma-separated list of enabled tools")
   .option(
     "-u, --url <url>",
-    "NodeTool server WebSocket URL (e.g. ws://localhost:7777/ws)"
+    "Wisa server WebSocket URL (e.g. ws://localhost:7777/ws)"
   )
   .option(
     "--no-read-only-search",

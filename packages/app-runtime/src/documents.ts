@@ -53,7 +53,7 @@ const refId = (value: unknown): string | null => {
  */
 // HOLDOUT (anti-slop/no-unknown-returns): the walk ends on whatever envelope
 // key held the document, and what a bound output carries is the open
-// workflow-value domain — NodeTool has no named union for it. `isDoc` is the
+// workflow-value domain — Wisa has no named union for it. `isDoc` is the
 // caller's own check on the result.
 const unwrap = (
   value: unknown,

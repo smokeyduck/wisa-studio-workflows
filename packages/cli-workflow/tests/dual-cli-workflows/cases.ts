@@ -22,7 +22,7 @@ export const DUAL_CLI_WORKFLOW_CASES: DualCliCase[] = [
   },
   {
     name: "text template with dynamic inputs",
-    params: { recipient: "Ada", topic: "NodeTool" },
+    params: { recipient: "Ada", topic: "Wisa" },
     graph: {
       nodes: [
         { id: "in_recipient", type: "nodetool.input.StringInput", properties: { name: "recipient", value: "World" } },
@@ -43,7 +43,7 @@ export const DUAL_CLI_WORKFLOW_CASES: DualCliCase[] = [
     },
     expectedStatus: "completed",
     expectedExitCode: 0,
-    expectedOutputs: { greeting: ["Hello, Ada! Welcome to NodeTool."] }
+    expectedOutputs: { greeting: ["Hello, Ada! Welcome to Wisa."] }
   },
   {
     name: "repeat stream and collect",

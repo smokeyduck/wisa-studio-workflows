@@ -4,14 +4,14 @@ import { registerMcpClientCommands } from "./commands/mcp.js";
 /** Register MCP client configuration and the actual stdio MCP server. */
 export function createProgram(): Command {
   const program = new Command("nodetool");
-  const mcp = program.command("mcp").description("Configure MCP clients or serve NodeTool tools over stdio");
+  const mcp = program.command("mcp").description("Configure MCP clients or serve Wisa tools over stdio");
   registerMcpClientCommands(mcp);
-  mcp.command("serve").description("Run the NodeTool MCP server over stdio").action(async () => {
+  mcp.command("serve").description("Run the Wisa MCP server over stdio").action(async () => {
     const { refusePackInstallsInProcess } = await import("@nodetool-ai/pack-manager/packs/install-process");
     refusePackInstallsInProcess("mcp serve");
     const { createMcpServer, createMcpStdioTransport, forwardMcpStdioToLocalServer } = await import("@nodetool-ai/websocket");
     if (await forwardMcpStdioToLocalServer()) {
-      process.stderr.write("NodeTool MCP forwarding to the local API server.\n");
+      process.stderr.write("Wisa MCP forwarding to the local API server.\n");
       return;
     }
     const { setupCliDb } = await import("@nodetool-ai/cli-local/local-db");
@@ -28,7 +28,7 @@ export function createProgram(): Command {
     installSandboxCatalog();
     const server = createMcpServer({ registry, agentToolsScope: { userId: "1", source: "stdio-local" } });
     await server.connect(createMcpStdioTransport());
-    process.stderr.write("NodeTool MCP server ready on stdio.\n");
+    process.stderr.write("Wisa MCP server ready on stdio.\n");
   });
   return program;
 }

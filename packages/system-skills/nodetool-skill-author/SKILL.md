@@ -1,10 +1,10 @@
 ---
 name: nodetool-skill-author
-description: "Write or revise a NodeTool skill: a user skill row through create_skill, or a shipped system skill under packages/system-skills. Use when instructions should persist across sessions."
+description: "Write or revise a Wisa skill: a user skill row through create_skill, or a shipped system skill under packages/system-skills. Use when instructions should persist across sessions."
 featured: true
 ---
 
-# Author a NodeTool skill
+# Author a Wisa skill
 
 A skill is a named set of instructions an agent loads when its description
 matches the task. Write one when the same direction would otherwise be repeated
@@ -20,7 +20,7 @@ every session. Do not write one for a single job: do the job.
 | Editable at runtime | Yes | No. Immutable, and `create_skill`, `update_skill` and renames refuse a shipped name. A user row that already held the name before the skill shipped still shadows it |
 
 A repository skill under `.claude/skills/` is a third thing: it directs the
-coding agent working on the NodeTool repository, not the agent inside the
+coding agent working on the Wisa repository, not the agent inside the
 product — the engineering loop, not a product surface. Its maintenance rules
 are in a checkout's `.claude/README.md`, § Maintaining skills.
 
@@ -117,7 +117,7 @@ Two follow-ups a new system skill usually needs:
 
 ## Reference
 
-In a NodeTool checkout, these repository sources go further:
+In a Wisa checkout, these repository sources go further:
 
 - `packages/system-skills/README.md` — the shipped set, and how one job
   routes across it.

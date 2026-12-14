@@ -304,7 +304,7 @@ export function registerAppsCommands(program: Command): void {
     .command("export-project <application_id_or_bundle_file>")
     .description(
       "Export an application as a standalone JavaScript project: a Vite UI " +
-        "and a local Node server that runs its workflows, with no NodeTool " +
+        "and a local Node server that runs its workflows, with no Wisa " +
         "server. Takes an application id or an exported .app.json bundle"
     )
     .option("-o, --output <dir>", "Output folder (default: ./<app-name>)")

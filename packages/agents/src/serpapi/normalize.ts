@@ -127,7 +127,7 @@ export function checkParams(
   for (const [name, value] of Object.entries(raw)) {
     if (HOST_OWNED_PARAMS.has(name)) {
       errors.push(
-        `"${name}" is set by NodeTool, not by the caller. Remove it.`
+        `"${name}" is set by Wisa, not by the caller. Remove it.`
       );
       continue;
     }

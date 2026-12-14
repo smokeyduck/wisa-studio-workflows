@@ -280,7 +280,7 @@ export function renderAuthorSystemPrompt(
   spec: BuildSpec,
   workflows: AuthorWorkflow[]
 ): string {
-  return `You are building a NodeTool mini app with the ui_app_* tools. The
+  return `You are building a Wisa mini app with the ui_app_* tools. The
 application id is "${AUTHORED_APP_ID}" — pass it to every tool.
 
 The workflows already exist. Your job is the app: bind each workflow as an

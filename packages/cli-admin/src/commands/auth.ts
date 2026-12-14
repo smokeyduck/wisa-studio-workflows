@@ -4,7 +4,7 @@
  *
  * Runs the same OAuth flow the `claude` CLI does and writes the tokens to the
  * Claude Agent SDK's credential file (`~/.claude/.credentials.json`), so a
- * NodeTool login and a `claude login` are interchangeable. No database, no
+ * Wisa login and a `claude login` are interchangeable. No database, no
  * server — the SDK reads that file directly.
  */
 

@@ -143,7 +143,7 @@ describe("the sidecar's MCP endpoint", () => {
     }
     const generateText = tools.find((tool) => tool.name === "generate_text");
     expect([...(generateText?.inputSchema.required ?? [])].sort()).toEqual(["model", "prompt", "provider"]);
-    // The model tools only read. The text tools call a provider outside NodeTool.
+    // The model tools only read. The text tools call a provider outside Wisa.
     expect(Object.fromEntries(tools.map((tool) => [tool.name, tool.annotations]))).toEqual({
       find_model: { readOnlyHint: true },
       list_providers: { readOnlyHint: true },

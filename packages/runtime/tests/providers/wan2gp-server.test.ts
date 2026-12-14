@@ -22,7 +22,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const args = process.argv.slice(2);
 if (args[0].endsWith("nodetool_wan2gp.py")) {
-  // NodeTool's helper: a catalog with one downloaded model and one missing.
+  // Wisa's helper: a catalog with one downloaded model and one missing.
   fs.appendFileSync(process.env.FAKE_WGP_LOG, JSON.stringify({ helper: args[1] }) + "\\n");
   const row = (model_type, status) => ({ model_type, name: model_type, main_output: ["video"], capabilities: ["text_to_video"], media_inputs: {}, status });
   fs.writeFileSync(args[2], JSON.stringify({ version: 1, models: [row("t2v_2_2", "available"), row("t2v_1_3B", "missing")] }));
@@ -137,7 +137,7 @@ describe.skipIf(process.platform === "win32")("managed Wan2GP server", () => {
     expect(second.pid).not.toBe(first.pid);
   });
 
-  it("stops a server an earlier NodeTool process left running", async () => {
+  it("stops a server an earlier Wisa process left running", async () => {
     const { sourceDir } = await install();
     const installDir = join(sourceDir, "..", "..");
     const orphan = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });

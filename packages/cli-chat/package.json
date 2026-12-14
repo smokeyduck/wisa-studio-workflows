@@ -13,7 +13,7 @@
     "access": "public"
   },
   "name": "@nodetool-ai/cli-chat",
-  "description": "NodeTool interactive chat and agent commands",
+  "description": "Wisa interactive chat and agent commands",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

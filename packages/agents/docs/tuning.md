@@ -50,7 +50,7 @@ in two different places.
 - **Two triggers**: the prompt reaching the threshold before the loop, and the provider itself
   reporting that the prompt did not fit, which compacts and retries the turn
   once. A provider holding the transcript upstream skips the first, since
-  shortening what NodeTool sends does not shorten what that provider already
+  shortening what Wisa sends does not shorten what that provider already
   has.
 - **The threshold is 90% of the model's input window** unless
   `NODETOOL_CHAT_COMPACTION_TOKENS` sets it. `resolveContextWindow` in

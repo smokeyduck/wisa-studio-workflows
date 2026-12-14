@@ -117,9 +117,9 @@ export const GRAPH_E2E_EVAL_CASES: readonly GraphE2eEvalCase[] = [
     objective:
       "Take the input text and produce a one-paragraph summary of it with an LLM step. Output the summary under the name summary.",
     goal:
-      "The summary output is a short prose summary, in English, of the input text — it must mention that NodeTool is a visual workflow platform for AI, and must not be a verbatim copy of the input.",
+      "The summary output is a short prose summary, in English, of the input text — it must mention that Wisa is a visual workflow platform for AI, and must not be a verbatim copy of the input.",
     inputs: {
-      text: "NodeTool is a visual AI workflow platform. Users drag nodes onto a canvas, wire them together, and run the resulting graph. Nodes wrap LLMs, image models, file I/O, and plain code, so a workflow can mix generation with deterministic steps. Workflows run locally on a desktop app or on a server, and the same graph can be published as a mini app."
+      text: "Wisa is a visual AI workflow platform. Users drag nodes onto a canvas, wire them together, and run the resulting graph. Nodes wrap LLMs, image models, file I/O, and plain code, so a workflow can mix generation with deterministic steps. Workflows run locally on a desktop app or on a server, and the same graph can be published as a mini app."
     },
     needsModelProviders: true,
     expectGraph: {

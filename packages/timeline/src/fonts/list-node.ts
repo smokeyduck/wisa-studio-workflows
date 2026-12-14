@@ -25,7 +25,7 @@ import { BUNDLED_FONT_FAMILIES } from "./catalog.js";
 /** One family a text clip can name. */
 export interface FontFamilyEntry {
   name: string;
-  /** `bundled` ships with NodeTool; `system` is installed on this machine. */
+  /** `bundled` ships with Wisa; `system` is installed on this machine. */
   source: "bundled" | "system";
   /** Whether a document that names it renders the same on every host. */
   portable: boolean;

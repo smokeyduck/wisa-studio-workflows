@@ -121,7 +121,7 @@ async function allTasks(): Promise<ErasedJob[]> {
 }
 
 /**
- * Provider keys NodeTool's secret lookup reads from the environment. A run's
+ * Provider keys Wisa's secret lookup reads from the environment. A run's
  * server tools (media generation, model search) resolve keys the same way,
  * so a key here lets the model under test spend real money: a sampled turn
  * once found an OpenRouter key and started paid video generations. Sampling

@@ -2,7 +2,7 @@
  * The asset index follows the project folder (PRD D4, T4, US6, US7), through
  * the server's own surfaces: the asset response reports a missing file,
  * `relinkExternal` points the asset at another file, Remove deletes the row,
- * and the index is reconciled when a project is opened and when NodeTool
+ * and the index is reconciled when a project is opened and when Wisa
  * writes into its folder.
  *
  * Every case runs with project folders as local directories and as key

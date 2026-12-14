@@ -53,7 +53,7 @@ export abstract class AcpCliProvider extends BaseProvider {
   protected abstract readonly acpArgs: string[];
   /** Directory name under the system temp directory for the CLI's cwd. */
   protected abstract readonly scratchName: string;
-  /** How the CLI reaches NodeTool's tools. */
+  /** How the CLI reaches Wisa's tools. */
   protected acpTransport: "stdio" | "http" = "stdio";
   /**
    * Recognises a permission request for one of the offered tools. Undefined
@@ -83,7 +83,7 @@ export abstract class AcpCliProvider extends BaseProvider {
   }
 
   /**
-   * Run the CLI's own agent loop over NodeTool's tools. A turn without
+   * Run the CLI's own agent loop over Wisa's tools. A turn without
    * executable tools, or a structured-output request, keeps the single-turn
    * behaviour of the base class.
    */
@@ -286,7 +286,7 @@ export function extractSystemPrompt(messages: readonly Message[]): string {
 }
 
 /**
- * Tells the model on an ACP tool turn that only NodeTool's tools exist. The
+ * Tells the model on an ACP tool turn that only Wisa's tools exist. The
  * host rejects every other permission request, and a rejected call can end
  * the CLI's turn without a reply.
  */

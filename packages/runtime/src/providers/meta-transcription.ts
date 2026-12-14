@@ -90,7 +90,7 @@ export async function toTranscribeWav(
 
 /**
  * Meta's `languageBias` takes English language names ("English", "French"),
- * while NodeTool's ASR callers pass ISO 639 codes ("en", "fr-CA"). A value
+ * while Wisa's ASR callers pass ISO 639 codes ("en", "fr-CA"). A value
  * that is already a name, or a code Intl cannot name, passes through.
  */
 export function languageBiasName(language: string): string {

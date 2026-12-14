@@ -34,7 +34,7 @@ const imageBytes = await render({
       type: "textbox",
       left: 120,
       top: 140,
-      text: "NodeTool & Fabric.js",
+      text: "Wisa & Fabric.js",
       fontSize: 20,
       fill: "#ffffff"
     }

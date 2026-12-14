@@ -1,6 +1,6 @@
 ---
 name: short-film
-description: "Direct a narrative scene or short film in NodeTool with characters, dialogue, and score, and the look and cast of a story trailer. A trailer's beat structure comes from trailer-template. For product ads, use product-commercial."
+description: "Direct a narrative scene or short film in Wisa with characters, dialogue, and score, and the look and cast of a story trailer. A trailer's beat structure comes from trailer-template. For product ads, use product-commercial."
 ---
 
 **Load `/storyboard-core` first.** It carries the loop, the tool contract and

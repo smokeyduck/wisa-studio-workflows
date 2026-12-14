@@ -1,7 +1,7 @@
 /**
  * Mounting the platform's own modules for one action.
  *
- * `@nodetool-ai/sandbox-nodetool/<namespace>` is not a pack: it is NodeTool's
+ * `@nodetool-ai/sandbox-nodetool/<namespace>` is not a pack: it is Wisa's
  * own surface, mounted by the host for a session that has a `CapabilityRun`,
  * and deliberately outside the model-facing consent allowlist
  * (`sandbox-packages.ts`) — consent gates third-party code, and the host
@@ -205,7 +205,7 @@ export async function mountCapabilityModulesCore(
     const name = sandboxCapabilityModuleName(specifier);
     if (name === undefined || !registered.has(name)) {
       return refuse(
-        `The action imports "${specifier}", which is not a NodeTool ` +
+        `The action imports "${specifier}", which is not a Wisa ` +
           `capability module. Available modules: ${[...registered]
             .map((module) => `"${SANDBOX_CAPABILITY_PACK}/${module}"`)
             .join(", ")}.`

@@ -18,7 +18,7 @@
  * bundle takes the module and not the rest of runtime. What stays here is the
  * *policy* this surface applies on top of it — plain http is allowed (a Code
  * node reaching an internal HTTP service is a supported thing to configure),
- * and a host may waive the address check with `allowPrivate`, which NodeTool's
+ * and a host may waive the address check with `allowPrivate`, which Wisa's
  * default egress policy never does.
  *
  * The check reads the URL's host. A hostname that *resolves* to a blocked

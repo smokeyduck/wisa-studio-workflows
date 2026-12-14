@@ -14,7 +14,7 @@
  * the **address table** — which literals are internal — shared with the sandbox
  * fetch bridge (`packages/agents/src/network-guard.ts`), which allows plain
  * http and an opt-in private mode that this module never does.
- * {@link isSafePublicHttpsUrl} is NodeTool's **default policy** on top of it:
+ * {@link isSafePublicHttpsUrl} is Wisa's **default policy** on top of it:
  * https only, to an apparently-public host. A predicate is not a protected
  * fetch, though — only {@link safeFetch} validates every redirect hop, so an
  * operation that actually goes out calls that.
@@ -190,7 +190,7 @@ export function isBlockedIpLiteral(host: string): boolean {
 
 /**
  * Return `true` when `url` is an https URL whose host is not a loopback,
- * link-local, or RFC1918 private address. NodeTool's default egress policy.
+ * link-local, or RFC1918 private address. Wisa's default egress policy.
  */
 export function isSafePublicHttpsUrl(url: string): boolean {
   let parsed: URL;

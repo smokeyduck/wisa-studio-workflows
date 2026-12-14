@@ -1,7 +1,7 @@
 /**
  * OpenID Connect single sign-on for self-hosted servers.
  *
- * A self-hoster points NodeTool at their own identity provider (Keycloak,
+ * A self-hoster points Wisa at their own identity provider (Keycloak,
  * Authentik, Okta, Microsoft Entra ID, Google Workspace, Auth0, Dex, ...) with
  * a handful of `OIDC_*` variables. The server runs the authorization code flow
  * with PKCE as a confidential (or public) client, verifies the ID token against
@@ -78,7 +78,7 @@ export interface OidcConfig {
   allowedGroups: string[];
   /** ID token claim holding the user's groups. */
   groupsClaim: string;
-  /** Groups whose members are NodeTool admins. Empty grants admin to nobody. */
+  /** Groups whose members are Wisa admins. Empty grants admin to nobody. */
   adminGroups: string[];
   /** Whether the login-state cookie must be marked `Secure`. */
   secureCookie: boolean;
@@ -155,7 +155,7 @@ export function readOidcConfig(env: Env): OidcConfig | null {
   const explicitRedirect = readEnv(env, "OIDC_REDIRECT_URL");
   if (!explicitRedirect && !publicUrl) {
     throw new Error(
-      "SSO needs NODETOOL_PUBLIC_URL (the address users open NodeTool at) or " +
+      "SSO needs NODETOOL_PUBLIC_URL (the address users open Wisa at) or " +
         `OIDC_REDIRECT_URL (the full ${OIDC_CALLBACK_PATH} URL) to build the ` +
         "redirect URI registered with the identity provider."
     );
@@ -330,7 +330,7 @@ export class OidcSignInError extends Error {
 
 /** The identity a successful sign-in resolves to. */
 export interface OidcIdentity {
-  /** NodeTool user id, derived from issuer and subject. */
+  /** Wisa user id, derived from issuer and subject. */
   userId: string;
   subject: string;
   email?: string;
@@ -347,7 +347,7 @@ export interface OidcClientOptions {
 }
 
 /**
- * The NodeTool user id for an identity provider subject: 32 lowercase hex
+ * The Wisa user id for an identity provider subject: 32 lowercase hex
  * characters of SHA-256 over issuer and subject. Stable across sign-ins, safe
  * in storage paths whatever characters the provider puts in `sub`, and scoped
  * to the issuer so two providers cannot collide.
@@ -486,7 +486,7 @@ export class OidcClient {
 
   /**
    * Finish a sign-in: exchange the code, verify the ID token, apply the
-   * allowlists, and resolve the NodeTool identity.
+   * allowlists, and resolve the Wisa identity.
    */
   async completeSignIn(
     code: string,

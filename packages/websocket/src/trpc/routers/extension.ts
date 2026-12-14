@@ -53,7 +53,7 @@ export const extensionRouter = router({
       if (isCloudProfile()) {
         throw new TRPCError({
           code: "FORBIDDEN",
-          message: "The browser extension connects only to a NodeTool app on your own computer"
+          message: "The browser extension connects only to a Wisa app on your own computer"
         });
       }
       try {

@@ -22,7 +22,7 @@ export interface LazyCheck<T> {
 }
 
 export interface Needs {
-  /** The NodeTool database, through `@nodetool-ai/models`. */
+  /** The Wisa database, through `@nodetool-ai/models`. */
   db?: "read" | "write";
   /** Project folders of the granted scope. */
   folders?: "read" | "write";

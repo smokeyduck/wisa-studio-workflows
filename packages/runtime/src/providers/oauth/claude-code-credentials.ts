@@ -5,11 +5,11 @@
  * The SDK spawns the bundled `claude` binary, which loads its subscription
  * credentials from `$CLAUDE_CONFIG_DIR/.credentials.json` (defaulting to
  * `~/.claude/.credentials.json`) under a `claudeAiOauth` key. Writing that exact
- * shape is the whole point of this module: a NodeTool login and a `claude login`
+ * shape is the whole point of this module: a Wisa login and a `claude login`
  * produce interchangeable credentials, and {@link ClaudeAgentProvider} needs no
  * token plumbing of its own.
  *
- * The file is not NodeTool's — other keys are preserved on write, and the mode
+ * The file is not Wisa's — other keys are preserved on write, and the mode
  * is forced to 0600 to match what the CLI does.
  */
 
@@ -57,7 +57,7 @@ interface ClaudeCodeCredentialsStoreOptions {
 
 /**
  * The directory the `claude` CLI keeps its state in. `CLAUDE_CONFIG_DIR` is the
- * CLI's own override — honouring it keeps NodeTool pointed at the same profile
+ * CLI's own override — honouring it keeps Wisa pointed at the same profile
  * the user's terminal sessions use.
  */
 export function claudeConfigDir(): string {

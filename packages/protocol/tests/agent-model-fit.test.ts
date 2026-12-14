@@ -19,7 +19,7 @@ describe("agentModelFit", () => {
     expect(agentModelFit({ id: "some-model:free", provider: "ollama" })).toBe("unknown");
   });
 
-  it("marks NodeTool's default agent models, directly and through a router", () => {
+  it("marks Wisa's default agent models, directly and through a router", () => {
     expect(agentModelFit({ id: "claude-sonnet-5", provider: "anthropic" })).toBe("default");
     expect(
       agentModelFit({ id: "anthropic/claude-sonnet-5", provider: "openrouter", supports_tools: true })

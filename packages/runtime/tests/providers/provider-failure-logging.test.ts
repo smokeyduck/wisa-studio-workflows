@@ -91,7 +91,7 @@ describe("BaseProvider failure logging – non-streaming", () => {
     expect(log).toContain("\"messages\"");
   });
 
-  it("falls back to NodeTool args when no wire payload was recorded", async () => {
+  it("falls back to Wisa args when no wire payload was recorded", async () => {
     const out = captureStderr();
     const p = new UninstrumentedFailingProvider();
     await expect(

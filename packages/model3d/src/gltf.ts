@@ -231,7 +231,7 @@ function parseGlbBytes(bytes: Uint8Array): Model3DFile {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const version = view.getUint32(4, true);
   if (version !== 2) {
-    throw new Model3DParseError(`GLB container version is ${version}; NodeTool reads version 2.`);
+    throw new Model3DParseError(`GLB container version is ${version}; Wisa reads version 2.`);
   }
   const declared = view.getUint32(8, true);
   if (declared !== bytes.length) {
@@ -319,7 +319,7 @@ export const MIME_FOR_FORMAT: Record<Model3DFormat, string> = {
 /** An empty glTF 2.0 scene — the document `create_model3d` starts from. */
 export function emptyGltf(name = "Scene"): GltfJson {
   return {
-    asset: { version: "2.0", generator: "NodeTool" },
+    asset: { version: "2.0", generator: "Wisa" },
     scene: 0,
     scenes: [{ name, nodes: [] }],
     nodes: []

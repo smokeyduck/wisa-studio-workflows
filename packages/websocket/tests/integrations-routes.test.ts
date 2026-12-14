@@ -305,7 +305,7 @@ describe("integration routes", () => {
 
   /**
    * The web-initiated direction (design §5): the settings page mints the code
-   * while signed in, so the code — not the bridge — names the NodeTool user,
+   * while signed in, so the code — not the bridge — names the Wisa user,
    * and the bridge supplies the external account that pressed Start.
    */
   describe("a web-minted deep-link code", () => {

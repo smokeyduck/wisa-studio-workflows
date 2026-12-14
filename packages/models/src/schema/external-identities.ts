@@ -1,7 +1,7 @@
 import { sqliteTable, text, index, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 /**
- * A messaging-platform account bound to a NodeTool user.
+ * A messaging-platform account bound to a Wisa user.
  *
  * `provider` is a column rather than a table per platform, so a second
  * adapter (Discord after Telegram) adds a string and no schema.

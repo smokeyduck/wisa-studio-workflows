@@ -1,5 +1,5 @@
 /**
- * What Ollama's chat template renders depends on two request fields NodeTool
+ * What Ollama's chat template renders depends on two request fields Wisa
  * controls: the `tool_name` on each tool result (Gemma 4 renders it as
  * `response:<name>`, and without it the model cannot tell which tool
  * answered) and `think`, which switches the template between thinking and

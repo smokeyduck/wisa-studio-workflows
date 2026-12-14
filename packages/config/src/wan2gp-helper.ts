@@ -1,5 +1,5 @@
 /**
- * NodeTool's helper inside the installed Wan2GP, and the model catalog it
+ * Wisa's helper inside the installed Wan2GP, and the model catalog it
  * writes.
  *
  * The helper runs in Wan2GP's own environment. It uses Wan2GP's public API
@@ -18,7 +18,7 @@ import { wan2gpInstallDir, withWan2GPLock } from "./wan2gp-lock.js";
 import { importNodeBuiltin, safeProcessEnv } from "./node-import.js";
 
 /** The helper, written next to the release it runs in. Python 3.10+. */
-export const WAN2GP_HELPER_SOURCE = String.raw`"""NodeTool's helper inside Wan2GP's environment.
+export const WAN2GP_HELPER_SOURCE = String.raw`"""Wisa's helper inside Wan2GP's environment.
 
   catalog <path>    write every model with its capabilities and file status
   prepare <model>   download one model's files, reporting progress

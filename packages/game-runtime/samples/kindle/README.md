@@ -1,6 +1,6 @@
 # Kindle
 
-A jump-and-run through a drowned temple, built on NodeTool's native 2D runtime.
+A jump-and-run through a drowned temple, built on Wisa's native 2D runtime.
 The hero is a small flame. Run, wall-jump, bounce on mushrooms, and ride lifts
 to relight four braziers, gather embers, and reach the beacon. Thorns and
 flooded pits put the flame out, and it returns at the last lit brazier.
@@ -25,7 +25,7 @@ The `tools/` scripts regenerate the media this pass added:
 one documents its usage. Bebas Neue and Playfair Display are under the SIL Open
 Font License, copied in [licenses](licenses/).
 
-Install Kindle from NodeTool's Examples page to copy the game, art, and audio
+Install Kindle from Wisa's Examples page to copy the game, art, and audio
 into your project. Arrows run, Space jumps, and jumping against a wall kicks off
 it.
 

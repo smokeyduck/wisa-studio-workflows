@@ -1,5 +1,5 @@
 /**
- * Run NodeTool migrations against a Supabase/PostgreSQL database.
+ * Run Wisa migrations against a Supabase/PostgreSQL database.
  *
  * Usage:
  *   DATABASE_URL=postgresql://... npx tsx scripts/migrate-supabase.ts

@@ -1,5 +1,5 @@
 /**
- * The setting catalog — every configuration knob NodeTool ships, with its
+ * The setting catalog — every configuration knob Wisa ships, with its
  * group, description, allowed values, and whether it holds a credential.
  *
  * It lives in `config` rather than in the server because two packages need the
@@ -23,7 +23,7 @@ export interface SettingCatalogEntry {
   isSecret?: boolean;
   /**
    * The value names something on the server's own disk. `executable` is a
-   * program NodeTool later starts, `path` a file or directory it reads or
+   * program Wisa later starts, `path` a file or directory it reads or
    * writes. Changing either from an agent always asks the user, and on a
    * shared server an executable comes only from the operator's environment.
    */
@@ -256,7 +256,7 @@ s(
 s(
   "COMFY_WORKER_URL",
   "ComfyUI",
-  "Only for a NodeTool worker that runs ComfyUI on a remote GPU, for example wss://host/ws. Leave it empty for your own ComfyUI."
+  "Only for a Wisa worker that runs ComfyUI on a remote GPU, for example wss://host/ws. Leave it empty for your own ComfyUI."
 );
 sec(
   "COMFY_WORKER_TOKEN",
@@ -281,7 +281,7 @@ s(
 s(
   "LLAMA_CPP_CONTEXT_LENGTH",
   "LlamaCpp",
-  "Context size (in tokens) the llama.cpp server was started with (its -c option). The server does not report it, so NodeTool uses this value to budget prompts. Unset, the model's published context window is used."
+  "Context size (in tokens) the llama.cpp server was started with (its -c option). The server does not report it, so Wisa uses this value to budget prompts. Unset, the model's published context window is used."
 );
 s(
   "NODE_LLAMA_CPP_MODELS_DIR",
@@ -837,12 +837,12 @@ sec(
 sec(
   "VAST_API_KEY",
   "Vast.ai",
-  "Vast.ai API key for renting marketplace GPUs to run NodeTool workers. Get yours at https://cloud.vast.ai/manage-keys/"
+  "Vast.ai API key for renting marketplace GPUs to run Wisa workers. Get yours at https://cloud.vast.ai/manage-keys/"
 );
 sec(
   "VERDA_CLIENT_ID",
   "Verda",
-  "Verda cloud API client id for renting GPU instances to run NodeTool workers. Create credentials at https://cloud.verda.com/ (distinct from the inference key)."
+  "Verda cloud API client id for renting GPU instances to run Wisa workers. Create credentials at https://cloud.verda.com/ (distinct from the inference key)."
 );
 sec(
   "VERDA_CLIENT_SECRET",
@@ -928,7 +928,7 @@ sec(
 sec(
   "SERVER_AUTH_TOKEN",
   "Deployment",
-  "Bearer auth token for securing NodeTool server endpoints in deployment. If unset, bearer auth is disabled."
+  "Bearer auth token for securing Wisa server endpoints in deployment. If unset, bearer auth is disabled."
 );
 
 markHostPath("executable", [

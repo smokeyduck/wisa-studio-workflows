@@ -24,7 +24,7 @@ it("buffers a bracketed paste across input chunks without submitting any pasted 
   }
   const terminal = renderTerminal(React.createElement(Editor));
   cleanups.push(terminal.close);
-  await vi.waitFor(() => expect(terminal.frame()).toContain("Ask NodeTool"));
+  await vi.waitFor(() => expect(terminal.frame()).toContain("Ask Wisa"));
   terminal.stdin.write("\u001b[200~first");
   terminal.stdin.write("\r");
   terminal.stdin.write("second\u001b[201~");

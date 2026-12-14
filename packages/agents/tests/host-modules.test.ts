@@ -105,13 +105,13 @@ describe("the dispatcher", () => {
     );
   });
 
-  it("refuses a resolution naming an id NodeTool does not implement", () => {
+  it("refuses a resolution naming an id Wisa does not implement", () => {
     const forged = {
       ...hostModule("csv"),
       hostId: "shell"
     } as ResolvedSandboxModule;
     expect(() => createSandboxHostDispatcher([forged])).toThrow(
-      /not a host module NodeTool implements/
+      /not a host module Wisa implements/
     );
   });
 

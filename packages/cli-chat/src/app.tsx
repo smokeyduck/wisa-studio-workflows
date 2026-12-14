@@ -1298,7 +1298,7 @@ export function App({
     >
       <Box height={1} justifyContent="space-between">
         <Text bold color="cyan">
-          NodeTool
+          Wisa
         </Text>
         <Text dimColor wrap="truncate">
           {terminalText(provider)} / {terminalText(model)}
@@ -1455,7 +1455,7 @@ export function App({
           width={Math.max(1, columns - 6)}
           maxRows={editorRows}
           focus={!prompt}
-          placeholder={busy ? "Draft your next message…" : "Ask NodeTool…"}
+          placeholder={busy ? "Draft your next message…" : "Ask Wisa…"}
         />
       </Box>
       <Text dimColor>{"─".repeat(Math.max(1, columns - 2))}</Text>

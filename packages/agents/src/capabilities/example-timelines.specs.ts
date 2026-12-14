@@ -3,7 +3,7 @@ import type { CapabilitySpec } from "./types.js";
 export const listExampleTimelinesSpec: CapabilitySpec = {
   name: "list_example_timelines",
   description:
-    "List the read-only timeline examples shipped with NodeTool, including exact slugs, structural stats and package poster/video locators. No repository filesystem or user library is needed. Study an example with get_example_timeline.",
+    "List the read-only timeline examples shipped with Wisa, including exact slugs, structural stats and package poster/video locators. No repository filesystem or user library is needed. Study an example with get_example_timeline.",
   inputSchema: {
     type: "object",
     properties: {

@@ -1,8 +1,8 @@
 # @nodetool-ai/audio-nodes
 
-Audio I/O, DSP, and effects nodes for [NodeTool](https://nodetool.ai).
+Audio I/O, DSP, and effects nodes for [Wisa](https://nodetool.ai).
 
-A pack of audio-processing nodes for NodeTool workflows: load and save audio,
+A pack of audio-processing nodes for Wisa workflows: load and save audio,
 edit and mix clips, run DSP effects, synthesize sound with a modular-synth graph,
 and stream audio in real time. Also includes text-to-speech and text-to-music
 generation.
@@ -60,5 +60,5 @@ A patchable, Eurorack-style synth built from control-voltage nodes.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

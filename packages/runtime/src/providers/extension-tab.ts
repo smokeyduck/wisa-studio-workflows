@@ -1,5 +1,5 @@
 /**
- * A logged-in tab in the user's own Chrome, reached through the NodeTool
+ * A logged-in tab in the user's own Chrome, reached through the Wisa
  * extension's native messaging bridge. Browser-driven providers (ChatGPT and
  * Gemini web) run their requests inside such a tab so the site's own origin,
  * cookies and anti-abuse checks apply.

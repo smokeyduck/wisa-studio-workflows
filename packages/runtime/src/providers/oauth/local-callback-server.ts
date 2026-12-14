@@ -34,14 +34,14 @@ export interface LocalCallbackServerOptions {
 }
 
 const DEFAULT_SUCCESS_HTML =
-  "<!doctype html><meta charset=utf-8><title>NodeTool</title>" +
+  "<!doctype html><meta charset=utf-8><title>Wisa</title>" +
   "<body style=\"font-family:system-ui;text-align:center;padding-top:3rem\">" +
-  "<h2>Authentication complete</h2><p>You can close this tab and return to NodeTool.</p></body>";
+  "<h2>Authentication complete</h2><p>You can close this tab and return to Wisa.</p></body>";
 
 const DEFAULT_FAILURE_HTML =
-  "<!doctype html><meta charset=utf-8><title>NodeTool</title>" +
+  "<!doctype html><meta charset=utf-8><title>Wisa</title>" +
   "<body style=\"font-family:system-ui;text-align:center;padding-top:3rem\">" +
-  "<h2>Authentication failed</h2><p>You can close this tab and return to NodeTool.</p></body>";
+  "<h2>Authentication failed</h2><p>You can close this tab and return to Wisa.</p></body>";
 
 export interface WaitForCodeOptions {
   /** The exact `state` value sent in the authorization request (CSRF guard). */

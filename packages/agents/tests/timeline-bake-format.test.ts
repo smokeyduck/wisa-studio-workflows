@@ -1,7 +1,7 @@
 /**
  * T13: the alpha bake is encoded as the timeline's own alpha format (§D6).
  *
- * `resolveTimelineOutput` in `@nodetool-ai/video-nodes` is where NodeTool
+ * `resolveTimelineOutput` in `@nodetool-ai/video-nodes` is where Wisa
  * declares what a transparent video is — WebM, VP9, `yuva420p` — and a bake
  * has to be the same file a render of the same clip would be, or the clip
  * plays something the exporter would never write. `@nodetool-ai/blender-nodes`

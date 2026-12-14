@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "description": "Curated Higgsfield image and video generation nodes for NodeTool",
+  "description": "Curated Higgsfield image and video generation nodes for Wisa",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

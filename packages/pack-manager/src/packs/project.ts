@@ -252,7 +252,7 @@ export function projectManifest(selection: PacksProjectSelection, roots: readonl
     name: PACKS_PROJECT_NAME,
     version: "0.0.0",
     private: true,
-    description: "Node packs installed by the NodeTool CLI. Change them with nodetool packs add and nodetool packs remove.",
+    description: "Node packs installed by the Wisa CLI. Change them with nodetool packs add and nodetool packs remove.",
     nodetool: { coreVersion: selection.coreVersion, packs: [...selection.packs].sort(), runtimeLibraries: [...selection.runtimeLibraries].sort() },
     dependencies
   };

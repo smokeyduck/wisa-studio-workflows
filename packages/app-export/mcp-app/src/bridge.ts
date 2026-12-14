@@ -2,9 +2,9 @@
  * The MCP Apps channel between this page and the host that renders it.
  *
  * The page runs in a sandboxed iframe inside an MCP host (Claude, ChatGPT,
- * VS Code, ...). It cannot reach the NodeTool server. Everything goes through
+ * VS Code, ...). It cannot reach the Wisa server. Everything goes through
  * JSON-RPC 2.0 over `postMessage` to the parent window: the host answers
- * `ui/*` requests itself and proxies `tools/call` to the NodeTool MCP server
+ * `ui/*` requests itself and proxies `tools/call` to the Wisa MCP server
  * the tool came from. See the MCP Apps extension (protocol `2026-01-26`).
  */
 
@@ -167,7 +167,7 @@ class McpAppBridge {
     }
   }
 
-  /** Call a tool on the NodeTool MCP server through the host. */
+  /** Call a tool on the Wisa MCP server through the host. */
   async callTool(name: string, args: Record<string, unknown>): Promise<ToolResult> {
     const result = await this.request<ToolResult>("tools/call", { name, arguments: args });
     if (result?.isError) {
@@ -177,7 +177,7 @@ class McpAppBridge {
   }
 }
 
-/** The JSON a NodeTool tool returns: structured content, else its text block. */
+/** The JSON a Wisa tool returns: structured content, else its text block. */
 export function toolPayload(result: ToolResult): Record<string, unknown> {
   if (isRecord(result.structuredContent)) return result.structuredContent;
   const text = result.content?.find((block) => block.type === "text")?.text;

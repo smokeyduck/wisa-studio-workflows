@@ -9,10 +9,10 @@ Creator frameworks for hooks and story loops have not been tested against
 alternatives in controlled comparisons. The way to know whether a structure
 works for this product and this audience is to run two versions that differ
 in that structure and nothing else. This skill builds those versions in
-NodeTool, writes the plan the user runs on their ad platform, and reads what
+Wisa, writes the plan the user runs on their ad platform, and reads what
 comes back.
 
-NodeTool makes and renders the variants. It does not buy media or read ad
+Wisa makes and renders the variants. It does not buy media or read ad
 accounts, so the user runs the test and brings the numbers back. Load
 `ad-story-loops` for the loop map the variants are built from, and the job
 skill that made the ad (`motion-ad`, `commercial-beat-sheet`,

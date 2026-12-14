@@ -4,7 +4,7 @@
  *
  * Two lists, one invariant:
  *
- *  - HARNESSES: every headless, agent-drivable way to exercise a NodeTool
+ *  - HARNESSES: every headless, agent-drivable way to exercise a Wisa
  *    surface — validate it, run it, replay interactions against it, or score
  *    a model driving it. A harness with a `selfcheck` can prove its surface
  *    still works with no target, no key, and no human: that's what

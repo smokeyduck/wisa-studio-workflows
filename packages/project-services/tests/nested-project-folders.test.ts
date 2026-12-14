@@ -182,7 +182,7 @@ function folder(kind: Kind, projectId: string): Workspace {
     : createWorkspace(rawStore, { prefix: location, nestedFolders });
 }
 
-/** The folder's reserved directory, where NodeTool keeps its own files. */
+/** The folder's reserved directory, where Wisa keeps its own files. */
 function nodetoolDir(kind: Kind, projectId: string): Workspace {
   const location = locationOf(kind, projectId);
   return kind === "local"

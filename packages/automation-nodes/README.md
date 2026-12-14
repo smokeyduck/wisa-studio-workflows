@@ -1,6 +1,6 @@
 # @nodetool-ai/automation-nodes
 
-Browser, OS, filesystem, and automation nodes for [NodeTool](https://nodetool.ai).
+Browser, OS, filesystem, and automation nodes for [Wisa](https://nodetool.ai).
 
 Automate the local system from visual AI workflows: screenshot web pages, read
 and write files, and schedule triggers.
@@ -34,5 +34,5 @@ writes it with `workspace.*`.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

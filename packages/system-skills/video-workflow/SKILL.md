@@ -1,6 +1,6 @@
 ---
 name: video-workflow
-description: "Build a reusable NodeTool video workflow for batches or repeated inputs. For a single finished piece, use a storyboard skill."
+description: "Build a reusable Wisa video workflow for batches or repeated inputs. For a single finished piece, use a storyboard skill."
 ---
 
 **Load `/storyboard-core` for what a shot is and how entities season a prompt,

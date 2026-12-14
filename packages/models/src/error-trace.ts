@@ -347,7 +347,7 @@ export function formatErrorReport(
   opts: { title?: string; generatedAt?: string } = {}
 ): string {
   const lines: string[] = [
-    `## ${opts.title ?? "NodeTool error report"}`,
+    `## ${opts.title ?? "Wisa error report"}`,
     "",
     `Generated ${opts.generatedAt ?? new Date().toISOString()}. ` +
       `${traces.length} trace${traces.length === 1 ? "" : "s"}, redacted before storage.`,

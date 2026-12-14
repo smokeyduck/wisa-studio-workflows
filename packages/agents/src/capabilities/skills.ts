@@ -57,7 +57,7 @@ function skillName(value: unknown): string {
  */
 function reservedNameError(name: string, verb: string): string {
   return (
-    `"${name}" is a system skill that ships with NodeTool and cannot be ` +
+    `"${name}" is a system skill that ships with Wisa and cannot be ` +
     `${verb}. Pick another name; load_skill still reads it.`
   );
 }

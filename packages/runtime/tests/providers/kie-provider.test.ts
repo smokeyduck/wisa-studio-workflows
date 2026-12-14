@@ -454,7 +454,7 @@ describe("KieProvider — TTS", () => {
       (await inputFor("elevenlabs/text-to-speech-turbo-2-5", "myClonedVoiceId01"))
         .voice
     ).toBe("myClonedVoiceId01");
-    // A NodeTool voice name becomes its ElevenLabs id.
+    // A Wisa voice name becomes its ElevenLabs id.
     expect(
       (await inputFor("elevenlabs/text-to-speech-turbo-2-5", "Elara")).voice
     ).toBe("WQP7cQUF5aAS6Axh5yaa");
@@ -469,7 +469,7 @@ describe("KieProvider — TTS", () => {
     });
   });
 
-  it("lists the NodeTool ElevenLabs voices on KIE ElevenLabs models", async () => {
+  it("lists the Wisa ElevenLabs voices on KIE ElevenLabs models", async () => {
     const p = new KieProvider({ KIE_API_KEY: "k" });
     const models = await p.getAvailableTTSModels();
     const turbo = models.find((m) => m.id === "elevenlabs/text-to-speech-turbo-2-5");

@@ -23,7 +23,7 @@ describe("installed harness guidance", () => {
   it("explains the checkout requirement instead of throwing a Git stack", () => {
     const result = run("gate", "--dry-run", "--json");
     expect(result.status, result.stderr).toBe(1);
-    expect(JSON.parse(result.stdout).error).toContain("requires a NodeTool Git checkout");
+    expect(JSON.parse(result.stdout).error).toContain("requires a Wisa Git checkout");
     expect(result.stderr).not.toContain("at ");
     expect(result.stderr).not.toContain("fatal:");
   });

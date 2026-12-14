@@ -5,7 +5,7 @@
  * The browser presents the token exactly like a Supabase JWT, in the
  * `Authorization` header and as `?api_key=` on the WebSocket, so every
  * transport that already carries a bearer token works unchanged. A token is
- * `nts_` followed by an HS256 JWT whose `sub` is the NodeTool user id derived
+ * `nts_` followed by an HS256 JWT whose `sub` is the Wisa user id derived
  * from the identity provider's subject, with `exp`, and the email and display
  * name for the account menu. `iss` and `aud` bind it to this purpose, so a JWT
  * signed with the same key for anything else does not verify.

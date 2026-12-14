@@ -1,6 +1,6 @@
 # RIDGELINE
 
-A flight simulator demo built on NodeTool's native 3D runtime. Take off from
+A flight simulator demo built on Wisa's native 3D runtime. Take off from
 the island airfield in the RJ-7 Kestrel, fly 13 gates through a river canyon
 and over the northern ridges, and finish with a low pass over the runway. The
 course is 17.5 km long. The recorded route finishes in 2:11.77.
@@ -31,7 +31,7 @@ open scene. It uses:
   airspeed, spatial gear and touchdown sounds, a streamed score, and a mixer
   with an engine bus, reverb, music ducking and a finish snapshot.
 
-Install RIDGELINE from NodeTool's Examples page to copy the game, models, and
+Install RIDGELINE from Wisa's Examples page to copy the game, models, and
 audio into your project.
 
 | Control | Keyboard | Gamepad |

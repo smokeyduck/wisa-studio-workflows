@@ -1,5 +1,5 @@
 /**
- * The actors NodeTool ships knowing about.
+ * The actors Wisa ships knowing about.
  *
  * Two jobs, and they are separate. The catalog is the **default allowlist** —
  * what an install runs without anyone approving anything — and it is the
@@ -123,7 +123,7 @@ export const ACTOR_CATALOG: readonly CatalogActor[] = [
 
 const BY_ID = new Map(ACTOR_CATALOG.map((actor) => [actor.id, actor]));
 
-/** The catalog entry for a canonical actor id, if NodeTool ships one. */
+/** The catalog entry for a canonical actor id, if Wisa ships one. */
 export function catalogActor(id: string): CatalogActor | undefined {
   return BY_ID.get(id);
 }

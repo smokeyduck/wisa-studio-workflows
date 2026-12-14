@@ -718,7 +718,7 @@ export abstract class BaseProvider {
    * throws {@link ProviderGenerationsUnsupportedError} so a caller can tell
    * "this provider cannot answer" from "this provider ran nothing".
    *
-   * This is the provider's truth, not NodeTool's: it covers generations made
+   * This is the provider's truth, not Wisa's: it covers generations made
    * outside this installation and carries the billed cost rather than the
    * estimate the local row holds until reconciliation.
    */
@@ -1361,7 +1361,7 @@ export abstract class BaseProvider {
        * The run's workspace directory. Only providers that drive their own
        * agent loop over host tools read it — the Claude Agent SDK uses it as
        * the session `cwd` so its path-scoped built-ins resolve where the
-       * NodeTool tools they replace would have. Ignored here.
+       * Wisa tools they replace would have. Ignored here.
        */
       workspaceDir?: string;
       /**

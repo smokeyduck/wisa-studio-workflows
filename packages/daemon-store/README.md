@@ -1,6 +1,6 @@
 # @nodetool-ai/daemon-store
 
-Implements NodeTool's `ProcessingContextModelInterfaces` store port over
+Implements Wisa's `ProcessingContextModelInterfaces` store port over
 `nodetool-daemon` RPCs. The provider sidecar uses this package to read and write
 assets, rows, generations, timelines, chat state, and secrets through the local
 daemon instead of opening SQLite or the keychain directly.

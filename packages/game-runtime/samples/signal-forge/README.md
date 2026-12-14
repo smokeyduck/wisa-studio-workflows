@@ -10,7 +10,7 @@ a courier model, a 48-second stereo score and seven synthesized effects. Models
 and audio are checked in with their recorded SHA-256 digests. The shipped bundle
 uses package asset URIs and installs the media into the player's own project.
 
-Install **Signal Forge** from NodeTool's game examples. WASD or arrows move,
+Install **Signal Forge** from Wisa's game examples. WASD or arrows move,
 Space jumps, E repulses the core and activates nearby terminals, and R returns
 to the current checkpoint. Hold the right mouse button to turn the camera.
 Audio begins after a player gesture.

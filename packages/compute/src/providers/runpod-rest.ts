@@ -2,7 +2,7 @@
  * RunPod Pod management over the REST API v2 (https://api.runpod.io/v2).
  *
  * This module manages **persistent Pods** — the right shape for a long-lived
- * NodeTool WebSocket worker the server/CLI attaches to — and takes the API key
+ * Wisa WebSocket worker the server/CLI attaches to — and takes the API key
  * **explicitly** so it can be sourced from the per-user secret store
  * (`getSecret`), never the environment.
  *
@@ -370,7 +370,7 @@ export interface DeployedWorkerPod {
 }
 
 /**
- * Deploy a NodeTool worker image as a persistent RunPod Pod and wait until it is
+ * Deploy a Wisa worker image as a persistent RunPod Pod and wait until it is
  * RUNNING with a resolvable WebSocket endpoint. Does NOT read process.env for
  * credentials — pass `apiKey` (from the secret store) and `workerToken`
  * explicitly.

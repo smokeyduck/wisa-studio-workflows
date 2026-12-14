@@ -30,8 +30,8 @@ export const workflows = sqliteTable(
     // `project_id`: `Workflows/<name>.workflow.json`. Null until the file is
     // first written.
     file_path: text("file_path"),
-    // SHA-256 of the file as NodeTool last wrote or imported it, in hex. A
-    // file with another hash holds an edit NodeTool has not seen. Null until
+    // SHA-256 of the file as Wisa last wrote or imported it, in hex. A
+    // file with another hash holds an edit Wisa has not seen. Null until
     // the row is first synced with a file.
     file_hash: text("file_hash"),
     // What the last reconcile found wrong with the file: "File missing", or

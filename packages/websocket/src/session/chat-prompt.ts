@@ -24,7 +24,7 @@ import { isString } from "../lib/wire-values.js";
  * block instead (see {@link buildUiContextSection} and
  * {@link workflowGuidanceForTurn}).
  */
-export const CHAT_AGENT_SYSTEM_PROMPT = `You are NodeTool's chat assistant. Reply in clear, concise prose.
+export const CHAT_AGENT_SYSTEM_PROMPT = `You are Wisa's chat assistant. Reply in clear, concise prose.
 
 ${NODETOOL_PRODUCT_KNOWLEDGE}
 # Effort

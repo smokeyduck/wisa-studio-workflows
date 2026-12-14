@@ -74,7 +74,7 @@ it.each(["1.0.0", "1.1.0"])("refuses a command feature that brings its own CLI a
   const manifest = await readFile(join(f.cliRoot, "package.json"));
   const authorization = await authorizePackInstallCommand({ request: f.request, command: "packs-add" });
   if (!authorization) { throw new Error("Missing global fixture authorization"); }
-  await expect(installPacks(f.request, authorization, { ...f.operations, loadCheck: f.loadCheck })).rejects.toThrow(/another CLI core package|Wrong NodeTool version/);
+  await expect(installPacks(f.request, authorization, { ...f.operations, loadCheck: f.loadCheck })).rejects.toThrow(/another CLI core package|Wrong Wisa version/);
   expect(currentProject(f.packsRoot)).toBeNull();
   expect(await readFile(join(f.cliRoot, "package.json"))).toEqual(manifest);
 }, 60_000);

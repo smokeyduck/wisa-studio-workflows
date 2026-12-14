@@ -1,5 +1,5 @@
 /**
- * Every place NodeTool's server can be told to open an outbound HTTP request,
+ * Every place Wisa's server can be told to open an outbound HTTP request,
  * and what decides whether it may.
  *
  * A URL that reaches this process is rarely typed by the person who owns the
@@ -174,7 +174,7 @@ export const URL_EGRESS_INVENTORY: EgressEntry[] = [
     dnsRebinding: "deployment-egress",
     policy: "screening",
     guardedBy: [],
-    note: "The address table and NodeTool's default egress policy; safeFetch is the protected fetch every guarded surface calls."
+    note: "The address table and Wisa's default egress policy; safeFetch is the protected fetch every guarded surface calls."
   },
   {
     file: "packages/runtime/src/external-media-fetch.ts",
@@ -499,7 +499,7 @@ export const URL_EGRESS_INVENTORY: EgressEntry[] = [
   guardedMedia(
     "packages/generation-services/src/recovery-adapters.ts",
     "Durable FAL output recovery download",
-    "A persisted FAL result URL is copied into NodeTool storage during recovery.",
+    "A persisted FAL result URL is copied into Wisa storage during recovery.",
     "provider-response"
   ),
   guardedSafeFetch(

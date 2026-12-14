@@ -52,7 +52,7 @@ export class MissingEncoderError extends Error {
 
   constructor(encoder: string, format: TimelineOutputFormat) {
     super(
-      `NodeTool's media build has no "${encoder}" encoder, which the ` +
+      `Wisa's media build has no "${encoder}" encoder, which the ` +
         `"${format}" format needs. Render to another format, or pick another ` +
         "video codec."
     );

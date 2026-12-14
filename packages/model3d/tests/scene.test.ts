@@ -225,7 +225,7 @@ describe("ensureObjectIds", () => {
     (json.nodes ?? []).map((node) => node.extras?.["nodetool_id"]);
 
   it("re-mints a repeated id so one id never addresses two objects", () => {
-    // A .glb that left NodeTool and came back with an object duplicated
+    // A .glb that left Wisa and came back with an object duplicated
     // carries the same nodetool_id twice.
     const json = doc([{ nodetool_id: "obj_1" }, { nodetool_id: "obj_1" }]);
     ensureObjectIds(json);

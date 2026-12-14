@@ -181,7 +181,7 @@ describe("US2: a non-media file of an opened folder", () => {
 });
 
 describe("US6: a document that uses an asset whose file moved", () => {
-  it("still renders the asset after the file is moved and renamed outside NodeTool", async () => {
+  it("still renders the asset after the file is moved and renamed outside Wisa", async () => {
     const project = await caller().projects.create({ name: "Moving Film" });
     const folder = project.folder?.path ?? "";
     const red = await saveStill(project.id, "red", "#ff0000");

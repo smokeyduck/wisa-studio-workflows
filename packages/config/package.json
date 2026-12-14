@@ -132,7 +132,7 @@
     "dist",
     "README.md"
   ],
-  "description": "Configuration and environment loading for NodeTool — settings, paths, logging, byte limits, and cross-runtime module loading",
+  "description": "Configuration and environment loading for Wisa — settings, paths, logging, byte limits, and cross-runtime module loading",
   "keywords": [
     "nodetool",
     "ai",

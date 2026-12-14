@@ -156,7 +156,7 @@ export async function resolveHfToken(
 // ---------------------------------------------------------------------------
 
 /**
- * Reads one credential out of NodeTool's secret store. Injected rather than
+ * Reads one credential out of Wisa's secret store. Injected rather than
  * imported so this package keeps no dependency on `@nodetool-ai/models`.
  */
 export type SecretReader = (

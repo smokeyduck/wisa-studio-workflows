@@ -1,6 +1,6 @@
 ---
 name: sandbox-dsl
-description: Build a NodeTool workflow graph in the sandbox from generated node wrappers, one importable module per node namespace
+description: Build a Wisa workflow graph in the sandbox from generated node wrappers, one importable module per node namespace
 ---
 
 # The workflow DSL in the sandbox

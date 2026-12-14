@@ -2,7 +2,7 @@
  * A storyboard document written as Markdown, and read back.
  *
  * The Markdown is a view of {@link StoryboardDocumentSchema}. Every line maps
- * to a key the schema already has, and references use the encodings NodeTool
+ * to a key the schema already has, and references use the encodings Wisa
  * already stores:
  *
  * ```

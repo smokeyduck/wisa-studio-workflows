@@ -1,6 +1,6 @@
 # @nodetool-ai/data-nodes
 
-Dataframe iteration and chart nodes for [NodeTool](https://nodetool.ai).
+Dataframe iteration and chart nodes for [Wisa](https://nodetool.ai).
 
 Iterate tabular data and render charts to images in visual AI workflows. CSV
 parsing and dataframe shaping (filter, join, aggregate, pivot) now happen
@@ -23,5 +23,5 @@ a PNG image.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

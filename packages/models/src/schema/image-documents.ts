@@ -23,7 +23,7 @@ export const imageDocuments = sqliteTable(
     // `project_id`: `Sketches/<name>.sketch.ora`, an OpenRaster zip. Null
     // until the file is first written.
     file_path: text("file_path"),
-    // SHA-256 of the zip as NodeTool last wrote or imported it, in hex.
+    // SHA-256 of the zip as Wisa last wrote or imported it, in hex.
     file_hash: text("file_hash"),
     // What the last reconcile found wrong with the file, or null.
     file_error: text("file_error"),

@@ -1,5 +1,5 @@
 /**
- * The implementations behind NodeTool's host module ids.
+ * The implementations behind Wisa's host module ids.
  *
  * `SANDBOX_HOST_MODULES` in `@nodetool-ai/protocol` declares *what* exists —
  * ids, owning packs, export names — because node-sdk validates a manifest

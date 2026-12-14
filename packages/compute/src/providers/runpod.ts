@@ -1,7 +1,7 @@
 // RunPod pod-backed `WorkerProvider`.
 //
 // Delegates to the RunPod REST transport (`runpod-rest.ts`) to create a
-// persistent pod running the NodeTool worker image, poll it to RUNNING, and
+// persistent pod running the Wisa worker image, poll it to RUNNING, and
 // derive the `wss://` proxy URL the bridge attaches to.
 //
 // Lifecycle: `stop` PAUSES the pod (releases the GPU, keeps the volume so the

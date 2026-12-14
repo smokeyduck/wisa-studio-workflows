@@ -1,8 +1,8 @@
 # @nodetool-ai/kie-nodes
 
-Kie.ai model nodes for [NodeTool](https://nodetool.ai).
+Kie.ai model nodes for [Wisa](https://nodetool.ai).
 
-Run [Kie.ai](https://kie.ai) models inside NodeTool workflows: text-to-image and image editing, text-to-video and image-to-video, and audio generation including Suno music. The pack generates every node from a bundled manifest, so it tracks the Kie.ai model catalog.
+Run [Kie.ai](https://kie.ai) models inside Wisa workflows: text-to-image and image editing, text-to-video and image-to-video, and audio generation including Suno music. The pack generates every node from a bundled manifest, so it tracks the Kie.ai model catalog.
 
 ## Install
 
@@ -24,9 +24,9 @@ Includes Seedream, Grok Imagine, Kling, Hailuo, and Suno music nodes.
 
 ## Configuration
 
-Set `KIE_API_KEY` in NodeTool's secret store (Settings → API Keys) or as an environment variable. The nodes reach Kie.ai through NodeTool's KIE provider, which reads the key, so each call also gets a generation record.
+Set `KIE_API_KEY` in Wisa's secret store (Settings → API Keys) or as an environment variable. The nodes reach Kie.ai through Wisa's KIE provider, which reads the key, so each call also gets a generation record.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

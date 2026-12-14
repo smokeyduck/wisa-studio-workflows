@@ -19,7 +19,7 @@ function snapshot(
   };
 }
 
-describe("NodeTool SDK v1 Hugging Face download-state reader", () => {
+describe("Wisa SDK v1 Hugging Face download-state reader", () => {
   it("reads active state only for explicitly-owned providers", () => {
     const getRepositoryDownloadState = vi.fn(() => snapshot("progress"));
     const getDownloadManager = vi.fn(() => ({ getRepositoryDownloadState }));

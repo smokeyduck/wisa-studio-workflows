@@ -143,7 +143,7 @@ export class CallMcpToolNode extends BaseNode {
     if (access === null) {
       throw new Error(
         "External MCP servers are not available on this host. " +
-          "Run the workflow on a NodeTool server that has the server configured."
+          "Run the workflow on a Wisa server that has the server configured."
       );
     }
     // Lists only this server's tools, and throws when it is unknown, disabled,

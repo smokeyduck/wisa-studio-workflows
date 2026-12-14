@@ -2187,7 +2187,7 @@ async function stageInputs(
 /**
  * Refs the media capabilities stage for themselves, rather than refusing.
  *
- * These are the forms NodeTool's own tools hand back, so a caller editing a
+ * These are the forms Wisa's own tools hand back, so a caller editing a
  * clip it just generated passes the string it was given. An http(s) URL is
  * not here: fetching one is egress, and egress belongs to the surfaces that
  * declare it.
@@ -2493,7 +2493,7 @@ const ytDlp: CapabilityExport = {
       refuseFlagLikeValue(format, "format");
     if (flagLike) return flagLike;
 
-    // yt-dlp merges a `+` selector with ffmpeg, which NodeTool does not
+    // yt-dlp merges a `+` selector with ffmpeg, which Wisa does not
     // ship. Each side downloads on its own and the two are muxed in process.
     let formats: string[];
     try {

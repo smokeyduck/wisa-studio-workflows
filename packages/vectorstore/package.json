@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "description": "SQLite-vec vector store for NodeTool",
+  "description": "SQLite-vec vector store for Wisa",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

@@ -1,5 +1,5 @@
 /**
- * The Python runtime's NodeTool packages: `nodetool-core` and the checks
+ * The Python runtime's Wisa packages: `nodetool-core` and the checks
  * that the environment can start the Python worker.
  */
 import { spawn } from "node:child_process";
@@ -60,7 +60,7 @@ export async function getInstalledPythonPackageVersion(
   });
 }
 
-/** Whether the interpreter can import the NodeTool Python worker. */
+/** Whether the interpreter can import the Wisa Python worker. */
 export async function canImportNodeToolWorker(
   host: RuntimeInstallHost,
   pythonExecutablePath: string
@@ -167,7 +167,7 @@ export async function installRequiredPythonPackages(
   host: RuntimeInstallHost,
   additionalPackages: readonly string[] = []
 ): Promise<void> {
-  host.status?.("Installing Nodetool Python packages...");
+  host.status?.("Installing Wisa Python packages...");
   const corePackageSpecs = REQUIRED_PYTHON_PACKAGES.map(normalizePythonPackageName)
     .filter(Boolean)
     .map((pkg) => (pkg === "nodetool-core" ? `${pkg}>=${MIN_NODETOOL_CORE_VERSION}` : pkg));

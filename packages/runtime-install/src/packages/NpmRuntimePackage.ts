@@ -142,7 +142,7 @@ export class NpmRuntimePackage implements RuntimePackage {
     const npm = ctx.host.npmInvocation();
     if (!npm) {
       throw new Error(
-        "npm not found. Reinstall the NodeTool environment to restore the bundled Node.js/npm runtime."
+        "npm not found. Reinstall the Wisa environment to restore the bundled Node.js/npm runtime."
       );
     }
     await this.ensureRoot(ctx);

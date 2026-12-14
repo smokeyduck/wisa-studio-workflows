@@ -544,7 +544,7 @@ its layer-stack ops directly, but not its pixels: every raster layer is an
 / adjust / crop / selection-shape run `@nodetool-ai/image-editor/raster.js`, both
 pointed at skia with `setPaintSurfaceFactory(createCanvas)`, so a headless edit
 is the edit the browser would paint. `ui_sketch_get_layer_image` composites those layers —
-opacity and blend mode included, NodeTool's `"normal"`/`"add"` mapping onto
+opacity and blend mode included, Wisa's `"normal"`/`"add"` mapping onto
 Canvas's `"source-over"`/`"lighter"` — and hands the model a PNG of its own
 work. `SketchToolBridge.compositePng()` (or `getLastSketchToolBridge()`, for a
 bridge the eval runner owns) takes the finished drawing out for a human to look

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli-admin",
   "version": "0.8.21",
-  "description": "Independent NodeTool admin command module",
+  "description": "Independent Wisa admin command module",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

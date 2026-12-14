@@ -174,7 +174,7 @@ export const PACKAGE_RUNTIME_ASSET_DIRS: readonly PackageAssetDirRef[] = [
 ];
 
 /**
- * Where the sandbox packs that ship with NodeTool live, in the repo and in the
+ * Where the sandbox packs that ship with Wisa live, in the repo and in the
  * packaged artifact. Every host reads one of these two locations, so both names
  * live here rather than in each script.
  *
@@ -197,7 +197,7 @@ export const SHIPPED_SANDBOX_PACKS_SOURCE_DIR = "packages/sandbox-packs";
 export const SHIPPED_SANDBOX_PACKS_BUNDLE_DIR = "_sandbox";
 
 /**
- * The system skills that ship with NodeTool.
+ * The system skills that ship with Wisa.
  *
  * A system skill is a `SKILL.md` — frontmatter naming it, Markdown body — under
  * a directory of its own, read-only at runtime. Same two-root shape as the

@@ -16,7 +16,7 @@ function requirement(
   };
 }
 
-describe("NodeTool SDK v1 requirement resolver", () => {
+describe("Wisa SDK v1 requirement resolver", () => {
   it("checks credentials in the authenticated user's scope", async () => {
     const getCredential = vi.fn(async () => "configured");
     const resolve = createNodeToolSdkV1RequirementResolver({

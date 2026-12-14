@@ -1,5 +1,5 @@
 /**
- * The NodeTool tools that mirror a Claude Agent SDK built-in.
+ * The Wisa tools that mirror a Claude Agent SDK built-in.
  *
  * Two rules follow from that mirroring, and this module is the one place both
  * read:
@@ -11,7 +11,7 @@
  * 2. **The built-in wins by default on the Claude Agent SDK.** Supplied-only
  *    loops keep caller-owned dispatch. Normally that provider runs the
  *    SDK's own agent loop, which already ships `Read`/`Write`/`Grep`/… . A
- *    NodeTool copy next to the built-in is a second surface for one capability,
+ *    Wisa copy next to the built-in is a second surface for one capability,
  *    so {@link SDK_NATIVE_TOOL_REPLACEMENTS} names the ones the built-in
  *    replaces outright and the provider drops them from its MCP toolset.
  */
@@ -79,7 +79,7 @@ export const DIRECT_TOOL_NAMES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * NodeTool tool name → the Claude Agent SDK built-in that replaces it. Only
+ * Wisa tool name → the Claude Agent SDK built-in that replaces it. Only
  * true replacements are listed. Four members of {@link CORE_TOOL_NAMES} are
  * deliberately absent:
  *
@@ -87,8 +87,8 @@ export const DIRECT_TOOL_NAMES: ReadonlySet<string> = new Set([
  * - `browser` / `http_request` / `download_file` — `WebFetch` is a prompted GET
  *   that writes nothing, so it covers none of the three in full.
  * - `run_subtask` — `Task` spawns an SDK agent holding SDK tools. The child
- *   would lose the NodeTool toolbelt the parent passed it.
- * - `todo_write` — `TodoWrite` keeps its list inside the SDK session. NodeTool's
+ *   would lose the Wisa toolbelt the parent passed it.
+ * - `todo_write` — `TodoWrite` keeps its list inside the SDK session. Wisa's
  *   version posts a `todo_update` message, which is how the chat UI renders the
  *   task list. With the built-in in its place the list never reached the user.
  */
@@ -104,11 +104,11 @@ export const SDK_NATIVE_TOOL_REPLACEMENTS: ReadonlyMap<string, string> = new Map
 );
 
 /**
- * The replacements that resolve paths. NodeTool's versions are contained to the
+ * The replacements that resolve paths. Wisa's versions are contained to the
  * run's workspace directory; the SDK's built-ins resolve against the session
  * `cwd`. Substituting one for the other is only equivalent when that `cwd` is
  * the workspace, so a caller that passes no workspace directory keeps the
- * NodeTool tools.
+ * Wisa tools.
  */
 export const SDK_NATIVE_WORKSPACE_SCOPED: ReadonlySet<string> = new Set([
   "read_file",
@@ -119,7 +119,7 @@ export const SDK_NATIVE_WORKSPACE_SCOPED: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The SDK built-ins that replace a NodeTool tool for this call.
+ * The SDK built-ins that replace a Wisa tool for this call.
  *
  * @param toolNames Tool names the caller offered.
  * @param workspaceDir The session `cwd`. Without it the path-scoped

@@ -61,7 +61,7 @@ NODETOOL_TEXT_MODEL, NODETOOL_USER_ID (default "${DEFAULT_LOCAL_USER_ID}"), SECR
 (only for the encrypted secret store and serve), NODETOOL_DATA_DIR (serve's data, default
 ./nodetool-data), NODETOOL_API_URL and NODETOOL_API_TOKEN (only for server commands).
 Local secrets live in the database every run reads (DB_PATH, or nodetool.sqlite3 in the
-NodeTool data directory). \`nodetool info\` prints its path.
+Wisa data directory). \`nodetool info\` prints its path.
 Commands marked "Requires ... feature" need \`nodetool packs add <feature> --yes\`.
 `;
 /** A two-node-input workflow that runs on the built-in nodes with only OPENAI_API_KEY. */
@@ -109,7 +109,7 @@ export function contentTypeFor(file: string): string {
   return CONTENT_TYPES[extname(file).toLowerCase()] ?? "application/octet-stream";
 }
 const nodeToolNotFoundSchema = z.object({ error: z.string() }).strict();
-/** A NodeTool route answers a missing resource with `{error}`. Fastify's default 404 for an unknown route also has `message` and `statusCode`. */
+/** A Wisa route answers a missing resource with `{error}`. Fastify's default 404 for an unknown route also has `message` and `statusCode`. */
 export function isNodeToolNotFound(payload: unknown): boolean {
   return nodeToolNotFoundSchema.safeParse(payload).success;
 }
@@ -202,7 +202,7 @@ export function createProgram(options: CliOptions = {}): Command {
     output(`${text.success ? text.data : JSON.stringify(value, null, 2)}\n`);
   };
   const version = z.object({ version: z.string() }).parse(JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"))).version;
-  const program = new Command("nodetool").description("NodeTool workflow runner, LLM client and execution server").version(version);
+  const program = new Command("nodetool").description("Wisa workflow runner, LLM client and execution server").version(version);
   program.configureOutput({ writeOut: output });
   program.addHelpText("after", QUICK_START);
   program.option("--api-url <url>", "Server URL", env.NODETOOL_API_URL ?? "http://127.0.0.1:7777").option("--token <token>", "Authentication token (or NODETOOL_API_TOKEN)", env.NODETOOL_API_TOKEN)
@@ -226,7 +226,7 @@ export function createProgram(options: CliOptions = {}): Command {
       const text = await response.text();
       let payload: unknown;
       try { payload = JSON.parse(text); } catch { payload = undefined; }
-      const hint = response.status === 404 && !isNodeToolNotFound(payload) ? ` (no NodeTool route at ${url.pathname}: is ${flags.apiUrl} a server started with \`nodetool serve\`? Set NODETOOL_API_URL or --api-url)` : "";
+      const hint = response.status === 404 && !isNodeToolNotFound(payload) ? ` (no Wisa route at ${url.pathname}: is ${flags.apiUrl} a server started with \`nodetool serve\`? Set NODETOOL_API_URL or --api-url)` : "";
       const error = new Error(`Server returned ${response.status}${hint}: ${text}`);
       const structured = cliFailureSchema.safeParse(payload);
       if (structured.success) { Object.assign(error, serverRecovery(structured.data)); }
@@ -623,13 +623,13 @@ export function createProgram(options: CliOptions = {}): Command {
     process.once("SIGINT", close); process.once("SIGTERM", close);
     try {
       const url = await app.listen({ host: flags.host, port });
-      process.stderr.write(`NodeTool server ready at ${url}. Point clients at it with NODETOOL_API_URL=${url}. Stop it with Ctrl+C.\n`);
+      process.stderr.write(`Wisa server ready at ${url}. Point clients at it with NODETOOL_API_URL=${url}. Stop it with Ctrl+C.\n`);
       print({ url });
     }
     catch (error) {
       removeSignalHandlers();
       await app.close();
-      if (error instanceof Error && "code" in error && error.code === "EADDRINUSE") throw new Error(`Port ${flags.port} is already in use (the NodeTool desktop app uses 7777). Pass --port or set PORT, and point clients at it with NODETOOL_API_URL.`);
+      if (error instanceof Error && "code" in error && error.code === "EADDRINUSE") throw new Error(`Port ${flags.port} is already in use (the Wisa desktop app uses 7777). Pass --port or set PORT, and point clients at it with NODETOOL_API_URL.`);
       throw error;
     }
   });

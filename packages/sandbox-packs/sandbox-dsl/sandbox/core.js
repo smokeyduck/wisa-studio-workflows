@@ -1,5 +1,5 @@
 /**
- * The guest half of the NodeTool workflow DSL.
+ * The guest half of the Wisa workflow DSL.
  *
  * `@nodetool-ai/dsl`'s own `core.ts` carries two things: the wiring model
  * (`createNode`, `workflow`) and a host runner (`run`) that imports the kernel,

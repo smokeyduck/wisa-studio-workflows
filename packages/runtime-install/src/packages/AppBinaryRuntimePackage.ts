@@ -49,7 +49,7 @@ function installDir(id: AppBinaryId, ctx: RuntimeContext): string {
 }
 
 /**
- * An application NodeTool drives as a separate process (Blender, Chrome),
+ * An application Wisa drives as a separate process (Blender, Chrome),
  * downloaded from its publisher and unpacked into the runtime root.
  */
 export class AppBinaryRuntimePackage implements RuntimePackage {

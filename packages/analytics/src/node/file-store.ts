@@ -11,7 +11,7 @@ import {
 /**
  * The CLI's analytics file: `~/.nodetool/telemetry.json`, next to the CLI's
  * other user settings. It lives outside the installed package, so upgrading
- * or reinstalling NodeTool keeps the user's answer.
+ * or reinstalling Wisa keeps the user's answer.
  */
 export function defaultCliAnalyticsPath(): string {
   return join(homedir(), ".nodetool", "telemetry.json");

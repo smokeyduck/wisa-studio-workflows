@@ -368,7 +368,7 @@ const CREDIT_ENDPOINTS: Record<string, CreditFetcher> = {
   }
 };
 
-/** Whether NodeTool can read this provider's remaining credit. */
+/** Whether Wisa can read this provider's remaining credit. */
 export const hasCreditEndpoint = (providerId: string): boolean =>
   providerId in CREDIT_ENDPOINTS;
 

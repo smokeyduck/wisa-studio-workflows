@@ -13,7 +13,7 @@ import {
 } from "@nodetool-ai/runtime";
 
 /**
- * A value held by a node property or by a prompt-asset override: NodeTool's
+ * A value held by a node property or by a prompt-asset override: Wisa's
  * property types are scalars, media refs, and lists or dicts of those.
  */
 export type NodeValue =

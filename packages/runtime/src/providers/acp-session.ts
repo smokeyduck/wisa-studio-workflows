@@ -1,6 +1,6 @@
 /**
  * Agent Client Protocol client for CLIs that run their own agent (`agy acp`,
- * `copilot --acp`), with NodeTool's tools served to the CLI as an MCP server.
+ * `copilot --acp`), with Wisa's tools served to the CLI as an MCP server.
  *
  * ACP takes `mcpServers` per session. The server is a loopback HTTP server in
  * this process, bound to 127.0.0.1, protected by a random bearer token, and
@@ -8,7 +8,7 @@
  * `/mcp` directly. ACP guarantees only stdio, so for the others the CLI spawns
  * a tiny bridge that forwards `tools/list` and `tools/call` to the same server.
  *
- * Only NodeTool's tools are approved. Any other permission request, such as
+ * Only Wisa's tools are approved. Any other permission request, such as
  * the CLI's shell or file tools, is denied.
  */
 
@@ -372,7 +372,7 @@ export interface AcpToolCallInfo {
 }
 
 /**
- * The answer to a permission request. NodeTool's own tools are allowed, plus
+ * The answer to a permission request. Wisa's own tools are allowed, plus
  * any tool in `extraAllowed`. Everything else, such as the CLI's shell and file
  * tools, is rejected.
  */
@@ -521,7 +521,7 @@ export async function openAcp(options: {
 }
 
 /**
- * Run one prompt on `agy acp`, executing the CLI's calls to NodeTool tools on
+ * Run one prompt on `agy acp`, executing the CLI's calls to Wisa tools on
  * the host. Yields assistant text and tool activity in order.
  */
 export async function* runAcpTurn(options: AcpTurnOptions): AsyncGenerator<AcpEvent> {

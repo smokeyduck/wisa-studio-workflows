@@ -271,7 +271,7 @@ export const RUN_AGENT_DESCRIPTION = [
   "Run an agent: a tool-calling loop on one provider+model that works on",
   "`prompt` with the capabilities named in `tools` until it is done. Use it",
   "instead of one generate_text call when the work needs several steps, or",
-  "needs to read and act on NodeTool resources on the way.",
+  "needs to read and act on Wisa resources on the way.",
   "",
   "The agent streams its text and every tool call to the run as it works.",
   "With `output_schema` it ends by submitting one object of that shape,",

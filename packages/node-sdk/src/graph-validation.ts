@@ -1240,7 +1240,7 @@ function collectInvalidChoiceIssues(
 }
 
 /**
- * Dynamic slot types: a JSON-Schema/TypeScript spelling of a type NodeTool
+ * Dynamic slot types: a JSON-Schema/TypeScript spelling of a type Wisa
  * already has passes the transport schema, then silently refuses to connect.
  * Custom names stay legal — only known aliases are flagged. Inputs are
  * reported before outputs.
@@ -1264,7 +1264,7 @@ function collectSlotTypeAliasIssues(
         nodeType,
         message:
           `Dynamic ${direction} "${slotName}" is typed "${alias.used}", which is not a ` +
-          `NodeTool type — use "${alias.canonical}". A handle typed with an unknown ` +
+          `Wisa type — use "${alias.canonical}". A handle typed with an unknown ` +
           "name will not connect."
       });
     }

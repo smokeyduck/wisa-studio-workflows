@@ -15,7 +15,7 @@
  * - 1Password SDK through the desktop app, when an account is named (as shown
  *   in the app's sidebar, or its UUID): `NODETOOL_1PASSWORD_ACCOUNT`, or the
  *   account the user connected in Settings, stored as the Setting of the same
- *   name. The app asks the user to approve NodeTool once per session.
+ *   name. The app asks the user to approve Wisa once per session.
  * - 1Password CLI otherwise, for installs that already use `op`. Runs
  *   `op read`. `NODETOOL_1PASSWORD_CLI` overrides the `op` binary path.
  *

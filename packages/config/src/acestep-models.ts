@@ -20,7 +20,7 @@ export type AceStepModelRole = "textEncoder" | "languageModel" | "ditTurbo" | "v
 
 export type AceStepLmSize = "0.6B" | "1.7B" | "4B";
 
-/** The language model size NodeTool installs. The MM0 spike may change it (MQ6). */
+/** The language model size Wisa installs. The MM0 spike may change it (MQ6). */
 export const ACESTEP_DEFAULT_LM_SIZE: AceStepLmSize = "4B";
 
 export interface AceStepModelFile {
@@ -109,7 +109,7 @@ export const ACESTEP_DIT_MODELS: readonly AceStepDitModel[] = [
   { file: "acestep-v15-xl-base-Q8_0.gguf", name: "ACE-Step 1.5 XL Base", kind: "base", size: "XL", approxBytes: DIT_XL_Q8_BYTES }
 ];
 
-/** The catalog entry for a DiT file, or undefined for a file NodeTool does not list. */
+/** The catalog entry for a DiT file, or undefined for a file Wisa does not list. */
 export function aceStepDitModel(file: string): AceStepDitModel | undefined {
   return ACESTEP_DIT_MODELS.find((model) => model.file === file);
 }

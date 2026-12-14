@@ -1,5 +1,5 @@
 /**
- * How a NodeTool provider id maps onto `@pydantic/genai-prices`, and which
+ * How a Wisa provider id maps onto `@pydantic/genai-prices`, and which
  * providers cost nothing because they run on the user's own machine.
  *
  * One table, two readers: the server-side `CostCalculator` prices a finished
@@ -15,7 +15,7 @@
  */
 
 /**
- * NodeTool provider id → genai-prices provider id. A provider absent here
+ * Wisa provider id → genai-prices provider id. A provider absent here
  * falls back to genai-prices' own model-name matching (`providerId` omitted),
  * so this table carries only the ids whose names differ.
  */
@@ -54,7 +54,7 @@ export const isLocalFreeProvider = (provider: string): boolean =>
   LOCAL_FREE_PROVIDERS.has(provider.toLowerCase());
 
 /**
- * The genai-prices provider id for a NodeTool provider, or undefined when the
+ * The genai-prices provider id for a Wisa provider, or undefined when the
  * catalog should match on the model name alone.
  */
 export const genaiProviderId = (provider: string): string | undefined =>

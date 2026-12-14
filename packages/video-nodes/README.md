@@ -1,8 +1,8 @@
 # @nodetool-ai/video-nodes
 
-Video and 3D-model nodes for [NodeTool](https://nodetool.ai).
+Video and 3D-model nodes for [Wisa](https://nodetool.ai).
 
-A pack of video-processing and 3D-mesh nodes for NodeTool workflows: trim, concat,
+A pack of video-processing and 3D-mesh nodes for Wisa workflows: trim, concat,
 and transform video; apply color and effects; run AI video generation and lip-sync;
 edit timelines; and load, repair, and convert 3D models.
 
@@ -66,5 +66,5 @@ Load, generate, transform, and repair meshes.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

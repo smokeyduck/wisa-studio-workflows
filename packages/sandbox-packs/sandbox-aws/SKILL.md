@@ -1,6 +1,6 @@
 ---
 name: sandbox-aws
-description: Sign AWS requests (S3 and every other SigV4 service) in a Code node or CodeAct action, with NodeTool's signer running on the host
+description: Sign AWS requests (S3 and every other SigV4 service) in a Code node or CodeAct action, with Wisa's signer running on the host
 ---
 
 # AWS SigV4 in the sandbox

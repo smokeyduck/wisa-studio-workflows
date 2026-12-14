@@ -1,5 +1,5 @@
 /**
- * ElevenLabs voices that NodeTool offers by name.
+ * ElevenLabs voices that Wisa offers by name.
  *
  * ElevenLabs retires its Default voices on December 31, 2026, and accounts
  * created since March 2026 cannot use them at all. The names below are the

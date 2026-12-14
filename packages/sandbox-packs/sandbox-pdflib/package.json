@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-pdflib",
   "version": "0.8.21",
-  "description": "Build and merge PDF files inside the NodeTool sandbox, with pdf-lib running on the host",
+  "description": "Build and merge PDF files inside the Wisa sandbox, with pdf-lib running on the host",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

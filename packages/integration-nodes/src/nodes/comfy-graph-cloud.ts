@@ -1,7 +1,7 @@
 /**
  * Runner for Comfy workflows (`run_mode: "comfy"`).
  *
- * A Comfy workflow is a NodeTool graph of `comfy.<ClassName>` nodes. The
+ * A Comfy workflow is a Wisa graph of `comfy.<ClassName>` nodes. The
  * kernel never executes those nodes one by one: `collapseComfyGraph` in
  * `@nodetool-ai/protocol` swaps the whole graph for one
  * {@link ComfyCloudGraphNode}, which delegates compilation and execution to

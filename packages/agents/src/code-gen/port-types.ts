@@ -16,7 +16,7 @@
  * Rejecting every unrecognized name would be wrong: asset and node-defined
  * types are legitimate and unbounded. What is worth rejecting is the specific
  * failure mode a model actually produces — JSON Schema and TypeScript spellings
- * of types NodeTool already has under another name.
+ * of types Wisa already has under another name.
  */
 import { CORE_PORT_TYPES, canonicalPortType } from "@nodetool-ai/node-sdk";
 
@@ -46,7 +46,7 @@ const checkType = (
   const canonical = canonicalPortType(type.type);
   if (canonical) {
     errors.push(
-      `${where}: type "${type.type}" is not a NodeTool type — use "${canonical}". ` +
+      `${where}: type "${type.type}" is not a Wisa type — use "${canonical}". ` +
         `Valid types are ${CORE_PORT_TYPES.join(", ")}, or an asset/node type name.`
     );
   }

@@ -32,7 +32,7 @@ const READY_TIMEOUT_MS = 2 * 60 * 1000;
  */
 const STOP_TIMEOUT_MS = 5000;
 export const ACESTEP_IDLE_SHUTDOWN_MS = 10 * 60 * 1000;
-/** A positive niceness: lower priority than the NodeTool server. */
+/** A positive niceness: lower priority than the Wisa server. */
 const CHILD_PRIORITY = 10;
 const LOG_TAIL_LINES = 30;
 /**
@@ -211,7 +211,7 @@ export class AceServerSupervisor {
 
   /**
    * Synchronous kill for the process exit hook. SIGKILL, because the hook
-   * cannot wait for a job to finish and the child must not outlive NodeTool.
+   * cannot wait for a job to finish and the child must not outlive Wisa.
    */
   killNow(): void {
     for (const server of [this.running, this.launching]) {

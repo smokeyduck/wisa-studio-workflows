@@ -40,7 +40,7 @@ type PipelineFn = <TPipeline>(
 ) => Promise<TPipeline>;
 
 /**
- * A decoded image as Transformers.js represents it. NodeTool builds one and
+ * A decoded image as Transformers.js represents it. Wisa builds one and
  * hands it straight to a pipeline; the fields are the library's own.
  */
 export type RawImage = {
@@ -184,7 +184,7 @@ export { getTransformersJsCacheDir, setTransformersJsCacheDir } from "./cache-di
 /**
  * Lazily import `@huggingface/transformers`. Cached after first load.
  *
- * On first load we point `env.cacheDir` at the resolved Nodetool cache
+ * On first load we point `env.cacheDir` at the resolved Wisa cache
  * directory (default: `<data-dir>/transformers-js-cache`) and ensure the
  * directory exists. This keeps downloaded ONNX models in a predictable,
  * persistent location instead of a transient `./.cache` next to cwd.
@@ -393,7 +393,7 @@ export type AudioRefLike = {
 
 /**
  * Resolve a media ref to raw bytes through the runtime's canonical resolver,
- * so these nodes accept every ref shape the rest of NodeTool emits: inline
+ * so these nodes accept every ref shape the rest of Wisa emits: inline
  * `data`, raw-RGBA buffers from an upstream GPU op, `asset://` and
  * `package://` references, a bare `asset_id`, storage URIs, `data:` URIs,
  * absolute paths, and `http(s)` URLs.

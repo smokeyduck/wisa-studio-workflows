@@ -76,7 +76,7 @@ function rowFolder(row: WorkspaceRow) {
 
 /**
  * The folder's reserved `.nodetool/` directory. The folder's own workspace
- * refuses every path in it, so the manifest is read the way NodeTool writes it.
+ * refuses every path in it, so the manifest is read the way Wisa writes it.
  */
 function nodetoolDir(row: WorkspaceRow) {
   const workspace = nodetoolDirFromRow(row);
@@ -249,7 +249,7 @@ describe.each(MODES)("project folders ($name)", (mode) => {
     expect(migrated?.workspace_id).toBe(older.id);
     expect(await manifestOf(older)).toMatchObject({ id: project.id });
     // A folder the project already had gets the manifest and no record that
-    // NodeTool created it, so a delete keeps its files.
+    // Wisa created it, so a delete keeps its files.
     expect(older.origin).toBe("created");
     expect(await isFolderMarkedCreated(older)).toBe(false);
     expect(await rowFolder(older).readText("notes.txt")).toBe("older notes");

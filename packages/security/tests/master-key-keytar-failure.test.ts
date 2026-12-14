@@ -55,7 +55,7 @@ describe("loadKeytar — dynamic import failure path", () => {
       "Unable to load system keychain backend:"
     );
     expect((error as Error).message).toContain(
-      "Allow NodeTool access to the system keychain when prompted."
+      "Allow Wisa access to the system keychain when prompted."
     );
     expect(isKeychainBackendMissing(error as Error)).toBe(true);
     expect(isKeychainBackendMissing(new KeychainAccessError("denied"))).toBe(false);

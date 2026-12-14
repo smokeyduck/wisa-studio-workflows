@@ -13,7 +13,7 @@ import { gameBuildFingerprint } from "./build-fingerprint.js";
 /** Tauri releases the generated project pins. Bump the three together. */
 export const TAURI_VERSIONS = { tauri: "2.12.1", tauriBuild: "2.7.1", cli: "2.12.1" } as const;
 
-const DEFAULT_PRODUCT_NAME = "NodeTool Game";
+const DEFAULT_PRODUCT_NAME = "Wisa Game";
 const DEFAULT_VERSION = "1.0.0";
 const DEFAULT_WIDTH = 1280;
 const DEFAULT_HEIGHT_2D = 800;
@@ -21,7 +21,7 @@ const MIN_WINDOW = { width: 480, height: 320 } as const;
 const MAX_WINDOW = 7680;
 
 export interface TauriAppOptions {
-  /** Window title and installer name. Defaults to "NodeTool Game". */
+  /** Window title and installer name. Defaults to "Wisa Game". */
   readonly name?: string;
   /** Reverse-DNS bundle identifier. Defaults to `ai.nodetool.game.<name slug>`. */
   readonly identifier?: string;
@@ -129,7 +129,7 @@ export interface RenderedIcon {
   readonly rgba: Uint8ClampedArray;
 }
 
-/** Square app icons at each size, cropped from `source` or drawn as the default NodeTool game icon. */
+/** Square app icons at each size, cropped from `source` or drawn as the default Wisa game icon. */
 export async function renderIcons(sizes: readonly number[], source?: Uint8Array): Promise<Map<number, RenderedIcon>> {
   const image = source ? await loadImage(Buffer.from(source)) : null;
   if (image && (image.width < 1 || image.height < 1)) { throw new Error("App icon image is empty"); }
@@ -262,7 +262,7 @@ export function tauriProjectFiles(metadata: TauriAppMetadata): Record<string, st
   const cargo = `[package]
 name = ${JSON.stringify(metadata.crateName)}
 version = ${JSON.stringify(metadata.version)}
-description = ${JSON.stringify(`${metadata.productName}, exported from NodeTool`)}
+description = ${JSON.stringify(`${metadata.productName}, exported from Wisa`)}
 edition = "2021"
 publish = false
 
@@ -305,7 +305,7 @@ fn main() {
   };
   const readme = `# ${metadata.productName}
 
-A desktop build of a NodeTool ${metadata.dimension.toUpperCase()} game (revision \`${metadata.sourceRevision}\`), packaged with [Tauri](https://tauri.app) ${TAURI_VERSIONS.tauri}.
+A desktop build of a Wisa ${metadata.dimension.toUpperCase()} game (revision \`${metadata.sourceRevision}\`), packaged with [Tauri](https://tauri.app) ${TAURI_VERSIONS.tauri}.
 
 \`dist/\` holds the exported web player and its assets. \`src-tauri/\` is the native shell that opens it in a window.
 
@@ -330,12 +330,12 @@ cargo build --release
 \`\`\`
 
 By default it is written to \`src-tauri/target/release/${metadata.crateName}\` (\`.exe\` on Windows).
-Cargo target and target-directory settings can change this location. NodeTool uses
+Cargo target and target-directory settings can change this location. Wisa uses
 Cargo’s executable artifact report to locate the compiled binary.
 
 ## Change the app
 
-The window size, title and identifier (\`${metadata.identifier}\`) are in \`src-tauri/tauri.conf.json\`. Replace the files in \`src-tauri/icons/\` to change the icon, or export again from NodeTool with a new icon.
+The window size, title and identifier (\`${metadata.identifier}\`) are in \`src-tauri/tauri.conf.json\`. Replace the files in \`src-tauri/icons/\` to change the icon, or export again from Wisa with a new icon.
 `;
   return {
     "package.json": `${JSON.stringify(packageJson, null, 2)}\n`,

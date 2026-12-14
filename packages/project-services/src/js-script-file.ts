@@ -43,7 +43,7 @@ export const JS_SCRIPT_FILE_SUFFIX = ".jsscript.json";
 export const JS_SCRIPT_FILE_FORMAT = "nodetool.jsscript";
 /** The name of the version that keeps a script as it was before an import. */
 export const JS_SCRIPT_FILE_EDIT_VERSION_NAME = "Before file edit";
-/** The name of the version that keeps a file edit a save in NodeTool replaced. */
+/** The name of the version that keeps a file edit a save in Wisa replaced. */
 export const JS_SCRIPT_FILE_REPLACED_VERSION_NAME =
   "File edit replaced by a save";
 

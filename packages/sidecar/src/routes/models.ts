@@ -123,7 +123,7 @@ function coalesceInFlight<T>(map: Map<string, Promise<T>>, key: string, run: () 
 type Secret = RouteContext["secret"];
 
 /** What a route answers while a key read waits for the macOS keychain prompt. */
-export const KEYCHAIN_WAIT_MESSAGE = "NodeTool is waiting for keychain access. Answer the macOS prompt, then refresh.";
+export const KEYCHAIN_WAIT_MESSAGE = "Wisa is waiting for keychain access. Answer the macOS prompt, then refresh.";
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);

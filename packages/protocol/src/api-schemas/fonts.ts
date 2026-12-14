@@ -4,7 +4,7 @@ import { z } from "zod";
 // One entry per family the editor can set on a text clip.
 //
 // `source` is what makes the list actionable rather than decorative: a
-// `bundled` family ships with NodeTool, so a document that names it renders
+// `bundled` family ships with Wisa, so a document that names it renders
 // identically in the editor preview, the browser export, the server render and
 // the agent's frame preview. A `system` family resolves against whatever the
 // machine drawing the frame has installed, which is the divergence D8 removes

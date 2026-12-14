@@ -2,7 +2,7 @@
  * @nodetool-ai/telegram — the Telegram bridge.
  *
  * A bridge process, not a second agent runtime: it translates Telegram updates
- * into `chat_message` commands on the NodeTool server's `/ws` chat protocol and
+ * into `chat_message` commands on the Wisa server's `/ws` chat protocol and
  * the resulting frames back into Telegram messages. The agent loop, tools,
  * permissions, thread persistence and cost tracking stay on the server.
  *
@@ -166,7 +166,7 @@ export interface StartTelegramBotOptions {
 }
 
 /**
- * Start the bridge against a running NodeTool server.
+ * Start the bridge against a running Wisa server.
  *
  * Long polling only: webhook mode is M3 (design §3), and config already
  * validates the URL/secret pair, so a webhook-configured process is refused

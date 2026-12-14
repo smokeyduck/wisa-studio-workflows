@@ -178,7 +178,7 @@ async function requireMusicDecoder(providerId: string, model: string): Promise<v
     throw Object.assign(
       new Error(
         `Local mode cannot decode the output of the music model ${model} yet. ` +
-          "A NodeTool server can: connect a server to use this model."
+          "A Wisa server can: connect a server to use this model."
       ),
       { code: "NOT_IMPLEMENTED" }
     );

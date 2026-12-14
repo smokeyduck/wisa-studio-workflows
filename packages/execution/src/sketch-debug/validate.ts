@@ -319,7 +319,7 @@ function checkLayer(
     issues.push({
       severity: "error",
       code: "unknown_blend_mode",
-      message: `Layer "${label}" blends with "${String(blendMode)}", which no NodeTool compositor ships.`,
+      message: `Layer "${label}" blends with "${String(blendMode)}", which no Wisa compositor ships.`,
       layerId: id,
       path: "blendMode"
     });

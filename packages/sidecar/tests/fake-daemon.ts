@@ -19,7 +19,7 @@ export class FakeDaemon implements DaemonLinkClient {
   async call(method: string): Promise<{ result: unknown }> {
     this.calls.push(method);
     if (!this.up) {
-      throw new DaemonError("offline", "the connection to the NodeTool daemon was lost", { subject: "outcome_unknown" });
+      throw new DaemonError("offline", "the connection to the Wisa daemon was lost", { subject: "outcome_unknown" });
     }
     return { result: { ok: true } };
   }

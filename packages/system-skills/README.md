@@ -1,6 +1,6 @@
 # System skills
 
-The instruction documents NodeTool ships. A user skill is a row somebody wrote
+The instruction documents Wisa ships. A user skill is a row somebody wrote
 and can rewrite; a system skill is a `SKILL.md` in the build — same shape in the
 prompt, immutable, and present on every install with no seeding migration to
 drift. Loader and discovery rules live in
@@ -69,7 +69,7 @@ namespace to its skill.
 
 ## The surfaces
 
-One skill per NodeTool document kind, for the agent inside the product and the
+One skill per Wisa document kind, for the agent inside the product and the
 one working on this repository alike.
 
 | Skill | Surface |
@@ -238,7 +238,7 @@ improvising against the op list.
 
 The craft skills beside `motion-graphics` are adapted from
 [iart-ai/motion-design-skills](https://github.com/iart-ai/motion-design-skills)
-(MIT, commit `3c129f7`), rewritten against NodeTool's timeline: its animation
+(MIT, commit `3c129f7`), rewritten against Wisa's timeline: its animation
 roles and preset catalog, its easing grammar, the animatable channels and how
 they fold, and the validate-and-preview loop that closes each one. Upstream's
 After Effects and Remotion skills have no counterpart — `motion-graphics` holds

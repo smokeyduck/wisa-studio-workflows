@@ -1,10 +1,10 @@
 # @nodetool-ai/llm-nodes
 
-LLM provider and agent nodes for [NodeTool](https://nodetool.ai).
+LLM provider and agent nodes for [Wisa](https://nodetool.ai).
 
 Call OpenAI, Google Gemini, Mistral, and xAI directly from visual AI workflows —
 chat, embeddings, image generation, speech, transcription, web search — plus
-NodeTool agent nodes for summarizing, extracting, classifying, and generating
+Wisa agent nodes for summarizing, extracting, classifying, and generating
 structured output.
 
 ## Install
@@ -38,7 +38,7 @@ npm install @nodetool-ai/llm-nodes
 
 ## Configuration
 
-Set the provider keys you use in NodeTool's secret store (Settings → API Keys)
+Set the provider keys you use in Wisa's secret store (Settings → API Keys)
 or as environment variables:
 
 - `OPENAI_API_KEY`
@@ -48,5 +48,5 @@ or as environment variables:
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

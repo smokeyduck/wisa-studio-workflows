@@ -1,8 +1,8 @@
 # @nodetool-ai/auth
 
-Authentication and authorization for [NodeTool](https://nodetool.ai) — pluggable auth providers (local, Supabase, delegated and app-session tokens) and a file-backed user store.
+Authentication and authorization for [Wisa](https://nodetool.ai) — pluggable auth providers (local, Supabase, delegated and app-session tokens) and a file-backed user store.
 
-This package owns the auth surface for the NodeTool backend: token verification, user records and admin/role checks. The server (`packages/websocket`) picks a provider at startup and gates HTTP and WebSocket requests in its own `onRequest` hook.
+This package owns the auth surface for the Wisa backend: token verification, user records and admin/role checks. The server (`packages/websocket`) picks a provider at startup and gates HTTP and WebSocket requests in its own `onRequest` hook.
 
 ## Install
 
@@ -46,5 +46,5 @@ console.log(result.userId);
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

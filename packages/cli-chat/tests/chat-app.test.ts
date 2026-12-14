@@ -185,7 +185,7 @@ async function start(columns = 100, rows = 30) {
         retryDelay: 10
       })
   );
-  await waitForUi(() => expect(terminal.frame()).toContain("Ask NodeTool"));
+  await waitForUi(() => expect(terminal.frame()).toContain("Ask Wisa"));
   return terminal;
 }
 
@@ -196,7 +196,7 @@ describe("fullscreen chat", () => {
       [120, 36]
     ]) {
       const terminal = await start(columns, rows);
-      expect(terminal.frame()).toContain("NodeTool");
+      expect(terminal.frame()).toContain("Wisa");
       expect(terminal.frame()).toContain("/help");
       expect(terminal.frame().split("\n").length).toBeLessThanOrEqual(rows + 1);
       if (columns > 110) {

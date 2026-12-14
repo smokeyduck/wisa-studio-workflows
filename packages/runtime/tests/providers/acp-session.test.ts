@@ -84,7 +84,7 @@ describe("runAcpTurn", () => {
     expect(executed).toBe(0);
   });
 
-  it("approves only NodeTool tools and denies the CLI's own", async () => {
+  it("approves only Wisa tools and denies the CLI's own", async () => {
     const cli = fakeAcp(async ({ ask }) => {
       ask({ toolCall: { name: "run_command" }, options: [{ optionId: "allow", kind: "allow_once" }, { optionId: "deny", kind: "reject_once" }] });
       await new Promise((r) => setTimeout(r, 20));

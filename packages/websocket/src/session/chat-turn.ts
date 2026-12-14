@@ -2169,7 +2169,7 @@ export class ChatTurnHandler {
         { providerId, provider, model },
         userId
       );
-      // The managed provider spends NodeTool's keys against the user's
+      // The managed provider spends Wisa's keys against the user's
       // credits, so the summary call is admitted like any other turn.
       if (summarizer.provider.provider === "nodetool") {
         const decision = await this.admitManagedSpend(userId, summarizer.model);
@@ -2262,7 +2262,7 @@ export class ChatTurnHandler {
       isString(mediaGeneration.mode) &&
       mediaGeneration.mode !== "chat";
 
-    // The managed provider spends NodeTool's own keys against the user's
+    // The managed provider spends Wisa's own keys against the user's
     // credits. Every other managed entry point admits against the balance and
     // the operator's model whitelist first, and so does a chat or media turn.
     const effectiveProviderId =

@@ -24,7 +24,7 @@ function installDir(ctx: RuntimeContext): string {
 }
 
 /**
- * The acestep.cpp `ace-server` build NodeTool signs and hosts. The ACE-Step
+ * The acestep.cpp `ace-server` build Wisa signs and hosts. The ACE-Step
  * provider starts it on demand. The archive exists for macOS on Apple silicon
  * only, so other platforms report no install target and an install fails with
  * a message that says so. The models download separately

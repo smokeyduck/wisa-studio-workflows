@@ -76,7 +76,7 @@ export function messageText(content: Message["content"]): string {
 export type ToolResultRole = "tool" | "user";
 
 /**
- * Convert NodeTool messages for the chat template. With `native`, tool calls
+ * Convert Wisa messages for the chat template. With `native`, tool calls
  * and results use the template's own fields. Without it, calls become the
  * `<tool_call>` text the tools prompt describes, results take
  * `toolResultRole`, and the prompt joins the system message.

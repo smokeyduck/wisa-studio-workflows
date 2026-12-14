@@ -4,10 +4,10 @@
  * An AI node's `model` input takes a model ref object, not a model name:
  * `{ type, provider, id }`. `type` names the capability: `language_model`,
  * `image_model`, `video_model`, `tts_model`, `asr_model`. `provider` is the
- * NodeTool provider id (`openai`, `anthropic`, `gemini`, `fal_ai`, ...) and
+ * Wisa provider id (`openai`, `anthropic`, `gemini`, `fal_ai`, ...) and
  * `id` the provider's model id.
  *
- * - Find a model the user has keys for with the NodeTool MCP `find_model`
+ * - Find a model the user has keys for with the Wisa MCP `find_model`
  *   tool or `npx nodetool models list`. Do not guess ids.
  * - Keep the ref in one constant and pass it to every node that uses it.
  * - A workflow that leaves the model to the person running it takes it as a

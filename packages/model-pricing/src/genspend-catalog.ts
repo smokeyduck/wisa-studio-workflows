@@ -4,9 +4,9 @@
  * import it (and bundlers inline it) instead of reading JSON off disk — the
  * same shape as the FAL and kie catalogs.
  *
- * Keyed `<provider_id>:<model_id>`, where `provider_id` is a NodeTool
+ * Keyed `<provider_id>:<model_id>`, where `provider_id` is a Wisa
  * `PROVIDER_IDS` value and `model_id` is the provider-native id that lands on a
- * node's provider-model property. Every provider NodeTool can run and GenSpend
+ * node's provider-model property. Every provider Wisa can run and GenSpend
  * tracks is in here.
  *
  * Prices via genspend.io.
@@ -18,15 +18,15 @@ import catalog from "./generated/genspend-pricing.json" with { type: "json" };
 export const GENSPEND_CURRENCY = "USD";
 
 /**
- * How a price was tied to a NodeTool model id, most trusted first:
+ * How a price was tied to a Wisa model id, most trusted first:
  * - `alias` — pinned by hand in `scripts/genspend/aliases.json`.
  * - `variant` — a GenSpend `variants[]` row naming this exact model, so the
  *   price is that endpoint's own, not the model's headline number.
  * - `receipt` — read from the provider's own model page URL.
- * - `provider-id` — GenSpend's `providerModelId`, taken only when NodeTool's
+ * - `provider-id` — GenSpend's `providerModelId`, taken only when Wisa's
  *   own provider listing recognizes it.
  * - `catalog` — the model's normalized name matched a model the provider
- *   enumerates in NodeTool. It prices the model, not one endpoint variant, so
+ *   enumerates in Wisa. It prices the model, not one endpoint variant, so
  *   sibling task endpoints share the number.
  */
 export type GenspendMatch =
@@ -129,7 +129,7 @@ export interface GenspendPricingCatalog {
   etag: string | null;
   catalogModels: number;
   catalogOfferings: number;
-  /** NodeTool provider ids the catalog carries prices for. */
+  /** Wisa provider ids the catalog carries prices for. */
   providers: string[];
   pricedModels: number;
   prices: Record<string, GenspendPrice>;
@@ -153,7 +153,7 @@ export function getGenspendPrice(
 
 /** One provider's offering of a model, as {@link getGenspendPricesByModelId} returns it. */
 export interface GenspendOffering {
-  /** The NodeTool provider id the price belongs to. */
+  /** The Wisa provider id the price belongs to. */
   provider: string;
   price: GenspendPrice;
 }

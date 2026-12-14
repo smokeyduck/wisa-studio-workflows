@@ -169,7 +169,7 @@ interface PackageJsonShape {
 
 /**
  * Walk up from `start` collecting each `node_modules` directory that exists,
- * then add the root holding the packs that ship with NodeTool.
+ * then add the root holding the packs that ship with Wisa.
  *
  * Also includes any extra `node_modules` directories named in the
  * `NODETOOL_OPTIONAL_NODE_MODULES` or `NODETOOL_PACK_SEARCH_PATHS` env vars
@@ -198,7 +198,7 @@ export function defaultPackSearchPaths(start: string = process.cwd()): string[] 
 }
 
 /**
- * Roots holding the sandbox packs that ship with NodeTool.
+ * Roots holding the sandbox packs that ship with Wisa.
  *
  * They are config-only packages no host code may import, so they are not
  * workspaces and npm links nothing into `node_modules`. Every host therefore

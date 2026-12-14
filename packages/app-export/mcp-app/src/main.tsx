@@ -4,7 +4,7 @@
  * The host loads this page for the `ui://` resource the `open_app` tool links
  * to. The page completes the MCP Apps handshake, waits for that tool's result
  * (the app instance's bundle), and renders it with the exported app's widgets.
- * Runs go back to NodeTool through the host (see `server.ts`).
+ * Runs go back to Wisa through the host (see `server.ts`).
  */
 import { StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -57,12 +57,12 @@ function readOpenResult(params: Record<string, unknown>): OpenedApp | string {
   const result = params as ToolResult;
   const payload = toolPayload(result);
   if (result.isError) {
-    return typeof payload.error === "string" ? payload.error : "NodeTool could not open the app.";
+    return typeof payload.error === "string" ? payload.error : "Wisa could not open the app.";
   }
   const bundle = parseApplicationBundle(payload.bundle);
   const instanceId = payload.instance_id;
   if (!bundle || typeof instanceId !== "string") {
-    return "The tool result is not a NodeTool mini app.";
+    return "The tool result is not a Wisa mini app.";
   }
   return { instanceId, bundle };
 }

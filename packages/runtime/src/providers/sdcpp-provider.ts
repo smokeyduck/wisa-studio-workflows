@@ -426,7 +426,7 @@ async function withUpdateHint(binary: string, error: unknown): Promise<unknown> 
     return error;
   }
   return new Error(
-    `The installed sd-server is ${version}, and NodeTool needs ${SD_CPP_RELEASE_TAG}. ` +
+    `The installed sd-server is ${version}, and Wisa needs ${SD_CPP_RELEASE_TAG}. ` +
       "Update stable-diffusion.cpp in Settings › Packages, or run `nodetool runtime add sd-cpp`.\n\n" +
       error.message,
     { cause: error }

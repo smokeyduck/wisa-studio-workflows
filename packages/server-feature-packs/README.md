@@ -1,7 +1,7 @@
 # Installed node pack feature
 
 `createInstalledPackFeature({packId,nodeTypes})` loads one explicitly installed
-pack through NodeTool's existing pack loader. It never installs or enumerates
+pack through Wisa's existing pack loader. It never installs or enumerates
 other installed packs. Only the selected, audited node types are registered.
 
 The isolated host admits text filters, Checkerboard GPU rendering, Save Image

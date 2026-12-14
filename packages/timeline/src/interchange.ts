@@ -289,7 +289,7 @@ function renderFcpXml(sequence: InterchangeSequence, items: readonly ExportItem[
     `    <format id="r1" frameDuration="${frameDuration(rate)}" width="${sequence.width}" height="${sequence.height}"/>`,
     ...(assetLines ? [assetLines] : []),
     "  </resources>",
-    `  <library><event name="NodeTool"><project name="${escapeXml(sequence.name)}">`,
+    `  <library><event name="Wisa"><project name="${escapeXml(sequence.name)}">`,
     `    <sequence format="r1" duration="${total}" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">`,
     "      <spine>",
     `        <gap name="Gap" offset="0s" start="0s" duration="${total}">`,
@@ -340,7 +340,7 @@ function bool(value: boolean): string {
 }
 
 /**
- * A NodeTool track may hold overlapping clips (a transition, a free drop);
+ * A Wisa track may hold overlapping clips (a transition, a free drop);
  * a Premiere track may not. Overlaps stack onto extra lanes, the later clip
  * above, which is also the clip that draws on top here.
  */

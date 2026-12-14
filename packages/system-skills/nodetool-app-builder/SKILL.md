@@ -1,10 +1,10 @@
 ---
 name: nodetool-app-builder
-description: "Build or repair a NodeTool mini app: operations, widgets, bindings, variables, resources. Use when the deliverable is a screen a person runs, not a graph."
+description: "Build or repair a Wisa mini app: operations, widgets, bindings, variables, resources. Use when the deliverable is a screen a person runs, not a graph."
 featured: true
 ---
 
-# Build NodeTool mini apps
+# Build Wisa mini apps
 
 A mini app is a screen over one or more workflows: widgets bound to Input and
 Output nodes, a run trigger, and the variables that hold what the app remembers.
@@ -130,7 +130,7 @@ under `notSimulated` — read it before reporting a green verdict.
 **Mini app contract** below carries the widgets, bindings, actions,
 conditions, format filters and document shape.
 
-In a NodeTool checkout, these repository sources go further:
+In a Wisa checkout, these repository sources go further:
 
 - `docs/mini-apps-guide.md` — eleven worked recipes, from a one-shot form to a
   chat app.

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-pdf",
   "version": "0.8.21",
-  "description": "Extract text from PDF files inside the NodeTool sandbox, from pdf-parse running on the host",
+  "description": "Extract text from PDF files inside the Wisa sandbox, from pdf-parse running on the host",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

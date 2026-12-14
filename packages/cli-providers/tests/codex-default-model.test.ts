@@ -59,13 +59,13 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("codex on the command line", () => {
-  it("uses the Codex CLI login when NodeTool has no Codex credential", async () => {
+  it("uses the Codex CLI login when Wisa has no Codex credential", async () => {
     state.cliToken = "cli-token";
     await expect(resolveDefaultModel("codex")).resolves.toBe("gpt-6-astra");
     expect(state.seenToken).toBe("cli-token");
   });
 
-  it("prefers a NodeTool sign-in over the Codex CLI login", async () => {
+  it("prefers a Wisa sign-in over the Codex CLI login", async () => {
     state.stored = "stored-token";
     state.cliToken = "cli-token";
     await resolveDefaultModel("codex");

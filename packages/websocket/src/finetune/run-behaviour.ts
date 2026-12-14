@@ -32,7 +32,7 @@ export interface BehaviourCall {
 const REFERENCE_ERROR = /ReferenceError/;
 /** The refusals in `packages/agents/src/codeact/capability-modules.ts`. */
 const IMPORT_ERROR =
-  /is not defined in this action\. Nothing carries over|which that module does not export|which is not a NodeTool capability module/;
+  /is not defined in this action\. Nothing carries over|which that module does not export|which is not a Wisa capability module/;
 /** `parseBoardOps` in `packages/agents/src/capabilities/storyboards.ts`. */
 const UNKNOWN_OP = /ops\[\d+\] names .{1,200}?; expected one of/;
 /** Old and new storyboard text, and the `*_revision_conflict` codes. */

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli",
   "version": "0.8.21",
-  "description": "Lean NodeTool command line client and execution server",
+  "description": "Lean Wisa command line client and execution server",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

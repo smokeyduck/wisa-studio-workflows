@@ -158,7 +158,7 @@ export async function readCompactionSettings(
 }
 
 /**
- * Whether the provider, not NodeTool, is holding this conversation.
+ * Whether the provider, not Wisa, is holding this conversation.
  *
  * Such a provider is sent only the turns since its session token, so the size
  * of what it actually has is not ours to estimate — the proactive trigger

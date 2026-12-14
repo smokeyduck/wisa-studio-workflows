@@ -43,7 +43,7 @@ export class RequestyProvider extends OpenAICompatProvider {
         // Attribution headers ride every chat request and the /models fetches.
         defaultHeaders: {
           "HTTP-Referer": "https://nodetool.ai",
-          "X-Title": "NodeTool"
+          "X-Title": "Wisa"
         }
       },
       options

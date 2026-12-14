@@ -65,7 +65,7 @@ export function usesDaemonLocalSecretStore(
 /**
  * The local secret store is the application database that every run reads
  * (`nodetool node run`, `nodetool chat`, the desktop app): DB_PATH, DATABASE_URL,
- * or `nodetool.sqlite3` in the NodeTool data directory.
+ * or `nodetool.sqlite3` in the Wisa data directory.
  */
 export function localSecretStorePath(env: NodeJS.ProcessEnv): string {
   const target = classifySqliteTarget(getDefaultDbPath(env));

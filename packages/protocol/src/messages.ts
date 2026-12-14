@@ -873,7 +873,7 @@ export const providerCallFailedSchema = z.object({
   kind: z.string(),
   /** HTTP status, when the failure carried one. */
   status: z.number().nullable().optional(),
-  /** Error message as the provider wrote it, plus NodeTool's remedy hint. */
+  /** Error message as the provider wrote it, plus Wisa's remedy hint. */
   message: z.string(),
   /** Error class name, when the provider threw a typed error. */
   error_name: z.string().nullable().optional(),

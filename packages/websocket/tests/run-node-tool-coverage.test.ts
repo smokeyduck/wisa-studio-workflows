@@ -27,7 +27,7 @@ describe("RunNodeTool", () => {
   it("exposes name, description and a schema requiring node_type", () => {
     const tool = new RunNodeTool(async () => ({}));
     expect(tool.name).toBe("run_node");
-    expect(tool.description).toMatch(/Run a single NodeTool node/);
+    expect(tool.description).toMatch(/Run a single Wisa node/);
     // jsonSchema is protected; read it structurally to assert the contract.
     const schema = (tool as unknown as { jsonSchema: Record<string, unknown> })
       .jsonSchema;

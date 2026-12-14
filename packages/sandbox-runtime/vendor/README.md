@@ -3,7 +3,7 @@
 `quickjs/` contains the ESM distribution of `@sebastianwessel/quickjs@3.0.1`.
 Its upstream license is preserved in `quickjs/LICENSE`.
 
-NodeTool uses the JavaScript execution path. This copy removes the unused
+Wisa uses the JavaScript execution path. This copy removes the unused
 TypeScript transform helper, its public export, and the compiler options from
 both sandbox option declarations. The two engine loaders use the same identity
 transform as upstream's disabled TypeScript path. The virtual filesystem,

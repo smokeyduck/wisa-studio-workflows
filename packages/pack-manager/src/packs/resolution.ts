@@ -21,7 +21,7 @@ export interface PackResolution {
    */
   readonly cliBoundary: string;
   readonly projectRoot: string;
-  /** NodeTool core version. A CLI copy of an `@nodetool-ai/*` package is used only at this version. */
+  /** Wisa core version. A CLI copy of an `@nodetool-ai/*` package is used only at this version. */
   readonly coreVersion: string;
   /** Catalog pack and companion package names. The packs project owns these. */
   readonly packNames: readonly string[];

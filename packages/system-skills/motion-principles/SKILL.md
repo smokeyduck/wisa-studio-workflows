@@ -1,6 +1,6 @@
 ---
 name: motion-principles
-description: Choose timing, easing, stagger, anticipation, and follow-through for a NodeTool timeline. Use when motion feels stiff, floaty, busy, or late, or when an entrance, transition, or beat-bound animation needs a duration and curve. The op contract lives in timeline-edit-ops; the build loop is motion-graphics.
+description: Choose timing, easing, stagger, anticipation, and follow-through for a Wisa timeline. Use when motion feels stiff, floaty, busy, or late, or when an entrance, transition, or beat-bound animation needs a duration and curve. The op contract lives in timeline-edit-ops; the build loop is motion-graphics.
 ---
 
 # Motion Principles → the numbers before the call

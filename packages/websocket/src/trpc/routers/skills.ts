@@ -27,7 +27,7 @@ import { protectedProcedure } from "../middleware.js";
 import { throwApiError } from "../error-formatter.js";
 
 /**
- * `includeSystem` merges the skills that ship with NodeTool into the list. They
+ * `includeSystem` merges the skills that ship with Wisa into the list. They
  * are read off disk, carry no row, and are named `system:<name>` so a caller
  * cannot mistake one for something it can rename or delete. Off by default,
  * because a caller that cannot tell the two apart would offer edits that fail.
@@ -90,7 +90,7 @@ function refuseSystemSkill(id: string): void {
   if (systemSkillById(id)) {
     throwApiError(
       ApiErrorCode.FORBIDDEN,
-      "This skill ships with NodeTool and cannot be renamed, edited or deleted. Duplicate it to make a copy you own."
+      "This skill ships with Wisa and cannot be renamed, edited or deleted. Duplicate it to make a copy you own."
     );
   }
 }

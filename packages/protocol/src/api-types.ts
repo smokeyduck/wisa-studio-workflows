@@ -1242,16 +1242,16 @@ export const PROVIDER_IDS = {
   // GitHub Copilot via the `copilot` CLI's Agent Client Protocol server (no API
   // key — uses the machine's signed-in Copilot account, spawning the CLI).
   COPILOT: "copilot",
-  // Dreamina (CapCut) driven through the NodeTool Chrome extension in the
+  // Dreamina (CapCut) driven through the Wisa Chrome extension in the
   // user's own logged-in Chrome tab (no API key, local installs only).
   DREAMINA: "dreamina",
-  // ChatGPT driven through the NodeTool Chrome extension in the user's own
+  // ChatGPT driven through the Wisa Chrome extension in the user's own
   // logged-in chatgpt.com tab (no API key, local installs only).
   CHATGPT: "chatgpt",
-  // Gemini driven through the NodeTool Chrome extension in the user's own
+  // Gemini driven through the Wisa Chrome extension in the user's own
   // logged-in gemini.google.com tab (no API key, local installs only).
   GEMINI_WEB: "gemini_web",
-  // Google Flow driven through the NodeTool Chrome extension in the user's own
+  // Google Flow driven through the Wisa Chrome extension in the user's own
   // logged-in flow.google.com tab (no API key, local installs only).
   GOOGLE_FLOW: "google_flow",
   GEMINI: "gemini",
@@ -1289,7 +1289,7 @@ export const PROVIDER_IDS = {
   // Amazon Bedrock models, reached with the user's own cloud credentials.
   AZURE_OPENAI: "azure_openai",
   BEDROCK: "bedrock",
-  // NodeTool's own managed models: curated delegates run on platform keys and
+  // Wisa's own managed models: curated delegates run on platform keys and
   // metered against the user's credit balance (BYOK providers stay unmetered).
   NODETOOL: "nodetool",
   // Media / 3D / utility APIs
@@ -1382,7 +1382,7 @@ export const CODEX_CALLBACK_PATH = "/auth/callback";
  * (`runtime`) agree. The client is public: there is no client secret.
  *
  * The resulting tokens are written to the Claude Agent SDK's own credential
- * file, so a NodeTool login and a `claude login` are interchangeable.
+ * file, so a Wisa login and a `claude login` are interchangeable.
  */
 export const CLAUDE_CODE_OAUTH_CLIENT_ID =
   "9d1c250a-e61b-44d9-88ed-5944d1962f5e";

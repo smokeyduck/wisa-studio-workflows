@@ -941,7 +941,7 @@ const takeScreenshot: CapabilityExport = {
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : String(e);
       // chrome-launcher says "No Chrome installations found" — on its own that
-      // reads like a NodeTool bug rather than a missing browser.
+      // reads like a Wisa bug rather than a missing browser.
       const hint = /chrome installation/i.test(message)
         ? " Install Chrome, set CHROME_PATH to a Chromium binary, or set BROWSER_URL to a remote browser service."
         : "";
@@ -955,7 +955,7 @@ const takeScreenshot: CapabilityExport = {
 // ---------------------------------------------------------------------------
 
 /**
- * A ref NodeTool resolves itself, rather than a URL to fetch. `asset://` is a
+ * A ref Wisa resolves itself, rather than a URL to fetch. `asset://` is a
  * stored identifier — on the cloud backends the bytes sit behind a signed URL
  * only the server can mint — so `safeFetch` can only ever refuse it, and did:
  * a session holding three generated clips was told they were "unsafe URLs" and

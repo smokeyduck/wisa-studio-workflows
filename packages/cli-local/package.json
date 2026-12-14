@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli-local",
   "version": "0.8.21",
-  "description": "Shared NodeTool local host helpers",
+  "description": "Shared Wisa local host helpers",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

@@ -1,8 +1,8 @@
 # @nodetool-ai/replicate-nodes
 
-Replicate model nodes for [NodeTool](https://nodetool.ai).
+Replicate model nodes for [Wisa](https://nodetool.ai).
 
-Run [Replicate](https://replicate.com) models inside NodeTool workflows: image generation and upscaling, video generation, text generation, speech and transcription, embeddings, background removal, face processing, and OCR. The pack generates every node from a bundled manifest, so it tracks the Replicate model catalog.
+Run [Replicate](https://replicate.com) models inside Wisa workflows: image generation and upscaling, video generation, text generation, speech and transcription, embeddings, background removal, face processing, and OCR. The pack generates every node from a bundled manifest, so it tracks the Replicate model catalog.
 
 ## Install
 
@@ -32,9 +32,9 @@ Also covers image-to-3D, OCR, face-to-many, and audio generation.
 
 ## Configuration
 
-Set `REPLICATE_API_TOKEN` in NodeTool's secret store (Settings → API Keys) or as an environment variable.
+Set `REPLICATE_API_TOKEN` in Wisa's secret store (Settings → API Keys) or as an environment variable.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

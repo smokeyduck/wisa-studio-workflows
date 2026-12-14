@@ -26,7 +26,7 @@ export function createSdkV1ExecutionTargetReadiness(
     if (!target || target.kind === "local") {
       return {
         id: "nodetool-server",
-        name: "NodeTool server",
+        name: "Wisa server",
         ready: true,
         message: null
       };

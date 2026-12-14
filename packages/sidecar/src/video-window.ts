@@ -14,7 +14,7 @@ import { hasFfmpeg, trimVideoWithFfmpeg } from "@nodetool-ai/runtime/ffmpeg-code
 export const WHOLE_SOURCE_TOLERANCE_MS = 50;
 
 export const PARTIAL_WINDOW_MESSAGE =
-  "Editing part of a clip needs a NodeTool server. Edit the whole clip, or connect a server.";
+  "Editing part of a clip needs a Wisa server. Edit the whole clip, or connect a server.";
 
 /**
  * Return `input` unchanged when `[startMs, endMs]` covers the whole source, or

@@ -1,6 +1,6 @@
 ---
 name: native-game-performance
-description: "Measure and improve web and native C++ NodeTool game performance: frame and tick targets, budgets per game type, the authoring rules that set engine cost, and the measure-fix loop with nodetool game bench, capture and perf. Load before building a 3D game, at every build milestone, and when a game stutters, drops frames or runs slowly."
+description: "Measure and improve web and native C++ Wisa game performance: frame and tick targets, budgets per game type, the authoring rules that set engine cost, and the measure-fix loop with nodetool game bench, capture and perf. Load before building a 3D game, at every build milestone, and when a game stutters, drops frames or runs slowly."
 ---
 
 # Native game performance
@@ -176,7 +176,7 @@ profile path, then fix the authoring cause or the engine.
 
 ## Without a shell
 
-Inside NodeTool there is no tool that times frames. Apply the budgets and
+Inside Wisa there is no tool that times frames. Apply the budgets and
 authoring rules, set them with `set_performance`, and check counts by reading
 the document with `get_native_game {game_id, view: "full"}`. Give the user the
 `nodetool game perf` command for the game, and when they ask for an export,

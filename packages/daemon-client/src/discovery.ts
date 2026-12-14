@@ -86,7 +86,7 @@ function goodbyeError(error: WireError | undefined, reason: string | undefined):
   const data = (error.data ?? {}) as Record<string, unknown>;
   if (error.code === "wrong_database") {
     // The folder serves another database: other_database of D2.
-    return new DaemonError(ClientErrorCode.otherDatabase, `The NodeTool daemon of this folder serves another database: ${String(data.database ?? "")}`, error.data);
+    return new DaemonError(ClientErrorCode.otherDatabase, `The Wisa daemon of this folder serves another database: ${String(data.database ?? "")}`, error.data);
   }
   if (error.code === "unsupported" && typeof data.capability === "string") {
     return new DaemonError(ClientErrorCode.missingCapability, error.message, { capability: data.capability });
@@ -367,7 +367,7 @@ export async function discover(input: DiscoveryInput): Promise<Connected> {
   let launches = 0;
   let retireAttempts = 0;
   let lastWinner = "";
-  let last = new DaemonError(ClientErrorCode.noDaemon, `no NodeTool daemon serves ${input.endpoint.database}`, undefined, true);
+  let last = new DaemonError(ClientErrorCode.noDaemon, `no Wisa daemon serves ${input.endpoint.database}`, undefined, true);
   const successorVersion = input.hello.client.daemonVersion;
   const retireTimeoutMs = input.retireTimeoutMs ?? DRAIN_WAIT_MS;
 
@@ -454,7 +454,7 @@ export async function discover(input: DiscoveryInput): Promise<Connected> {
       throw last;
     }
     if (launches >= input.maxLaunches || performance.now() >= deadline) {
-      throw new DaemonError(ClientErrorCode.startFailed, `the NodeTool daemon did not start: ${last.message}`, undefined, true);
+      throw new DaemonError(ClientErrorCode.startFailed, `the Wisa daemon did not start: ${last.message}`, undefined, true);
     }
     const binary = daemonBinary(input.daemonPath);
     if (binary === null) {
@@ -533,13 +533,13 @@ export async function discover(input: DiscoveryInput): Promise<Connected> {
     }
     if (kind === "other_database") {
       const served = text(result, "database");
-      throw new DaemonError(ClientErrorCode.otherDatabase, `The NodeTool daemon of this folder serves another database: ${served}`, { database: served });
+      throw new DaemonError(ClientErrorCode.otherDatabase, `The Wisa daemon of this folder serves another database: ${served}`, { database: served });
     }
     if (kind === "server_owns") {
       const baseUrl = text(result, "baseUrl");
       throw new DaemonError(
         ClientErrorCode.serverOwns,
-        baseUrl ? `A NodeTool server owns this folder: ${baseUrl}` : "A NodeTool server owns this folder and does not publish its address",
+        baseUrl ? `A Wisa server owns this folder: ${baseUrl}` : "A Wisa server owns this folder and does not publish its address",
         baseUrl ? { baseUrl } : undefined
       );
     }

@@ -1,8 +1,8 @@
 # @nodetool-ai/image-editor
 
-Shared image-editor types, dependency hashing, seeded layer templates, and the paint core for [NodeTool](https://nodetool.ai).
+Shared image-editor types, dependency hashing, seeded layer templates, and the paint core for [Wisa](https://nodetool.ai).
 
-The pure layer behind NodeTool's layered sketch editor: the persisted document shape, per-layer generation bindings (workflow-bound and direct text-to-image / image-to-image / inpaint), version history, the content hash that detects when a layer is stale, and the brush/pencil/eraser stroke engine. Kept free of the web editor implementation so both the browser and server can depend on it.
+The pure layer behind Wisa's layered sketch editor: the persisted document shape, per-layer generation bindings (workflow-bound and direct text-to-image / image-to-image / inpaint), version history, the content hash that detects when a layer is stale, and the brush/pencil/eraser stroke engine. Kept free of the web editor implementation so both the browser and server can depend on it.
 
 ## Install
 
@@ -135,5 +135,5 @@ if (binding?.status === "stale") {
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

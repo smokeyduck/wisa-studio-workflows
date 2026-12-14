@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { hostCopy, packageVersion, type PackResolution } from "./resolution.js";
 
-/** A NodeTool or shared package in a `node_modules` folder above the CLI install or the pack project. */
+/** A Wisa or shared package in a `node_modules` folder above the CLI install or the pack project. */
 export interface ShadowingPackage {
   readonly name: string;
   readonly path: string;

@@ -175,7 +175,7 @@ describe("chat prompt placement", () => {
     for (const input of ["What is a project?", "How do I reuse a character?"]) {
       const messages = await runTurn("t-product", input);
       const system = messages.filter((m) => m.role === "system").map(textOf).join("\n");
-      expect(system.match(/# NodeTool product knowledge/g)).toHaveLength(1);
+      expect(system.match(/# Wisa product knowledge/g)).toHaveLength(1);
       expect(system).toContain("A project groups related work");
       expect(system).toContain("characters, locations, styles, and props");
     }

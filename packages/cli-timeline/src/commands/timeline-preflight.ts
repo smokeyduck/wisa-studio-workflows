@@ -39,7 +39,7 @@ export function preflightTimeline(): Record<string, unknown> {
       ],
       clips: [
         clip("background", "shape", "shape", { shapeStyle: { kind: "rect", x: 0, y: 0, width: 1, height: 1, cornerRadius: 0, fill: "#1f2937" } }),
-        clip("title", "text", "text", { textStyle: { text: "NodeTool", fontSizePx: 24, fontWeight: 600, color: "#f9fafb", align: "center", maxWidthFrac: 0.9 } })
+        clip("title", "text", "text", { textStyle: { text: "Wisa", fontSizePx: 24, fontWeight: 600, color: "#f9fafb", align: "center", maxWidthFrac: 0.9 } })
       ],
       markers: []
     }

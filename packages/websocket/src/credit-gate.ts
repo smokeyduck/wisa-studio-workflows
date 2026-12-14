@@ -1,5 +1,5 @@
 /**
- * The credit spend gate for NodeTool's managed provider.
+ * The credit spend gate for Wisa's managed provider.
  *
  * Only spend routed through provider "nodetool" — curated models running on
  * platform-owned keys — is metered; the callers hold that condition. BYOK

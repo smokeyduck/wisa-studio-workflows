@@ -17,7 +17,7 @@ import { isObjectLike, isString } from "./wire-values.js";
 type IntegrationModule = typeof import("@nodetool-ai/integration-nodes");
 
 /**
- * `GET /api/comfy/nodes`: the selected Comfy target's node catalog as NodeTool
+ * `GET /api/comfy/nodes`: the selected Comfy target's node catalog as Wisa
  * node metadata, one `comfy.<ClassName>` type per ComfyUI class.
  */
 export async function handleComfyNodes(

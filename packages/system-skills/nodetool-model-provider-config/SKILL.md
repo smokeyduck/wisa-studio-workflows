@@ -1,6 +1,6 @@
 ---
 name: nodetool-model-provider-config
-description: "Configure NodeTool model providers and API keys (list_secrets, request_secret), pick a model with find_model, or set up local Ollama, llama.cpp and Hugging Face models."
+description: "Configure Wisa model providers and API keys (list_secrets, request_secret), pick a model with find_model, or set up local Ollama, llama.cpp and Hugging Face models."
 featured: true
 ---
 
@@ -27,7 +27,7 @@ Inside a code action the same calls are `nodetool.secrets` /
 `nodetool.settings` (load `api-settings`) and `nodetool.models` (load
 `api-models`).
 
-The `nodetool` provider is NodeTool's managed service. Its models run on
+The `nodetool` provider is Wisa's managed service. Its models run on
 platform keys and draw from the user's credit balance, so it needs no key of
 the user's own. Every other provider bills the user's own account.
 
@@ -42,7 +42,7 @@ the user's own. Every other provider bills the user's own account.
 | **Ollama** | Local | `OLLAMA_API_URL` | Qwen, Llama 3, Mistral, any GGUF. Separate install, must be running |
 | **HuggingFace** | Cloud | `HF_TOKEN` | Hosted Inference Providers |
 | **HuggingFace local** (`huggingface-local`) | Local | — | Diffusers/Transformers models via the HuggingFace Python pack |
-| **NodeTool** (`nodetool`) | Cloud, managed | — (credits) | Curated models |
+| **Wisa** (`nodetool`) | Cloud, managed | — (credits) | Curated models |
 | **FAL** (`fal_ai`) | Cloud | `FAL_API_KEY` | Fast image/video generation |
 | **KIE** (`kie`) | Cloud | `KIE_API_KEY` | Image, video and music models from many vendors |
 | **ElevenLabs** (`elevenlabs`) | Cloud | `ELEVENLABS_API_KEY` | TTS, voice, sound effects |
@@ -168,7 +168,7 @@ the model loaded by that server. It requires no native runtime package.
 
 ## Ollama (Easiest)
 
-Ollama is a separate program. NodeTool does not ship or start it, so it must be
+Ollama is a separate program. Wisa does not ship or start it, so it must be
 running before its models appear. On macOS and Windows, download it from
 ollama.com. On Linux:
 
@@ -184,13 +184,13 @@ ollama pull qwen2
 # Verify
 ollama list
 
-# NodeTool finds Ollama at 127.0.0.1:11434
+# Wisa finds Ollama at 127.0.0.1:11434
 # Override: OLLAMA_API_URL in Settings → Integrations → Local Model Servers,
 # or export OLLAMA_API_URL=http://host:11434
 ```
 
 `OLLAMA_CONTEXT_LENGTH` sets the context window sent with each request.
-Unset, NodeTool uses the model's own value, capped at 32768.
+Unset, Wisa uses the model's own value, capped at 32768.
 
 ## Python packs (HuggingFace local, MLX, Wan2GP)
 
@@ -291,7 +291,7 @@ These nodes work with any provider — just select the model:
 # Common Pitfalls
 
 - **Wrong key env var name**: Each provider has a specific name (see table above)
-- **Ollama not running**: NodeTool does not start it. Start the Ollama app or `ollama serve`
+- **Ollama not running**: Wisa does not start it. Start the Ollama app or `ollama serve`
 - **Gated HF models**: Must accept terms on huggingface.co first
 - **GPU memory**: Large models need 8-24GB VRAM; use quantized versions
 - **PyTorch on the CPU despite a GPU**: the desktop app installs CUDA 12.8 for Turing (RTX 20xx) and newer (driver 570+), CUDA 12.6 for Maxwell to Volta, and CPU for Kepler, pre-RDNA 2 AMD and AMD on Windows. It also falls back to CPU, with a warning, when no GPU build resolves. A manual `pip install torch` on Linux gets CUDA 13.0, which needs driver 580+ and Turing or newer, as does the Docker worker image
@@ -302,7 +302,7 @@ These nodes work with any provider — just select the model:
 
 # Repository only: custom provider
 
-This is TypeScript for contributors working in a NodeTool checkout. The
+This is TypeScript for contributors working in a Wisa checkout. The
 in-product agent cannot add a provider. Providers extend `BaseProvider` from `@nodetool-ai/runtime` (not `@nodetool-ai/core`).
 Both `generateMessage` and `generateMessages` take a single **args object**.
 

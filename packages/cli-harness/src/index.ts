@@ -9,9 +9,9 @@ import { registerReliabilityCommands } from "./commands/reliability.js";
 
 /** Construct only the installed harness and evaluation command family. */
 export function createProgram(): Command {
-  const program = new Command().name("nodetool").description("NodeTool harness and evaluation commands")
-    .option("--api-url <url>", "NodeTool API URL")
-    .option("--token <token>", "NodeTool API bearer token");
+  const program = new Command().name("nodetool").description("Wisa harness and evaluation commands")
+    .option("--api-url <url>", "Wisa API URL")
+    .option("--token <token>", "Wisa API bearer token");
   registerHarnessCommands(program);
   registerAffectedCommand(program);
   registerEvalCommand(program);

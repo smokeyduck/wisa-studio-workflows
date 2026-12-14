@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * NodeTool WebSocket + HTTP server entry point — Fastify edition.
+ * Wisa WebSocket + HTTP server entry point — Fastify edition.
  *
  * TLS: set TLS_CERT and TLS_KEY to paths of cert.pem / key.pem.
  *      An HTTP→HTTPS redirect server starts on port 80 when TLS is active.

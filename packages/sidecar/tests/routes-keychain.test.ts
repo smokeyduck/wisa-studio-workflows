@@ -83,7 +83,7 @@ describe("the model picker routes while the keychain prompt waits", () => {
     ["settings.providerCatalog", undefined],
     ["models.llmByProvider", { provider: "openai" }],
     ["models.videoByProvider", { provider: "fal_ai" }]
-  ])("%s answers that NodeTool waits for keychain access", async (name, input) => {
+  ])("%s answers that Wisa waits for keychain access", async (name, input) => {
     const { status, body } = await trpc(name, input);
     expect(body.error).toMatchObject({
       message: KEYCHAIN_WAIT_MESSAGE,
@@ -98,6 +98,6 @@ describe("the model picker routes while the keychain prompt waits", () => {
   });
 
   it("names the action in the message", () => {
-    expect(KEYCHAIN_WAIT_MESSAGE).toBe("NodeTool is waiting for keychain access. Answer the macOS prompt, then refresh.");
+    expect(KEYCHAIN_WAIT_MESSAGE).toBe("Wisa is waiting for keychain access. Answer the macOS prompt, then refresh.");
   });
 });

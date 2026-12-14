@@ -138,7 +138,7 @@ const manifestFile = z.object({
  * not one.
  *
  * The file is read as untrusted input. An entry is kept only when its ID has
- * the shape NodeTool generates and its path is a string. Any other entry is
+ * the shape Wisa generates and its path is a string. Any other entry is
  * left out, and the rest are still returned. The caller checks each path
  * against the folder.
  */

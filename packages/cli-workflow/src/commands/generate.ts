@@ -225,7 +225,7 @@ export function registerGenerateCommand(program: Command): void {
       `
 Examples:
   nodetool generate fal_ai flux-schnell "a red fox in snow" -o fox.png
-  nodetool generate openai gpt-4o-mini-tts "Welcome to NodeTool" --kind speech --voice alloy -o hello.mp3
+  nodetool generate openai gpt-4o-mini-tts "Welcome to Wisa" --kind speech --voice alloy -o hello.mp3
   nodetool generate fal_ai <video-model-id> "waves at dusk" --kind video --duration 5 -o waves.mp4
   nodetool generate fal_ai --kind video --list-models   models with catalog prices, cheapest first
 

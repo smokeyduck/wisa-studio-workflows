@@ -406,7 +406,7 @@ describe("textStyleParams — verticalAlign", () => {
 describe("what a real build got wrong", () => {
   it("takes a drop shadow without the zero offsets", () => {
     const parsed = textStyleParams.parse({
-      text: "NodeTool",
+      text: "Wisa",
       fontSizePx: 176,
       color: "#FFFFFF",
       shadow: { color: "#000000", blurPx: 24 }

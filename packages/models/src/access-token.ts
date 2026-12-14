@@ -1,6 +1,6 @@
 /**
  * AccessToken model — a revocable bearer token that authenticates as one
- * NodeTool user.
+ * Wisa user.
  *
  * This is what a person pastes into an MCP client (Claude Code, Claude
  * Desktop, Codex) so an agent on another machine can reach their server. A

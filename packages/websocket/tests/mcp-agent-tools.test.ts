@@ -80,7 +80,7 @@ const escalation: ApprovalRequest = {
   message: "run an actor nobody allowlisted"
 };
 
-// The bridged file tools are rooted under the NodeTool data dir, and building
+// The bridged file tools are rooted under the Wisa data dir, and building
 // the mount creates it. Point it at a temp dir so the suite never touches the
 // developer's real workspace.
 let dataDir: string;

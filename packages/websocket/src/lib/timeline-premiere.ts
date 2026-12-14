@@ -183,8 +183,8 @@ export function premiereReportText(
     lines.push(
       "",
       fcpxml
-        ? "Needs attention (render these clips to video in NodeTool, or rebuild them in the editor):"
-        : "Needs attention (render these clips to video in NodeTool, or rebuild them in Premiere):",
+        ? "Needs attention (render these clips to video in Wisa, or rebuild them in the editor):"
+        : "Needs attention (render these clips to video in Wisa, or rebuild them in Premiere):",
       ...plan.report.warnings.map((warning) => `- ${warning.message}`)
     );
   }

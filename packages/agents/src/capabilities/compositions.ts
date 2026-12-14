@@ -4,7 +4,7 @@
  *
  * A composition is a group clip plus its children and the parameters that vary
  * (`@nodetool-ai/timeline`'s `composition.ts`). Two kinds exist and both read
- * the same way: the ones NodeTool ships, JSON files under
+ * the same way: the ones Wisa ships, JSON files under
  * `packages/base-nodes/nodetool/examples/compositions/`, and the ones a user
  * saved, ordinary JSON assets carrying a marker under
  * `metadata.nodetool_composition` — the entity pattern (D11).
@@ -121,7 +121,7 @@ export function isComposition(value: unknown): value is TimelineComposition {
   );
 }
 
-/** Every composition NodeTool ships, sorted by id. */
+/** Every composition Wisa ships, sorted by id. */
 export function loadShippedCompositions(): TimelineComposition[] {
   const dir = shippedCompositionsDir();
   if (!dir) return [];
@@ -435,7 +435,7 @@ const deleteComposition: CapabilityExport = {
     const id = compositionId.trim();
     if (loadShippedCompositions().some((comp) => comp.id === id)) {
       return {
-        error: `"${id}" is a composition NodeTool ships, so it cannot be deleted. Save your own and delete that instead.`
+        error: `"${id}" is a composition Wisa ships, so it cannot be deleted. Save your own and delete that instead.`
       };
     }
     const userId = userIdOf(run.context);

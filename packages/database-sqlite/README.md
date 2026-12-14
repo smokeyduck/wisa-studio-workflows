@@ -1,6 +1,6 @@
 # SQLite persistence
 
-SQLite adapter for the shared NodeTool repository. Uses the existing NodeTool
+SQLite adapter for the shared Wisa repository. Uses the existing Wisa
 table names and JSON column codecs. The caller encrypts secret values before
 persistence and closes the repository during shutdown. Startup applies the frozen
 execution-table baseline and subsequent execution-table migrations atomically.

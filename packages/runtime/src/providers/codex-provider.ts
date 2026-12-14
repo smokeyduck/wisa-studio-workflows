@@ -505,7 +505,7 @@ export class CodexProvider extends OpenAIProvider {
       originator: this.originator,
       "openai-beta": "responses=experimental",
       version,
-      "user-agent": `${this.originator}/${version} (NodeTool)`,
+      "user-agent": `${this.originator}/${version} (Wisa)`,
       session_id: sessionId ?? globalThis.crypto.randomUUID()
     };
     if (this.accountId) {

@@ -338,7 +338,7 @@ export function coInstalledRequirements(
 export function unsupportedPackMessage(host: RuntimeInstallHost, repoId: string): string | null {
   const pack = findPythonNodePack(repoId);
   if (!pack) {
-    return `${repoId} is not a NodeTool package.`;
+    return `${repoId} is not a Wisa package.`;
   }
   if (isPythonPackSupported(pack, host.platform, host.arch, host.osVersion)) {
     return null;
@@ -514,7 +514,7 @@ export async function uninstallPythonPack(host: RuntimeInstallHost, repoId: stri
   // nodetool-* distribution, so that is all a caller may remove.
   const [owner, projectName] = repoId.split("/");
   if (owner !== "nodetool-ai" || !projectName?.startsWith("nodetool-")) {
-    return { success: false, message: `${repoId} is not a NodeTool package.` };
+    return { success: false, message: `${repoId} is not a Wisa package.` };
   }
   return runExclusive(host.condaEnvPath(), async () => {
     try {

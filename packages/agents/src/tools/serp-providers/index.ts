@@ -187,7 +187,7 @@ export const SERP_PROVIDER_SEARCH_TYPES: Readonly<
  * Whether every secret `type` needs is present.
  *
  * Apify is the one provider with two acceptable names: `APIFY_API_TOKEN` is
- * what Apify's own docs call it and what the rest of NodeTool's Apify layer
+ * what Apify's own docs call it and what the rest of Wisa's Apify layer
  * reads, while `APIFY_API_KEY` is what this install shipped first. Either
  * satisfies it, so upgrading does not silently turn search off.
  *

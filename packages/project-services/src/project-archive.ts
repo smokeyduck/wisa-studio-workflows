@@ -15,7 +15,7 @@
  * under `workspaces/`, and `manifest.json` names it
  * (`project.folder_workspace_id`). The import makes the same workspace the
  * new project's folder. An archive from before that field was written
- * predicts the folder the way `importedProjectFolder` describes. `.nodetool/` is NodeTool's own and stays out: an
+ * predicts the folder the way `importedProjectFolder` describes. `.nodetool/` is Wisa's own and stays out: an
  * imported project gets a manifest of its own. Storyboards, scripts, sketches,
  * apps, JS scripts and chats live in the database and travel in
  * `records.json`.
@@ -41,7 +41,7 @@
  * rows are inserted in one transaction, so a failed import leaves nothing
  * visible and removes the bytes it stored.
  *
- * Every workspace is imported into a new folder NodeTool creates, so no file
+ * Every workspace is imported into a new folder Wisa creates, so no file
  * that was on this install before is written, replaced or deleted. Each
  * asset is imported once:
  *
@@ -584,7 +584,7 @@ export interface ImportProjectArchiveOptions {
     options: { preferredWorkspaceId?: string }
   ) => Promise<unknown>;
   /**
-   * Records in an imported workspace's folder that NodeTool created it. The
+   * Records in an imported workspace's folder that Wisa created it. The
    * host passes `markFolderCreated`. Without the record, deleting the
    * imported project keeps the folder as if the user had brought it.
    */
@@ -874,7 +874,7 @@ export async function importProjectArchive(
     for (const [index, row] of imported.workspaces.entries()) {
       row["path"] = await workspacePath(userId, String(row["id"]));
       row["is_default"] = false;
-      // NodeTool makes this folder, whoever made the exported one. Deleting
+      // Wisa makes this folder, whoever made the exported one. Deleting
       // the imported project reads `origin` and the record `markCreatedFolder`
       // writes to decide what happens to it.
       row["origin"] = "created";

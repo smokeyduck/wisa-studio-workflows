@@ -1,17 +1,17 @@
 /**
  * How well a language model is expected to work for agent runs, which call
- * NodeTool's tools on every step.
+ * Wisa's tools on every step.
  *
- * The verdicts come from what NodeTool knows without running the model:
+ * The verdicts come from what Wisa knows without running the model:
  *
  * - `no_tools`: the provider says the model cannot call tools, so an agent
  *   cannot use it at all.
  * - `free_tier`: an OpenRouter `:free` route. OpenRouter rate limits these
  *   routes per minute and per day, and a long agent run hits those limits.
- * - `default`: NodeTool's own default chat model for that provider, and the
+ * - `default`: Wisa's own default chat model for that provider, and the
  *   model the agent eval workflows run against by default. This is not a
  *   benchmark result: no per-task reliability has been recorded for it.
- * - `unknown`: everything else. The model may work well. NodeTool has no
+ * - `unknown`: everything else. The model may work well. Wisa has no
  *   evidence either way.
  */
 
@@ -24,7 +24,7 @@ export interface AgentModelFitInput {
 }
 
 /**
- * Model ids NodeTool uses as defaults for agent work. Matched on the id's
+ * Model ids Wisa uses as defaults for agent work. Matched on the id's
  * last path segment, so `anthropic/claude-sonnet-5` on a router matches too.
  * Each entry names where the default is set, so the list can be checked.
  */

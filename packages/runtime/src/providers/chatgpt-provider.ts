@@ -1,6 +1,6 @@
 /**
  * ChatGPT through the user's own logged-in chatgpt.com tab, driven by the
- * NodeTool Chrome extension. No API key: requests run on the user's ChatGPT
+ * Wisa Chrome extension. No API key: requests run on the user's ChatGPT
  * subscription.
  *
  * A turn is submitted through the page's own composer, so the site computes

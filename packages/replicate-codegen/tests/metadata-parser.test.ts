@@ -27,7 +27,7 @@ function makeEntry(
 function makeMetadata(nodes: MetadataNodeEntry[]): PackageMetadata {
   return {
     name: "nodetool-replicate",
-    description: "Replicate AI nodes for NodeTool",
+    description: "Replicate AI nodes for Wisa",
     version: "0.1.0",
     nodes
   };

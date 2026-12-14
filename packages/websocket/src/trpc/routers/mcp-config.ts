@@ -1,7 +1,7 @@
 /**
  * MCP Config router — migrated from REST `/api/mcp/*`.
  *
- * Manages NodeTool MCP server installation in AI coding assistants
+ * Manages Wisa MCP server installation in AI coding assistants
  * (Claude Code, Codex, OpenCode, Antigravity). The procedures mutate user
  * config files on the local filesystem, so they are disabled in production
  * (`NODETOOL_ENV=production`) and in the cloud profile → SERVICE_UNAVAILABLE.

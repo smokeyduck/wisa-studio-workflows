@@ -5,7 +5,7 @@
  * runs) inside a fixed template: a Vite + React UI that renders the document
  * with the shared `@nodetool-ai/app-runtime` semantics, and a small Node
  * server that runs the graphs in process through `@nodetool-ai/execution`.
- * It needs no NodeTool server: `npm install && npm run dev` runs the app,
+ * It needs no Wisa server: `npm install && npm run dev` runs the app,
  * with provider keys read from `.env`.
  *
  * Everything here is pure. Writing the files to disk or into a zip is the
@@ -57,7 +57,7 @@ export interface StandaloneProject {
   /** npm-safe project name, also a sensible folder name. */
   name: string;
   files: StandaloneProjectFile[];
-  /** What the exported app cannot do that it does inside NodeTool. */
+  /** What the exported app cannot do that it does inside Wisa. */
   warnings: string[];
 }
 
@@ -65,7 +65,7 @@ export interface StandaloneProject {
 const GENERATED_PATHS = new Set(["app.bundle.json"]);
 const RENAMED_PATHS: ReadonlyMap<string, string> = new Map([["gitignore", ".gitignore"]]);
 
-/** Widgets the exported UI renders as a pointer back to NodeTool. */
+/** Widgets the exported UI renders as a pointer back to Wisa. */
 const NODETOOL_ONLY_WIDGETS = new Set([
   "Sketch",
   "Timeline",
@@ -207,13 +207,13 @@ export function exportWarnings(bundle: ApplicationBundle): string[] {
     }
   }
   if (bundle.app.resources.length > 0) {
-    warnings.push("Resource bindings read NodeTool documents, which the exported app has no database for.");
+    warnings.push("Resource bindings read Wisa documents, which the exported app has no database for.");
   }
   const types = new Set<string>();
   collectWidgetTypes(bundleContent(bundle.app.ui.content), types);
   for (const type of [...types].sort()) {
     if (NODETOOL_ONLY_WIDGETS.has(type)) {
-      warnings.push(`${WIDGET_CATALOG[type]?.label ?? type} widgets show a note instead of the NodeTool editor.`);
+      warnings.push(`${WIDGET_CATALOG[type]?.label ?? type} widgets show a note instead of the Wisa editor.`);
     } else if (!(type in WIDGET_CATALOG)) {
       warnings.push(`Widget type "${type}" is unknown and renders as a note.`);
     }
@@ -291,9 +291,9 @@ function readme(bundle: ApplicationBundle, warnings: ReadonlyArray<string>): str
     `# ${bundle.name}`,
     "",
     ...(description ? [description, ""] : []),
-    "A NodeTool mini app exported as a standalone project. The UI is a Vite +",
+    "A Wisa mini app exported as a standalone project. The UI is a Vite +",
     "React app; `server/` runs the app's workflows and JS scripts in this",
-    "process, so no NodeTool server is needed.",
+    "process, so no Wisa server is needed.",
     "",
     "## Run it",
     "",
@@ -308,7 +308,7 @@ function readme(bundle: ApplicationBundle, warnings: ReadonlyArray<string>): str
     "## How it works",
     "",
     "- `app.bundle.json` is the whole app: the UI document and every workflow",
-    "  graph and JS script it runs. Re-export from NodeTool to update it.",
+    "  graph and JS script it runs. Re-export from Wisa to update it.",
     "- `server/index.mjs` serves the UI and four endpoints: `POST /api/run`",
     "  streams a workflow or script run as Server-Sent Events, `POST /api/upload`",
     "  stores a picked file, `GET /api/storage/<key>` serves uploads and outputs,",
@@ -316,7 +316,7 @@ function readme(bundle: ApplicationBundle, warnings: ReadonlyArray<string>): str
     "  `.env`.",
     "- `server/runner.mjs` runs a graph or script from the bundle by its key.",
     "  The browser cannot send code of its own.",
-    "- `server/store.mjs` keeps what NodeTool keeps in its database (generated",
+    "- `server/store.mjs` keeps what Wisa keeps in its database (generated",
     "  assets, timelines, scripts, storyboards, sketches) as files. Everything",
     "  lives in `.nodetool-data/`.",
     "- Filesystem inputs stay inside this app's storage or copied package assets.",
@@ -324,12 +324,12 @@ function readme(bundle: ApplicationBundle, warnings: ReadonlyArray<string>): str
     "  SVG documents download with sandbox headers.",
     "- `src/` renders the document. Bindings, run policies, conditions and the",
     "  message fold come from `@nodetool-ai/app-runtime`, the same package the",
-    "  NodeTool app uses, so the app behaves as it does there.",
+    "  Wisa app uses, so the app behaves as it does there.",
     "",
     "The server listens on 127.0.0.1. Every run spends the keys in `.env`, so",
     "put authentication in front of it before setting `HOST=0.0.0.0`.",
     ...(warnings.length > 0
-      ? ["", "## Differences from NodeTool", "", ...warnings.map((warning) => `- ${warning}`)]
+      ? ["", "## Differences from Wisa", "", ...warnings.map((warning) => `- ${warning}`)]
       : []),
     ""
   ].join("\n");
@@ -352,7 +352,7 @@ export function buildStandaloneProject(
   const missing = packageAssetUris(bundle).filter((uri) => !copied.has(packageAssetPath(uri) ?? ""));
   if (missing.length > 0) {
     warnings.push(
-      `${missing.length} sample file(s) from NodeTool's packages were not found and load as empty: ${missing.join(", ")}`
+      `${missing.length} sample file(s) from Wisa's packages were not found and load as empty: ${missing.join(", ")}`
     );
   }
   for (const [path, content] of TEMPLATE_FILES) {

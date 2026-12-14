@@ -74,7 +74,7 @@ export class VerdaApiError extends Error {
  *
  * The Verda Python SDK shipped a path-traversal fix in 1.24.1 (a crafted
  * resource name or id could redirect an authenticated request to a different
- * endpoint). NodeTool interpolates ids into paths too — a `provider_ref` read
+ * endpoint). Wisa interpolates ids into paths too — a `provider_ref` read
  * back from the registry, a volume id from a provider response — so the same
  * check is enforced here rather than trusted to the far side.
  */

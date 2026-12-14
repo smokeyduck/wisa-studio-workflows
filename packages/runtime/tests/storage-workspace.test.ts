@@ -341,7 +341,7 @@ describe.each(backends)("Workspace over $name", ({ isLocal }) => {
 });
 
 /**
- * `.nodetool/` belongs to NodeTool (PRD D11). Agent tools, Code nodes and save
+ * `.nodetool/` belongs to Wisa (PRD D11). Agent tools, Code nodes and save
  * nodes all reach files through a Workspace, so refusing the directory here
  * keeps every one of them out of it.
  */
@@ -356,7 +356,7 @@ describe.each(backends)("Reserved .nodetool directory over $name", ({ isLocal })
       ? new FileStorageAdapter(dir)
       : new InMemoryStorageAdapter();
     workspace = new StorageWorkspace(storage);
-    // What NodeTool's own writer leaves behind, written past the workspace.
+    // What Wisa's own writer leaves behind, written past the workspace.
     await storage.store(".nodetool/project.json", new TextEncoder().encode("{}"));
     await workspace.write("notes.md", "hello");
   });
@@ -449,7 +449,7 @@ describe.each(backends)("Reserved .nodetool directory over $name", ({ isLocal })
   });
 
   it("is reachable through a workspace rooted at the reserved directory", async () => {
-    // NodeTool's own entry point roots a workspace at `.nodetool/`, so its
+    // Wisa's own entry point roots a workspace at `.nodetool/`, so its
     // keys never begin with the reserved segment.
     const nodetoolDir = createWorkspace(storage, { prefix: ".nodetool" });
     await nodetoolDir.write("project.json", '{"id":"p"}');

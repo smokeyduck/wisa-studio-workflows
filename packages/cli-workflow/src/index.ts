@@ -220,7 +220,7 @@ export async function createProgram(): Promise<CommanderCommand> {
   // Asset and timeline persistence for every context any command builds, here
   program
     .name("nodetool")
-    .description("NodeTool CLI")
+    .description("Wisa CLI")
     .version(CLI_VERSION)
     .option(
       "--trace-file <path>",

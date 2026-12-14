@@ -1,8 +1,8 @@
 # @nodetool-ai/text-nodes
 
-Text-processing nodes for [NodeTool](https://nodetool.ai).
+Text-processing nodes for [Wisa](https://nodetool.ai).
 
-A pack of text nodes for NodeTool workflows: concatenate and template strings,
+A pack of text nodes for Wisa workflows: concatenate and template strings,
 filter streams, embed and transcribe, and assemble SVG documents. HTML and
 Markdown parsing moved to the `@nodetool-ai/sandbox-html` and
 `@nodetool-ai/sandbox-markdown` sandbox packs, importable from a Code node.
@@ -51,5 +51,5 @@ replacement pack ships yet.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

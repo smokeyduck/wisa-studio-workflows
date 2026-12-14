@@ -55,7 +55,7 @@ describe("setting catalog", () => {
     }
   });
 
-  it("does not give NodeTool's own port as the vLLM example", () => {
+  it("does not give Wisa's own port as the vLLM example", () => {
     expect(settingDefinition("VLLM_BASE_URL")?.description).not.toContain(":7777");
   });
 

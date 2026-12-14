@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Screenshot test server — runs the actual NodeTool HTTP+WebSocket backend
+ * Screenshot test server — runs the actual Wisa HTTP+WebSocket backend
  * with an in-memory SQLite database pre-seeded with realistic mock data.
  *
  * This replaces the simple mock HTTP server used previously for screenshot

@@ -205,13 +205,13 @@ export class AceStepSetupService {
     if (!asset) {
       return {
         code: "unsupported-platform",
-        message: "NodeTool builds ace-server for macOS on Apple silicon only. Set ACESTEP_SERVER_PATH or ACESTEP_SERVER_URL."
+        message: "Wisa builds ace-server for macOS on Apple silicon only. Set ACESTEP_SERVER_PATH or ACESTEP_SERVER_URL."
       };
     }
     if (!asset.sha256) {
       return {
         code: "digest-unset",
-        message: "This NodeTool build has no ace-server release to install yet. Set ACESTEP_SERVER_PATH or ACESTEP_SERVER_URL."
+        message: "This Wisa build has no ace-server release to install yet. Set ACESTEP_SERVER_PATH or ACESTEP_SERVER_URL."
       };
     }
     return null;

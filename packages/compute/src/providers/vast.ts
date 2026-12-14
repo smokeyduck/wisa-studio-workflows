@@ -1,6 +1,6 @@
 // Vast.ai-backed `WorkerProvider`.
 //
-// Launches the NodeTool worker image on a Vast.ai GPU offer over the Vast HTTP
+// Launches the Wisa worker image on a Vast.ai GPU offer over the Vast HTTP
 // API (https://console.vast.ai/api/v0), polls the instance to `running`, and
 // derives the direct `ws://<ip>:<port>` URL the bridge attaches to.
 //

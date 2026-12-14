@@ -475,9 +475,9 @@ export class LocalBlenderRunner implements BlenderRunner {
 /**
  * Worker implementation of the runner contract (Stage 4b, D6).
  *
- * The worker image carries Blender but not the NodeTool ops. Every run sends
+ * The worker image carries Blender but not the Wisa ops. Every run sends
  * the complete ops tree as extra blobs, keyed by paths relative to
- * `blender_ops/`, so its scripts match the NodeTool release that issued the
+ * `blender_ops/`, so its scripts match the Wisa release that issued the
  * job. Workflow inputs remain the only entries in `job.inputs`.
  */
 export class WorkerBlenderRunner implements BlenderRunner {
@@ -636,7 +636,7 @@ async function createConfiguredWorkerBridge(): Promise<PythonBridge> {
 function workerUnavailable(): BlenderJobError {
   return new BlenderJobError(
     "worker_unavailable",
-    "The NodeTool worker at NODETOOL_WORKER_URL does not report Blender as " +
+    "The Wisa worker at NODETOOL_WORKER_URL does not report Blender as " +
       "enabled. Install Blender on the worker, or unset NODETOOL_WORKER_URL " +
       "to run Blender locally."
   );

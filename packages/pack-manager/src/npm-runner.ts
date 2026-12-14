@@ -89,7 +89,7 @@ export function assertInstallerModuleIdentity(
 ): void {
   const flags = [...execArgv, nodeOptions].join(" ");
   if (/(?:^|[\s"'])--preserve-symlinks(?:-main)?(?:$|[\s="'])/.test(flags)) {
-    throw new Error("Remove --preserve-symlinks and --preserve-symlinks-main before installing NodeTool packages.");
+    throw new Error("Remove --preserve-symlinks and --preserve-symlinks-main before installing Wisa packages.");
   }
 }
 
@@ -99,9 +99,9 @@ export function checkNpmVersion(version: string): string | null {
   const major = Number(match?.[1]);
   const minor = Number(match?.[2]);
   if (!match || major < 10 || (major === 10 && minor < 9)) {
-    throw new Error(`npm ${version.trim()} is unsupported. NodeTool requires npm 10.9.0 or later. Upgrade with npm install -g npm@11.`);
+    throw new Error(`npm ${version.trim()} is unsupported. Wisa requires npm 10.9.0 or later. Upgrade with npm install -g npm@11.`);
   }
-  return major >= 12 ? `npm ${version.trim()} has not been tested with the NodeTool installer.` : null;
+  return major >= 12 ? `npm ${version.trim()} has not been tested with the Wisa installer.` : null;
 }
 
 export function findNpmCli(

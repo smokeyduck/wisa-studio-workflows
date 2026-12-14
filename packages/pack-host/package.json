@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/pack-host",
   "version": "0.8.21",
-  "description": "HTTP-independent NodeTool installed-pack registration host",
+  "description": "HTTP-independent Wisa installed-pack registration host",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

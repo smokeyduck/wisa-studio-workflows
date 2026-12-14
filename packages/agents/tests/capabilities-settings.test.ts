@@ -207,7 +207,7 @@ describe("listing secrets", () => {
     expect(JSON.stringify(result)).not.toContain("sk-must-not-leak");
   });
 
-  it("includes a stored credential NodeTool does not declare", async () => {
+  it("includes a stored credential Wisa does not declare", async () => {
     await Secret.upsert({ userId: USER, key: "MY_OWN_KEY", value: "v" });
     const secrets = (await call("list_secrets", {})).secrets as {
       key: string;

@@ -7,7 +7,7 @@ Requires `tar` for archived releases. Supports macOS and Linux on x64 and arm64,
 including musl Linux, plus Android manifest selection.
 
 Install from **Settings → Models & providers → Antigravity** in a local
-NodeTool instance, or from a checkout:
+Wisa instance, or from a checkout:
 
 ```bash
 npm run build:packages

@@ -64,9 +64,9 @@ export interface ActorSummary {
   readonly pricing_model?: string;
   readonly categories?: readonly string[];
   readonly url: string;
-  /** True when NodeTool ships this actor on its default allowlist. */
+  /** True when Wisa ships this actor on its default allowlist. */
   readonly shipped: boolean;
-  /** Present for shipped actors: what NodeTool uses it for. */
+  /** Present for shipped actors: what Wisa uses it for. */
   readonly nodetool_capability?: string;
 }
 

@@ -27,7 +27,7 @@ describe("buildProtectedResourceMetadata", () => {
       authorization_servers: ["https://nodetool.example.com"],
       scopes_supported: ["mcp"],
       bearer_methods_supported: ["header"],
-      resource_name: "NodeTool MCP"
+      resource_name: "Wisa MCP"
     });
   });
 

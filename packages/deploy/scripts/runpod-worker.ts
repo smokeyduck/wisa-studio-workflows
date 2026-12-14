@@ -1,5 +1,5 @@
 /**
- * Deploy / manage a NodeTool worker as a RunPod Pod via the REST client in
+ * Deploy / manage a Wisa worker as a RunPod Pod via the REST client in
  * @nodetool-ai/compute. The RunPod API key is read from the per-user secret store
  * (nodetool_secrets), NOT process.env or runpodctl.
  *

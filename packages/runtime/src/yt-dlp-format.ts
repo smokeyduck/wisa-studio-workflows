@@ -5,7 +5,7 @@ import { isRecord, isString } from "@nodetool-ai/protocol";
  * can download individual streams and mux them in process.
  */
 
-/** What NodeTool asks for when no selector is given: best picture, best sound. */
+/** What Wisa asks for when no selector is given: best picture, best sound. */
 export const DEFAULT_YT_DLP_FORMAT = "bv*+ba/b";
 
 /**
@@ -56,7 +56,7 @@ export function splitYtDlpFormat(selector: string): string[] {
   if (depth > 0) throw new Error(`Format selector "${text}" has an unclosed "("`);
   if (plusInGroup) {
     throw new Error(
-      `Format selector "${text}" merges inside parentheses. NodeTool merges ` +
+      `Format selector "${text}" merges inside parentheses. Wisa merges ` +
         `without ffmpeg only at the top level: write it as "<video>+<audio>".`
     );
   }
@@ -69,7 +69,7 @@ export function splitYtDlpFormat(selector: string): string[] {
   }
   if (cuts.length > 1) {
     throw new Error(
-      `Format selector "${text}" merges ${cuts.length + 1} formats. NodeTool ` +
+      `Format selector "${text}" merges ${cuts.length + 1} formats. Wisa ` +
         `muxes one video and one audio format, as "<video>+<audio>".`
     );
   }

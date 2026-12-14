@@ -4,7 +4,7 @@
 
 > **Read [docs/DEVELOPMENT_STANDARDS.md](../docs/DEVELOPMENT_STANDARDS.md) first.** It is the canonical source for TypeScript, ES modules, Fastify, Drizzle, Zod, testing, error handling, and security standards. The rules below are the area-specific overlay for `packages/`.
 
-The `packages/` directory contains the TypeScript backend — a set of npm workspace packages that implement the NodeTool workflow runtime, API server, CLI, and supporting libraries.
+The `packages/` directory contains the TypeScript backend — a set of npm workspace packages that implement the Wisa workflow runtime, API server, CLI, and supporting libraries.
 
 ## Package Overview
 

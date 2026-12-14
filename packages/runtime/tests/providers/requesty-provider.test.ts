@@ -170,7 +170,7 @@ describe("RequestyProvider", () => {
           headers: expect.objectContaining({
             Authorization: "Bearer k",
             "HTTP-Referer": "https://nodetool.ai",
-            "X-Title": "NodeTool"
+            "X-Title": "Wisa"
           })
         })
       );

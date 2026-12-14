@@ -26,7 +26,7 @@ export function App(): ReactNode {
   if (!bundle) {
     return (
       <main className="nt-app">
-        <div className="nt-alert nt-alert-error">app.bundle.json is not a NodeTool app bundle.</div>
+        <div className="nt-alert nt-alert-error">app.bundle.json is not a Wisa app bundle.</div>
       </main>
     );
   }

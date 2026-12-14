@@ -102,7 +102,7 @@ export interface Wan2GPSearchModelsParams {
 
 type Task = "text_to_video" | "image_to_video" | "reference_to_video" | "text_to_image" | "image_to_image";
 
-/** NodeTool task -> the Wan2GP capability that enables it. */
+/** Wisa task -> the Wan2GP capability that enables it. */
 const VIDEO_TASKS: ReadonlyArray<[Task, string]> = [
   ["text_to_video", "text_to_video"],
   ["image_to_video", "image_to_video"],
@@ -159,7 +159,7 @@ export function wan2gpResolution(params: GenerationParams): string | undefined {
   return undefined;
 }
 
-/** Map NodeTool generation params to Wan2GP settings, without media. */
+/** Map Wisa generation params to Wan2GP settings, without media. */
 export function wan2gpBaseSettings(
   output: "video" | "image",
   params: GenerationParams

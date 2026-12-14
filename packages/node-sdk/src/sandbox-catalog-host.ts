@@ -9,7 +9,7 @@
  * both become catalog diagnostics. Shadowing is deliberately *not* resolved by
  * scan order: two roots claiming one package name is an error the operator has
  * to fix, not a silent nearest-wins pick. The one exception is the root of
- * packs shipped with NodeTool, which every host carries and nobody chose: an
+ * packs shipped with Wisa, which every host carries and nobody chose: an
  * installed pack of the same name simply wins.
  */
 

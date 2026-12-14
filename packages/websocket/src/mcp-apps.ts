@@ -570,11 +570,11 @@ export function registerMiniAppMcpTools(server: McpServer, deps: MiniAppToolDeps
   const pollWaitMs = deps.waits?.pollMs ?? RUN_WAIT_MS;
 
   server.registerResource(
-    "NodeTool mini app",
+    "Wisa mini app",
     MINI_APP_RESOURCE_URI,
     {
       description:
-        "Renders a NodeTool mini app inside an MCP Apps host. Opened by the open_app tool.",
+        "Renders a Wisa mini app inside an MCP Apps host. Opened by the open_app tool.",
       mimeType: MCP_APP_MIME_TYPE
     },
     async (uri) => ({
@@ -604,7 +604,7 @@ export function registerMiniAppMcpTools(server: McpServer, deps: MiniAppToolDeps
     {
       title: "Open a mini app",
       description:
-        "Open one of the user's NodeTool mini apps. In a host that supports MCP " +
+        "Open one of the user's Wisa mini apps. In a host that supports MCP " +
         "Apps the app's screen appears in the conversation and the user runs it " +
         "there. Opens the released version when the app has one, otherwise the " +
         "draft. Find app ids with nodetool.apps.list in execute_code.",
@@ -791,7 +791,7 @@ export function registerMiniAppMcpTools(server: McpServer, deps: MiniAppToolDeps
         if (!entry || entry.userId !== userId) {
           throw new Error(
             "This run is no longer on this server. It still finishes, and its " +
-              "result appears in the app's run history in NodeTool."
+              "result appears in the app's run history in Wisa."
           );
         }
         if (cancel) {

@@ -1,5 +1,5 @@
 /**
- * NodeTool's own managed models — the provider behind the credits product.
+ * Wisa's own managed models — the provider behind the credits product.
  *
  * Every model in the curated catalog (`NODETOOL_MODELS` in
  * `@nodetool-ai/protocol`) names a delegate provider + model; this provider
@@ -114,15 +114,15 @@ export class NodetoolProvider extends BaseProvider {
   ) {
     const def = nodetoolModelById(modelId);
     if (!def) {
-      throw new Error(`Unknown NodeTool model "${modelId}".`);
+      throw new Error(`Unknown Wisa model "${modelId}".`);
     }
     if (!isCreditModelAllowed(def.id)) {
       throw new Error(
-        `NodeTool model "${modelId}" is not available on this server.`
+        `Wisa model "${modelId}" is not available on this server.`
       );
     }
     if (task && Array.isArray(def.tasks) && !def.tasks.includes(task)) {
-      throw new Error(`NodeTool model "${modelId}" does not support ${task}.`);
+      throw new Error(`Wisa model "${modelId}" does not support ${task}.`);
     }
     const delegate =
       (task === "image_to_image" ? def.editDelegate : undefined) ??
@@ -131,7 +131,7 @@ export class NodetoolProvider extends BaseProvider {
     const key = this.platformKey(delegate.provider);
     if (!key) {
       throw new Error(
-        `NodeTool model "${modelId}" is not available on this server ` +
+        `Wisa model "${modelId}" is not available on this server ` +
           `(missing ${PLATFORM_KEYS[delegate.provider]}).`
       );
     }

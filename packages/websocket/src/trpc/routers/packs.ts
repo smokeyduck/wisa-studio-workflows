@@ -275,7 +275,7 @@ export const packsRouter = router({
       return docs;
     }),
 
-  /** Built-in packs that ship with NodeTool and whether each is enabled. */
+  /** Built-in packs that ship with Wisa and whether each is enabled. */
   listBuiltins: protectedProcedure
     .output(builtinsOutput)
     .query(() => ({ packs: builtinPackDtos() })),

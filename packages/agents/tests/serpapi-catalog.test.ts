@@ -1,7 +1,7 @@
 /**
  * The engine catalog — the part of this feature that can silently rot.
  *
- * Everything else here is NodeTool code that fails loudly when it breaks. The
+ * Everything else here is Wisa code that fails loudly when it breaks. The
  * catalog is a parse of somebody else's page, so the failure mode worth
  * guarding is the quiet one: a markup change that yields zero engines and reads
  * like "SerpAPI ships nothing" instead of "the parser needs updating". The

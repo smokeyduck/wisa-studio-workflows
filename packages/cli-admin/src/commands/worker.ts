@@ -534,7 +534,7 @@ function registerCreate(worker: Command): void {
                 "'endpoint' of lib.comfy.RunWorkflow."
             );
             console.log(
-              "--max-lifetime is enforced only while the NodeTool API server runs. " +
+              "--max-lifetime is enforced only while the Wisa API server runs. " +
                 `Otherwise end the pod with: nodetool worker terminate ${instance.id}`
             );
             return;

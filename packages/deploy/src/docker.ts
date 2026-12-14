@@ -1,4 +1,4 @@
-/** Docker utilities for building, pushing, and running NodeTool images. */
+/** Docker utilities for building, pushing, and running Wisa images. */
 
 import { execSync, execFileSync, execFile } from "node:child_process";
 import { promisify } from "node:util";

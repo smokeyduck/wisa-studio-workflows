@@ -520,7 +520,7 @@ function settingValueToString(
 }
 
 /**
- * Serve {@link Host} from a NodeTool server over an existing
+ * Serve {@link Host} from a Wisa server over an existing
  * {@link NodetoolClient}. Works for local desktop, self-hosted, and cloud
  * servers without changing caller code.
  */

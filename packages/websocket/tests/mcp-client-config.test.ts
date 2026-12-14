@@ -129,7 +129,7 @@ describe("Codex", () => {
     expect(readMcpClientEntry("codex", home)).toEqual({ transport: "http", url });
   });
 
-  it("removes only the NodeTool block", () => {
+  it("removes only the Wisa block", () => {
     const path = join(home, ".codex", "config.toml");
     writeMcpClientEntry("codex", STDIO, home);
     writeFileSync(path, `model = "o4"\n\n${readFileSync(path, "utf8")}`);

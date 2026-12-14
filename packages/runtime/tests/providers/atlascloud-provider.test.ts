@@ -256,7 +256,7 @@ describe("AtlasCloudProvider — audio predictions", () => {
 
     const result = await provider.textToSpeechEncoded({
       model: "elevenlabs/v3/text-to-speech",
-      text: "Hello from NodeTool",
+      text: "Hello from Wisa",
       voice: "voice-id"
     });
 
@@ -265,13 +265,13 @@ describe("AtlasCloudProvider — audio predictions", () => {
     );
     expect(capture.submitBody).toMatchObject({
       model: "elevenlabs/v3/text-to-speech",
-      text: "Hello from NodeTool",
+      text: "Hello from Wisa",
       voice: "voice-id"
     });
     expect(result?.data).toEqual(Uint8Array.from([1, 2, 3]));
   });
 
-  it("sends the ElevenLabs id for a NodeTool voice name and lists voices", async () => {
+  it("sends the ElevenLabs id for a Wisa voice name and lists voices", async () => {
     const capture: NonNullable<MockFetchOptions["capture"]> = {};
     mockAtlasFetch({ capture });
     const provider = new AtlasCloudProvider({ ATLASCLOUD_API_KEY: "k" });
@@ -322,13 +322,13 @@ describe("AtlasCloudProvider — audio predictions", () => {
     const result = await provider.automaticSpeechRecognition({
       model: "bytedance/seed-asr-2.0",
       audio: Uint8Array.from([1, 2, 3]),
-      prompt: "NodeTool"
+      prompt: "Wisa"
     });
 
     expect(capture.submitBody).toMatchObject({
       model: "bytedance/seed-asr-2.0",
       audio_url: "https://uploads.atlas/input-1",
-      context: JSON.stringify({ hotwords: [{ word: "NodeTool" }] })
+      context: JSON.stringify({ hotwords: [{ word: "Wisa" }] })
     });
     expect(result).toEqual({ text: "A transcript" });
   });

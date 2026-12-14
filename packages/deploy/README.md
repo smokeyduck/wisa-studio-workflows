@@ -1,6 +1,6 @@
 # @nodetool-ai/deploy
 
-NodeTool deployment toolkit — Docker image builds, SSH/compose provisioning, and self-hosted server management for [NodeTool](https://nodetool.ai).
+Wisa deployment toolkit — Docker image builds, SSH/compose provisioning, and self-hosted server management for [Wisa](https://nodetool.ai).
 
 This package builds Docker images, provisions self-hosted servers over SSH with generated Compose files, and manages deployment state, progress, remote users, and admin operations. It exposes framework-agnostic route handlers so the same deploy logic backs both the CLI and the API.
 
@@ -37,5 +37,5 @@ const deployments = await manager.listDeployments();
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

@@ -136,7 +136,7 @@ const codexCliLoginSchema = z.object({ tokens: z.object({ access_token: z.string
 
 /**
  * Whether the Codex CLI holds a ChatGPT login (`codex login`), which the
- * command line's `codex` provider uses when NodeTool has no Codex credential.
+ * command line's `codex` provider uses when Wisa has no Codex credential.
  * Mirrors `codexCliAuthPath` in `@nodetool-ai/cli-providers`.
  */
 export function hasCodexCliLogin(env: NodeJS.ProcessEnv): boolean {

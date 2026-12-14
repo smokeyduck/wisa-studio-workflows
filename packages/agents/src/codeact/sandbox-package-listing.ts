@@ -28,7 +28,7 @@ export interface SandboxPackageEntry {
   allowed: boolean;
 }
 
-/** One of NodeTool's own capability modules, mounted by the host. */
+/** One of Wisa's own capability modules, mounted by the host. */
 export interface SandboxPlatformEntry {
   specifier: string;
   /** The namespace, matching `nodetool.<module>`. */

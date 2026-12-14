@@ -1,9 +1,9 @@
 /**
- * ExternalIdentity model — a messaging-platform account bound to a NodeTool
+ * ExternalIdentity model — a messaging-platform account bound to a Wisa
  * user.
  *
- * One NodeTool user may link several external accounts; one external account
- * maps to exactly one NodeTool user. That second half is structural: the row
+ * One Wisa user may link several external accounts; one external account
+ * maps to exactly one Wisa user. That second half is structural: the row
  * id is derived from `(provider, external_id)`, so re-linking the same pair
  * writes over the mapping instead of adding a second one.
  */
@@ -56,7 +56,7 @@ export class ExternalIdentity extends DBModel {
     return rows[0] ? new ExternalIdentity(rows[0]) : null;
   }
 
-  /** Every external account linked to a NodeTool user. */
+  /** Every external account linked to a Wisa user. */
   static async listForUser(userId: string): Promise<ExternalIdentity[]> {
     const connection = getDatabase();
     const condition = eq(connection.schema.externalIdentities.user_id, userId);
@@ -74,7 +74,7 @@ export class ExternalIdentity extends DBModel {
   }
 
   /**
-   * Bind an external account to a NodeTool user. Linking a pair that is
+   * Bind an external account to a Wisa user. Linking a pair that is
    * already linked — to the same user or a different one — replaces the
    * mapping rather than adding a row.
    */

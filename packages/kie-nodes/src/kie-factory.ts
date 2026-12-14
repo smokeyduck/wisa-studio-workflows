@@ -302,7 +302,7 @@ async function buildParams(
     spec.uploads?.filter((u) => u.isVideoClip).map((u) => u.field) ?? []
   );
   const overrides = await promptAssetOverrides(instance, spec, context);
-  // SAFETY: both sources hold node property values, and NodeTool restricts
+  // SAFETY: both sources hold node property values, and Wisa restricts
   // those to its own property types — the shapes `NodeValue` names.
   const readValue = (name: string): NodeValue =>
     (name in overrides

@@ -7,7 +7,7 @@
  * amounts of a project. A host that runs jobs, chat turns or video proxies
  * passes `cancelLiveWork` to stop them before their files go.
  *
- * What happens to the folder follows who made it (PRD D12). A folder NodeTool
+ * What happens to the folder follows who made it (PRD D12). A folder Wisa
  * created goes to the trash, or its key prefix is deleted in object storage.
  * A folder the user brought keeps every file and loses only `.nodetool/`.
  * Workspace rows that are not the project folder are removed as rows, and
@@ -62,8 +62,8 @@ const log = createLogger("nodetool.project-services.delete");
 /**
  * What deleting a project does to its folder.
  *
- * - `trash`: a local folder NodeTool created moves to the trash.
- * - `remove`: a cloud folder NodeTool created has its key prefix deleted.
+ * - `trash`: a local folder Wisa created moves to the trash.
+ * - `remove`: a cloud folder Wisa created has its key prefix deleted.
  * - `keep`: a folder the user brought keeps its files and loses `.nodetool/`.
  */
 export type ProjectFolderDeletePlan = "trash" | "remove" | "keep";
@@ -146,7 +146,7 @@ async function deleteProjectAssetObjects(
 }
 
 /**
- * True when NodeTool made the folder behind `row`.
+ * True when Wisa made the folder behind `row`.
  *
  * `origin` alone does not say so. Every row from before project folders got
  * `created` from the column default, including folders a user added by hand,

@@ -92,7 +92,7 @@ export class DocumentFileBinding<R extends Row> {
 
   /**
    * Call before a save is written. Refuses a move whose file holds an edit
-   * NodeTool has not seen and that is not valid. Returns the file to remove
+   * Wisa has not seen and that is not valid. Returns the file to remove
    * after the save.
    */
   async beforePersist(row: R): Promise<DocumentFileLocation | null> {
@@ -276,7 +276,7 @@ export class DocumentFileBinding<R extends Row> {
    * Point a row the caller owns at `projectId` and take its file along.
    * Content and `updated_at` stay as they are. Returns false when the caller
    * owns no such row. Throws `DocumentFileMoveError` and moves nothing when
-   * the file holds an edit NodeTool has not seen and that is not valid.
+   * the file holds an edit Wisa has not seen and that is not valid.
    */
   async moveToProject(
     userId: string,

@@ -116,7 +116,7 @@ export function registerHarnessCommands(program: Command): void {
 
   harness
     .command("list")
-    .description("List CLI commands and repository checks, marking checks that require a NodeTool checkout")
+    .description("List CLI commands and repository checks, marking checks that require a Wisa checkout")
     .option("--json", "Print the registry as JSON")
     .action((opts: { json?: boolean }) => {
       if (opts.json) {
@@ -133,7 +133,7 @@ export function registerHarnessCommands(program: Command): void {
           : "";
         const tool = h.agentTool ? `  (agent tool: ${h.agentTool})` : "";
         console.log(`  ${h.id.padEnd(18)} ${h.kind.padEnd(9)} ${h.title}`);
-        const availability = harnessRequiresCheckout(h.command) ? " [NodeTool checkout required]" : " [installed CLI]";
+        const availability = harnessRequiresCheckout(h.command) ? " [Wisa checkout required]" : " [installed CLI]";
         console.log(`  ${"".padEnd(18)} ${h.command}${availability}${caps}${tool}`);
         console.log("");
       }
@@ -316,7 +316,7 @@ export function registerHarnessCommands(program: Command): void {
         const repoRoot = harnessRepositoryRoot();
         if (!repoRoot) {
           process.exit(printCommandError(new Error(
-            "harness gate requires a NodeTool Git checkout with repository test scripts. Run it from the checkout root. For a local document, use nodetool validate, jsscript test, app debug, or timeline debug."
+            "harness gate requires a Wisa Git checkout with repository test scripts. Run it from the checkout root. For a local document, use nodetool validate, jsscript test, app debug, or timeline debug."
           ), opts.json));
         }
 

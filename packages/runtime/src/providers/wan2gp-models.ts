@@ -4,7 +4,7 @@
  * model's weights.
  *
  * Wan2GP's MCP server downloads a model's files only as part of a generation.
- * NodeTool's helper (`wan2gp-helper.ts` in the config package) runs in
+ * Wisa's helper (`wan2gp-helper.ts` in the config package) runs in
  * Wan2GP's own environment instead, with Wan2GP's own API and downloader, so
  * the files land where Wan2GP looks for them (`ckpts/`).
  */

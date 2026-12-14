@@ -5,7 +5,7 @@
     "node": ">=22.0.0"
   },
   "version": "0.8.21",
-  "description": "AtlasCloud.ai image and video generation nodes for NodeTool",
+  "description": "AtlasCloud.ai image and video generation nodes for Wisa",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

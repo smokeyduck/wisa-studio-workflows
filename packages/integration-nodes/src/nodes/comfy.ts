@@ -49,7 +49,7 @@ export class ComfyWorkflowNode extends BaseNode {
   static readonly nodeType = "lib.comfy.RunWorkflow";
   static readonly title = "Run ComfyUI Workflow";
   static readonly description =
-    "Run a ComfyUI workflow on a ComfyUI server.\n    comfy, comfyui, workflow, image, diffusion\n\n    Use cases:\n    - Generate images with an existing ComfyUI workflow\n    - Call a local or remote ComfyUI server (RunPod, etc.)\n    - Embed ComfyUI generation inside a NodeTool workflow";
+    "Run a ComfyUI workflow on a ComfyUI server.\n    comfy, comfyui, workflow, image, diffusion\n\n    Use cases:\n    - Generate images with an existing ComfyUI workflow\n    - Call a local or remote ComfyUI server (RunPod, etc.)\n    - Embed ComfyUI generation inside a Wisa workflow";
   static readonly supportsDynamicInputs = true;
   static readonly supportsDynamicOutputs = true;
   static readonly resolveDynamicSlots = comfyDynamicSlots;
@@ -182,7 +182,7 @@ export class ComfyWorkflowNode extends BaseNode {
 }
 
 /**
- * Run a ComfyUI workflow on a NodeTool worker that fronts a co-located,
+ * Run a ComfyUI workflow on a Wisa worker that fronts a co-located,
  * loopback-only ComfyUI server (the `nodetool-worker-comfy` image).
  *
  * Delegates all execution (both worker API v2 and WebSocket bridge
@@ -193,7 +193,7 @@ export class ComfyWorkerWorkflowNode extends BaseNode {
   static readonly nodeType = "lib.comfy.RunWorkflowOnWorker";
   static readonly title = "Run ComfyUI Workflow (Worker)";
   static readonly description =
-    "Run a ComfyUI workflow on a NodeTool worker (nodetool-worker-comfy) over the worker bridge.\n    comfy, comfyui, workflow, worker, runpod, diffusion\n\n    Use cases:\n    - Run ComfyUI on a remote GPU worker without exposing ComfyUI directly\n    - Drive a RunPod ComfyUI worker from inside a NodeTool workflow";
+    "Run a ComfyUI workflow on a Wisa worker (nodetool-worker-comfy) over the worker bridge.\n    comfy, comfyui, workflow, worker, runpod, diffusion\n\n    Use cases:\n    - Run ComfyUI on a remote GPU worker without exposing ComfyUI directly\n    - Drive a RunPod ComfyUI worker from inside a Wisa workflow";
   static readonly supportsDynamicInputs = true;
   static readonly supportsDynamicOutputs = true;
   static readonly metadataOutputTypes = {
@@ -207,7 +207,7 @@ export class ComfyWorkerWorkflowNode extends BaseNode {
     default: "ws://127.0.0.1:7777/ws",
     title: "Worker URL",
     description:
-      "WebSocket URL of the NodeTool worker fronting ComfyUI, e.g. ws://host:7777/ws.",
+      "WebSocket URL of the Wisa worker fronting ComfyUI, e.g. ws://host:7777/ws.",
     required: true
   })
   declare worker_url: string;

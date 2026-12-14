@@ -134,8 +134,8 @@ interface RestoredFile {
  * refuses the path. A path is refused when it leaves the folder, enters
  * `.nodetool/`, names a directory, or reaches its file through a link that
  * leaves the folder. It is also refused when it is not written the way the
- * folder keys a path, as an absolute path is. NodeTool writes every manifest
- * path in that form, so any other form was not written by NodeTool.
+ * folder keys a path, as an absolute path is. Wisa writes every manifest
+ * path in that form, so any other form was not written by Wisa.
  *
  * A fingerprint is never taken from the manifest for a file that is there.
  * The file is measured. It keeps the fingerprint measured here when it has
@@ -442,7 +442,7 @@ async function replaceDocumentIds(
     if (!copy && !(await document.kind.exists(document.id))) continue;
     const id = createTimeOrderedUuid();
     newIds.set(document.path, id);
-    // Only an ID of the shape NodeTool generates is safe to replace wherever
+    // Only an ID of the shape Wisa generates is safe to replace wherever
     // it occurs as a string.
     if (!repeated && isFullResourceId(document.id) && !replaced.has(document.id)) {
       replaced.set(document.id, id);

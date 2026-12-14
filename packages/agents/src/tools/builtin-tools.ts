@@ -248,7 +248,7 @@ export const BUILTIN_TOOL_NAMES: readonly string[] = [
   "http_request",
 
   // Live browser — one real Chrome page, driven action by action. Either a
-  // headless one this process launches or, through the NodeTool Chrome
+  // headless one this process launches or, through the Wisa Chrome
   // extension, the tab the user is already signed in to. The action loop is
   // `@nodetool-ai/browser`, which this package depends on directly, so every
   // host assembling this belt can serve them.

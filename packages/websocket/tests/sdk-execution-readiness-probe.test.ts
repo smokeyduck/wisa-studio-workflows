@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createNodeToolSdkV1ExecutionReadinessProbe } from "../src/sdk/sdk-execution-readiness-probe.js";
 
-describe("NodeTool SDK v1 execution readiness probe", () => {
+describe("Wisa SDK v1 execution readiness probe", () => {
   it("reports free server capacity as ready", async () => {
     const probe = createNodeToolSdkV1ExecutionReadinessProbe({
       getCapacitySnapshot: () => ({

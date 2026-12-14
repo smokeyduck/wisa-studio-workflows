@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-dates",
   "version": "0.8.21",
-  "description": "Date arithmetic, parsing and formatting inside the NodeTool sandbox, from date-fns",
+  "description": "Date arithmetic, parsing and formatting inside the Wisa sandbox, from date-fns",
   "license": "MIT",
   "dependencies": {
     "date-fns": "^4.4.0"

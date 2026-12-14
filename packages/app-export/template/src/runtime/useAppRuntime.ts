@@ -4,7 +4,7 @@
  *
  * Every semantic decision — what a message does to a slot, which invocation
  * owns it, what a run policy means — comes from `@nodetool-ai/app-runtime`,
- * the same module the NodeTool web and mobile runtimes use. This hook only
+ * the same module the Wisa web and mobile runtimes use. This hook only
  * wires those pieces to `fetch`.
  *
  * Run identity: the job id is minted here and sent with the request, and the
@@ -408,9 +408,9 @@ export function useAppRuntime(bundle: ApplicationBundle, instanceKey: string): A
           store.dispatch({ type: "toggleVariable", variableId: action.variableId });
           break;
         default:
-          // Resource commands read and write NodeTool documents, which an
+          // Resource commands read and write Wisa documents, which an
           // exported app has no database for.
-          console.warn(`"${action.kind}" needs a NodeTool server and is ignored here.`);
+          console.warn(`"${action.kind}" needs a Wisa server and is ignored here.`);
       }
     },
     [cancel, run, scope.defaultOperationId, store]

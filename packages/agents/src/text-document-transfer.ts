@@ -1,5 +1,5 @@
 /**
- * Documents in and out of NodeTool (document editor PRD R17, R18, R19).
+ * Documents in and out of Wisa (document editor PRD R17, R18, R19).
  *
  * Import turns a Markdown, text, HTML, DOCX or PDF file, or a Google Doc,
  * into a Markdown document in a project folder. Export writes a document as

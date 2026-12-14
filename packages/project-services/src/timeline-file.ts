@@ -54,7 +54,7 @@ export const TIMELINE_FILE_SUFFIX = ".timeline.json";
 export const TIMELINE_FILE_FORMAT = "nodetool.timeline";
 /** The name of the version that keeps a timeline as it was before an import. */
 export const TIMELINE_FILE_EDIT_VERSION_NAME = "Before file edit";
-/** The name of the version that keeps a file edit a save in NodeTool replaced. */
+/** The name of the version that keeps a file edit a save in Wisa replaced. */
 export const TIMELINE_FILE_REPLACED_VERSION_NAME = "File edit replaced by a save";
 
 /** The render settings a new timeline gets when its file names none. */

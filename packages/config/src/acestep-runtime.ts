@@ -1,11 +1,11 @@
 /**
- * The acestep.cpp `ace-server` runtime: the commit NodeTool pins, the archive
- * a NodeTool workflow builds from it, where it is installed, and the installer
+ * The acestep.cpp `ace-server` runtime: the commit Wisa pins, the archive
+ * a Wisa workflow builds from it, where it is installed, and the installer
  * the desktop Package Manager and `nodetool runtime add acestep` share.
  *
  * Upstream publishes no tagged release, so `.github/workflows/acestep-build.yml`
  * builds `ace-server` at the pinned commit with Metal, signs and notarizes it
- * and attaches the archive to a NodeTool release. The installer checks the
+ * and attaches the archive to a Wisa release. The installer checks the
  * archive against {@link ACESTEP_SHA256} before it unpacks anything.
  *
  * macOS arm64 only. Other platforms report no archive.
@@ -19,7 +19,7 @@ export const ACESTEP_COMMIT = "07abf07da3a9c1c45bd85aabed401644f8eb7c72";
 
 export const ACESTEP_COMMIT_SHORT = ACESTEP_COMMIT.slice(0, 7);
 
-/** The NodeTool release that holds the archive. */
+/** The Wisa release that holds the archive. */
 export const ACESTEP_RELEASE_TAG = `acestep-${ACESTEP_COMMIT_SHORT}`;
 
 /**
@@ -54,7 +54,7 @@ const ASSETS = {
   }
 } satisfies Record<string, AceStepAsset>;
 
-/** The archive for a platform, or null when NodeTool builds none. */
+/** The archive for a platform, or null when Wisa builds none. */
 export function aceStepAsset(platform: string, arch: string): AceStepAsset | null {
   return Object.entries(ASSETS).find(([key]) => key === `${platform}-${arch}`)?.[1] ?? null;
 }

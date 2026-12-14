@@ -1,6 +1,6 @@
 ---
 name: api-settings
-description: "Call nodetool.settings or nodetool.secrets from a code action: read or change a NodeTool setting, find out which credentials are configured, ask the user to enter a missing API key, or read a secret in a script. Load before the first call into these namespaces."
+description: "Call nodetool.settings or nodetool.secrets from a code action: read or change a Wisa setting, find out which credentials are configured, ask the user to enter a missing API key, or read a secret in a script. Load before the first call into these namespaces."
 ---
 
 # nodetool.settings and nodetool.secrets

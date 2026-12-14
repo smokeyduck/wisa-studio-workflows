@@ -31,7 +31,7 @@ export function createNodeToolSdkV1ExecutionReadinessProbe(
         ? await options.getTargetReadiness()
         : {
             id: "nodetool-server",
-            name: "NodeTool server",
+            name: "Wisa server",
             ready: true,
             message: null
           };

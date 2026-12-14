@@ -19,11 +19,11 @@
  *     OTEL_TRACES_EXPORTER=console — Print spans to stdout via OTel SDK
  *     TRACELOOP_DISABLE_BATCH=true — Flush spans immediately (dev mode)
  *
- *   NodeTool sinks (analyzer-friendly):
+ *   Wisa sinks (analyzer-friendly):
  *     NODETOOL_TRACE_FILE=path.jsonl     — append one JSON span per line
  *     NODETOOL_TRACE_STDOUT=pretty|json  — write spans to stdout (human/JSONL)
  *
- * All NodeTool sinks emit the same {@link TraceRecord} shape (see
+ * All Wisa sinks emit the same {@link TraceRecord} shape (see
  * trace-exporters.ts) so a downstream agent can ingest either one.
  */
 

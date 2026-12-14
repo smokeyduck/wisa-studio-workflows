@@ -47,7 +47,7 @@ export class BlenderVersionError extends Error {
   constructor(found: string) {
     const minimum = BLENDER_MIN_VERSION.join(".");
     super(
-      `Blender ${found} is too old: NodeTool needs Blender ${minimum} or newer. ` +
+      `Blender ${found} is too old: Wisa needs Blender ${minimum} or newer. ` +
         `Install Blender from the Package Manager, or point BLENDER_PATH at a newer one.`
     );
     this.name = "BlenderVersionError";

@@ -50,7 +50,7 @@ function skillPromptText(
   request: string | undefined
 ): string {
   const lines = [
-    `Follow the NodeTool skill "${name}" below. Act through the NodeTool MCP tools.`
+    `Follow the Wisa skill "${name}" below. Act through the Wisa MCP tools.`
   ];
   const task = request?.trim();
   if (task) lines.push("", `Request: ${task}`);

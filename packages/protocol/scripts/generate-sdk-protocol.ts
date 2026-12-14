@@ -482,15 +482,15 @@ function openApiDocument(
     },
     info: {
       description:
-        "HTTP contract for NodeTool SDK v1 discovery and lifecycle operations.",
-      title: "NodeTool SDK HTTP API",
+        "HTTP contract for Wisa SDK v1 discovery and lifecycle operations.",
+      title: "Wisa SDK HTTP API",
       version: PROTOCOL_VERSION
     },
     openapi: "3.1.0",
     paths: buildOpenApiPaths(operations),
     servers: [
       {
-        description: "Local NodeTool server",
+        description: "Local Wisa server",
         url: "http://127.0.0.1:7777"
       }
     ],
@@ -585,8 +585,8 @@ function asyncApiDocument(
     },
     info: {
       description:
-        "MessagePack WebSocket contract for NodeTool SDK v1 RPC and workflow execution. JSON text remains diagnostic compatibility behavior.",
-      title: "NodeTool SDK WebSocket API",
+        "MessagePack WebSocket contract for Wisa SDK v1 RPC and workflow execution. JSON text remains diagnostic compatibility behavior.",
+      title: "Wisa SDK WebSocket API",
       version: PROTOCOL_VERSION
     },
     operations,
@@ -721,8 +721,8 @@ export function generateSdkProtocolArtifacts(): Record<string, string> {
     $id: "https://nodetool.ai/schemas/sdk/v1/discovery.schema.json",
     $schema: "https://json-schema.org/draft/2020-12/schema",
     description:
-      "Public NodeTool SDK v1 discovery and correlated read-only RPC components.",
-    title: "NodeTool SDK v1 discovery profile"
+      "Public Wisa SDK v1 discovery and correlated read-only RPC components.",
+    title: "Wisa SDK v1 discovery profile"
   });
 
   const lifecycleSchema = serialize({
@@ -730,8 +730,8 @@ export function generateSdkProtocolArtifacts(): Record<string, string> {
     $id: "https://nodetool.ai/schemas/sdk/v1/lifecycle.schema.json",
     $schema: "https://json-schema.org/draft/2020-12/schema",
     description:
-      "Draft public NodeTool SDK v1 capabilities, preflight, jobs, events, results, and asset-reference components.",
-    title: "NodeTool SDK v1 lifecycle profiles"
+      "Draft public Wisa SDK v1 capabilities, preflight, jobs, events, results, and asset-reference components.",
+    title: "Wisa SDK v1 lifecycle profiles"
   });
 
   const executionSchema = serialize({
@@ -739,8 +739,8 @@ export function generateSdkProtocolArtifacts(): Record<string, string> {
     $id: "https://nodetool.ai/schemas/sdk/v1/execution.schema.json",
     $schema: "https://json-schema.org/draft/2020-12/schema",
     description:
-      "Public NodeTool SDK v1 MessagePack workflow-execution components.",
-    title: "NodeTool SDK v1 execution profile"
+      "Public Wisa SDK v1 MessagePack workflow-execution components.",
+    title: "Wisa SDK v1 execution profile"
   });
 
   const openApi = serialize(openApiDocument(sdkV1HttpOperations));

@@ -1,6 +1,6 @@
 ---
 name: product-commercial
-description: "Direct the look of a polished product film or brand commercial in NodeTool. For the ad's beat structure pair with commercial-beat-sheet, for a finished spot from a product page use launch-commercial, and for phone-shot creator ads use ugc-video."
+description: "Direct the look of a polished product film or brand commercial in Wisa. For the ad's beat structure pair with commercial-beat-sheet, for a finished spot from a product page use launch-commercial, and for phone-shot creator ads use ugc-video."
 ---
 
 **Load `/storyboard-core` first.** It carries the loop, the tool contract,

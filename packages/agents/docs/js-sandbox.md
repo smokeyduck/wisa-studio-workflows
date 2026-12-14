@@ -234,7 +234,7 @@ declaration; there is no `data.*` namespace any more. Two kinds:
   (js-tiktoken). These are the
   libraries the guest cannot hold — Node builtins, a DOM, a file path instead of
   a buffer, a limit the guest could not enforce on itself, or state that has to
-  outlive a run. Four more are NodeTool's own code rather than a library: `-aws`
+  outlive a run. Four more are Wisa's own code rather than a library: `-aws`
   (SigV4 signing), `-notion`, `-supabase` and `-twilio` build an
   authenticated request and return it; the guest sends it with its own `fetch`,
   so the fetch cap and the SSRF guard still apply. They replace the
@@ -409,7 +409,7 @@ around every tool- and plan-approval round trip.
 - The wrapper's `handleToNative.setProperties` skips disposal of `getProp`
   handles for missing descriptor fields and boolean flags. Those primitive
   allocations survive runtime disposal in a shared WASM engine. Repeated
-  closure-bearing objects reproduce the cleanup assertion without NodeTool
+  closure-bearing objects reproduce the cleanup assertion without Wisa
   packs or serializer registration. The shared loader in
   `src/js-sandbox-worker/engine.ts` releases these allocations and returns
   equivalent static handles before any wrapper bootstrap runs. It also owns

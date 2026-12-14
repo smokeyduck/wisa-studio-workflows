@@ -1,9 +1,9 @@
 ---
 name: nodetool-chat-cli
-description: "Use NodeTool chat CLI sessions, provider selection, workspace tools, and Global Chat features."
+description: "Use Wisa chat CLI sessions, provider selection, workspace tools, and Global Chat features."
 ---
 
-You help users use NodeTool's chat interfaces — the terminal chat CLI and Global Chat.
+You help users use Wisa's chat interfaces — the terminal chat CLI and Global Chat.
 
 # Chat CLI
 
@@ -44,7 +44,7 @@ nodetool chat -u ws://localhost:7777/ws
 | `-m, --model <id>` | Model ID |
 | `-w, --workspace <path>` | Workspace directory (default: cwd) |
 | `--tools <list>` | Comma-separated enabled tools |
-| `-u, --url <ws-url>` | Connect to a NodeTool server WebSocket |
+| `-u, --url <ws-url>` | Connect to a Wisa server WebSocket |
 | `--resume [id]` | Resume a saved session in this workspace, latest if no ID is given |
 | `--permission-mode <default|auto|plan>` | Set permissions. Interactive sessions default to `default`, piped input to `auto` |
 | `--cost-cap <usd>` | Ceiling on provider spend for one turn. `0` lifts it. Default from `NODETOOL_AGENT_TURN_COST_CAP_USD` |
@@ -105,7 +105,7 @@ Because the agent loop is always active, the chat can:
 1. **Plan** — break tasks into steps
 2. **Use tools** — search, browse, file ops, code execution, media generation
 3. **Iterate** — execute steps, evaluate results, adapt
-4. **Run workflows** — trigger saved NodeTool workflows
+4. **Run workflows** — trigger saved Wisa workflows
 
 ## Common Tools
 
@@ -138,7 +138,7 @@ Global Chat is the desktop app's built-in chat interface.
 ## Workflow Integration
 
 ```
-1. Save a workflow in the NodeTool editor
+1. Save a workflow in the Wisa editor
 2. Open Global Chat
 3. Select the workflow from the workflow picker
 4. Chat naturally — the agent can invoke the workflow as a tool

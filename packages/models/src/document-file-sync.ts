@@ -109,7 +109,7 @@ export interface DocumentFileSync<Row extends DocumentFileRow> {
   /**
    * The row is about to move to another project. `row` is the stored row, in
    * the project it leaves. Its file there is deleted once the row has moved,
-   * so a file that holds an edit NodeTool has not seen and that is not valid
+   * so a file that holds an edit Wisa has not seen and that is not valid
    * would be lost with no version to keep it. Returns what to tell the user
    * when the move must be refused for that reason, and null otherwise. A
    * valid edit does not refuse the move: `saved` keeps it as a version.

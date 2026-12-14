@@ -13,7 +13,7 @@
  * https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen
  */
 
-/** A `thinkingLevel` value NodeTool can send. `minimal` is never sent. */
+/** A `thinkingLevel` value Wisa can send. `minimal` is never sent. */
 export type GeminiThinkingLevel = "low" | "medium" | "high" | "xhigh";
 
 export type GeminiThinking =

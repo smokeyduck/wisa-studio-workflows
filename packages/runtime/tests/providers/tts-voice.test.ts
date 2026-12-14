@@ -34,7 +34,7 @@ describe("tts-voice", () => {
     expect(vendorVoice("elevenlabs/v3", "  ")).toBeUndefined();
   });
 
-  it("offers NodeTool voices only where the ElevenLabs endpoint takes any id", () => {
+  it("offers Wisa voices only where the ElevenLabs endpoint takes any id", () => {
     expect(resellerVoiceList("elevenlabs/v3", undefined)?.[0]).toBe("Alicia");
     expect(resellerVoiceList("elevenlabs/v3", ["Rachel"])).toEqual(["Rachel"]);
     expect(resellerVoiceList("elevenlabs/v3", ["abc"], true)).toContain("Elara");

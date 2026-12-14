@@ -1,10 +1,10 @@
 ---
 name: storyboard-core
-description: "Use NodeTool storyboard, entity-casting, rendering, and timeline-assembly tools for video production or debugging their contracts."
+description: "Use Wisa storyboard, entity-casting, rendering, and timeline-assembly tools for video production or debugging their contracts."
 featured: true
 ---
 
-The shared half of every NodeTool video job. The use-case skills carry the style,
+The shared half of every Wisa video job. The use-case skills carry the style,
 the shot pattern and the briefs; this carries the machinery they all assume.
 
 Direct video on the **storyboard** surface, then finish in the **timeline**. Use a node graph when the user requests one or needs a reusable template, as
@@ -562,7 +562,7 @@ overwritten. `fontWeight` is a number, and the CSS keywords (`bold`, `semibold`,
 **Set a bundled family or none at all.** `sans-serif`, `serif`, `system-ui` and the
 other CSS generics are refused where the clip is authored: they name no typeface, so
 the editor preview, the render and `preview_timeline_frame` each pick a different one.
-NodeTool ships Inter (the default), Space Grotesk, Bebas Neue, Playfair Display, Lora
+Wisa ships Inter (the default), Space Grotesk, Bebas Neue, Playfair Display, Lora
 and JetBrains Mono. A named system font is still allowed and `validate_timeline`
 reports it as `font_not_portable`.
 
@@ -634,7 +634,7 @@ limit?}` is the only way to name a model. **`capability` is required** and is on
 `automatic_speech_recognition`, `generate_embedding`, `generate_message`. `query` is the search box (`"flux schnell"`); `task` is a hint
 matched against a model's supported tasks, not a search.
 
-NodeTool ships curated ids under the `nodetool` provider, which are the sane defaults
+Wisa ships curated ids under the `nodetool` provider, which are the sane defaults
 when the user has no preference:
 
 | Id | Use |

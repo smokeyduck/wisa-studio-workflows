@@ -153,7 +153,7 @@ export class FolderLockTimeoutError extends Error {
 
   constructor(path: string, waitedMs: number) {
     super(
-      `The project folder is busy in another NodeTool process (lock ${path} held for over ${Math.round(waitedMs / 1000)} s)`
+      `The project folder is busy in another Wisa process (lock ${path} held for over ${Math.round(waitedMs / 1000)} s)`
     );
     this.name = "FolderLockTimeoutError";
     this.path = path;

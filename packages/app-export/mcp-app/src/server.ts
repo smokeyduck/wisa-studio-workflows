@@ -3,7 +3,7 @@
  *
  * The build swaps this module in for that one, so the widgets and the runtime
  * hook render exactly as they do in an exported app. Where the exported app
- * fetches its own Node server, this page calls NodeTool MCP tools through the
+ * fetches its own Node server, this page calls Wisa MCP tools through the
  * host:
  *
  *   run       `run_app_operation`, then `poll_app_run` until the run ends
@@ -118,7 +118,7 @@ function readAsDataUrl(file: File): Promise<string> {
   });
 }
 
-/** Store a picked file in the user's NodeTool assets and return its ref. */
+/** Store a picked file in the user's Wisa assets and return its ref. */
 export async function uploadFile(kind: MediaKind, file: File): Promise<MediaValue> {
   const dataUrl = await readAsDataUrl(file);
   const comma = dataUrl.indexOf(",");

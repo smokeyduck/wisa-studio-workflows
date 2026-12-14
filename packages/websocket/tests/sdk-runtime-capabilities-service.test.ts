@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createNodeToolSdkV1CapabilitiesProvider } from "../src/sdk/sdk-runtime-capabilities-service.js";
 
-describe("NodeTool SDK v1 runtime capabilities", () => {
+describe("Wisa SDK v1 runtime capabilities", () => {
   it("reads changing authoritative runtime state for every snapshot", () => {
     const registry = { revision: 4 };
     let pythonBridge = "starting" as const | "ready";

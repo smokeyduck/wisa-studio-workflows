@@ -124,7 +124,7 @@ export interface Workspace {
   move(from: string, to: string): Promise<void>;
 
   /**
-   * Whether the directory at `path` is a NodeTool folder of its own inside
+   * Whether the directory at `path` is a Wisa folder of its own inside
    * this one: the folder of another project, or of a game. It is one when it
    * holds a {@link RESERVED_WORKSPACE_DIR} directory, or when the host that
    * built this workspace named it. False for the root, which is this folder
@@ -190,10 +190,10 @@ export class WorkspacePathError extends Error {
 }
 
 /**
- * The directory NodeTool owns inside every workspace (PRD D11). It holds the
+ * The directory Wisa owns inside every workspace (PRD D11). It holds the
  * project manifest and, later, caches. No workspace method reaches it: run
  * code (agent tools, Code nodes, save nodes) gets a {@link Workspace}, and
- * NodeTool writes here through a separate workspace rooted at this directory.
+ * Wisa writes here through a separate workspace rooted at this directory.
  *
  * The name is reserved at every depth. A workspace can hold the folder of
  * another project, such as `projects/<id>` in a managed folder, and that
@@ -231,7 +231,7 @@ export function isReservedWorkspaceKey(key: string): boolean {
 export type WorkspaceReservedReason = "reserved" | "nested" | "holds";
 
 /**
- * Thrown when a path names the directory NodeTool reserves for itself, or
+ * Thrown when a path names the directory Wisa reserves for itself, or
  * the folder of another project inside the workspace.
  */
 export class WorkspaceReservedPathError extends Error {
@@ -245,9 +245,9 @@ export class WorkspaceReservedPathError extends Error {
             `use them.`
         : reason === "holds"
           ? `Path '${path}' holds the folder of another project, or a ` +
-              `${RESERVED_WORKSPACE_DIR}/ directory NodeTool reserves for its ` +
+              `${RESERVED_WORKSPACE_DIR}/ directory Wisa reserves for its ` +
               `own files. It cannot be moved from here.`
-          : `Path '${path}' is inside ${RESERVED_WORKSPACE_DIR}/, which NodeTool ` +
+          : `Path '${path}' is inside ${RESERVED_WORKSPACE_DIR}/, which Wisa ` +
               `reserves for its own files. Choose another folder.`
     );
     this.name = "WorkspaceReservedPathError";
@@ -275,7 +275,7 @@ export class WorkspaceFolderCheckError extends Error {
 }
 
 /**
- * The NodeTool folders inside a workspace: the directories for which
+ * The Wisa folders inside a workspace: the directories for which
  * {@link Workspace.isNestedFolder} answers true.
  *
  * A project folder can hold the folder of another project. Personal's managed
@@ -434,7 +434,7 @@ export type ProjectFolderResolution =
       workspace: Workspace;
       /**
        * The folder's {@link RESERVED_WORKSPACE_DIR}, as a workspace rooted
-       * there. NodeTool writes its own files through it, such as the asset
+       * there. Wisa writes its own files through it, such as the asset
        * manifest. It is never handed to run code.
        */
       nodetoolDir?: Workspace | null;

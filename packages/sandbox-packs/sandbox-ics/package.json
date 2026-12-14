@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-ics",
   "version": "0.8.21",
-  "description": "Build iCalendar (.ics) files inside the NodeTool sandbox",
+  "description": "Build iCalendar (.ics) files inside the Wisa sandbox",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

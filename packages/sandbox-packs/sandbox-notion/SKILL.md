@@ -1,6 +1,6 @@
 ---
 name: sandbox-notion
-description: Call the Notion API from a Code node or CodeAct action, with NodeTool's request builder and rich-text/block readers running on the host
+description: Call the Notion API from a Code node or CodeAct action, with Wisa's request builder and rich-text/block readers running on the host
 ---
 
 # Notion in the sandbox

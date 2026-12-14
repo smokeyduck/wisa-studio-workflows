@@ -40,7 +40,7 @@ describe.skipIf(!CHROME_ROOT[process.platform])("native host registration", () =
     expect(isNativeHostInstalled(home)).toBe(false);
   });
 
-  it("writes a manifest that only the NodeTool extension may use", () => {
+  it("writes a manifest that only the Wisa extension may use", () => {
     mkdirSync(chromeDir(), { recursive: true });
     const result = installNativeHost({ home, hostScript, nodePath: "/usr/bin/node" });
 

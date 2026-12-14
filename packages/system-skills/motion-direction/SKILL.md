@@ -95,7 +95,7 @@ ordinary edits and intentionally minimal pieces.
 ## Typography
 
 Choose the family and weights in the motion-language spec before building text
-clips. NodeTool ships `Inter`, `Space Grotesk`, `Bebas Neue`, `Playfair Display`,
+clips. Wisa ships `Inter`, `Space Grotesk`, `Bebas Neue`, `Playfair Display`,
 `Lora`, and `JetBrains Mono`. Use one family across a piece and make the hero
 visibly heavier than support, such as Inter 800 against 400. `Bebas Neue` ships
 only at 400, so use size and spacing for contrast if you choose it.

@@ -11,7 +11,7 @@
  *   2. **Where they may point** — URL screening of the actor's own input.
  *   3. **How much they may spend** — the per-session budget.
  *
- * None of this replaces NodeTool's permission gate. Every capability in the
+ * None of this replaces Wisa's permission gate. Every capability in the
  * module carries a category and goes through `run.invoke` like all the others;
  * this is the Apify-specific layer *underneath* that gate, answering questions
  * the generic gate has no way to ask — the gate knows "this call is external",
@@ -181,7 +181,7 @@ export function decideActor(
 /**
  * Whether a URL an actor is being pointed at resolves somewhere public.
  *
- * `isSafePublicHttpsUrl` carries NodeTool's IP-range logic — loopback, RFC1918,
+ * `isSafePublicHttpsUrl` carries Wisa's IP-range logic — loopback, RFC1918,
  * link-local, CGNAT, cloud metadata, and the IPv6 forms that smuggle an IPv4
  * address — and reusing it beats a second copy that drifts. It also insists on
  * https, which is right for a download and wrong here: actors legitimately
@@ -189,7 +189,7 @@ export function decideActor(
  * check and the real scheme is checked separately.
  *
  * Apify runs on Apify's machines, so a private address in an actor input
- * cannot reach NodeTool's own network — unless NodeTool is reachable from the
+ * cannot reach Wisa's own network — unless Wisa is reachable from the
  * internet, which is exactly the self-hosted case, and a `.internal` hostname
  * that only resolves inside a customer VPC is another. The check is cheap and
  * the failure mode is expensive, so it runs regardless of who is hosting.

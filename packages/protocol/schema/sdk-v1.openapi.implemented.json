@@ -10,8 +10,8 @@
     }
   },
   "info": {
-    "description": "HTTP contract for NodeTool SDK v1 discovery and lifecycle operations.",
-    "title": "NodeTool SDK HTTP API",
+    "description": "HTTP contract for Wisa SDK v1 discovery and lifecycle operations.",
+    "title": "Wisa SDK HTTP API",
     "version": "1"
   },
   "openapi": "3.1.0",
@@ -721,7 +721,7 @@
   },
   "servers": [
     {
-      "description": "Local NodeTool server",
+      "description": "Local Wisa server",
       "url": "http://127.0.0.1:7777"
     }
   ],

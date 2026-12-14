@@ -1,9 +1,9 @@
 /**
  * Registration of `nodetool-mcp-relay`, the stdio MCP program of native
- * NodeTool apps (NodeTool Timeline and NodeTool Node Editor), in the config
+ * Wisa apps (Wisa Timeline and Wisa Node Editor), in the config
  * files of local agent clients. Each app has its own entry name
  * (`nodetool-timeline`, `nodetool-node-editor`), so it sits beside the
- * NodeTool server entry that `@nodetool-ai/websocket/mcp-client-config` writes.
+ * Wisa server entry that `@nodetool-ai/websocket/mcp-client-config` writes.
  */
 import { existsSync, statSync } from "node:fs";
 import { dirname, join, parse, resolve } from "node:path";
@@ -39,16 +39,16 @@ export const NODE_EDITOR_RELAY_ARGS = [
   "--app",
   "node-editor",
   "--title",
-  "NodeTool Node Editor"
+  "Wisa Node Editor"
 ];
 
 export const NATIVE_RELAY_TARGETS = {
   timeline: {
     id: "timeline",
     serverName: TIMELINE_SERVER_NAME,
-    appTitle: "NodeTool Timeline",
-    appBundle: "NodeTool Timeline.app",
-    windowsDir: "NodeTool Timeline",
+    appTitle: "Wisa Timeline",
+    appBundle: "Wisa Timeline.app",
+    windowsDir: "Wisa Timeline",
     relayArgs: TIMELINE_RELAY_ARGS,
     nativeDir: "timeline",
     buildDirs: ["build"]
@@ -56,9 +56,9 @@ export const NATIVE_RELAY_TARGETS = {
   "node-editor": {
     id: "node-editor",
     serverName: NODE_EDITOR_SERVER_NAME,
-    appTitle: "NodeTool Node Editor",
-    appBundle: "NodeTool Node Editor.app",
-    windowsDir: "NodeTool Node Editor",
+    appTitle: "Wisa Node Editor",
+    appBundle: "Wisa Node Editor.app",
+    windowsDir: "Wisa Node Editor",
     relayArgs: NODE_EDITOR_RELAY_ARGS,
     nativeDir: "node-editor",
     buildDirs: ["build-release", "build"]

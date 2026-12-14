@@ -52,7 +52,7 @@
     "dist",
     "README.md"
   ],
-  "description": "Secret storage and encryption for NodeTool — master-key management, crypto helpers, and startup security checks",
+  "description": "Secret storage and encryption for Wisa — master-key management, crypto helpers, and startup security checks",
   "keywords": [
     "nodetool",
     "ai",

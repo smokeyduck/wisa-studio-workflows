@@ -4,7 +4,7 @@
  * Exposes the sidecar's resolved providers (daemon secrets, environment,
  * browser-extension providers such as ChatGPT, and local providers) over the
  * authenticated loopback `/ws` connection so native workflows can execute LLM,
- * media, audio, and Agent nodes without a full NodeTool server.
+ * media, audio, and Agent nodes without a full Wisa server.
  *
  * Supports zero-copy local file (`{ __file__: string }`) and daemon asset
  * (`{ __asset__: string }`) pass-through on request arguments, and spills large

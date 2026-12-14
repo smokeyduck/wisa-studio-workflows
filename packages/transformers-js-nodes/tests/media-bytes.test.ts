@@ -3,7 +3,7 @@ import type { ProcessingContext } from "@nodetool-ai/runtime";
 import { loadMediaBytes } from "../src/transformers-base.js";
 
 /**
- * A context that resolves NodeTool's own reference schemes, as the real
+ * A context that resolves Wisa's own reference schemes, as the real
  * ProcessingContext does. `storage.retrieve` answers null for them — which is
  * exactly why these refs used to come back empty.
  */

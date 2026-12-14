@@ -1,6 +1,6 @@
 ---
 name: sandbox-twilio
-description: Send SMS and WhatsApp messages and look up numbers from a Code node or CodeAct action, with NodeTool's Twilio request builder running on the host
+description: Send SMS and WhatsApp messages and look up numbers from a Code node or CodeAct action, with Wisa's Twilio request builder running on the host
 ---
 
 # Twilio in the sandbox

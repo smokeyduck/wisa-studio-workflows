@@ -21,7 +21,7 @@ const LINKED: IdentityResolution = {
 const NOT_LINKED: IdentityResolution = {
   unlinked: true,
   reason: "not-linked",
-  message: "This account is not linked to a NodeTool user"
+  message: "This account is not linked to a Wisa user"
 };
 
 const LOCAL_MODE: IdentityResolution = {
@@ -122,7 +122,7 @@ describe("/start", () => {
     const outcome = await handleCommand(d, { command: "start", args: "", ...INPUT });
 
     expect(outcome.replies[0]).toContain(MESSAGES.welcome);
-    expect(outcome.replies[0]).toContain("Linked to NodeTool user user-7");
+    expect(outcome.replies[0]).toContain("Linked to Wisa user user-7");
   });
 
   it("completes a deep-link code the server accepts", async () => {
@@ -165,7 +165,7 @@ describe("/link and /unlink", () => {
     const outcome = await handleCommand(d, { command: "link", args: "", ...INPUT });
 
     expect(d.identity.linkStart).not.toHaveBeenCalled();
-    expect(outcome.replies[0]).toContain("Already linked to NodeTool user user-7");
+    expect(outcome.replies[0]).toContain("Already linked to Wisa user user-7");
   });
 
   it("explains that a single-user server needs no link", async () => {
@@ -248,7 +248,7 @@ describe("/status", () => {
     const text = outcome.replies[0];
 
     expect(text).toContain("Server: ok at http://server:7777");
-    expect(text).toContain("Account: Linked to NodeTool user user-7");
+    expect(text).toContain("Account: Linked to Wisa user user-7");
     expect(text).toContain("Thread: telegram-55-abcd1234-1");
     expect(text).toContain("Turn: running");
     expect(text).toContain("Queued: 2");

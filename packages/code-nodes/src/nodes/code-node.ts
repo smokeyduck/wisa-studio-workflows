@@ -710,7 +710,7 @@ export class CodeNode extends BaseNode {
    * drift only warn: resolution uses what is installed, and saying so on the
    * node's log is the whole remedy.
    *
-   * NodeTool's own guest modules (`@nodetool-ai/sandbox-nodetool/*`) are not
+   * Wisa's own guest modules (`@nodetool-ai/sandbox-nodetool/*`) are not
    * packs; {@link CodeNode.resolveCapabilities} mounts those.
    */
   private resolveModules(
@@ -857,7 +857,7 @@ export class CodeNode extends BaseNode {
   }
 
   /**
-   * NodeTool's own guest modules (`@nodetool-ai/sandbox-nodetool/*`) for the
+   * Wisa's own guest modules (`@nodetool-ai/sandbox-nodetool/*`) for the
    * namespaces this body imports, or nothing when it imports none.
    *
    * They are not packs, so they never reach the catalog: the host decides what

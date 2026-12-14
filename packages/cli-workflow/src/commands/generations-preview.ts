@@ -224,7 +224,7 @@ function galleryPage(title: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NodeTool generations</title>
+<title>Wisa generations</title>
 <style>
 :root { color-scheme: dark; --bg: #111317; --panel: #1a1d23; --line: #2a2f38; --text: #e6e8eb; --muted: #9aa1ab; --error: #ff6b6b; --ok: #6bd49a; --warn: #f3b24e; }
 * { box-sizing: border-box; }

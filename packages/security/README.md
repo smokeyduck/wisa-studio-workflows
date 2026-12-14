@@ -1,8 +1,8 @@
 # @nodetool-ai/security
 
-Secret storage and encryption for [NodeTool](https://nodetool.ai) — master-key management and crypto helpers.
+Secret storage and encryption for [Wisa](https://nodetool.ai) — master-key management and crypto helpers.
 
-This package owns encryption at rest for the NodeTool backend. It derives and stores a master key (OS keychain via keytar or environment variable) and encrypts and decrypts secrets, including Fernet-compatible payloads.
+This package owns encryption at rest for the Wisa backend. It derives and stores a master key (OS keychain via keytar or environment variable) and encrypts and decrypts secrets, including Fernet-compatible payloads.
 
 ## Install
 
@@ -38,5 +38,5 @@ const plain = decrypt(sealed);
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

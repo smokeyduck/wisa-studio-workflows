@@ -100,7 +100,7 @@ let the edit cover a continuity gap.
 ### Oners
 A single unbroken shot can replace coverage: the camera moves to reframe as
 the blocking changes. It costs no cuts but demands a precise plan. In
-NodeTool, a one-take render or a 3D blockout (`blockout-3d`) is the way to hold
+Wisa, a one-take render or a 3D blockout (`blockout-3d`) is the way to hold
 the geography.
 
 ### A minimum plan for a two-person dialogue

@@ -112,7 +112,7 @@ describe("OpenAICompatClient.chatCompletions", () => {
     const client = new OpenAICompatClient({
       baseURL: "https://api.example.com/v1/",
       apiKey: "secret",
-      defaultHeaders: { "X-Title": "NodeTool" },
+      defaultHeaders: { "X-Title": "Wisa" },
       fetchFn: fetchMock as unknown as typeof fetch
     });
 
@@ -127,7 +127,7 @@ describe("OpenAICompatClient.chatCompletions", () => {
         headers: expect.objectContaining({
           Authorization: "Bearer secret",
           "Content-Type": "application/json",
-          "X-Title": "NodeTool"
+          "X-Title": "Wisa"
         })
       })
     );

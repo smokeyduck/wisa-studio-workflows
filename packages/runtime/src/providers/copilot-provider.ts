@@ -5,7 +5,7 @@
  * There is no API key. `copilot` authenticates with credentials cached by an
  * earlier `copilot login`. Every turn runs on `copilot --acp`, the CLI's Agent
  * Client Protocol server, with the built-in GitHub MCP servers disabled. The CLI
- * runs its own agent loop. A turn that offers NodeTool tools serves them to the
+ * runs its own agent loop. A turn that offers Wisa tools serves them to the
  * CLI as an HTTP MCP server on a loopback port (see acp-session.ts), because
  * the CLI rejects stdio MCP servers from ACP clients. Anything else the CLI
  * asks permission for, such as its shell and file tools, is denied, and the CLI
@@ -57,7 +57,7 @@ export interface CopilotProviderOptions {
 
 export class CopilotProvider extends AcpCliProvider {
   static requiredSecrets(): string[] {
-    // Auth lives in the CLI's own credential cache, not in a NodeTool secret.
+    // Auth lives in the CLI's own credential cache, not in a Wisa secret.
     return [];
   }
 
@@ -67,7 +67,7 @@ export class CopilotProvider extends AcpCliProvider {
   /**
    * `--deny-tool` wins over every allow rule and over the CLI's own silent
    * approval of "safe" commands, which never reach the ACP permission request.
-   * Only NodeTool's MCP tools stay usable.
+   * Only Wisa's MCP tools stay usable.
    */
   protected readonly acpArgs = [
     "--acp",

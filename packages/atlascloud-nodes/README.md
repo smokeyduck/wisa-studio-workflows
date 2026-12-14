@@ -1,8 +1,8 @@
 # @nodetool-ai/atlascloud-nodes
 
-AtlasCloud.ai nodes for [NodeTool](https://nodetool.ai).
+AtlasCloud.ai nodes for [Wisa](https://nodetool.ai).
 
-Run [AtlasCloud](https://www.atlascloud.ai) image and video models inside NodeTool
+Run [AtlasCloud](https://www.atlascloud.ai) image and video models inside Wisa
 workflows — GPT Image, Nano Banana, Seedream, FLUX, Qwen Image, Ideogram, Reve,
 HiDream, Krea, Youchuan and Wan for images; Seedance, Veo, Kling, Wan, MiniMax,
 Vidu, PixVerse, LTX, HappyHorse and Grok Imagine for video; plus upscalers,
@@ -201,10 +201,10 @@ npm install @nodetool-ai/atlascloud-nodes
 
 ## Configuration
 
-Set `ATLASCLOUD_API_KEY` in NodeTool's secret store (Settings → API Keys) or as an environment variable. The runtime's AtlasCloud provider holds the key and sends every request. The nodes never read it.
+Set `ATLASCLOUD_API_KEY` in Wisa's secret store (Settings → API Keys) or as an environment variable. The runtime's AtlasCloud provider holds the key and sends every request. The nodes never read it.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [AtlasCloud docs](https://www.atlascloud.ai/docs/get-started)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

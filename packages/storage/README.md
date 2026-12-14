@@ -1,6 +1,6 @@
 # @nodetool-ai/storage
 
-Storage abstraction layer for NodeTool providing a uniform interface over
+Storage abstraction layer for Wisa providing a uniform interface over
 multiple storage backends: local file system, in-memory (for tests), Amazon S3
 (and S3-compatible services), and Supabase Storage.
 
@@ -43,7 +43,7 @@ interface StorageAdapter {
 S3 access goes through the in-house SigV4 client in `src/s3/` (`S3Client`,
 also exported from the package root) instead of `@aws-sdk/client-s3`. It signs
 requests with AWS Signature Version 4 over `fetch`, covers exactly the
-operations NodeTool uses (Put/Get/Head/Delete/Copy object, ListObjectsV2,
+operations Wisa uses (Put/Get/Head/Delete/Copy object, ListObjectsV2,
 ListBuckets, presigned GET), and supports endpoint overrides with path-style
 addressing for MinIO/R2-style services (and for dotted AWS bucket names,
 which break the wildcard TLS certificate on virtual-hosted URLs).

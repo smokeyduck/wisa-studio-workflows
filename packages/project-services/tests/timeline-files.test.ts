@@ -2,7 +2,7 @@
  * Timelines as files in the project folder (PRD T5, D8, US8):
  * `Timelines/<name>.timeline.json`.
  *
- * Saving in NodeTool writes the file. Editing the file updates the timeline
+ * Saving in Wisa writes the file. Editing the file updates the timeline
  * and raises its `revision`. The cases cover the write paths of the model,
  * one test per row of the reconcile table, the validation
  * `set_timeline_document` runs, version restore, the agent's file tools, and
@@ -338,7 +338,7 @@ afterEach(async () => {
 describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind) => {
   beforeEach(() => useFolders(kind));
 
-  describe("saving in NodeTool", () => {
+  describe("saving in Wisa", () => {
     it("writes Timelines/<name>.timeline.json in the fixed format", async () => {
       const assetId = "0123456789abcdef0123456789abcdef";
       const document = documentOf(clip("c1", "hello"), still("c2", assetId, 1000));
@@ -620,7 +620,7 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
       expect(await fileNames(kind, PROJECT)).toEqual(["Fox.timeline.json"]);
     });
 
-    it("keeps a file edit NodeTool has not seen when the timeline changes project", async () => {
+    it("keeps a file edit Wisa has not seen when the timeline changes project", async () => {
       const timeline = await makeTimeline("Fox");
       // The file is edited, and nothing reconciles it before the move.
       await editFile(kind, pathOf("Fox"), (file) => {
@@ -988,7 +988,7 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
       // Nothing is restored behind the user's back.
       expect(await fileNames(kind)).toEqual([]);
 
-      // Saving the timeline in NodeTool writes the file again.
+      // Saving the timeline in Wisa writes the file again.
       const saved = await TimelineSequence.updateFieldsIfUnchanged(
         timeline.id,
         stored.updated_at,
@@ -1429,7 +1429,7 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
     });
   });
 
-  describe("a file edit NodeTool has not seen", () => {
+  describe("a file edit Wisa has not seen", () => {
     const named = (name: string): string =>
       JSON.stringify(documentOf(clip("c1", name)));
 
@@ -1444,16 +1444,16 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
 
       const written = (await agentRun(kind).invoke("set_timeline_document", {
         timeline_id: timeline.id,
-        document: documentOf(clip("c1", "saved in NodeTool"))
+        document: documentOf(clip("c1", "saved in Wisa"))
       })) as Record<string, unknown>;
       expect(written).toMatchObject({ ok: true, written: true });
 
       // The save is stored and written, and the edit it replaced is a version
       // beside the one the tool keeps of the row.
       const stored = await reload(timeline.id);
-      expect(documentIn(stored).clips[0]?.name).toBe("saved in NodeTool");
+      expect(documentIn(stored).clips[0]?.name).toBe("saved in Wisa");
       expect((await jsonOf(kind, pathOf("Fox"))).document.clips[0]?.name).toBe(
-        "saved in NodeTool"
+        "saved in Wisa"
       );
       expect(stored.file_hash).toBe(sha256(await textOf(kind, pathOf("Fox"))));
       expect(await versionNames(timeline.id)).toEqual([
@@ -1530,7 +1530,7 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
       const saved = await TimelineSequence.updateFieldsIfUnchanged(
         timeline.id,
         refused.updated_at,
-        { document: named("saved in NodeTool") }
+        { document: named("saved in Wisa") }
       );
       const renamed = await TimelineSequence.updateFieldsIfUnchanged(
         timeline.id,
@@ -1540,7 +1540,7 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
 
       // The row is saved. The file is the user's, untouched and not renamed.
       expect(renamed).toMatchObject({ name: "Arctic fox", file_path: pathOf("Fox") });
-      expect(renamed && documentIn(renamed).clips[0]?.name).toBe("saved in NodeTool");
+      expect(renamed && documentIn(renamed).clips[0]?.name).toBe("saved in Wisa");
       expect(await fileNames(kind)).toEqual(["Fox.timeline.json"]);
       expect(await textOf(kind, pathOf("Fox"))).toBe(inProgress);
       const stored = await reload(timeline.id);
@@ -1560,7 +1560,7 @@ describe.each(["local", "storage"] as const)("timeline files (%s folder)", (kind
       expect(documentIn(imported).clips.map((c) => c.name)).toEqual(["hello", "draft"]);
       expect(imported.file_error).toBeNull();
       expect(await versionNames(timeline.id)).toEqual([
-        [TIMELINE_FILE_EDIT_VERSION_NAME, "saved in NodeTool"]
+        [TIMELINE_FILE_EDIT_VERSION_NAME, "saved in Wisa"]
       ]);
     });
 

@@ -1,6 +1,6 @@
 ---
 name: native-game
-description: "Build or revise a playable web game or native C++/Luau/Jolt game in NodeTool: create and edit the document, generate and install art and audio, playtest and autoplay a route, capture frames, publish, and prepare a standalone web build. Also the entry point for making a game look or feel better. For a glTF model use nodetool-3d-scene. For nodetool.games calls inside a code action use api-games."
+description: "Build or revise a playable web game or native C++/Luau/Jolt game in Wisa: create and edit the document, generate and install art and audio, playtest and autoplay a route, capture frames, publish, and prepare a standalone web build. Also the entry point for making a game look or feel better. For a glTF model use nodetool-3d-scene. For nodetool.games calls inside a code action use api-games."
 featured: true
 ---
 
@@ -8,7 +8,7 @@ featured: true
 
 ## Choose the engine
 
-NodeTool has two game engines with separate tools and documents.
+Wisa has two game engines with separate tools and documents.
 
 - **Web engine, the default.** Use it for every new game unless the user asks
   for a native C++ build. Its tools are `create_native_game`,
@@ -174,7 +174,7 @@ script data, not full-world snapshots. Browser storage uses IndexedDB and report
 unavailable persistence explicitly. Native 2D and 3D browser exports run the native WebAssembly
 simulation. Serve the complete exported directory over HTTPS or localhost HTTP. Playing
 needs WebAssembly, module workers, and WebGL2. Audio starts after a gesture.
-No NodeTool server, provider key, SDK, or external CDN is required for play.
+No Wisa server, provider key, SDK, or external CDN is required for play.
 
 
 ## Web engine

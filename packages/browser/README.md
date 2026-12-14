@@ -3,7 +3,7 @@
 Driving one real Chrome page over the Chrome DevTools Protocol.
 
 The page is either a **headless Chrome** this process launched or, through the
-NodeTool **Chrome extension**'s native-messaging relay, the tab the user is
+Wisa **Chrome extension**'s native-messaging relay, the tab the user is
 already signed in to — cookies, sessions and 2FA in place, which is what makes
 sites that block headless browsers reachable at all. The action loop is the
 same either way: only `browserStatus` (which transport is live) and
@@ -18,7 +18,7 @@ const { elements, screenshot_png_b64 } = await browserView({});
 
 ## What it does not do
 
-It knows nothing about NodeTool's agents, nodes, assets, or workflows. Inputs
+It knows nothing about Wisa's agents, nodes, assets, or workflows. Inputs
 are plain values and outputs are plain data — a screenshot comes back as
 base64, never as a persisted asset — so the layer holding a `ProcessingContext`
 decides what to do with the bytes. That is what lets the `browser_*` agent

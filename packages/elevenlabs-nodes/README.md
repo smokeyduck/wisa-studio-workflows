@@ -1,8 +1,8 @@
 # @nodetool-ai/elevenlabs-nodes
 
-ElevenLabs AI nodes for [NodeTool](https://nodetool.ai).
+ElevenLabs AI nodes for [Wisa](https://nodetool.ai).
 
-Run the [ElevenLabs](https://elevenlabs.io) API inside NodeTool workflows: text-to-speech and voice generation, speech-to-text transcription, and realtime streaming TTS and STT over WebSocket.
+Run the [ElevenLabs](https://elevenlabs.io) API inside Wisa workflows: text-to-speech and voice generation, speech-to-text transcription, and realtime streaming TTS and STT over WebSocket.
 
 ## Install
 
@@ -22,11 +22,11 @@ npm install @nodetool-ai/elevenlabs-nodes
 
 ## Configuration
 
-Set `ELEVENLABS_API_KEY` in NodeTool's secret store (Settings → API Keys) or as an environment variable.
+Set `ELEVENLABS_API_KEY` in Wisa's secret store (Settings → API Keys) or as an environment variable.
 
 Text to Speech and Speech to Text call ElevenLabs through the runtime ElevenLabs provider (`context.callProviderEndpoint`). The provider holds the key, and each call writes a generation record. The realtime nodes open their own WebSocket and read the key themselves.
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

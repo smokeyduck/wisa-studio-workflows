@@ -44,7 +44,7 @@ contract, local and worker runner implementations, `runBlenderJob`, and the
   in production code — context-free calls fail `bad_job` on the local tier.
 - **Worker ops travel with every job**: `WorkerBlenderRunner` sends every file
   under `blender_ops/` as a blob keyed by relative path. The worker image does
-  not vendor the ops, so it always runs the scripts shipped by this NodeTool
+  not vendor the ops, so it always runs the scripts shipped by this Wisa
   release. A resolved local Blender binary wins over a configured worker.
 - **Blender 5.x API facts (measured, not assumed)**: compositing runs
   through `scene.compositing_node_group` (legacy `node_tree` is gone,

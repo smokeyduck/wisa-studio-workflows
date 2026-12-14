@@ -2,7 +2,7 @@
  * Workflows as files in the project folder (PRD T5, D8, US8):
  * `Workflows/<name>.workflow.json`.
  *
- * Saving in NodeTool writes the file. Editing the file updates the workflow.
+ * Saving in Wisa writes the file. Editing the file updates the workflow.
  * The cases cover the write paths of the model, one test per row of the
  * reconcile table, version restore, the agent's file tools, and the
  * migration of workflows from before project folders.
@@ -287,7 +287,7 @@ afterEach(async () => {
 describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind) => {
   beforeEach(() => useFolders(kind));
 
-  describe("saving in NodeTool", () => {
+  describe("saving in Wisa", () => {
     it("writes Workflows/<name>.workflow.json in the fixed format", async () => {
       const workflow = await makeWorkflow("Fox in snow", {
         description: "A fox",
@@ -564,7 +564,7 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
       expect(await WorkflowVersion.listForWorkflow(workflow.id)).toHaveLength(0);
     });
 
-    it("keeps a file edit NodeTool has not seen when the workflow changes project", async () => {
+    it("keeps a file edit Wisa has not seen when the workflow changes project", async () => {
       const versions = async (id: string): Promise<Array<[string | null, unknown]>> =>
         (await WorkflowVersion.listForWorkflow(id)).map((version) => [
           version.name,
@@ -931,7 +931,7 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
       // Nothing is restored behind the user's back.
       expect(await fileNames(kind)).toEqual([]);
 
-      // Saving the workflow in NodeTool writes the file again.
+      // Saving the workflow in Wisa writes the file again.
       const saved = await Workflow.updateFieldsIfUnchanged(
         workflow.id,
         stored.updated_at,
@@ -1291,7 +1291,7 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
     });
   });
 
-  describe("a file edit NodeTool has not seen", () => {
+  describe("a file edit Wisa has not seen", () => {
     /** The versions of a workflow, as name and the value of its first node. */
     async function versionsOf(id: string): Promise<Array<[string | null, unknown]>> {
       const versions = await WorkflowVersion.listForWorkflow(id);
@@ -1311,17 +1311,17 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
 
       const updated = (await agentRun(kind).invoke("update_workflow", {
         workflow_id: workflow.id,
-        graph: graphOf(node("a", "saved in NodeTool"))
+        graph: graphOf(node("a", "saved in Wisa"))
       })) as Record<string, unknown>;
       expect(updated["error"]).toBeUndefined();
 
       // The save is stored and written, and the edit it replaced is a version.
       const stored = await reload(workflow.id);
       expect(stored.graph.nodes[0]).toMatchObject({
-        data: { value: "saved in NodeTool" }
+        data: { value: "saved in Wisa" }
       });
       expect((await jsonOf(kind, pathOf("Fox"))).graph.nodes[0]?.data.value).toBe(
-        "saved in NodeTool"
+        "saved in Wisa"
       );
       expect(stored.file_hash).toBe(sha256(await textOf(kind, pathOf("Fox"))));
       expect(await versionsOf(workflow.id)).toEqual([
@@ -1388,7 +1388,7 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
       const saved = await Workflow.updateFieldsIfUnchanged(
         workflow.id,
         refused.updated_at,
-        { graph: graphOf(node("a", "saved in NodeTool")) }
+        { graph: graphOf(node("a", "saved in Wisa")) }
       );
       const renamed = await Workflow.updateFieldsIfUnchanged(
         workflow.id,
@@ -1399,7 +1399,7 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
       // The row is saved. The file is the user's, untouched and not renamed.
       expect(renamed).toMatchObject({ name: "Arctic fox", file_path: pathOf("Fox") });
       expect(renamed?.graph.nodes[0]).toMatchObject({
-        data: { value: "saved in NodeTool" }
+        data: { value: "saved in Wisa" }
       });
       expect(await fileNames(kind)).toEqual(["Fox.workflow.json"]);
       expect(await textOf(kind, pathOf("Fox"))).toBe(inProgress);
@@ -1423,7 +1423,7 @@ describe.each(["local", "storage"] as const)("workflow files (%s folder)", (kind
       ]);
       expect(imported.file_error).toBeNull();
       expect(await versionsOf(workflow.id)).toEqual([
-        [WORKFLOW_FILE_EDIT_VERSION_NAME, "saved in NodeTool"]
+        [WORKFLOW_FILE_EDIT_VERSION_NAME, "saved in Wisa"]
       ]);
     });
 

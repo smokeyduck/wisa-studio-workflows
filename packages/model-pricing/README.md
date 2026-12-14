@@ -35,7 +35,7 @@ by the duration, output size, or text length the node states, and declined
 outright for a unit with no fixed value per run (credits) or a rate the node
 states nothing about (compute seconds, training steps).
 
-GenSpend covers every other provider it tracks and NodeTool can run — today
+GenSpend covers every other provider it tracks and Wisa can run — today
 that is Replicate, AtlasCloud, Together, Gemini, OpenAI, MiniMax, and
 ElevenLabs — plus any FAL or kie model their own catalogs predate. xAI is wired
 into `scripts/genspend/match.mjs`'s `PROVIDER_IDS_BY_GENSPEND_SLUG`, but the
@@ -77,7 +77,7 @@ npm run sync:genspend:check    # exit 1 if it is stale
 The `GenSpend Pricing Sync` workflow runs it nightly and opens a PR when a price
 moved. Never hand-edit the generated file.
 
-### Matching GenSpend models to NodeTool model ids
+### Matching GenSpend models to Wisa model ids
 
 GenSpend keys models by its own slug (`seedance-2`); a run is priced by the
 provider-native id on the node (`bytedance/seedance-2.0/text-to-video`). Each
@@ -86,21 +86,21 @@ entry records which of five routes bridged them, in descending order of trust:
 - **`alias`** — pinned by hand in `scripts/genspend/aliases.json`. An array of
   ids pins a match the name comparison cannot see; `null` blocks a model for
   that provider.
-- **`variant`** — a `variants[]` row whose `spec` names a model NodeTool ships.
+- **`variant`** — a `variants[]` row whose `spec` names a model Wisa ships.
   Best of the automatic routes, because the row carries that endpoint's *own*
   price: `fal-ai/flux-pro/v1.1` bills $0.04 and `…/v1.1-ultra` $0.06, and both
   get their real number instead of sharing the model's headline price.
 - **`provider-id`** — GenSpend's `providerModelId`, the id the provider's own API
   invokes and bills with, on a receipt-or-null contract. Verified against the
-  provider's NodeTool listing before use, so an id for a model NodeTool doesn't
+  provider's Wisa listing before use, so an id for a model Wisa doesn't
   ship (`resemble-ai/chatterbox`) resolves to nothing instead of a bad key.
 - **`receipt`** — the offering's `sourceUrl` is a model page carrying the native
   id: `fal.ai/models/fal-ai/flux/schnell`, `replicate.com/black-forest-labs/flux-dev`.
   Ranks below `provider-id` because it infers the id from a URL path.
 - **`catalog`** — the model's normalized name exactly equals that of a model the
-  provider itself enumerates in NodeTool (`getAvailableImageModels` and
+  provider itself enumerates in Wisa (`getAvailableImageModels` and
   friends). That listing is the model picker's own source, so the sync can only
-  ever emit ids NodeTool actually ships.
+  ever emit ids Wisa actually ships.
 
 GenSpend prices a model once per provider, but a provider ships it as several
 task endpoints and only one of those is what `providerModelId` or a receipt
@@ -134,7 +134,7 @@ Five guards keep a wrong number out of a budget decision:
   when a video goes in, so applying such a row to a t2v endpoint would
   undercharge. The headline price stands instead.
 - **Tier ambiguity resolves upward.** Where a provider selects tier by parameter,
-  Pro and Standard share one callable id, so one NodeTool node could run either.
+  Pro and Standard share one callable id, so one Wisa node could run either.
   Two equally-trusted models on one id keep the dearer price; the same model
   listed twice keeps the cheaper, which is what a run actually pays.
 

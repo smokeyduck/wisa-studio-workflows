@@ -4,7 +4,7 @@
  * `nodetool runtime add blender|chrome` share.
  *
  * Blender comes from download.blender.org, from the newest patch of the
- * series NodeTool needs. The archive is checked against the SHA-256 file
+ * series Wisa needs. The archive is checked against the SHA-256 file
  * Blender publishes beside it. Chrome is the current stable Chrome for
  * Testing build, which Google publishes for automation. Its download list
  * carries no digests, so the archive is trusted on its HTTPS origin.

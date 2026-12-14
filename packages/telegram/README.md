@@ -1,7 +1,7 @@
 # @nodetool-ai/telegram
 
-The Telegram bridge for NodeTool. It translates Telegram updates into
-`chat_message` commands on a running NodeTool server's `/ws` chat protocol, and
+The Telegram bridge for Wisa. It translates Telegram updates into
+`chat_message` commands on a running Wisa server's `/ws` chat protocol, and
 the streamed `ProcessingMessage` frames back into Telegram messages. The agent
 loop, tools, permissions, thread persistence and cost tracking stay on the
 server — this package holds no user credentials and no conversation state.

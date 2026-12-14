@@ -59,7 +59,7 @@ const VARIANTS = ["step", "chat"] as const;
 describe("CodeAct prompt / sandbox drift", () => {
   it.each(VARIANTS)("includes product knowledge without tools (%s)", (variant) => {
     const prompt = buildCodeActSystemPrompt({ tools: [], variant });
-    expect(prompt).toContain("# NodeTool product knowledge");
+    expect(prompt).toContain("# Wisa product knowledge");
     expect(prompt).toContain("A project groups related work");
     expect(prompt).toContain("characters, locations, styles, and props");
     expect(prompt).toContain("Only call tools exposed in this session");
@@ -70,7 +70,7 @@ describe("CodeAct prompt / sandbox drift", () => {
       tools: [],
       executeTool: async () => null
     });
-    expect(session.systemPromptSection).toContain("# NodeTool product knowledge");
+    expect(session.systemPromptSection).toContain("# Wisa product knowledge");
   });
 
   it("lets a host supply product knowledge without duplicating it in CodeAct", () => {
@@ -79,7 +79,7 @@ describe("CodeAct prompt / sandbox drift", () => {
       includeProductKnowledge: false,
       executeTool: async () => null
     });
-    expect(session.systemPromptSection).not.toContain("# NodeTool product knowledge");
+    expect(session.systemPromptSection).not.toContain("# Wisa product knowledge");
     expect(session.systemPromptSection).toContain("# CodeAct Execution");
   });
 

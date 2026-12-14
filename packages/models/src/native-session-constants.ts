@@ -10,7 +10,7 @@ export type OauthGrantKind = "mcp" | "native";
 /** The seeded public client the native apps sign in as. Never a table row. */
 export const NATIVE_CLIENT_ID = "nodetool-native";
 /** Display name of the seeded native client. */
-export const NATIVE_CLIENT_NAME = "NodeTool desktop apps";
+export const NATIVE_CLIENT_NAME = "Wisa desktop apps";
 /** The scope of a native device session. */
 export const NATIVE_SCOPE = "native";
 

@@ -9,7 +9,7 @@
  * stream (`init`, `step_update`, `result`). See
  * https://antigravity.google/docs/cli/headless/.
  *
- * The CLI runs its own agent with its own tools. A turn that offers NodeTool
+ * The CLI runs its own agent with its own tools. A turn that offers Wisa
  * tools runs on `agy acp` instead, where the tools are served to the CLI as an
  * MCP server (see acp-session.ts). Those turns select the `nodetool-mcp`
  * agent, written into the scratch workspace, which has no built-in tools. The
@@ -74,7 +74,7 @@ export const ACP_AGENT_NAME = "nodetool-mcp";
 /** `agy` reads workspace agents from `.agents/agents/<name>/agent.md`. */
 export const ACP_AGENT_FILE = `---
 name: ${ACP_AGENT_NAME}
-description: NodeTool ACP host agent with built-in tools disabled
+description: Wisa ACP host agent with built-in tools disabled
 mainAgent: true
 tools: []
 ---
@@ -245,7 +245,7 @@ class AntigravityCliError extends Error {
 
 export class AntigravityProvider extends AcpCliProvider {
   static requiredSecrets(): string[] {
-    // Auth lives in the CLI's own credential cache, not in a NodeTool secret.
+    // Auth lives in the CLI's own credential cache, not in a Wisa secret.
     return [];
   }
 

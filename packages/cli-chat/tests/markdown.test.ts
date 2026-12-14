@@ -38,8 +38,8 @@ describe("stripMarkdown", () => {
 
   it("strips markdown links, keeping the link text", async () => {
     const { stripMarkdown } = await import("../src/markdown.js");
-    expect(stripMarkdown("Visit [NodeTool](https://nodetool.ai)")).toBe(
-      "Visit NodeTool"
+    expect(stripMarkdown("Visit [Wisa](https://nodetool.ai)")).toBe(
+      "Visit Wisa"
     );
   });
 

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/integration-nodes",
   "version": "0.8.21",
-  "description": "NodeTool external-API integration nodes — Google Workspace, mail, secrets, messaging triggers, ComfyUI, kie",
+  "description": "Wisa external-API integration nodes — Google Workspace, mail, secrets, messaging triggers, ComfyUI, kie",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

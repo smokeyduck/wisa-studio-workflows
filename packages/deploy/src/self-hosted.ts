@@ -1,5 +1,5 @@
 /**
- * Self-hosted deployment implementation for NodeTool.
+ * Self-hosted deployment implementation for Wisa.
  *
  * This module handles deployment to self-hosted servers via SSH or locally, including:
  * - Docker run command generation
@@ -620,7 +620,7 @@ export class DockerDeployer {
       results.steps.push(`  Warning: could not inspect app container: ${exc}`);
     }
 
-    // Clean up legacy NodeTool containers that still hold the same host port
+    // Clean up legacy Wisa containers that still hold the same host port
     const publishCheck = `${runtime} ps -a --filter publish=${this.appHostPort()} --format '{{.Names}}'`;
     try {
       const [, stdout] = await ssh.execute(publishCheck, false);
@@ -630,7 +630,7 @@ export class DockerDeployer {
         if (conflictName === containerName) continue;
         if (!conflictName.startsWith("nodetool-")) continue;
         results.steps.push(
-          `  Found conflicting NodeTool container on port ${this.appHostPort()}: ${conflictName}`
+          `  Found conflicting Wisa container on port ${this.appHostPort()}: ${conflictName}`
         );
         await ssh.execute(
           `${runtime} stop -t ${STOP_TIMEOUT_SECONDS} ${safeShellQuote(conflictName)}`,
@@ -707,7 +707,7 @@ export class DockerDeployer {
         if (conflictName === containerName) continue;
         if (!conflictName.startsWith("nodetool-")) continue;
         results.steps.push(
-          `  Found conflicting NodeTool container on port ${hostPort}: ${conflictName}`
+          `  Found conflicting Wisa container on port ${hostPort}: ${conflictName}`
         );
         try {
           await ssh.execute(

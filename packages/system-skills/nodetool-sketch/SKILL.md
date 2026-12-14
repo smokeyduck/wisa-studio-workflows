@@ -1,10 +1,10 @@
 ---
 name: nodetool-sketch
-description: "Build, edit or render a NodeTool sketch (image document): layers, blend modes, placed images, generation briefs, PNG and PSD output, version history."
+description: "Build, edit or render a Wisa sketch (image document): layers, blend modes, placed images, generation briefs, PNG and PSD output, version history."
 featured: true
 ---
 
-# Work a NodeTool sketch
+# Work a Wisa sketch
 
 A sketch is an **image document**: a canvas, a stack of layers, and the bindings
 that say where a layer's picture comes from. It is the surface for composited
@@ -122,7 +122,7 @@ different thing, and they record one generated image on one layer.
 
 ## Verify from a shell
 
-These are the `nodetool` CLI. From a NodeTool checkout the same commands run
+These are the `nodetool` CLI. From a Wisa checkout the same commands run
 as `npm run dev:nodetool -- <command>`.
 
 ```bash
@@ -150,7 +150,7 @@ Pixels, painting, rendering, generation and asset I/O are not simulated.
 
 ## Reference
 
-In a NodeTool checkout, these repository sources go further:
+In a Wisa checkout, these repository sources go further:
 
 - `docs/harnesses.md` § nodetool sketch validate / debug
 - `docs/harnesses.md` § nodetool sketch versions

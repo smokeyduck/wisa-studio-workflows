@@ -1072,7 +1072,7 @@ export interface TrackChromaKeyEffect {
 /**
  * Discriminator for how a generated clip's media is produced.
  *
- *   - `"workflow"` (default when absent): runs a NodeTool workflow via
+ *   - `"workflow"` (default when absent): runs a Wisa workflow via
  *     `WorkflowRunner`. The clip carries `workflowId`, `selectedOutputNodeId`,
  *     and `paramOverrides`; dependency-hash bookkeeping detects staleness.
  *   - `"text-to-image"` / `"image-to-image"`: calls the runner's

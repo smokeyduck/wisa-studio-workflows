@@ -1,5 +1,5 @@
 /**
- * Progress management for NodeTool deployments.
+ * Progress management for Wisa deployments.
  *
  * Provides a console-based progress display for deployment operations
  * including file downloads, Docker pulls, and health checks.

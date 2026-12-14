@@ -11,7 +11,7 @@
  * to one pack, a third-party pack can never declare a capability module.
  *
  * What this table does *not* carry is the other half of the answer: which of
- * NodeTool's own API surfaces sandboxed code is deliberately kept away from,
+ * Wisa's own API surfaces sandboxed code is deliberately kept away from,
  * and why. That lives in `packages/websocket/src/trpc/sandbox-coverage.ts`,
  * next to the router it classifies, and is checked against it by
  * `tests/sandbox-api-coverage.test.ts` — so adding a capability here and

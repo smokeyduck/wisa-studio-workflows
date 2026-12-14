@@ -1,6 +1,6 @@
 # BLACKSITE
 
-A first-person shooter mission built on NodeTool's native 3D runtime. Destroy
+A first-person shooter mission built on Wisa's native 3D runtime. Destroy
 five security drones, then reach the cyan extraction gate behind the reactors.
 Cover stops rifle shots and enemy fire. The rifle holds 18 rounds and reloads
 in 72 ticks. Each drone charges for 39 ticks, glowing red, before it fires.
@@ -25,7 +25,7 @@ score), `paint_decals.py` (decal images), `build_rifle.py` (rifle model), and
 Bebas Neue and Inter are under the SIL Open Font License, copied in
 [licenses](licenses/).
 
-Install BLACKSITE from NodeTool's Examples page to copy the game, models, and
+Install BLACKSITE from Wisa's Examples page to copy the game, models, and
 audio into your project. In the editor player, hold the right mouse button to
 aim and press F to fire. The standalone player also supports mouse capture.
 

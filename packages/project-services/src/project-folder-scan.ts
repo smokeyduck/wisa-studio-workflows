@@ -47,7 +47,7 @@ export function isInSkippedDirectory(path: string): boolean {
 
 /**
  * Whether a change at `path` can never change the index: the path lies in
- * the directory NodeTool reserves or in a directory the scan does not enter.
+ * the directory Wisa reserves or in a directory the scan does not enter.
  */
 export function isIgnoredProjectPath(path: string): boolean {
   return isReservedWorkspaceKey(path) || isInSkippedDirectory(path);
@@ -172,7 +172,7 @@ export interface ChangedPaths {
  * nothing at it is in `places`, and stands for the rows at and below it. No
  * other directory is listed and no other file is looked at.
  *
- * A path is left out when it is outside the folder, in the directory NodeTool
+ * A path is left out when it is outside the folder, in the directory Wisa
  * reserves, in a directory the scan does not enter, or in the folder of
  * another project.
  */
@@ -188,7 +188,7 @@ export async function scanChangedPaths(
     try {
       path = workspace.key(raw);
     } catch {
-      // Outside the folder, or in the directory NodeTool reserves.
+      // Outside the folder, or in the directory Wisa reserves.
       continue;
     }
     if (isInSkippedDirectory(path)) continue;

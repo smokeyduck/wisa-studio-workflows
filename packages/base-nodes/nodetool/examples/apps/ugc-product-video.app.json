@@ -1156,7 +1156,7 @@
     {
       "key": "brand",
       "name": "Brand a UGC Product Video",
-      "description": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable NodeTool timeline with MORROW motion graphics, and renders the finished video.",
+      "description": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable Wisa timeline with MORROW motion graphics, and renders the finished video.",
       "sourceId": "nodetool-base/Brand a UGC Product Video",
       "graph": {
         "nodes": [

@@ -116,7 +116,7 @@ describe("discoverSandboxCatalog", () => {
     expect(host.catalog.diagnostics()).toEqual([]);
   });
 
-  it("catalogs the packs shipped with NodeTool", () => {
+  it("catalogs the packs shipped with Wisa", () => {
     const shipped = makeRoot();
     writePack(shipped, "@acme/shipped");
     process.env["NODETOOL_SHIPPED_PACKS_DIR"] = join(shipped, "node_modules");

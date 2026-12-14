@@ -1,6 +1,6 @@
 ---
 name: nodetool-video-post
-description: "Repair or re-generate footage already on a NodeTool timeline: cutouts, tracking, outpainting, upscaling, generated sound, voice replacement, lip sync. Covers the candidate review protocol these return."
+description: "Repair or re-generate footage already on a Wisa timeline: cutouts, tracking, outpainting, upscaling, generated sound, voice replacement, lip sync. Covers the candidate review protocol these return."
 featured: true
 ---
 
@@ -125,7 +125,7 @@ anything else may be editing the document.
 
 ## Verify from a shell
 
-These are the `nodetool` CLI. From a NodeTool checkout the same commands run
+These are the `nodetool` CLI. From a Wisa checkout the same commands run
 as `npm run dev:nodetool -- <command>`.
 
 ```bash
@@ -142,7 +142,7 @@ report says so under `notSimulated`.
 - The `storyboard-core` system skill, § Timeline of its tool contract —
   `load_skill` it for the board-to-timeline calls.
 
-In a NodeTool checkout, these repository sources go further:
+In a Wisa checkout, these repository sources go further:
 
 - `docs/harnesses.md` § nodetool timeline validate / debug
 - `docs/harnesses.md` § Generated mattes

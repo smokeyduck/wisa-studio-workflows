@@ -132,7 +132,7 @@ async function buildArgs(
     }
 
     const kind = assetKindOf(field.propType);
-    // SAFETY: both sources hold node property values, and NodeTool restricts
+    // SAFETY: both sources hold node property values, and Wisa restricts
     // those to its own property types — the shapes `NodeValue` names.
     const raw = (field.name in overrides
       ? overrides[field.name]

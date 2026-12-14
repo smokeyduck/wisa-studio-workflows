@@ -1,5 +1,5 @@
 /**
- * Deployment state management for NodeTool.
+ * Deployment state management for Wisa.
  *
  * This module provides utilities for managing deployment state with atomic operations,
  * locking, and timestamp tracking to ensure safe concurrent access.

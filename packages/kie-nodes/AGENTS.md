@@ -49,7 +49,7 @@ Node definitions are generated from KIE docs through `packages/kie-codegen`.
 
 ## Media Input Rules
 
-KIE APIs often document upload fields as `*_url` or `*_urls`, but NodeTool nodes
+KIE APIs often document upload fields as `*_url` or `*_urls`, but Wisa nodes
 must expose media handles, not raw URL strings.
 
 - single image URL fields use `image`

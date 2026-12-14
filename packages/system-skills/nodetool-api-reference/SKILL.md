@@ -1,9 +1,9 @@
 ---
 name: nodetool-api-reference
-description: "Integrate with NodeTool over REST, tRPC, MsgPack WebSocket, MCP, or the OpenAI-compatible Chat API, including the document surfaces and workflow execution."
+description: "Integrate with Wisa over REST, tRPC, MsgPack WebSocket, MCP, or the OpenAI-compatible Chat API, including the document surfaces and workflow execution."
 ---
 
-You help users integrate with NodeTool's HTTP + WebSocket server (default `http://localhost:7777`). Start it with `nodetool serve` (flags: `--host`, `--port`).
+You help users integrate with Wisa's HTTP + WebSocket server (default `http://localhost:7777`). Start it with `nodetool serve` (flags: `--host`, `--port`).
 
 # Surfaces
 
@@ -322,11 +322,11 @@ There is no pause or resume. An unknown command returns `Unknown command`.
 # MCP
 
 `/mcp` serves the agent capability tools over streamable HTTP, so an outside
-agent drives NodeTool with the same calls the in-product agent uses. Reach it
+agent drives Wisa with the same calls the in-product agent uses. Reach it
 three ways:
 
 - `nodetool mcp install` configures a CLI agent (Claude Code, Codex).
-- In a NodeTool checkout, `npm run build:mcpb` builds `dist/nodetool.mcpb`, a one-file bundle Claude
+- In a Wisa checkout, `npm run build:mcpb` builds `dist/nodetool.mcpb`, a one-file bundle Claude
   Desktop installs by drag-and-drop. It is a stdio-to-HTTP bridge against a
   running server's `/mcp`, and it starts in offline mode when the server is
   down, then hot-attaches when it appears.

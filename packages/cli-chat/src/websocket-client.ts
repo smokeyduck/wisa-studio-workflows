@@ -1,6 +1,6 @@
 import type { InferenceEvent } from "@nodetool-ai/cli-providers";
 /**
- * WebSocket client for connecting the CLI to a NodeTool server.
+ * WebSocket client for connecting the CLI to a Wisa server.
  * Handles chat (stateful, with thread history), inference (stateless, for agent mode),
  * and workflow commands (run_job, cancel_job, get_status).
  */
@@ -472,7 +472,7 @@ function parseServerFrame(frame: WireFrame): ServerFrame | null {
 
 export class WebSocketChatClient {
   private ws: WebSocket | null = null;
-  private disconnectedMessage = "Not connected to the NodeTool server.";
+  private disconnectedMessage = "Not connected to the Wisa server.";
   private contentQueue: ServerFrame[] = [];
   private contentWaiters: Array<(event: ServerFrame | null) => void> = [];
 
@@ -483,7 +483,7 @@ export class WebSocketChatClient {
       const ws = new WebSocket(this.wsUrl);
       this.ws = ws;
       this.disconnectedMessage =
-        "Connection to the NodeTool server closed before the response completed.";
+        "Connection to the Wisa server closed before the response completed.";
       // Guard so the connect promise settles exactly once: the "error" listener
       // stays attached for the socket's lifetime, so without this a post-connect
       // error would call reject() on an already-resolved promise and be silently
@@ -506,7 +506,7 @@ export class WebSocketChatClient {
       });
 
       ws.on("error", (err) => {
-        this.disconnectedMessage = `NodeTool connection failed: ${err.message}`;
+        this.disconnectedMessage = `Wisa connection failed: ${err.message}`;
         if (this.ws === ws) this.ws = null;
         if (!settled) {
           settled = true;

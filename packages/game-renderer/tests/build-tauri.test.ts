@@ -66,7 +66,7 @@ describe("Tauri desktop export", () => {
     const game = createTopDownRoomGame("game-tauri");
     expect(tauriAppMetadata(game, { name: ' Room: "Escape"/2 ' })).toMatchObject({ productName: "Room Escape 2", crateName: "room-escape-2" });
     expect(tauriAppMetadata(game, { name: "1999" })).toMatchObject({ crateName: "game-1999", identifier: "ai.nodetool.game.game-1999" });
-    expect(tauriAppMetadata(game, { name: "???" })).toMatchObject({ productName: "NodeTool Game", crateName: "nodetool-game" });
+    expect(tauriAppMetadata(game, { name: "???" })).toMatchObject({ productName: "Wisa Game", crateName: "nodetool-game" });
     expect(() => tauriAppMetadata(game, { identifier: "mygame" })).toThrow("reverse-DNS");
     expect(() => tauriAppMetadata(game, { identifier: "com.example.app" })).toThrow("must not end in .app");
     expect(() => tauriAppMetadata(game, { version: "1.0" })).toThrow("MAJOR.MINOR.PATCH");
@@ -115,7 +115,7 @@ describe("Tauri desktop export", () => {
   it("escapes the app name inside Cargo.toml", () => {
     const metadata = { ...tauriAppMetadata(createTopDownRoomGame("game-tauri"), { name: "Quote “me” \\ back" }) };
     const cargo = tauriProjectFiles(metadata)["src-tauri/Cargo.toml"]!;
-    expect(cargo).toContain('description = "Quote “me” back, exported from NodeTool"');
+    expect(cargo).toContain('description = "Quote “me” back, exported from Wisa"');
   });
 
   it("refuses a non-empty output directory and leaves no staging behind", async () => {

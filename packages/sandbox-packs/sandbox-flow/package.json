@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-flow",
   "version": "0.8.21",
-  "description": "Call NodeTool nodes as typed async functions inside the sandbox, one importable module per node namespace",
+  "description": "Call Wisa nodes as typed async functions inside the sandbox, one importable module per node namespace",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

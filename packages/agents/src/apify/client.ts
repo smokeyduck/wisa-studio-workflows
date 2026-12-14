@@ -1,5 +1,5 @@
 /**
- * The Apify REST client — the only code in NodeTool that holds the API token.
+ * The Apify REST client — the only code in Wisa that holds the API token.
  *
  * Everything above this file (policy, normalization, the capability module,
  * the sandbox) works in terms of actor ids and plain data. The token is
@@ -20,7 +20,7 @@
  *
  * There is deliberately no use of `run-sync-get-dataset-items`. It caps at 300
  * seconds, gives no run id while it blocks, and so cannot be aborted when the
- * surrounding NodeTool run is cancelled. Start-then-poll is one code path that
+ * surrounding Wisa run is cancelled. Start-then-poll is one code path that
  * handles a two-second actor and a twenty-minute one, and always has an id to
  * abort.
  */

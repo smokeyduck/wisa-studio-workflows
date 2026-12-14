@@ -163,7 +163,7 @@ export default function ReadlineInput({
   onChange,
   onSubmit,
   focus = true,
-  placeholder = "Ask NodeTool…",
+  placeholder = "Ask Wisa…",
   showCursor = true,
   width = 76,
   maxRows = 5,

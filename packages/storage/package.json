@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/storage",
   "version": "0.8.21",
-  "description": "Uniform storage interface for NodeTool over local files, memory, Amazon S3, and Supabase Storage",
+  "description": "Uniform storage interface for Wisa over local files, memory, Amazon S3, and Supabase Storage",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

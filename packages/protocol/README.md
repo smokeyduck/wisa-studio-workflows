@@ -1,6 +1,6 @@
 # @nodetool-ai/protocol
 
-Shared message types and protocol definitions for the NodeTool workflow runtime.
+Shared message types and protocol definitions for the Wisa workflow runtime.
 
 This is the base dependency for nearly every other package — it defines the wire
 types (graph nodes/edges, processing messages, type metadata, API schemas) that

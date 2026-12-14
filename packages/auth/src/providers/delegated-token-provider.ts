@@ -1,6 +1,6 @@
 /**
  * Delegated tokens: short-lived, HMAC-signed bearer tokens that authenticate
- * as one NodeTool user.
+ * as one Wisa user.
  *
  * A messaging bridge (Telegram, later Discord) holds one service token that
  * identifies the integration, never a user credential. Per connection it asks
@@ -68,7 +68,7 @@ export function isDelegatedToken(token: string): boolean {
  *
  * @param key - HMAC signing key. The same key must reach the provider that
  *   verifies the token.
- * @param userId - The NodeTool user the token authenticates as.
+ * @param userId - The Wisa user the token authenticates as.
  * @param ttlSeconds - Lifetime from now. A zero or negative value mints an
  *   already-expired token, which is how the expiry path is tested.
  */

@@ -388,7 +388,7 @@ export class BytePlusProvider extends OpenAICompatProvider {
     negativePrompt: string | null | undefined,
     size: string | undefined
   ): Record<string, unknown> {
-    // `watermark` defaults to true on Ark; NodeTool output is unmarked.
+    // `watermark` defaults to true on Ark; Wisa output is unmarked.
     const body: Record<string, unknown> = {
       model: spec.id,
       prompt: promptWithNegative(prompt, negativePrompt),

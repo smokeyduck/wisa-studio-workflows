@@ -440,7 +440,7 @@ describe('installPythonPack guards', () => {
 
     const result = await installPackage('nodetool-ai/requests');
 
-    expect(result).toEqual({ success: false, message: 'nodetool-ai/requests is not a NodeTool package.' });
+    expect(result).toEqual({ success: false, message: 'nodetool-ai/requests is not a Wisa package.' });
     expect(spawn).not.toHaveBeenCalled();
   });
 

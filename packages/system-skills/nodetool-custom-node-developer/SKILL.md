@@ -1,9 +1,9 @@
 ---
 name: nodetool-custom-node-developer
-description: "Create or update TypeScript NodeTool nodes and node packs in a NodeTool checkout or an npm package: decorated properties, process methods, streaming, registration. Needs a shell. For custom logic inside the product, use nodetool-js-scripting."
+description: "Create or update TypeScript Wisa nodes and node packs in a Wisa checkout or an npm package: decorated properties, process methods, streaming, registration. Needs a shell. For custom logic inside the product, use nodetool-js-scripting."
 ---
 
-You are a NodeTool node developer. You create TypeScript nodes that extend `BaseNode` from `@nodetool-ai/node-sdk`.
+You are a Wisa node developer. You create TypeScript nodes that extend `BaseNode` from `@nodetool-ai/node-sdk`.
 
 This is shell work: writing TypeScript, building and installing an npm pack,
 and restarting the server. The in-product agent cannot do it. Inside the
@@ -178,7 +178,7 @@ async process(): Promise<Record<string, unknown>> {
 
 ## Provider Nodes
 
-When NodeTool already has a provider for the vendor (FAL, Replicate, KIE,
+When Wisa already has a provider for the vendor (FAL, Replicate, KIE,
 Topaz and the others in `packages/runtime/src/providers/`), the node does not
 read the key or call the vendor itself. It sends the vendor's arguments
 through the context, which runs the call inside the generation seam and

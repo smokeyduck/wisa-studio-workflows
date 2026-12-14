@@ -33,7 +33,7 @@ export interface CommandRouter {
 export interface CommandDeps {
   readonly identity: CommandIdentity;
   readonly router: CommandRouter;
-  /** NodeTool server base URL, for the `/status` health probe. */
+  /** Wisa server base URL, for the `/status` health probe. */
   readonly apiUrl: string;
   readonly fetch: typeof fetch;
   /** Telegram ids allowed to link. Empty = anyone. */
@@ -60,7 +60,7 @@ export const PUBLIC_COMMANDS: ReadonlySet<string> = new Set(["start", "link", "s
 /** What `setMyCommands` registers, so the commands autocomplete in Telegram. */
 export const BOT_COMMANDS: readonly BotCommandSpec[] = [
   { command: "start", description: "Welcome and link state" },
-  { command: "link", description: "Link this Telegram account to NodeTool" },
+  { command: "link", description: "Link this Telegram account to Wisa" },
   { command: "unlink", description: "Unlink this Telegram account" },
   { command: "new", description: "Start a fresh conversation thread" },
   { command: "stop", description: "Cancel the turn that is running" },
@@ -69,10 +69,10 @@ export const BOT_COMMANDS: readonly BotCommandSpec[] = [
 
 export const MESSAGES = {
   welcome:
-    "I am NodeTool. Message me and I run the turn on your own NodeTool " +
+    "I am Wisa. Message me and I run the turn on your own Wisa " +
     "account — your tools, your assets, your budget.",
   linkPrompt:
-    "This Telegram account is not linked to a NodeTool user yet. Send /link " +
+    "This Telegram account is not linked to a Wisa user yet. Send /link " +
     "and open the URL I answer with.",
   notAllowed:
     "This bot is restricted to a configured list of Telegram accounts, and " +
@@ -80,7 +80,7 @@ export const MESSAGES = {
   groupDecline: "I work in private chat for now.",
   busy: "Still working on your previous message — send it again when I am done.",
   unknownCommand: "I do not know that command. Try /status.",
-  needsLink: "That command needs a linked NodeTool account. Send /link first.",
+  needsLink: "That command needs a linked Wisa account. Send /link first.",
   nothingRunning: "Nothing is running in this chat.",
   stopping: "⏹ stopping",
   unsupportedMedia:
@@ -90,12 +90,12 @@ export const MESSAGES = {
 
 function linkInstructions(start: LinkStart): string {
   const expiry = start.expiresAt === null ? "" : `\nThe link expires at ${start.expiresAt}.`;
-  return `Open this link while signed in to NodeTool to finish linking:\n${start.url}${expiry}`;
+  return `Open this link while signed in to Wisa to finish linking:\n${start.url}${expiry}`;
 }
 
 function describeIdentity(resolution: IdentityResolution): string {
   if (!resolution.unlinked) {
-    return `Linked to NodeTool user ${resolution.userId}.`;
+    return `Linked to Wisa user ${resolution.userId}.`;
   }
   return resolution.reason === "local-mode"
     ? `This server is single-user; you are already in. (${resolution.message})`
@@ -175,7 +175,7 @@ async function handleStart(deps: CommandDeps, input: CommandInput): Promise<Comm
 async function handleLink(deps: CommandDeps, input: CommandInput): Promise<CommandOutcome> {
   const resolution = await deps.identity.resolve(input.telegramUserId);
   if (!resolution.unlinked) {
-    return { replies: [`Already linked to NodeTool user ${resolution.userId}.`] };
+    return { replies: [`Already linked to Wisa user ${resolution.userId}.`] };
   }
   if (resolution.reason === "local-mode") {
     return { replies: [describeIdentity(resolution)] };

@@ -13,7 +13,7 @@ import { findOnPath } from "./mcp-client-config.js";
 
 const PACK_ID = /^[a-z0-9@][a-z0-9._/@-]*$/i;
 const RESTART_NOTICE =
-  "Restart running NodeTool servers and MCP sessions to load the changed packs.";
+  "Restart running Wisa servers and MCP sessions to load the changed packs.";
 
 export interface PackCliResult {
   readonly code: number;
@@ -86,7 +86,7 @@ function failure(err: unknown) {
 export function registerPackMcpTools(server: McpServer, run: PackCliRunner = runPackCli): void {
   server.tool(
     "inspect_packs",
-    "Inspect NodeTool node packs on this machine. list: available and installed packs and runtime libraries. " +
+    "Inspect Wisa node packs on this machine. list: available and installed packs and runtime libraries. " +
       "why: which pack owns a node type, or what a pack requires. doctor: check install integrity.",
     {
       action: z.enum(["list", "why", "doctor"]),
@@ -106,7 +106,7 @@ export function registerPackMcpTools(server: McpServer, run: PackCliRunner = run
 
   server.tool(
     "manage_packs",
-    "Install, remove, or repair NodeTool node packs on this machine. Installs npm packages, " +
+    "Install, remove, or repair Wisa node packs on this machine. Installs npm packages, " +
       "which can run install scripts. Running servers need a restart afterwards.",
     {
       action: z.enum(["add", "remove", "repair"]),

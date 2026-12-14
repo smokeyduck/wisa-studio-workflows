@@ -28,7 +28,7 @@ guest globals are gone.
 | `@nodetool-ai/sandbox-rrule` | rrule | guest | compiler admits it |
 | `@nodetool-ai/sandbox-ics` | ics | host | Node-shaped helpers |
 | `@nodetool-ai/sandbox-gif` | gifenc | guest | compiler admits it |
-| `@nodetool-ai/sandbox-game` | NodeTool's game builder | guest | creates complete game documents and saves drafts atomically |
+| `@nodetool-ai/sandbox-game` | Wisa's game builder | guest | creates complete game documents and saves drafts atomically |
 | `@nodetool-ai/sandbox-csv` | papaparse | host | imports `node:stream` |
 | `@nodetool-ai/sandbox-html` | cheerio + turndown | host | 25 Node builtins; turndown wants a DOM |
 | `@nodetool-ai/sandbox-xml` | fast-xml-parser | host | reads a bare `window` |
@@ -38,10 +38,10 @@ guest globals are gone.
 | `@nodetool-ai/sandbox-fabric` | fabric | host | DOM/Canvas APIs, rasterization |
 | `@nodetool-ai/sandbox-pdflib` | pdf-lib | host | builds from class instances, not data |
 | `@nodetool-ai/sandbox-pdf` | pdf-parse | host | pdf.js wants Node builtins and a canvas |
-| `@nodetool-ai/sandbox-aws` | NodeTool's SigV4 signer | host | signing chain the guest has no library for |
-| `@nodetool-ai/sandbox-notion` | NodeTool's Notion helper | host | first-party, so a pack cannot bring it |
-| `@nodetool-ai/sandbox-supabase` | NodeTool's PostgREST helper | host | first-party |
-| `@nodetool-ai/sandbox-twilio` | NodeTool's Twilio helper | host | first-party |
+| `@nodetool-ai/sandbox-aws` | Wisa's SigV4 signer | host | signing chain the guest has no library for |
+| `@nodetool-ai/sandbox-notion` | Wisa's Notion helper | host | first-party, so a pack cannot bring it |
+| `@nodetool-ai/sandbox-supabase` | Wisa's PostgREST helper | host | first-party |
+| `@nodetool-ai/sandbox-twilio` | Wisa's Twilio helper | host | first-party |
 
 **Guest** means the M3 compiler bundles the library into the QuickJS guest and
 the pack ships that manifest entry (`{"kind": "js", "npm": "…"}`). **Host**
@@ -63,7 +63,7 @@ headers. The guest passes that to its own `fetch`, so the run's fetch cap, its
 SSRF guard and its body limit still apply — moving the header math to the host
 must not move the network call with it.
 
-They run through the host registry of NodeTool's service helpers. SigV4 uses
+They run through the host registry of Wisa's service helpers. SigV4 uses
 an HMAC-SHA256 chain over the canonical request, which the guest cannot
 compute with its own globals.
 
@@ -86,7 +86,7 @@ that table pins to the id — so `@evil/x` declaring `{"host": "csv"}` is refuse
 and an unknown id is refused outright. The per-run dispatcher repeats both
 checks on every call, because the boundary is enforcement, not declaration.
 
-Adding a host module is a NodeTool change: a row in the protocol table and an
+Adding a host module is a Wisa change: a row in the protocol table and an
 implementation in `packages/agents/src/host-modules/registry.ts`. A third-party
 pack cannot reach host execution through this path.
 
@@ -111,7 +111,7 @@ dependency of its own at all — the library is a dependency of
 
 Being outside `node_modules` once meant being absent: a checkout, the desktop
 app and the server image all discovered zero of these packs, so every library
-NodeTool documents failed a Code node with "Sandbox module … is not installed".
+Wisa documents failed a Code node with "Sandbox module … is not installed".
 Discovery now reads this directory directly. `shippedPackSearchPaths()` in
 `packages/node-sdk/src/pack-loader.ts` returns it — found by walking up from the
 loader module in a checkout, and read from `_sandbox/` beside `server.mjs` in

@@ -160,7 +160,7 @@ export function jobRecord(job: Job) {
   };
 }
 
-// Column/row spacing for the auto-layout. 280 is NodeTool's default node
+// Column/row spacing for the auto-layout. 280 is Wisa's default node
 // width, so a 320 column gap leaves ~40px between stages.
 const LAYOUT_COL_GAP = 320;
 const LAYOUT_ROW_GAP = 220;
@@ -168,7 +168,7 @@ const LAYOUT_ROW_GAP = 220;
 /**
  * Assign a grid position to every node from the graph's dataflow: columns are
  * topological depth (longest path from a root), rows are order within a
- * column. A left-to-right layered layout — the same shape NodeTool graphs are
+ * column. A left-to-right layered layout — the same shape Wisa graphs are
  * authored in — without a full layout engine (no `elkjs` in the backend).
  */
 function computeAutoLayout(

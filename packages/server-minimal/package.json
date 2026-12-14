@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/server-minimal",
   "version": "0.8.21",
-  "description": "Authenticated lean NodeTool execution server",
+  "description": "Authenticated lean Wisa execution server",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

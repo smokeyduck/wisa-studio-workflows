@@ -163,7 +163,7 @@ function AccordionWidget(widget: WidgetProps): ReactNode {
 }
 
 const NeedsNodeTool = ({ label }: { label: string }): ReactNode => (
-  <Placeholder text={`${label} works inside NodeTool only.`} />
+  <Placeholder text={`${label} works inside Wisa only.`} />
 );
 
 const RENDERERS: Record<string, ComponentType<WidgetProps>> = {
@@ -209,7 +209,7 @@ const RENDERERS: Record<string, ComponentType<WidgetProps>> = {
   DateInput: DateInputWidget,
   ImageInput: (props) => <MediaInputWidget {...props} kind="image" />,
   SketchPad: (props) => (
-    <MediaInputWidget {...props} kind="image" note="Drawing works inside NodeTool. Pick an image instead." />
+    <MediaInputWidget {...props} kind="image" note="Drawing works inside Wisa. Pick an image instead." />
   ),
   AudioInput: (props) => <MediaInputWidget {...props} kind="audio" />,
   VideoInput: (props) => <MediaInputWidget {...props} kind="video" />,
@@ -223,8 +223,8 @@ const RENDERERS: Record<string, ComponentType<WidgetProps>> = {
   Model3DInput: (props) => <MediaInputWidget {...props} kind="model_3d" />,
   ImageSizeInput: ImageSizeInputWidget,
   MediaListInput: MediaListInputWidget,
-  ResourcePicker: () => <NeedsNodeTool label="Picking a NodeTool document" />,
-  ResourceGallery: () => <NeedsNodeTool label="Browsing NodeTool documents" />,
+  ResourcePicker: () => <NeedsNodeTool label="Picking a Wisa document" />,
+  ResourceGallery: () => <NeedsNodeTool label="Browsing Wisa documents" />,
   StoryboardSceneList: () => <NeedsNodeTool label="Editing storyboard scenes" />,
   ChatThread: ChatThreadWidget,
   ChatComposer: ChatComposerWidget,

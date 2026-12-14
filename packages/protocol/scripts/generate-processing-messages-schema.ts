@@ -41,8 +41,8 @@ function serializeProcessingMessages(): string {
   const withMeta = {
     $id: "https://nodetool.ai/schemas/protocol/processing-messages.schema.json",
     description:
-      "Every ProcessingMessage variant NodeTool streams over WebSocket/msgpack and the Python stdio bridge, generated from @nodetool-ai/protocol's Zod schemas.",
-    title: "NodeTool ProcessingMessage",
+      "Every ProcessingMessage variant Wisa streams over WebSocket/msgpack and the Python stdio bridge, generated from @nodetool-ai/protocol's Zod schemas.",
+    title: "Wisa ProcessingMessage",
     ...jsonSchema
   };
   return `${JSON.stringify(withMeta, null, 2)}\n`;
@@ -57,7 +57,7 @@ function serializeBridgeFrames(): string {
     $id: "https://nodetool.ai/schemas/protocol/bridge-frames.schema.json",
     description:
       "Every wire frame the Python worker bridge (packages/runtime/src/python-bridge-base.ts) dispatches — discover/result/error/chunk/progress/comfy.event — generated from @nodetool-ai/protocol's Zod schemas. Validate the Python worker's own emissions against this artifact.",
-    title: "NodeTool Python Bridge Frame",
+    title: "Wisa Python Bridge Frame",
     ...jsonSchema
   };
   return `${JSON.stringify(withMeta, null, 2)}\n`;

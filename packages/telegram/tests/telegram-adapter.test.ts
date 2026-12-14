@@ -102,7 +102,7 @@ const LINKED: IdentityResolution = {
 const UNLINKED: IdentityResolution = {
   unlinked: true,
   reason: "not-linked",
-  message: "This account is not linked to a NodeTool user"
+  message: "This account is not linked to a Wisa user"
 };
 
 function makeAdapter(options: {

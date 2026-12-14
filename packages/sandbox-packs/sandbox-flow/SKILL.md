@@ -1,6 +1,6 @@
 ---
 name: sandbox-flow
-description: Call NodeTool nodes as typed async functions from sandbox code, one importable module per node namespace, with streaming and plain JavaScript control flow
+description: Call Wisa nodes as typed async functions from sandbox code, one importable module per node namespace, with streaming and plain JavaScript control flow
 ---
 
 # Calling nodes from the sandbox

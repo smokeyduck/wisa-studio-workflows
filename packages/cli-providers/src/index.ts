@@ -241,7 +241,7 @@ export async function resolveDefaultModel(
 /**
  * The secret the command line hands every provider: the encrypted DB (user
  * "1"), with the environment fallback handled by the registry. Codex also
- * accepts the Codex CLI login, after a NodeTool sign-in and CODEX_ACCESS_TOKEN.
+ * accepts the Codex CLI login, after a Wisa sign-in and CODEX_ACCESS_TOKEN.
  */
 const resolveForUser1: GetSecret = async (key) => {
   const value = await getSecret(key, "1");
@@ -654,7 +654,7 @@ export function availableProviders(): string[] {
 }
 
 /**
- * A provider that routes all inference through the NodeTool WebSocket server.
+ * A provider that routes all inference through the Wisa WebSocket server.
  * Used in agent mode when --url is passed: the server handles LLM calls,
  * so no local API keys are required.
  */

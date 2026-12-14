@@ -89,7 +89,7 @@ export function isRefSet(ref: MediaRef | undefined | null): ref is MediaRef {
 /**
  * Minimal structural view of the ProcessingContext that a node's `process()`
  * receives. `refToBytes` needs only `resolveAssetBytes`, which resolves
- * NodeTool's own reference schemes (`asset://<id>`, `package://<pkg>/<path>`,
+ * Wisa's own reference schemes (`asset://<id>`, `package://<pkg>/<path>`,
  * storage URIs).
  */
 export type AssetResolveContext =
@@ -124,7 +124,7 @@ export async function refToBytes(
       return new Uint8Array(Buffer.from(base64, "base64"));
     }
     const isHttp = uri.startsWith("http://") || uri.startsWith("https://");
-    // NodeTool reference schemes (asset://, package://) and storage URIs are
+    // Wisa reference schemes (asset://, package://) and storage URIs are
     // not fetchable directly — resolve them through the ProcessingContext.
     if (!isHttp && context?.resolveAssetBytes) {
       const { bytes } = await context.resolveAssetBytes(uri);

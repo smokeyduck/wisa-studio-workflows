@@ -1,5 +1,5 @@
 /**
- * System skills — the instruction documents that ship with NodeTool.
+ * System skills — the instruction documents that ship with Wisa.
  *
  * A user skill is a row someone wrote and can rewrite. A system skill is a
  * `SKILL.md` in the build: same shape in the prompt, but **immutable**, so a

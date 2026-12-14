@@ -1,5 +1,5 @@
 /**
- * The compositions NodeTool ships.
+ * The compositions Wisa ships.
  *
  * A shipped template is only worth shipping if it lands as a valid document and
  * actually draws, so both are checked here rather than assumed: every one is

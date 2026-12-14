@@ -4,7 +4,7 @@
  *   `GET  /api/timelines/:id/export-premiere`
  *   `GET  /api/timelines/:id/export-fcpxml`
  *   `GET  /api/timelines/:id/export-media`
- *   `POST /api/timelines/import-zip` (a NodeTool bundle or a Premiere XML zip)
+ *   `POST /api/timelines/import-zip` (a Wisa bundle or a Premiere XML zip)
  *
  * The web app reads and writes sequences over `/trpc/timeline.*`; these are the
  * non-tRPC doors, because the responses are binary archives and the upload is
@@ -284,7 +284,7 @@ async function importPremiereUpload(
     if (!xml) {
       return jsonError(
         400,
-        "Invalid bundle: the zip holds neither a NodeTool timeline (manifest.json) nor a Premiere Pro XML sequence"
+        "Invalid bundle: the zip holds neither a Wisa timeline (manifest.json) nor a Premiere Pro XML sequence"
       );
     }
     result = await importPremiereArchive(xml, entries, {
@@ -358,7 +358,7 @@ const timelinesRoutes: FastifyPluginAsync<RouteOptions> = async (app, opts) => {
           `Invalid bundle: ${error instanceof Error ? error.message : String(error)}`
         );
       }
-      // A NodeTool bundle carries a manifest; a zip without one may hold a
+      // A Wisa bundle carries a manifest; a zip without one may hold a
       // Premiere Pro (xmeml) sequence and its media instead.
       if (!names.includes("manifest.json")) {
         return importPremiereUpload(upload, userId);

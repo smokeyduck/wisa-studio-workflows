@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-ocr`. Import it at the top of the body.
 
 tesseract.js runs a WASM engine, spawns workers, and downloads its language
 data on first use — none of which the guest can do. This pack is a **host
-module**: the import resolves to a generated facade over NodeTool's own
+module**: the import resolves to a generated facade over Wisa's own
 implementation.
 
 ## recognize — image bytes to text

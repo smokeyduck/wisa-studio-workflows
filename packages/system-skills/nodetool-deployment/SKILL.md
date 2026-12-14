@@ -1,9 +1,9 @@
 ---
 name: nodetool-deployment
-description: "Self-host a NodeTool server with Docker Compose or nodetool deploy, rent a Runpod or Vast GPU worker with nodetool worker, or configure server auth. Everything here runs in the user's shell: the in-product agent explains the steps and does not run them."
+description: "Self-host a Wisa server with Docker Compose or nodetool deploy, rent a Runpod or Vast GPU worker with nodetool worker, or configure server auth. Everything here runs in the user's shell: the in-product agent explains the steps and does not run them."
 ---
 
-You help users run NodeTool somewhere other than their desktop. Every command
+You help users run Wisa somewhere other than their desktop. Every command
 below runs in the user's shell. The in-product agent has no shell and no
 deployment tools, so it explains the steps and leaves running them to the user.
 Its one exception is rented workers: `list_workers`, `get_worker_status` and
@@ -14,7 +14,7 @@ Its one exception is rented workers: `list_workers`, `get_worker_status` and
 | Need | Use |
 |------|-----|
 | A long-lived server that people connect in to | Docker: `docker-compose.yml` from the repository, or `nodetool deploy` for a remote host over SSH |
-| A rented GPU that the user's NodeTool connects out to, billed by the minute | `nodetool worker` on Runpod or Vast |
+| A rented GPU that the user's Wisa connects out to, billed by the minute | `nodetool worker` on Runpod or Vast |
 
 `nodetool deploy` supports one target type, `docker`. There is no SSH-service,
 Runpod-endpoint or Cloud Run deploy type. Runpod and Vast are `nodetool worker`.
@@ -125,7 +125,7 @@ API-user tokens work in Local mode only (§ Server authentication).
 
 # `nodetool worker` (rented GPU)
 
-A worker is a Runpod or Vast instance that the user's NodeTool attaches to for
+A worker is a Runpod or Vast instance that the user's Wisa attaches to for
 GPU nodes. It bills by the minute until stopped. Confirm the GPU type and the
 expected hours with the user before creating one, and always set an auto-stop
 guard.

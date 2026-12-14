@@ -21,7 +21,7 @@ import { createProviderStrict } from "@nodetool-ai/cli-providers";
 
 class HarnessRunNodeTool extends Tool {
   readonly name = "run_node";
-  readonly description = "Run a single NodeTool node by type.";
+  readonly description = "Run a single Wisa node by type.";
   readonly jsonSchema = {
     type: "object" as const,
     properties: {
@@ -99,7 +99,7 @@ async function main(): Promise<void> {
 
   const code = `
 const slug = await nodetool.nodes.run("nodetool.text.Slugify", {
-  text: "The NodeTool API: Agents & Harnesses!"
+  text: "The Wisa API: Agents & Harnesses!"
 });
 
 const one = await nodetool.agents.run(

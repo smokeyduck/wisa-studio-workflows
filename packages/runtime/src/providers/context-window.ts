@@ -36,9 +36,9 @@ const CATALOG_FAILURE_TTL_MS = 10 * 60 * 1000;
 const CATALOG_TIMEOUT_MS = 5_000;
 
 /**
- * NodeTool provider id → models.dev provider key, for the ids that differ or
+ * Wisa provider id → models.dev provider key, for the ids that differ or
  * that models.dev lists. A provider missing here has no route entry there
- * (local runtimes, NodeTool's own managed models) and falls through.
+ * (local runtimes, Wisa's own managed models) and falls through.
  */
 const MODELS_DEV_PROVIDER: Readonly<Record<string, string>> = {
   [PROVIDER_IDS.OPENAI]: "openai",

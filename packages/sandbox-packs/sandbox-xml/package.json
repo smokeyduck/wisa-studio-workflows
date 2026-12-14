@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/sandbox-xml",
   "version": "0.8.21",
-  "description": "Parse XML feeds and sitemaps inside the NodeTool sandbox, from fast-xml-parser running on the host",
+  "description": "Parse XML feeds and sitemaps inside the Wisa sandbox, from fast-xml-parser running on the host",
   "license": "MIT",
   "nodetool": {
     "apiVersion": 1,

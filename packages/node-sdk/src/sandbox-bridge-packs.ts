@@ -1,5 +1,5 @@
 /**
- * The library packs NodeTool ships, by specifier.
+ * The library packs Wisa ships, by specifier.
  *
  * Presence is never assumed. A workflow can declare `@nodetool-ai/sandbox-yaml`
  * on a machine where nobody installed it, and the catalog answers "not
@@ -33,7 +33,7 @@ export const BRIDGE_PACKS: readonly BridgePack[] = [
   {
     specifier: "@nodetool-ai/sandbox-aws",
     packName: "@nodetool-ai/sandbox-aws",
-    library: "NodeTool's SigV4 signer",
+    library: "Wisa's SigV4 signer",
     runs: "host"
   },
   {
@@ -99,7 +99,7 @@ export const BRIDGE_PACKS: readonly BridgePack[] = [
   {
     specifier: "@nodetool-ai/sandbox-game",
     packName: "@nodetool-ai/sandbox-game",
-    library: "NodeTool's game builder",
+    library: "Wisa's game builder",
     runs: "guest",
     source: "authored"
   },
@@ -130,7 +130,7 @@ export const BRIDGE_PACKS: readonly BridgePack[] = [
   {
     specifier: "@nodetool-ai/sandbox-notion",
     packName: "@nodetool-ai/sandbox-notion",
-    library: "NodeTool's Notion helper",
+    library: "Wisa's Notion helper",
     runs: "host"
   },
   {
@@ -178,7 +178,7 @@ export const BRIDGE_PACKS: readonly BridgePack[] = [
   {
     specifier: "@nodetool-ai/sandbox-supabase",
     packName: "@nodetool-ai/sandbox-supabase",
-    library: "NodeTool's PostgREST helper",
+    library: "Wisa's PostgREST helper",
     runs: "host"
   },
   {
@@ -190,7 +190,7 @@ export const BRIDGE_PACKS: readonly BridgePack[] = [
   {
     specifier: "@nodetool-ai/sandbox-twilio",
     packName: "@nodetool-ai/sandbox-twilio",
-    library: "NodeTool's Twilio helper",
+    library: "Wisa's Twilio helper",
     runs: "host"
   },
   {
@@ -221,7 +221,7 @@ export function bridgePackFor(specifier: string): BridgePack | undefined {
 }
 
 /**
- * What to do about a specifier no installed pack offers, when NodeTool ships one
+ * What to do about a specifier no installed pack offers, when Wisa ships one
  * under that name. Anything else gets no hint — a guess at a package name is
  * worse than silence.
  */

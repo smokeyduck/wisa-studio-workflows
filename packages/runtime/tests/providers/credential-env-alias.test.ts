@@ -44,7 +44,7 @@ describe("credential env aliases", () => {
   });
 
   // fal's own SDK reads FAL_KEY, so a machine configured for it looked
-  // unconfigured to NodeTool and every call failed with a 401.
+  // unconfigured to Wisa and every call failed with a 401.
   it("falls back to the vendor's own variable name", () => {
     delete process.env.FAL_API_KEY;
     process.env.FAL_KEY = "alias";

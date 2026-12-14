@@ -21,7 +21,7 @@ from `ctx.getProp(symbol, "description")`.
   of the dependency made the five shipped runs pass and let a reduced timeline
   case run 30 times. The installed dependency was restored afterward.
 - The standalone program below aborts on run five with the installed release
-  variant. It imports neither NodeTool nor its serializer registration, so
+  variant. It imports neither Wisa nor its serializer registration, so
   those are not required for the failure. The retained test runs the same
   program 30 times on one engine through the compatibility adapter.
 - Moving all timeline stubs into the guest let the five original scripts pass.

@@ -845,7 +845,7 @@ export class AtlasCloudProvider extends OpenAICompatProvider {
       throw new Error(`Unknown AtlasCloud TTS model: ${params.model}`);
     }
     const input: Record<string, unknown> = { model: params.model, text: params.text };
-    // ElevenLabs v3 takes voice ids, so a NodeTool voice name becomes its id.
+    // ElevenLabs v3 takes voice ids, so a Wisa voice name becomes its id.
     // Every model but Seed Audio (which voices from reference audio) takes any
     // voice id the caller types, not only the listed presets.
     const voice = vendorVoice(params.model, params.voice);

@@ -1079,7 +1079,7 @@ export class StorageWorkspace implements Workspace {
     if (key) await this.assertContained(key, true);
     const listing = await this.storage.list(key ? `${key}/` : "");
     let deleted = 0;
-    // NodeTool's own directory is left alone, and so is the folder of another
+    // Wisa's own directory is left alone, and so is the folder of another
     // project inside the directory being cleared, with every file in it.
     for (const entry of await this.ownEntries(listing.entries, key)) {
       if (await this.storage.delete(entry.uri)) deleted++;

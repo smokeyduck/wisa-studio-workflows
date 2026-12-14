@@ -1,6 +1,6 @@
 /**
  * Storyboard zip export — a board as a Markdown document plus the media it
- * references, packed into one archive a person can read outside NodeTool.
+ * references, packed into one archive a person can read outside Wisa.
  *
  * Layout (a zip):
  *   storyboard.md        — the board, shot by shot, linking its media

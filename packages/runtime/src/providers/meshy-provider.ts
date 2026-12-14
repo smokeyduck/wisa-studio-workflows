@@ -44,7 +44,7 @@ const DEFAULT_MAX_POLL_ATTEMPTS = 120;
 const DEFAULT_OUTPUT_FORMAT = "glb";
 
 /**
- * Text and image workflows use separate NodeTool IDs for the same Meshy model.
+ * Text and image workflows use separate Wisa IDs for the same Meshy model.
  */
 export const MESHY_3D_MODELS: Model3D[] = [
   {

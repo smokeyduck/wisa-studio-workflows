@@ -383,7 +383,7 @@ describe("produced files", () => {
       expect(files[0].size_bytes).toBe(video.byteLength);
       expect(String(files[0].asset_url)).toMatch(/^\/api\/storage\/apify\//);
       expect(files[0].import_error).toBeUndefined();
-      // The bytes are in NodeTool storage, fetched once.
+      // The bytes are in Wisa storage, fetched once.
       expect(requested.filter((u) => u === recordUrl)).toHaveLength(1);
       expect([...stored.values()][0]).toEqual(video);
       // And the result tells the model the copy path that needs no base64.

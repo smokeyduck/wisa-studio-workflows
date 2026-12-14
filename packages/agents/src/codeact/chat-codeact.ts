@@ -88,7 +88,7 @@ export interface ChatCodeActSessionOptions extends ChatCodeActCoreOptions {
    */
   sandboxModuleCatalog?: SandboxModuleCatalog | null;
   /**
-   * The session's capability run. With one, an action may import NodeTool's
+   * The session's capability run. With one, an action may import Wisa's
    * own modules (`@nodetool-ai/sandbox-nodetool/<namespace>`).
    */
   capabilityRun?: CapabilityRun;

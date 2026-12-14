@@ -1,14 +1,14 @@
 /**
- * Register the NodeTool MCP server in the config files of local agent
+ * Register the Wisa MCP server in the config files of local agent
  * harnesses: Claude Code, Codex, OpenCode, and Antigravity.
  *
  * Both `nodetool mcp install` and the Settings → MCP buttons write through this
  * module, so the two surfaces produce the same entry in the same place.
  *
- * An entry launches NodeTool one of two ways:
+ * An entry launches Wisa one of two ways:
  * - `stdio`: the harness starts `nodetool-mcp serve` itself. This needs no
  *   running app. When the app is running, the stdio process forwards to it.
- * - `http`: the harness connects to a running NodeTool server's `/mcp` mount.
+ * - `http`: the harness connects to a running Wisa server's `/mcp` mount.
  */
 
 import {
@@ -315,7 +315,7 @@ function parseCodexLaunch(block: string): McpLaunch | null {
   };
 }
 
-/** The NodeTool entry the client has now, or null. Throws on unreadable config. */
+/** The Wisa entry the client has now, or null. Throws on unreadable config. */
 export function readMcpClientEntry(
   client: McpClientId,
   home: string,
@@ -343,7 +343,7 @@ export function readMcpClientEntry(
   }
 }
 
-/** Write the NodeTool entry. Returns the config file path. */
+/** Write the Wisa entry. Returns the config file path. */
 export function writeMcpClientEntry(
   client: McpClientId,
   launch: McpLaunch,
@@ -394,7 +394,7 @@ export function writeMcpClientEntry(
   }
 }
 
-/** Remove the NodeTool entry. Returns false when there was none. */
+/** Remove the Wisa entry. Returns false when there was none. */
 export function removeMcpClientEntry(
   client: McpClientId,
   home: string,

@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/daemon-client",
   "version": "0.8.21",
-  "description": "Client of the NodeTool daemon for Node: wire version 1, discovery and on-demand start",
+  "description": "Client of the Wisa daemon for Node: wire version 1, discovery and on-demand start",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

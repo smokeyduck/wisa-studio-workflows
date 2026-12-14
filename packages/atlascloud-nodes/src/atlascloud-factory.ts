@@ -118,12 +118,12 @@ const RAW_RGBA_MIME = "image/x-raw-rgba";
 
 type AssetRef = {
   uri?: string;
-  // Native NodeTool refs carry the asset's id here; the `uri` is often an
+  // Native Wisa refs carry the asset's id here; the `uri` is often an
   // internal storage path (`/api/storage/<key>`, `memory://…`) or empty, so
   // `asset_id` is the reliable handle for resolving the bytes.
   asset_id?: string | null;
   data?: string | Uint8Array;
-  // Native NodeTool refs use snake_case `mime_type`; the refs that
+  // Native Wisa refs use snake_case `mime_type`; the refs that
   // `mapPromptAssetsToInputs` injects for @-mentioned assets (InjectedAssetRef)
   // use camelCase `mimeType`. Accept both so a mentioned asset whose URI has no
   // usable extension isn't silently mislabeled with the type default.
@@ -389,7 +389,7 @@ function isHttpUri(uri: string | undefined): boolean {
 }
 
 /**
- * Resolve a NodeTool asset ref (ImageRef/VideoRef/AudioRef) to something the
+ * Resolve a Wisa asset ref (ImageRef/VideoRef/AudioRef) to something the
  * AtlasCloud API accepts: either a public HTTPS URL or a `data:<mime>;base64,...`
  * URI. Returns null when the ref is empty/undefined.
  */
@@ -557,7 +557,7 @@ async function uploadVideoInput(
 
 /**
  * Coerce a UI-serialized value back to the type AtlasCloud's worker expects.
- * NodeTool serializes numeric dropdowns as strings; AtlasCloud rejects `"5"`
+ * Wisa serializes numeric dropdowns as strings; AtlasCloud rejects `"5"`
  * when it wants `5`. Coerce here so the user doesn't see opaque worker errors.
  *
  * Callers must filter out null/undefined before invoking — the factory does
@@ -833,7 +833,7 @@ export function createAtlasNodeClass(spec: AtlasManifestEntry): NodeClass {
         url
       });
 
-      // Preferred path: hand bytes to NodeTool storage so the result becomes a
+      // Preferred path: hand bytes to Wisa storage so the result becomes a
       // proper local asset. Falls back to base64 embed if storage is missing
       // or rejects the write — that mirrors the autoSaveAsset contract used
       // by topaz-nodes.

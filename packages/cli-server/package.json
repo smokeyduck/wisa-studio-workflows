@@ -1,7 +1,7 @@
 {
   "name": "@nodetool-ai/cli-server",
   "version": "0.8.21",
-  "description": "Independent NodeTool server command module",
+  "description": "Independent Wisa server command module",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

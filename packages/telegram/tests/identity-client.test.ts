@@ -102,14 +102,14 @@ describe("IdentityClient.resolve", () => {
 
   it("reports an unlinked account rather than throwing", async () => {
     const { fetch } = fakeFetch([
-      { status: 404, body: { error: "This account is not linked to a NodeTool user" } }
+      { status: 404, body: { error: "This account is not linked to a Wisa user" } }
     ]);
     const identity = client(fetch, () => 0);
 
     expect(await identity.resolve("12345")).toEqual({
       unlinked: true,
       reason: "not-linked",
-      message: "This account is not linked to a NodeTool user"
+      message: "This account is not linked to a Wisa user"
     });
   });
 

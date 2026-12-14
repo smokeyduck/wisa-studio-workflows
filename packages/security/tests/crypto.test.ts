@@ -606,7 +606,7 @@ describe("master-key", () => {
       setKeytarLoader(mockKeytar);
 
       await expect(initMasterKey()).rejects.toThrow(
-        /Allow NodeTool access to the system keychain/
+        /Allow Wisa access to the system keychain/
       );
     });
 
@@ -619,7 +619,7 @@ describe("master-key", () => {
       setKeytarLoader(mockKeytar);
 
       await expect(initMasterKey()).rejects.toThrow(
-        /Allow NodeTool access to the system keychain/
+        /Allow Wisa access to the system keychain/
       );
     });
   });

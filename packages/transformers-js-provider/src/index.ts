@@ -19,7 +19,7 @@ let registered = false;
  */
 export function registerTransformersJsProvider(): void {
   if (registered) return;
-  // Runs inside the NodeTool process, so the model picker labels its models
+  // Runs inside the Wisa process, so the model picker labels its models
   // as local rather than API. Without metadata the registry assumes a
   // remote API.
   registerProvider(

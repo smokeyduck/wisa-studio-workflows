@@ -1,5 +1,5 @@
 /**
- * `run_node` — execute a single NodeTool node by type and return its output.
+ * `run_node` — execute a single Wisa node by type and return its output.
  *
  * Lives in the websocket package because running a node requires the kernel
  * machinery (executor resolution, node hydration, WorkflowRunner) that the
@@ -15,7 +15,7 @@ import { isObjectLike } from "../lib/wire-values.js";
 /**
  * HOLDOUT (anti-slop/no-unknown-returns): a node's output is an arbitrary
  * workflow value (or an `{ error }` bag when the run failed) — the open domain
- * NodeTool has no named union for.
+ * Wisa has no named union for.
  */
 export type RunNodeFn = (
   nodeType: string,
@@ -25,7 +25,7 @@ export type RunNodeFn = (
 export class RunNodeTool extends Tool {
   readonly name = "run_node";
   readonly description =
-    "Run a single NodeTool node by its fully-qualified type and return its " +
+    "Run a single Wisa node by its fully-qualified type and return its " +
     "output. Use list_nodes / search_nodes / get_node_info to discover node " +
     "types and their inputs first. For multi-node pipelines, prefer " +
     "run_workflow.";

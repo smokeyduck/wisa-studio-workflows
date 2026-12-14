@@ -601,7 +601,7 @@ describe.each(["local", "storage"] as const)(
       expect(GENERATED_DIRECTORY).toBe("Generated");
     });
 
-    it("refuses the directory NodeTool reserves", async () => {
+    it("refuses the directory Wisa reserves", async () => {
       await expect(fox({ directory: ".nodetool/cache" })).rejects.toThrow(/reserves/);
       await expect(fox({ path: ".nodetool/project.json" })).rejects.toThrow(/reserves/);
       await expect(fox({ path: "../outside.png" })).rejects.toThrow(/outside/);

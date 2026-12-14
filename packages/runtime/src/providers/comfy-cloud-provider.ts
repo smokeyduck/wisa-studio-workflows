@@ -1156,7 +1156,7 @@ export class ComfyCloudProvider extends BaseProvider {
    * ByteDance2ReferenceNode and MinimaxHailuo03ReferenceNode send them: the
    * prompt, then `reference_image`, `reference_video` and `reference_audio`
    * parts. The Router takes a reference video only as a public URL or a
-   * provider asset id, and NodeTool has no upload route, so a reference video
+   * provider asset id, and Wisa has no upload route, so a reference video
    * is refused rather than sent inline.
    */
   private attachContentReferences(
@@ -1169,7 +1169,7 @@ export class ComfyCloudProvider extends BaseProvider {
   ): void {
     if (videos.length > 0) {
       throw new Error(
-        `Comfy model ${modelId} takes reference videos only as public URLs, which NodeTool cannot upload yet`
+        `Comfy model ${modelId} takes reference videos only as public URLs, which Wisa cannot upload yet`
       );
     }
     if (images.length === 0 && audios.length === 0) {
@@ -1217,7 +1217,7 @@ export class ComfyCloudProvider extends BaseProvider {
     const gpu = this.gpuRun(modelId, "text_to_speech", { prompt: args.text, audios: args.referenceAudio ? [args.referenceAudio] : [], signal: args.signal });
     if (gpu) { return gpu; }
     const b = await this.builder(modelId, args.signal);
-    // ElevenLabs partner nodes take voice ids: a NodeTool voice name or a
+    // ElevenLabs partner nodes take voice ids: a Wisa voice name or a
     // retired Default voice becomes the id ElevenLabs serves now.
     const voice = modelId.startsWith("elevenlabs/")
       ? resolveElevenLabsVoiceId(args.voice)

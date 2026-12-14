@@ -203,7 +203,7 @@ function oauthHtmlResponse(opts: {
     ${details ? `<div class="details">${details}</div>` : ""}
     <button class="close-button" onclick="window.close()">Close Window</button>
     <div class="close-hint">You can also close this window manually</div>
-    <div class="logo">Powered by NodeTool</div>
+    <div class="logo">Powered by Wisa</div>
   </div>
   ${autoCloseScript}
 </body>
@@ -1498,7 +1498,7 @@ async function handleGoogleSession(
   const credential = await storeGoogleCredential({
     userId,
     // One credential row per Google account. The email is the stable identity
-    // the user recognises; fall back to the NodeTool user id.
+    // the user recognises; fall back to the Wisa user id.
     accountId:
       (isNonEmptyString(body.account_id) && body.account_id) ||
       email ||

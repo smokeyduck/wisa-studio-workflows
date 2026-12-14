@@ -1,5 +1,5 @@
 /**
- * Registers the NodeTool native messaging host with the user's browsers.
+ * Registers the Wisa native messaging host with the user's browsers.
  *
  * Chrome finds a native host through a JSON manifest, registered in HKCU on
  * Windows or a browser profile on macOS/Linux. The manifest pins the Node
@@ -178,7 +178,7 @@ export function installNativeHost(options: InstallNativeHostOptions = {}): Insta
   const manifest = JSON.stringify(
     {
       name: NATIVE_HOST_NAME,
-      description: "NodeTool browser bridge",
+      description: "Wisa browser bridge",
       path: wrapperPath,
       type: "stdio",
       allowed_origins: [`chrome-extension://${EXTENSION_ID}/`]

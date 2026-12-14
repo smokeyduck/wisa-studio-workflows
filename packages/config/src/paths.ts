@@ -1,5 +1,5 @@
 /**
- * Platform-aware paths for Nodetool data files.
+ * Platform-aware paths for Wisa data files.
  *
  * Single source of truth for default file locations so callers don't need to
  * re-implement OS detection or XDG logic.
@@ -61,7 +61,7 @@ function baseDirVariable(env: PathEnv, name: string): string | undefined {
 }
 
 /**
- * Base directory for all Nodetool user data.
+ * Base directory for all Wisa user data.
  *
  * Must match Python's get_system_data_path() in nodetool-core so both
  * runtimes read/write the same database and assets.
@@ -347,7 +347,7 @@ export function getDefaultAssetsPath(): string {
  *
  * Transformers.js uses its own flat layout (`{cacheDir}/{repo_id}/{file_path}`)
  * which is incompatible with the Python `huggingface_hub` cache, so we keep it
- * under the Nodetool data directory rather than alongside `~/.cache/huggingface`.
+ * under the Wisa data directory rather than alongside `~/.cache/huggingface`.
  */
 export function getDefaultTransformersJsCacheDir(): string {
   return (
@@ -433,7 +433,7 @@ export function getLlamaCppCacheDir(): string {
 }
 
 /**
- * Per-user cache root for derived artifacts NodeTool can always rebuild.
+ * Per-user cache root for derived artifacts Wisa can always rebuild.
  *
  * Separate from {@link getNodetoolDataDir} on purpose: everything under here is
  * safe to delete. Override with NODETOOL_CACHE_DIR.
@@ -484,7 +484,7 @@ export function buildAssetUrl(key: string): string {
 }
 
 /**
- * Root under which NodeTool keeps the workspace folders it manages itself.
+ * Root under which Wisa keeps the workspace folders it manages itself.
  *
  * A managed workspace is the one every user gets without picking a folder, so
  * a chat turn always has somewhere bounded to read and write. It lives under

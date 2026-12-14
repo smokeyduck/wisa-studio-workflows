@@ -120,7 +120,7 @@ export const NODETOOL_API_MEMBER_SOURCES: Readonly<Record<string, string>> = {
             packs.push({
               packName: "@nodetool-ai/sandbox-nodetool",
               description:
-                "NodeTool's own surface — the same gated calls as nodetool.*.",
+                "Wisa's own surface — the same gated calls as nodetool.*.",
               allowed: true,
               kinds: ["platform"],
               specifiers: listing.platform.map((entry) => entry.specifier)
@@ -476,7 +476,7 @@ export const NODETOOL_API_MEMBER_SOURCES: Readonly<Record<string, string>> = {
             throw new Error(
               "nodetool.workflows.open: " + msg +
               " The browser bridge answers nothing right now. Ask the user to " +
-              "open (or reload) the NodeTool workspace window and retry once " +
+              "open (or reload) the Wisa workspace window and retry once " +
               "the editor has loaded; meanwhile get_workflow still reads saved " +
               "graphs and create_workflow saves new ones."
             );
@@ -1071,7 +1071,7 @@ export const NODETOOL_API_MEMBER_SOURCES: Readonly<Record<string, string>> = {
         __need("render_timeline")(__merge(opts, { timeline_id: id })),
       /**
        * Reusable templates — a group of clips with named parameters. The ones
-       * NodeTool ships and the ones this user saved, both listed by list().
+       * Wisa ships and the ones this user saved, both listed by list().
        * Insert one with edit(id, [{op: "insert_composition", composition_id,
        * startMs, params}]).
        */

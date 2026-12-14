@@ -126,7 +126,7 @@ describe("download_file on a remote MCP session", () => {
 
     expect(result.success).toBe(true);
     // The download is saved as one asset; the client gets that asset's
-    // signed URL rather than the `asset://` URI only NodeTool resolves.
+    // signed URL rather than the `asset://` URI only Wisa resolves.
     expect(result.asset_url).toMatch(
       /^https:\/\/objects\.test\/1\/[0-9a-f]{32}\.jpg\?signature=abc$/
     );

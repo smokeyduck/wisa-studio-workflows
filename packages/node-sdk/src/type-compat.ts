@@ -20,7 +20,7 @@ export interface TypeMetaLike {
   args?: unknown;
 }
 
-/** Render type metadata as a NodeTool type string (`list[image]`, `str`, …). */
+/** Render type metadata as a Wisa type string (`list[image]`, `str`, …). */
 export function typeMetaToString(
   tm: TypeMetaLike | null | undefined
 ): string {

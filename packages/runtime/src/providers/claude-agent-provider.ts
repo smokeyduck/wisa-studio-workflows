@@ -18,7 +18,7 @@ import { tracedProviderLoop, tracedToolCall, beginProviderRound, providerRoundCo
  * (`settingSources: []`), and the default agent system prompt fully replaced
  * (`systemPrompt`), so the model behaves like a plain chat completion — text
  * in, text (and thinking) out. {@link generateLoop} lets the CLI run its own
- * agent loop over NodeTool's tools, which this process serves as an MCP server
+ * agent loop over Wisa's tools, which this process serves as an MCP server
  * over the CLI's control channel.
  *
  * Session continuity: when a `threadId` is supplied the provider routes the
@@ -135,7 +135,7 @@ const NESTED_SESSION_ENV =
 
 export type { ClaudeQueryFn };
 
-/** MCP server name under which NodeTool's tools are exposed to the CLI. */
+/** MCP server name under which Wisa's tools are exposed to the CLI. */
 const TOOL_SERVER_NAME = "nodetool_tools";
 /**
  * Turns a structured-output call may take. The CLI validates the answer
@@ -192,7 +192,7 @@ interface TurnConfig {
   /**
    * Session working directory. Set to the run's workspace so the CLI's
    * path-scoped built-ins (`Read`/`Write`/`Edit`/`Glob`/`Grep`) resolve where
-   * the NodeTool tools they replace would have.
+   * the Wisa tools they replace would have.
    */
   cwd?: string;
   /**
@@ -260,7 +260,7 @@ export class ClaudeAgentProvider extends BaseProvider {
   }
 
   /**
-   * Tools run inside the CLI's own agent loop ({@link generateLoop}): NodeTool's
+   * Tools run inside the CLI's own agent loop ({@link generateLoop}): Wisa's
    * tools are exposed as a host-served MCP server whose handlers call back into
    * the harness's tool executor. The single-turn {@link generateMessages} stays
    * tool-free.
@@ -369,7 +369,7 @@ export class ClaudeAgentProvider extends BaseProvider {
       : sdkNativeReplacements(offered.map((t) => t.name), args.workspaceDir);
     const tools = offered.filter((t) => !replaced.has(t.name));
     if (replaced.size > 0) {
-      log.debug("Using CLI built-ins in place of NodeTool tools", {
+      log.debug("Using CLI built-ins in place of Wisa tools", {
         replaced: [...replaced]
       });
     }
@@ -709,14 +709,14 @@ export class ClaudeAgentProvider extends BaseProvider {
       model: args.model || undefined,
       // 1 for a single turn; higher when tools may drive multiple rounds.
       maxTurns: plan.config.maxTurns,
-      // Auto-approve NodeTool's MCP tools (this is the no-prompt allowlist, not
+      // Auto-approve Wisa's MCP tools (this is the no-prompt allowlist, not
       // an availability restriction). Empty (pure LLM) when tool-free.
       allowedTools: plan.config.mcp?.allowedTools ?? [],
       // Do NOT load repo .claude / CLAUDE.md / skills.
       settingSources: [],
       // Run without asking for permissions: never prompt AND never deny. This
       // lets the CLI agent use the built-ins `tools` keeps alongside
-      // NodeTool's MCP tools. bypassPermissions requires the explicit
+      // Wisa's MCP tools. bypassPermissions requires the explicit
       // safety flag below.
       permissionMode: "bypassPermissions",
       allowDangerouslySkipPermissions: true,
@@ -732,7 +732,7 @@ export class ClaudeAgentProvider extends BaseProvider {
       // disabling the built-ins there would leave it with nothing.
       //
       // `ToolSearch` is disabled on BOTH paths. It searches tools the CLI has
-      // deferred, and NodeTool defers none — it registers its handful of tools
+      // deferred, and Wisa defers none — it registers its handful of tools
       // in-process — so the search always comes back empty. A model that fell
       // back to it after a mis-named tool call got nothing and stalled the turn.
       // Supplied-only loops also disable Skill and keep all supplied dispatch
@@ -750,7 +750,7 @@ export class ClaudeAgentProvider extends BaseProvider {
           ? ["ToolSearch"]
           : [...BUILTIN_TOOLS, "ToolSearch"],
       tools: plan.config.builtinTools,
-      // Only the host-served NodeTool server. Without this the child also loads
+      // Only the host-served Wisa server. Without this the child also loads
       // the account's claude.ai connectors and the user's MCP servers, and
       // their tool schemas grow every request of the loop.
       strictMcpConfig: true,
@@ -775,7 +775,7 @@ export class ClaudeAgentProvider extends BaseProvider {
       options.outputFormat = plan.config.outputFormat;
     }
     // Anchor the path-scoped built-ins to the run's workspace, which is where
-    // the NodeTool tools they replace were contained.
+    // the Wisa tools they replace were contained.
     if (plan.config.cwd) {
       options.cwd = plan.config.cwd;
     }
@@ -1136,7 +1136,7 @@ function buildChildEnv() {
 }
 
 /**
- * The built-ins one loop turn keeps: those that replace an offered NodeTool
+ * The built-ins one loop turn keeps: those that replace an offered Wisa
  * tool, the web pair when the caller offered any tool, and `Skill` when a
  * skills plugin is loaded.
  */
@@ -1193,7 +1193,7 @@ async function materializeSkillsPlugin(
     JSON.stringify({
       name: SKILLS_PLUGIN_NAME,
       version: "1.0.0",
-      description: "User-defined skills from NodeTool."
+      description: "User-defined skills from Wisa."
     }),
     "utf8"
   );
@@ -1341,7 +1341,7 @@ function toolResultText(content: unknown): string {
 }
 
 /**
- * Build a host-served MCP tool definition that bridges a NodeTool
+ * Build a host-served MCP tool definition that bridges a Wisa
  * {@link ProviderTool} to the harness's tool executor. The JSON-Schema input
  * goes to the CLI unchanged.
  */
@@ -1378,7 +1378,7 @@ function toolDefinition(
 type McpContentBlock = ClaudeToolResultBlock;
 
 /**
- * Decode a NodeTool image content part into an MCP image block (raw base64 +
+ * Decode a Wisa image content part into an MCP image block (raw base64 +
  * mimeType). Returns null for a remote URL we cannot inline — MCP image content
  * is base64-only, so the caller reports that the image could not be shown.
  */

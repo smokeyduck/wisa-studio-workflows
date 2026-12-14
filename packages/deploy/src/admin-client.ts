@@ -1,5 +1,5 @@
 /**
- * HTTP client for the workflow endpoints a deployed NodeTool server exposes.
+ * HTTP client for the workflow endpoints a deployed Wisa server exposes.
  *
  * Only routes the Fastify server actually registers live here. The `/admin/*`
  * surface this client used to carry (db rows, assets, model downloads,

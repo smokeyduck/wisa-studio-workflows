@@ -11,7 +11,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ProcessingContextModelInterfaces } from "@nodetool-ai/runtime-core";
 
 /** The answer to a command or route the sidecar does not serve. */
-export const NEEDS_SERVER_MESSAGE = "This needs a NodeTool server.";
+export const NEEDS_SERVER_MESSAGE = "This needs a Wisa server.";
 
 /** What a route reads its data and keys through. */
 export interface RouteContext {
@@ -116,7 +116,7 @@ export async function serveTrpc(
     return;
   }
   if (context === null) {
-    answerError(response, name, "SERVICE_UNAVAILABLE", "The sidecar is not connected to the NodeTool daemon yet.");
+    answerError(response, name, "SERVICE_UNAVAILABLE", "The sidecar is not connected to the Wisa daemon yet.");
     return;
   }
   try {

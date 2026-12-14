@@ -1,5 +1,5 @@
 /**
- * The Wan2GP server NodeTool runs from the Package Manager's install.
+ * The Wan2GP server Wisa runs from the Package Manager's install.
  *
  * With no `WAN2GP_MCP_URL` configured and Wan2GP installed, the `wangp`
  * provider and the `lib.wan2gp` nodes start `wgp.py --mcp` on a free loopback
@@ -230,7 +230,7 @@ async function startServer(launch: Wan2GPLaunch): Promise<RunningServer> {
   const installDir = path.dirname(path.dirname(launch.sourceDir));
   // A backend that died without stopping its server leaves it holding memory.
   if (await stopRecordedWan2GPServer(installDir, { orphanOnly: true })) {
-    log.info("Stopped a Wan2GP server left running by an earlier NodeTool process");
+    log.info("Stopped a Wan2GP server left running by an earlier Wisa process");
   }
   const port = await freePort();
   const url = `http://127.0.0.1:${port}/mcp`;
@@ -341,7 +341,7 @@ async function freePort(): Promise<number> {
   });
 }
 
-/** Kill the child when NodeTool exits, so no Wan2GP server outlives it. */
+/** Kill the child when Wisa exits, so no Wan2GP server outlives it. */
 function installExitHook(): void {
   if (exitHookInstalled || typeof process === "undefined") return;
   exitHookInstalled = true;

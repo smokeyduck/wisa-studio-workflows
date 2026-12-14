@@ -1,6 +1,6 @@
 # @nodetool-ai/minimax-nodes
 
-MiniMax AI nodes for [NodeTool](https://nodetool.ai).
+MiniMax AI nodes for [Wisa](https://nodetool.ai).
 
 These nodes build [MiniMax API](https://platform.minimax.io/docs/api-reference/api-overview)
 requests themselves so they can expose MiniMax-specific controls that the
@@ -21,7 +21,7 @@ records each call as a generation.
 
 ## Configuration
 
-Set `MINIMAX_API_KEY` in NodeTool's secret store (Settings → API Keys) or as an
+Set `MINIMAX_API_KEY` in Wisa's secret store (Settings → API Keys) or as an
 environment variable. Node code never reads the key.
 
 For text-to-image, select `MiniMax-H3-Image` or `MiniMax-H3-Image-Highspeed` to

@@ -2,7 +2,7 @@
  * Response decoding for the OpenAI Chat Completions dialect.
  *
  * Split out of {@link OpenAICompatProvider} so one function owns the step from
- * a raw `POST /chat/completions` body to the fields NodeTool reads. The live
+ * a raw `POST /chat/completions` body to the fields Wisa reads. The live
  * contract probe and the checked-in raw-response fixtures
  * (`packages/runtime/tests/fixtures/provider-contract/`) run this same
  * function, so a wire change shows up here rather than in a provider method no
@@ -15,7 +15,7 @@ import type {
   ChatCompletionUsage
 } from "./types.js";
 
-/** One tool call as it arrives on the wire, before NodeTool normalizes it. */
+/** One tool call as it arrives on the wire, before Wisa normalizes it. */
 export interface DecodedToolCall {
   id: string;
   name: string;

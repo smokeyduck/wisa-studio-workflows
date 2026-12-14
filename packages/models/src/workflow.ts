@@ -161,8 +161,8 @@ export class Workflow extends DBModel {
   /** The workflow's file, relative to its project's folder. */
   declare file_path: string | null;
   /**
-   * SHA-256 of the file as NodeTool last wrote or imported it. A file with
-   * another hash holds an edit NodeTool has not seen. Null until the row is
+   * SHA-256 of the file as Wisa last wrote or imported it. A file with
+   * another hash holds an edit Wisa has not seen. Null until the row is
    * first synced with a file. A host with no file sync leaves it as it is,
    * and the reconcile then finds the row newer than its untouched file.
    */

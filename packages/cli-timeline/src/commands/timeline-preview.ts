@@ -1,7 +1,7 @@
 /**
  * `nodetool timeline preview` — serve a timeline or a storyboard as a web page
  * for review on a machine with no display, such as a cloud box an agent runs
- * NodeTool on.
+ * Wisa on.
  *
  * Timeline frames come from the export compositor through
  * `runTimelineRender`, so the page shows the pixels an export writes. A

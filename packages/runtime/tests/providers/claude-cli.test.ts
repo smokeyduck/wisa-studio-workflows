@@ -528,7 +528,7 @@ describe("ClaudeAgentProvider over the fake CLI", () => {
     }
   });
 
-  it("runs a NodeTool tool through the CLI loop and emits tool messages", async () => {
+  it("runs a Wisa tool through the CLI loop and emits tool messages", async () => {
     const previous = process.env.FAKE_CLAUDE_MODE;
     process.env.FAKE_CLAUDE_MODE = "tool";
     try {

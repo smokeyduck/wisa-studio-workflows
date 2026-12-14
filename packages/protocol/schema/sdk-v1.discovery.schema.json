@@ -1215,6 +1215,6 @@
   },
   "$id": "https://nodetool.ai/schemas/sdk/v1/discovery.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Public NodeTool SDK v1 discovery and correlated read-only RPC components.",
-  "title": "NodeTool SDK v1 discovery profile"
+  "description": "Public Wisa SDK v1 discovery and correlated read-only RPC components.",
+  "title": "Wisa SDK v1 discovery profile"
 }

@@ -2,7 +2,7 @@
  * The asset index of a project folder (PRD T4, D4, D9).
  *
  * An asset in a project is a file in the project's folder plus a row that
- * names the file by its project-relative path. Files change outside NodeTool:
+ * names the file by its project-relative path. Files change outside Wisa:
  * another app saves over one, the user moves, renames or deletes one, or
  * copies new media in. `reconcileProjectIndex` compares the folder with the
  * rows and brings the rows in line:
@@ -43,7 +43,7 @@
  * offline, because nothing tells the files apart.
  *
  * A reconcile can be limited to a set of changed paths. The folder watcher
- * and NodeTool's own writes do that: it then looks at those paths only and
+ * and Wisa's own writes do that: it then looks at those paths only and
  * scans nothing else.
  *
  * A file that is still being written for an asset is in flux and gets no
@@ -254,7 +254,7 @@ function fingerprintOf(file: FolderFile, hash: string): WorkspaceFingerprint {
 
 /**
  * Create the row of a file that has none. `hash` is its partial hash. A file
- * that gets a thumbnail when it is saved through NodeTool gets one here as
+ * that gets a thumbnail when it is saved through Wisa gets one here as
  * well, stored before the row exists: a client that hears of the new row
  * finds its picture.
  */
@@ -542,7 +542,7 @@ const folderChangeListeners = new Set<ProjectFolderChangeListener>();
 /**
  * Call `listener` when a reconcile changed rows of a project folder, and when
  * the folder watcher saw another app change files in it. A host pushes this
- * to the clients showing the folder's files, which NodeTool's own writes
+ * to the clients showing the folder's files, which Wisa's own writes
  * already reach. Returns a function that removes the listener.
  */
 export function onProjectFolderChanged(
@@ -1042,13 +1042,13 @@ export function reconcileProjectOnOpen(projectId: string, userId: string): void 
 export const WRITE_MAX_PATHS = 2_000;
 
 /**
- * Per workspace: the paths NodeTool wrote since the last reconcile, or null
+ * Per workspace: the paths Wisa wrote since the last reconcile, or null
  * when there were too many or one was not named, and the folder is scanned.
  */
 const writtenPaths = new Map<string, Set<string> | null>();
 
 /**
- * Reconcile after NodeTool wrote in the workspace `workspaceId`, debounced.
+ * Reconcile after Wisa wrote in the workspace `workspaceId`, debounced.
  * Nothing happens unless that workspace is the folder of one of the user's
  * projects. Never throws.
  *

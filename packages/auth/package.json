@@ -48,7 +48,7 @@
     "dist",
     "README.md"
   ],
-  "description": "Authentication and authorization for NodeTool — pluggable auth providers (local, static token, Supabase), user management, and Fastify HTTP middleware",
+  "description": "Authentication and authorization for Wisa — pluggable auth providers (local, static token, Supabase), user management, and Fastify HTTP middleware",
   "keywords": [
     "nodetool",
     "ai",

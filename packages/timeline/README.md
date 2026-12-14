@@ -1,8 +1,8 @@
 # @nodetool-ai/timeline
 
-Core timeline types and status models for the NodeTool timeline feature for [NodeTool](https://nodetool.ai).
+Core timeline types and status models for the Wisa timeline feature for [Wisa](https://nodetool.ai).
 
-The canonical type layer plus pure editing math for NodeTool's video timeline: sequences, tracks, clips, markers, versions, and status values, along with framework-free helpers for splitting, trimming, snapping, placement, and staleness detection. Blend modes are re-exported from `@nodetool-ai/gpu` so the timeline preview compositor agrees with the sketch editor and Compositor node.
+The canonical type layer plus pure editing math for Wisa's video timeline: sequences, tracks, clips, markers, versions, and status values, along with framework-free helpers for splitting, trimming, snapping, placement, and staleness detection. Blend modes are re-exported from `@nodetool-ai/gpu` so the timeline preview compositor agrees with the sketch editor and Compositor node.
 
 ## Install
 
@@ -52,5 +52,5 @@ const [head, tail] = splitClip(clip, 2000);
 
 ## Links
 
-- [NodeTool](https://nodetool.ai)
+- [Wisa](https://nodetool.ai)
 - [GitHub](https://github.com/nodetool-ai/nodetool)

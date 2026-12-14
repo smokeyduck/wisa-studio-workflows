@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 /**
  * End-to-end: the **production** in-browser execution path runs real,
- * decorator-compiled NodeTool node classes inside a real (headless) browser.
+ * decorator-compiled Wisa node classes inside a real (headless) browser.
  *
  * Unlike `browser-workflow.spec.ts` (which uses inline `NodeExecutor`
  * fixtures), this drives `createBrowserRegistry` + `runBrowserWorkflow` — the

@@ -30,7 +30,7 @@ export interface AnalyticsBatch {
   events: AnalyticsEnvelope[];
 }
 
-/** The ingestion path, relative to a NodeTool server or the analytics host. */
+/** The ingestion path, relative to a Wisa server or the analytics host. */
 export const ANALYTICS_INGEST_PATH = "/api/analytics/v1/events";
 
 /**

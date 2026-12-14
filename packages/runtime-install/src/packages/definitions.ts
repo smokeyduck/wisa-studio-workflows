@@ -81,7 +81,7 @@ export const RUNTIME_PACKAGES = {
     id: "nodejs",
     name: "Node.js",
     description:
-      "JavaScript runtime that NodeTool runs on. Required for Node.js-based nodes and npm packages.",
+      "JavaScript runtime that Wisa runs on. Required for Node.js-based nodes and npm packages.",
     category: "language",
     versionRange: "*",
     binaries: {
@@ -95,7 +95,7 @@ export const RUNTIME_PACKAGES = {
     description: "Video/audio downloader from YouTube and other sites.",
     category: "tool",
     versionRange: "*",
-    // No ffmpeg: NodeTool downloads each format separately and muxes them
+    // No ffmpeg: Wisa downloads each format separately and muxes them
     // in process, so yt-dlp never merges.
     condaPackages: ["yt-dlp"],
     verifyBinary: "yt-dlp",
@@ -144,7 +144,7 @@ export const RUNTIME_PACKAGES = {
     id: "node-llama-cpp",
     name: "llama.cpp (in-process)",
     description:
-      "Runs GGUF models inside the NodeTool server — no separate llama.cpp server. Ships Metal on macOS; on Windows and Linux npm pulls the CPU, Vulkan and CUDA builds, which is why the download is large.",
+      "Runs GGUF models inside the Wisa server — no separate llama.cpp server. Ships Metal on macOS; on Windows and Linux npm pulls the CPU, Vulkan and CUDA builds, which is why the download is large.",
     category: "library",
     ...npmSpecs("node-llama-cpp"),
     versionRange: "3.x",
@@ -156,7 +156,7 @@ export const RUNTIME_PACKAGES = {
   "whisper-cpp": new NpmRuntimePackage({
     id: "whisper-cpp",
     name: "whisper.cpp",
-    description: "Transcribes audio inside the NodeTool backend using local GGML models. Includes CPU and available GPU builds for your platform.",
+    description: "Transcribes audio inside the Wisa backend using local GGML models. Includes CPU and available GPU builds for your platform.",
     category: "library",
     ...npmSpecs("whisper-cpp"),
     versionRange: "1.1.3",

@@ -292,7 +292,7 @@ export function discoverSandboxPack(
       continue;
     }
     if (module.kind === "host") {
-      // The trust rule, enforced where a manifest first meets NodeTool: an id
+      // The trust rule, enforced where a manifest first meets Wisa: an id
       // that is not in the registry, or one claimed by a package the registry
       // does not pin it to, never becomes a module. A pack ships no code for a
       // host module, so there is nothing else to read.

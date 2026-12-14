@@ -1,6 +1,6 @@
 ---
 name: ugc-video
-description: "Direct phone-shot creator videos, UGC ads, testimonials, or vlogs in NodeTool. For polished product films, use product-commercial; for an ad's beat structure, pair with commercial-beat-sheet."
+description: "Direct phone-shot creator videos, UGC ads, testimonials, or vlogs in Wisa. For polished product films, use product-commercial; for an ad's beat structure, pair with commercial-beat-sheet."
 ---
 
 **Load `/storyboard-core` first.** It carries the loop, the tool contract,

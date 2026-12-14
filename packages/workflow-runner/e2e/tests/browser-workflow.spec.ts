@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * End-to-end: NodeTool's kernel executes a graph inside a real
+ * End-to-end: Wisa's kernel executes a graph inside a real
  * (headless) browser.
  *
  * The harness bundles `@nodetool-ai/kernel` (with `@nodetool-ai/config`

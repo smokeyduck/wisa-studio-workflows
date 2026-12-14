@@ -57,7 +57,7 @@ export function ValueView({ value }: { value: unknown }): ReactNode {
 
 function MediaView({ value }: { value: Record<string, unknown> }): ReactNode {
   const url = mediaUrl(value);
-  if (!url) return <Placeholder text={`${str(value.type)} (not available outside NodeTool)`} />;
+  if (!url) return <Placeholder text={`${str(value.type)} (not available outside Wisa)`} />;
   switch (value.type) {
     case "image":
       return <img className="nt-image" src={url} alt="" />;
@@ -489,9 +489,9 @@ export function ImageCompareWidget(widget: WidgetProps): ReactNode {
   );
 }
 
-/** Widgets that show a NodeTool document (sketch, timeline, storyboard). */
+/** Widgets that show a Wisa document (sketch, timeline, storyboard). */
 export function DocumentOnlyWidget(widget: WidgetProps & { title: string }): ReactNode {
   const { value } = useWidgetRuntime({ ...widget, bindingMode: "read" });
   if (value == null || value === "") return <Placeholder text={str(widget.props.placeholder)} />;
-  return <Placeholder text={`${widget.title} results open in NodeTool.`} />;
+  return <Placeholder text={`${widget.title} results open in Wisa.`} />;
 }

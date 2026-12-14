@@ -1,6 +1,6 @@
 // Verda-backed `WorkerProvider` (https://api.verda.com/v1).
 //
-// Verda rents VIRTUAL MACHINES, not containers. The NodeTool worker image is
+// Verda rents VIRTUAL MACHINES, not containers. The Wisa worker image is
 // something the guest RUNS, so provisioning is two-layered: pick a CUDA+Docker
 // OS image for the machine, then hand Verda a startup script that runs the
 // worker image on it. `WorkerSpec.osImage` names the former, `WorkerSpec.image`
@@ -227,7 +227,7 @@ export class VerdaProvider implements WorkerProvider {
       image: osImage,
       location_code: locationCode,
       hostname,
-      description: `NodeTool worker (${spec.name})`,
+      description: `Wisa worker (${spec.name})`,
       contract: CONTRACT,
       startup_script_id: scriptId,
       os_volume: {
@@ -336,7 +336,7 @@ export class VerdaProvider implements WorkerProvider {
       image: assertSafeId(plan.v, "volume id"),
       location_code: plan.l,
       hostname: plan.h ?? CONTAINER_NAME,
-      description: "NodeTool worker (resumed)",
+      description: "Wisa worker (resumed)",
       contract: CONTRACT,
     };
     if (plan.s) create.startup_script_id = plan.s;
@@ -516,7 +516,7 @@ export class VerdaProvider implements WorkerProvider {
   }
 
   /**
-   * Create the startup script that turns a bare VM into a NodeTool worker.
+   * Create the startup script that turns a bare VM into a Wisa worker.
    *
    * The script is idempotent: Verda runs it on every boot, including after a
    * resume, and it must not fail on a machine that already has the container.
@@ -534,7 +534,7 @@ export class VerdaProvider implements WorkerProvider {
       .join("\n");
 
     const script = `#!/bin/bash
-# NodeTool worker bootstrap. Rerun-safe: Verda runs it on every boot.
+# Wisa worker bootstrap. Rerun-safe: Verda runs it on every boot.
 set -euo pipefail
 
 mkdir -p ${WORKER_HF_HOME}

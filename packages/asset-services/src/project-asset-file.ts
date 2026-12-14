@@ -50,7 +50,7 @@ export class ProjectFolderUnavailableError extends Error {
 export interface ResolvedProjectFolder {
   projectId: string;
   workspace: Workspace;
-  /** The folder's `.nodetool/` directory, for NodeTool's own files. */
+  /** The folder's `.nodetool/` directory, for Wisa's own files. */
   nodetoolDir: Workspace | null;
 }
 

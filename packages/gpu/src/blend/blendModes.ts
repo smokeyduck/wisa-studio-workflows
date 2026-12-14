@@ -1,5 +1,5 @@
 /**
- * Canonical blend-mode catalog shared by every NodeTool compositor:
+ * Canonical blend-mode catalog shared by every Wisa compositor:
  *
  *   - the sketch editor (WebGPU + Canvas2D layer compositing)
  *   - the timeline preview compositor (WebGPU clip compositing)

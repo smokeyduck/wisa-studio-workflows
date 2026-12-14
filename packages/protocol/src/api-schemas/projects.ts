@@ -8,7 +8,7 @@ import { timelineTrack } from "./timeline.js";
 
 /**
  * What deleting the project does to its folder: `trash` moves a local folder
- * NodeTool created to the trash, `remove` deletes a cloud folder NodeTool
+ * Wisa created to the trash, `remove` deletes a cloud folder Wisa
  * created, and `keep` leaves a folder the user brought with every file except
  * `.nodetool/`.
  */
@@ -18,7 +18,7 @@ export type ProjectFolderDeletePlan = z.infer<typeof projectFolderDeletePlan>;
 /**
  * The project's folder. `path` is the absolute directory, or null for a cloud
  * project, whose folder is a key prefix in object storage. `origin` is
- * `created` when NodeTool made the folder and `adopted` when the user brought
+ * `created` when Wisa made the folder and `adopted` when the user brought
  * it. `workspace_id` names the workspace row a client lists and reads the
  * folder's files through. `on_delete` is what the server does to the folder
  * when the project is deleted, which the confirmation dialog states.

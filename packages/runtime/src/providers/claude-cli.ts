@@ -12,7 +12,7 @@
  *  - The CLI sends `mcp_message` requests for those host-served servers. Each
  *    wraps one JSON-RPC message (`initialize`, `tools/list`, `tools/call`, a
  *    notification). The host answers with the JSON-RPC response. This is how
- *    NodeTool's tools run in this process while the CLI drives the loop, with
+ *    Wisa's tools run in this process while the CLI drives the loop, with
  *    no MCP server listening on a port.
  *
  * This module finds the `claude` executable, turns {@link ClaudeCliOptions}

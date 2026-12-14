@@ -2567,7 +2567,7 @@ export interface RunSandboxOptions {
    */
   modules?: SandboxModuleResolution;
   /**
-   * NodeTool's own modules — `@nodetool-ai/sandbox-nodetool/<namespace>` — and
+   * Wisa's own modules — `@nodetool-ai/sandbox-nodetool/<namespace>` — and
    * the dispatcher behind them. Host-declared: they never pass through the
    * consent allowlist {@link modules} is resolved against, because consent
    * gates third-party code and these are the platform's own surface, mounted

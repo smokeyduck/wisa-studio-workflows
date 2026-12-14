@@ -53,7 +53,7 @@ export const WORKFLOW_FILE_SUFFIX = ".workflow.json";
 export const WORKFLOW_FILE_FORMAT = "nodetool.workflow";
 /** The name of the version that keeps a workflow as it was before an import. */
 export const WORKFLOW_FILE_EDIT_VERSION_NAME = "Before file edit";
-/** The name of the version that keeps a file edit a save in NodeTool replaced. */
+/** The name of the version that keeps a file edit a save in Wisa replaced. */
 export const WORKFLOW_FILE_REPLACED_VERSION_NAME = "File edit replaced by a save";
 
 /** The workflow fields a workflow file carries. */
@@ -203,7 +203,7 @@ export const workflowFileAdapter: DocumentFileAdapter<
         ? WORKFLOW_FILE_REPLACED_VERSION_NAME
         : WORKFLOW_FILE_EDIT_VERSION_NAME,
       description: replaced
-        ? "The graph of the workflow file that a save in NodeTool replaced"
+        ? "The graph of the workflow file that a save in Wisa replaced"
         : "The workflow as it was before its file was edited",
       graph: row.graph,
       version: await WorkflowVersion.nextVersion(row.id),

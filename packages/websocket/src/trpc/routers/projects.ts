@@ -514,7 +514,7 @@ export const projectsRouter = router({
 
   /**
    * Write the file of a workflow or timeline again from the document, for a
-   * document whose file is missing. A file edit at the path that NodeTool has
+   * document whose file is missing. A file edit at the path that Wisa has
    * not seen is kept as a version first, and an invalid one is not replaced.
    */
   restoreDocumentFile: protectedProcedure

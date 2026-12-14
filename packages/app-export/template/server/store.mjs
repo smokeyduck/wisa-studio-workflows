@@ -1,9 +1,9 @@
 /**
- * The records NodeTool keeps in its database, kept in files instead.
+ * The records Wisa keeps in its database, kept in files instead.
  *
  * Generative nodes save what they make as assets, and timeline, script,
  * storyboard and sketch nodes save documents they read back by id. Inside
- * NodeTool those land in the database. Here an asset is a file in storage at
+ * Wisa those land in the database. Here an asset is a file in storage at
  * `<userId>/<id>.<ext>`, the key `asset://<id>.<ext>` resolves to, with its
  * name and metadata in `assets.json`. A document is one JSON file under
  * `documents/<kind>/`.

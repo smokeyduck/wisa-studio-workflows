@@ -107,9 +107,9 @@ describe("skill catalog lines", () => {
   it("cuts the first sentence at its first clause break", () => {
     expect(
       catalogLine(
-        "Do or automate web tasks in NodeTool: search, read pages, extract data."
+        "Do or automate web tasks in Wisa: search, read pages, extract data."
       )
-    ).toBe("Do or automate web tasks in NodeTool");
+    ).toBe("Do or automate web tasks in Wisa");
     expect(
       catalogLine("Build, edit or render a sketch (image document), with layers.")
     ).toBe("Build, edit or render a sketch");

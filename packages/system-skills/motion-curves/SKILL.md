@@ -1,6 +1,6 @@
 ---
 name: motion-curves
-description: Write NodeTool timeline animation curves by hand or bake a JavaScript body into curves once. Use for overshoot, bounce, anticipation, arcs, path draw-on, style-property animation, or motion a preset cannot express.
+description: Write Wisa timeline animation curves by hand or bake a JavaScript body into curves once. Use for overshoot, bounce, anticipation, arcs, path draw-on, style-property animation, or motion a preset cannot express.
 ---
 
 # Motion Curves → animation nobody had a preset for

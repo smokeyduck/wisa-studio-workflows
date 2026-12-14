@@ -126,7 +126,7 @@ function pushWorkspaceFileChange(workspaceId: string, userId: string): void {
 /**
  * Push a change the reconciler or the folder watcher found in a project
  * folder: another app renamed, added or removed a file, and the rows follow.
- * NodeTool's own writes are pushed where they are made.
+ * Wisa's own writes are pushed where they are made.
  */
 async function pushProjectFolderChange(change: {
   projectId: string;

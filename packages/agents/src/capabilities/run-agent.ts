@@ -39,7 +39,7 @@ const MAX_TURNS = 40;
 const SUBMIT_TOOL = "submit_result";
 
 const AGENT_CONTRACT =
-  "You are an agent working inside a NodeTool run. Work on the task with the " +
+  "You are an agent working inside a Wisa run. Work on the task with the " +
   "tools you have. Read every tool result before your next step, and correct " +
   "a call that failed. Do not invent tool results or resource ids.";
 

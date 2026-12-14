@@ -1,5 +1,5 @@
 /**
- * Inject a NodeTool asset into a page `<input type="file">`.
+ * Inject a Wisa asset into a page `<input type="file">`.
  *
  * Two paths, tried in order:
  *

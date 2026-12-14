@@ -55,8 +55,8 @@ export class JsScript extends DBModel {
   /** The JS script's file, relative to its project's folder. */
   declare file_path: string | null;
   /**
-   * SHA-256 of the file as NodeTool last wrote or imported it. A file with
-   * another hash holds an edit NodeTool has not seen.
+   * SHA-256 of the file as Wisa last wrote or imported it. A file with
+   * another hash holds an edit Wisa has not seen.
    */
   declare file_hash: string | null;
   /** What the last reconcile found wrong with the file, or null. */

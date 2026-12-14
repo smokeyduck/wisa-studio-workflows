@@ -275,7 +275,7 @@ describe.skipIf(!LIVE)("ClaudeAgentProvider end to end (real Claude Code CLI)", 
   // Agent loop and tools
   // -------------------------------------------------------------------------
 
-  it("runs NodeTool tools in the CLI loop through the host-served MCP server", async () => {
+  it("runs Wisa tools in the CLI loop through the host-served MCP server", async () => {
     const { provider, sessions } = recordingProvider();
     const executed: ToolCall[] = [];
     const items = await collect(
@@ -351,7 +351,7 @@ describe.skipIf(!LIVE)("ClaudeAgentProvider end to end (real Claude Code CLI)", 
     expect(textOf(items).toLowerCase()).toContain("red");
   }, TIMEOUT);
 
-  it("replaces NodeTool file tools with the CLI's built-ins scoped to the workspace", async () => {
+  it("replaces Wisa file tools with the CLI's built-ins scoped to the workspace", async () => {
     const { provider, sessions } = recordingProvider();
     let nodetoolReadCalled = false;
     const items = await collect(

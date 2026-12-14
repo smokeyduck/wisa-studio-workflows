@@ -143,7 +143,7 @@ describe("handleChatMessage: system prompt", () => {
     );
     const first = capturedMessages[0] as { role: string; content: string };
     expect(first.role).toBe("system");
-    expect(first.content).toContain("NodeTool's chat assistant");
+    expect(first.content).toContain("Wisa's chat assistant");
 
     await runner.disconnect();
   });

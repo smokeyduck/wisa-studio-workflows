@@ -25,7 +25,7 @@ const issued = new WeakMap<InstallAuthorization, AuthorizedScope>();
 const runCommands = new Set<InstallCommandContext>(["run", "debug", "node-run", "workflows-run"]);
 
 export function installPromptMessage(selection: InstallSelection): string {
-  const lines = ["Install these NodeTool packages?"];
+  const lines = ["Install these Wisa packages?"];
   const installed = new Set(selection.installedIds);
   const installedLibraries = new Set(selection.installedLibraries);
   for (const pack of selection.packs.filter((entry) => !installed.has(entry.id))) {

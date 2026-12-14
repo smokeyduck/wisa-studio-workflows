@@ -393,7 +393,7 @@ describe("validateCodeNodeBody — sandbox packages", () => {
     expect(issue?.message).toContain("@acme/nodetool-missing");
   });
 
-  it("names the package to install when the missing specifier is one NodeTool ships", () => {
+  it("names the package to install when the missing specifier is one Wisa ships", () => {
     const issues = validateCodeNodeBody(
       importing(
         'import yaml from "@nodetool-ai/sandbox-yaml";\nreturn { out: yaml.load("a: 1") };',
@@ -405,7 +405,7 @@ describe("validateCodeNodeBody — sandbox packages", () => {
     expect(issue?.message).toContain("Install @nodetool-ai/sandbox-yaml");
   });
 
-  it("guesses no package name for a specifier NodeTool does not ship", () => {
+  it("guesses no package name for a specifier Wisa does not ship", () => {
     const issues = validateCodeNodeBody(
       importing('import { x } from "@nope/pack";\nreturn { out: x };', {
         sandboxModuleCatalog: fakeCatalog()

@@ -9,7 +9,7 @@ Specifier: `@nodetool-ai/sandbox-pdf`. Import it at the top of the body.
 
 pdf-parse drives pdf.js, which needs Node builtins and a canvas; it is not a
 guest-module candidate. This pack is a **host module**: the import resolves to a
-generated facade over NodeTool's own implementation.
+generated facade over Wisa's own implementation.
 
 ## extractText — whole document to plain text
 

@@ -1,5 +1,5 @@
 /**
- * MCP (Model Context Protocol) server for NodeTool.
+ * MCP (Model Context Protocol) server for Wisa.
  *
  * The mount exposes the CodeAct action, direct image/discovery tools, and
  * renderer steering tools on the CodeAct belt. A connected editor is reached
@@ -68,7 +68,7 @@ export interface McpServerOptions {
  * because the caller cannot see which mount answered them.
  */
 export const MCP_SCOPE_REQUIRED_MESSAGE =
-  "NodeTool MCP sessions must be bound to a user. This mount could not " +
+  "Wisa MCP sessions must be bound to a user. This mount could not " +
   "authenticate one. Fix: sign in so the mount can bind the session's user id, " +
   "or run `nodetool mcp serve` for a single-user stdio mount.";
 
@@ -100,7 +100,7 @@ export function createMcpServer(options?: McpServerOptions): McpServer {
 
   const server = new McpServer(
     {
-      name: "NodeTool API Server",
+      name: "Wisa API Server",
       version: "1.0.0"
     },
     {
@@ -131,13 +131,13 @@ export async function forwardMcpStdioToLocalServer(
     throw new Error("The stdio MCP forwarder only connects to loopback");
   }
 
-  // An MCP handshake proves that the port belongs to a reachable NodeTool MCP
+  // An MCP handshake proves that the port belongs to a reachable Wisa MCP
   // mount. A health check alone could select an unrelated process on this port.
   const probe = new Client({ name: "nodetool-mcp-probe", version: "1.0.0" });
   const probeTransport = new StreamableHTTPClientTransport(endpoint);
   try {
     await probe.connect(probeTransport, { timeout: 5000 });
-    if (probe.getServerVersion()?.name !== "NodeTool API Server") {
+    if (probe.getServerVersion()?.name !== "Wisa API Server") {
       return false;
     }
   } catch {
@@ -301,7 +301,7 @@ export async function forwardMcpStdioToLocalServer(
           id: message.id,
           error: {
             code: ErrorCode.ConnectionClosed,
-            message: `NodeTool server request failed: ${reason}`
+            message: `Wisa server request failed: ${reason}`
           }
         });
       }
@@ -803,7 +803,7 @@ export async function handleMcpHttpRequest(
     return jsonRpcError(
       500,
       ErrorCode.InternalError,
-      "The NodeTool MCP server failed to handle this request. Retry it."
+      "The Wisa MCP server failed to handle this request. Retry it."
     );
   }
 }

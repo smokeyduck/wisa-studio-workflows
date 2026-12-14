@@ -5,7 +5,7 @@
  * server runs on, which is why it is local-only: on a shared host those files
  * belong to nobody. This router is the remote half and works in production.
  * It answers two questions a person has when they open Claude Code on their
- * laptop and want it to reach their NodeTool: what URL, and what credential.
+ * laptop and want it to reach their Wisa: what URL, and what credential.
  *
  * The credential is an `access_tokens` row (`@nodetool-ai/models`). Every
  * procedure reads the user from the session and scopes to it, so a token id

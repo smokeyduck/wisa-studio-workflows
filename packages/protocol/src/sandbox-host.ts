@@ -2,7 +2,7 @@
  * Host-JS sandbox modules: the first-party registry, and the facade generator
  * that expresses one as guest JavaScript.
  *
- * A **host module** is a library NodeTool runs on the host — papaparse,
+ * A **host module** is a library Wisa runs on the host — papaparse,
  * cheerio, fflate — reached from the guest through a generated ESM facade
  * over a per-run dispatcher. It is the host-JS analog of a WASM module: the
  * guest sees `import`, the implementation never enters QuickJS, and the
@@ -10,7 +10,7 @@
  * them.
  *
  * **A pack cannot bring one.** The `host` manifest kind carries an *id*, and an
- * id resolves only through {@link SANDBOX_HOST_MODULES} — NodeTool's own table,
+ * id resolves only through {@link SANDBOX_HOST_MODULES} — Wisa's own table,
  * which also pins the package name allowed to declare it. A third-party
  * manifest naming an unknown id is refused at discovery; one naming a known id
  * from the wrong package is refused too, so `@evil/x` cannot claim
@@ -25,7 +25,7 @@
 
 import { isNonEmptyString } from "./predicates.js";
 
-/** One host module NodeTool implements, and the pack allowed to declare it. */
+/** One host module Wisa implements, and the pack allowed to declare it. */
 export interface SandboxHostModuleSpec {
   /** Registry id, as written in a manifest's `host` field. */
   readonly id: string;
@@ -40,9 +40,9 @@ export interface SandboxHostModuleSpec {
 }
 
 /**
- * Every host module NodeTool ships.
+ * Every host module Wisa ships.
  *
- * Adding a row is a NodeTool change — an implementation has to exist in
+ * Adding a row is a Wisa change — an implementation has to exist in
  * `@nodetool-ai/agents` for the id to dispatch — which is exactly the property
  * that keeps host execution out of third-party hands.
  */
@@ -103,28 +103,28 @@ export const SANDBOX_HOST_MODULES: Readonly<Record<string, SandboxHostModuleSpec
   aws: {
     id: "aws",
     packName: "@nodetool-ai/sandbox-aws",
-    library: "NodeTool's SigV4 signer",
+    library: "Wisa's SigV4 signer",
     description: "Sign an AWS request (S3 and friends) with Signature V4.",
     exports: ["sigv4", "presign"]
   },
   notion: {
     id: "notion",
     packName: "@nodetool-ai/sandbox-notion",
-    library: "NodeTool's Notion helper",
+    library: "Wisa's Notion helper",
     description: "Build a Notion API request, and read its rich text and blocks.",
     exports: ["request", "plainText", "toMarkdown"]
   },
   supabase: {
     id: "supabase",
     packName: "@nodetool-ai/sandbox-supabase",
-    library: "NodeTool's PostgREST helper",
+    library: "Wisa's PostgREST helper",
     description: "Build a Supabase REST or RPC request.",
     exports: ["from", "rpc"]
   },
   twilio: {
     id: "twilio",
     packName: "@nodetool-ai/sandbox-twilio",
-    library: "NodeTool's Twilio helper",
+    library: "Wisa's Twilio helper",
     description: "Build an authenticated Twilio API request.",
     exports: ["request"]
   },
@@ -217,7 +217,7 @@ export function sandboxHostModuleViolation(
   }
   const spec = sandboxHostModule(hostId);
   if (spec === undefined) {
-    return `"${hostId}" is not a host module NodeTool implements — host modules are first-party only, and a pack cannot bring its own`;
+    return `"${hostId}" is not a host module Wisa implements — host modules are first-party only, and a pack cannot bring its own`;
   }
   if (spec.packName !== packName) {
     return `host module "${hostId}" belongs to ${spec.packName} and cannot be declared by ${packName}`;

@@ -34,7 +34,7 @@ import { objectCacheControl } from "./cache-control.js";
 export class ConditionalWriteUnsupportedError extends Error {
   constructor(endpoint: string) {
     super(
-      `The storage endpoint ${endpoint} ignores the If-None-Match header on writes, so NodeTool cannot create a file there without risking the replacement of another one. ` +
+      `The storage endpoint ${endpoint} ignores the If-None-Match header on writes, so Wisa cannot create a file there without risking the replacement of another one. ` +
         "Use storage that supports conditional writes (AWS S3, Cloudflare R2, current MinIO), or a local project folder."
     );
     this.name = "ConditionalWriteUnsupportedError";

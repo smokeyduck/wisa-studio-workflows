@@ -5,7 +5,7 @@
  * Two steps, so a host can store media between them: `readPremiereXml` parses
  * the sequence and lists the files it uses, and `premiereToTimeline` builds
  * tracks, clips and markers once the host says which asset holds each file.
- * What has no NodeTool counterpart (transitions, nested sequences, generators,
+ * What has no Wisa counterpart (transitions, nested sequences, generators,
  * effects other than opacity, speed and level) is reported, never guessed.
  */
 import { makeClip, makeTrack } from "./defaults.js";
@@ -506,7 +506,7 @@ export function premiereToTimeline(
   const byId = new Map(sequence.clips.map((clip) => [clip.id, clip]));
 
   // A Premiere video clip's own sound arrives as a linked audio clip of the
-  // same file. NodeTool plays a video's sound from the video clip, so that
+  // same file. Wisa plays a video's sound from the video clip, so that
   // audio clip folds into it rather than playing twice.
   const folded = new Map<string, PremiereClip>();
   for (const clip of sequence.clips) {

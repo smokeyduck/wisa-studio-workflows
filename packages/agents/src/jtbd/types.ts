@@ -1,5 +1,5 @@
 /**
- * Jobs to be done — the agent-intent layer over NodeTool's surfaces.
+ * Jobs to be done — the agent-intent layer over Wisa's surfaces.
  *
  * The repo already catalogues two things: `SURFACES` (what a product owner
  * ships) and `CAPABILITY_COVERAGE` (what a tool call can do). Neither answers

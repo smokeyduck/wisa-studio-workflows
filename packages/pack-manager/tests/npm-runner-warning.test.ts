@@ -15,5 +15,5 @@ it("future npm versions warn on stderr while version detection still succeeds", 
 it("captured installer commands route warnings to their supplied reporter", async () => {
   const warning = vi.fn();
   await runInstallerNpm(".", ["install"], { mode: "local", dryRun: true, onWarning: warning });
-  expect(warning).toHaveBeenCalledWith("npm 12.0.0 has not been tested with the NodeTool installer.");
+  expect(warning).toHaveBeenCalledWith("npm 12.0.0 has not been tested with the Wisa installer.");
 });

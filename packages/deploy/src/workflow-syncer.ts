@@ -1,5 +1,5 @@
 /**
- * WorkflowSyncer — pushes a locally stored workflow to a remote NodeTool
+ * WorkflowSyncer — pushes a locally stored workflow to a remote Wisa
  * instance over `PUT /api/workflows/:id`.
  */
 

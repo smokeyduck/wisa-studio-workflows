@@ -187,7 +187,7 @@ function isNodeBuiltin(specifier: string): boolean {
   );
 }
 
-/** NodeTool's own guest modules — not pack declarations. */
+/** Wisa's own guest modules — not pack declarations. */
 function isCapabilitySpecifier(specifier: string): boolean {
   return (
     specifier === SANDBOX_CAPABILITY_PACK ||
@@ -675,7 +675,7 @@ function emitContractIssues(
  * content digest that moved since the workflow was saved (warning — resolution
  * always uses what is installed).
  *
- * When the missing specifier is one NodeTool ships, the error also says which
+ * When the missing specifier is one Wisa ships, the error also says which
  * package to install. Every other unknown specifier gets no hint: guessing a
  * package name for a workflow author is worse than saying nothing.
  */

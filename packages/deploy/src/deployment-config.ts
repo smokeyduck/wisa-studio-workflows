@@ -1,5 +1,5 @@
 /**
- * Deployment configuration management for NodeTool.
+ * Deployment configuration management for Wisa.
  *
  * This module provides a Terraform-like deployment configuration system where all
  * deployments (self-hosted, RunPod, GCP) are managed through a single deployment.yaml file.
@@ -232,7 +232,7 @@ export type DefaultsConfig = z.infer<typeof DefaultsConfigSchema>;
 /**
  * Discriminated union for deployment types.
  *
- * NodeTool only publishes a generic Docker self-host server. GPU workers are a
+ * Wisa only publishes a generic Docker self-host server. GPU workers are a
  * separate subsystem (`@nodetool-ai/compute`), not a deployment target.
  */
 const AnyDeploymentSchema = z.discriminatedUnion("type", [

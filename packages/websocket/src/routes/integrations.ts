@@ -1,5 +1,5 @@
 /**
- * Integration routes — linking an external messaging account to a NodeTool
+ * Integration routes — linking an external messaging account to a Wisa
  * user, and exchanging that mapping for a short-lived delegated token.
  *
  * The caller is a bridge process (the Telegram bot, later Discord), not a
@@ -9,7 +9,7 @@
  * A server without that env var registers none of this — every path 404s.
  *
  * The bridge never holds a user credential. It proves *which external account*
- * is speaking; the server decides which NodeTool user that is, and mints a
+ * is speaking; the server decides which Wisa user that is, and mints a
  * token scoped to them. Tenant isolation is then the server's usual rules.
  */
 
@@ -246,7 +246,7 @@ export function createIntegrationRoutes(
       if (!identity) {
         reply
           .status(404)
-          .send({ error: "This account is not linked to a NodeTool user" });
+          .send({ error: "This account is not linked to a Wisa user" });
         return;
       }
 

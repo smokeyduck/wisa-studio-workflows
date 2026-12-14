@@ -18,7 +18,7 @@ const CORE_VARIABLES: readonly EnvVariable[] = [
     description: "Encrypts the local secret store, at least 32 characters (`openssl rand -base64 32`). Without it, command features read the key from the system keychain, which a headless machine lacks. Keep it: secrets stored with one key cannot be read with another." },
   { name: "NODETOOL_ENV_FILE", group: "local", secret: false, usedBy: ["every command"], description: "An extra env file, loaded before ./.env.local, ./.env, ~/.nodetool/.env and ~/.env." },
   { name: "NODETOOL_USER_ID", group: "local", secret: false, usedBy: ["secrets", "run", "serve"], description: "Local user whose secrets are read and written. Default \"1\", shared with the desktop app." },
-  { name: "DB_PATH", group: "local", secret: false, usedBy: ["secrets", "run", "info"], description: "SQLite database that holds the local secret store. Default nodetool.sqlite3 in the NodeTool data directory." },
+  { name: "DB_PATH", group: "local", secret: false, usedBy: ["secrets", "run", "info"], description: "SQLite database that holds the local secret store. Default nodetool.sqlite3 in the Wisa data directory." },
   { name: "DATABASE_URL", group: "local", secret: true, usedBy: ["secrets", "run"], description: "Database connection string, used instead of DB_PATH when set." },
   { name: "NODETOOL_TEXT_MODEL", group: "local", secret: false, usedBy: ["text", "nodes --example"], description: "Default model for `nodetool text`." },
   { name: "OPENAI_BASE_URL", group: "local", secret: false, usedBy: ["text", "run", "serve"], description: "An OpenAI-compatible endpoint on a public HTTPS host for `nodetool text` and the built-in OpenAI nodes. Loopback, private and .local hosts are refused." },
@@ -100,7 +100,7 @@ export function missingCredentialMessage(name: string, store: SecretStoreState):
 /** The commented template `nodetool env init` writes. Every value is left empty. */
 export function envTemplate(): string {
   const lines = [
-    "# NodeTool CLI environment.",
+    "# Wisa CLI environment.",
     "# Copy this file to .env (project) or ~/.nodetool/.env (every project) and fill in",
     "# only what you use. Keep the copy private: chmod 600, and never commit it.",
     "#",

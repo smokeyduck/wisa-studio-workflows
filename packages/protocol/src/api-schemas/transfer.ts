@@ -82,7 +82,7 @@ export type TransferOperation = z.infer<typeof transferOperation>;
 
 /**
  * A path relative to the project folder. It names a file inside the folder,
- * never `.nodetool/`, which NodeTool keeps for itself.
+ * never `.nodetool/`, which Wisa keeps for itself.
  */
 export const workspacePath = z
   .string()
