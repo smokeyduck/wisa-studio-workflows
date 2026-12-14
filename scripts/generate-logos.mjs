@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates every NodeTool logo and app icon from the master logo,
+// Regenerates every Wisa logo and app icon from the master logo,
 // brand/nodetool-logo.svg. Edit the master, then run:
 //
 //   npm run generate:logos

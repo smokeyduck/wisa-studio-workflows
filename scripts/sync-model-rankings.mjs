@@ -5,7 +5,7 @@
  * quality rankings behind `getModelRank` / `rankedForTask`.
  *
  * The canonical id is the leaderboard's own `slug`. The route universe is what
- * NodeTool's providers list (`rankings/routes.mjs`): each AA row is matched to
+ * Wisa's providers list (`rankings/routes.mjs`): each AA row is matched to
  * the `<provider>:<model_id>` routes whose id or name answers to the row's exact
  * key (`rankings/match.mjs`), and every matched route is written under its
  * `<provider_id>:<model_id>` key — so runtime does no matching at all and every

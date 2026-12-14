@@ -1,4 +1,4 @@
-# NodeTool daemon (native/daemon/): build the standalone CMake project and run
+# Wisa daemon (native/daemon/): build the standalone CMake project and run
 # its tst_daemon_* suites through ctest. Legs: Linux Release, Linux under
 # AddressSanitizer with UndefinedBehaviorSanitizer, Linux under ThreadSanitizer
 # (native/AGENTS.md rule 15), macOS Release, Windows Release and Windows

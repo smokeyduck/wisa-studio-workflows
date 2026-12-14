@@ -18,7 +18,7 @@ resolution can still be published. Rendering is sequential.
 changes the media directory from `~/.cache/nodetool/preset-previews`. Media output
 inside the repository is rejected. Dry runs require neither Chrome nor credentials.
 
-Before rendering, connect the NodeTool Chrome extension and open
+Before rendering, connect the Wisa Chrome extension and open
 <https://dreamina.capcut.com> in Chrome. Sign in, bring that tab to the front,
 and keep Chrome available throughout the batch. Rendering spends Dreamina credits.
 The preflight checks the native extension bridge and attaches to the Dreamina tab.
@@ -28,7 +28,7 @@ the batch continues, and the script exits non-zero so a rerun retries it.
 
 Publishing requires `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and
 `PRESET_PREVIEWS_BUCKET` in the environment. Create that bucket as public first.
-The shipped previews live in the public `preset-previews` bucket of the NodeTool
+The shipped previews live in the public `preset-previews` bucket of the Wisa
 Supabase project.
 The script uses the storage adapter to upload a muted MP4 of up to three seconds
 and a JPEG poster at most 960 pixels wide, updates the preset JSON, and

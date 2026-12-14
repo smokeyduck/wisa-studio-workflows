@@ -57,4 +57,4 @@ RUN groupadd --gid 1001 runner \
 ENV NODETOOL_CI_IMAGE=1
 
 LABEL org.opencontainers.image.source="https://github.com/nodetool-ai/nodetool" \
-      org.opencontainers.image.description="NodeTool CI image: system packages for the Linux Node and TypeScript jobs"
+      org.opencontainers.image.description="Wisa CI image: system packages for the Linux Node and TypeScript jobs"

@@ -68,14 +68,14 @@ describe("original publication identity", () => {
     const { run, jobs } = runFixture();
     expect(originalPublication(run, jobs)).toEqual(original);
     for (const field of ["path", "head_sha", "event", "conclusion"]) {
-      expect(() => originalPublication({ ...run, [field]: "other" }, jobs)).toThrow("failed NodeTool publication");
+      expect(() => originalPublication({ ...run, [field]: "other" }, jobs)).toThrow("failed Wisa publication");
     }
-    expect(() => originalPublication({ ...run, repository: { full_name: "someone/else" } }, jobs)).toThrow("failed NodeTool publication");
+    expect(() => originalPublication({ ...run, repository: { full_name: "someone/else" } }, jobs)).toThrow("failed Wisa publication");
     expect(() => originalPublication(run, [{ ...jobs[0], run_id: 456 }])).toThrow("job is missing");
     const tagPush = { ...run, event: "push", head_branch: "v0.8.6" };
     expect(originalPublication(tagPush, jobs)).toEqual({ ...original, event: "push", ref: "refs/tags/v0.8.6" });
     for (const head_branch of ["main", "v0.8.6-a1", "v0.8.6-nightly.20261018.1"]) {
-      expect(() => originalPublication({ ...tagPush, head_branch }, jobs)).toThrow("failed NodeTool publication");
+      expect(() => originalPublication({ ...tagPush, head_branch }, jobs)).toThrow("failed Wisa publication");
     }
     jobs[0].steps[3].conclusion = "failure";
     expect(() => originalPublication(run, jobs)).toThrow("did not complete");

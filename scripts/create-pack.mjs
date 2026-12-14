@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Scaffold a new NodeTool node pack.
+ * Scaffold a new Wisa node pack.
  *
  *   node scripts/create-pack.mjs <package-name> [target-dir]
  *   npm run create:pack -- <package-name> [target-dir]
@@ -47,7 +47,7 @@ const files = {
       name,
       type: "module",
       version: "0.1.0",
-      description: "Custom NodeTool node pack",
+      description: "Custom Wisa node pack",
       main: "dist/index.js",
       types: "dist/index.d.ts",
       scripts: {
@@ -125,7 +125,7 @@ import { ReverseTextNode } from "./nodes/reverse-text.js";
 
 export const ALL_NODES: readonly NodeClass[] = [ReverseTextNode];
 
-/** Called by the NodeTool server's pack loader at startup. */
+/** Called by the Wisa server's pack loader at startup. */
 export function register(registry: NodeRegistry): void {
   for (const nodeClass of ALL_NODES) {
     registry.register(nodeClass);
@@ -147,7 +147,7 @@ describe("ReverseTextNode", () => {
 
   "README.md": `# ${name}
 
-A custom node pack for [NodeTool](https://nodetool.ai).
+A custom node pack for [Wisa](https://nodetool.ai).
 
 ## Develop
 
@@ -157,10 +157,10 @@ npm run build   # compile to dist/
 npm test
 \`\`\`
 
-## Install into NodeTool
+## Install into Wisa
 
 The \`nodetool\` field in \`package.json\` marks this as a node pack. Install it
-where the NodeTool server can resolve it and restart the server — the pack
+where the Wisa server can resolve it and restart the server — the pack
 loader discovers it automatically and registers its nodes.
 
 \`\`\`bash

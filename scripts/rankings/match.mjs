@@ -2,7 +2,7 @@
  * Bridge an Artificial Analysis leaderboard row to the provider routes that
  * serve that model.
  *
- * The route universe is what NodeTool's own providers list
+ * The route universe is what Wisa's own providers list
  * (`scripts/rankings/routes.mjs`): every `<provider>:<model_id>` a user can
  * select. The canonical id is the leaderboard's own `slug`, so no outside
  * catalog names the models and a model needs nothing but a provider route to be

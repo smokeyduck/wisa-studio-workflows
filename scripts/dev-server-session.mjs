@@ -12,7 +12,7 @@ const windows = process.platform === "win32";
 export const serverUrl = "http://127.0.0.1:7777";
 const serverStartTimeoutMs = 120_000;
 
-// The user's database in the NodeTool data folder, as getNodetoolDataDir in
+// The user's database in the Wisa data folder, as getNodetoolDataDir in
 // packages/config/src/paths.ts finds it. The native apps' local runs read
 // assets and workspaces from the same folder. A checkout's .env can name
 // another database (.env.example sets ./nodetool.db), so the server gets this

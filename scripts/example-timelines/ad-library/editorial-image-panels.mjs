@@ -5,7 +5,7 @@
 // `node scripts/example-timelines/ad-library.mjs build editorial-image-panels`
 // writes marketing/recipe-assets/ad-library/editorial-image-panels.timeline.json.
 //
-// The stills ship with NodeTool under package://nodetool-base/timelines/prism
+// The stills ship with Wisa under package://nodetool-base/timelines/prism
 // (scripts/example-timelines/prism-stills.mjs made them) against chroma
 // green, so each is keyed onto a tinted panel. A panel is a crop of its still
 // sized to its grid cell. The first panel narrows into its column and later

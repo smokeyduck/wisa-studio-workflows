@@ -32,7 +32,7 @@ name: GenSpend Pricing Sync
 # non-zero — a moved price with no PR is not a green run.
 #
 # The sync matches GenSpend models against the models each provider enumerates
-# in NodeTool, so it needs the backend packages built. No provider API keys: the
+# in Wisa, so it needs the backend packages built. No provider API keys: the
 # listings it reads are static or manifest-backed, and the GenSpend API is
 # public and read-only.
 

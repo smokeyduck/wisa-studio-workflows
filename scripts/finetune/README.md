@@ -1,6 +1,6 @@
-# Fine-tuning a local model for NodeTool chat
+# Fine-tuning a local model for Wisa chat
 
-This folder trains a local model on NodeTool's own product chat. The data comes
+This folder trains a local model on Wisa's own product chat. The data comes
 from graded runs: a model takes a task through the real chat turn, the task's
 checks grade the world it left behind, and only runs that pass become training
 records. Training is QLoRA with [Unsloth](https://unsloth.ai/docs/models/gemma-4/train).

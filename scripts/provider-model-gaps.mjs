@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Report models a provider's own catalog lists that NodeTool does not ship.
+ * Report models a provider's own catalog lists that Wisa does not ship.
  *
  * The FAL and Replicate generators build nodes only for the ids in their
  * `src/configs/` allowlists, and the Gemini image list is written by hand. A
@@ -25,7 +25,7 @@
  *   node scripts/provider-model-gaps.mjs --check               # exit 1 on any gap
  *   node scripts/provider-model-gaps.mjs --served              # only the served-model check
  *
- * The other direction matters too: an id NodeTool offers that the provider
+ * The other direction matters too: an id Wisa offers that the provider
  * stopped serving answers 404 to every user who picks it. For Gemini the
  * report also lists `stale` ids: the Veo models in `GEMINI_VIDEO_MODELS` and
  * the ids in `scripts/provider-gaps/served.json`, each asked of the provider

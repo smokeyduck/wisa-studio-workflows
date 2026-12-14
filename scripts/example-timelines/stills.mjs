@@ -1,7 +1,7 @@
 // Still generation shared by the example-timeline builders (voltra-stills.mjs,
 // prism-stills.mjs).
 //
-// Each still runs through NodeTool's single-node harness and lands as a
+// Each still runs through Wisa's single-node harness and lands as a
 // 1920×1080 JPEG in the example's package asset folder. A still with a `ref`
 // passes that earlier still as a reference image, so one subject stays the
 // same across shots. Needs a Replicate token.

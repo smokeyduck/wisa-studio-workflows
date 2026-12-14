@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Check NodeTool's local price arithmetic against GenSpend's own calculator.
+ * Check Wisa's local price arithmetic against GenSpend's own calculator.
  *
  * The shipped catalog is a snapshot we compute on locally — nothing about what
  * a user is building leaves the machine — so the risk is that our port of the
@@ -18,7 +18,7 @@
  * does not name. Each case therefore carries both vocabularies: GenSpend's
  * `model` slug + provider slug for the quote, and our `<provider_id>:<model_id>`
  * key for the catalog. They are chosen from what our catalog actually covers —
- * GenSpend's documented figures include models NodeTool ships no node for, and
+ * GenSpend's documented figures include models Wisa ships no node for, and
  * comparing those would prove nothing about our data.
  *
  * Two limits, both deliberate:

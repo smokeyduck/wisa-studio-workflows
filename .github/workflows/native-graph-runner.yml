@@ -19,7 +19,7 @@
 # the SQLite schema the runner's model repository opens (guest/host/models.mjs)
 # and the realtime audio node the parity check runs. They run only the tests
 # their changed files affect. Other backend packages reach the runner through
-# the guest bundle and the NodeTool server that the native tests start. The
+# the guest bundle and the Wisa server that the native tests start. The
 # Quality Gate's `native-guest-contract` selfcheck builds the bundle when a
 # pull request changes a package it contains. The nightly run tests everything
 # once a day when main changed a native path or one of those packages in the

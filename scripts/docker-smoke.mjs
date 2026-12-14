@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Loads the web app served by a running NodeTool container and fails if it
+// Loads the web app served by a running Wisa container and fails if it
 // does not come up clean. The docker smoke job in
 // .github/workflows/quality-checks.yml builds the image and starts the
 // container before calling this.

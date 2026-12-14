@@ -17,7 +17,7 @@ const CHANGELOG = `# Changelog
 
 ## [0.8.20] - 2026-12-01
 
-NodeTool 0.8.20 adds things.
+Wisa 0.8.20 adds things.
 
 ### Added
 
@@ -41,7 +41,7 @@ function run(...args) {
 
 describe("releaseNotes", () => {
   it("returns the section between its heading and the next one", () => {
-    expect(releaseNotes(CHANGELOG, "0.8.20")).toBe("NodeTool 0.8.20 adds things.\n\n### Added\n\n- A feature.");
+    expect(releaseNotes(CHANGELOG, "0.8.20")).toBe("Wisa 0.8.20 adds things.\n\n### Added\n\n- A feature.");
   });
 
   it("matches the exact version, so 0.8.2 does not read 0.8.20", () => {
@@ -62,7 +62,7 @@ describe("release-notes CLI", () => {
   it("prints the notes for a version", () => {
     const result = run("0.8.20", changelogPath, "--require");
     expect(result.status).toBe(0);
-    expect(result.stdout).toBe("NodeTool 0.8.20 adds things.\n\n### Added\n\n- A feature.\n");
+    expect(result.stdout).toBe("Wisa 0.8.20 adds things.\n\n### Added\n\n- A feature.\n");
   });
 
   it("fails with --require when the version has no notes", () => {

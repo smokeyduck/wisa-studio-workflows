@@ -20,7 +20,7 @@ export function originalPublication(run, jobs) {
       (run.event !== "workflow_dispatch" && !tagPush) || run.status !== "completed" || run.conclusion !== "failure" ||
       !Number.isSafeInteger(run.id) || run.id <= 0 || !Number.isSafeInteger(run.run_attempt) || run.run_attempt <= 0 ||
       !/^[a-f0-9]{40}$/.test(run.head_sha) || !/^[A-Za-z0-9._/-]+$/.test(run.head_branch ?? "")) {
-    throw new Error("Original run is not a failed NodeTool publication");
+    throw new Error("Original run is not a failed Wisa publication");
   }
   const publish = jobs.filter(job => job.name === "publish");
   if (publish.length !== 1 || publish[0].run_id !== run.id || publish[0].conclusion !== "failure") {

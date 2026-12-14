@@ -5,7 +5,7 @@
 // `node scripts/example-timelines/ad-library.mjs build fast-footage-plus-kinetic-captions`
 // writes marketing/recipe-assets/ad-library/fast-footage-plus-kinetic-captions.timeline.json.
 //
-// The stills ship with NodeTool under package://nodetool-base/timelines/voltra
+// The stills ship with Wisa under package://nodetool-base/timelines/voltra
 // (scripts/example-timelines/voltra-stills.mjs made them). They are 16:9, so
 // each shot is a full-bleed crop chosen around its subject, with the
 // recipe's minimal Ken Burns move because they are stills. The brand and its

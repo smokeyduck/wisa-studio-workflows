@@ -1,6 +1,6 @@
 /**
  * The server-call ratchet of `npm run lint:native` (decision D7 of the
- * native Services work). Native code reaches a NodeTool server or the
+ * native Services work). Native code reaches a Wisa server or the
  * provider sidecar through the host's Services
  * (native/app-host/include/nodetool/app_host/services.h), not through
  * `serverSaveTarget()`, `requestFeatureTarget()`, `featureTargetIfReady()`

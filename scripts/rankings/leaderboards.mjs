@@ -20,9 +20,9 @@
 export const AA_BASE_URL = "https://artificialanalysis.ai/api/v2";
 
 /**
- * NodeTool task → the AA endpoint that ranks it. `image_to_image` is AA's
+ * Wisa task → the AA endpoint that ranks it. `image_to_image` is AA's
  * image-editing arena: an image in, an image out, which is the same product
- * NodeTool's `image_to_image` names.
+ * Wisa's `image_to_image` names.
  */
 export const LEADERBOARDS = [
   { task: "text_to_image", path: "/media/text-to-image/models/free" },

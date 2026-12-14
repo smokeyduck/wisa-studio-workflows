@@ -176,7 +176,7 @@ if (!WebAssembly.validate(binary)) {
   throw new Error("the assembled reference module is not a valid WASM binary");
 }
 
-const WAT = `;; The scalar reference module for NodeTool sandbox WASM packs (M4).
+const WAT = `;; The scalar reference module for Wisa sandbox WASM packs (M4).
 ;;
 ;; Do not edit reference.wasm by hand. This file is the source; the bytes are
 ;; assembled from it by scripts/build-sandbox-reference-wasm.mjs, which encodes

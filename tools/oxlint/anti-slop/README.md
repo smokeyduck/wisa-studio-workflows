@@ -11,10 +11,10 @@ exports, type-assertion chains, assertions without a `SAFETY:` comment, runtime
 `typeof` narrowing, conditional empty-object spread, module mocking,
 `Reflect.get`/`Reflect.apply`.
 
-Two of the sixteen are NodeTool's own: `no-hand-written-any` and
+Two of the sixteen are Wisa's own: `no-hand-written-any` and
 `no-implicit-return-type` (both below). Upstream
 ships a rule this vendoring does not, `no-shape-in-symbol-names`, which bans the
-substring "shape" in every identifier. It is deleted here. NodeTool draws
+substring "shape" in every identifier. It is deleted here. Wisa draws
 shapes: the sketch editor's `ShapeTool`, `drawShape` and `ShapeSettings` name a
 rectangle or an ellipse, not a structure. The rest of its 921 findings were
 tensor `shape` fields read out of safetensors headers and third-party contracts
@@ -128,7 +128,7 @@ itself, and a glob that reaches it unexpanded lints nothing while reporting
 nothing — which is indistinguishable from a clean tree, and would ratchet every
 pair on a broken run.
 
-A rule that does not fit NodeTool is deleted from the plugin instead — upstream
+A rule that does not fit Wisa is deleted from the plugin instead — upstream
 ships it to be vendored and edited. That is why `no-shape-in-symbol-names` is
 gone: it banned the substring "shape" in every identifier, and here that is the
 sketch editor's drawing tools, tensor shapes, and third-party contracts.
@@ -153,7 +153,7 @@ sketch editor's drawing tools, tensor shapes, and third-party contracts.
 - **`no-module-mocking`** is concentrated in the frontend test suites and is a
   test-seam problem, not a typing one — worth its own change rather than a slot
   in the typing work.
-- **`no-hand-written-any`** and **`no-implicit-return-type`** are NodeTool's
+- **`no-hand-written-any`** and **`no-implicit-return-type`** are Wisa's
   own rules, both enforced everywhere. The first reports `any` in annotation
   positions (parameters, returns, variables, properties, type arguments) and
   deliberately skips `declare` class properties — the ambient field `@prop`
@@ -166,7 +166,7 @@ sketch editor's drawing tools, tensor shapes, and third-party contracts.
   moves the finding to `no-unknown-returns`. Typing test doubles is what
   `web/src/test-utils/doubles.ts` is for.
 - **`no-unknown-returns`** has stalled short of zero on one thing said many
-  ways — a node output, an app-state slot, a stream item — for which NodeTool
+  ways — a node output, an app-state slot, a stream item — for which Wisa
   has no named type, plus the `Tool.process` contract that erases every tool's
   result to share one registry. Those sites carry a
   `HOLDOUT (anti-slop/no-unknown-returns)` comment saying so. Naming that value

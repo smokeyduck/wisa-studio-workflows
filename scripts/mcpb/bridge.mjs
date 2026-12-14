@@ -1,14 +1,14 @@
 /**
- * Stdio ↔ Streamable-HTTP bridge for the NodeTool MCP bundle (.mcpb).
+ * Stdio ↔ Streamable-HTTP bridge for the Wisa MCP bundle (.mcpb).
  *
  * Claude Desktop (and any stdio-only MCP client) launches this file; it
- * connects to a running NodeTool server's /mcp endpoint and forwards every
+ * connects to a running Wisa server's /mcp endpoint and forwards every
  * request, response, and notification in both directions. Keeping the bundle
  * a thin bridge means no native modules and no database inside the .mcpb —
  * the real MCP server (workflows, assets, nodes, jobs, agent tools) lives in
- * the NodeTool app the user already runs.
+ * the Wisa app the user already runs.
  *
- * The bridge never refuses to start: when the NodeTool server is not
+ * The bridge never refuses to start: when the Wisa server is not
  * reachable it comes up in offline mode, exposing a single `nodetool_status`
  * tool that explains how to start the app, and keeps retrying in the
  * background. Once the server appears (or comes back after a restart) it
@@ -50,9 +50,9 @@ const FORWARD_REQUEST_OPTIONS = {
 const STATUS_TOOL = {
   name: "nodetool_status",
   description:
-    "Check whether the local NodeTool server is reachable. When NodeTool " +
+    "Check whether the local Wisa server is reachable. When Wisa " +
     "is not running, returns instructions for starting it; once it is " +
-    "running, the full NodeTool tool set becomes available.",
+    "running, the full Wisa tool set becomes available.",
   inputSchema: { type: "object", properties: {} }
 };
 
@@ -76,9 +76,9 @@ function isConnectionError(error) {
 
 function offlineHelp(url) {
   return [
-    `The NodeTool server is not reachable at ${url}.`,
+    `The Wisa server is not reachable at ${url}.`,
     "",
-    "To use NodeTool tools, start the server: open the NodeTool desktop",
+    "To use Wisa tools, start the server: open the Wisa desktop",
     "app, or run `nodetool server serve` in a terminal. This connector retries",
     `automatically every ${Math.round(RETRY_MS / 1000)}s and will pick the`,
     "server up as soon as it is running — no restart needed. Call the",
@@ -92,7 +92,7 @@ async function main() {
 
   // Fixed capability superset: capabilities are declared once at initialize
   // and cannot change when the remote attaches later, so declare everything
-  // the NodeTool server may offer.
+  // the Wisa server may offer.
   const server = new Server(
     { name: "nodetool", version: BRIDGE_VERSION },
     {
@@ -104,9 +104,9 @@ async function main() {
         completions: {}
       },
       instructions:
-        "Bridge to a local NodeTool server (workflows, assets, nodes, jobs, " +
+        "Bridge to a local Wisa server (workflows, assets, nodes, jobs, " +
         "agent tools). If only the nodetool_status tool is listed, the " +
-        "NodeTool app is not running — call it for startup instructions."
+        "Wisa app is not running — call it for startup instructions."
     }
   );
 
@@ -172,7 +172,7 @@ async function main() {
     if (remote !== client) return false;
     remote = null;
     void client.close().catch(() => {});
-    log("NodeTool server connection lost — switching to offline mode.");
+    log("Wisa server connection lost — switching to offline mode.");
     notifyListsChanged();
     scheduleRetry();
     return true;
@@ -187,7 +187,7 @@ async function main() {
           remote = client;
           const info = client.getServerVersion();
           log(
-            `connected to NodeTool server at ${url}` +
+            `connected to Wisa server at ${url}` +
               (info ? ` (${info.name} ${info.version})` : "")
           );
           notifyListsChanged();
@@ -195,7 +195,7 @@ async function main() {
         })
         .catch((error) => {
           log(
-            `NodeTool server not reachable at ${url}: ${error instanceof Error ? error.message : String(error)}`
+            `Wisa server not reachable at ${url}: ${error instanceof Error ? error.message : String(error)}`
           );
           return null;
         })
@@ -209,9 +209,9 @@ async function main() {
   const statusResult = () => {
     const info = remote?.getServerVersion();
     const text = remote
-      ? `NodeTool server is running at ${url}` +
+      ? `Wisa server is running at ${url}` +
         (info ? ` (${info.name} ${info.version})` : "") +
-        ". All NodeTool tools are available."
+        ". All Wisa tools are available."
       : offlineHelp(url);
     return { content: [{ type: "text", text }] };
   };

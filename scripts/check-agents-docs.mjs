@@ -14,7 +14,7 @@
 //      points at it.
 //
 // It also checks the skills, which are the other half of what an agent is told.
-// `packages/system-skills/<name>` holds the one copy of a NodeTool skill and
+// `packages/system-skills/<name>` holds the one copy of a Wisa skill and
 // `.agents/skills/<name>` is a symlink to it, so the product and the coding
 // agent read the same document:
 //

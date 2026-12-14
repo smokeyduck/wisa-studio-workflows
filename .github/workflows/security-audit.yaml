@@ -122,7 +122,7 @@ jobs:
           prompt: |
             # Security Audit: ${{ steps.area.outputs.area }}
 
-            Audit one area of NodeTool for vulnerabilities an attacker can
+            Audit one area of Wisa for vulnerabilities an attacker can
             reach, and prove each one with a failing test before you report it.
             Read `docs/DEVELOPMENT_STANDARDS.md` §16 first: it states the rules
             this code must meet.

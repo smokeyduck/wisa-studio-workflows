@@ -1,6 +1,6 @@
 name: Release Instruments
 
-# Build all 15 Nodetool Instruments plugins (VST3 + Standalone on every OS, AU
+# Build all 15 Wisa Instruments plugins (VST3 + Standalone on every OS, AU
 # on macOS) from native/instruments for macOS, Windows and Linux and attach the
 # zips to a GitHub release.
 #
@@ -454,7 +454,7 @@ jobs:
           fail_on_unmatched_files: true
           generate_release_notes: true
           body: |
-            ## Nodetool Instruments — ${{ github.ref_name }}
+            ## Wisa Instruments — ${{ github.ref_name }}
 
             15 open-source JUCE instrument plugins (VST3 · AU · Standalone):
 

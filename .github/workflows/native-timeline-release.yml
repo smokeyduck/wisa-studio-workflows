@@ -1,6 +1,6 @@
 name: Native timeline release
 
-# Called by release.yaml for every NodeTool release (v* tags and nightlies).
+# Called by release.yaml for every Wisa release (v* tags and nightlies).
 # A separate job attaches the verified timeline-<platform> artifacts after
 # the desktop release publishes. This workflow builds the
 # commit of the calling run. A ref input would let the restored caches of
@@ -12,7 +12,7 @@ on:
   workflow_call:
     inputs:
       version:
-        description: NodeTool release version without the leading v. It names the downloads.
+        description: Wisa release version without the leading v. It names the downloads.
         required: true
         type: string
   workflow_dispatch:
@@ -189,7 +189,7 @@ jobs:
         id: package-macos
         if: runner.os == 'macOS'
         run: |
-          # Builds "NodeTool Timeline.app" through package-macos.sh, then the copy with the server inside.
+          # Builds "Wisa Timeline.app" through package-macos.sh, then the copy with the server inside.
           NT_JOBS=3 native/timeline/scripts/package-macos-with-server.sh
           native/timeline/scripts/make-fixtures.sh
           # Use the same built app for the existing parity check: no second build.

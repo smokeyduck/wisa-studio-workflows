@@ -698,7 +698,7 @@ function generateMainIndex(nsMap) {
   lines.push("---");
   lines.push("");
   lines.push(
-    `Complete reference documentation for all ${totalNodes} NodeTool nodes across ${totalNs} namespaces.`
+    `Complete reference documentation for all ${totalNodes} Wisa nodes across ${totalNs} namespaces.`
   );
   lines.push("");
   lines.push("## Namespaces");

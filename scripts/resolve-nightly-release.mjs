@@ -34,7 +34,7 @@ const entries = {
   base_version: targetBase,
   version,
   tag: `v${version}`,
-  name: `Nodetool Nightly ${version} (${shortSha})`,
+  name: `Wisa Nightly ${version} (${shortSha})`,
   short_sha: shortSha,
 };
 

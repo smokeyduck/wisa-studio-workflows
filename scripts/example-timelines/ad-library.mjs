@@ -1,4 +1,4 @@
-// The ad library's motion graphics: one NodeTool timeline per concept on the
+// The ad library's motion graphics: one Wisa timeline per concept on the
 // marketing site's /ad-library pages.
 //
 //   node scripts/example-timelines/ad-library.mjs build [slug…]

@@ -1,4 +1,4 @@
-# Reference Docker Compose for self-hosting the NodeTool server.
+# Reference Docker Compose for self-hosting the Wisa server.
 #
 # Quick start:
 #   1. cp .env.example .env      # then fill in the provider keys you use
@@ -127,12 +127,12 @@ services:
       # │                    the entire internet if the port is reachable.    │
       # │                    Only on a network you fully control (LAN / VPN). │
       # │                                                                     │
-      # │  🔒 Exposing NodeTool publicly or to untrusted users? Do NOT widen  │
+      # │  🔒 Exposing Wisa publicly or to untrusted users? Do NOT widen  │
       # │     this list — enable real logins with Supabase auth below.        │
       # └────────────────────────────────────────────────────────────────────┘
       NODETOOL_TRUST_LOCAL_NETWORKS: "${NODETOOL_TRUST_LOCAL_NETWORKS:-172.16.0.0/12,192.168.65.0/24}"
       # The bypass above applies only when the browser's Host is localhost or
-      # an IP address. If you open NodeTool by a DNS name (nodetool.lan), list
+      # an IP address. If you open Wisa by a DNS name (nodetool.lan), list
       # it here, comma-separated. See docs/authentication.md#host-check.
       NODETOOL_ALLOWED_HOSTS: "${NODETOOL_ALLOWED_HOSTS:-}"
 
@@ -206,7 +206,7 @@ services:
 
   # ── Optional local inference backends ─────────────────────────────────────
   # Uncomment ONE of these (plus its URL in the nodetool environment above) to
-  # serve local models next to the server. Both speak the OpenAI API; NodeTool
+  # serve local models next to the server. Both speak the OpenAI API; Wisa
   # discovers their models automatically once the URL env var is set.
 
   # llama.cpp — runs GGUF models on CPU (works anywhere, including Docker
@@ -226,7 +226,7 @@ services:
   #     LLAMA_CACHE: /cache
   #   volumes:
   #     - llamacpp-cache:/cache
-  #   # Only needed to reach it from the host too (NodeTool talks to it over
+  #   # Only needed to reach it from the host too (Wisa talks to it over
   #   # the compose network either way):
   #   # ports:
   #   #   - "127.0.0.1:8080:8080"

@@ -91,7 +91,7 @@ jobs:
           prompt: |
             # Improve Test Coverage
 
-            Add meaningful tests for untested or under-tested code in the NodeTool codebase.
+            Add meaningful tests for untested or under-tested code in the Wisa codebase.
 
             ## Scope
             - `/web/src` — React frontend

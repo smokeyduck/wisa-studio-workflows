@@ -35,7 +35,7 @@ function fakeRegistry(pins = artifacts) {
 }
 
 describe("staging verification", () => {
-  it("verifies companion pins against original artifacts and external install pins without NodeTool provenance", async () => {
+  it("verifies companion pins against original artifacts and external install pins without Wisa provenance", async () => {
     const catalog = catalogFixture();
     const companion = { name: "@nodetool-ai/fal-companion", version, integrity: `sha512-${createHash("sha512").update("companion").digest("base64")}` };
     const external = { name: "@typescript/typescript6", installName: "typescript", version: "6.0.2", integrity: `sha512-${createHash("sha512").update("compiler").digest("base64")}` };
@@ -118,7 +118,7 @@ describe("staging verification", () => {
     expect(smoke).not.toHaveBeenCalled();
   });
 
-  it("checks represented third-party allowlist pins without inventing NodeTool provenance", async () => {
+  it("checks represented third-party allowlist pins without inventing Wisa provenance", async () => {
     const catalog = catalogFixture();
     const external = { name: "native-addon", version: "4.5.6", integrity: "sha512-external" };
     catalog.packs[0].scriptAllowlist.push(external);

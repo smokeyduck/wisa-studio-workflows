@@ -1,6 +1,6 @@
 /**
  * The route universe for the model-rankings sync: every `<provider>:<model_id>`
- * NodeTool's own providers list for image, video, speech and music.
+ * Wisa's own providers list for image, video, speech and music.
  *
  * It is read from the built `@nodetool-ai/runtime` providers — the same
  * `getAvailable*Models()` methods the model picker calls — so a model a user

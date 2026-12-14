@@ -1,6 +1,6 @@
 /**
  * Normalizes a Comfy Router model's OpenAPI document into the constraints
- * NodeTool validates and announces. Limits often sit only in a field's
+ * Wisa validates and announces. Limits often sit only in a field's
  * description, so a closed list is taken from prose only when the wording
  * states one. Anything else stays open and is listed in `unparsed`.
  */

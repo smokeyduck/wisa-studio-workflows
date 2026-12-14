@@ -45,7 +45,7 @@ const ASSET_TYPES = new Set(["image", "video", "audio"]);
 //  - return_last_frame makes the job emit a second output the single-output
 //    node can't surface, so the toggle would silently do nothing.
 //  - output_dir is a server-side path on Tencent's upscaler — meaningless to a
-//    NodeTool run, which stores the result as an asset.
+//    Wisa run, which stores the result as an asset.
 const SUPPRESSED_FIELDS = new Set([
   "return_last_frame",
   "enable_base64_output",
@@ -126,7 +126,7 @@ function reconcile(entry, schema) {
 
     if (!field) {
       if (!TYPE_MAP[prop.type]) {
-        at(`skip \`${name}\` — ${prop.type} is not a NodeTool prop type`);
+        at(`skip \`${name}\` — ${prop.type} is not a Wisa prop type`);
         continue;
       }
       const added = fieldFromSchema(name, prop, required.has(name));

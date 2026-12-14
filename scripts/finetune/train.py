@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QLoRA fine-tuning on NodeTool product-chat traces, with Unsloth.
+"""QLoRA fine-tuning on Wisa product-chat traces, with Unsloth.
 
 Input is the JSONL that `finetune-data.ts export` writes: one finished chat
 turn per line, as `messages` plus `tools` in the Hugging Face chat format.

@@ -203,4 +203,4 @@ ENV NODETOOL_CI_IMAGE=1 \
     APPIMAGE_EXTRACT_AND_RUN=1
 
 LABEL org.opencontainers.image.source="https://github.com/nodetool-ai/nodetool" \
-      org.opencontainers.image.description="NodeTool native CI image: system packages for the Linux native jobs"
+      org.opencontainers.image.description="Wisa native CI image: system packages for the Linux native jobs"

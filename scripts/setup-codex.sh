@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Complete Codex/bootstrap setup for NodeTool development.
+# Complete Codex/bootstrap setup for Wisa development.
 #
 # This script is intentionally idempotent and suitable for OpenAI Codex or a
 # fresh Linux dev container. It installs OS build dependencies, ensures Node.js
@@ -171,7 +171,7 @@ if [[ "${SKIP_BUILD:-0}" != "1" ]]; then
   npm run typecheck
 fi
 
-success "Codex environment is ready for editing and compiling NodeTool."
+success "Codex environment is ready for editing and compiling Wisa."
 echo ""
 echo "Useful commands:"
 echo "  npm run dev             # backend + web dev servers"

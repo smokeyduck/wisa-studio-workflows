@@ -1,5 +1,5 @@
 /**
- * Resolve a GenSpend offering to the model ids NodeTool ships, each with the
+ * Resolve a GenSpend offering to the model ids Wisa ships, each with the
  * price that actually applies to it.
  *
  * GenSpend keys models by its own slug (`seedance-2`); a run is priced by the
@@ -8,13 +8,13 @@
  * here, done four ways, in descending order of how much they can be trusted:
  *
  *   1. `alias`  — pinned by hand in `aliases.json`. A maintainer's explicit call.
- *   2. `variant`— a `variants[]` row whose `spec` is a model NodeTool ships.
+ *   2. `variant`— a `variants[]` row whose `spec` is a model Wisa ships.
  *      Best of all the automatic routes: the row carries that endpoint's *own*
  *      price, so `fal-ai/flux-pro/v1.1` and `…/v1.1-ultra` get their real
  *      numbers instead of sharing the model's headline price.
  *   3. `receipt`— the offering's `sourceUrl` is a model page carrying the id.
  *   4. `provider-id` — `offering.providerModelId`, when it names a model
- *      NodeTool ships. GenSpend often fills this with its own slug, so it is
+ *      Wisa ships. GenSpend often fills this with its own slug, so it is
  *      only taken when the inventory recognizes it — never on faith.
  *
  * Failing all four, the model's normalized name (or an `aliases[]` entry) is
@@ -30,8 +30,8 @@ import {
 } from "./normalize.mjs";
 
 /**
- * GenSpend provider slug → NodeTool provider id (`PROVIDER_IDS`). Providers
- * GenSpend tracks that NodeTool cannot run (WaveSpeed, Novita, Runware…) are
+ * GenSpend provider slug → Wisa provider id (`PROVIDER_IDS`). Providers
+ * GenSpend tracks that Wisa cannot run (WaveSpeed, Novita, Runware…) are
  * deliberately absent — there is no node to price.
  */
 export const PROVIDER_IDS_BY_GENSPEND_SLUG = {
@@ -115,7 +115,7 @@ export function buildInventoryIndex(inventory) {
   return index;
 }
 
-/** The inventory entry for a claimed model id, or null when NodeTool lacks it. */
+/** The inventory entry for a claimed model id, or null when Wisa lacks it. */
 function verifyId(index, providerId, claimedId) {
   if (typeof claimedId !== "string" || !claimedId.trim()) return null;
   return index?.[providerId]?.byId?.get(claimedId.trim().toLowerCase()) ?? null;
@@ -199,7 +199,7 @@ function capabilitiesRefuteTask(model, entry) {
 
 /**
  * Audio splits into speech and music, and a provider's TTS listing is the only
- * audio inventory NodeTool has. A music model must not be priced against it.
+ * audio inventory Wisa has. A music model must not be priced against it.
  */
 function audioKindMismatch(model, modality) {
   return modality === "audio" && model?.capabilities?.kind === "music";
@@ -270,7 +270,7 @@ export function resolveOfferingPrices({
 
   // Exact routes. Each claimed id is checked against the provider's own
   // listing, so a slug echoed into `providerModelId` resolves to nothing
-  // rather than to a model NodeTool cannot run.
+  // rather than to a model Wisa cannot run.
   const byId = new Map();
   const claim = (entry) => {
     const existing = byId.get(entry.modelId);

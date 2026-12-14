@@ -215,7 +215,7 @@ jobs:
             report whose `counts` disagree with its `issues`, or a document that
             blew the time budget.
 
-            - Read the stack trace to the frame in NodeTool's own code and fix
+            - Read the stack trace to the frame in Wisa's own code and fix
               it **there** — not at the call site, and not with a catch-all
               wrapper. `try { … } catch { return [] }` around the crashing call
               hides the bug and is not acceptable.

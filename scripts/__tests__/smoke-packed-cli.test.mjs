@@ -279,7 +279,7 @@ describe("missingCommands", () => {
 });
 
 describe("cleanEnv", () => {
-  it("drops keys, NodeTool settings, and the desktop session", () => {
+  it("drops keys, Wisa settings, and the desktop session", () => {
     const env = cleanEnv("/h", {
       PATH: "/bin",
       OPENAI_API_KEY: "sk",

@@ -42,7 +42,7 @@ export async function renderPlans(plans, { dryRun, checkConnection, render, log 
 }
 async function checkConnection() {
   const { isBridgeAvailable, createExtensionPage } = await import('@nodetool-ai/browser');
-  if (!await isBridgeAvailable()) { throw new Error('NodeTool Chrome extension is not connected. Connect it and open a signed-in https://dreamina.capcut.com tab.'); }
+  if (!await isBridgeAvailable()) { throw new Error('Wisa Chrome extension is not connected. Connect it and open a signed-in https://dreamina.capcut.com tab.'); }
   const handle = await createExtensionPage(undefined, { urlMatch: 'dreamina.capcut.com', signal: AbortSignal.timeout(15000) });
   try {
     if (await handle.page.evaluate('location.hostname') !== 'dreamina.capcut.com') { throw new Error('Open the signed-in Dreamina tab in Chrome'); }

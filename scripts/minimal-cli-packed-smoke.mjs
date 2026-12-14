@@ -247,11 +247,11 @@ if (explicitPackIds.length) {
   if (explicitPackIds.includes("cli-workflow")) {
     writeFileSync("typed-fixture.ts", `import { workflow, constant, text } from "@nodetool-ai/dsl";
 const greeting: string = "Hello, ";
-const result = text.concat({ a: constant.string({ value: greeting }).outputs.output, b: constant.string({ value: "NodeTool!" }).outputs.output });
+const result = text.concat({ a: constant.string({ value: greeting }).outputs.output, b: constant.string({ value: "Wisa!" }).outputs.output });
 export const wf = workflow(result);
 `);
     const executed = await command(["run", "typed-fixture.ts", "--json"], { env: { NODE_OPTIONS: "", NODETOOL_API_URL: "" }, timeout: 120000 });
-    assert.match(executed.stdout, /Hello, NodeTool!/);
+    assert.match(executed.stdout, /Hello, Wisa!/);
     for (const [action, flag] of [["run", "--json"], ["validate", "--warnings-as-errors"]]) {
       const authored = await command([action, "not-installed-workflow.ts", flag], { env: { NODE_OPTIONS: "" }, allowFailure: true });
       assert.notEqual(authored.status, 0);

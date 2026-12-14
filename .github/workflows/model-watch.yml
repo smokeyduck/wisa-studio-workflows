@@ -1,7 +1,7 @@
 name: Model Watch
 
 # Layer-3 CI glue: weekly, run the model watcher (W-4) and, for every provider
-# that gained models NodeTool has no /models page for, open ONE issue per
+# that gained models Wisa has no /models page for, open ONE issue per
 # provider batch with the report + a pre-filled seed command.
 #
 # A new model id is a SIGNAL, not content: this deliberately opens issues, never
@@ -104,7 +104,7 @@ jobs:
                 ...context.repo,
                 name: LABEL,
                 color: "d93f0b",
-                description: "Upstream provider models with no NodeTool node",
+                description: "Upstream provider models with no Wisa node",
               });
             }
 
@@ -117,10 +117,10 @@ jobs:
                 });
                 if (open.data.total_count === 0) {
                   const staleBody =
-                    `The weekly served-model check asked ${p.provider} for model ids NodeTool offers, ` +
+                    `The weekly served-model check asked ${p.provider} for model ids Wisa offers, ` +
                     `and these answered with an error. Users who pick one get a 404.\n\n` +
                     p.stale.map((m) => `- \`${m.id}\` (${m.status})`).join("\n") +
-                    `\n\nReplace or remove each id where NodeTool offers it, or drop it from ` +
+                    `\n\nReplace or remove each id where Wisa offers it, or drop it from ` +
                     `\`scripts/provider-gaps/served.json\` when it was listed only to watch it.`;
                   await github.rest.issues.create({ ...context.repo, title: staleTitle, body: staleBody, labels: [LABEL] });
                   core.info(`Opened drift issue for ${p.provider} (${p.stale.length}).`);

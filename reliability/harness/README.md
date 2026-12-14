@@ -1,6 +1,6 @@
 # @nodetool-ai/reliability-harness
 
-Core of NodeTool's reliability harness: journey manifests, the `RunRecord`
+Core of Wisa's reliability harness: journey manifests, the `RunRecord`
 format, output normalization, and per-channel stream diffing.
 
 A journey replays a scripted workload against a driver and records everything

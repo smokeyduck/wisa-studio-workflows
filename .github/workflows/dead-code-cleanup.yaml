@@ -70,7 +70,7 @@ jobs:
           prompt: |
             # Dead Code Cleanup
 
-            Find and remove dead code across the NodeTool codebase.
+            Find and remove dead code across the Wisa codebase.
 
             ## Scope
             - `/web` — React frontend

@@ -111,7 +111,7 @@ jobs:
           prompt: |
             # Migrate to UI Primitives & Design Tokens
 
-            Enforce NodeTool's two MANDATORY frontend rules in `web/src`. Read the
+            Enforce Wisa's two MANDATORY frontend rules in `web/src`. Read the
             policy first — do not guess the mapping:
             - `web/src/components/ui_primitives/STRATEGY.md` — decision tree,
               migration rules, and the full catalog of 90+ primitives.

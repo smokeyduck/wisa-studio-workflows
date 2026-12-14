@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# NodeTool CLI Installer
+# Wisa CLI Installer
 # ======================
 #
 # A portable shell installer that creates the Python environment for
-# NodeTool's Python nodes with micromamba, then installs nodetool-core and
-# any chosen packs from PyPI. The NodeTool server itself is the Node.js CLI.
+# Wisa's Python nodes with micromamba, then installs nodetool-core and
+# any chosen packs from PyPI. The Wisa server itself is the Node.js CLI.
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/nodetool-ai/nodetool/main/install.sh | bash
@@ -468,11 +468,11 @@ print_completion_message() {
     local python_path="${ENV_DIR}/bin/python"
 
     echo ""
-    echo -e "${GREEN}${BOLD}NodeTool Python environment installed${NC}"
+    echo -e "${GREEN}${BOLD}Wisa Python environment installed${NC}"
     echo ""
     echo -e "${BOLD}Environment:${NC} $ENV_DIR"
     echo ""
-    echo "The NodeTool server is the Node.js CLI. It starts this environment's"
+    echo "The Wisa server is the Node.js CLI. It starts this environment's"
     echo "Python worker when a workflow uses a Python node. Point it at the"
     echo "environment with NODETOOL_PYTHON:"
     echo ""
@@ -493,7 +493,7 @@ print_completion_message() {
 
 show_help() {
     cat << EOF
-NodeTool Python Environment Installer
+Wisa Python Environment Installer
 
 Usage: $0 [OPTIONS]
 
@@ -574,7 +574,7 @@ main() {
     # Show banner
     echo ""
     echo -e "${CYAN}${BOLD}╔══════════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${CYAN}${BOLD}║               NodeTool Python Environment Installer              ║${NC}"
+    echo -e "${CYAN}${BOLD}║               Wisa Python Environment Installer              ║${NC}"
     echo -e "${CYAN}${BOLD}╚══════════════════════════════════════════════════════════════════╝${NC}"
     echo ""
     
@@ -613,7 +613,7 @@ main() {
     # Print completion message
     print_completion_message
     
-    success "NodeTool installation complete!"
+    success "Wisa installation complete!"
 }
 
 # Run main function

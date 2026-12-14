@@ -10,7 +10,7 @@ These scripts are typically executed manually by maintainers.
 
 ## start-production.sh
 
-Starts the NodeTool API server in production using pm2 for process management (auto-restart, log rotation, memory limits).
+Starts the Wisa API server in production using pm2 for process management (auto-restart, log rotation, memory limits).
 
 **Prerequisites:**
 - Node.js and npm

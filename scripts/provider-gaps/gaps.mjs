@@ -1,6 +1,6 @@
 /**
  * Pure helpers for `scripts/provider-model-gaps.mjs`: read the model ids a
- * provider's catalog lists and the ids NodeTool ships, and diff the two.
+ * provider's catalog lists and the ids Wisa ships, and diff the two.
  *
  * No I/O here, so the test can feed recorded catalog pages.
  */

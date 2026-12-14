@@ -2,7 +2,7 @@ name: Build ace-server
 
 # Builds the acestep.cpp `ace-server` at the commit pinned in
 # packages/config/src/acestep-runtime.ts, signs and notarizes it, and attaches
-# the archive to a draft NodeTool release. A person publishes the draft and
+# the archive to a draft Wisa release. A person publishes the draft and
 # then pastes the printed SHA-256 into ACESTEP_SHA256 of the same file: the
 # installer refuses the archive while the digest is unset.
 #
@@ -135,7 +135,7 @@ jobs:
             exit 1
           fi
           # A bare executable and its libraries take no stapled ticket. Gatekeeper
-          # finds the ticket online. The NodeTool installer downloads without a
+          # finds the ticket online. The Wisa installer downloads without a
           # quarantine flag, so no check runs there.
       - name: Pack, smoke test and digest
         id: pack

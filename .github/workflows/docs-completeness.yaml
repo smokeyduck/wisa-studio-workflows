@@ -148,7 +148,7 @@ jobs:
           prompt: |
             # Documentation Completeness
 
-            Document the NodeTool surfaces that no page currently mentions.
+            Document the Wisa surfaces that no page currently mentions.
 
             ## Gaps found for you
             - `docs-facts/undocumented-cli.txt` — CLI commands no doc mentions

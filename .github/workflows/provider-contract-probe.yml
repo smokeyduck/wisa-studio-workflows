@@ -1,7 +1,7 @@
 name: Provider Contract Probe
 
 # Nightly: ask each provider for one real response and decode it with the same
-# production decoder a run uses. A cassette proves NodeTool still handles a
+# production decoder a run uses. A cassette proves Wisa still handles a
 # response a provider gave us once; it cannot notice that the provider changed
 # the response today. This can. See docs/provider-contract-probes.md.
 #

@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new node, workflow capability, or improvement to NodeTool
+description: Suggest a new node, workflow capability, or improvement to Wisa
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -16,7 +16,7 @@ body:
     id: area
     attributes:
       label: Feature Area
-      description: Which part of NodeTool does this relate to?
+      description: Which part of Wisa does this relate to?
       options:
         - New node type
         - Workflow editor (canvas / UI)
@@ -47,7 +47,7 @@ body:
     attributes:
       label: Proposed Solution
       description: Describe the feature or change you'd like to see.
-      placeholder: "It would be great if NodeTool could..."
+      placeholder: "It would be great if Wisa could..."
     validations:
       required: true
 

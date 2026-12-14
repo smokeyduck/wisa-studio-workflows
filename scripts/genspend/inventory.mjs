@@ -1,11 +1,11 @@
 /**
- * The models NodeTool can actually run, asked of the providers themselves.
+ * The models Wisa can actually run, asked of the providers themselves.
  *
  * Every provider already answers `getAvailableImageModels` /
  * `getAvailableVideoModels` / `getAvailableTTSModels` — that list is what the
  * model picker shows, so it is the only correct answer to "which ids can land
  * on a node". Reading it here means the GenSpend sync can never invent an id
- * NodeTool does not ship, and never goes stale against a provider's catalog.
+ * Wisa does not ship, and never goes stale against a provider's catalog.
  *
  * The listings are static or manifest-backed, so a placeholder key is enough:
  * providers that would need a real key (or a network call) to enumerate simply

@@ -4,10 +4,10 @@
  * GenSpend catalog (https://genspend.io/api/v1/export) — the nightly source of
  * realtime generative-media prices behind `getModelUnitPrice`.
  *
- * Every provider NodeTool can run and GenSpend tracks is covered. The bridge
+ * Every provider Wisa can run and GenSpend tracks is covered. The bridge
  * between the two vocabularies lives in `genspend/match.mjs`: a receipt URL
  * that carries the provider-native model id, or an exact normalized-name match
- * against the models the provider itself enumerates in NodeTool
+ * against the models the provider itself enumerates in Wisa
  * (`genspend/inventory.mjs`). Nothing is inferred beyond that, and every entry
  * records which of the two produced it.
  *
@@ -216,11 +216,11 @@ export function baseSpecRow(offering, variantSpec) {
 }
 
 /**
- * Normalize a GenSpend `/api/v1/export` response into the catalog NodeTool
+ * Normalize a GenSpend `/api/v1/export` response into the catalog Wisa
  * ships: a flat `prices` index keyed `<provider_id>:<model_id>`.
  *
  * Dropped on purpose: offerings that aren't `available`, carry no price, belong
- * to a provider NodeTool cannot run, or name a model that resolves to no id.
+ * to a provider Wisa cannot run, or name a model that resolves to no id.
  * When two offerings land on the same key, the cheaper one wins — the
  * estimator's job is the price a run would actually pay — except that a
  * receipt-matched price always outranks a name-matched one.
@@ -280,7 +280,7 @@ export function buildPriceIndex({ models, index, aliases }) {
           // Equal trust, same model listed twice: the cheaper number is what a
           // run pays. Equal trust, *different* models on one id — a provider
           // that selects tier by parameter, so `kling-v3` is both Pro and
-          // Standard — means one NodeTool node could run either, and a budget
+          // Standard — means one Wisa node could run either, and a budget
           // gate must assume the dearer.
           const sameModel = existing.model_slug === model.slug;
           const tieBreak = sameModel
@@ -470,7 +470,7 @@ function printCoverage(coverage, unresolved, uncovered) {
   }
   if (unresolved.length > 0) {
     console.log(
-      `\n${unresolved.length} offering(s) resolved to no NodeTool model id. Pin them in scripts/genspend/aliases.json if they should be priced:`
+      `\n${unresolved.length} offering(s) resolved to no Wisa model id. Pin them in scripts/genspend/aliases.json if they should be priced:`
     );
     for (const entry of unresolved) {
       console.log(

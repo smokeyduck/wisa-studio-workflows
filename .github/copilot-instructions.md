@@ -1,10 +1,10 @@
-# GitHub Copilot Instructions for NodeTool
+# GitHub Copilot Instructions for Wisa
 
-This file provides specific guidance for GitHub Copilot when generating code suggestions and completions for the NodeTool project.
+This file provides specific guidance for GitHub Copilot when generating code suggestions and completions for the Wisa project.
 
 ## Project Context
 
-NodeTool is a React/TypeScript application for building AI workflows visually. Key technologies:
+Wisa is a React/TypeScript application for building AI workflows visually. Key technologies:
 
 - **Frontend (Web)**: React 18.2, TypeScript 5.7, Vite 6, Material-UI (MUI) v7
 - **State Management**: Zustand 4.5.7 (web), 5.0.3 (electron) with temporal (undo/redo) support
@@ -767,7 +767,7 @@ cd web
 npx playwright test
 ```
 
-### 4. Starting the NodeTool Server
+### 4. Starting the Wisa Server
 
 The server is a TypeScript Fastify application in `packages/websocket/`:
 

@@ -1,6 +1,6 @@
-# AI Agent Instructions for NodeTool
+# AI Agent Instructions for Wisa
 
-This directory contains instructions for various AI coding agents working with the NodeTool codebase.
+This directory contains instructions for various AI coding agents working with the Wisa codebase.
 
 ## Available Instruction Files
 

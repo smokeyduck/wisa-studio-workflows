@@ -45,7 +45,7 @@ export const APPS = {
 
 /**
  * Mobile is deliberately not a root workspace (see the pitfalls in AGENTS.md),
- * so its dependency on NodeTool packages is absent from its package.json:
+ * so its dependency on Wisa packages is absent from its package.json:
  * metro, tsconfig and jest compile `@nodetool-ai/app-runtime` from source, and
  * protocol is built before its typecheck.
  */

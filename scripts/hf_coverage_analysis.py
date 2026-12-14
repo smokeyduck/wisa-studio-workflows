@@ -1,4 +1,4 @@
-"""Analyze top HF models vs NodeTool generic-coverage plan."""
+"""Analyze top HF models vs Wisa generic-coverage plan."""
 from __future__ import annotations
 
 import json

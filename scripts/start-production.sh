@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Start the NodeTool API server in production using pm2.
+# Start the Wisa API server in production using pm2.
 #
 # Usage:
 #   ./scripts/start-production.sh          # start or restart

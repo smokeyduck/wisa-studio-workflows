@@ -121,7 +121,7 @@ jobs:
           prompt: |
             # Documentation Correctness
 
-            Check NodeTool's documentation against what the code actually does, and
+            Check Wisa's documentation against what the code actually does, and
             fix the statements that are wrong.
 
             ## Ground truth collected for you

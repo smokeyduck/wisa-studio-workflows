@@ -228,7 +228,7 @@ export function missingCommands(help, required = REQUIRED_COMMANDS) {
 
 /**
  * Environment for a first run on a clean machine: an empty HOME and XDG
- * dirs, no NodeTool or provider variables, and no desktop session, so the
+ * dirs, no Wisa or provider variables, and no desktop session, so the
  * keychain is unreachable the way it is in a container.
  */
 export function cleanEnv(home, base = process.env) {
@@ -569,7 +569,7 @@ project and global consumers, each with an empty HOME.
       writeFileSync(join(dslDir, filename), readFileSync(join(ROOT, "examples", "workflows", filename)));
     }
     const dslOutput = run(bin, [...workflowArgs, "run", join(dslDir, "concat_text.ts"), "--json"], cliOptions);
-    if (!dslOutput.includes("Hello, NodeTool!")) {
+    if (!dslOutput.includes("Hello, Wisa!")) {
       throw new Error(`nodetool run did not execute the TypeScript workflow:\n${dslOutput}`);
     }
     console.log("ok  nodetool run executes a TypeScript workflow without downloads");

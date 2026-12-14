@@ -75,7 +75,7 @@ jobs:
           prompt: |
             # Performance Optimization
 
-            Find and fix React/TypeScript performance issues in the NodeTool codebase.
+            Find and fix React/TypeScript performance issues in the Wisa codebase.
 
             ## Scope
             - `/web/src` — React frontend (primary focus)

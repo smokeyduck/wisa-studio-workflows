@@ -140,7 +140,7 @@ jobs:
             echo "release_channel=stable" >> "$GITHUB_OUTPUT"
             echo "version=$version" >> "$GITHUB_OUTPUT"
             echo "tag=v$version" >> "$GITHUB_OUTPUT"
-            echo "name=Nodetool v$version" >> "$GITHUB_OUTPUT"
+            echo "name=Wisa v$version" >> "$GITHUB_OUTPUT"
             if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
               # Plain X.Y.Z and release candidates (X.Y.Z-rc.N) are shipped as
               # the public release: non-prerelease and flagged "Latest" on GitHub.
@@ -1056,7 +1056,7 @@ jobs:
           # Framework Mach-O) with "No space left on device" — with ~130 GB of
           # host disk still free. electron-builder only logs the stderr and
           # continues, shipping a DMG that mounts fine yet aborts at launch
-          # ("Nodetool cannot be opened because of a problem"). The fix is the
+          # ("Wisa cannot be opened because of a problem"). The fix is the
           # explicit `dmg.size` in electron-builder.json; this guard stays as the
           # backstop. The smoke-launch above only exercises the *unpacked* app,
           # so it cannot catch a broken DMG/zip. Mount each DMG and assert the
@@ -1177,7 +1177,7 @@ jobs:
             electron/dist/*.blockmap
             electron/dist/*.yml
 
-  # The native timeline app with the NodeTool server inside, for macOS,
+  # The native timeline app with the Wisa server inside, for macOS,
   # Windows and Linux. Its assets join the published release separately. It builds the
   # run's own commit, so a desktop recovery from source_tag skips it.
   native-timeline:

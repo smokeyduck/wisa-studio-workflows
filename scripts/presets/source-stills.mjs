@@ -4,7 +4,7 @@
  *
  *   node scripts/presets/source-stills.mjs [--models a,b] [--scenes a,b] [--output-dir dir]
  *
- * Needs the NodeTool Chrome extension connected to a signed-in Dreamina tab.
+ * Needs the Wisa Chrome extension connected to a signed-in Dreamina tab.
  * Writes <scene>-<model>.png and a stills.json record to the output directory.
  */
 import { mkdir, writeFile, readFile } from 'node:fs/promises';

@@ -10,7 +10,7 @@ import { stagePackageAssets } from "./lib/stage-package-assets.mjs";
  *   node scripts/bundle-backend.mjs [--out <dir>] [--profile desktop|server|timeline]
  *
  * The timeline profile is the desktop profile without Dawn (webgpu). The
- * NodeTool Timeline app renders in C++, and its assistant gets no server tools
+ * Wisa Timeline app renders in C++, and its assistant gets no server tools
  * that load it. It loads lazily, so the server starts without it.
  *                                   [--with-migrate]
  *
@@ -535,7 +535,7 @@ async function dirSize(dir) {
 }
 
 /**
- * Stage every sandbox pack NodeTool ships under `_sandbox/<pack>/`, next to a
+ * Stage every sandbox pack Wisa ships under `_sandbox/<pack>/`, next to a
  * copy of the pack's package.json.
  *
  * The package.json travels with the files because the pack manifest *is* the
@@ -560,7 +560,7 @@ async function dirSize(dir) {
  * silently ships no skills is exactly what this staging prevents.
  */
 async function stageSystemSkills(sourceDirRel) {
-  console.log("\nStaging the system skills NodeTool ships...");
+  console.log("\nStaging the system skills Wisa ships...");
   const sourceDir = path.join(ROOT_DIR, sourceDirRel);
   let entries;
   try {
@@ -616,7 +616,7 @@ function listShippedSandboxPackNpmModules() {
 }
 
 async function stageShippedSandboxPacks(sourceDirRel) {
-  console.log("\nStaging the sandbox packs NodeTool ships...");
+  console.log("\nStaging the sandbox packs Wisa ships...");
   const sourceDir = path.join(ROOT_DIR, sourceDirRel);
   let entries;
   try {
@@ -1326,7 +1326,7 @@ async function main() {
     );
   }
 
-  // --- Stage the sandbox packs NodeTool ships ---
+  // --- Stage the sandbox packs Wisa ships ---
   // A pack that ships inside the app carries manifest and guest sources the
   // backend never imports, so esbuild does not see them and nothing else copies
   // them. Both the pack list and the file list are data-driven — the source

@@ -264,7 +264,7 @@ describe("buildPlan", () => {
     expect(web.join()).not.toContain("related to");
   });
 
-  it("covers mobile, which declares no NodeTool dependency of its own", () => {
+  it("covers mobile, which declares no Wisa dependency of its own", () => {
     expect(labels(["packages/protocol/src/index.ts"])).toContain(
       "mobile: full suite (depends on @nodetool-ai/protocol)"
     );
