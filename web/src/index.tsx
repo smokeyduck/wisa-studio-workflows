@@ -31,6 +31,7 @@ import {
 } from "react-router-dom";
 
 import ErrorBoundary from "./ErrorBoundary";
+import PanelErrorBoundary from "./components/common/PanelErrorBoundary";
 
 import { LoadingSpinner } from "./components/ui_primitives";
 import AppThemeRoot from "./components/themes/AppThemeRoot";
@@ -109,6 +110,10 @@ import { installIpcLogBridge } from "./logging/ipcLogBridge";
 import MobileClassProvider from "./components/MobileClassProvider";
 import { registerAppRouter } from "./lib/appNavigation";
 import { SkipLinks } from "./components/ui_primitives";
+
+const DevFeedback = import.meta.env.DEV && isLocalhost
+  ? React.lazy(() => import("./components/development/DevFeedback"))
+  : null;
 
 // Lazy-loaded route components for code splitting
 const AcceptSharePage = React.lazy(
@@ -968,5 +973,12 @@ configReady.catch((err) => console.error(err));
 root.render(
   <AppThemeRoot>
     <AppWrapper configReady={configReady} />
+    {DevFeedback && (
+      <PanelErrorBoundary fallback={false} panelName="Agentation">
+        <Suspense fallback={null}>
+          <DevFeedback router={router} />
+        </Suspense>
+      </PanelErrorBoundary>
+    )}
   </AppThemeRoot>
 );

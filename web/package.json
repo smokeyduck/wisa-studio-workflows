@@ -197,6 +197,7 @@
     "@typescript-eslint/parser": "^8.71.1",
     "@vitejs/plugin-react": "^6.0.2",
     "@webgpu/types": "^0.1.70",
+    "agentation": "^3.1.2",
     "browserslist-to-esbuild": "^2.1.1",
     "esbuild": "^0.28.1",
     "eslint": "^9.39.4",
