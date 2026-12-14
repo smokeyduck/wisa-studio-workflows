@@ -176,7 +176,7 @@ describe("ProviderOnboardingCard", () => {
       expect(addNotification).toHaveBeenCalledWith(
         expect.objectContaining({
           type: "success",
-          content: "Anthropic accepted this key on its mainland China host. NodeTool now uses that host."
+          content: "Anthropic accepted this key on its mainland China host. Wisa now uses that host."
         })
       )
     );
@@ -199,7 +199,7 @@ describe("ProviderOnboardingCard", () => {
     validateSecret.mockResolvedValue({
       status: "unverifiable",
       valid: false,
-      message: "NodeTool has no quick check for ANTHROPIC_API_KEY."
+      message: "Wisa has no quick check for ANTHROPIC_API_KEY."
     });
     renderCard(anthropic);
     await userEvent.click(

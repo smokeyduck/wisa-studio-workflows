@@ -4,7 +4,7 @@
 
 > **Read [docs/DEVELOPMENT_STANDARDS.md](../../docs/DEVELOPMENT_STANDARDS.md) first.** It is the canonical source for React, Zustand, MUI/primitives, TanStack Query, ReactFlow, testing, accessibility, performance, and security standards. The rules below are the area-specific overlay for the web app.
 
-React single-page application for the NodeTool workflow editor. Runs on port 3000 in development, proxies API calls to the backend on port 7777.
+React single-page application for the Wisa workflow editor. Runs on port 3000 in development, proxies API calls to the backend on port 7777.
 
 ## Build, Lint & Test
 

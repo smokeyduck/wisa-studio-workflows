@@ -43,7 +43,7 @@ describe("generationEstimate", () => {
   });
 
   // The alias is what makes this work: the catalog knows "google", the model
-  // arrives from a provider NodeTool calls "gemini". Reading the id straight
+  // arrives from a provider Wisa calls "gemini". Reading the id straight
   // through returns no price at all.
   it("prices a model through its aliased provider id", () => {
     expect(GENAI_PROVIDER_MAP.gemini).toBe("google");

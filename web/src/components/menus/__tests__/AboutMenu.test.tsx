@@ -117,10 +117,10 @@ describe("AboutMenu", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("should render NodeTool Forum link with correct attributes", () => {
+    it("should render Wisa Forum link with correct attributes", () => {
       render(<AboutMenu />, { wrapper });
 
-      const link = screen.getByText("NodeTool forum").closest("a");
+      const link = screen.getByText("Wisa forum").closest("a");
       expect(link).toHaveAttribute("href", "https://forum.nodetool.ai");
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
@@ -141,7 +141,7 @@ describe("AboutMenu", () => {
       render(<AboutMenu />, { wrapper });
 
       expect(screen.getByRole("link", { name: "GitHub repository" })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "NodeTool forum" })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Wisa forum" })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Website" })).toBeInTheDocument();
     });
 
@@ -174,7 +174,7 @@ describe("AboutMenu", () => {
       expect(screen.getByText("Operating system")).toBeInTheDocument();
       expect(screen.getByText("Links")).toBeInTheDocument();
       expect(screen.getByText("GitHub repository")).toBeInTheDocument();
-      expect(screen.getByText("NodeTool forum")).toBeInTheDocument();
+      expect(screen.getByText("Wisa forum")).toBeInTheDocument();
       expect(screen.getByText("Website")).toBeInTheDocument();
     });
   });

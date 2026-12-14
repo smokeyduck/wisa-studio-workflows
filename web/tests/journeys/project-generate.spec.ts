@@ -8,7 +8,7 @@ import { AssetsPage, CreatePage, ProjectFilesPage } from "./pages";
 /**
  * A project is a folder, and a generated image is one file in it. Generating
  * an image in a Create tab of the project writes it to `Generated/`, and Files
- * shows it. Renaming the file on disk, outside NodeTool, keeps the asset: the
+ * shows it. Renaming the file on disk, outside Wisa, keeps the asset: the
  * same asset resolves to the renamed file, and Files shows the new name after
  * a refresh. The asset browser lists that one asset in `Generated/`.
  *
@@ -79,7 +79,7 @@ test("a generated image is a file in the project folder and keeps its asset when
   await files.expand("Generated");
   await expect(files.tree().getByText(fileName, { exact: true })).toBeVisible();
 
-  // Rename the file outside NodeTool.
+  // Rename the file outside Wisa.
   const renamed = "renamed-fox.png";
   await rename(
     join(folderPath, "Generated", fileName),

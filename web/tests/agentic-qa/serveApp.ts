@@ -1,5 +1,5 @@
 /**
- * Start a disposable NodeTool app for `agentic-qa` participants.
+ * Start a disposable Wisa app for `agentic-qa` participants.
  *
  * The seeded in-memory backend the journey suite uses
  * (`packages/websocket/src/screenshot-server.ts`) in hermetic mode, plus a Vite

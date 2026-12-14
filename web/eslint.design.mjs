@@ -854,7 +854,7 @@ const UNRESOLVED_MEDIA_MESSAGE =
 /** Attributes whose value a browser fetches. */
 const MEDIA_URL_ATTRS = new Set(["src", "poster", "href", "source"]);
 
-/** Schemes that only NodeTool's own media resolution can turn into a URL. */
+/** Schemes that only Wisa's own media resolution can turn into a URL. */
 const UNRESOLVED_SCHEME = /^(asset|memory):\/\//;
 
 /**

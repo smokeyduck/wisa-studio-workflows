@@ -120,9 +120,9 @@ describe("LocalAgentsCard", () => {
 
     expect(mockInstall).toHaveBeenCalledWith({ targets: ["claude", "antigravity"] });
     expect(
-      await screen.findByText("Claude Code and Antigravity can now use NodeTool")
+      await screen.findByText("Claude Code and Antigravity can now use Wisa")
     ).toBeInTheDocument();
-    expect(screen.getByText("Use NodeTool to list my workflows.")).toBeInTheDocument();
+    expect(screen.getByText("Use Wisa to list my workflows.")).toBeInTheDocument();
     expect(
       screen.getByText(/build a workflow as a TypeScript file.*nodetool dsl push/)
     ).toBeInTheDocument();

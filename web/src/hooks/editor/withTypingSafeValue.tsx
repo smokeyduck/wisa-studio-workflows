@@ -3,7 +3,7 @@ import type * as monaco from "monaco-editor";
 
 type MonacoInstance = typeof import("monaco-editor");
 
-/** The props every NodeTool Monaco call site passes. */
+/** The props every Wisa Monaco call site passes. */
 export interface ControlledMonacoProps {
   value: string;
   onChange?: (val?: string) => void;

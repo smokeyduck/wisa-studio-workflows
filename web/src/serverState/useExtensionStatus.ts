@@ -23,7 +23,7 @@ interface UseExtensionStatusResult {
 }
 
 /**
- * Whether the NodeTool Chrome extension is connected. Polls while mounted,
+ * Whether the Wisa Chrome extension is connected. Polls while mounted,
  * because the user installs the extension in another window and the surface
  * that asked should notice without a reload.
  */
@@ -47,7 +47,7 @@ interface UseInstallExtensionHostResult {
 
 /**
  * Register the extension's native host with the browsers on this machine, so
- * Chrome can start the bridge between the extension and NodeTool.
+ * Chrome can start the bridge between the extension and Wisa.
  */
 export const useInstallExtensionHost = (): UseInstallExtensionHostResult => {
   const queryClient = useQueryClient();

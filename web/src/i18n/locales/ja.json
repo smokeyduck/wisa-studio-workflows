@@ -72,7 +72,7 @@
       "noRequestDescription": "このページには request_id が必要です。 MCP クライアントから接続を再開します。",
       "expiredTitle": "リクエストの有効期限が切れているか、すでに処理されています",
       "expiredDescription": "この承認リクエストは無効になりました。 MCP クライアントから接続を再開します。",
-      "connectSubtitle": "NodeTool アカウントに接続したいと考えています。",
+      "connectSubtitle": "Wisa アカウントに接続したいと考えています。",
       "redirectsTo": "にリダイレクトします",
       "access": "アクセス",
       "localhostWarning": "このクライアントはローカルホストのみにリダイレクトします。この接続を自分で開始したことを確認してください。",
@@ -92,10 +92,10 @@
       "signInWindowClosed": "サインインウィンドウは閉じていますか?",
       "openAgain": "もう一度開いてください",
       "linkExpiry": "。リンクは 10 分後に期限切れになります。",
-      "nativeSubtitle": "があなたの NodeTool アカウントへのサインインを求めています。",
+      "nativeSubtitle": "があなたの Wisa アカウントへのサインインを求めています。",
       "app": "アプリ",
       "device": "デバイス",
-      "nativeNote": "このコンピューターの NodeTool デスクトップアプリから自分でサインインを始めた場合にのみ承認してください。承認すると、サインアウトするか設定でセッションを終了するまで、アプリはクラウド上のドキュメントを開いて編集し保存できます。"
+      "nativeNote": "このコンピューターの Wisa デスクトップアプリから自分でサインインを始めた場合にのみ承認してください。承認すると、サインアウトするか設定でセッションを終了するまで、アプリはクラウド上のドキュメントを開いて編集し保存できます。"
     },
     "integrations": {
       "loadingAccounts": "接続されているアカウントをロードしています",
@@ -105,7 +105,7 @@
       "disconnect": "切断する",
       "keep": "キープする",
       "disconnectFailed": "このアカウントを切断できませんでした。もう一度やり直してください。",
-      "connectDescription": "{{provider}} アカウントをリンクして、{{provider}} から NodeTool エージェントとチャットします。あなたのスレッド、アセット、予算はあなたのもののままです。",
+      "connectDescription": "{{provider}} アカウントをリンクして、{{provider}} から Wisa エージェントとチャットします。あなたのスレッド、アセット、予算はあなたのもののままです。",
       "connectProvider": "{{provider}} を接続します",
       "startLinkFailed": "リンクを開始できませんでした。もう一度やり直してください。",
       "openTelegram": "Telegram を開いて「スタート」を押します",
@@ -119,7 +119,7 @@
       "expiredCodeEnd": "もう一度新しいものを入手します。",
       "backToNodeTool": "ノードツールに戻る",
       "confirmLinkQuestion": "{{provider}} アカウント {{id}} をリンクしますか?",
-      "confirmLinkDescription": "これは、スレッド、アセット、シークレット、予算などの NodeTool アカウントとして実行されます。",
+      "confirmLinkDescription": "これは、スレッド、アセット、シークレット、予算などの Wisa アカウントとして実行されます。",
       "confirmLinkFailed": "リンクを完了できませんでした。コードの有効期限が切れたばかりである可能性があります。",
       "confirm": "確認する",
       "linkSucceeded": "{{provider}} アカウント {{id}} がリンクされています。チャットに戻って挨拶をしましょう。"
@@ -642,10 +642,10 @@
       "dontAskAgain": "このセッションを再度リクエストしないでください"
     },
     "staleDeploy": {
-      "title": "新しいバージョンの NodeTool が利用可能になりました",
+      "title": "新しいバージョンの Wisa が利用可能になりました",
       "reloadNow": "今すぐリロード",
       "later": "後で",
-      "chunkError": "NodeToolが更新されたため、アプリの一部が読み込めませんでした。続行するにはリロードしてください。",
+      "chunkError": "Wisaが更新されたため、アプリの一部が読み込めませんでした。続行するにはリロードしてください。",
       "updated": "新しいバージョンに切り替えるには、リロードします。",
       "unsavedChanges": "未保存の変更がある場合、ブラウザはリロードする前に質問します。"
     }
@@ -653,14 +653,14 @@
   "screen_shell": {
     "privacy": {
       "usageStatistics": "使用状況の統計",
-      "title": "NodeTool の改善にご協力ください?",
+      "title": "Wisa の改善にご協力ください?",
       "description": "実行されるワークフローの数や失敗する頻度などの使用状況統計を匿名で共有します。プロンプト、ワークフローのコンテンツ、ファイル名、アカウントの詳細は送信されません。",
       "details": "送信された内容を正確に確認する",
       "noThanks": "いいえ、ありがとう",
       "share": "共有統計"
     },
     "githubStar": {
-      "message": "NodeTool をお楽しみですか? GitHub 上のスターは、他の人が見つけやすくなります。",
+      "message": "Wisa をお楽しみですか? GitHub 上のスターは、他の人が見つけやすくなります。",
       "action": "GitHub でスターを付ける"
     }
   },
@@ -1763,7 +1763,7 @@
       "ollamaChecking": "Ollamaへの接続を確認中…",
       "ollamaCheckFailed": "Ollamaを確認できませんでした。もう一度お試しください。",
       "ollamaConnected": "Ollamaに接続しています。モデルマネージャーでモデルを選択またはダウンロードしてください。",
-      "ollamaUnavailable": "コンピューター上のOllamaに接続するには、NodeToolデスクトップアプリを使用してください。",
+      "ollamaUnavailable": "コンピューター上のOllamaに接続するには、Wisaデスクトップアプリを使用してください。",
       "ollamaUnreachable": "Ollamaに接続できません。インストール済みの場合は起動してください。まだの場合はダウンロードしてください。",
       "checkOllamaAgain": "再確認",
       "encryptedKeys": "API キーは暗号化されます。設定でそれらを管理または削除できます。",
@@ -2230,11 +2230,11 @@
     },
     "login": {
       "cloudAlpha": "クラウドアルファ",
-      "title": "NodeTool クラウドにサインインする",
+      "title": "Wisa クラウドにサインインする",
       "description": "何が欲しいのか説明してください。エージェントがそれを構築し、いつでも引き継ぐことができます。",
       "ownKeys": "独自の API キーを使用し、プロバイダーに定価で支払います。",
       "cloudAlphaNotice": "クラウドはアルファ版です。制作作業の場合は、",
-      "ssoTitle": "NodeTool にサインイン",
+      "ssoTitle": "Wisa にサインイン",
       "ssoSignIn": "{{provider}} でサインイン",
       "ssoFailed": "サインインに失敗しました ({{reason}})。もう一度試すか、管理者にアクセスを依頼してください。",
       "marketingOptIn": "新しいリリースや無料オファーのお知らせをメールで受け取る。いつでも配信停止できます。"
@@ -2319,7 +2319,7 @@
       "balanceUnknown": "クレジット残高を読み込めませんでした。残高は不明であり、空ではありません。",
       "adding": "追加中…",
       "addCredits": "{{count}} クレジットを追加 (テスト)",
-      "creditMeterNotice": "クレジットは NodeTool の管理対象モデルのみを計測します。独自のプロバイダー キーを持参すると、通話は従量制のままになります。",
+      "creditMeterNotice": "クレジットは Wisa の管理対象モデルのみを計測します。独自のプロバイダー キーを持参すると、通話は従量制のままになります。",
       "switchTo": "{{plan}} に切り替えます",
       "creatingDraft": "下書きを作成中…",
       "anotherStartInProgress": "新たなスタートが進行中です。",
@@ -2559,7 +2559,7 @@
       "noProvidersFound": "プロバイダーが見つかりませんでした",
       "noProvidersMatch": "「{{searchTerm}}」に一致するプロバイダーはありません。",
       "notConnected": "接続されていません",
-      "partnerCreditsDescription": "NodeTool と連携するプロバイダーから API クレジットを取得します。",
+      "partnerCreditsDescription": "Wisa と連携するプロバイダーから API クレジットを取得します。",
       "providerGuides": "サポートされているプロバイダーのセットアップ ガイド",
       "quickLinks": "クイックリンク",
       "secretRequired": "API キーを入力します。",
@@ -2615,7 +2615,7 @@
       "chatCount_one": "{{formattedCount}} チャット モデル",
       "chatCount_other": "{{formattedCount}} チャット モデル",
       "credentialsHelp": "URL とキーは暗号化され、アカウントごとに保存されます。代わりに、同じ値を {{baseUrlEnv}} および {{apiKeyEnv}} として環境から取得することもできます。",
-      "description": "NodeTool を OpenAI API を話すプロキシまたはゲートウェイに向けます。そのチャット、画像、およびビデオのモデルは、一致するノードに表示されます。",
+      "description": "Wisa を OpenAI API を話すプロキシまたはゲートウェイに向けます。そのチャット、画像、およびビデオのモデルは、一致するノードに表示されます。",
       "duplicateSlug": "この ID を持つプロバイダーはすでに存在します。",
       "editTitle": "カスタムプロバイダーの編集",
       "emptyDescription": "OpenAI 互換プロバイダーを使用するには、ベース URL と API キーを追加します。",
@@ -2667,7 +2667,7 @@
         "このブラウザに保持されるランダム ID (30 日ごとに変更)、およびこのセッションのランダム ID。"
       ],
       "collectedTitle": "収集されるもの",
-      "diagnosticsDescription": "NodeTool は診断やクラッシュ レポートを収集しません。使用統計とは別に、独自の許可が必要になります。",
+      "diagnosticsDescription": "Wisa は診断やクラッシュ レポートを収集しません。使用統計とは別に、独自の許可が必要になります。",
       "diagnosticsTitle": "診断とクラッシュレポート",
       "disableDescription": "これをオフにすると、匿名 ID と未送信のイベントがこのブラウザからすぐに削除されます。",
       "never": "決して収集されない",
@@ -2682,7 +2682,7 @@
       "resetAnonymousId": "匿名IDをリセットする",
       "retention": "イベントはこのアプリ独自のサーバーに送信され、固定リストと照合してイベントがチェックされ、他には何も転送されません。未加工イベントは 30 日後に削除されます。その後は毎日のカウントのみが保持されます。",
       "shareAnalytics": "匿名の使用状況統計を共有する",
-      "shareAnalyticsDescription": "デフォルトではオフです。 {{client}} にのみ適用されます。サインインまたはサインアウトしても変更されず、別の NodeTool アプリに引き継がれることもありません。",
+      "shareAnalyticsDescription": "デフォルトではオフです。 {{client}} にのみ適用されます。サインインまたはサインアウトしても変更されず、別の Wisa アプリに引き継がれることもありません。",
       "title": "プライバシー",
       "unavailable": "このブラウザがローカル ストレージをブロックしているため、分析は利用できません。何も送信されません。",
       "whenEnabled": "有効時"
@@ -6641,7 +6641,7 @@
         "showAllWaysHint": "スタジオ、スキル、すぐ使える例、プロジェクト、空のドキュメント",
         "community": {
           "label": "コミュニティ",
-          "lead": "NodeTool はオープンソースです。",
+          "lead": "Wisa はオープンソースです。",
           "star": "GitHub でスターを付ける",
           "discord": "Discord に参加"
         }
@@ -6701,8 +6701,8 @@
         "deleteIrreversible": "これを元に戻すことはできません。",
         "deleteFolderTrash": "プロジェクト フォルダーはゴミ箱に移動します。",
         "deleteFolderRemove": "プロジェクト フォルダーとその中のすべてのファイルがクラウド ストレージから削除されます。",
-        "deleteFolderKeep": "プロジェクト フォルダーはすべてのファイルとともに元の場所に残ります。NodeTool はその中の .nodetool フォルダーだけを削除します。",
-        "deleteFolderMissing": "プロジェクト フォルダーにアクセスできないため、NodeTool はそのままにします。",
+        "deleteFolderKeep": "プロジェクト フォルダーはすべてのファイルとともに元の場所に残ります。Wisa はその中の .nodetool フォルダーだけを削除します。",
+        "deleteFolderMissing": "プロジェクト フォルダーにアクセスできないため、Wisa はそのままにします。",
         "folderMovedAsideTo": "ゴミ箱にアクセスできませんでした。プロジェクト フォルダーは {{path}} に移動しました。",
         "folderMovedAside": "ゴミ箱にアクセスできませんでした。プロジェクト フォルダーはプロジェクト用フォルダー内の .trash フォルダーに移動しました。",
         "folderTrashFailedAt": "プロジェクト フォルダーをゴミ箱に移動できませんでした。{{path}} に残っています。",
@@ -7134,7 +7134,7 @@
     "tutorialsPage": {
       "newChatTitle": "新しいチャット",
       "title": "チュートリアル",
-      "subtitle": "NodeTool の初心者向けの短いチュートリアル",
+      "subtitle": "Wisa の初心者向けの短いチュートリアル",
       "workspace": "ワークスペース",
       "tutorialCount_one": "{{count}} チュートリアル",
       "tutorialCount_other": "{{count}} チュートリアル",
@@ -7900,18 +7900,18 @@
       "disconnectClientError": "クライアントを切断できませんでした: {{error}}"
     },
     "browserExtension": {
-      "description": "Nodetool ブラウザ拡張機能を使用すると、ライブ ブラウザ エージェントがログインしている Chrome を操作し、メディア生成サイトを自動化し、結果をアセットとして保存し、アセットをページにアップロードできるようになります。 Chrome ではインストールできないため、以下の手順で一度解凍したものを読み込みます。",
+      "description": "Wisa ブラウザ拡張機能を使用すると、ライブ ブラウザ エージェントがログインしている Chrome を操作し、メディア生成サイトを自動化し、結果をアセットとして保存し、アセットをページにアップロードできるようになります。 Chrome ではインストールできないため、以下の手順で一度解凍したものを読み込みます。",
       "checking": "確認中…",
       "connected": "内線接続中",
       "notConnected": "接続されていません",
       "installHint": "拡張機能をインストールしてアタッチすると、ここで表示されます。",
       "steps": {
-        "1": "以下の「Chrome に接続」を 1 回クリックすると、Chrome が NodeTool のブラウザ ブリッジを起動できるようになります。",
+        "1": "以下の「Chrome に接続」を 1 回クリックすると、Chrome が Wisa のブラウザ ブリッジを起動できるようになります。",
         "2": "拡張機能をダウンロードします (または以下のビルド フォルダーを使用します)。",
         "3": "ターゲット サイトに使用する Chrome で chrome://extensions を開きます。",
         "4": "「開発者モード」（右上）を有効にします。",
         "5": "「解凍してロード」をクリックし、拡張機能フォルダーを選択します。",
-        "6": "自動化するサイトを開き、Nodetool 拡張機能をクリックして、「このタブに接続」を押します。"
+        "6": "自動化するサイトを開き、Wisa 拡張機能をクリックして、「このタブに接続」を押します。"
       },
       "registrationFailed": "ブラウザブリッジの登録に失敗しました",
       "connecting": "接続中…",
@@ -8978,7 +8978,7 @@
       "saved": "{{name}} は {{providerId}} として保存されました",
       "removed": "プロバイダーが削除されました",
       "heading": "OpenAI互換エンドポイント",
-      "description": "NodeTool を OpenAI API を話すプロキシまたはゲートウェイに向けます。そのチャット、画像、およびビデオのモデルは、一致するノードに表示されます。",
+      "description": "Wisa を OpenAI API を話すプロキシまたはゲートウェイに向けます。そのチャット、画像、およびビデオのモデルは、一致するノードに表示されます。",
       "addEndpoint": "エンドポイントの追加",
       "emptyTitle": "まだエンドポイントがありません",
       "emptyDescription": "OpenAI 互換プロバイダーを使用するには、ベース URL と API キーを追加します。",
@@ -9087,8 +9087,8 @@
       "loading": "フォルダー設定の読み込み",
       "heading": "フォルダー設定",
       "systemFolders": "システムフォルダー",
-      "systemFoldersDescription": "ファイル エクスプローラーで重要な NodeTool ディレクトリを開きます。",
-      "installation": "NodeToolのインストール",
+      "systemFoldersDescription": "ファイル エクスプローラーで重要な Wisa ディレクトリを開きます。",
+      "installation": "Wisaのインストール",
       "logs": "ノードツールのログ",
       "assets": "アセットの保管",
       "modelFolders": "モデルフォルダー",
@@ -9176,25 +9176,25 @@
       "installed": "{{labels}} 用に MCP がインストールされました",
       "installFailed": "MCP のインストールに失敗しました: {{error}}",
       "removed": "MCP が {{labels}} から削除されました",
-      "bundleNotFound": "NodeTool 拡張バンドルが見つかりませんでした。",
-      "openingBundle": "Claude Desktop で NodeTool 拡張機能を開きます。そこでインストールを確認します。",
+      "bundleNotFound": "Wisa 拡張バンドルが見つかりませんでした。",
+      "openingBundle": "Claude Desktop で Wisa 拡張機能を開きます。そこでインストールを確認します。",
       "bundleRevealed": "公開されたnodetool.mcpb — それをClaude Desktop→Settings→Extensionsにドラッグします。",
       "extensionInstallFailed": "拡張機能のインストールに失敗しました: {{error}}",
-      "descriptionLead": "Claude Code、Codex、または OpenCode から NodeTool を使用します。",
+      "descriptionLead": "Claude Code、Codex、または OpenCode から Wisa を使用します。",
       "modelContextProtocol": "モデルコンテキストプロトコル",
-      "descriptionTail": "。エージェントは、NodeTool ワークフロー、メディア生成、アセット、ノード、およびコレクションをツールとして取得します。",
+      "descriptionTail": "。エージェントは、Wisa ワークフロー、メディア生成、アセット、ノード、およびコレクションをツールとして取得します。",
       "installOnMachine": "このマシンにインストールする",
-      "connectToServer": "クライアントはこのサーバーに接続します。 NodeTool の実行中に動作します。",
-      "startNodeTool": "クライアントは NodeTool 自体を起動します。このアプリが実行されているかどうかに関係なく機能します。",
+      "connectToServer": "クライアントはこのサーバーに接続します。 Wisa の実行中に動作します。",
+      "startNodeTool": "クライアントは Wisa 自体を起動します。このアプリが実行されているかどうかに関係なく機能します。",
       "remove": "削除",
       "install": "インストール",
       "installAll": "すべてインストールする",
       "installFromTerminal": "ターミナルからインストールする",
-      "terminalDescription": "マシン上で見つかったすべてのエージェント ハーネスに NodeTool を登録します。エージェントはオンデマンドで NodeTool を起動するため、このアプリを実行する必要はありません。",
+      "terminalDescription": "マシン上で見つかったすべてのエージェント ハーネスに Wisa を登録します。エージェントはオンデマンドで Wisa を起動するため、このアプリを実行する必要はありません。",
       "runThis": "これを実行します",
       "copyCommand": "コピーコマンド",
       "claudeDesktop": "クロードデスクトップ",
-      "claudeDesktopDescription": "このアプリにバンドルされている NodeTool 拡張機能をインストールします。 Claude Desktop のインストール ダイアログが開きます。そこで確認してください。",
+      "claudeDesktopDescription": "このアプリにバンドルされている Wisa 拡張機能をインストールします。 Claude Desktop のインストール ダイアログが開きます。そこで確認してください。",
       "installExtension": "拡張機能をインストールする",
       "loading": "MCP設定のロード"
     },
@@ -9235,13 +9235,13 @@
     "privacy": {
       "title": "製品分析",
       "shareAnalytics": "匿名の使用状況統計を共有する",
-      "shareAnalyticsDescription": "デフォルトではオフです。 {{client}} にのみ適用されます。サインインまたはサインアウトしても変更されず、別の NodeTool アプリに引き継がれることもありません。",
+      "shareAnalyticsDescription": "デフォルトではオフです。 {{client}} にのみ適用されます。サインインまたはサインアウトしても変更されず、別の Wisa アプリに引き継がれることもありません。",
       "clients": {
-        "cloud_web": "このブラウザの NodeTool Cloud",
-        "local_desktop": "このコンピュータ上の NodeTool デスクトップ アプリ",
-        "local_web": "このブラウザ内のこのローカル NodeTool Web アプリ",
+        "cloud_web": "このブラウザの Wisa Cloud",
+        "local_desktop": "このコンピュータ上の Wisa デスクトップ アプリ",
+        "local_web": "このブラウザ内のこのローカル Wisa Web アプリ",
         "npm_cli": "ノードツールコマンドライン",
-        "cloud_backend": "NodeToolクラウドサーバー"
+        "cloud_backend": "Wisaクラウドサーバー"
       },
       "disableDescription": "これをオフにすると、匿名 ID と未送信のイベントがこのブラウザからすぐに削除されます。",
       "unavailable": "このブラウザがローカル ストレージをブロックしているため、分析は利用できません。何も送信されません。",
@@ -9265,7 +9265,7 @@
       ],
       "retention": "イベントはこのアプリ独自のサーバーに送信され、固定リストと照合してイベントがチェックされ、他には何も転送されません。未加工イベントは 30 日後に削除されます。その後は毎日のカウントのみが保持されます。",
       "diagnosticsTitle": "診断とクラッシュレポート",
-      "diagnosticsDescription": "NodeTool は診断やクラッシュ レポートを収集しません。使用統計とは別に、独自の許可が必要になります。",
+      "diagnosticsDescription": "Wisa は診断やクラッシュ レポートを収集しません。使用統計とは別に、独自の許可が必要になります。",
       "recentEventsTitle": "最近の出来事",
       "noRecentEvents": "このセッションにはまだイベントが記録されていません。",
       "analyticsOff": "使用状況統計がオフの間は何も記録されません。",
@@ -9299,13 +9299,13 @@
         "unknown": "認識されないマニフェスト"
       },
       "installState": {
-        "unknown": "非アクティブ。インストールされたマニフェストはサポートされている NodeTool パックではないため、信頼を付与できません。{{reason}}",
+        "unknown": "非アクティブ。インストールされたマニフェストはサポートされている Wisa パックではないため、信頼を付与できません。{{reason}}",
         "sandboxOnly": "アクティブ。そのモジュールは、インポートするノードの機能を使用してサンドボックス内で実行されます。ホスト コードもライフサイクル スクリプトも実行されませんでした。",
         "trusted": "信頼できる。ライフサイクル スクリプトは、インストールされたアーティファクトに対して実行されました。",
         "inactive": "非アクティブ。ライフサイクル スクリプトを無効にしてインストールされ、信頼を承認するまでホスト コードは実行されません。"
       },
-      "installedByNodeTool_one": "NodeTool ({{count}}) によってインストールされました",
-      "installedByNodeTool_other": "NodeTool ({{count}}) によってインストールされました",
+      "installedByNodeTool_one": "Wisa ({{count}}) によってインストールされました",
+      "installedByNodeTool_other": "Wisa ({{count}}) によってインストールされました",
       "active": "アクティブな",
       "inactive": "非アクティブな",
       "outsideInstallLedger": "現在のインストール台帳の外にインストールされているため、ここではモードが不明です。",
@@ -9603,7 +9603,7 @@
         },
         "systemNotifications": {
           "label": "デスクトップ通知",
-          "description": "NodeTool がバックグラウンドで動作しているときに実行またはチャット応答が終了したときにシステム通知を表示します。"
+          "description": "Wisa がバックグラウンドで動作しているときに実行またはチャット応答が終了したときにシステム通知を表示します。"
         }
       },
       "updates": {
@@ -9705,14 +9705,14 @@
         }
       },
       "apiToken": {
-        "intro": "Nodetool API を使用して、ワークフローをプログラムで実行します。",
+        "intro": "Wisa API を使用して、ワークフローをプログラムで実行します。",
         "documentationLink": "GitHub の API ドキュメント",
         "securityNotice": "このトークンはあなたのアカウントを認証します。安全に保管し、公に共有しないでください。",
         "copyTooltip": "トークンをコピーする",
         "copyButton": "トークンをコピーする"
       },
       "notifications": {
-        "tokenCopied": "Nodetool API トークンがクリップボードにコピーされました"
+        "tokenCopied": "Wisa API トークンがクリップボードにコピーされました"
       },
       "errors": {
         "saveAutoUpdates": "自動更新設定の保存に失敗しました。",
@@ -9782,7 +9782,7 @@
         "imagePresetLabel": "労働者画像のプリセット",
         "imagePreset": {
           "worker": "ノードツールワーカー",
-          "comfy": "NodeTool Worker + ComfyUI",
+          "comfy": "Wisa Worker + ComfyUI",
           "custom": "カスタム…"
         },
         "gpu": {
@@ -9847,9 +9847,9 @@
         "title": "ワーカーを開始する",
         "confirm": "スタート",
         "profileLabel": "プロフィール",
-        "idleSummary_one": "準備が整うと NodeTool に接続され、{{count}} 分のアイドル時間が経過すると一時停止します。",
-        "idleSummary_other": "準備が整うと NodeTool に接続され、{{count}} 分のアイドル時間が経過すると一時停止します。",
-        "noIdleSummary": "準備ができたら、NodeTool にアタッチします。このプロファイルにはアイドル タイムアウトがないため、完了したらワーカーを停止します。"
+        "idleSummary_one": "準備が整うと Wisa に接続され、{{count}} 分のアイドル時間が経過すると一時停止します。",
+        "idleSummary_other": "準備が整うと Wisa に接続され、{{count}} 分のアイドル時間が経過すると一時停止します。",
+        "noIdleSummary": "準備ができたら、Wisa にアタッチします。このプロファイルにはアイドル タイムアウトがないため、完了したらワーカーを停止します。"
       },
       "instance": {
         "uptime": "稼働時間: {{value}}",
@@ -9907,13 +9907,13 @@
       "panelTitle": "労働者",
       "apiKey": {
         "title": "{{provider}} API キーを追加します",
-        "description": "ワーカーは {{provider}} アカウントで実行され、そこで請求されます。 NodeTool はキーを確認し、暗号化して保存します。",
+        "description": "ワーカーは {{provider}} アカウントで実行され、そこで請求されます。 Wisa はキーを確認し、暗号化して保存します。",
         "settingsDescription": "{{provider}} はクライアント ID とシークレットを使用してサインインします。 「設定」→「モデルとプロバイダー」で両方を追加します。",
         "openSettings": "設定を開く"
       },
       "setup": {
         "title": "レンタルした GPU でグラフを実行する",
-        "description": "一度 RunPod を接続し、GPU を選択します。その後、NodeTool がその上で Python ノードを実行し、アイドル状態のワーカーは自動的に一時停止します。",
+        "description": "一度 RunPod を接続し、GPU を選択します。その後、Wisa がその上で Python ノードを実行し、アイドル状態のワーカーは自動的に一時停止します。",
         "action": "ワーカーをセットアップする"
       },
       "stock": {
@@ -9944,8 +9944,8 @@
         "openIssueInstructions": "次に、GitHub のイシューを開きます。説明があらかじめ入力されています。送信する前に、保存した zip をそこにドラッグします。",
         "sendReport": "レポートの送信",
         "saveReportBundle": "レポートバンドルを保存する",
-        "hostedPrivacyNotice": "レポートと以下でチェックされたデータは、この NodeTool サーバーに送信されます。送信する前に内容を確認してください。",
-        "localPrivacyNotice": "何もアップロードされていません。 NodeTool はダウンロードに zip を保存します。次に、事前に入力された GitHub の問題を開き、そこに zip を添付します。以下の内容を確認してください。",
+        "hostedPrivacyNotice": "レポートと以下でチェックされたデータは、この Wisa サーバーに送信されます。送信する前に内容を確認してください。",
+        "localPrivacyNotice": "何もアップロードされていません。 Wisa はダウンロードに zip を保存します。次に、事前に入力された GitHub の問題を開き、そこに zip を添付します。以下の内容を確認してください。",
         "reportedFrom": "報告元: {{source}}",
         "sources": {
           "node-error": "ノードエラー",
@@ -10015,7 +10015,7 @@
         "sendAction": "送信する",
         "saveAction": "保存する",
         "saveFailed": "レポートを {{action}} できませんでした: {{error}}",
-        "discordHelp": "相談したいときは NodeTool の Discord で質問してください。"
+        "discordHelp": "相談したいときは Wisa の Discord で質問してください。"
       }
     }
   },
@@ -10765,7 +10765,7 @@
         "disconnect": "切断する",
         "keep": "接続を維持する",
         "disconnectFailed": "アカウントを切断できませんでした。",
-        "connectDescription": "{{provider}} アカウントを NodeTool に接続します。",
+        "connectDescription": "{{provider}} アカウントを Wisa に接続します。",
         "connectProvider": "{{provider}} を接続します",
         "startLinkFailed": "アカウントリンクを開始できませんでした。",
         "openTelegram": "Telegram を開いて「スタート」を押します",
@@ -10780,8 +10780,8 @@
         "expiredCodeStart": "このリンク コードは有効期限が切れているか、すでに使用されています。 {{provider}} で、送信します",
         "expiredCodeEnd": "新しいリンクを取得します。",
         "backToNodeTool": "ノードツールに戻る",
-        "confirmLinkQuestion": "{{provider}} アカウント {{id}} を NodeTool アカウントにリンクしますか?",
-        "confirmLinkDescription": "これにより、サインインしている NodeTool アカウントに外部アカウントが接続されます。",
+        "confirmLinkQuestion": "{{provider}} アカウント {{id}} を Wisa アカウントにリンクしますか?",
+        "confirmLinkDescription": "これにより、サインインしている Wisa アカウントに外部アカウントが接続されます。",
         "confirmLinkFailed": "アカウントをリンクできませんでした。リンクの有効期限が切れているか、すでに使用されている可能性があります。",
         "confirm": "アカウントをリンクする",
         "cancel": "キャンセル",
@@ -11913,7 +11913,7 @@
       "matchView": "ビューのアスペクトに一致",
       "formatHint": "レンダリングは PNG 画像としてアセットに保存されます。",
       "render": "Blenderでレンダリングする",
-      "requirement": "NodeTool を実行するマシンには Blender 5.2 以降が必要です。",
+      "requirement": "Wisa を実行するマシンには Blender 5.2 以降が必要です。",
       "earlierRenders": "以前のレンダリング",
       "showRender": "レンダリングを表示: {{caption}}",
       "failed": "失敗しました",
@@ -13164,32 +13164,32 @@
       "stopTooltip": "現在のダウンロードを停止します。後で再起動できます。"
     },
     "chromeExtension": {
-      "intro": "ChatGPT と Gemini には、プランに含まれる画像やビデオ用の API がありません。 Chrome 用の NodeTool 拡張機能を使用すると、NodeTool はサインインしたブラウザを通じてそれらを使用できるようになります。",
+      "intro": "ChatGPT と Gemini には、プランに含まれる画像やビデオ用の API がありません。 Chrome 用の Wisa 拡張機能を使用すると、Wisa はサインインしたブラウザを通じてそれらを使用できるようになります。",
       "checking": "確認中…",
       "connected": "内線接続中",
       "notConnected": "内線が接続されていません",
       "autoUpdate": "以下のセットアップが完了すると、これは自動的に更新されます。",
       "whyAdd": "なぜ追加するのか",
       "benefitImages": "すでに支払ったプランで、ChatGPT で画像を生成し、Gemini で画像と Veo ビデオを生成します。 API キーや画像ごとの請求はありません。",
-      "benefitAssets": "すべての結果は NodeTool アセットに保存され、ワークフロー、スケッチ、タイムラインで使用できるようになります。",
+      "benefitAssets": "すべての結果は Wisa アセットに保存され、ワークフロー、スケッチ、タイムラインで使用できるようになります。",
       "benefitAgent": "エージェントは、ユーザーがサインインしている任意のサイトで作業できます。エージェントは、ユーザーのタブ内でメディアをクリックし、入力し、保存します。",
       "howItWorks": "仕組み",
-      "workflow": "ワークフローまたはチャットが ChatGPT または Gemini に画像またはビデオを要求すると、NodeTool は開いている chatgpt.com または gemini.google.com タブを見つけて、サイトの独自のページからプロンプトを送信します。完成したファイルは NodeTool に戻ります。パスワードと Cookie は Chrome に残り、各リクエストは ChatGPT または Gemini の履歴に表示されます。",
-      "debuggingNotice": "Chrome では、リクエストの実行中に「Nodetool がこのブラウザをデバッグしています」バーが表示されます。この拡張機能は他のタブでは何も行いません。",
+      "workflow": "ワークフローまたはチャットが ChatGPT または Gemini に画像またはビデオを要求すると、Wisa は開いている chatgpt.com または gemini.google.com タブを見つけて、サイトの独自のページからプロンプトを送信します。完成したファイルは Wisa に戻ります。パスワードと Cookie は Chrome に残り、各リクエストは ChatGPT または Gemini の履歴に表示されます。",
+      "debuggingNotice": "Chrome では、リクエストの実行中に「Wisa がこのブラウザをデバッグしています」バーが表示されます。この拡張機能は他のタブでは何も行いません。",
       "setup": "設定してください",
-      "step1": "Chrome で NodeTool のブラウザ ブリッジを開始させます。",
-      "bridgeRegistered": "完了しました。 NodeTool はそのブリッジをブラウザに登録しました。",
+      "step1": "Chrome で Wisa のブラウザ ブリッジを開始させます。",
+      "bridgeRegistered": "完了しました。 Wisa はそのブリッジをブラウザに登録しました。",
       "registering": "ブラウザに登録中…",
       "registrationFailed": "ブラウザブリッジの登録に失敗しました",
       "tryAgain": "もう一度試してください",
       "register": "登録する",
-      "step2Open": "NodeTool に付属の拡張機能フォルダーを開きます。",
-      "step2Download": "NodeTool が提供する拡張機能をダウンロードして解凍します。",
+      "step2Open": "Wisa に付属の拡張機能フォルダーを開きます。",
+      "step2Download": "Wisa が提供する拡張機能をダウンロードして解凍します。",
       "showFolder": "拡張機能フォルダーを表示",
       "downloadExtension": "ダウンロード拡張機能",
       "step3": "chrome://extensions を開き、開発者モードをオンにして、「解凍してロード」をクリックして、そのフォルダーを選択します。",
       "copyAddress": "アドレスをコピーする",
-      "extensionAddressHelp": "Chrome ではこのアドレスをリンクから開くことはできないため、アドレス バーに貼り付けてください。 NodeTool がすでにリストにある場合は、代わりにそのリロード ボタンをクリックします。",
+      "extensionAddressHelp": "Chrome ではこのアドレスをリンクから開くことはできないため、アドレス バーに貼り付けてください。 Wisa がすでにリストにある場合は、代わりにそのリロード ボタンをクリックします。",
       "step4": "Chrome で ChatGPT と Gemini にサインインし、これらのタブを開いたままにしておきます。"
     },
     "groupNode": {
@@ -13242,7 +13242,7 @@
       "freeTierLabel": "無料枠",
       "freeTierTooltip": "OpenRouter は無料モデルに 1 分あたりと 1 日あたりの制限を設けています。エージェントの実行は多くのリクエストを送るため、無料モデルでは止まったり失敗したりしがちです。同じモデルの有料ルートにはこの制限はありません。",
       "defaultLabel": "エージェントの既定",
-      "defaultTooltip": "NodeTool はエージェント作業にこのモデルを既定で使います。タスク別の評価はまだありません。テキスト、画像、動画の作業についてのテスト結果は公開されていません。"
+      "defaultTooltip": "Wisa はエージェント作業にこのモデルを既定で使います。タスク別の評価はまだありません。テキスト、画像、動画の作業についてのテスト結果は公開されていません。"
     },
     "searchLanguageModels": "言語モデルの検索",
     "installProviderToUseModel": "このモデルを使用するには、{{installLabel}} をインストールしてください。",
@@ -14311,7 +14311,7 @@
       },
       "subtitle": {
         "runtimes": "このコンピューター上で実行されるプログラム: llama.cpp やsteady-diffusion.cpp などのローカル AI エンジン、FFmpeg などのメディア ツール、および言語。ローカル モデルと一部のノードにはそれらが必要です。",
-        "included": "NodeTool に同梱されるパック。ノードを非表示にするには、パックをオフにします。パックの切り替えは、サーバーの再起動後に有効になります。プロバイダー ノードは、API キーを追加すると表示されます。",
+        "included": "Wisa に同梱されるパック。ノードを非表示にするには、パックをオフにします。パックの切り替えは、サーバーの再起動後に有効になります。プロバイダー ノードは、API キーを追加すると表示されます。",
         "python": "Python ワーカーで実行される PyPI のノード パック。パックをインストール、更新、またはアンインストールすると、サーバーが再起動します。",
         "thirdparty": "サードパーティのパックは、サーバー ユーザーとしてインプロセスで実行されます。あなたが知っているパックのみを信頼してください。"
       },
@@ -14365,7 +14365,7 @@
       "notInstalledTitle": "{{name}} がインストールされていません",
       "openPackageManager": "パッケージマネージャーを開く",
       "close": "閉じる",
-      "desktopOnlyDescription": "これには {{name}} が必要です。デスクトップ アプリのみがインストールできます。 NodeTool を実行するマシンのパッケージ マネージャーにインストールします。",
+      "desktopOnlyDescription": "これには {{name}} が必要です。デスクトップ アプリのみがインストールできます。 Wisa を実行するマシンのパッケージ マネージャーにインストールします。",
       "installedTitle": "{{name}} がインストールされています",
       "done": "完了",
       "tryAgain": "もう一度使用してみてください。",
@@ -14412,8 +14412,8 @@
       "tryAgainLater": "後でもう一度試してください。",
       "cloudLoadFailure": "クラウドのドキュメントを一覧表示できませんでした: {{error}}",
       "cloudLoadFailureSummary": "Cloud documents failed to list in the desktop app",
-      "cloudWindowStarting": "NodeTool はまだ起動中です。少し待ってからクラウドドキュメントをもう一度開いてください。",
-      "cloudWindowSignedOut": "このドキュメントを開くには NodeTool Cloud にサインインしてください。",
+      "cloudWindowStarting": "Wisa はまだ起動中です。少し待ってからクラウドドキュメントをもう一度開いてください。",
+      "cloudWindowSignedOut": "このドキュメントを開くには Wisa Cloud にサインインしてください。",
       "noMatching": "一致する文書がありません",
       "noMatchingDescription": "ドキュメントのみを検索します。会話はチャットで、アップロードはライブラリで行われます。",
       "noDocuments": "まだ書類がありません",
@@ -14620,10 +14620,10 @@
     },
     "help": {
       "title": "ヘルプ",
-      "openDocs": "NodeTool ドキュメントを開く",
+      "openDocs": "Wisa ドキュメントを開く",
       "docsLabel": "ドキュメント",
       "tabsAriaLabel": "ヘルプタブ",
-      "dataTypesTitle": "NodeTool データ型",
+      "dataTypesTitle": "Wisa データ型",
       "tabs": {
         "shortcuts": "ショートカット",
         "keyboard": "キーボード",
@@ -14677,7 +14677,7 @@
       "getKey": "{{provider}} からキーを取得します",
       "saveAnyway": "とにかく保存する",
       "rejectedKey": "プロバイダーはこのキーを拒否しました。",
-      "regionSwitched": "{{provider}} は中国本土のホストでこのキーを受け付けました。NodeTool はそのホストを使うようになりました。",
+      "regionSwitched": "{{provider}} は中国本土のホストでこのキーを受け付けました。Wisa はそのホストを使うようになりました。",
       "hfMirrorNote": "huggingface.co に接続できない場合は、設定 → 統合 → HF endpoint で https://hf-mirror.com などのミラーを指定してください。"
     },
     "hardware": {
@@ -17353,7 +17353,7 @@
       }
     },
     "vst": {
-      "desktopOnly": "VST インストゥルメントは NodeTool デスクトップ アプリで再生されます。ブラウザでは、このトラックはサイレントです。",
+      "desktopOnly": "VST インストゥルメントは Wisa デスクトップ アプリで再生されます。ブラウザでは、このトラックはサイレントです。",
       "checking": "VST ホストを探しています",
       "hostMissing": "VST ホストがインストールされていません。",
       "plugin": "VST インストゥルメント",
@@ -17789,7 +17789,7 @@
       "download": "{{name}} をダウンロード",
       "learnMore": "さらに詳しく",
       "localEngines": "ローカルエンジン",
-      "localEnginesDescription": "NodeTool はこれらのエンジンを通じてモデルを実行します。 Ollama は最も簡単なスタートです。他のものはより多くのモデルタイプのロックを解除します。",
+      "localEnginesDescription": "Wisa はこれらのエンジンを通じてモデルを実行します。 Ollama は最も簡単なスタートです。他のものはより多くのモデルタイプのロックを解除します。",
       "nodePacks": {
         "huggingFace": {
           "description": "ディフューザーとトランスフォーマーを介したローカル画像、オーディオ、音声モデル。"
@@ -17802,15 +17802,15 @@
       "engines": {
         "whisper-cpp": {
           "tagline": "ローカル音声の文字起こし",
-          "description": "ローカル GGML モデルを使用して、NodeTool バックエンド内のオーディオおよびライブ オーディオ ストリームを文字起こしします。"
+          "description": "ローカル GGML モデルを使用して、Wisa バックエンド内のオーディオおよびライブ オーディオ ストリームを文字起こしします。"
         },
         "ollama": {
           "tagline": "ワンクリックのローカル LLM",
-          "description": "チャットと推論モデルをローカルで実行する最も簡単な方法。モデルを名前でプルすると、GPU または CPU 上で実行されます。 Ollama は別個のアプリです。ollama.com からインストールして実行し続けると、NodeTool がそれに接続します。"
+          "description": "チャットと推論モデルをローカルで実行する最も簡単な方法。モデルを名前でプルすると、GPU または CPU 上で実行されます。 Ollama は別個のアプリです。ollama.com からインストールして実行し続けると、Wisa がそれに接続します。"
         },
         "node-llama-cpp": {
           "tagline": "GGUF モデルが進行中",
-          "description": "GGUF 言語モデルを NodeTool バックエンド内で直接実行します。別のサーバーは必要ありません。ハグフェイスから直接引っ張られる GGUF ウェイトに最適です。"
+          "description": "GGUF 言語モデルを Wisa バックエンド内で直接実行します。別のサーバーは必要ありません。ハグフェイスから直接引っ張られる GGUF ウェイトに最適です。"
         },
         "transformers-js": {
           "tagline": "ONNX モデル、どこでも",
@@ -19528,7 +19528,7 @@
     "notInstalled": "インストールされていません",
     "checking": "インストールを確認中…",
     "description": "言語モデルには Google Antigravity アカウントを使用します。 API キーは必要ありません。",
-    "installDescription": "Antigravity を Google から NodeTool のアプリケーション データにダウンロードします。これには数分かかる場合があります。",
+    "installDescription": "Antigravity を Google から Wisa のアプリケーション データにダウンロードします。これには数分かかる場合があります。",
     "signIn": "サインインするには、このコマンドをこのコンピューターのターミナルにコピーします。 Google サインインを完了してから、モデルを更新します。",
     "refreshModels": "モデルを更新する",
     "statusUnavailable": "ステータスが利用不可"
@@ -20170,7 +20170,7 @@
         "extend": "延長するクリップを追加してください。"
       }
     },
-    "sendFailed": "{{count}} テイクの {{sent}} を開始しました。残りは NodeTool に到達しませんでした。接続を確認して、もう一度試してください。",
+    "sendFailed": "{{count}} テイクの {{sent}} を開始しました。残りは Wisa に到達しませんでした。接続を確認して、もう一度試してください。",
     "retakeFailed": "再取得できませんでした: {{reason}}",
     "olderFailed": "古いレンダーをロードできませんでした。",
     "gridLabel": "生成履歴",
@@ -20350,10 +20350,10 @@
   "onePassword": {
     "useOnePassword": "1Passwordを使用する",
     "title": "1Password のキーを使用する",
-    "connectIntro": "NodeTool は、使用されるたびに 1Password アプリからキーを読み取るため、キーが NodeTool に保存されることはありません。 1Password アプリの設定で、SDK と統合するオプションをオンにします。次に、アプリのサイドバーの上部に表示されるアカウント名を入力します。",
+    "connectIntro": "Wisa は、使用されるたびに 1Password アプリからキーを読み取るため、キーが Wisa に保存されることはありません。 1Password アプリの設定で、SDK と統合するオプションをオンにします。次に、アプリのサイドバーの上部に表示されるアカウント名を入力します。",
     "accountLabel": "1Passwordアカウント",
     "accountPlaceholder": "my.1password.com",
-    "approveHint": "1Password アプリから要求されたら、NodeTool を承認します。",
+    "approveHint": "1Password アプリから要求されたら、Wisa を承認します。",
     "connect": "接続する",
     "connecting": "1Password を待っています",
     "connectFailed": "1Password が接続できませんでした: {{message}}",
@@ -20368,7 +20368,7 @@
     "noItemsMatch": "検索に一致する項目はありません。",
     "chooseItem": "項目を選択してから、キーを保持するフィールドを選択します。",
     "noFields": "この項目にはフィールドがありません。",
-    "pickedHelp": "1Password から: {{path}}。 NodeTool はキーが使用されるたびにそれを読み取ります。"
+    "pickedHelp": "1Password から: {{path}}。 Wisa はキーが使用されるたびにそれを読み取ります。"
   },
   "timelineSimpleMode": {
     "modeLabel": "エディターモード",
@@ -20645,17 +20645,17 @@
   },
   "localAgents": {
     "ariaLabel": "コーディングエージェント",
-    "heading": "{{agents}} を NodeTool で使う",
-    "description": "このコンピューターで見つかりました。NodeTool 内で直接チャットでき、接続するとエージェントが自分のターミナルから NodeTool を使えます。",
+    "heading": "{{agents}} を Wisa で使う",
+    "description": "このコンピューターで見つかりました。Wisa 内で直接チャットでき、接続するとエージェントが自分のターミナルから Wisa を使えます。",
     "connect": "{{agents}} を接続",
     "connecting": "接続中…",
     "connectFailed": "接続できませんでした。エージェントの設定ファイルに書き込めることを確認して、もう一度お試しください。",
-    "connectedHeading": "{{agents}} で NodeTool を使えるようになりました",
+    "connectedHeading": "{{agents}} で Wisa を使えるようになりました",
     "nextStep": "{{agents}} を再起動して、こう聞いてください:",
-    "examplePrompt": "NodeTool で私のワークフローを一覧表示して。",
+    "examplePrompt": "Wisa で私のワークフローを一覧表示して。",
     "copyPrompt": "プロンプトをコピー",
     "codePromptIntro": "ワークフローをコードで作るには、こう頼んでください:",
-    "codePrompt": "NodeTool でワークフローを TypeScript ファイルとして作って。npx nodetool workflows init で始め、tsc でチェックし、nodetool dsl push で保存して。",
+    "codePrompt": "Wisa でワークフローを TypeScript ファイルとして作って。npx nodetool workflows init で始め、tsc でチェックし、nodetool dsl push で保存して。",
     "done": "完了",
     "dismiss": "非表示",
     "connected": "接続済み",
@@ -20664,7 +20664,7 @@
     "signInChatGpt": "ChatGPT でサインイン",
     "signingIn": "サインインを待っています…",
     "signInFirst": "ここでチャットするには、このコンピューターで {{agent}} にサインインしてください。",
-    "connectHint": "エージェントが自分のターミナルからワークフローの作成、メディアの生成、NodeTool のプロジェクト編集を行えるようにします。"
+    "connectHint": "エージェントが自分のターミナルからワークフローの作成、メディアの生成、Wisa のプロジェクト編集を行えるようにします。"
   },
   "timelineClipPanels": {
     "noClip": "クリップが選択されていません",
@@ -20745,19 +20745,19 @@
     },
     "migration": {
       "title": "プロジェクトをフォルダに移動",
-      "intro": "NodeTool は、このコンピュータ上で各プロジェクトを専用のフォルダに保存するようになりました。ファイル、ワークフロー、タイムラインはそこに移動され、ほかのアプリでも開けます。",
+      "intro": "Wisa は、このコンピュータ上で各プロジェクトを専用のフォルダに保存するようになりました。ファイル、ワークフロー、タイムラインはそこに移動され、ほかのアプリでも開けます。",
       "planProjects": "フォルダが作成されるプロジェクト",
       "planFiles": "移動するファイル",
       "planWorkflows": "ファイルとして保存されるワークフロー",
       "planTimelines": "ファイルとして保存されるタイムライン",
       "extraTitle": "複数のフォルダを持つプロジェクト",
-      "extraBody": "これらのプロジェクトは、それぞれ 1 つのフォルダだけを保持します。NodeTool はそれ以外のフォルダを表示しなくなりますが、ファイルはそのまま残ります。",
+      "extraBody": "これらのプロジェクトは、それぞれ 1 つのフォルダだけを保持します。Wisa はそれ以外のフォルダを表示しなくなりますが、ファイルはそのまま残ります。",
       "extraKeeps": "{{project}} は {{folder}} を保持します",
       "extraHidden": "表示されなくなります: {{folder}}",
       "location": "場所",
       "changeLocation": "場所を変更",
       "locationError": "この場所は使用できません: {{error}}",
-      "permissionWarning": "macOS が、NodeTool にこのフォルダの使用を許可するかどうかを尋ねます。「許可」を選ぶか、書類、デスクトップ、ダウンロード、iCloud Drive、外部ドライブ以外のフォルダを選んでください。",
+      "permissionWarning": "macOS が、Wisa にこのフォルダの使用を許可するかどうかを尋ねます。「許可」を選ぶか、書類、デスクトップ、ダウンロード、iCloud Drive、外部ドライブ以外のフォルダを選んでください。",
       "safety": "失われるものはありません。各ファイルは、古いコピーを削除する前にコピーして確認されます。ファイルの移動中も作業を続けられます。",
       "later": "今はしない",
       "confirm": "ファイルを移動",
@@ -20813,14 +20813,14 @@
     "relinkNoPath": "そのファイルの場所を読み取れませんでした。このコンピューター上のファイルを選択してください。",
     "relinkFailed": "再リンクに失敗しました: {{error}}",
     "remove": "削除",
-    "removeTooltip": "このアセットを NodeTool から削除",
+    "removeTooltip": "このアセットを Wisa から削除",
     "removeTitle": "「{{name}}」を削除しますか？",
-    "removeBody": "アセットは NodeTool から削除されます。これを使用しているドキュメントでは表示できなくなります。",
+    "removeBody": "アセットは Wisa から削除されます。これを使用しているドキュメントでは表示できなくなります。",
     "cancel": "キャンセル"
   },
   "deviceSessions": {
     "title": "サインイン中のデバイス",
-    "description": "NodeTool デスクトップアプリにサインインしたコンピューターです。同じコンピューターのアプリは 1 つのセッションを共有します。セッションを終了すると、そのコンピューターはサインアウトします。",
+    "description": "Wisa デスクトップアプリにサインインしたコンピューターです。同じコンピューターのアプリは 1 つのセッションを共有します。セッションを終了すると、そのコンピューターはサインアウトします。",
     "empty": "サインイン中のコンピューターはありません。",
     "unnamed": "名前のないコンピューター",
     "signedInFrom": "{{date}} に {{app}} からサインイン",
@@ -20828,7 +20828,7 @@
     "neverUsed": "サインイン後は未使用",
     "end": "セッションを終了",
     "confirmTitle": "このセッションを終了しますか？",
-    "confirmBody": "{{device}} の NodeTool デスクトップアプリは 1 分以内にサインアウトされます。",
+    "confirmBody": "{{device}} の Wisa デスクトップアプリは 1 分以内にサインアウトされます。",
     "cancel": "キャンセル",
     "ended": "セッションを終了しました。",
     "endError": "セッションを終了できませんでした: {{error}}",
@@ -20895,7 +20895,7 @@
     }
   },
   "cloudAccount": {
-    "title": "NodeTool Cloud アカウント",
+    "title": "Wisa Cloud アカウント",
     "description": "このコンピューターでは、このアプリ、ノードエディター、タイムラインが 1 つのサインインを共有します。ここでのサインインとサインアウトは 3 つすべてに適用されます。",
     "signedInAs": "{{name}} としてサインイン中",
     "server": "サーバー: {{server}}",
@@ -20903,7 +20903,7 @@
     "signingIn": "ブラウザーでサインインを完了してください",
     "serverEndPending": "サインアウト済み、サーバー上のセッションはまだ終了していません",
     "cloudOff": "このコンピューターではクラウド機能がオフになっています",
-    "noKeychain": "このコンピューターには資格情報ストアがないため、サインインは NodeTool を終了するまで有効です。",
+    "noKeychain": "このコンピューターには資格情報ストアがないため、サインインは Wisa を終了するまで有効です。",
     "signIn": "サインイン",
     "cancel": "キャンセル",
     "signOut": "サインアウト",
@@ -20913,7 +20913,7 @@
       "title": "未送信の変更があります",
       "waiting_other": "{{count}} 件のクラウドドキュメントにまだ送信されていない変更があります。",
       "unsent_other": "サーバーが {{count}} 件のクラウドドキュメントの変更を拒否しました。",
-      "unknown": "NodeTool は未送信の変更を確認できませんでした。",
+      "unknown": "Wisa は未送信の変更を確認できませんでした。",
       "kept": "今サインアウトすると、変更はこのコンピューターに残り、このアカウントで再度サインインしたときに送信されます。",
       "keep": "このコンピューターに残してサインアウト",
       "wait": "送信が終わるまで待つ",

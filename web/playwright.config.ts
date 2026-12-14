@@ -1,10 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Playwright configuration for NodeTool documentation screenshots.
+ * Playwright configuration for Wisa documentation screenshots.
  *
  * How it works:
- * 1. globalSetup spawns the real NodeTool backend (packages/websocket/src/
+ * 1. globalSetup spawns the real Wisa backend (packages/websocket/src/
  *    screenshot-server.ts) via tsx with an in-memory SQLite database pre-seeded
  *    with mock workflows, assets, threads, messages and secrets.
  * 2. The Vite dev server is started normally — it proxies /api/* and /ws to
@@ -58,7 +58,7 @@ export default defineConfig({
 
   /**
    * Start the real backend server before any tests run, and tear it down after.
-   * The server listens on port 7777 and provides the full NodeTool API.
+   * The server listens on port 7777 and provides the full Wisa API.
    */
   globalSetup: "./tests/globalSetup.ts",
 

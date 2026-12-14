@@ -364,7 +364,7 @@ ${input.systemInfo}
 \`\`\`
 
 ---
-*Created by the Report a Bug dialog in NodeTool.*
+*Created by the Report a Bug dialog in Wisa.*
 `;
 
   return body.length <= MAX_ISSUE_BODY_CHARS

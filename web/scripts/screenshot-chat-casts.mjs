@@ -127,7 +127,7 @@ try {
     });
     page.on("pageerror", (e) => console.error(`[page] ${cast.id}: ${e.message}`));
     // The casts are backend-free by construction. Cut the tRPC calls so a
-    // NodeTool server that happens to run on this machine cannot leak its own
+    // Wisa server that happens to run on this machine cannot leak its own
     // workspaces into a screenshot that has to reproduce elsewhere. Matched by
     // pathname, not by glob: `/src/trpc/client.ts` is a module, not a call.
     await page.route(

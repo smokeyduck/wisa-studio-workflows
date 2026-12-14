@@ -25,7 +25,7 @@ import {
 import { useStudioCredits } from "./useStudioCredits";
 import { useStudioAssistantModel } from "./useStudioAssistantModel";
 import { StudioProvider } from "./StudioContext";
-import { useWisaDocumentTitle, WISA_STUDIO_NAME } from "../hooks/useWisaDocumentTitle";
+import { useWisaDocumentTitle, WISA_NAME } from "../hooks/useWisaDocumentTitle";
 
 const CreditsChip = () => {
   const { t } = useTranslation();
@@ -114,7 +114,7 @@ const StudioShell = ({
           )}
           {!showBack && (
             <Text size="normal" weight={600}>
-              {WISA_STUDIO_NAME}
+              {WISA_NAME}
             </Text>
           )}
           {title && (

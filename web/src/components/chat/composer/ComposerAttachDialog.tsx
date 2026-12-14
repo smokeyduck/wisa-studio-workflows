@@ -2,7 +2,7 @@
  * ComposerAttachDialog — what the composer's plus button opens.
  *
  * Four tabs pick what a message can reference: an asset from the library, a
- * library entity, a NodeTool document in the current project, or a local file
+ * library entity, a Wisa document in the current project, or a local file
  * to upload. The dialog only picks; the composer decides what a pick becomes
  * (an attached `asset://` reference, an inline `entity://` token, or a
  * `[Name](<kind>://<id>)` link the agent reads as a resource).

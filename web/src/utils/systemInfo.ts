@@ -9,7 +9,7 @@ export function getSystemInfo(): string {
     `Screen: ${window.screen.width}x${window.screen.height} (devicePixelRatio: ${window.devicePixelRatio})`,
     `Window: ${window.innerWidth}x${window.innerHeight}`,
     `URL: ${window.location.pathname}${window.location.search}`,
-    `NodeTool version: ${VERSION} (build ${BUILD_NUMBER}, commit ${GIT_COMMIT_HASH})`,
+    `Wisa version: ${VERSION} (build ${BUILD_NUMBER}, commit ${GIT_COMMIT_HASH})`,
     `Time: ${new Date().toISOString()}`
   ].join("\n");
 }

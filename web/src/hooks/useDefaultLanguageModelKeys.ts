@@ -2,7 +2,7 @@
  * The preference order for an account's first language model.
  *
  * An account that saved no language-provider key of its own starts on a free
- * model. On NodeTool Cloud that is `nodetool/free`, the managed provider's
+ * model. On Wisa Cloud that is `nodetool/free`, the managed provider's
  * route to OpenRouter's free router on the platform key, so a new account gets
  * a working chat, storyboard and game designer without a key and without
  * spending anything. Elsewhere it is `openrouter/free` on the user's own
@@ -23,7 +23,7 @@ import {
 } from "./useRecommendedModelKeys";
 import { useSecrets } from "./useSecrets";
 
-/** NodeTool Cloud's managed free model, routed through OpenRouter. */
+/** Wisa Cloud's managed free model, routed through OpenRouter. */
 export const MANAGED_FREE_TEXT_MODEL_KEY = recommendedModelKey(
   PROVIDER_IDS.NODETOOL,
   "nodetool/free"

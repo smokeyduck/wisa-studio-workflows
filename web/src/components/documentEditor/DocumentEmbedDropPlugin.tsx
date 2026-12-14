@@ -78,7 +78,7 @@ function $selectAtPoint(editor: LexicalEditor, x: number, y: number): void {
 }
 
 /**
- * The embeds a drag from inside NodeTool carries, or null when it carries
+ * The embeds a drag from inside Wisa carries, or null when it carries
  * nothing a document embeds (a node, a sketch, plain text).
  */
 export async function embedsFromDrag(

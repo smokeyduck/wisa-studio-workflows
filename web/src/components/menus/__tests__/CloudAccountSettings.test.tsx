@@ -152,7 +152,7 @@ describe("CloudAccountSettings", () => {
       renderSection();
       await userEvent.click(await screen.findByRole("button", { name: "Sign out" }));
       expect(
-        await screen.findByText("NodeTool could not check for changes that were not sent yet.")
+        await screen.findByText("Wisa could not check for changes that were not sent yet.")
       ).toBeInTheDocument();
       expect(bridge.signOut).not.toHaveBeenCalled();
     });

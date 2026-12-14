@@ -92,10 +92,10 @@
       "signInWindowClosed": "Påloggingsvinduet er lukket?",
       "openAgain": "Åpne den igjen",
       "linkExpiry": ". Linken utløper etter 10 minutter.",
-      "nativeSubtitle": "vil logge på NodeTool-kontoen din.",
+      "nativeSubtitle": "vil logge på Wisa-kontoen din.",
       "app": "App",
       "device": "Enhet",
-      "nativeNote": "Godkjenn bare hvis du selv startet påloggingen i en NodeTool-skrivebordsapp på denne datamaskinen. Appen kan da åpne, redigere og lagre skydokumentene dine til du logger av eller avslutter økten i Innstillinger."
+      "nativeNote": "Godkjenn bare hvis du selv startet påloggingen i en Wisa-skrivebordsapp på denne datamaskinen. Appen kan da åpne, redigere og lagre skydokumentene dine til du logger av eller avslutter økten i Innstillinger."
     },
     "integrations": {
       "loadingAccounts": "Laster tilkoblede kontoer",
@@ -105,7 +105,7 @@
       "disconnect": "Koble fra",
       "keep": "Behold",
       "disconnectFailed": "Kunne ikke koble fra denne kontoen. Prøv igjen.",
-      "connectDescription": "Koble til {{provider}}-kontoen din for å chatte med NodeTool-agenten din fra {{provider}}. Dine tråder, eiendeler og budsjett forblir dine.",
+      "connectDescription": "Koble til {{provider}}-kontoen din for å chatte med Wisa-agenten din fra {{provider}}. Dine tråder, eiendeler og budsjett forblir dine.",
       "connectProvider": "Koble til {{provider}}",
       "startLinkFailed": "Kunne ikke starte koblingen. Prøv igjen.",
       "openTelegram": "Åpne Telegram og trykk Start",
@@ -117,9 +117,9 @@
       "checkingLink": "Sjekker denne linken",
       "expiredCodeStart": "Denne koblingskoden er utløpt eller var allerede brukt. Send boten",
       "expiredCodeEnd": "igjen for å få en ny.",
-      "backToNodeTool": "Tilbake til NodeTool",
+      "backToNodeTool": "Tilbake til Wisa",
       "confirmLinkQuestion": "Koble til {{provider}} konto {{id}}?",
-      "confirmLinkDescription": "Den vil kjøre som din NodeTool-konto - dine tråder, eiendeler, hemmeligheter og budsjett.",
+      "confirmLinkDescription": "Den vil kjøre som din Wisa-konto - dine tråder, eiendeler, hemmeligheter og budsjett.",
       "confirmLinkFailed": "Kunne ikke fullføre linken. Koden kan nettopp ha utløpt.",
       "confirm": "Bekreft",
       "linkSucceeded": "{{provider}} konto {{id}} er koblet. Gå tilbake til chatten og si hei."
@@ -642,10 +642,10 @@
       "dontAskAgain": "Ikke spør igjen om denne økten"
     },
     "staleDeploy": {
-      "title": "En ny versjon av NodeTool er tilgjengelig",
+      "title": "En ny versjon av Wisa er tilgjengelig",
       "reloadNow": "Last inn på nytt nå",
       "later": "Senere",
-      "chunkError": "En del av appen kunne ikke lastes inn fordi NodeTool ble oppdatert. Last inn på nytt for å fortsette.",
+      "chunkError": "En del av appen kunne ikke lastes inn fordi Wisa ble oppdatert. Last inn på nytt for å fortsette.",
       "updated": "Last inn på nytt for å bytte til den nye versjonen.",
       "unsavedChanges": "Hvis du har ulagrede endringer, spør nettleseren din før du laster inn på nytt."
     }
@@ -653,14 +653,14 @@
   "screen_shell": {
     "privacy": {
       "usageStatistics": "Bruksstatistikk",
-      "title": "Bidra til å forbedre NodeTool?",
+      "title": "Bidra til å forbedre Wisa?",
       "description": "Del anonym bruksstatistikk som hvor mange arbeidsflyter som kjører og hvor ofte de mislykkes. Ingen meldinger, arbeidsflytinnhold, filnavn eller kontodetaljer sendes.",
       "details": "Se nøyaktig hva som sendes",
       "noThanks": "Nei takk",
       "share": "Del statistikk"
     },
     "githubStar": {
-      "message": "Liker du NodeTool? En stjerne på GitHub hjelper andre å finne den.",
+      "message": "Liker du Wisa? En stjerne på GitHub hjelper andre å finne den.",
       "action": "Stjerne på GitHub"
     }
   },
@@ -1763,7 +1763,7 @@
       "ollamaChecking": "Sjekker forbindelsen til Ollama…",
       "ollamaCheckFailed": "Kunne ikke sjekke Ollama. Prøv igjen.",
       "ollamaConnected": "Ollama er tilkoblet. Velg eller last ned en modell i modellbehandleren.",
-      "ollamaUnavailable": "Bruk NodeTool-skrivebordsappen for å koble til Ollama på datamaskinen din.",
+      "ollamaUnavailable": "Bruk Wisa-skrivebordsappen for å koble til Ollama på datamaskinen din.",
       "ollamaUnreachable": "Kan ikke nå Ollama. Åpne det hvis det er installert. Ellers kan du laste det ned for å komme i gang.",
       "checkOllamaAgain": "Sjekk igjen",
       "encryptedKeys": "API-nøkler er kryptert. Du kan administrere eller fjerne dem i Innstillinger.",
@@ -2230,11 +2230,11 @@
     },
     "login": {
       "cloudAlpha": "Cloud alfa",
-      "title": "Logg på NodeTool Cloud",
+      "title": "Logg på Wisa Cloud",
       "description": "Beskriv hva du ønsker. Agenten bygger den, og du kan ta over når som helst.",
       "ownKeys": "Bruk dine egne API-nøkler og betal leverandører til deres listepriser.",
       "cloudAlphaNotice": "Cloud er i alfa. For produksjonsarbeid, bruk",
-      "ssoTitle": "Logg inn på NodeTool",
+      "ssoTitle": "Logg inn på Wisa",
       "ssoSignIn": "Logg inn med {{provider}}",
       "ssoFailed": "Innlogging mislyktes ({{reason}}). Prøv igjen, eller be administratoren om tilgang.",
       "marketingOptIn": "Send meg e-post om nye lanseringer og gratistilbud. Du kan melde deg av når som helst."
@@ -2270,7 +2270,7 @@
     "errorBoundary": {
       "unknownError": "Det oppstod en ukjent feil",
       "noStack": "Ingen stabelspor tilgjengelig",
-      "logoAlt": "NodeTool-logo",
+      "logoAlt": "Wisa-logo",
       "heading": "Noe gikk galt",
       "description": "Det oppstod en uventet feil. Du kan prøve å laste inn siden på nytt. Hvis dette fortsetter å skje, vennligst ta kontakt slik at vi kan fikse det.",
       "reload": "Last inn siden på nytt",
@@ -2559,7 +2559,7 @@
       "noProvidersFound": "Finner ingen leverandører",
       "noProvidersMatch": "Ingen leverandører samsvarer med \"{{searchTerm}}\".",
       "notConnected": "Ikke tilkoblet",
-      "partnerCreditsDescription": "Få API-kreditter fra en leverandør som fungerer med NodeTool.",
+      "partnerCreditsDescription": "Få API-kreditter fra en leverandør som fungerer med Wisa.",
       "providerGuides": "Konfigurasjonsveiledninger for støttede leverandører",
       "quickLinks": "Hurtigkoblinger",
       "secretRequired": "Skriv inn en API-nøkkel.",
@@ -2615,7 +2615,7 @@
       "chatCount_one": "{{formattedCount}} chat-modell",
       "chatCount_other": "{{formattedCount}} chat-modeller",
       "credentialsHelp": "URL og nøkkel er kryptert og lagret per konto. De samme verdiene kan komme fra miljøet i stedet, som {{baseUrlEnv}} og {{apiKeyEnv}}.",
-      "description": "Pek NodeTool på en hvilken som helst proxy eller gateway som snakker OpenAI API. Chat-, bilde- og videomodellene vises i de matchende nodene.",
+      "description": "Pek Wisa på en hvilken som helst proxy eller gateway som snakker OpenAI API. Chat-, bilde- og videomodellene vises i de matchende nodene.",
       "duplicateSlug": "En leverandør med denne ID-en finnes allerede.",
       "editTitle": "Rediger tilpasset leverandør",
       "emptyDescription": "Legg til en basis-URL og en API-nøkkel for å bruke enhver OpenAI-kompatibel leverandør.",
@@ -2667,7 +2667,7 @@
         "En tilfeldig ID lagret i denne nettleseren som endres hver 30. dag, og en tilfeldig ID for denne økten."
       ],
       "collectedTitle": "Hva samles inn",
-      "diagnosticsDescription": "NodeTool samler ikke inn diagnostikk eller krasjrapporter. De ville trenge sin egen tillatelse, atskilt fra bruksstatistikk.",
+      "diagnosticsDescription": "Wisa samler ikke inn diagnostikk eller krasjrapporter. De ville trenge sin egen tillatelse, atskilt fra bruksstatistikk.",
       "diagnosticsTitle": "Diagnostikk og krasjrapporter",
       "disableDescription": "Hvis du slår dette av, slettes den anonyme IDen og eventuelle usendte hendelser fra denne nettleseren med en gang.",
       "never": "Aldri samlet",
@@ -6641,7 +6641,7 @@
         "showAllWaysHint": "Studioer, ferdigheter, ferdige eksempler, prosjektene dine og tomme dokumenter",
         "community": {
           "label": "Fellesskap",
-          "lead": "NodeTool er åpen kildekode.",
+          "lead": "Wisa er åpen kildekode.",
           "star": "Gi en stjerne på GitHub",
           "discord": "Bli med på Discord"
         }
@@ -6701,8 +6701,8 @@
         "deleteIrreversible": "Dette kan ikke angres.",
         "deleteFolderTrash": "Prosjektmappen flyttes til papirkurven.",
         "deleteFolderRemove": "Prosjektmappen og alle filene i den slettes fra skylagringen.",
-        "deleteFolderKeep": "Prosjektmappen blir liggende der den er med alle filene. NodeTool fjerner bare .nodetool-mappen i den.",
-        "deleteFolderMissing": "Prosjektmappen kan ikke nås, så NodeTool lar den være som den er.",
+        "deleteFolderKeep": "Prosjektmappen blir liggende der den er med alle filene. Wisa fjerner bare .nodetool-mappen i den.",
+        "deleteFolderMissing": "Prosjektmappen kan ikke nås, så Wisa lar den være som den er.",
         "folderMovedAsideTo": "Papirkurven kunne ikke nås. Prosjektmappen ble flyttet til {{path}}.",
         "folderMovedAside": "Papirkurven kunne ikke nås. Prosjektmappen ble flyttet til .trash-mappen i prosjektmappen for alle prosjekter.",
         "folderTrashFailedAt": "Prosjektmappen kunne ikke flyttes til papirkurven. Den ligger fortsatt i {{path}}.",
@@ -7134,7 +7134,7 @@
     "tutorialsPage": {
       "newChatTitle": "Ny chat",
       "title": "Veiledninger",
-      "subtitle": "Korte, nybegynnervennlige gjennomganger av NodeTool",
+      "subtitle": "Korte, nybegynnervennlige gjennomganger av Wisa",
       "workspace": "Arbeidsområde",
       "tutorialCount_one": "{{count}} opplæring",
       "tutorialCount_other": "{{count}} opplæringsprogrammer",
@@ -7852,7 +7852,7 @@
       "copyAllSystemInfo": "Kopier all systeminformasjon",
       "links": "Linker",
       "githubRepository": "GitHub-depot",
-      "forum": "NodeTool-forum",
+      "forum": "Wisa-forum",
       "website": "Nettsted",
       "privacyPolicy": "Personvernerklæring",
       "termsOfUse": "Vilkår for bruk",
@@ -7900,7 +7900,7 @@
       "disconnectClientError": "Kunne ikke koble fra klienten: {{error}}"
     },
     "browserExtension": {
-      "description": "Nettleserutvidelsen Nodetool lar Live Browser Agent kjøre din egen påloggede Chrome, automatisere mediegenereringsnettsteder, lagre resultater som eiendeler og laste opp eiendeler til sider. Chrome kan ikke installere den for deg, så last den utpakket én gang ved å følge trinnene nedenfor.",
+      "description": "Nettleserutvidelsen Wisa lar Live Browser Agent kjøre din egen påloggede Chrome, automatisere mediegenereringsnettsteder, lagre resultater som eiendeler og laste opp eiendeler til sider. Chrome kan ikke installere den for deg, så last den utpakket én gang ved å følge trinnene nedenfor.",
       "checking": "Sjekker …",
       "connected": "Utvidelse tilkoblet",
       "notConnected": "Ikke tilkoblet",
@@ -7911,7 +7911,7 @@
         "3": "Åpne chrome://extensions i Chrome du bruker for målnettstedene.",
         "4": "Aktiver \"Utviklermodus\" (øverst til høyre).",
         "5": "Klikk \"Load unpacked\" og velg utvidelsesmappen.",
-        "6": "Åpne et nettsted for å automatisere, klikk på Nodetool-utvidelsen og trykk \"Legg til denne fanen\"."
+        "6": "Åpne et nettsted for å automatisere, klikk på Wisa-utvidelsen og trykk \"Legg til denne fanen\"."
       },
       "registrationFailed": "Registrering av nettleserbro mislyktes",
       "connecting": "Kobler til …",
@@ -8978,7 +8978,7 @@
       "saved": "{{name}} lagret som {{providerId}}",
       "removed": "Leverandør fjernet",
       "heading": "OpenAI-kompatible endepunkter",
-      "description": "Pek NodeTool på en hvilken som helst proxy eller gateway som snakker OpenAI API. Chat-, bilde- og videomodellene vises i de matchende nodene.",
+      "description": "Pek Wisa på en hvilken som helst proxy eller gateway som snakker OpenAI API. Chat-, bilde- og videomodellene vises i de matchende nodene.",
       "addEndpoint": "Legg til endepunkt",
       "emptyTitle": "Ingen endepunkter ennå",
       "emptyDescription": "Legg til en basis-URL og en API-nøkkel for å bruke enhver OpenAI-kompatibel leverandør.",
@@ -9087,9 +9087,9 @@
       "loading": "Laster mappeinnstillinger",
       "heading": "Mappeinnstillinger",
       "systemFolders": "Systemmapper",
-      "systemFoldersDescription": "Åpne viktige NodeTool-kataloger i filutforskeren.",
-      "installation": "Installasjon av NodeTool",
-      "logs": "NodeTool-logger",
+      "systemFoldersDescription": "Åpne viktige Wisa-kataloger i filutforskeren.",
+      "installation": "Installasjon av Wisa",
+      "logs": "Wisa-logger",
       "assets": "Oppbevaring av eiendeler",
       "modelFolders": "Modellmapper",
       "modelFoldersDescription": "Åpne modellbufferkataloger i filutforskeren.",
@@ -9177,24 +9177,24 @@
       "installFailed": "MCP-installasjon mislyktes: {{error}}",
       "removed": "MCP fjernet fra {{labels}}",
       "bundleNotFound": "Kunne ikke finne NodeTool-utvidelsespakken.",
-      "openingBundle": "Åpne NodeTool-utvidelsen i Claude Desktop — bekreft installasjonen der.",
+      "openingBundle": "Åpne Wisa-utvidelsen i Claude Desktop — bekreft installasjonen der.",
       "bundleRevealed": "Revealed nodetool.mcpb — dra den til Claude Desktop → Innstillinger → Utvidelser.",
       "extensionInstallFailed": "Installasjon av utvidelse mislyktes: {{error}}",
-      "descriptionLead": "Bruk NodeTool fra Claude Code, Codex eller OpenCode gjennom",
+      "descriptionLead": "Bruk Wisa fra Claude Code, Codex eller OpenCode gjennom",
       "modelContextProtocol": "Model Context Protocol",
-      "descriptionTail": ". Agenten får NodeTool-arbeidsflyter, mediegenerering, eiendeler, noder og samlinger som verktøy.",
+      "descriptionTail": ". Agenten får Wisa-arbeidsflyter, mediegenerering, eiendeler, noder og samlinger som verktøy.",
       "installOnMachine": "Installer på denne maskinen",
-      "connectToServer": "Klienten kobles til denne serveren. Det fungerer mens NodeTool kjører.",
-      "startNodeTool": "Klienten starter selv NodeTool. Det fungerer uansett om denne appen kjører eller ikke.",
+      "connectToServer": "Klienten kobles til denne serveren. Det fungerer mens Wisa kjører.",
+      "startNodeTool": "Klienten starter selv Wisa. Det fungerer uansett om denne appen kjører eller ikke.",
       "remove": "Fjern",
       "install": "Installer",
       "installAll": "Installer alle",
       "installFromTerminal": "Installer fra en terminal",
-      "terminalDescription": "Registrerer NodeTool med hver agentsele som finnes på maskinen. Agenten starter NodeTool på forespørsel, så denne appen trenger ikke å kjøre.",
+      "terminalDescription": "Registrerer Wisa med hver agentsele som finnes på maskinen. Agenten starter Wisa på forespørsel, så denne appen trenger ikke å kjøre.",
       "runThis": "Kjør dette",
       "copyCommand": "Kopier kommando",
       "claudeDesktop": "Claude Desktop",
-      "claudeDesktopDescription": "Installer NodeTool-utvidelsen som følger med denne appen. Claude Desktop åpner installasjonsdialogen; bekrefte det der.",
+      "claudeDesktopDescription": "Installer Wisa-utvidelsen som følger med denne appen. Claude Desktop åpner installasjonsdialogen; bekrefte det der.",
       "installExtension": "Installer utvidelse",
       "loading": "Laster MCP-innstillinger"
     },
@@ -9237,11 +9237,11 @@
       "shareAnalytics": "Del anonym bruksstatistikk",
       "shareAnalyticsDescription": "Av som standard. Gjelder kun for {{client}}. Inn- eller utlogging endrer ikke det, og det overføres aldri til en annen NodeTool-app.",
       "clients": {
-        "cloud_web": "NodeTool Cloud i denne nettleseren",
-        "local_desktop": "NodeTool-skrivebordsappen på denne datamaskinen",
-        "local_web": "denne lokale NodeTool-nettappen i denne nettleseren",
+        "cloud_web": "Wisa Cloud i denne nettleseren",
+        "local_desktop": "Wisa-skrivebordsappen på denne datamaskinen",
+        "local_web": "denne lokale Wisa-nettappen i denne nettleseren",
         "npm_cli": "kommandolinjen nodetool",
-        "cloud_backend": "NodeTool Cloud-serveren"
+        "cloud_backend": "Wisa Cloud-serveren"
       },
       "disableDescription": "Hvis du slår dette av, slettes den anonyme IDen og eventuelle usendte hendelser fra denne nettleseren med en gang.",
       "unavailable": "Analytics er utilgjengelig fordi denne nettleseren blokkerer lokal lagring. Ingenting sendes.",
@@ -9265,7 +9265,7 @@
       ],
       "retention": "Hendelser går til denne appens egen server, som sjekker dem mot en fast liste og ikke videresender noe annet. Råhendelser slettes etter 30 dager. Bare daglige tellinger holdes etter det.",
       "diagnosticsTitle": "Diagnostikk og krasjrapporter",
-      "diagnosticsDescription": "NodeTool samler ikke inn diagnostikk eller krasjrapporter. De ville trenge sin egen tillatelse, atskilt fra bruksstatistikk.",
+      "diagnosticsDescription": "Wisa samler ikke inn diagnostikk eller krasjrapporter. De ville trenge sin egen tillatelse, atskilt fra bruksstatistikk.",
       "recentEventsTitle": "Nylige hendelser",
       "noRecentEvents": "Ingen hendelser registrert i denne økten ennå.",
       "analyticsOff": "Ingenting registreres mens bruksstatistikk er av.",
@@ -9299,13 +9299,13 @@
         "unknown": "ukjent manifest"
       },
       "installState": {
-        "unknown": "Inaktiv. Det installerte manifestet er ikke en støttet NodeTool-pakke, så tillit kan ikke gis.{{reason}}",
+        "unknown": "Inaktiv. Det installerte manifestet er ikke en støttet Wisa-pakke, så tillit kan ikke gis.{{reason}}",
         "sandboxOnly": "Aktiv. Modulene kjører inne i sandkassen med importnodens muligheter. Ingen vertskode og ingen livssyklusskript kjørte.",
         "trusted": "Klarert. Livssyklusskript kjørte mot artefakten som ble installert.",
         "inactive": "Inaktiv. Den er installert med livssyklusskript deaktivert og kjører ingen vertskode før du godkjenner tillit."
       },
-      "installedByNodeTool_one": "Installert av NodeTool ({{count}})",
-      "installedByNodeTool_other": "Installert av NodeTool ({{count}})",
+      "installedByNodeTool_one": "Installert av Wisa ({{count}})",
+      "installedByNodeTool_other": "Installert av Wisa ({{count}})",
       "active": "aktive",
       "inactive": "inaktiv",
       "outsideInstallLedger": "Installert utenfor gjeldende installeringsbok, så modusen er ukjent her.",
@@ -9579,7 +9579,7 @@
           "connectedAccounts": "Tilknyttede kontoer",
           "mcpIntegration": "MCP-integrasjon",
           "browserExtension": "Nettleserutvidelse",
-          "nodetoolApi": "Nodetool API",
+          "nodetoolApi": "Wisa API",
           "localModelServers": "Lokale modellservere",
           "providerOptions": "Leverandøralternativer",
           "observability": "Observerbarhet",
@@ -9603,7 +9603,7 @@
         },
         "systemNotifications": {
           "label": "Skrivebordsvarsler",
-          "description": "Vis et systemvarsel når et løp eller chat-svar avsluttes mens NodeTool er i bakgrunnen."
+          "description": "Vis et systemvarsel når et løp eller chat-svar avsluttes mens Wisa er i bakgrunnen."
         }
       },
       "updates": {
@@ -9705,14 +9705,14 @@
         }
       },
       "apiToken": {
-        "intro": "Bruk Nodetool API til å kjøre arbeidsflyter programmatisk.",
+        "intro": "Bruk Wisa API til å kjøre arbeidsflyter programmatisk.",
         "documentationLink": "API-dokumentasjon på GitHub",
         "securityNotice": "Dette tokenet autentiserer kontoen din. Hold det sikkert og ikke del det offentlig.",
         "copyTooltip": "Kopier token",
         "copyButton": "Kopier token"
       },
       "notifications": {
-        "tokenCopied": "Nodetool API-token kopiert til utklippstavlen"
+        "tokenCopied": "Wisa API-token kopiert til utklippstavlen"
       },
       "errors": {
         "saveAutoUpdates": "Kunne ikke lagre innstillingene for automatisk oppdatering.",
@@ -9781,8 +9781,8 @@
         "advanced": "Avansert",
         "imagePresetLabel": "Forhåndsinnstilt arbeiderbilde",
         "imagePreset": {
-          "worker": "NodeTool Worker",
-          "comfy": "NodeTool Worker + ComfyUI",
+          "worker": "Wisa Worker",
+          "comfy": "Wisa Worker + ComfyUI",
           "custom": "Egendefinert …"
         },
         "gpu": {
@@ -9847,9 +9847,9 @@
         "title": "Start en arbeider",
         "confirm": "Start",
         "profileLabel": "Profil",
-        "idleSummary_one": "Den kobles til NodeTool når den er klar og stopper etter {{count}} inaktiv minutt.",
-        "idleSummary_other": "Den kobles til NodeTool når den er klar og stopper etter {{count}} inaktive minutter.",
-        "noIdleSummary": "Den kobles til NodeTool når den er klar. Denne profilen har ingen inaktiv timeout, så stopp arbeideren når du er ferdig."
+        "idleSummary_one": "Den kobles til Wisa når den er klar og stopper etter {{count}} inaktiv minutt.",
+        "idleSummary_other": "Den kobles til Wisa når den er klar og stopper etter {{count}} inaktive minutter.",
+        "noIdleSummary": "Den kobles til Wisa når den er klar. Denne profilen har ingen inaktiv timeout, så stopp arbeideren når du er ferdig."
       },
       "instance": {
         "uptime": "Oppetid: {{value}}",
@@ -9907,13 +9907,13 @@
       "panelTitle": "Arbeidere",
       "apiKey": {
         "title": "Legg til {{provider}} API-nøkkelen",
-        "description": "Arbeidere kjører på {{provider}}-kontoen din og fakturerer der. NodeTool sjekker nøkkelen, og lagrer den deretter kryptert.",
+        "description": "Arbeidere kjører på {{provider}}-kontoen din og fakturerer der. Wisa sjekker nøkkelen, og lagrer den deretter kryptert.",
         "settingsDescription": "{{provider}} logger på med en klient-ID og en hemmelighet. Legg til begge i Innstillinger → Modeller og leverandører.",
         "openSettings": "Åpne Innstillinger"
       },
       "setup": {
         "title": "Kjør grafer på en leid GPU",
-        "description": "Koble til RunPod én gang og velg en GPU. NodeTool kjører deretter Python-nodene dine på den, og inaktive arbeidere pauser på egenhånd.",
+        "description": "Koble til RunPod én gang og velg en GPU. Wisa kjører deretter Python-nodene dine på den, og inaktive arbeidere pauser på egenhånd.",
         "action": "Sett opp en arbeider"
       },
       "stock": {
@@ -9945,7 +9945,7 @@
         "sendReport": "Send rapport",
         "saveReportBundle": "Lagre rapportpakke",
         "hostedPrivacyNotice": "Rapporten din og dataene som er sjekket nedenfor sendes til denne NodeTool-serveren. Se gjennom hva den inneholder før du sender den.",
-        "localPrivacyNotice": "Ingenting er lastet opp. NodeTool lagrer en zip til nedlastingene dine. Du åpner deretter et forhåndsutfylt GitHub-problem og fester zip-en der. Se gjennom hva den inneholder nedenfor.",
+        "localPrivacyNotice": "Ingenting er lastet opp. Wisa lagrer en zip til nedlastingene dine. Du åpner deretter et forhåndsutfylt GitHub-problem og fester zip-en der. Se gjennom hva den inneholder nedenfor.",
         "reportedFrom": "Rapportert fra: {{source}}",
         "sources": {
           "node-error": "Nodefeil",
@@ -10765,7 +10765,7 @@
         "disconnect": "Koble fra",
         "keep": "Hold kontakten",
         "disconnectFailed": "Kunne ikke koble fra kontoen.",
-        "connectDescription": "Koble {{provider}}-kontoen din til NodeTool.",
+        "connectDescription": "Koble {{provider}}-kontoen din til Wisa.",
         "connectProvider": "Koble til {{provider}}",
         "startLinkFailed": "Kunne ikke starte kontotilknytning.",
         "openTelegram": "Åpne Telegram og trykk Start",
@@ -10779,9 +10779,9 @@
         "checkingLink": "Sjekker linken …",
         "expiredCodeStart": "Denne koblingskoden er utløpt eller har allerede blitt brukt. I {{provider}}, send",
         "expiredCodeEnd": "for å få en ny lenke.",
-        "backToNodeTool": "Tilbake til NodeTool",
-        "confirmLinkQuestion": "Koble {{provider}} konto {{id}} til din NodeTool-konto?",
-        "confirmLinkDescription": "Dette vil koble den eksterne kontoen til NodeTool-kontoen du er logget på.",
+        "backToNodeTool": "Tilbake til Wisa",
+        "confirmLinkQuestion": "Koble {{provider}} konto {{id}} til din Wisa-konto?",
+        "confirmLinkDescription": "Dette vil koble den eksterne kontoen til Wisa-kontoen du er logget på.",
         "confirmLinkFailed": "Kunne ikke koble kontoen. Linken kan ha utløpt eller allerede blitt brukt.",
         "confirm": "Koble til konto",
         "cancel": "Avbryt",
@@ -11913,7 +11913,7 @@
       "matchView": "Match visningsaspekt",
       "formatHint": "Gjengivelser lagres som PNG-bilder i ressursene dine.",
       "render": "Render med blender",
-      "requirement": "Trenger Blender 5.2 eller nyere på maskinen som kjører NodeTool.",
+      "requirement": "Trenger Blender 5.2 eller nyere på maskinen som kjører Wisa.",
       "earlierRenders": "Tidligere gjengivelser",
       "showRender": "Vis gjengivelse: {{caption}}",
       "failed": "Mislyktes",
@@ -13164,32 +13164,32 @@
       "stopTooltip": "Stopp gjeldende nedlasting. Du kan starte den på nytt senere."
     },
     "chromeExtension": {
-      "intro": "ChatGPT og Gemini har ingen API for bildene og videoen planen din inkluderer. NodeTool-utvidelsen for Chrome lar NodeTool bruke dem gjennom din egen påloggede nettleser.",
+      "intro": "ChatGPT og Gemini har ingen API for bildene og videoen planen din inkluderer. Wisa-utvidelsen for Chrome lar Wisa bruke dem gjennom din egen påloggede nettleser.",
       "checking": "Sjekker …",
       "connected": "Utvidelse tilkoblet",
       "notConnected": "Utvidelse ikke tilkoblet",
       "autoUpdate": "Dette oppdateres av seg selv når oppsettet nedenfor er gjort.",
       "whyAdd": "Hvorfor legge det til",
       "benefitImages": "Generer bilder med ChatGPT, og bilder og Veo-video med Gemini, på planene du allerede betaler for. Det er ingen API-nøkkel og ingen regning per bilde.",
-      "benefitAssets": "Hvert resultat lagres i dine NodeTool-ressurser, klare for arbeidsflyter, skisser og tidslinjen.",
+      "benefitAssets": "Hvert resultat lagres i dine Wisa-ressurser, klare for arbeidsflyter, skisser og tidslinjen.",
       "benefitAgent": "Agenten kan jobbe på ethvert nettsted du er logget på: den klikker, skriver og lagrer media i din egen fane.",
       "howItWorks": "Hvordan det fungerer",
-      "workflow": "Når en arbeidsflyt eller chatten ber ChatGPT eller Gemini om et bilde eller en video, finner NodeTool den åpne chatgpt.com- eller gemini.google.com-fanen og sender forespørselen via nettstedets egen side. Den ferdige filen kommer tilbake til NodeTool. Passordet og informasjonskapslene forblir i Chrome, og hver forespørsel vises i ChatGPT- eller Gemini-loggen din.",
-      "debuggingNotice": "Chrome viser en «Nodetool feilsøker denne nettleseren»-linje mens en forespørsel kjøres. Utvidelsen gjør ingenting på andre faner.",
+      "workflow": "Når en arbeidsflyt eller chatten ber ChatGPT eller Gemini om et bilde eller en video, finner Wisa den åpne chatgpt.com- eller gemini.google.com-fanen og sender forespørselen via nettstedets egen side. Den ferdige filen kommer tilbake til Wisa. Passordet og informasjonskapslene forblir i Chrome, og hver forespørsel vises i ChatGPT- eller Gemini-loggen din.",
+      "debuggingNotice": "Chrome viser en «Wisa feilsøker denne nettleseren»-linje mens en forespørsel kjøres. Utvidelsen gjør ingenting på andre faner.",
       "setup": "Sett den opp",
       "step1": "La Chrome starte NodeTools nettleserbro.",
-      "bridgeRegistered": "Ferdig. NodeTool registrerte broen sin med nettleserne dine.",
+      "bridgeRegistered": "Ferdig. Wisa registrerte broen sin med nettleserne dine.",
       "registering": "Registrerer med nettleserne dine …",
       "registrationFailed": "Registrering av nettleserbro mislyktes",
       "tryAgain": "Prøv igjen",
       "register": "Registrer deg",
-      "step2Open": "Åpne utvidelsesmappen som følger med NodeTool.",
-      "step2Download": "Last ned utvidelsen NodeTool gir og pakk den ut.",
+      "step2Open": "Åpne utvidelsesmappen som følger med Wisa.",
+      "step2Download": "Last ned utvidelsen Wisa gir og pakk den ut.",
       "showFolder": "Vis utvidelsesmappe",
       "downloadExtension": "Last ned utvidelse",
       "step3": "Åpne chrome://extensions, slå på utviklermodus, klikk på Last ut pakket og velg den mappen.",
       "copyAddress": "Kopier adresse",
-      "extensionAddressHelp": "Chrome åpner ikke denne adressen fra en kobling, så lim den inn i adressefeltet. Hvis NodeTool allerede er på listen, klikker du på dens reload-knapp i stedet.",
+      "extensionAddressHelp": "Chrome åpner ikke denne adressen fra en kobling, så lim den inn i adressefeltet. Hvis Wisa allerede er på listen, klikker du på dens reload-knapp i stedet.",
       "step4": "Logg på ChatGPT og Gemini i Chrome og hold disse fanene åpne."
     },
     "groupNode": {
@@ -13242,7 +13242,7 @@
       "freeTierLabel": "Gratisnivå",
       "freeTierTooltip": "OpenRouter begrenser gratismodeller per minutt og per dag. En agentkjøring gjør mange forespørsler, så med en gratismodell stopper den ofte opp eller feiler. Den betalte ruten til samme modell er ikke underlagt grensen.",
       "defaultLabel": "Agentstandard",
-      "defaultTooltip": "NodeTool bruker denne modellen som standard for agentarbeid. Den er ikke rangert per oppgave ennå: ingen testresultater for tekst-, bilde- eller videoarbeid er publisert."
+      "defaultTooltip": "Wisa bruker denne modellen som standard for agentarbeid. Den er ikke rangert per oppgave ennå: ingen testresultater for tekst-, bilde- eller videoarbeid er publisert."
     },
     "searchLanguageModels": "Søk etter språkmodeller",
     "installProviderToUseModel": "Installer {{installLabel}} for å bruke denne modellen.",
@@ -14311,7 +14311,7 @@
       },
       "subtitle": {
         "runtimes": "Programmer som kjører på denne datamaskinen: lokale AI-motorer som llama.cpp og stable-diffusion.cpp, medieverktøy som FFmpeg og språk. Lokale modeller og noen noder trenger dem.",
-        "included": "Pakker som leveres med NodeTool. Slå av en pakke for å skjule nodene. En pakkeveksling trer i kraft etter at serveren starter på nytt. Leverandørnoder vises når du legger til API-nøkkelen deres.",
+        "included": "Pakker som leveres med Wisa. Slå av en pakke for å skjule nodene. En pakkeveksling trer i kraft etter at serveren starter på nytt. Leverandørnoder vises når du legger til API-nøkkelen deres.",
         "python": "Nodepakker fra PyPI som kjører i Python-arbeideren. Serveren starter på nytt etter at du har installert, oppdatert eller avinstallert en pakke.",
         "thirdparty": "Tredjepartspakker kjører i prosess som serverbruker. Bare stol på pakker du kjenner."
       },
@@ -14365,7 +14365,7 @@
       "notInstalledTitle": "{{name}} er ikke installert",
       "openPackageManager": "Åpne pakkebehandling",
       "close": "Lukk",
-      "desktopOnlyDescription": "Dette trenger {{name}}. Bare skrivebordsappen kan installere den. Installer den i Package Manager på maskinen som kjører NodeTool.",
+      "desktopOnlyDescription": "Dette trenger {{name}}. Bare skrivebordsappen kan installere den. Installer den i Package Manager på maskinen som kjører Wisa.",
       "installedTitle": "{{name}} er installert",
       "done": "Ferdig",
       "tryAgain": "Prøv igjen å bruke den.",
@@ -14412,8 +14412,8 @@
       "tryAgainLater": "Prøv igjen senere.",
       "cloudLoadFailure": "Kunne ikke vise dokumentene i skyen: {{error}}",
       "cloudLoadFailureSummary": "Cloud documents failed to list in the desktop app",
-      "cloudWindowStarting": "NodeTool starter fortsatt. Åpne skydokumentet igjen om et øyeblikk.",
-      "cloudWindowSignedOut": "Logg på NodeTool Cloud for å åpne dette dokumentet.",
+      "cloudWindowStarting": "Wisa starter fortsatt. Åpne skydokumentet igjen om et øyeblikk.",
+      "cloudWindowSignedOut": "Logg på Wisa Cloud for å åpne dette dokumentet.",
       "noMatching": "Ingen samsvarende dokumenter",
       "noMatchingDescription": "Dette søker kun i dokumenter. Samtaler er i Chats, og opplastinger er i biblioteket.",
       "noDocuments": "Ingen dokumenter ennå",
@@ -14620,10 +14620,10 @@
     },
     "help": {
       "title": "Hjelp",
-      "openDocs": "Åpne NodeTool-dokumenter",
+      "openDocs": "Åpne Wisa-dokumenter",
       "docsLabel": "Dokumenter",
       "tabsAriaLabel": "Hjelp-faner",
-      "dataTypesTitle": "NodeTool-datatyper",
+      "dataTypesTitle": "Wisa-datatyper",
       "tabs": {
         "shortcuts": "Snarveier",
         "keyboard": "Tastatur",
@@ -14677,7 +14677,7 @@
       "getKey": "Få en nøkkel fra {{provider}}",
       "saveAnyway": "Lagre uansett",
       "rejectedKey": "Leverandøren avviste denne nøkkelen.",
-      "regionSwitched": "{{provider}} godtok denne nøkkelen på verten for Fastlands-Kina. NodeTool bruker nå den verten.",
+      "regionSwitched": "{{provider}} godtok denne nøkkelen på verten for Fastlands-Kina. Wisa bruker nå den verten.",
       "hfMirrorNote": "Kommer du ikke til huggingface.co? Angi et speil, for eksempel https://hf-mirror.com, under Innstillinger → Integrasjoner → HF endpoint."
     },
     "hardware": {
@@ -17789,7 +17789,7 @@
       "download": "Last ned {{name}}",
       "learnMore": "Lær mer",
       "localEngines": "Lokale motorer",
-      "localEnginesDescription": "NodeTool kjører modeller gjennom disse motorene. Ollama er den enkleste starten; de andre låser opp flere modelltyper.",
+      "localEnginesDescription": "Wisa kjører modeller gjennom disse motorene. Ollama er den enkleste starten; de andre låser opp flere modelltyper.",
       "nodePacks": {
         "huggingFace": {
           "description": "Lokale bilde-, lyd- og talemodeller via diffusorer og transformatorer."
@@ -17802,15 +17802,15 @@
       "engines": {
         "whisper-cpp": {
           "tagline": "Lokal taletranskripsjon",
-          "description": "Transkriber lyd- og direktelydstrømmer i NodeTool-backend med lokale GGML-modeller."
+          "description": "Transkriber lyd- og direktelydstrømmer i Wisa-backend med lokale GGML-modeller."
         },
         "ollama": {
           "tagline": "Lokale LLM-er med ett klikk",
-          "description": "Den enkleste måten å kjøre chat- og resonneringsmodeller lokalt. Trekk en modell ved navn og den kjører på GPU eller CPU. Ollama er en egen app: installer den fra ollama.com og hold den i gang, og NodeTool kobles til den."
+          "description": "Den enkleste måten å kjøre chat- og resonneringsmodeller lokalt. Trekk en modell ved navn og den kjører på GPU eller CPU. Ollama er en egen app: installer den fra ollama.com og hold den i gang, og Wisa kobles til den."
         },
         "node-llama-cpp": {
           "tagline": "GGUF-modeller i prosess",
-          "description": "Kjører GGUF-språkmodeller direkte inne i NodeTool-backend - ingen separat server. Flott for GGUF-vekter trukket rett fra Hugging Face."
+          "description": "Kjører GGUF-språkmodeller direkte inne i Wisa-backend - ingen separat server. Flott for GGUF-vekter trukket rett fra Hugging Face."
         },
         "transformers-js": {
           "tagline": "ONNX-modeller, hvor som helst",
@@ -19359,7 +19359,7 @@
   "i18n-next117": {
     "bootstrap": {
       "loading": "Laster",
-      "loadingNodeTool": "Laster inn NodeTool …",
+      "loadingNodeTool": "Laster inn Wisa …",
       "metadataError": "Feil ved innlasting av app-metadata.",
       "refreshPage": "Oppdater siden",
       "reportBug": "Rapporter en feil",
@@ -20170,7 +20170,7 @@
         "extend": "Legg til klippet som skal forlenges."
       }
     },
-    "sendFailed": "Startet {{sent}} av {{count}} opptak. Resten nådde ikke NodeTool. Sjekk tilkoblingen og prøv igjen.",
+    "sendFailed": "Startet {{sent}} av {{count}} opptak. Resten nådde ikke Wisa. Sjekk tilkoblingen og prøv igjen.",
     "retakeFailed": "Kunne ikke ta om: {{reason}}",
     "olderFailed": "Eldre gjengivelser kunne ikke lastes inn.",
     "gridLabel": "Generasjoner",
@@ -20350,10 +20350,10 @@
   "onePassword": {
     "useOnePassword": "Bruk 1Password",
     "title": "Bruk en nøkkel fra 1Password",
-    "connectIntro": "NodeTool leser nøkkelen fra 1Password-appen hver gang den brukes, så nøkkelen blir aldri lagret i NodeTool. I innstillingene for 1Password-appen slår du på alternativet for å integrere med SDK-er. Skriv deretter inn kontonavnet ditt slik det vises øverst i appens sidefelt.",
+    "connectIntro": "Wisa leser nøkkelen fra 1Password-appen hver gang den brukes, så nøkkelen blir aldri lagret i Wisa. I innstillingene for 1Password-appen slår du på alternativet for å integrere med SDK-er. Skriv deretter inn kontonavnet ditt slik det vises øverst i appens sidefelt.",
     "accountLabel": "1Passordkonto",
     "accountPlaceholder": "mitt.1passord.com",
-    "approveHint": "Godkjenn NodeTool når 1Password-appen spør.",
+    "approveHint": "Godkjenn Wisa når 1Password-appen spør.",
     "connect": "Koble til",
     "connecting": "Venter på 1Password",
     "connectFailed": "1Passord koblet ikke til: {{message}}",
@@ -20368,7 +20368,7 @@
     "noItemsMatch": "Ingen elementer samsvarer med søket ditt.",
     "chooseItem": "Velg et element og deretter feltet som inneholder nøkkelen.",
     "noFields": "Dette elementet har ingen felt.",
-    "pickedHelp": "Fra 1Passord: {{path}}. NodeTool leser den hver gang nøkkelen brukes."
+    "pickedHelp": "Fra 1Passord: {{path}}. Wisa leser den hver gang nøkkelen brukes."
   },
   "timelineSimpleMode": {
     "modeLabel": "Redaktørmodus",
@@ -20645,17 +20645,17 @@
   },
   "localAgents": {
     "ariaLabel": "Kodeagentene dine",
-    "heading": "Bruk {{agents}} med NodeTool",
-    "description": "Funnet på denne datamaskinen. Chat med dem her i NodeTool, og koble dem til så de kan bruke NodeTool fra sin egen terminal.",
+    "heading": "Bruk {{agents}} med Wisa",
+    "description": "Funnet på denne datamaskinen. Chat med dem her i Wisa, og koble dem til så de kan bruke Wisa fra sin egen terminal.",
     "connect": "Koble til {{agents}}",
     "connecting": "Kobler til…",
     "connectFailed": "Kunne ikke koble til. Sjekk at agentens konfigurasjonsfil er skrivbar, og prøv igjen.",
-    "connectedHeading": "{{agents}} kan nå bruke NodeTool",
+    "connectedHeading": "{{agents}} kan nå bruke Wisa",
     "nextStep": "Start {{agents}} på nytt, og spør:",
-    "examplePrompt": "Bruk NodeTool til å liste arbeidsflytene mine.",
+    "examplePrompt": "Bruk Wisa til å liste arbeidsflytene mine.",
     "copyPrompt": "Kopier prompt",
     "codePromptIntro": "For å bygge en arbeidsflyt som kode, spør:",
-    "codePrompt": "Bruk NodeTool til å bygge en arbeidsflyt som en TypeScript-fil. Start med npx nodetool workflows init, sjekk den med tsc og lagre den med nodetool dsl push.",
+    "codePrompt": "Bruk Wisa til å bygge en arbeidsflyt som en TypeScript-fil. Start med npx nodetool workflows init, sjekk den med tsc og lagre den med nodetool dsl push.",
     "done": "Ferdig",
     "dismiss": "Skjul",
     "connected": "Tilkoblet",
@@ -20664,7 +20664,7 @@
     "signInChatGpt": "Logg inn med ChatGPT",
     "signingIn": "Venter på innlogging…",
     "signInFirst": "Logg inn på {{agent}} på denne datamaskinen for å chatte med den her.",
-    "connectHint": "Lar dem bygge arbeidsflyter, generere medier og redigere prosjektene dine i NodeTool fra sin egen terminal."
+    "connectHint": "Lar dem bygge arbeidsflyter, generere medier og redigere prosjektene dine i Wisa fra sin egen terminal."
   },
   "timelineClipPanels": {
     "noClip": "Ingen klipp valgt",
@@ -20745,19 +20745,19 @@
     },
     "migration": {
       "title": "Flytt prosjektene dine til mapper",
-      "intro": "NodeTool lagrer nå hvert prosjekt i sin egen mappe på denne datamaskinen. Filene, arbeidsflytene og tidslinjene dine flyttes dit, og du kan åpne dem i andre apper.",
+      "intro": "Wisa lagrer nå hvert prosjekt i sin egen mappe på denne datamaskinen. Filene, arbeidsflytene og tidslinjene dine flyttes dit, og du kan åpne dem i andre apper.",
       "planProjects": "Prosjekter som får en mappe",
       "planFiles": "Filer som skal flyttes",
       "planWorkflows": "Arbeidsflyter som lagres som filer",
       "planTimelines": "Tidslinjer som lagres som filer",
       "extraTitle": "Prosjekter med mer enn én mappe",
-      "extraBody": "Hvert av disse prosjektene beholder én mappe. NodeTool slutter å vise de andre, og filene deres blir liggende der de er.",
+      "extraBody": "Hvert av disse prosjektene beholder én mappe. Wisa slutter å vise de andre, og filene deres blir liggende der de er.",
       "extraKeeps": "{{project}} beholder {{folder}}",
       "extraHidden": "Vises ikke lenger: {{folder}}",
       "location": "Plassering",
       "changeLocation": "Endre plassering",
       "locationError": "Denne plasseringen kan ikke brukes: {{error}}",
-      "permissionWarning": "macOS spør om NodeTool kan bruke denne mappen. Velg Tillat, eller velg en mappe utenfor Dokumenter, Skrivebord, Nedlastinger, iCloud Drive og eksterne stasjoner.",
+      "permissionWarning": "macOS spør om Wisa kan bruke denne mappen. Velg Tillat, eller velg en mappe utenfor Dokumenter, Skrivebord, Nedlastinger, iCloud Drive og eksterne stasjoner.",
       "safety": "Ingenting går tapt. Hver fil kopieres og kontrolleres før den gamle kopien fjernes. Du kan fortsette å jobbe mens filene flyttes.",
       "later": "Ikke nå",
       "confirm": "Flytt filer",
@@ -20813,9 +20813,9 @@
     "relinkNoPath": "Kunne ikke lese plasseringen til filen. Velg en fil på denne datamaskinen.",
     "relinkFailed": "Kobling på nytt mislyktes: {{error}}",
     "remove": "Fjern",
-    "removeTooltip": "Fjern denne ressursen fra NodeTool",
+    "removeTooltip": "Fjern denne ressursen fra Wisa",
     "removeTitle": "Fjerne «{{name}}»?",
-    "removeBody": "Ressursen fjernes fra NodeTool. Dokumenter som bruker den, kan ikke lenger vise den.",
+    "removeBody": "Ressursen fjernes fra Wisa. Dokumenter som bruker den, kan ikke lenger vise den.",
     "cancel": "Avbryt"
   },
   "deviceSessions": {
@@ -20895,7 +20895,7 @@
     }
   },
   "cloudAccount": {
-    "title": "NodeTool Cloud-konto",
+    "title": "Wisa Cloud-konto",
     "description": "Én pålogging for denne appen, noderedigeringen og tidslinjen på denne datamaskinen. Pålogging eller avlogging her gjelder alle tre.",
     "signedInAs": "Logget på som {{name}}",
     "server": "Server: {{server}}",
@@ -20903,7 +20903,7 @@
     "signingIn": "Fullfør påloggingen i nettleseren",
     "serverEndPending": "Logget ut, økten er ennå ikke avsluttet på serveren",
     "cloudOff": "Skyfunksjoner er slått av på denne datamaskinen",
-    "noKeychain": "Denne datamaskinen har ingen lagring for påloggingsinformasjon, så påloggingen varer til NodeTool avsluttes.",
+    "noKeychain": "Denne datamaskinen har ingen lagring for påloggingsinformasjon, så påloggingen varer til Wisa avsluttes.",
     "signIn": "Logg på",
     "cancel": "Avbryt",
     "signOut": "Logg ut",
@@ -20915,7 +20915,7 @@
       "waiting_other": "{{count}} skydokumenter har endringer som ikke er sendt ennå.",
       "unsent_one": "Serveren avviste endringene i {{count}} skydokument.",
       "unsent_other": "Serveren avviste endringene i {{count}} skydokumenter.",
-      "unknown": "NodeTool kunne ikke sjekke om det finnes endringer som ikke er sendt.",
+      "unknown": "Wisa kunne ikke sjekke om det finnes endringer som ikke er sendt.",
       "kept": "Hvis du logger ut nå, blir endringene på denne datamaskinen og sendes når du logger inn igjen med denne kontoen.",
       "keep": "Behold på denne datamaskinen og logg ut",
       "wait": "Vent til de er sendt",

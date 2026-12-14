@@ -144,7 +144,7 @@ const nodetoolThemeOptions: ThemeOptions = {
     snackbar: 1400,
     tooltip: 1500,
 
-    // Nodetool
+    // Wisa
     behind: -1,
     base: 0,
     commandMenu: 9999,

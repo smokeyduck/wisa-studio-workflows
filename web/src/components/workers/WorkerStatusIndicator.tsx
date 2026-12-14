@@ -10,7 +10,7 @@ import StopCircleIcon from "@mui/icons-material/StopCircle";
 import { useWorkers } from "../../hooks/useWorkers";
 
 /**
- * Status-bar attached-worker indicator. Renders only when the local NodeTool
+ * Status-bar attached-worker indicator. Renders only when the local Wisa
  * instance has adopted a worker (`activeWorker`), showing which profile is live
  * and a one-click quick-stop so a forgotten, billing GPU is always one tap from
  * teardown.

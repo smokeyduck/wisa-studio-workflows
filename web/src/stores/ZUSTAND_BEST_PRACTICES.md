@@ -1,6 +1,6 @@
 # Zustand Best Practices
 
-This document outlines the best practices for using Zustand in the NodeTool codebase. Following these patterns will help maintain code quality, performance, and prevent common bugs.
+This document outlines the best practices for using Zustand in the Wisa codebase. Following these patterns will help maintain code quality, performance, and prevent common bugs.
 
 ## Table of Contents
 
@@ -498,7 +498,7 @@ When creating or updating a Zustand store, verify:
 
 - [Zustand Documentation](https://docs.pmnd.rs/zustand)
 - [React Immutability Patterns](https://react.dev/learn/updating-objects-in-state)
-- [NodeTool Stores Guide](./AGENTS.md)
+- [Wisa Stores Guide](./AGENTS.md)
 
 ---
 

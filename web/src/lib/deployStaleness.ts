@@ -1,6 +1,6 @@
 // Detect that a newer deploy replaced this tab's assets.
 //
-// NodeTool ships web/dist wholesale per deploy, so every content-hashed asset
+// Wisa ships web/dist wholesale per deploy, so every content-hashed asset
 // changes at once. An open tab keeps running the old bundle and its lazy
 // chunks 404. Kept free of side effects so error reporting can import it
 // without registering the listeners in staleDeployPrompt.

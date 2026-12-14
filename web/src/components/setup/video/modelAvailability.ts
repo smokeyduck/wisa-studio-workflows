@@ -8,7 +8,7 @@
  * step has to be able to tell apart are loading, failed, no provider at all,
  * and a provider that offers nothing compatible (F14).
  *
- * The curated catalog is NodeTool's own managed models, which only the cloud
+ * The curated catalog is Wisa's own managed models, which only the cloud
  * `nodetool` provider reports. Where it is absent — desktop, self-hosted, or
  * a BYOK account — no tile is available however many video providers are
  * configured, so the hooks also hand back what those providers do report and

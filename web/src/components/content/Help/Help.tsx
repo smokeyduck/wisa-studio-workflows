@@ -188,7 +188,7 @@ const Help = ({
             css={docsButtonStyles(theme)}
           >
             <div className="docs-button-text">
-              <span>Nodetool</span>
+              <span>Wisa</span>
               <span>{t("i18n-next35.help.docsLabel")}</span>
             </div>
             <OpenInNewIcon />

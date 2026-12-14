@@ -94,7 +94,7 @@ export interface ProviderMeta {
   /**
    * Authentication is OAuth-only — there is no API key to store, so the card
    * shows sign-in/sign-out and nothing else. `key` is a display id, not a
-   * secret NodeTool persists.
+   * secret Wisa persists.
    */
   oauthOnly?: boolean;
   /**
@@ -523,7 +523,7 @@ export const PROVIDER_META: ProviderMeta[] = [
     makes: ["pictures", "video", "voice", "music", "3d"],
     docsUrl: "https://fal.ai/docs",
     icon: falColorIcon,
-    note: 'For exact cost tracking, use an admin key (fal.ai dashboard → Keys → scope "Admin"). NodeTool reads each request\'s actual billing from FAL; a standard key only yields estimates.'
+    note: 'For exact cost tracking, use an admin key (fal.ai dashboard → Keys → scope "Admin"). Wisa reads each request\'s actual billing from FAL; a standard key only yields estimates.'
   },
   {
     key: "REPLICATE_API_TOKEN",
@@ -836,14 +836,14 @@ export const PROVIDER_META: ProviderMeta[] = [
   {
     key: "RUNPOD_API_KEY",
     name: "RunPod",
-    description: "Rent GPU pods to run NodeTool workers.",
+    description: "Rent GPU pods to run Wisa workers.",
     section: "compute",
     docsUrl: "https://docs.runpod.io/"
   },
   {
     key: "VAST_API_KEY",
     name: "Vast.ai",
-    description: "Rent marketplace GPUs to run NodeTool workers.",
+    description: "Rent marketplace GPUs to run Wisa workers.",
     section: "compute",
     docsUrl: "https://docs.vast.ai/"
   },
@@ -911,7 +911,7 @@ export const PROVIDER_META: ProviderMeta[] = [
   {
     key: "SERVER_AUTH_TOKEN",
     name: "Server auth token",
-    description: "Bearer token to secure NodeTool server endpoints.",
+    description: "Bearer token to secure Wisa server endpoints.",
     section: "advanced",
     docsUrl: "https://github.com/nodetool-ai/nodetool"
   }

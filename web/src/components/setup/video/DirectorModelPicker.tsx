@@ -2,7 +2,7 @@
  * The model that drafts the beats, in the format step's footer.
  *
  * One dropdown over the language models a configured provider reports. It
- * shows the curated NodeTool director when this server can serve it and every
+ * shows the curated Wisa director when this server can serve it and every
  * other configured model beside it, so an install without the platform key
  * behind the director has somewhere to go instead of a dead plan button.
  */

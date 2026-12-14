@@ -1,7 +1,7 @@
 # E2E Workflow Runner
 
 A browser-based end-to-end test harness that loads a list of workflows, executes
-them one by one against the **real** NodeTool backend, and records everything
+them one by one against the **real** Wisa backend, and records everything
 worth inspecting (logs, outputs, per-node IO, edge counters, artifacts, traces)
 into a single self-contained HTML report that drops cleanly into a GitHub
 Actions artifact.

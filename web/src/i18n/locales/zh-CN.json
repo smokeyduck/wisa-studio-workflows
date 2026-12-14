@@ -72,7 +72,7 @@
       "noRequestDescription": "此页面需要 request_id。请从 MCP 客户端重新发起连接。",
       "expiredTitle": "请求已过期或已处理",
       "expiredDescription": "此授权请求已失效。请从 MCP 客户端重新发起连接。",
-      "connectSubtitle": "希望连接到你的 NodeTool 账户。",
+      "connectSubtitle": "希望连接到你的 Wisa 账户。",
       "redirectsTo": "重定向到",
       "access": "访问权限",
       "localhostWarning": "此客户端只会重定向到 localhost。请确认此连接是由你本人发起的。",
@@ -92,10 +92,10 @@
       "signInWindowClosed": "登录窗口已关闭？",
       "openAgain": "重新打开",
       "linkExpiry": "。此链接将在 10 分钟后过期。",
-      "nativeSubtitle": "想要登录你的 NodeTool 账户。",
+      "nativeSubtitle": "想要登录你的 Wisa 账户。",
       "app": "应用",
       "device": "设备",
-      "nativeNote": "仅当你在这台电脑上的 NodeTool 桌面应用中自己发起此登录时才批准。批准后，该应用可以打开、编辑并保存你的云端文档，直到你退出登录或在设置中结束会话。"
+      "nativeNote": "仅当你在这台电脑上的 Wisa 桌面应用中自己发起此登录时才批准。批准后，该应用可以打开、编辑并保存你的云端文档，直到你退出登录或在设置中结束会话。"
     },
     "integrations": {
       "loadingAccounts": "正在加载已连接的账户",
@@ -105,7 +105,7 @@
       "disconnect": "断开连接",
       "keep": "保留",
       "disconnectFailed": "无法断开此账户。请重试。",
-      "connectDescription": "连接你的 {{provider}} 账户，即可通过 {{provider}} 与 NodeTool 智能体聊天。你的对话、素材和预算仍归你所有。",
+      "connectDescription": "连接你的 {{provider}} 账户，即可通过 {{provider}} 与 Wisa 智能体聊天。你的对话、素材和预算仍归你所有。",
       "connectProvider": "连接 {{provider}}",
       "startLinkFailed": "无法开始连接。请重试。",
       "openTelegram": "打开 Telegram 并点击 Start",
@@ -117,9 +117,9 @@
       "checkingLink": "正在检查此链接",
       "expiredCodeStart": "此连接代码已过期或已使用。请再次向机器人发送",
       "expiredCodeEnd": "以获取新代码。",
-      "backToNodeTool": "返回 NodeTool",
+      "backToNodeTool": "返回 Wisa",
       "confirmLinkQuestion": "要连接 {{provider}} 账户 {{id}} 吗？",
-      "confirmLinkDescription": "该账户将以你的 NodeTool 身份运行，你的对话、素材、密钥和预算仍归你所有。",
+      "confirmLinkDescription": "该账户将以你的 Wisa 身份运行，你的对话、素材、密钥和预算仍归你所有。",
       "confirmLinkFailed": "无法完成连接。代码可能刚刚过期。",
       "confirm": "确认",
       "linkSucceeded": "{{provider}} 账户 {{id}} 已连接。返回聊天并打个招呼吧。"
@@ -642,10 +642,10 @@
       "dontAskAgain": "本次会话不再询问"
     },
     "staleDeploy": {
-      "title": "NodeTool 有新版本可用",
+      "title": "Wisa 有新版本可用",
       "reloadNow": "立即重新加载",
       "later": "稍后",
-      "chunkError": "NodeTool 已更新，部分应用内容无法加载。请重新加载以继续。",
+      "chunkError": "Wisa 已更新，部分应用内容无法加载。请重新加载以继续。",
       "updated": "重新加载以切换到新版本。",
       "unsavedChanges": "如果有未保存的更改，浏览器会在重新加载前询问你。"
     }
@@ -653,14 +653,14 @@
   "screen_shell": {
     "privacy": {
       "usageStatistics": "使用情况统计",
-      "title": "帮助改进 NodeTool？",
+      "title": "帮助改进 Wisa？",
       "description": "分享匿名使用情况统计，例如工作流的运行次数和失败频率。不会发送提示词、工作流内容、文件名或账户详情。",
       "details": "查看具体发送内容",
       "noThanks": "不了，谢谢",
       "share": "分享统计信息"
     },
     "githubStar": {
-      "message": "喜欢 NodeTool 吗？在 GitHub 上点个星标，能帮助更多人发现它。",
+      "message": "喜欢 Wisa 吗？在 GitHub 上点个星标，能帮助更多人发现它。",
       "action": "在 GitHub 上加星标"
     }
   },
@@ -1763,7 +1763,7 @@
       "ollamaChecking": "正在检查 Ollama 连接…",
       "ollamaCheckFailed": "无法检查 Ollama。请重试。",
       "ollamaConnected": "Ollama 已连接。请在模型管理器中选择或下载模型。",
-      "ollamaUnavailable": "请使用 NodeTool 桌面应用连接到电脑上的 Ollama。",
+      "ollamaUnavailable": "请使用 Wisa 桌面应用连接到电脑上的 Ollama。",
       "ollamaUnreachable": "无法连接到 Ollama。如果已安装，请打开它；否则，请先下载。",
       "checkOllamaAgain": "重新检查",
       "encryptedKeys": "API 密钥已加密。你可以在设置中管理或移除密钥。",
@@ -2230,11 +2230,11 @@
     },
     "login": {
       "cloudAlpha": "云端测试版",
-      "title": "登录 NodeTool Cloud",
+      "title": "登录 Wisa Cloud",
       "description": "描述你的需求。智能体会为你构建，你可以随时接手。",
       "ownKeys": "使用你自己的 API 密钥，并按服务商标价付费。",
       "cloudAlphaNotice": "Cloud 尚处于测试阶段。生产工作请使用",
-      "ssoTitle": "登录 NodeTool",
+      "ssoTitle": "登录 Wisa",
       "ssoSignIn": "使用 {{provider}} 登录",
       "ssoFailed": "登录失败（{{reason}}）。请重试，或向管理员申请访问权限。",
       "marketingOptIn": "通过邮件通知我新发布和免费优惠。可随时退订。"
@@ -2270,7 +2270,7 @@
     "errorBoundary": {
       "unknownError": "发生未知错误",
       "noStack": "没有可用的堆栈跟踪",
-      "logoAlt": "NodeTool 标志",
+      "logoAlt": "Wisa 标志",
       "heading": "出了点问题",
       "description": "发生了意外错误。你可以尝试重新加载页面。如果问题仍然存在，请联系我们以便修复。",
       "reload": "重新加载页面",
@@ -2319,7 +2319,7 @@
       "balanceUnknown": "无法加载点数余额；余额未知，并非为零。",
       "adding": "正在添加…",
       "addCredits": "添加 {{count}} 点（测试）",
-      "creditMeterNotice": "点数仅用于 NodeTool 托管的模型；使用自己的服务商密钥时，调用不会计入点数。",
+      "creditMeterNotice": "点数仅用于 Wisa 托管的模型；使用自己的服务商密钥时，调用不会计入点数。",
       "switchTo": "切换到 {{plan}}",
       "creatingDraft": "正在创建草稿…",
       "anotherStartInProgress": "另一个创建操作正在进行。",
@@ -2559,7 +2559,7 @@
       "noProvidersFound": "未找到服务商",
       "noProvidersMatch": "没有与“{{searchTerm}}”匹配的服务商。",
       "notConnected": "未连接",
-      "partnerCreditsDescription": "从兼容 NodeTool 的服务商获取 API 额度。",
+      "partnerCreditsDescription": "从兼容 Wisa 的服务商获取 API 额度。",
       "providerGuides": "受支持服务商的设置指南",
       "quickLinks": "快捷链接",
       "secretRequired": "请输入 API 密钥。",
@@ -2615,7 +2615,7 @@
       "chatCount_one": "{{formattedCount}} 个聊天模型",
       "chatCount_other": "{{formattedCount}} 个聊天模型",
       "credentialsHelp": "URL 和密钥会加密并按账户存储。也可以改用环境变量 {{baseUrlEnv}} 和 {{apiKeyEnv}}。",
-      "description": "将 NodeTool 指向任何兼容 OpenAI API 的代理或网关。其聊天、图像和视频模型会显示在对应节点中。",
+      "description": "将 Wisa 指向任何兼容 OpenAI API 的代理或网关。其聊天、图像和视频模型会显示在对应节点中。",
       "duplicateSlug": "已存在具有此 ID 的服务商。",
       "editTitle": "编辑自定义服务商",
       "emptyDescription": "添加基础 URL 和 API 密钥，即可使用任何兼容 OpenAI API 的服务商。",
@@ -2667,7 +2667,7 @@
         "保存在此浏览器中的随机 ID（每 30 天更换一次），以及本次会话的随机 ID。"
       ],
       "collectedTitle": "收集的信息",
-      "diagnosticsDescription": "NodeTool 不会收集诊断信息或崩溃报告。此类数据需要单独征得许可，与使用统计分开。",
+      "diagnosticsDescription": "Wisa 不会收集诊断信息或崩溃报告。此类数据需要单独征得许可，与使用统计分开。",
       "diagnosticsTitle": "诊断和崩溃报告",
       "disableDescription": "关闭后，此浏览器中的匿名 ID 和任何尚未发送的事件会立即删除。",
       "never": "绝不收集",
@@ -2682,7 +2682,7 @@
       "resetAnonymousId": "重置匿名 ID",
       "retention": "事件会发送到此应用自己的服务器，服务器会按固定列表检查事件，不会转发其他内容。原始事件会在 30 天后删除，此后仅保留每日计数。",
       "shareAnalytics": "分享匿名使用统计信息",
-      "shareAnalyticsDescription": "默认关闭。此设置仅适用于{{client}}。登录或退出不会更改此设置，也不会将设置同步到其他 NodeTool 应用。",
+      "shareAnalyticsDescription": "默认关闭。此设置仅适用于{{client}}。登录或退出不会更改此设置，也不会将设置同步到其他 Wisa 应用。",
       "title": "隐私",
       "unavailable": "此浏览器阻止了本地存储，因此无法使用分析功能。不会发送任何数据。",
       "whenEnabled": "启用后"
@@ -4542,7 +4542,7 @@
         "categoryTabsLabel": "草图类别",
         "categories": {
           "all": "全部",
-          "nodetool": "NodeTool",
+          "nodetool": "Wisa",
           "ads": "广告",
           "movies": "电影",
           "artStudies": "艺术习作"
@@ -6641,7 +6641,7 @@
         "showAllWaysHint": "工作室、技能、现成示例、你的项目和空白文档",
         "community": {
           "label": "社区",
-          "lead": "NodeTool 是开源软件。",
+          "lead": "Wisa 是开源软件。",
           "star": "在 GitHub 上加星标",
           "discord": "加入 Discord"
         }
@@ -6701,8 +6701,8 @@
         "deleteIrreversible": "此操作无法撤销。",
         "deleteFolderTrash": "项目文件夹将移到废纸篓。",
         "deleteFolderRemove": "项目文件夹及其中的所有文件将从云存储中删除。",
-        "deleteFolderKeep": "项目文件夹及其中的所有文件保留在原处。NodeTool 只移除其中的 .nodetool 文件夹。",
-        "deleteFolderMissing": "无法访问项目文件夹，因此 NodeTool 会保持其原样。",
+        "deleteFolderKeep": "项目文件夹及其中的所有文件保留在原处。Wisa 只移除其中的 .nodetool 文件夹。",
+        "deleteFolderMissing": "无法访问项目文件夹，因此 Wisa 会保持其原样。",
         "folderMovedAsideTo": "无法访问废纸篓。项目文件夹已移到 {{path}}。",
         "folderMovedAside": "无法访问废纸篓。项目文件夹已移到项目目录中的 .trash 文件夹。",
         "folderTrashFailedAt": "无法将项目文件夹移到废纸篓。它仍在 {{path}}。",
@@ -7134,7 +7134,7 @@
     "tutorialsPage": {
       "newChatTitle": "新建聊天",
       "title": "教程",
-      "subtitle": "简短易懂的 NodeTool 入门指南",
+      "subtitle": "简短易懂的 Wisa 入门指南",
       "workspace": "工作区",
       "tutorialCount_other": "{{count}} 个教程",
       "playVideo": "播放视频：{{title}}",
@@ -7852,7 +7852,7 @@
       "copyAllSystemInfo": "复制所有系统信息",
       "links": "链接",
       "githubRepository": "GitHub 仓库",
-      "forum": "NodeTool 论坛",
+      "forum": "Wisa 论坛",
       "website": "网站",
       "privacyPolicy": "隐私政策",
       "termsOfUse": "使用条款",
@@ -7900,18 +7900,18 @@
       "disconnectClientError": "无法断开客户端：{{error}}"
     },
     "browserExtension": {
-      "description": "NodeTool 浏览器扩展可让 Live Browser Agent 操作你已登录的 Chrome，自动使用媒体生成网站、将结果保存为素材并上传素材到页面。Chrome 无法自动为你安装扩展，请按照以下步骤加载一次未打包扩展。",
+      "description": "Wisa 浏览器扩展可让 Live Browser Agent 操作你已登录的 Chrome，自动使用媒体生成网站、将结果保存为素材并上传素材到页面。Chrome 无法自动为你安装扩展，请按照以下步骤加载一次未打包扩展。",
       "checking": "正在检查…",
       "connected": "扩展已连接",
       "notConnected": "未连接",
       "installHint": "安装并附加扩展后，它会显示在这里。",
       "steps": {
-        "1": "点击下方的“连接到 Chrome”一次，让 Chrome 启动 NodeTool 浏览器桥接。",
+        "1": "点击下方的“连接到 Chrome”一次，让 Chrome 启动 Wisa 浏览器桥接。",
         "2": "下载扩展（或使用下方的构建文件夹）。",
         "3": "在用于目标网站的 Chrome 中打开 chrome://extensions。",
         "4": "启用右上角的“开发者模式”。",
         "5": "点击“加载已解压的扩展程序”并选择扩展文件夹。",
-        "6": "打开要自动化的网站，点击 Nodetool 扩展，然后按“附加到此标签页”。"
+        "6": "打开要自动化的网站，点击 Wisa 扩展，然后按“附加到此标签页”。"
       },
       "registrationFailed": "浏览器桥接注册失败",
       "connecting": "正在连接…",
@@ -8978,7 +8978,7 @@
       "saved": "{{name}} 已保存为 {{providerId}}",
       "removed": "已移除服务商",
       "heading": "兼容 OpenAI 的端点",
-      "description": "将 NodeTool 连接到任何支持 OpenAI API 的代理或网关。其聊天、图像和视频模型会显示在对应节点中。",
+      "description": "将 Wisa 连接到任何支持 OpenAI API 的代理或网关。其聊天、图像和视频模型会显示在对应节点中。",
       "addEndpoint": "添加端点",
       "emptyTitle": "暂无端点",
       "emptyDescription": "添加基础 URL 和 API 密钥，即可使用兼容 OpenAI 的服务商。",
@@ -9087,9 +9087,9 @@
       "loading": "正在加载文件夹设置",
       "heading": "文件夹设置",
       "systemFolders": "系统文件夹",
-      "systemFoldersDescription": "在文件管理器中打开重要的 NodeTool 目录。",
-      "installation": "NodeTool 安装目录",
-      "logs": "NodeTool 日志",
+      "systemFoldersDescription": "在文件管理器中打开重要的 Wisa 目录。",
+      "installation": "Wisa 安装目录",
+      "logs": "Wisa 日志",
       "assets": "素材存储目录",
       "modelFolders": "模型文件夹",
       "modelFoldersDescription": "在文件管理器中打开模型缓存目录。",
@@ -9176,25 +9176,25 @@
       "installed": "已为以下客户端安装 MCP：{{labels}}",
       "installFailed": "MCP 安装失败：{{error}}",
       "removed": "已从以下客户端移除 MCP：{{labels}}",
-      "bundleNotFound": "找不到 NodeTool 扩展程序包。",
-      "openingBundle": "正在 Claude Desktop 中打开 NodeTool 扩展，请在那里确认安装。",
+      "bundleNotFound": "找不到 Wisa 扩展程序包。",
+      "openingBundle": "正在 Claude Desktop 中打开 Wisa 扩展，请在那里确认安装。",
       "bundleRevealed": "已显示 nodetool.mcpb 文件，请将它拖入 Claude Desktop → 设置 → 扩展程序。",
       "extensionInstallFailed": "扩展安装失败：{{error}}",
-      "descriptionLead": "通过以下客户端使用 NodeTool：Claude Code、Codex 或 OpenCode，并使用",
+      "descriptionLead": "通过以下客户端使用 Wisa：Claude Code、Codex 或 OpenCode，并使用",
       "modelContextProtocol": "Model Context Protocol",
-      "descriptionTail": "。智能体可以将 NodeTool 工作流、媒体生成、素材、节点和集合用作工具。",
+      "descriptionTail": "。智能体可以将 Wisa 工作流、媒体生成、素材、节点和集合用作工具。",
       "installOnMachine": "在此设备上安装",
-      "connectToServer": "客户端连接到此服务器。NodeTool 运行时即可使用。",
-      "startNodeTool": "客户端会自行启动 NodeTool。无论此应用是否运行，都可以使用。",
+      "connectToServer": "客户端连接到此服务器。Wisa 运行时即可使用。",
+      "startNodeTool": "客户端会自行启动 Wisa。无论此应用是否运行，都可以使用。",
       "remove": "移除",
       "install": "安装",
       "installAll": "全部安装",
       "installFromTerminal": "通过终端安装",
-      "terminalDescription": "将 NodeTool 注册到此设备上找到的所有智能体工具环境中。智能体会按需启动 NodeTool，因此无需运行此应用。",
+      "terminalDescription": "将 Wisa 注册到此设备上找到的所有智能体工具环境中。智能体会按需启动 Wisa，因此无需运行此应用。",
       "runThis": "运行以下命令",
       "copyCommand": "复制命令",
       "claudeDesktop": "Claude Desktop",
-      "claudeDesktopDescription": "安装此应用附带的 NodeTool 扩展。Claude Desktop 会打开安装对话框，请在那里确认。",
+      "claudeDesktopDescription": "安装此应用附带的 Wisa 扩展。Claude Desktop 会打开安装对话框，请在那里确认。",
       "installExtension": "安装扩展",
       "loading": "正在加载 MCP 设置"
     },
@@ -9235,13 +9235,13 @@
     "privacy": {
       "title": "产品分析",
       "shareAnalytics": "分享匿名使用统计信息",
-      "shareAnalyticsDescription": "默认关闭。仅适用于{{client}}。登录或退出登录不会更改此设置，它也不会应用到其他 NodeTool 应用。",
+      "shareAnalyticsDescription": "默认关闭。仅适用于{{client}}。登录或退出登录不会更改此设置，它也不会应用到其他 Wisa 应用。",
       "clients": {
-        "cloud_web": "此浏览器中的 NodeTool Cloud",
-        "local_desktop": "此电脑上的 NodeTool 桌面应用",
-        "local_web": "此浏览器中的本地 NodeTool 网页应用",
+        "cloud_web": "此浏览器中的 Wisa Cloud",
+        "local_desktop": "此电脑上的 Wisa 桌面应用",
+        "local_web": "此浏览器中的本地 Wisa 网页应用",
         "npm_cli": "nodetool 命令行",
-        "cloud_backend": "NodeTool Cloud 服务器"
+        "cloud_backend": "Wisa Cloud 服务器"
       },
       "disableDescription": "关闭后会立即删除此浏览器中的匿名 ID 和所有尚未发送的事件。",
       "unavailable": "此浏览器阻止了本地存储，因此无法使用分析功能。不会发送任何数据。",
@@ -9265,7 +9265,7 @@
       ],
       "retention": "事件会发送到此应用自己的服务器。服务器会根据固定列表检查事件，不会转发其他内容。原始事件会在 30 天后删除，此后仅保留每日计数。",
       "diagnosticsTitle": "诊断信息和崩溃报告",
-      "diagnosticsDescription": "NodeTool 不会收集诊断信息或崩溃报告。收集这些数据需要单独征求许可，与使用统计信息的许可分开。",
+      "diagnosticsDescription": "Wisa 不会收集诊断信息或崩溃报告。收集这些数据需要单独征求许可，与使用统计信息的许可分开。",
       "recentEventsTitle": "最近的事件",
       "noRecentEvents": "此会话中尚未记录事件。",
       "analyticsOff": "使用统计信息关闭时不会记录任何内容。",
@@ -9299,13 +9299,13 @@
         "unknown": "无法识别的清单"
       },
       "installState": {
-        "unknown": "未激活。已安装的清单不是受支持的 NodeTool pack，因此无法授予信任。{{reason}}",
+        "unknown": "未激活。已安装的清单不是受支持的 Wisa pack，因此无法授予信任。{{reason}}",
         "sandboxOnly": "已激活。其模块会在沙盒中运行，并使用导入节点的功能权限。未运行主机代码或生命周期脚本。",
         "trusted": "已信任。针对已安装的制品运行了生命周期脚本。",
         "inactive": "未激活。安装时已禁用生命周期脚本，在你批准信任前不会运行主机代码。"
       },
-      "installedByNodeTool_one": "由 NodeTool 安装（{{count}}）",
-      "installedByNodeTool_other": "由 NodeTool 安装（{{count}}）",
+      "installedByNodeTool_one": "由 Wisa 安装（{{count}}）",
+      "installedByNodeTool_other": "由 Wisa 安装（{{count}}）",
       "active": "已激活",
       "inactive": "未激活",
       "outsideInstallLedger": "此 pack 并非通过当前安装记录安装，因此此处无法识别其模式。",
@@ -9579,7 +9579,7 @@
           "connectedAccounts": "已连接的账户",
           "mcpIntegration": "MCP 集成",
           "browserExtension": "浏览器扩展",
-          "nodetoolApi": "Nodetool API",
+          "nodetoolApi": "Wisa API",
           "localModelServers": "本地模型服务器",
           "providerOptions": "服务商选项",
           "observability": "可观测性",
@@ -9603,7 +9603,7 @@
         },
         "systemNotifications": {
           "label": "桌面通知",
-          "description": "NodeTool 在后台时，运行或聊天回复完成后显示系统通知。"
+          "description": "Wisa 在后台时，运行或聊天回复完成后显示系统通知。"
         }
       },
       "updates": {
@@ -9705,14 +9705,14 @@
         }
       },
       "apiToken": {
-        "intro": "使用 Nodetool API 以编程方式执行工作流。",
+        "intro": "使用 Wisa API 以编程方式执行工作流。",
         "documentationLink": "GitHub 上的 API 文档",
         "securityNotice": "此令牌用于验证你的账户身份。请妥善保管，不要公开分享。",
         "copyTooltip": "复制令牌",
         "copyButton": "复制令牌"
       },
       "notifications": {
-        "tokenCopied": "Nodetool API 令牌已复制到剪贴板"
+        "tokenCopied": "Wisa API 令牌已复制到剪贴板"
       },
       "errors": {
         "saveAutoUpdates": "无法保存自动更新偏好设置。",
@@ -9781,8 +9781,8 @@
         "advanced": "高级",
         "imagePresetLabel": "工作器镜像预设",
         "imagePreset": {
-          "worker": "NodeTool 工作器",
-          "comfy": "NodeTool 工作器 + ComfyUI",
+          "worker": "Wisa 工作器",
+          "comfy": "Wisa 工作器 + ComfyUI",
           "custom": "自定义…"
         },
         "gpu": {
@@ -9831,9 +9831,9 @@
         "title": "启动工作器",
         "confirm": "启动",
         "profileLabel": "配置",
-        "idleSummary_one": "就绪后会自动连接到 NodeTool，空闲 {{count}} 分钟后暂停。",
-        "idleSummary_other": "就绪后会自动连接到 NodeTool，空闲 {{count}} 分钟后暂停。",
-        "noIdleSummary": "就绪后会自动连接到 NodeTool。此配置没有空闲超时，用完后请停止工作器。"
+        "idleSummary_one": "就绪后会自动连接到 Wisa，空闲 {{count}} 分钟后暂停。",
+        "idleSummary_other": "就绪后会自动连接到 Wisa，空闲 {{count}} 分钟后暂停。",
+        "noIdleSummary": "就绪后会自动连接到 Wisa。此配置没有空闲超时，用完后请停止工作器。"
       },
       "instance": {
         "uptime": "运行时间：{{value}}",
@@ -9891,13 +9891,13 @@
       "panelTitle": "工作器",
       "apiKey": {
         "title": "添加你的 {{provider}} API 密钥",
-        "description": "工作器在你的 {{provider}} 账户上运行并在那里计费。NodeTool 会先检查密钥，再加密保存。",
+        "description": "工作器在你的 {{provider}} 账户上运行并在那里计费。Wisa 会先检查密钥，再加密保存。",
         "settingsDescription": "{{provider}} 使用客户端 ID 和密钥登录。请在“设置 → 模型与服务商”中添加这两项。",
         "openSettings": "打开设置"
       },
       "setup": {
         "title": "在租用的 GPU 上运行工作流",
-        "description": "连接一次 RunPod 并选择 GPU，NodeTool 就会在上面运行你的 Python 节点，空闲的工作器会自动暂停。",
+        "description": "连接一次 RunPod 并选择 GPU，Wisa 就会在上面运行你的 Python 节点，空闲的工作器会自动暂停。",
         "action": "设置工作器"
       },
       "presets": {
@@ -9944,8 +9944,8 @@
         "openIssueInstructions": "现在打开 GitHub 问题。问题内容已填入你的描述。提交前，请将保存的压缩包拖入问题中。",
         "sendReport": "发送报告",
         "saveReportBundle": "保存报告压缩包",
-        "hostedPrivacyNotice": "报告和下方勾选的数据会发送到此 NodeTool 服务器。发送前，请检查报告包含的内容。",
-        "localPrivacyNotice": "不会上传任何内容。NodeTool 会将压缩包保存到下载文件夹。随后，你可以打开已预填内容的 GitHub 问题，并将压缩包附加到其中。请先检查下方的内容。",
+        "hostedPrivacyNotice": "报告和下方勾选的数据会发送到此 Wisa 服务器。发送前，请检查报告包含的内容。",
+        "localPrivacyNotice": "不会上传任何内容。Wisa 会将压缩包保存到下载文件夹。随后，你可以打开已预填内容的 GitHub 问题，并将压缩包附加到其中。请先检查下方的内容。",
         "reportedFrom": "报告来源：{{source}}",
         "sources": {
           "node-error": "节点错误",
@@ -10015,7 +10015,7 @@
         "saveAction": "保存",
         "saveFailed": "无法{{action}}报告：{{error}}",
         "skippedAttachments_one": "已跳过 {{count}} 个超过 {{size}} 的文件",
-        "discordHelp": "想直接交流？到 NodeTool 的 Discord 提问。"
+        "discordHelp": "想直接交流？到 Wisa 的 Discord 提问。"
       }
     }
   },
@@ -10765,7 +10765,7 @@
         "disconnect": "断开连接",
         "keep": "保持连接",
         "disconnectFailed": "无法断开账户连接。",
-        "connectDescription": "将你的 {{provider}} 账户连接到 NodeTool。",
+        "connectDescription": "将你的 {{provider}} 账户连接到 Wisa。",
         "connectProvider": "连接 {{provider}}",
         "startLinkFailed": "无法开始账户连接流程。",
         "openTelegram": "打开 Telegram 并点击 Start",
@@ -10779,9 +10779,9 @@
         "checkingLink": "正在检查连接…",
         "expiredCodeStart": "此连接代码已过期或已使用。在 {{provider}} 中发送",
         "expiredCodeEnd": "以获取新的连接链接。",
-        "backToNodeTool": "返回 NodeTool",
-        "confirmLinkQuestion": "要将 {{provider}} 账户 {{id}} 连接到你的 NodeTool 账户吗？",
-        "confirmLinkDescription": "这会将外部账户连接到你当前登录的 NodeTool 账户。",
+        "backToNodeTool": "返回 Wisa",
+        "confirmLinkQuestion": "要将 {{provider}} 账户 {{id}} 连接到你的 Wisa 账户吗？",
+        "confirmLinkDescription": "这会将外部账户连接到你当前登录的 Wisa 账户。",
         "confirmLinkFailed": "无法连接账户。连接链接可能已过期或已使用。",
         "confirm": "连接账户",
         "cancel": "取消",
@@ -11913,7 +11913,7 @@
       "matchView": "匹配视图宽高比",
       "formatHint": "渲染结果会以 PNG 图像保存到你的素材中。",
       "render": "用 Blender 渲染",
-      "requirement": "运行 NodeTool 的机器上需要 Blender 5.2 或更高版本。",
+      "requirement": "运行 Wisa 的机器上需要 Blender 5.2 或更高版本。",
       "earlierRenders": "之前的渲染",
       "showRender": "显示渲染：{{caption}}",
       "failed": "失败",
@@ -13164,32 +13164,32 @@
       "stopTooltip": "停止当前下载。你可以稍后重新启动。"
     },
     "chromeExtension": {
-      "intro": "ChatGPT 和 Gemini 没有可供访问你订阅方案中图像和视频功能的 API。NodeTool Chrome 扩展让 NodeTool 通过你已登录的浏览器使用这些功能。",
+      "intro": "ChatGPT 和 Gemini 没有可供访问你订阅方案中图像和视频功能的 API。Wisa Chrome 扩展让 Wisa 通过你已登录的浏览器使用这些功能。",
       "checking": "正在检查…",
       "connected": "扩展已连接",
       "notConnected": "扩展未连接",
       "autoUpdate": "完成下方设置后，此状态会自动更新。",
       "whyAdd": "为什么要添加扩展",
       "benefitImages": "使用你现有的订阅方案，通过 ChatGPT 生成图像，通过 Gemini 生成图像和 Veo 视频。无需 API 密钥，也没有按图像计费。",
-      "benefitAssets": "每个结果都会保存到你的 NodeTool 素材中，可用于工作流、草图和时间线。",
+      "benefitAssets": "每个结果都会保存到你的 Wisa 素材中，可用于工作流、草图和时间线。",
       "benefitAgent": "智能体可以在你已登录的任何网站上操作：在你自己的标签页中点击、输入并保存媒体。",
       "howItWorks": "工作原理",
-      "workflow": "当工作流或聊天要求 ChatGPT 或 Gemini 生成图像或视频时，NodeTool 会找到你已打开的 chatgpt.com 或 gemini.google.com 标签页，并通过网站页面提交提示词。生成的文件会返回到 NodeTool。你的密码和 Cookie 保留在 Chrome 中，每个请求都会显示在你的 ChatGPT 或 Gemini 历史记录中。",
-      "debuggingNotice": "请求运行时，Chrome 会显示“NodeTool 正在调试此浏览器”提示栏。扩展不会操作其他标签页。",
+      "workflow": "当工作流或聊天要求 ChatGPT 或 Gemini 生成图像或视频时，Wisa 会找到你已打开的 chatgpt.com 或 gemini.google.com 标签页，并通过网站页面提交提示词。生成的文件会返回到 Wisa。你的密码和 Cookie 保留在 Chrome 中，每个请求都会显示在你的 ChatGPT 或 Gemini 历史记录中。",
+      "debuggingNotice": "请求运行时，Chrome 会显示“Wisa 正在调试此浏览器”提示栏。扩展不会操作其他标签页。",
       "setup": "设置步骤",
-      "step1": "允许 Chrome 启动 NodeTool 浏览器桥接程序。",
-      "bridgeRegistered": "完成。NodeTool 已向你的浏览器注册桥接程序。",
+      "step1": "允许 Chrome 启动 Wisa 浏览器桥接程序。",
+      "bridgeRegistered": "完成。Wisa 已向你的浏览器注册桥接程序。",
       "registering": "正在向浏览器注册…",
       "registrationFailed": "浏览器桥接程序注册失败",
       "tryAgain": "重试",
       "register": "注册",
-      "step2Open": "打开 NodeTool 附带的扩展文件夹。",
-      "step2Download": "下载 NodeTool 提供的扩展并解压。",
+      "step2Open": "打开 Wisa 附带的扩展文件夹。",
+      "step2Download": "下载 Wisa 提供的扩展并解压。",
       "showFolder": "显示扩展文件夹",
       "downloadExtension": "下载扩展",
       "step3": "打开 chrome://extensions，启用开发者模式，点击“加载已解压的扩展程序”并选择该文件夹。",
       "copyAddress": "复制地址",
-      "extensionAddressHelp": "Chrome 不会通过链接打开此地址，请将它粘贴到地址栏。如果列表中已有 NodeTool，请改为点击它的重新加载按钮。",
+      "extensionAddressHelp": "Chrome 不会通过链接打开此地址，请将它粘贴到地址栏。如果列表中已有 Wisa，请改为点击它的重新加载按钮。",
       "step4": "在 Chrome 中登录 ChatGPT 和 Gemini，并保持这些标签页打开。"
     },
     "groupNode": {
@@ -13242,7 +13242,7 @@
       "freeTierLabel": "免费档",
       "freeTierTooltip": "OpenRouter 对免费模型有每分钟和每天的请求限制。智能体运行会发出大量请求，因此使用免费模型时常会卡住或失败。同一模型的付费线路不受此限制。",
       "defaultLabel": "智能体默认",
-      "defaultTooltip": "NodeTool 默认使用此模型进行智能体工作。它尚未按任务评级：文本、图像或视频工作的测试结果均未发布。"
+      "defaultTooltip": "Wisa 默认使用此模型进行智能体工作。它尚未按任务评级：文本、图像或视频工作的测试结果均未发布。"
     },
     "searchLanguageModels": "搜索语言模型",
     "installProviderToUseModel": "安装{{installLabel}}以使用此模型。",
@@ -14311,7 +14311,7 @@
       },
       "subtitle": {
         "runtimes": "在此计算机上运行的程序：llama.cpp 和 stable-diffusion.cpp 等本地 AI 引擎、FFmpeg 等媒体工具，以及各种语言。本地模型和部分节点需要这些程序。",
-        "included": "随 NodeTool 提供的软件包。关闭软件包即可隐藏其中的节点。切换软件包后需要重启服务器才能生效。添加 API 密钥后会显示服务商节点。",
+        "included": "随 Wisa 提供的软件包。关闭软件包即可隐藏其中的节点。切换软件包后需要重启服务器才能生效。添加 API 密钥后会显示服务商节点。",
         "python": "来自 PyPI、在 Python worker 中运行的节点软件包。安装、更新或卸载软件包后服务器会重启。",
         "thirdparty": "第三方软件包以服务器用户身份在进程内运行。只信任你了解的软件包。"
       },
@@ -14365,7 +14365,7 @@
       "notInstalledTitle": "{{name}} 未安装",
       "openPackageManager": "打开软件包管理器",
       "close": "关闭",
-      "desktopOnlyDescription": "此操作需要 {{name}}。只有桌面应用可以安装它。请在运行 NodeTool 的计算机上的软件包管理器中安装。",
+      "desktopOnlyDescription": "此操作需要 {{name}}。只有桌面应用可以安装它。请在运行 Wisa 的计算机上的软件包管理器中安装。",
       "installedTitle": "{{name}} 已安装",
       "done": "完成",
       "tryAgain": "请重试以使用它。",
@@ -14412,8 +14412,8 @@
       "tryAgainLater": "请稍后重试。",
       "cloudLoadFailure": "无法列出云端文档：{{error}}",
       "cloudLoadFailureSummary": "Cloud documents failed to list in the desktop app",
-      "cloudWindowStarting": "NodeTool 仍在启动。请稍后再次打开云文档。",
-      "cloudWindowSignedOut": "登录 NodeTool Cloud 以打开此文档。",
+      "cloudWindowStarting": "Wisa 仍在启动。请稍后再次打开云文档。",
+      "cloudWindowSignedOut": "登录 Wisa Cloud 以打开此文档。",
       "noMatching": "没有匹配的文档",
       "noMatchingDescription": "这里只搜索文档。对话位于聊天中，上传内容位于素材库中。",
       "noDocuments": "还没有文档",
@@ -14620,10 +14620,10 @@
     },
     "help": {
       "title": "帮助",
-      "openDocs": "打开 NodeTool 文档",
+      "openDocs": "打开 Wisa 文档",
       "docsLabel": "文档",
       "tabsAriaLabel": "帮助选项卡",
-      "dataTypesTitle": "NodeTool 数据类型",
+      "dataTypesTitle": "Wisa 数据类型",
       "tabs": {
         "shortcuts": "快捷键",
         "keyboard": "键盘",
@@ -14677,7 +14677,7 @@
       "getKey": "从 {{provider}} 获取密钥",
       "saveAnyway": "仍然保存",
       "rejectedKey": "服务商拒绝了此密钥。",
-      "regionSwitched": "{{provider}} 在中国大陆地域接受了此密钥，NodeTool 已改用该地域。",
+      "regionSwitched": "{{provider}} 在中国大陆地域接受了此密钥，Wisa 已改用该地域。",
       "hfMirrorNote": "无法访问 huggingface.co？请在 设置 → 集成 → HF endpoint 中填写镜像地址，例如 https://hf-mirror.com。"
     },
     "hardware": {
@@ -17353,7 +17353,7 @@
       }
     },
     "vst": {
-      "desktopOnly": "VST 乐器只能在 NodeTool 桌面应用中播放。在浏览器中此轨道静音。",
+      "desktopOnly": "VST 乐器只能在 Wisa 桌面应用中播放。在浏览器中此轨道静音。",
       "checking": "正在查找 VST 主机",
       "hostMissing": "未安装 VST 主机。",
       "plugin": "VST 乐器",
@@ -17789,7 +17789,7 @@
       "download": "下载 {{name}}",
       "learnMore": "了解更多",
       "localEngines": "本地引擎",
-      "localEnginesDescription": "NodeTool 通过这些引擎运行模型。Ollama 最容易上手，其他引擎则支持更多模型类型。",
+      "localEnginesDescription": "Wisa 通过这些引擎运行模型。Ollama 最容易上手，其他引擎则支持更多模型类型。",
       "nodePacks": {
         "huggingFace": {
           "description": "通过 Diffusers 和 Transformers 在本地运行图像、音频和语音模型。"
@@ -17802,15 +17802,15 @@
       "engines": {
         "whisper-cpp": {
           "tagline": "本地语音转写",
-          "description": "使用本地 GGML 模型，在 NodeTool 后端中转写音频和实时音频流。"
+          "description": "使用本地 GGML 模型，在 Wisa 后端中转写音频和实时音频流。"
         },
         "ollama": {
           "tagline": "一键运行本地大语言模型",
-          "description": "在本地运行聊天和推理模型的最简单方式。按名称拉取模型，即可在 GPU 或 CPU 上运行。Ollama 是独立应用：从 ollama.com 安装并保持运行，NodeTool 会连接到它。"
+          "description": "在本地运行聊天和推理模型的最简单方式。按名称拉取模型，即可在 GPU 或 CPU 上运行。Ollama 是独立应用：从 ollama.com 安装并保持运行，Wisa 会连接到它。"
         },
         "node-llama-cpp": {
           "tagline": "进程内运行 GGUF 模型",
-          "description": "直接在 NodeTool 后端中运行 GGUF 语言模型，无需独立服务器。适合直接从 Hugging Face 获取的 GGUF 权重。"
+          "description": "直接在 Wisa 后端中运行 GGUF 语言模型，无需独立服务器。适合直接从 Hugging Face 获取的 GGUF 权重。"
         },
         "transformers-js": {
           "tagline": "随处运行 ONNX 模型",
@@ -19359,7 +19359,7 @@
   "i18n-next117": {
     "bootstrap": {
       "loading": "正在加载",
-      "loadingNodeTool": "正在加载 NodeTool…",
+      "loadingNodeTool": "正在加载 Wisa…",
       "metadataError": "加载应用元数据时出错。",
       "refreshPage": "刷新页面",
       "reportBug": "报告错误",
@@ -19528,7 +19528,7 @@
     "notInstalled": "未安装",
     "checking": "正在检查安装…",
     "description": "使用你的 Google Antigravity 账户访问语言模型，无需 API 密钥。",
-    "installDescription": "从 Google 下载 Antigravity 到 NodeTool 的应用数据目录，可能需要几分钟。",
+    "installDescription": "从 Google 下载 Antigravity 到 Wisa 的应用数据目录，可能需要几分钟。",
     "signIn": "要登录，请将此命令复制到这台电脑的终端中运行。完成 Google 登录后，刷新模型。",
     "refreshModels": "刷新模型",
     "statusUnavailable": "状态不可用"
@@ -20170,7 +20170,7 @@
         "extend": "请添加要延长的片段。"
       }
     },
-    "sendFailed": "已启动 {{count}} 条中的 {{sent}} 条，其余未能送达 NodeTool。请检查网络连接后重试。",
+    "sendFailed": "已启动 {{count}} 条中的 {{sent}} 条，其余未能送达 Wisa。请检查网络连接后重试。",
     "retakeFailed": "无法重拍：{{reason}}",
     "olderFailed": "无法加载较早的结果。",
     "gridLabel": "生成记录",
@@ -20350,10 +20350,10 @@
   "onePassword": {
     "useOnePassword": "使用 1Password",
     "title": "使用 1Password 中的密钥",
-    "connectIntro": "NodeTool 每次使用密钥时都会从 1Password 应用读取，因此密钥不会保存在 NodeTool 中。请在 1Password 应用的设置中开启与 SDK 集成的选项，然后输入应用侧边栏顶部显示的账户名称。",
+    "connectIntro": "Wisa 每次使用密钥时都会从 1Password 应用读取，因此密钥不会保存在 Wisa 中。请在 1Password 应用的设置中开启与 SDK 集成的选项，然后输入应用侧边栏顶部显示的账户名称。",
     "accountLabel": "1Password 账户",
     "accountPlaceholder": "my.1password.com",
-    "approveHint": "当 1Password 应用询问时，请允许 NodeTool。",
+    "approveHint": "当 1Password 应用询问时，请允许 Wisa。",
     "connect": "连接",
     "connecting": "正在等待 1Password",
     "connectFailed": "1Password 未能连接：{{message}}",
@@ -20368,7 +20368,7 @@
     "noItemsMatch": "没有与搜索匹配的项目。",
     "chooseItem": "选择一个项目，然后选择存放密钥的字段。",
     "noFields": "此项目没有字段。",
-    "pickedHelp": "来自 1Password：{{path}}。每次使用密钥时 NodeTool 都会读取它。"
+    "pickedHelp": "来自 1Password：{{path}}。每次使用密钥时 Wisa 都会读取它。"
   },
   "timelineSimpleMode": {
     "modeLabel": "编辑器模式",
@@ -20645,17 +20645,17 @@
   },
   "localAgents": {
     "ariaLabel": "你的编程智能体",
-    "heading": "在 NodeTool 中使用 {{agents}}",
-    "description": "已在这台电脑上找到。可以在 NodeTool 中直接与它们对话，也可以连接它们，让它们在自己的终端里使用 NodeTool。",
+    "heading": "在 Wisa 中使用 {{agents}}",
+    "description": "已在这台电脑上找到。可以在 Wisa 中直接与它们对话，也可以连接它们，让它们在自己的终端里使用 Wisa。",
     "connect": "连接 {{agents}}",
     "connecting": "正在连接…",
     "connectFailed": "连接失败。请确认智能体的配置文件可写，然后重试。",
-    "connectedHeading": "{{agents}} 现在可以使用 NodeTool 了",
+    "connectedHeading": "{{agents}} 现在可以使用 Wisa 了",
     "nextStep": "重启 {{agents}}，然后问它：",
-    "examplePrompt": "用 NodeTool 列出我的工作流。",
+    "examplePrompt": "用 Wisa 列出我的工作流。",
     "copyPrompt": "复制提示词",
     "codePromptIntro": "要以代码构建工作流，可以这样问：",
-    "codePrompt": "用 NodeTool 把工作流写成 TypeScript 文件。先运行 npx nodetool workflows init，用 tsc 检查，再用 nodetool dsl push 保存。",
+    "codePrompt": "用 Wisa 把工作流写成 TypeScript 文件。先运行 npx nodetool workflows init，用 tsc 检查，再用 nodetool dsl push 保存。",
     "done": "完成",
     "dismiss": "隐藏",
     "connected": "已连接",
@@ -20664,7 +20664,7 @@
     "signInChatGpt": "使用 ChatGPT 登录",
     "signingIn": "正在等待登录…",
     "signInFirst": "请先在这台电脑上登录 {{agent}}，然后即可在这里与它对话。",
-    "connectHint": "让它们在自己的终端里构建工作流、生成媒体并编辑你在 NodeTool 中的项目。"
+    "connectHint": "让它们在自己的终端里构建工作流、生成媒体并编辑你在 Wisa 中的项目。"
   },
   "timelineClipPanels": {
     "noClip": "未选择片段",
@@ -20745,19 +20745,19 @@
     },
     "migration": {
       "title": "将项目移入文件夹",
-      "intro": "NodeTool 现在会把每个项目保存在这台电脑上各自的文件夹中。你的文件、工作流和时间线会移到那里，你也可以在其他应用中打开它们。",
+      "intro": "Wisa 现在会把每个项目保存在这台电脑上各自的文件夹中。你的文件、工作流和时间线会移到那里，你也可以在其他应用中打开它们。",
       "planProjects": "将获得文件夹的项目",
       "planFiles": "要移动的文件",
       "planWorkflows": "保存为文件的工作流",
       "planTimelines": "保存为文件的时间线",
       "extraTitle": "有多个文件夹的项目",
-      "extraBody": "这些项目各自只保留一个文件夹。NodeTool 不再显示其他文件夹，其中的文件保持原位。",
+      "extraBody": "这些项目各自只保留一个文件夹。Wisa 不再显示其他文件夹，其中的文件保持原位。",
       "extraKeeps": "{{project}} 保留 {{folder}}",
       "extraHidden": "不再显示：{{folder}}",
       "location": "位置",
       "changeLocation": "更改位置",
       "locationError": "无法使用此位置：{{error}}",
-      "permissionWarning": "macOS 会询问是否允许 NodeTool 使用此文件夹。请选择“允许”，或选择文稿、桌面、下载、iCloud Drive 和外置驱动器之外的文件夹。",
+      "permissionWarning": "macOS 会询问是否允许 Wisa 使用此文件夹。请选择“允许”，或选择文稿、桌面、下载、iCloud Drive 和外置驱动器之外的文件夹。",
       "safety": "不会丢失任何内容。每个文件都会先复制并校验，然后才删除旧副本。移动文件期间你可以继续工作。",
       "later": "暂不",
       "confirm": "移动文件",
@@ -20813,14 +20813,14 @@
     "relinkNoPath": "无法读取该文件的位置。请选择此计算机上的文件。",
     "relinkFailed": "重新链接失败：{{error}}",
     "remove": "移除",
-    "removeTooltip": "从 NodeTool 移除此素材",
+    "removeTooltip": "从 Wisa 移除此素材",
     "removeTitle": "移除“{{name}}”？",
-    "removeBody": "该素材将从 NodeTool 中移除。使用它的文档将无法再显示它。",
+    "removeBody": "该素材将从 Wisa 中移除。使用它的文档将无法再显示它。",
     "cancel": "取消"
   },
   "deviceSessions": {
     "title": "已登录的设备",
-    "description": "你登录过 NodeTool 桌面应用的计算机。同一台计算机上的应用共享一个会话。结束会话会让该计算机退出登录。",
+    "description": "你登录过 Wisa 桌面应用的计算机。同一台计算机上的应用共享一个会话。结束会话会让该计算机退出登录。",
     "empty": "没有已登录的电脑。",
     "unnamed": "未命名的电脑",
     "signedInFrom": "于 {{date}} 通过 {{app}} 登录",
@@ -20828,7 +20828,7 @@
     "neverUsed": "登录后未使用",
     "end": "结束会话",
     "confirmTitle": "结束此会话？",
-    "confirmBody": "{{device}} 上的 NodeTool 桌面应用将在一分钟内退出登录。",
+    "confirmBody": "{{device}} 上的 Wisa 桌面应用将在一分钟内退出登录。",
     "cancel": "取消",
     "ended": "会话已结束。",
     "endError": "无法结束会话：{{error}}",
@@ -20895,7 +20895,7 @@
     }
   },
   "cloudAccount": {
-    "title": "NodeTool Cloud 账户",
+    "title": "Wisa Cloud 账户",
     "description": "此应用、节点编辑器和时间线在这台计算机上共用一次登录。在这里登录或退出会同时作用于三者。",
     "signedInAs": "已登录为 {{name}}",
     "server": "服务器：{{server}}",
@@ -20903,7 +20903,7 @@
     "signingIn": "请在浏览器中完成登录",
     "serverEndPending": "已退出登录，服务器上的会话尚未结束",
     "cloudOff": "此计算机已关闭云功能",
-    "noKeychain": "此计算机没有凭据存储，因此登录只持续到 NodeTool 退出。",
+    "noKeychain": "此计算机没有凭据存储，因此登录只持续到 Wisa 退出。",
     "signIn": "登录",
     "cancel": "取消",
     "signOut": "退出登录",
@@ -20913,7 +20913,7 @@
       "title": "有尚未发送的更改",
       "waiting_other": "{{count}} 个云文档有尚未发送的更改。",
       "unsent_other": "服务器拒绝了 {{count}} 个云文档的更改。",
-      "unknown": "NodeTool 无法检查是否有尚未发送的更改。",
+      "unknown": "Wisa 无法检查是否有尚未发送的更改。",
       "kept": "如果现在退出登录，这些更改会保留在这台电脑上，并在你用此账户重新登录后发送。",
       "keep": "保留在这台电脑上并退出登录",
       "wait": "等待发送完成",

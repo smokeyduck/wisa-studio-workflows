@@ -13,7 +13,7 @@ import { vstBridge } from "../daw/devices/vstBridge";
 import { dbToGain } from "./AudioGraph";
 
 export const VST_DESKTOP_ONLY =
-  "VST instruments play in the NodeTool desktop app.";
+  "VST instruments play in the Wisa desktop app.";
 export const VST_NO_PLUGIN = "Choose a VST instrument for this track.";
 
 export async function renderVstBuffer(

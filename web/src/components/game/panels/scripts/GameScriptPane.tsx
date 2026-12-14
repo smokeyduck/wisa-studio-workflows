@@ -72,7 +72,7 @@ export default function GameScriptPane({ dimension = "2d", entityId, entityName,
         <EditorButton onClick={() => { sourceRef.current = behavior.source; setSource(behavior.source); setConflict(false); }}>{t("i18n-next26.game.useDraftVersion")}</EditorButton>
         <EditorButton onClick={() => { setConflict(false); onChange(sourceRef.current); }}>{t("i18n-next26.game.keepMyVersion")}</EditorButton>
       </FlexRow>}>{t("i18n-next26.game.scriptConflict")}</AlertBanner>}
-      {/* The user's own script failed: no Report, it is not a NodeTool fault. */}
+      {/* The user's own script failed: no Report, it is not a Wisa fault. */}
       {error && <AlertBanner severity="error" compact sx={NOTICE_SX} action={<FlexRow gap={SPACING.xs}>
         {onReplay && error.tick > 0 && <EditorButton onClick={onReplay}>{t("i18n-next26.game.replayToTick", { tick: error.tick - 1 })}</EditorButton>}
         {onAskAssistant && <EditorButton onClick={onAskAssistant}>{t("i18n-next26.game.askAssistant")}</EditorButton>}

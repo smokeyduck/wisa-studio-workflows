@@ -53,7 +53,7 @@ const own: SkillListItem = {
 const shipped: SkillListItem = {
   id: "system:motion-graphics",
   name: "motion-graphics",
-  description: "Animate a NodeTool timeline",
+  description: "Animate a Wisa timeline",
   updatedAt: "",
   system: true
 };

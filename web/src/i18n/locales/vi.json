@@ -21,8 +21,8 @@
         "unknown": "Máy chủ này không báo mô hình có thể chạy hay không.",
         "device": "Chạy trên thiết bị này.",
         "downloadLocal": "Tải tệp mô hình trước khi dùng trên thiết bị này.",
-        "host": "Chạy trên máy chủ NodeTool.",
-        "downloadHost": "Tải tệp mô hình về máy chủ NodeTool trước khi dùng.",
+        "host": "Chạy trên máy chủ Wisa.",
+        "downloadHost": "Tải tệp mô hình về máy chủ Wisa trước khi dùng.",
         "noAdapter": "Chưa có bộ tích hợp nào được đăng ký để chạy mô hình này trên thiết bị.",
         "notInstalled": "Chưa cài bộ tích hợp chạy mô hình trên thiết bị.",
         "unverified": "Không xác minh được bộ tích hợp chạy mô hình trên thiết bị.",
@@ -31,7 +31,7 @@
         "filesNoTarget": "Đã có tệp mô hình nhưng chưa có thông tin về bộ tích hợp hoặc nhà cung cấp có thể chạy mô hình.",
         "noTarget": "Không tìm thấy nơi có thể chạy mô hình này.",
         "deviceRuntime": "Chạy qua {{runtime}} trên thiết bị này.",
-        "hostRuntime": "Chạy qua {{runtime}} trên máy chủ NodeTool.",
+        "hostRuntime": "Chạy qua {{runtime}} trên máy chủ Wisa.",
         "apiRuntime": "Dữ liệu đầu vào được gửi đến {{runtime}}. Áp dụng phí của nhà cung cấp.",
         "configure": "Thiết lập {{runtime}} trước khi dùng mô hình này."
       }
@@ -480,7 +480,7 @@
       "userShort": "N.DÙNG"
     },
     "unsupported": {
-      "colorVersion": "Dòng thời gian này dùng không gian màu phiên bản {{version}}. Bản NodeTool này chỉ hỗ trợ đến phiên bản {{maxVersion}}. Hãy cập nhật NodeTool để chỉnh sửa hoặc xuất.",
+      "colorVersion": "Dòng thời gian này dùng không gian màu phiên bản {{version}}. Bản Wisa này chỉ hỗ trợ đến phiên bản {{maxVersion}}. Hãy cập nhật Wisa để chỉnh sửa hoặc xuất.",
       "counts": "{{tracks}} rãnh · {{clips}} đoạn",
       "readOnly": "Chỉ đọc. Không thể chỉnh sửa, lưu, xem trước hoặc xuất."
     }
@@ -586,11 +586,11 @@
   "screen_remaining": {
     "login": {
       "cloudAlpha": "Bản thử nghiệm Cloud",
-      "title": "Đăng nhập vào NodeTool Cloud",
+      "title": "Đăng nhập vào Wisa Cloud",
       "description": "Mô tả nội dung bạn muốn tạo. Tác nhân sẽ thực hiện và bạn có thể tiếp quản ở bất kỳ bước nào.",
       "ownKeys": "Dùng khóa API của riêng bạn và trả phí theo bảng giá của từng nhà cung cấp.",
       "cloudAlphaNotice": "Cloud đang ở giai đoạn thử nghiệm ban đầu. Khi dùng cho công việc chính thức, hãy dùng",
-      "ssoTitle": "Đăng nhập vào NodeTool",
+      "ssoTitle": "Đăng nhập vào Wisa",
       "ssoSignIn": "Đăng nhập bằng {{provider}}",
       "ssoFailed": "Không đăng nhập được ({{reason}}). Hãy thử lại hoặc hỏi quản trị viên về quyền truy cập.",
       "marketingOptIn": "Gửi email cho tôi về sản phẩm mới và ưu đãi miễn phí. Tôi có thể hủy đăng ký bất cứ lúc nào."
@@ -626,7 +626,7 @@
     "errorBoundary": {
       "unknownError": "Đã xảy ra lỗi không xác định",
       "noStack": "Không có thông tin truy vết lỗi",
-      "logoAlt": "Biểu trưng NodeTool",
+      "logoAlt": "Biểu trưng Wisa",
       "heading": "Đã xảy ra lỗi",
       "description": "Đã xảy ra lỗi ngoài dự kiến. Bạn có thể tải lại trang. Nếu lỗi tiếp diễn, hãy liên hệ với chúng tôi để được hỗ trợ.",
       "reload": "Tải lại trang",
@@ -682,7 +682,7 @@
       "balanceUnknown": "Không tải được số dư điểm tín dụng. Chưa xác định được số dư, không phải đã hết điểm.",
       "adding": "Đang thêm…",
       "addCredits": "Thêm {{count, number}} điểm tín dụng (thử nghiệm)",
-      "creditMeterNotice": "Chỉ các mô hình do NodeTool quản lý mới dùng điểm tín dụng. Nếu dùng khóa API của riêng bạn, các lượt gọi đó không bị trừ điểm.",
+      "creditMeterNotice": "Chỉ các mô hình do Wisa quản lý mới dùng điểm tín dụng. Nếu dùng khóa API của riêng bạn, các lượt gọi đó không bị trừ điểm.",
       "switchTo": "Chuyển sang {{plan}}",
       "cast": "Nhân vật",
       "assistant": "Trợ lý",
@@ -781,13 +781,13 @@
       "notConnected": "Chưa kết nối"
     },
     "mcp": {
-      "bundleNotFound": "Không tìm thấy gói tiện ích NodeTool.",
+      "bundleNotFound": "Không tìm thấy gói tiện ích Wisa.",
       "bundleRevealed": "Đã hiện tệp nodetool.mcpb. Kéo tệp vào Claude Desktop → Cài đặt → Tiện ích mở rộng.",
-      "claudeDesktopDescription": "Cài tiện ích NodeTool đi kèm ứng dụng này. Claude Desktop sẽ mở hộp thoại cài đặt để bạn xác nhận.",
-      "connectToServer": "Ứng dụng khách kết nối với máy chủ này và hoạt động khi NodeTool đang chạy.",
+      "claudeDesktopDescription": "Cài tiện ích Wisa đi kèm ứng dụng này. Claude Desktop sẽ mở hộp thoại cài đặt để bạn xác nhận.",
+      "connectToServer": "Ứng dụng khách kết nối với máy chủ này và hoạt động khi Wisa đang chạy.",
       "copyCommand": "Sao chép lệnh",
-      "descriptionLead": "Dùng NodeTool từ Claude Code, Codex hoặc OpenCode qua",
-      "descriptionTail": ". Tác nhân có thể dùng các quy trình, tính năng tạo nội dung đa phương tiện, tài nguyên, nút và bộ sưu tập NodeTool dưới dạng công cụ.",
+      "descriptionLead": "Dùng Wisa từ Claude Code, Codex hoặc OpenCode qua",
+      "descriptionTail": ". Tác nhân có thể dùng các quy trình, tính năng tạo nội dung đa phương tiện, tài nguyên, nút và bộ sưu tập Wisa dưới dạng công cụ.",
       "extensionInstallFailed": "Không cài được tiện ích: {{error}}",
       "install": "Cài đặt",
       "installAll": "Cài tất cả",
@@ -798,12 +798,12 @@
       "installed": "Đã cài MCP cho {{labels}}",
       "loading": "Đang tải cài đặt MCP",
       "modelContextProtocol": "Giao thức ngữ cảnh mô hình",
-      "openingBundle": "Đang mở tiện ích NodeTool trong Claude Desktop. Hãy xác nhận cài đặt tại đó.",
+      "openingBundle": "Đang mở tiện ích Wisa trong Claude Desktop. Hãy xác nhận cài đặt tại đó.",
       "remove": "Gỡ",
       "removed": "Đã gỡ MCP khỏi {{labels}}",
       "runThis": "Chạy lệnh này",
-      "startNodeTool": "Ứng dụng khách tự khởi động NodeTool. Cách này hoạt động dù ứng dụng hiện tại không chạy.",
-      "terminalDescription": "Đăng ký NodeTool với mọi công cụ chạy tác nhân tìm thấy trên máy. Tác nhân khởi động NodeTool khi cần, nên ứng dụng hiện tại không cần chạy."
+      "startNodeTool": "Ứng dụng khách tự khởi động Wisa. Cách này hoạt động dù ứng dụng hiện tại không chạy.",
+      "terminalDescription": "Đăng ký Wisa với mọi công cụ chạy tác nhân tìm thấy trên máy. Tác nhân khởi động Wisa khi cần, nên ứng dụng hiện tại không cần chạy."
     },
     "mobilePane": {
       "actions": "Thao tác",
@@ -1169,19 +1169,19 @@
       "currentProject": "Đang di chuyển tệp của {{project}}",
       "donePath": "Tệp của bạn nằm trong {{path}}",
       "doneTitle": "Đã di chuyển tệp",
-      "extraBody": "Mỗi dự án sau chỉ giữ một thư mục. NodeTool không còn hiện các thư mục khác, nhưng các tệp trong đó vẫn ở nguyên vị trí.",
+      "extraBody": "Mỗi dự án sau chỉ giữ một thư mục. Wisa không còn hiện các thư mục khác, nhưng các tệp trong đó vẫn ở nguyên vị trí.",
       "extraHidden": "Không còn hiển thị: {{folder}}",
       "extraKeeps": "{{project}} giữ thư mục {{folder}}",
       "extraTitle": "Dự án có nhiều thư mục",
       "failuresMore": "Không hiện thêm: {{count}}",
       "failuresTitle": "Không di chuyển được ({{count}})",
-      "intro": "NodeTool nay lưu mỗi dự án trong một thư mục riêng trên máy này. Tệp, quy trình và dòng thời gian sẽ chuyển vào đó và có thể mở bằng ứng dụng khác.",
+      "intro": "Wisa nay lưu mỗi dự án trong một thư mục riêng trên máy này. Tệp, quy trình và dòng thời gian sẽ chuyển vào đó và có thể mở bằng ứng dụng khác.",
       "later": "Để sau",
       "location": "Vị trí",
       "locationError": "Không dùng được vị trí này: {{error}}",
       "pause": "Tạm dừng",
       "pausedTitle": "Đã tạm dừng di chuyển tệp",
-      "permissionWarning": "macOS sẽ hỏi có cho NodeTool dùng thư mục này không. Chọn Cho phép hoặc chọn thư mục ngoài Tài liệu, Màn hình nền, Tải xuống, iCloud Drive và các ổ đĩa ngoài.",
+      "permissionWarning": "macOS sẽ hỏi có cho Wisa dùng thư mục này không. Chọn Cho phép hoặc chọn thư mục ngoài Tài liệu, Màn hình nền, Tải xuống, iCloud Drive và các ổ đĩa ngoài.",
       "phaseFiles": "Đang lưu quy trình và dòng thời gian dưới dạng tệp",
       "phaseFolders": "Đang tạo thư mục dự án",
       "planError": "Không tải được kế hoạch: {{error}}",
@@ -1288,7 +1288,7 @@
           "connectedAccounts": "Tài khoản đã kết nối",
           "mcpIntegration": "Tích hợp MCP",
           "browserExtension": "Tiện ích trình duyệt",
-          "nodetoolApi": "API NodeTool",
+          "nodetoolApi": "API Wisa",
           "localModelServers": "Máy chủ mô hình cục bộ",
           "providerOptions": "Tùy chọn nhà cung cấp",
           "observability": "Theo dõi hoạt động",
@@ -1312,7 +1312,7 @@
         },
         "systemNotifications": {
           "label": "Thông báo trên máy tính",
-          "description": "Hiện thông báo hệ thống khi một lượt chạy hoặc câu trả lời hoàn tất trong lúc NodeTool chạy nền."
+          "description": "Hiện thông báo hệ thống khi một lượt chạy hoặc câu trả lời hoàn tất trong lúc Wisa chạy nền."
         }
       },
       "updates": {
@@ -1414,14 +1414,14 @@
         }
       },
       "apiToken": {
-        "intro": "Dùng API NodeTool để chạy quy trình từ mã của bạn.",
+        "intro": "Dùng API Wisa để chạy quy trình từ mã của bạn.",
         "documentationLink": "Tài liệu API trên GitHub",
         "securityNotice": "Mã này dùng để xác thực tài khoản. Hãy giữ bí mật và không chia sẻ công khai.",
         "copyTooltip": "Sao chép mã xác thực",
         "copyButton": "Sao chép mã xác thực"
       },
       "notifications": {
-        "tokenCopied": "Đã sao chép mã xác thực API NodeTool"
+        "tokenCopied": "Đã sao chép mã xác thực API Wisa"
       },
       "errors": {
         "saveAutoUpdates": "Không lưu được tùy chọn tự động cập nhật.",
@@ -2383,7 +2383,7 @@
         "showAllWaysHint": "Studio, kỹ năng, ví dụ có sẵn, dự án của bạn và tài liệu trống",
         "community": {
           "label": "Cộng đồng",
-          "lead": "NodeTool là phần mềm mã nguồn mở.",
+          "lead": "Wisa là phần mềm mã nguồn mở.",
           "star": "Gắn sao trên GitHub",
           "discord": "Tham gia Discord"
         },
@@ -3473,7 +3473,7 @@
     "retry": "Thử lại"
   },
   "cloudAccount": {
-    "title": "Tài khoản NodeTool Cloud",
+    "title": "Tài khoản Wisa Cloud",
     "description": "Chỉ cần đăng nhập một lần cho ứng dụng này, trình chỉnh sửa nút và dòng thời gian trên máy tính này. Đăng nhập hoặc đăng xuất tại đây áp dụng cho cả ba.",
     "signedInAs": "Đã đăng nhập với tên {{name}}",
     "server": "Máy chủ: {{server}}",
@@ -3481,7 +3481,7 @@
     "signingIn": "Hoàn tất đăng nhập trong trình duyệt",
     "serverEndPending": "Đã đăng xuất, nhưng phiên trên máy chủ chưa kết thúc",
     "cloudOff": "Các tính năng Cloud đã tắt trên máy tính này",
-    "noKeychain": "Máy tính này không có kho thông tin xác thực, nên bạn chỉ giữ trạng thái đăng nhập đến khi thoát NodeTool.",
+    "noKeychain": "Máy tính này không có kho thông tin xác thực, nên bạn chỉ giữ trạng thái đăng nhập đến khi thoát Wisa.",
     "signIn": "Đăng nhập",
     "cancel": "Hủy",
     "signOut": "Đăng xuất",
@@ -3493,7 +3493,7 @@
       "waiting_other": "{{count}} tài liệu Cloud có thay đổi chưa gửi.",
       "unsent_one": "Máy chủ từ chối thay đổi của {{count}} tài liệu Cloud.",
       "unsent_other": "Máy chủ từ chối thay đổi của {{count}} tài liệu Cloud.",
-      "unknown": "NodeTool không kiểm tra được các thay đổi chưa gửi.",
+      "unknown": "Wisa không kiểm tra được các thay đổi chưa gửi.",
       "kept": "Nếu đăng xuất bây giờ, thay đổi vẫn ở máy tính này và sẽ được gửi khi bạn đăng nhập lại bằng tài khoản này.",
       "keep": "Giữ trên máy này và đăng xuất",
       "wait": "Chờ gửi xong",
@@ -4052,7 +4052,7 @@
     "checking": "Đang kiểm tra bản cài đặt…",
     "description": "Dùng tài khoản Google Antigravity để truy cập mô hình ngôn ngữ. Không cần khóa API.",
     "install": "Cài đặt Antigravity",
-    "installDescription": "Tải Antigravity từ Google vào vùng dữ liệu ứng dụng NodeTool. Quá trình này có thể mất vài phút.",
+    "installDescription": "Tải Antigravity từ Google vào vùng dữ liệu ứng dụng Wisa. Quá trình này có thể mất vài phút.",
     "installed": "Đã cài đặt",
     "installing": "Đang cài đặt Antigravity…",
     "notInstalled": "Chưa cài đặt",
@@ -4140,9 +4140,9 @@
     "relinkNoPath": "Không đọc được vị trí tệp. Hãy chọn một tệp trên máy tính này.",
     "relinkTooltip": "Chọn vị trí mới của tệp",
     "remove": "Xóa",
-    "removeBody": "Tài nguyên sẽ bị xóa khỏi NodeTool. Các tài liệu đang dùng tài nguyên này sẽ không thể hiển thị nó nữa.",
+    "removeBody": "Tài nguyên sẽ bị xóa khỏi Wisa. Các tài liệu đang dùng tài nguyên này sẽ không thể hiển thị nó nữa.",
     "removeTitle": "Xóa \"{{name}}\"?",
-    "removeTooltip": "Xóa tài nguyên này khỏi NodeTool"
+    "removeTooltip": "Xóa tài nguyên này khỏi Wisa"
   },
   "assetPicker": {
     "copyFailed": "Không sao chép được tài nguyên vào dự án này.",
@@ -5224,7 +5224,7 @@
       "ollamaCheckFailed": "Không kiểm tra được Ollama. Hãy thử lại.",
       "ollamaChecking": "Đang kiểm tra kết nối Ollama…",
       "ollamaConnected": "Đã kết nối Ollama. Hãy chọn hoặc tải mô hình trong trình quản lý mô hình.",
-      "ollamaUnavailable": "Dùng ứng dụng NodeTool trên máy tính để kết nối với Ollama trên thiết bị này.",
+      "ollamaUnavailable": "Dùng ứng dụng Wisa trên máy tính để kết nối với Ollama trên thiết bị này.",
       "ollamaUnreachable": "Không kết nối được với Ollama. Nếu đã cài, hãy mở Ollama. Nếu chưa, hãy tải xuống để bắt đầu.",
       "searchProviders": "Tìm nhà cung cấp",
       "setUpInSettings": "Thiết lập trong Cài đặt",
@@ -5576,7 +5576,7 @@
       "label": "Các bản cần hiển thị",
       "session": "Thẻ này"
     },
-    "sendFailed": "Đã bắt đầu {{sent}} trên {{count}} bản. Các bản còn lại chưa được gửi đến NodeTool. Hãy kiểm tra kết nối rồi thử lại.",
+    "sendFailed": "Đã bắt đầu {{sent}} trên {{count}} bản. Các bản còn lại chưa được gửi đến Wisa. Hãy kiểm tra kết nối rồi thử lại.",
     "sessionFailed": "Không tải được các bản tạo trong thẻ này.",
     "sessionKind": "Phiên tạo nội dung",
     "switched": "Đã chuyển sang {{mode}} vì bạn thêm ảnh.",
@@ -5615,9 +5615,9 @@
       "timeline": "Dòng thời gian"
     },
     "cancel": "Hủy",
-    "confirmBody": "Các ứng dụng NodeTool trên {{device}} sẽ được đăng xuất trong vòng một phút.",
+    "confirmBody": "Các ứng dụng Wisa trên {{device}} sẽ được đăng xuất trong vòng một phút.",
     "confirmTitle": "Kết thúc phiên này?",
-    "description": "Các máy tính bạn đã đăng nhập vào ứng dụng NodeTool. Các ứng dụng trên cùng một máy tính dùng chung một phiên. Kết thúc phiên sẽ đăng xuất trên máy đó.",
+    "description": "Các máy tính bạn đã đăng nhập vào ứng dụng Wisa. Các ứng dụng trên cùng một máy tính dùng chung một phiên. Kết thúc phiên sẽ đăng xuất trên máy đó.",
     "empty": "Không có máy tính nào đang đăng nhập.",
     "end": "Kết thúc phiên",
     "endError": "Không kết thúc được phiên: {{error}}",
@@ -6800,7 +6800,7 @@
       "render": "Kết xuất bằng Blender",
       "renderAlt": "Bản kết xuất Blender: {{caption}}",
       "rendering": "Blender đang kết xuất cảnh…",
-      "requirement": "Cần Blender 5.2 trở lên trên máy chạy NodeTool.",
+      "requirement": "Cần Blender 5.2 trở lên trên máy chạy Wisa.",
       "sections": {
         "advanced": "Nâng cao",
         "camera": "Máy quay",
@@ -7530,7 +7530,7 @@
       "noProvidersFound": "Không tìm thấy nhà cung cấp",
       "noProvidersMatch": "Không có nhà cung cấp nào khớp với “{{searchTerm}}”.",
       "notConnected": "Chưa kết nối",
-      "partnerCreditsDescription": "Lấy tín dụng API từ một nhà cung cấp tương thích với NodeTool.",
+      "partnerCreditsDescription": "Lấy tín dụng API từ một nhà cung cấp tương thích với Wisa.",
       "providerGuides": "Hướng dẫn thiết lập cho các nhà cung cấp được hỗ trợ",
       "quickLinks": "Liên kết nhanh",
       "secretRequired": "Nhập khóa API.",
@@ -7581,7 +7581,7 @@
       "chatCount_one": "{{formattedCount}} mô hình trò chuyện",
       "chatCount_other": "{{formattedCount}} mô hình trò chuyện",
       "credentialsHelp": "URL và khóa được mã hóa và lưu theo từng tài khoản. Cũng có thể lấy các giá trị này từ biến môi trường {{baseUrlEnv}} và {{apiKeyEnv}}.",
-      "description": "Kết nối NodeTool với proxy hoặc cổng tương thích với API OpenAI. Các mô hình trò chuyện, hình ảnh và video sẽ xuất hiện trong các nút tương ứng.",
+      "description": "Kết nối Wisa với proxy hoặc cổng tương thích với API OpenAI. Các mô hình trò chuyện, hình ảnh và video sẽ xuất hiện trong các nút tương ứng.",
       "duplicateSlug": "Đã có nhà cung cấp mang ID này.",
       "editTitle": "Chỉnh sửa nhà cung cấp tùy chỉnh",
       "emptyDescription": "Thêm URL cơ sở và khóa API để dùng nhà cung cấp tương thích với OpenAI.",
@@ -7633,7 +7633,7 @@
         "Một ID ngẫu nhiên được lưu trong trình duyệt và đổi sau mỗi 30 ngày, cùng một ID ngẫu nhiên cho phiên này."
       ],
       "collectedTitle": "Thông tin được thu thập",
-      "diagnosticsDescription": "NodeTool không thu thập dữ liệu chẩn đoán hay báo cáo sự cố. Những dữ liệu này cần được cấp quyền riêng, không dùng chung với thống kê sử dụng.",
+      "diagnosticsDescription": "Wisa không thu thập dữ liệu chẩn đoán hay báo cáo sự cố. Những dữ liệu này cần được cấp quyền riêng, không dùng chung với thống kê sử dụng.",
       "diagnosticsTitle": "Dữ liệu chẩn đoán và báo cáo sự cố",
       "disableDescription": "Tắt tùy chọn này sẽ xóa ngay ID ẩn danh và các sự kiện chưa gửi khỏi trình duyệt.",
       "never": "Không bao giờ thu thập",
@@ -7648,7 +7648,7 @@
       "resetAnonymousId": "Đặt lại ID ẩn danh",
       "retention": "Sự kiện được gửi đến máy chủ riêng của ứng dụng. Máy chủ đối chiếu với danh sách cố định và không chuyển tiếp nội dung ngoài danh sách. Dữ liệu sự kiện thô được xóa sau 30 ngày, chỉ giữ số liệu tổng hợp theo ngày.",
       "shareAnalytics": "Chia sẻ thống kê sử dụng ẩn danh",
-      "shareAnalyticsDescription": "Mặc định tắt. Chỉ áp dụng cho {{client}}. Đăng nhập hay đăng xuất không làm đổi tùy chọn này và tùy chọn không được áp dụng sang ứng dụng NodeTool khác.",
+      "shareAnalyticsDescription": "Mặc định tắt. Chỉ áp dụng cho {{client}}. Đăng nhập hay đăng xuất không làm đổi tùy chọn này và tùy chọn không được áp dụng sang ứng dụng Wisa khác.",
       "title": "Quyền riêng tư",
       "unavailable": "Không thể thống kê vì trình duyệt chặn lưu trữ cục bộ. Không có dữ liệu nào được gửi.",
       "whenEnabled": "Khi bật"
@@ -8666,7 +8666,7 @@
   "i18n-next117": {
     "bootstrap": {
       "loading": "Đang tải",
-      "loadingNodeTool": "Đang tải NodeTool…",
+      "loadingNodeTool": "Đang tải Wisa…",
       "metadataError": "Lỗi khi tải siêu dữ liệu ứng dụng.",
       "preparingWorkspace": "Đang chuẩn bị không gian làm việc…",
       "refreshPage": "Tải lại trang",
@@ -10027,8 +10027,8 @@
       "cancel": "Hủy",
       "cloudLoadFailure": "Không lấy được danh sách tài liệu trên đám mây: {{error}}",
       "cloudLoadFailureSummary": "Không liệt kê được tài liệu trên đám mây trong ứng dụng máy tính",
-      "cloudWindowSignedOut": "Đăng nhập vào NodeTool Cloud để mở tài liệu này.",
-      "cloudWindowStarting": "NodeTool vẫn đang khởi động. Hãy mở lại tài liệu trên đám mây sau giây lát.",
+      "cloudWindowSignedOut": "Đăng nhập vào Wisa Cloud để mở tài liệu này.",
+      "cloudWindowStarting": "Wisa vẫn đang khởi động. Hãy mở lại tài liệu trên đám mây sau giây lát.",
       "collapseGroup": "Thu gọn {{group}}",
       "delete": "Xóa {{name}}",
       "deleteAction": "Xóa",
@@ -10170,7 +10170,7 @@
       "showAll": "Hiện tất cả",
       "statusFilter": "Lọc gói theo trạng thái",
       "subtitle": {
-        "included": "Các gói đi kèm NodeTool. Tắt gói để ẩn các nút của gói đó. Thay đổi chỉ có hiệu lực sau khi khởi động lại máy chủ. Nút của nhà cung cấp xuất hiện khi bạn thêm khóa API tương ứng.",
+        "included": "Các gói đi kèm Wisa. Tắt gói để ẩn các nút của gói đó. Thay đổi chỉ có hiệu lực sau khi khởi động lại máy chủ. Nút của nhà cung cấp xuất hiện khi bạn thêm khóa API tương ứng.",
         "python": "Các gói nút từ PyPI chạy trong tiến trình Python. Máy chủ khởi động lại sau khi bạn cài đặt, cập nhật hoặc gỡ gói.",
         "runtimes": "Các chương trình chạy trên máy này, gồm bộ máy AI cục bộ như llama.cpp và stable-diffusion.cpp, công cụ xử lý nội dung như FFmpeg và các ngôn ngữ lập trình. Mô hình cục bộ và một số nút cần các chương trình này.",
         "thirdparty": "Gói bên thứ ba chạy trong tiến trình máy chủ với quyền của tài khoản chạy máy chủ. Chỉ dùng gói từ nguồn bạn tin cậy."
@@ -10236,7 +10236,7 @@
     },
     "runtimePackage": {
       "close": "Đóng",
-      "desktopOnlyDescription": "Tính năng này cần {{name}}. Chỉ ứng dụng máy tính mới cài được. Hãy dùng Trình quản lý gói trên máy chạy NodeTool để cài đặt.",
+      "desktopOnlyDescription": "Tính năng này cần {{name}}. Chỉ ứng dụng máy tính mới cài được. Hãy dùng Trình quản lý gói trên máy chạy Wisa để cài đặt.",
       "done": "Xong",
       "install": "Cài đặt",
       "installFailed": "Cài đặt thất bại. Hãy thử lại từ Trình quản lý gói.",
@@ -10397,7 +10397,7 @@
       "keySaved": "Đã lưu khóa {{provider}} — {{status}}",
       "keyUnverified": "Đã lưu khóa nhưng chưa xác minh được.",
       "recheck": "Kiểm tra lại",
-      "regionSwitched": "{{provider}} đã chấp nhận khóa này trên máy chủ tại Trung Quốc đại lục. NodeTool hiện dùng máy chủ đó.",
+      "regionSwitched": "{{provider}} đã chấp nhận khóa này trên máy chủ tại Trung Quốc đại lục. Wisa hiện dùng máy chủ đó.",
       "rejectedKey": "Nhà cung cấp đã từ chối khóa này.",
       "replace": "Thay thế",
       "replaceKey": "Thay khóa",
@@ -10511,10 +10511,10 @@
         "panels": "Các bảng",
         "workflow": "Quy trình"
       },
-      "dataTypesTitle": "Kiểu dữ liệu NodeTool",
+      "dataTypesTitle": "Kiểu dữ liệu Wisa",
       "docsLabel": "Tài liệu",
       "noMatchingShortcuts": "Không có phím tắt phù hợp",
-      "openDocs": "Mở tài liệu NodeTool",
+      "openDocs": "Mở tài liệu Wisa",
       "searchShortcuts": "Tìm phím tắt",
       "switchToTab": "Chuyển sang thẻ",
       "tabs": {
@@ -12590,7 +12590,7 @@
       "checking": "Đang tìm bộ chủ VST",
       "choose": "Chọn phần bổ trợ",
       "closeWindow": "Đóng cửa sổ phần bổ trợ",
-      "desktopOnly": "Nhạc cụ VST phát được trong ứng dụng NodeTool trên máy tính. Rãnh này không có tiếng khi dùng trình duyệt.",
+      "desktopOnly": "Nhạc cụ VST phát được trong ứng dụng Wisa trên máy tính. Rãnh này không có tiếng khi dùng trình duyệt.",
       "hint": "Các thay đổi âm thanh trong cửa sổ phần bổ trợ được lưu cùng dòng thời gian. Khi phát, các đoạn được xử lý qua phần bổ trợ.",
       "hostMissing": "Chưa cài đặt bộ chủ VST.",
       "missingPlugin": "{{name}} (chưa cài đặt tại đây)",
@@ -14296,7 +14296,7 @@
     "addProviders": "Thêm nhà cung cấp",
     "agentFit": {
       "defaultLabel": "Mặc định cho tác nhân",
-      "defaultTooltip": "NodeTool dùng mô hình này theo mặc định cho công việc của tác nhân. Chưa có xếp hạng theo tác vụ vì chưa công bố kết quả kiểm thử cho văn bản, hình ảnh hoặc video.",
+      "defaultTooltip": "Wisa dùng mô hình này theo mặc định cho công việc của tác nhân. Chưa có xếp hạng theo tác vụ vì chưa công bố kết quả kiểm thử cho văn bản, hình ảnh hoặc video.",
       "freeTierLabel": "Gói miễn phí",
       "freeTierTooltip": "OpenRouter giới hạn số yêu cầu mỗi phút và mỗi ngày với mô hình miễn phí. Tác nhân gọi nhiều lần nên thường bị gián đoạn hoặc thất bại khi dùng mô hình miễn phí. Bản trả phí của cùng mô hình không chịu giới hạn này.",
       "noToolsLabel": "Không hỗ trợ công cụ",
@@ -14584,14 +14584,14 @@
   },
   "screen_settings": {
     "integrations": {
-      "backToNodeTool": "Quay lại NodeTool",
+      "backToNodeTool": "Quay lại Wisa",
       "cancel": "Hủy",
       "checkingLink": "Đang kiểm tra liên kết này",
       "confirm": "Xác nhận",
-      "confirmLinkDescription": "Bot sẽ hoạt động bằng tài khoản NodeTool của bạn, với các cuộc trò chuyện, tài nguyên, thông tin bí mật và ngân sách của bạn.",
+      "confirmLinkDescription": "Bot sẽ hoạt động bằng tài khoản Wisa của bạn, với các cuộc trò chuyện, tài nguyên, thông tin bí mật và ngân sách của bạn.",
       "confirmLinkFailed": "Không liên kết được. Mã có thể vừa hết hạn.",
       "confirmLinkQuestion": "Liên kết tài khoản {{provider}} {{id}}?",
-      "connectDescription": "Liên kết tài khoản {{provider}} để trò chuyện với tác nhân NodeTool từ {{provider}}. Cuộc trò chuyện, tài nguyên và ngân sách vẫn thuộc về bạn.",
+      "connectDescription": "Liên kết tài khoản {{provider}} để trò chuyện với tác nhân Wisa từ {{provider}}. Cuộc trò chuyện, tài nguyên và ngân sách vẫn thuộc về bạn.",
       "connectProvider": "Kết nối {{provider}}",
       "connectedAs": "Đã kết nối bằng tài khoản {{provider}} {{id}}",
       "copyLinkCode": "Sao chép mã liên kết",
@@ -14617,7 +14617,7 @@
       "authorizationCode": "Mã ủy quyền",
       "codeInstructions": "Máy chủ này không nhận được kết quả chuyển hướng đăng nhập nên {{provider}} hiển thị một mã. Hãy phê duyệt đăng nhập, sao chép mã hiển thị trên trang rồi dán vào bên dưới.",
       "connect": "Kết nối",
-      "connectSubtitle": "muốn kết nối với tài khoản NodeTool của bạn.",
+      "connectSubtitle": "muốn kết nối với tài khoản Wisa của bạn.",
       "connecting": "Đang kết nối…",
       "deny": "Từ chối",
       "device": "Thiết bị",
@@ -14627,8 +14627,8 @@
       "linkExpiry": ". Liên kết hết hạn sau 10 phút.",
       "localAddress": "địa chỉ cục bộ",
       "localhostWarning": "Ứng dụng khách này chỉ chuyển hướng đến localhost. Hãy đảm bảo chính bạn đã khởi tạo kết nối này.",
-      "nativeNote": "Chỉ phê duyệt nếu bạn bắt đầu đăng nhập từ ứng dụng NodeTool trên máy tính này. Sau khi phê duyệt, ứng dụng có thể mở, sửa và lưu tài liệu đám mây của bạn cho đến khi bạn đăng xuất hoặc kết thúc phiên trong Cài đặt.",
-      "nativeSubtitle": "muốn đăng nhập vào tài khoản NodeTool của bạn.",
+      "nativeNote": "Chỉ phê duyệt nếu bạn bắt đầu đăng nhập từ ứng dụng Wisa trên máy tính này. Sau khi phê duyệt, ứng dụng có thể mở, sửa và lưu tài liệu đám mây của bạn cho đến khi bạn đăng xuất hoặc kết thúc phiên trong Cài đặt.",
+      "nativeSubtitle": "muốn đăng nhập vào tài khoản Wisa của bạn.",
       "noRequestDescription": "Trang này cần request_id. Hãy kết nối lại từ ứng dụng khách MCP.",
       "noRequestTitle": "Không có yêu cầu ủy quyền",
       "openAgain": "Mở lại",
@@ -14656,10 +14656,10 @@
       "startSecondRun": "Bắt đầu lượt thứ hai"
     },
     "staleDeploy": {
-      "chunkError": "Không tải được một phần ứng dụng vì NodeTool đã được cập nhật. Tải lại để tiếp tục.",
+      "chunkError": "Không tải được một phần ứng dụng vì Wisa đã được cập nhật. Tải lại để tiếp tục.",
       "later": "Để sau",
       "reloadNow": "Tải lại ngay",
-      "title": "Có phiên bản NodeTool mới",
+      "title": "Có phiên bản Wisa mới",
       "unsavedChanges": "Nếu có thay đổi chưa lưu, trình duyệt sẽ hỏi trước khi tải lại.",
       "updated": "Tải lại để chuyển sang phiên bản mới."
     }
@@ -14667,14 +14667,14 @@
   "screen_shell": {
     "githubStar": {
       "action": "Gắn sao trên GitHub",
-      "message": "Bạn thích NodeTool? Hãy gắn sao trên GitHub để nhiều người biết đến hơn."
+      "message": "Bạn thích Wisa? Hãy gắn sao trên GitHub để nhiều người biết đến hơn."
     },
     "privacy": {
       "description": "Chia sẻ thống kê sử dụng ẩn danh như số lượt chạy quy trình và tần suất lỗi. Không gửi lời nhắc, nội dung quy trình, tên tệp hoặc thông tin tài khoản.",
       "details": "Xem chính xác dữ liệu được gửi",
       "noThanks": "Không, cảm ơn",
       "share": "Chia sẻ thống kê",
-      "title": "Bạn muốn giúp cải thiện NodeTool?",
+      "title": "Bạn muốn giúp cải thiện Wisa?",
       "usageStatistics": "Thống kê sử dụng"
     }
   },
@@ -14782,7 +14782,7 @@
     "settings": {
       "connectedAccounts": {
         "cancel": "Hủy",
-        "connectDescription": "Kết nối tài khoản {{provider}} của bạn với NodeTool.",
+        "connectDescription": "Kết nối tài khoản {{provider}} của bạn với Wisa.",
         "connectProvider": "Kết nối {{provider}}",
         "connectedAs": "Đã kết nối với {{provider}} bằng tài khoản {{id}}.",
         "copyLinkCode": "Sao chép mã liên kết",
@@ -14799,13 +14799,13 @@
         "waitingForConfirmation": "Đang chờ {{provider}} xác nhận liên kết…"
       },
       "integrationLink": {
-        "backToNodeTool": "Quay lại NodeTool",
+        "backToNodeTool": "Quay lại Wisa",
         "cancel": "Hủy",
         "checkingLink": "Đang kiểm tra liên kết…",
         "confirm": "Liên kết tài khoản",
-        "confirmLinkDescription": "Thao tác này sẽ kết nối tài khoản bên ngoài với tài khoản NodeTool bạn đang đăng nhập.",
+        "confirmLinkDescription": "Thao tác này sẽ kết nối tài khoản bên ngoài với tài khoản Wisa bạn đang đăng nhập.",
         "confirmLinkFailed": "Không liên kết được tài khoản. Liên kết có thể đã hết hạn hoặc đã được dùng.",
-        "confirmLinkQuestion": "Liên kết tài khoản {{provider}} {{id}} với tài khoản NodeTool của bạn?",
+        "confirmLinkQuestion": "Liên kết tài khoản {{provider}} {{id}} với tài khoản Wisa của bạn?",
         "expiredCodeEnd": "để nhận liên kết mới.",
         "expiredCodeStart": "Mã liên kết đã hết hạn hoặc đã được dùng. Trong {{provider}}, hãy gửi",
         "linkSucceeded": "Đã liên kết tài khoản {{provider}} {{id}}."
@@ -14885,7 +14885,7 @@
       "data": "Dữ liệu",
       "discord": "Cộng đồng Discord",
       "featuresAndVersions": "Tính năng và phiên bản",
-      "forum": "Diễn đàn NodeTool",
+      "forum": "Diễn đàn Wisa",
       "gitCommit": "Bản ghi Git",
       "githubRepository": "Kho mã GitHub",
       "installationPaths": "Đường dẫn cài đặt",
@@ -15016,19 +15016,19 @@
       "copyBuildPath": "Sao chép đường dẫn bản dựng",
       "copyError": "Không sao chép được {{item}}",
       "copyExtensionsUrl": "Sao chép chrome://extensions",
-      "description": "Tiện ích NodeTool cho phép Tác nhân trình duyệt điều khiển Chrome trong phiên bạn đã đăng nhập, tự động thao tác trên trang tạo nội dung, lưu kết quả thành tài nguyên và tải tài nguyên lên trang. Chrome không tự cài tiện ích này. Hãy tải tiện ích dạng thư mục một lần theo các bước dưới đây.",
+      "description": "Tiện ích Wisa cho phép Tác nhân trình duyệt điều khiển Chrome trong phiên bạn đã đăng nhập, tự động thao tác trên trang tạo nội dung, lưu kết quả thành tài nguyên và tải tài nguyên lên trang. Chrome không tự cài tiện ích này. Hãy tải tiện ích dạng thư mục một lần theo các bước dưới đây.",
       "downloadExtension": "Tải tiện ích mở rộng",
       "installHint": "Làm theo các bước dưới đây để kết nối tiện ích. Nếu đã cài, hãy tải lại tiện ích ở chrome://extensions rồi gắn lại vào thẻ.",
       "notConnected": "Chưa kết nối",
       "registrationFailed": "Không đăng ký được cầu nối trình duyệt",
       "revealBuildFolder": "Hiện thư mục bản dựng",
       "steps": {
-        "1": "Nhấp “Kết nối với Chrome” bên dưới một lần để Chrome khởi động cầu nối trình duyệt của NodeTool.",
+        "1": "Nhấp “Kết nối với Chrome” bên dưới một lần để Chrome khởi động cầu nối trình duyệt của Wisa.",
         "2": "Tải và giải nén tiện ích hoặc dùng mục Hiện thư mục bản dựng bên dưới.",
         "3": "Mở chrome://extensions trong trình duyệt Chrome mà bạn dùng cho các trang cần thao tác.",
         "4": "Bật “Chế độ dành cho nhà phát triển” (góc trên bên phải).",
         "5": "Nhấp “Tải tiện ích đã giải nén” rồi chọn thư mục tiện ích.",
-        "6": "Mở trang muốn tự động hóa, nhấp tiện ích NodeTool rồi nhấn “Attach to this tab”."
+        "6": "Mở trang muốn tự động hóa, nhấp tiện ích Wisa rồi nhấn “Attach to this tab”."
       }
     }
   },
@@ -16248,7 +16248,7 @@
       "baseUrlRequired": "Cần nhập URL cơ sở.",
       "chatCount": "Trò chuyện {{count}}",
       "credentialsHelp": "URL và khóa được mã hóa và lưu theo từng tài khoản. Cũng có thể đọc các giá trị này từ biến môi trường {{baseUrlEnv}} và {{apiKeyEnv}}.",
-      "description": "Kết nối NodeTool với proxy hoặc cổng hỗ trợ API OpenAI. Các mô hình trò chuyện, tạo ảnh và video của điểm cuối sẽ hiện trong các nút tương ứng.",
+      "description": "Kết nối Wisa với proxy hoặc cổng hỗ trợ API OpenAI. Các mô hình trò chuyện, tạo ảnh và video của điểm cuối sẽ hiện trong các nút tương ứng.",
       "duplicateSlug": "Mã định danh ngắn này đã được dùng.",
       "editTitle": "Chỉnh sửa điểm cuối API",
       "emptyDescription": "Thêm URL cơ sở và khóa API để dùng nhà cung cấp tương thích OpenAI.",
@@ -16355,9 +16355,9 @@
       "empty": "Không có cài đặt thư mục khả dụng hoặc được khai báo trong nhóm 'Thư mục'.",
       "heading": "Cài đặt thư mục",
       "huggingFaceModels": "Mô hình Hugging Face",
-      "installation": "Bản cài đặt NodeTool",
+      "installation": "Bản cài đặt Wisa",
       "loading": "Đang tải cài đặt thư mục",
-      "logs": "Nhật ký NodeTool",
+      "logs": "Nhật ký Wisa",
       "modelFolders": "Thư mục mô hình",
       "modelFoldersDescription": "Mở thư mục lưu đệm mô hình trong trình quản lý tệp.",
       "ollamaModels": "Mô hình Ollama",
@@ -16366,7 +16366,7 @@
       "saveError": "Không lưu được cài đặt thư mục: {{error}}",
       "saved": "Đã lưu cài đặt thư mục",
       "systemFolders": "Thư mục hệ thống",
-      "systemFoldersDescription": "Mở các thư mục NodeTool quan trọng trong trình quản lý tệp."
+      "systemFoldersDescription": "Mở các thư mục Wisa quan trọng trong trình quản lý tệp."
     }
   },
   "screens4_5": {
@@ -16386,12 +16386,12 @@
         "inactive": "Chưa hoạt động. Gói được cài khi tắt tập lệnh vòng đời và không chạy mã trên máy chủ cho đến khi bạn xác nhận tin cậy.",
         "sandboxOnly": "Đang hoạt động. Các mô-đun chạy trong hộp cát với quyền của nút nhập chúng. Không có mã máy chủ hay tập lệnh vòng đời nào đã chạy.",
         "trusted": "Đáng tin cậy. Các tập lệnh vòng đời đã chạy trên đúng gói được cài.",
-        "unknown": "Chưa hoạt động. Tệp khai báo đã cài không thuộc định dạng gói NodeTool được hỗ trợ nên không thể xác nhận tin cậy.{{reason}}"
+        "unknown": "Chưa hoạt động. Tệp khai báo đã cài không thuộc định dạng gói Wisa được hỗ trợ nên không thể xác nhận tin cậy.{{reason}}"
       },
       "installTitle": "Cài gói",
       "installUnavailable": "Bản dựng này không hỗ trợ cài gói nút.",
-      "installedByNodeTool_one": "Đã cài bằng NodeTool ({{count}})",
-      "installedByNodeTool_other": "Đã cài bằng NodeTool ({{count}})",
+      "installedByNodeTool_one": "Đã cài bằng Wisa ({{count}})",
+      "installedByNodeTool_other": "Đã cài bằng Wisa ({{count}})",
       "installing": "Đang cài đặt…",
       "loadUnlistedDescription": "Mặc định tắt trên môi trường chính thức. Khi tắt, chỉ các gói được bạn xác nhận tin cậy mới được tải.",
       "loadUnlistedLabel": "Tải gói ngoài danh sách cho phép",
@@ -16436,10 +16436,10 @@
     "privacy": {
       "analyticsOff": "Không ghi dữ liệu khi thống kê sử dụng bị tắt.",
       "clients": {
-        "cloud_backend": "máy chủ NodeTool Cloud",
-        "cloud_web": "NodeTool Cloud trong trình duyệt này",
-        "local_desktop": "ứng dụng NodeTool trên máy tính này",
-        "local_web": "ứng dụng web NodeTool cục bộ trong trình duyệt này",
+        "cloud_backend": "máy chủ Wisa Cloud",
+        "cloud_web": "Wisa Cloud trong trình duyệt này",
+        "local_desktop": "ứng dụng Wisa trên máy tính này",
+        "local_web": "ứng dụng web Wisa cục bộ trong trình duyệt này",
         "npm_cli": "dòng lệnh nodetool"
       },
       "collectedItems": [
@@ -16452,7 +16452,7 @@
         "Một ID ngẫu nhiên lưu trong trình duyệt và đổi mỗi 30 ngày, cùng một ID ngẫu nhiên cho phiên này."
       ],
       "collectedTitle": "Dữ liệu được thu thập",
-      "diagnosticsDescription": "NodeTool không thu thập dữ liệu chẩn đoán hoặc báo cáo sự cố. Việc đó cần quyền riêng, tách biệt với quyền thu thập thống kê sử dụng.",
+      "diagnosticsDescription": "Wisa không thu thập dữ liệu chẩn đoán hoặc báo cáo sự cố. Việc đó cần quyền riêng, tách biệt với quyền thu thập thống kê sử dụng.",
       "diagnosticsTitle": "Dữ liệu chẩn đoán và báo cáo sự cố",
       "disableDescription": "Tắt tùy chọn này sẽ xóa ngay ID ẩn danh và mọi sự kiện chưa gửi khỏi trình duyệt này.",
       "never": "Không bao giờ thu thập",
@@ -16467,7 +16467,7 @@
       "resetAnonymousId": "Đặt lại ID ẩn danh",
       "retention": "Sự kiện được gửi đến máy chủ riêng của ứng dụng. Máy chủ đối chiếu với danh sách cố định và không chuyển tiếp dữ liệu nào khác. Sự kiện gốc bị xóa sau 30 ngày. Sau đó chỉ giữ tổng số theo ngày.",
       "shareAnalytics": "Chia sẻ thống kê sử dụng ẩn danh",
-      "shareAnalyticsDescription": "Mặc định tắt. Chỉ áp dụng cho {{client}}. Đăng nhập hoặc đăng xuất không làm thay đổi thiết lập và thiết lập không được chuyển sang ứng dụng NodeTool khác.",
+      "shareAnalyticsDescription": "Mặc định tắt. Chỉ áp dụng cho {{client}}. Đăng nhập hoặc đăng xuất không làm thay đổi thiết lập và thiết lập không được chuyển sang ứng dụng Wisa khác.",
       "title": "Phân tích sử dụng sản phẩm",
       "unavailable": "Không dùng được tính năng phân tích vì trình duyệt chặn bộ nhớ cục bộ. Không có dữ liệu nào được gửi.",
       "whenEnabled": "Khi đã bật"
@@ -16619,7 +16619,7 @@
         "stopAll": "Dừng tất cả"
       },
       "apiKey": {
-        "description": "Máy xử lý chạy và phát sinh chi phí trên tài khoản {{provider}} của bạn. NodeTool kiểm tra rồi mã hóa khóa trước khi lưu.",
+        "description": "Máy xử lý chạy và phát sinh chi phí trên tài khoản {{provider}} của bạn. Wisa kiểm tra rồi mã hóa khóa trước khi lưu.",
         "openSettings": "Mở Cài đặt",
         "settingsDescription": "{{provider}} dùng mã ứng dụng khách và khóa bí mật để đăng nhập. Thêm cả hai trong Cài đặt → Mô hình và nhà cung cấp.",
         "title": "Thêm khóa API {{provider}}"
@@ -16733,16 +16733,16 @@
       },
       "provision": {
         "confirm": "Bắt đầu",
-        "idleSummary_one": "Máy sẽ kết nối với NodeTool khi sẵn sàng và tạm dừng sau {{count}} phút không hoạt động.",
-        "idleSummary_other": "Máy sẽ kết nối với NodeTool khi sẵn sàng và tạm dừng sau {{count}} phút không hoạt động.",
-        "noIdleSummary": "Máy sẽ kết nối với NodeTool khi sẵn sàng. Cấu hình này không có thời gian chờ, nên hãy dừng máy khi dùng xong.",
+        "idleSummary_one": "Máy sẽ kết nối với Wisa khi sẵn sàng và tạm dừng sau {{count}} phút không hoạt động.",
+        "idleSummary_other": "Máy sẽ kết nối với Wisa khi sẵn sàng và tạm dừng sau {{count}} phút không hoạt động.",
+        "noIdleSummary": "Máy sẽ kết nối với Wisa khi sẵn sàng. Cấu hình này không có thời gian chờ, nên hãy dừng máy khi dùng xong.",
         "profileLabel": "Cấu hình",
         "title": "Khởi động một máy xử lý"
       },
       "rate": "{{amount}}/giờ",
       "setup": {
         "action": "Thiết lập máy xử lý",
-        "description": "Kết nối RunPod một lần rồi chọn GPU. NodeTool sẽ chạy các nút Python của bạn trên GPU đó và máy xử lý sẽ tự tạm dừng khi không hoạt động.",
+        "description": "Kết nối RunPod một lần rồi chọn GPU. Wisa sẽ chạy các nút Python của bạn trên GPU đó và máy xử lý sẽ tự tạm dừng khi không hoạt động.",
         "title": "Chạy quy trình trên GPU thuê"
       },
       "status": {
@@ -16798,13 +16798,13 @@
         "bundleTooLarge": "Dữ liệu đính kèm vượt quá {{size}}. Hãy gỡ một tệp rồi thử lại.",
         "descriptionLabel": "Đã xảy ra lỗi gì?",
         "descriptionPlaceholder": "Mô tả sự cố trong một hoặc hai câu.",
-        "discordHelp": "Bạn muốn trao đổi thêm? Hãy hỏi trên Discord của NodeTool.",
+        "discordHelp": "Bạn muốn trao đổi thêm? Hãy hỏi trên Discord của Wisa.",
         "expectedLabel": "Bạn mong đợi điều gì?",
         "hide": "Ẩn",
         "hideSection": "Ẩn {{section}}",
-        "hostedPrivacyNotice": "Báo cáo và dữ liệu được đánh dấu bên dưới sẽ được gửi đến máy chủ NodeTool này. Hãy xem lại nội dung trước khi gửi.",
+        "hostedPrivacyNotice": "Báo cáo và dữ liệu được đánh dấu bên dưới sẽ được gửi đến máy chủ Wisa này. Hãy xem lại nội dung trước khi gửi.",
         "later": "Để sau",
-        "localPrivacyNotice": "Không có dữ liệu nào được tải lên. NodeTool lưu một tệp zip vào thư mục tải xuống. Sau đó, bạn mở vấn đề GitHub đã điền sẵn và đính kèm tệp zip vào đó. Xem trước nội dung ở dưới.",
+        "localPrivacyNotice": "Không có dữ liệu nào được tải lên. Wisa lưu một tệp zip vào thư mục tải xuống. Sau đó, bạn mở vấn đề GitHub đã điền sẵn và đính kèm tệp zip vào đó. Xem trước nội dung ở dưới.",
         "noCapturedData": "Không thu thập được dữ liệu để đính kèm báo cáo này.",
         "openGitHubIssue": "Mở vấn đề trên GitHub",
         "openIssueInstructions": "Bây giờ hãy mở vấn đề trên GitHub. Mô tả của bạn đã được điền sẵn. Kéo tệp zip đã lưu vào đó trước khi gửi.",
@@ -17834,31 +17834,31 @@
     "chromeExtension": {
       "autoUpdate": "Mục này tự cập nhật sau khi bạn hoàn tất các bước thiết lập bên dưới.",
       "benefitAgent": "Tác nhân có thể làm việc trên mọi trang web bạn đã đăng nhập. Tác nhân bấm, nhập văn bản và lưu nội dung đa phương tiện ngay trong thẻ của bạn.",
-      "benefitAssets": "Mọi kết quả đều được lưu vào thư viện tài nguyên NodeTool để dùng trong quy trình, bản phác thảo và dòng thời gian.",
+      "benefitAssets": "Mọi kết quả đều được lưu vào thư viện tài nguyên Wisa để dùng trong quy trình, bản phác thảo và dòng thời gian.",
       "benefitImages": "Tạo ảnh bằng ChatGPT, hoặc tạo ảnh và video Veo bằng Gemini, với các gói bạn đang trả phí. Không cần khóa API và không tính phí riêng cho từng ảnh.",
-      "bridgeRegistered": "Xong. NodeTool đã đăng ký cầu nối với các trình duyệt của bạn.",
+      "bridgeRegistered": "Xong. Wisa đã đăng ký cầu nối với các trình duyệt của bạn.",
       "checking": "Đang kiểm tra…",
       "connected": "Tiện ích đã kết nối",
       "copyAddress": "Sao chép địa chỉ",
-      "debuggingNotice": "Chrome hiển thị thanh “Nodetool is debugging this browser” trong lúc xử lý yêu cầu. Tiện ích không tác động đến các thẻ khác.",
+      "debuggingNotice": "Chrome hiển thị thanh “Wisa is debugging this browser” trong lúc xử lý yêu cầu. Tiện ích không tác động đến các thẻ khác.",
       "downloadExtension": "Tải tiện ích",
-      "extensionAddressHelp": "Chrome không cho mở địa chỉ này từ liên kết. Hãy dán địa chỉ vào thanh địa chỉ. Nếu NodeTool đã có trong danh sách, hãy bấm nút tải lại của tiện ích đó.",
+      "extensionAddressHelp": "Chrome không cho mở địa chỉ này từ liên kết. Hãy dán địa chỉ vào thanh địa chỉ. Nếu Wisa đã có trong danh sách, hãy bấm nút tải lại của tiện ích đó.",
       "howItWorks": "Cách hoạt động",
-      "intro": "ChatGPT và Gemini không có API để truy cập tính năng tạo ảnh và video đi kèm gói của bạn. Tiện ích NodeTool cho Chrome cho phép NodeTool sử dụng các tính năng này qua trình duyệt mà bạn đã đăng nhập.",
+      "intro": "ChatGPT và Gemini không có API để truy cập tính năng tạo ảnh và video đi kèm gói của bạn. Tiện ích Wisa cho Chrome cho phép Wisa sử dụng các tính năng này qua trình duyệt mà bạn đã đăng nhập.",
       "notConnected": "Tiện ích chưa kết nối",
       "register": "Đăng ký",
       "registering": "Đang đăng ký với các trình duyệt…",
       "registrationFailed": "Không thể đăng ký cầu nối trình duyệt",
       "setup": "Thiết lập tại đây hoặc vào Cài đặt → Tích hợp → Tiện ích trình duyệt",
       "showFolder": "Hiện thư mục tiện ích",
-      "step1": "Cho phép Chrome khởi động cầu nối trình duyệt của NodeTool.",
-      "step2Download": "Tải tiện ích do NodeTool cung cấp rồi giải nén.",
-      "step2Open": "Mở thư mục tiện ích đi kèm NodeTool.",
+      "step1": "Cho phép Chrome khởi động cầu nối trình duyệt của Wisa.",
+      "step2Download": "Tải tiện ích do Wisa cung cấp rồi giải nén.",
+      "step2Open": "Mở thư mục tiện ích đi kèm Wisa.",
       "step3": "Mở chrome://extensions, bật Chế độ dành cho nhà phát triển, bấm Tải tiện ích đã giải nén rồi chọn thư mục đó.",
       "step4": "Đăng nhập ChatGPT và Gemini trong Chrome rồi để các thẻ đó mở.",
       "tryAgain": "Thử lại",
       "whyAdd": "Vì sao nên thêm tiện ích",
-      "workflow": "Khi quy trình hoặc cuộc trò chuyện yêu cầu ChatGPT hay Gemini tạo ảnh hoặc video, NodeTool tìm thẻ chatgpt.com hoặc gemini.google.com đang mở rồi gửi câu lệnh ngay trên trang. Tệp kết quả được chuyển về NodeTool. Mật khẩu và cookie của bạn vẫn nằm trong Chrome, và mỗi yêu cầu xuất hiện trong lịch sử ChatGPT hoặc Gemini."
+      "workflow": "Khi quy trình hoặc cuộc trò chuyện yêu cầu ChatGPT hay Gemini tạo ảnh hoặc video, Wisa tìm thẻ chatgpt.com hoặc gemini.google.com đang mở rồi gửi câu lệnh ngay trên trang. Tệp kết quả được chuyển về Wisa. Mật khẩu và cookie của bạn vẫn nằm trong Chrome, và mỗi yêu cầu xuất hiện trong lịch sử ChatGPT hoặc Gemini."
     },
     "downloadProgress": {
       "cancelDownload": "Hủy tải xuống",
@@ -17925,11 +17925,11 @@
           "tagline": "Tăng tốc bằng Apple Silicon"
         },
         "node-llama-cpp": {
-          "description": "Chạy mô hình ngôn ngữ GGUF ngay trong máy chủ NodeTool, không cần máy chủ riêng. Phù hợp với trọng số GGUF tải trực tiếp từ Hugging Face.",
+          "description": "Chạy mô hình ngôn ngữ GGUF ngay trong máy chủ Wisa, không cần máy chủ riêng. Phù hợp với trọng số GGUF tải trực tiếp từ Hugging Face.",
           "tagline": "Mô hình GGUF chạy trong cùng tiến trình"
         },
         "ollama": {
-          "description": "Cách đơn giản nhất để chạy mô hình trò chuyện và suy luận trên máy. Tải mô hình theo tên rồi chạy trên GPU hoặc CPU. Ollama là ứng dụng riêng: hãy cài từ ollama.com và để ứng dụng chạy để NodeTool kết nối.",
+          "description": "Cách đơn giản nhất để chạy mô hình trò chuyện và suy luận trên máy. Tải mô hình theo tên rồi chạy trên GPU hoặc CPU. Ollama là ứng dụng riêng: hãy cài từ ollama.com và để ứng dụng chạy để Wisa kết nối.",
           "tagline": "Chạy LLM trên máy với một lần bấm"
         },
         "transformers-js": {
@@ -17937,7 +17937,7 @@
           "tagline": "Mô hình ONNX trên mọi nền tảng"
         },
         "whisper-cpp": {
-          "description": "Chép lời từ tệp âm thanh và luồng âm thanh trực tiếp ngay trong máy chủ NodeTool bằng mô hình GGML cục bộ.",
+          "description": "Chép lời từ tệp âm thanh và luồng âm thanh trực tiếp ngay trong máy chủ Wisa bằng mô hình GGML cục bộ.",
           "tagline": "Chép lời trên máy"
         }
       },
@@ -17945,7 +17945,7 @@
       "installed": "Đã cài đặt",
       "learnMore": "Tìm hiểu thêm",
       "localEngines": "Bộ máy chạy cục bộ",
-      "localEnginesDescription": "NodeTool dùng các bộ máy này để chạy mô hình. Ollama dễ dùng nhất khi mới bắt đầu. Các bộ máy khác hỗ trợ thêm nhiều loại mô hình.",
+      "localEnginesDescription": "Wisa dùng các bộ máy này để chạy mô hình. Ollama dễ dùng nhất khi mới bắt đầu. Các bộ máy khác hỗ trợ thêm nhiều loại mô hình.",
       "nodePacks": {
         "huggingFace": {
           "description": "Mô hình hình ảnh, âm thanh và giọng nói chạy trên máy qua Diffusers và Transformers."
@@ -18748,20 +18748,20 @@
     "ariaLabel": "Tác nhân lập trình của bạn",
     "chatSelected": "Đã chọn để trò chuyện",
     "chatWith": "Trò chuyện với {{agent}}",
-    "codePrompt": "Dùng NodeTool để tạo quy trình dưới dạng tệp TypeScript. Bắt đầu bằng npx nodetool workflows init, kiểm tra bằng tsc rồi lưu bằng nodetool dsl push.",
+    "codePrompt": "Dùng Wisa để tạo quy trình dưới dạng tệp TypeScript. Bắt đầu bằng npx nodetool workflows init, kiểm tra bằng tsc rồi lưu bằng nodetool dsl push.",
     "codePromptIntro": "Để tạo quy trình bằng mã, hãy yêu cầu:",
     "connect": "Kết nối {{agents}}",
     "connectFailed": "Không thể kết nối. Kiểm tra xem tệp cấu hình của tác nhân có quyền ghi hay không, rồi thử lại.",
-    "connectHint": "Cho phép các tác nhân tạo quy trình, tạo nội dung đa phương tiện và chỉnh sửa dự án NodeTool từ cửa sổ dòng lệnh riêng của chúng.",
+    "connectHint": "Cho phép các tác nhân tạo quy trình, tạo nội dung đa phương tiện và chỉnh sửa dự án Wisa từ cửa sổ dòng lệnh riêng của chúng.",
     "connected": "Đã kết nối",
-    "connectedHeading": "{{agents}} đã có thể dùng NodeTool",
+    "connectedHeading": "{{agents}} đã có thể dùng Wisa",
     "connecting": "Đang kết nối…",
     "copyPrompt": "Sao chép câu lệnh",
-    "description": "Đã tìm thấy trên máy này. Bạn có thể trò chuyện với các tác nhân ngay trong NodeTool và kết nối để chúng dùng NodeTool từ cửa sổ dòng lệnh riêng.",
+    "description": "Đã tìm thấy trên máy này. Bạn có thể trò chuyện với các tác nhân ngay trong Wisa và kết nối để chúng dùng Wisa từ cửa sổ dòng lệnh riêng.",
     "dismiss": "Ẩn",
     "done": "Xong",
-    "examplePrompt": "Dùng NodeTool để liệt kê các quy trình của tôi.",
-    "heading": "Dùng {{agents}} với NodeTool",
+    "examplePrompt": "Dùng Wisa để liệt kê các quy trình của tôi.",
+    "heading": "Dùng {{agents}} với Wisa",
     "nextStep": "Khởi động lại {{agents}}, rồi gửi yêu cầu:",
     "signInChatGpt": "Đăng nhập bằng ChatGPT",
     "signInFirst": "Đăng nhập vào {{agent}} trên máy này để trò chuyện tại đây.",
@@ -18883,11 +18883,11 @@
   },
   "onePassword": {
     "accountLabel": "Tài khoản 1Password",
-    "approveHint": "Khi ứng dụng 1Password hỏi, hãy chấp thuận cho NodeTool.",
+    "approveHint": "Khi ứng dụng 1Password hỏi, hãy chấp thuận cho Wisa.",
     "chooseItem": "Chọn một mục, rồi chọn trường chứa khóa.",
     "connect": "Kết nối",
     "connectFailed": "Không thể kết nối với 1Password: {{message}}",
-    "connectIntro": "NodeTool đọc khóa từ ứng dụng 1Password mỗi khi dùng và không lưu khóa trong NodeTool. Trong cài đặt ứng dụng 1Password, bật tùy chọn tích hợp với SDK. Sau đó nhập tên tài khoản như hiển thị ở đầu thanh bên của ứng dụng.",
+    "connectIntro": "Wisa đọc khóa từ ứng dụng 1Password mỗi khi dùng và không lưu khóa trong Wisa. Trong cài đặt ứng dụng 1Password, bật tùy chọn tích hợp với SDK. Sau đó nhập tên tài khoản như hiển thị ở đầu thanh bên của ứng dụng.",
     "connectedAs": "Đã kết nối bằng tài khoản {{account}}",
     "connecting": "Đang chờ 1Password",
     "fields": "Các trường",
@@ -18896,7 +18896,7 @@
     "noFields": "Mục này không có trường nào.",
     "noItems": "Kho bảo mật này chưa có mục nào.",
     "noItemsMatch": "Không có mục nào khớp với từ khóa tìm kiếm.",
-    "pickedHelp": "Từ 1Password: {{path}}. NodeTool đọc khóa này mỗi khi sử dụng.",
+    "pickedHelp": "Từ 1Password: {{path}}. Wisa đọc khóa này mỗi khi sử dụng.",
     "searchItems": "Tìm mục",
     "switchAccount": "Dùng tài khoản khác",
     "title": "Dùng khóa từ 1Password",
@@ -21731,8 +21731,8 @@
         "collecting": "Đang gom tệp…",
         "confirmDeleteBody": "Xóa {{projectName}} cùng tất cả tài liệu, cuộc trò chuyện, tác vụ và tài nguyên được lưu ngoài thư mục dự án.",
         "confirmDeleteTitle": "Xóa {{projectName}}?",
-        "deleteFolderKeep": "Thư mục dự án và các tệp trong đó giữ nguyên tại chỗ. NodeTool chỉ xóa thư mục .nodetool bên trong.",
-        "deleteFolderMissing": "Không thể truy cập thư mục dự án, nên NodeTool giữ nguyên thư mục.",
+        "deleteFolderKeep": "Thư mục dự án và các tệp trong đó giữ nguyên tại chỗ. Wisa chỉ xóa thư mục .nodetool bên trong.",
+        "deleteFolderMissing": "Không thể truy cập thư mục dự án, nên Wisa giữ nguyên thư mục.",
         "deleteFolderRemove": "Thư mục dự án và mọi tệp bên trong sẽ bị xóa khỏi bộ nhớ đám mây.",
         "deleteFolderTrash": "Thư mục dự án sẽ được chuyển vào thùng rác.",
         "deleteIrreversible": "Không thể hoàn tác thao tác này.",
@@ -21964,7 +21964,7 @@
       "playVideo": "Phát video: {{title}}",
       "startBuilding": "Bắt đầu tạo",
       "startHere": "Bắt đầu tại đây",
-      "subtitle": "Hướng dẫn ngắn về NodeTool cho người mới",
+      "subtitle": "Hướng dẫn ngắn về Wisa cho người mới",
       "title": "Hướng dẫn",
       "tryItYourself": "Tự làm thử",
       "tutorialCount_one": "{{count}} hướng dẫn",

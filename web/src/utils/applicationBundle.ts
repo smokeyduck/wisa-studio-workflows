@@ -51,7 +51,7 @@ export async function exportApplicationBundle(
 
 /**
  * Download one app as a standalone JavaScript project: a zip holding a Vite UI
- * and a Node server that runs the app's workflows without NodeTool.
+ * and a Node server that runs the app's workflows without Wisa.
  */
 export async function exportApplicationProject(
   applicationId: string,

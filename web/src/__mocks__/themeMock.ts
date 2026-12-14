@@ -380,7 +380,7 @@ draft.vars = {
 draft.tooltip = {};
 draft.vars.tooltip = {};
 
-// Add zIndex for MUI components plus Nodetool's custom scale
+// Add zIndex for MUI components plus Wisa's custom scale
 const zIndexScale: MockZIndex = {
   // MUI
   mobileStepper: 1000,
@@ -391,7 +391,7 @@ const zIndexScale: MockZIndex = {
   modal: 1300,
   snackbar: 1400,
   tooltip: 1500,
-  // Nodetool
+  // Wisa
   behind: -1,
   base: 0,
   commandMenu: 9999,

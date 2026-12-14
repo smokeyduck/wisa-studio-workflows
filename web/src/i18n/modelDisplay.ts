@@ -27,8 +27,8 @@ const EXECUTION_REASONS = {
   "Execution availability was not reported by this server.": "unknown",
   "Runs on this device.": "device",
   "Download the model files before using it locally.": "downloadLocal",
-  "Runs on the NodeTool host.": "host",
-  "Download the model files to the NodeTool host before use.": "downloadHost",
+  "Runs on the Wisa host.": "host",
+  "Download the model files to the Wisa host before use.": "downloadHost",
   "No local execution adapter is registered for this model.": "noAdapter",
   "The local execution adapter is not installed.": "notInstalled",
   "The local execution adapter could not be verified.": "unverified",
@@ -47,7 +47,7 @@ function translateExecutionReason(execution: ModelExecutionAvailability, provide
   if (runtime && execution.kind === "local" && source === `Runs through ${runtime} on this device.`) {
     return t("wisaDesktop.execution.reasons.deviceRuntime", { runtime });
   }
-  if (runtime && execution.kind === "server" && source === `Runs through ${runtime} on the NodeTool host.`) {
+  if (runtime && execution.kind === "server" && source === `Runs through ${runtime} on the Wisa host.`) {
     return t("wisaDesktop.execution.reasons.hostRuntime", { runtime });
   }
   if (runtime && execution.kind === "api" && source === `Input is sent to ${runtime}. Provider billing applies.`) {

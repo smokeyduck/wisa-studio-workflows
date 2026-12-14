@@ -1,14 +1,14 @@
 /**
  * The coding agents installed on this machine: Claude Code, Codex and
- * Antigravity. Each one works with NodeTool two ways, and this hook reports
+ * Antigravity. Each one works with Wisa two ways, and this hook reports
  * both:
  *
- * - As a chat provider inside NodeTool (`claude_agent_sdk`, `codex`,
+ * - As a chat provider inside Wisa (`claude_agent_sdk`, `codex`,
  *   `antigravity`). `useAgentChatModels` lists the models the provider
  *   serves, which is empty until the provider is signed in.
- * - As an MCP client that drives NodeTool from its own terminal.
+ * - As an MCP client that drives Wisa from its own terminal.
  *   `mcpConfig.status` reports whether the agent is present (its binary or
- *   data directory) and whether its config holds the NodeTool entry.
+ *   data directory) and whether its config holds the Wisa entry.
  *   `connect` writes that entry through the procedure Settings → MCP uses.
  *
  * The status procedure answers only on a server that runs on this machine. The
@@ -36,7 +36,7 @@ import type { LanguageModel } from "../../stores/ApiTypes";
 export const LOCAL_AGENT_TARGETS = ["claude", "codex", "antigravity"] as const;
 export type LocalAgentTarget = (typeof LOCAL_AGENT_TARGETS)[number];
 
-/** The chat provider that runs each agent inside NodeTool. */
+/** The chat provider that runs each agent inside Wisa. */
 export const LOCAL_AGENT_PROVIDERS = {
   claude: PROVIDER_IDS.CLAUDE_AGENT_SDK,
   codex: PROVIDER_IDS.CODEX,
@@ -50,7 +50,7 @@ export const LOCAL_AGENT_PROVIDERS = {
 export const languageModelsQueryKey = (provider: string) =>
   ["language-models", provider] as const;
 
-/** What an agent's provider serves in NodeTool chat. */
+/** What an agent's provider serves in Wisa chat. */
 export interface AgentChatModels {
   models: LanguageModel[];
   /** True until the first answer arrives. */
@@ -58,7 +58,7 @@ export interface AgentChatModels {
 }
 
 /**
- * The models each agent's provider serves in NodeTool chat, keyed by agent.
+ * The models each agent's provider serves in Wisa chat, keyed by agent.
  * Empty while the provider is not signed in: Codex without a ChatGPT
  * sign-in, Antigravity when `agy` has no account.
  */
@@ -104,7 +104,7 @@ const isLocalAgentTarget = (target: McpTarget): target is LocalAgentTarget =>
 export interface UseLocalAgentsResult {
   /** Installed agents, connected or not. Empty until the status loads. */
   agents: LocalAgent[];
-  /** Write the NodeTool entry for these agents. Resolves with the ones written. */
+  /** Write the Wisa entry for these agents. Resolves with the ones written. */
   connect: (targets: LocalAgentTarget[]) => Promise<LocalAgent[]>;
   connecting: boolean;
 }

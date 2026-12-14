@@ -191,7 +191,7 @@ function Login() {
         <Caption size="small" color="secondary">
           {t("screen_remaining.login.cloudAlphaNotice")} {" "}
           <ExternalLink href={STUDIO_URL} size="small" iconVariant="arrow">
-            NodeTool Studio
+            Wisa
           </ExternalLink>
           .
         </Caption>

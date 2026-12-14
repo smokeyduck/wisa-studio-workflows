@@ -402,7 +402,7 @@ async function checkServerHealth(baseUrl) {
 async function main() {
   const options = parseArgs();
 
-  console.log("🖼️  Stock Image Uploader for NodeTool");
+  console.log("🖼️  Stock Image Uploader for Wisa");
   console.log("=====================================");
   console.log(`Server URL: ${options.url}`);
   console.log(`Images to upload: ${options.count}`);

@@ -7,7 +7,7 @@
  * writing `/<name>`. The surface therefore restates nothing a skill says: it
  * names one, and the agent loads the body when it reads the slash command, the
  * same way a typed `/name` works in the composer. Skills the user wrote and
- * skills NodeTool ships are both starters; a project can also start with none,
+ * skills Wisa ships are both starters; a project can also start with none,
  * and then the prompt is the whole ask.
  */
 
@@ -18,7 +18,7 @@ export interface ProjectStarter {
   /** The skill's name, exactly as `/<name>` invokes it. */
   name: string;
   description: string;
-  /** True for a skill that ships with NodeTool rather than a user's own row. */
+  /** True for a skill that ships with Wisa rather than a user's own row. */
   system: boolean;
 }
 
@@ -99,7 +99,7 @@ export const toggleStarterInPrompt = (
 
 /**
  * How many starter pills the row shows before the rest fold behind a count.
- * NodeTool ships more skills than fit a glance; the rest are one click away,
+ * Wisa ships more skills than fit a glance; the rest are one click away,
  * and every one of them still answers to `/` in the prompt.
  */
 export const VISIBLE_STARTERS = 8;

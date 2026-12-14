@@ -82,7 +82,7 @@ const HINTS: Record<PMCategory, string> = {
 
 const SUBTITLES: Record<PMCategory, string> = {
   included:
-    "Packs that ship with NodeTool. Turn a pack off to hide its nodes. A pack toggle takes effect after the server restarts. Provider nodes appear when you add their API key.",
+    "Packs that ship with Wisa. Turn a pack off to hide its nodes. A pack toggle takes effect after the server restarts. Provider nodes appear when you add their API key.",
   python:
     "Node packs from PyPI that run in the Python worker. The server restarts after you install, update or uninstall a pack.",
   thirdparty:
@@ -531,15 +531,15 @@ export function usePackageManager(params: {
 
     const notice =
       isSoftware && !rtAvailable
-        ? "Software installation runs in the NodeTool desktop app. Open the desktop app to install Python, yt-dlp, and other runtimes."
+        ? "Software installation runs in the Wisa desktop app. Open the desktop app to install Python, yt-dlp, and other runtimes."
         : cat === "python" && !pyAvailable
-          ? "Installing node packs runs in the NodeTool desktop app. Open the desktop app to install, update, and remove Python node packs."
+          ? "Installing node packs runs in the Wisa desktop app. Open the desktop app to install, update, and remove Python node packs."
           : null;
 
     const stalePacks = cat === "python" ? pythonPacks.filter((p) => stale.includes(p.repoId)) : [];
     const warning =
       stalePacks.length > 0
-        ? `${stalePacks.map((p) => p.name).join(", ")} requires an older nodetool-core than this version of NodeTool needs, so ${stalePacks.length === 1 ? "its nodes are" : "their nodes are"} not loaded. Uninstall ${stalePacks.length === 1 ? "it" : "them"} to restore Python nodes.`
+        ? `${stalePacks.map((p) => p.name).join(", ")} requires an older nodetool-core than this version of Wisa needs, so ${stalePacks.length === 1 ? "its nodes are" : "their nodes are"} not loaded. Uninstall ${stalePacks.length === 1 ? "it" : "them"} to restore Python nodes.`
         : null;
 
     const consoleModel = isSoftware

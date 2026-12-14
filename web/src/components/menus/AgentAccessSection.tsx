@@ -4,7 +4,7 @@
  *
  * The install buttons next door write config files on the machine the server
  * runs on, which only helps when that machine is the user's own. This section
- * is the other case: Claude Code on a laptop, a NodeTool somewhere else. It
+ * is the other case: Claude Code on a laptop, a Wisa somewhere else. It
  * answers the two questions that case actually has — what URL, and what
  * credential — and hands over a config block that already contains both.
  */

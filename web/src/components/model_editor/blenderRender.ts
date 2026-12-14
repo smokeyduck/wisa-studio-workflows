@@ -176,7 +176,7 @@ export function blenderRenderNodeData(
   };
 }
 
-export const VIEW_CAMERA_NAME = "NodeTool View";
+export const VIEW_CAMERA_NAME = "Wisa View";
 
 /**
  * A copy of the viewport camera placed in `root`'s space, for export as the

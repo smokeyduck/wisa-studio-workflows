@@ -71,7 +71,7 @@ describe("Login", () => {
     renderLogin();
     expect(screen.getByText(/Cloud alpha/)).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Sign in to NodeTool Cloud" })
+      screen.getByRole("heading", { name: "Sign in to Wisa Cloud" })
     ).toBeInTheDocument();
     expect(screen.getByText(/Sign in with Google/)).toBeInTheDocument();
     expect(screen.getByText(/list prices/)).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe("Login", () => {
     mockSso = true;
     renderLogin();
     expect(
-      screen.getByRole("heading", { name: "Sign in to NodeTool" })
+      screen.getByRole("heading", { name: "Sign in to Wisa" })
     ).toBeInTheDocument();
     expect(screen.queryByText(/Cloud alpha/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Sign in with Google/)).not.toBeInTheDocument();

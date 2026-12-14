@@ -104,7 +104,7 @@ test("workflow suite executes and records artifacts", async ({ page }) => {
   }
   const reportPath = generateReport(records, {
     outDir: ARTIFACT_DIR,
-    title: "NodeTool E2E Workflow Report",
+    title: "Wisa E2E Workflow Report",
     traceFile: existsSync(TRACE_FILE) ? "traces.jsonl" : undefined,
     generatedAt: new Date().toISOString()
   });

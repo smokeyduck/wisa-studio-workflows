@@ -109,7 +109,7 @@ it("offers fourteen sketches and opens a saved layered copy in the current proje
 });
 
 it.each([
-  ["NodeTool", "NodeTool: Brief to Screen", "NodeTool: Director’s Desk"],
+  ["Wisa", "Wisa: Brief to Screen", "Wisa: Director’s Desk"],
   ["Ads", "Serein: Fragrance Campaign", "Volt: Running Campaign"],
   ["Movies", "Signal 09: Film Poster", "The Last Train: Storyboard"]
 ])(

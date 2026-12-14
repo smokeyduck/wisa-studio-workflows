@@ -15,7 +15,7 @@
     "Access key ID": "ID khóa truy cập",
     "Secret access key": "Khóa truy cập bí mật",
     "Region": "Khu vực",
-    "For exact cost tracking, use an admin key (fal.ai dashboard → Keys → scope \"Admin\"). NodeTool reads each request's actual billing from FAL; a standard key only yields estimates.": "Để theo dõi chi phí chính xác, dùng khóa quản trị (bảng điều khiển fal.ai → Keys → quyền \"Admin\"). NodeTool đọc chi phí thực của từng yêu cầu từ FAL. Khóa thường chỉ cho phép ước tính.",
+    "For exact cost tracking, use an admin key (fal.ai dashboard → Keys → scope \"Admin\"). Wisa reads each request's actual billing from FAL; a standard key only yields estimates.": "Để theo dõi chi phí chính xác, dùng khóa quản trị (bảng điều khiển fal.ai → Keys → quyền \"Admin\"). Wisa đọc chi phí thực của từng yêu cầu từ FAL. Khóa thường chỉ cho phép ước tính.",
     "Nova speech-to-text and Aura text-to-speech voices.": "Nhận dạng giọng nói bằng Nova và tạo giọng đọc bằng Aura.",
     "Speech-to-text in 99 languages and text-to-speech voices.": "Nhận dạng giọng nói bằng 99 ngôn ngữ và tạo giọng đọc từ văn bản.",
     "API key ID": "ID khóa API",
@@ -28,8 +28,8 @@
     "Web search via DataForSEO.": "Tìm kiếm web qua DataForSEO.",
     "Login": "Tên đăng nhập",
     "Password": "Mật khẩu",
-    "Rent GPU pods to run NodeTool workers.": "Thuê pod GPU để chạy máy xử lý NodeTool.",
-    "Rent marketplace GPUs to run NodeTool workers.": "Thuê GPU trên sàn để chạy máy xử lý NodeTool.",
+    "Rent GPU pods to run Wisa workers.": "Thuê pod GPU để chạy máy xử lý Wisa.",
+    "Rent marketplace GPUs to run Wisa workers.": "Thuê GPU trên sàn để chạy máy xử lý Wisa.",
     "Cloud API client id and secret for renting GPU instances as workers.": "ID và khóa bí mật của ứng dụng khách API đám mây để thuê máy GPU làm máy xử lý.",
     "Client ID": "ID ứng dụng khách",
     "Client secret": "Khóa bí mật của ứng dụng khách",
@@ -40,7 +40,7 @@
     "OAuth App credentials for GitHub PKCE flow.": "Thông tin xác thực ứng dụng OAuth cho luồng PKCE của GitHub.",
     "Supabase service key for user-provided nodes.": "Khóa dịch vụ Supabase cho các nút do người dùng cung cấp.",
     "OpenLLMetry trace export to Traceloop.": "Xuất dấu vết OpenLLMetry sang Traceloop.",
-    "Bearer token to secure NodeTool server endpoints.": "Mã Bearer bảo vệ các điểm cuối API của máy chủ NodeTool."
+    "Bearer token to secure Wisa server endpoints.": "Mã Bearer bảo vệ các điểm cuối API của máy chủ Wisa."
   },
   "tutorials": {
     "Edit a sketch by asking": "Chỉnh sửa bản phác thảo bằng lời nhắc",

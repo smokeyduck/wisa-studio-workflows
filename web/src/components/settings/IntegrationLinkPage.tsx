@@ -5,7 +5,7 @@
  * The bridge sent this URL into a chat, so the page is the one phishing-shaped
  * artifact in the flow: it names the external account the code was issued for
  * before anything is written, and the user's own session — never the code —
- * decides which NodeTool account gets linked. An expired or already-spent code
+ * decides which Wisa account gets linked. An expired or already-spent code
  * says so instead of failing quietly.
  */
 

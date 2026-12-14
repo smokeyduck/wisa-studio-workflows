@@ -1,13 +1,13 @@
 /**
  * Home card that sets up the coding agents installed on this machine, Claude
- * Code, Codex and Antigravity, to work with NodeTool both ways:
+ * Code, Codex and Antigravity, to work with Wisa both ways:
  *
- * - Chat: each agent's provider runs it inside NodeTool. "Chat with …" picks
+ * - Chat: each agent's provider runs it inside Wisa. "Chat with …" picks
  *   its model for the home composer. Codex first needs a ChatGPT sign-in,
  *   which the row starts with the same flow as Settings → Providers.
- * - Terminal: one click writes the NodeTool MCP entry into each agent's own
+ * - Terminal: one click writes the Wisa MCP entry into each agent's own
  *   config, the entry `nodetool mcp install` writes. The agent then reaches
- *   NodeTool through `execute_code` and the `nodetool.*` object model. After
+ *   Wisa through `execute_code` and the `nodetool.*` object model. After
  *   the write the card says to restart the agent and offers two prompts to
  *   copy: a first request, and one that has the agent author a workflow as a
  *   TypeScript file (`nodetool workflows init`, `tsc`, `nodetool dsl push`).
@@ -94,7 +94,7 @@ interface AgentRowProps {
   chat: AgentChatModels | undefined;
 }
 
-/** One agent: whether it reaches NodeTool, and how to chat with it here. */
+/** One agent: whether it reaches Wisa, and how to chat with it here. */
 const AgentRow: React.FC<AgentRowProps> = ({ agent, chat }) => {
   const { t } = useTranslation();
   const selectedModel = useGlobalChatStore((s) => s.selectedModel);

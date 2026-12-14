@@ -4,7 +4,7 @@ import Logo from "../Logo";
 describe("Logo", () => {
   it("renders the original WISA mark with an accessible name", () => {
     render(<Logo size="large" />);
-    const image = screen.getByRole("img", { name: "WISA Studio" });
+    const image = screen.getByRole("img", { name: "Wisa" });
     expect(image).toHaveAttribute("src", "/wisa-logo.png");
     expect(image).toHaveStyle({ objectFit: "contain" });
   });

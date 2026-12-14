@@ -29,7 +29,7 @@ const LocalModelsRow: React.FC = () => {
       : connected
         ? t("batch2_7.providerOnboarding.ollamaConnected", "Ollama is connected. Choose or download a model in the model manager.")
         : status === "unavailable"
-          ? t("batch2_7.providerOnboarding.ollamaUnavailable", "Use the NodeTool desktop app to connect to Ollama on your computer.")
+          ? t("batch2_7.providerOnboarding.ollamaUnavailable", "Use the Wisa desktop app to connect to Ollama on your computer.")
           : t("batch2_7.providerOnboarding.ollamaUnreachable", "Cannot reach Ollama. If it’s installed, open it. Otherwise, download it to get started.");
   return (
     <FlexRow align="center" gap={SPACING.lg} wrap>

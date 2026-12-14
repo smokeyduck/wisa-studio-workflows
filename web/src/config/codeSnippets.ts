@@ -30,7 +30,7 @@ export type SnippetCategory =
 /**
  * Type declaration for one snippet input slot.
  *
- * `type` is a NodeTool type name the editor knows — see
+ * `type` is a Wisa type name the editor knows — see
  * `config/data_types.ts` for the handle-colour registry and
  * `components/node/PropertyInput.resolver.tsx` for the editor a type resolves
  * to (`color` and `svg_element` live only in the latter).

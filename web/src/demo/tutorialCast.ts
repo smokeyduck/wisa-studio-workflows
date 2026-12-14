@@ -107,7 +107,7 @@ export const tutorialCast: DemoCast = {
   id: "intro-tutorial",
   name: "Intro Tutorial",
   description:
-    "How to use NodeTool: a three-node AI pipeline — text input → enhance → generate image.",
+    "How to use Wisa: a three-node AI pipeline — text input → enhance → generate image.",
   createdAt: new Date(0).toISOString(),
   durationMs: 18000,
   fps: 30,

@@ -9,7 +9,7 @@ import { useUnavailableModelStore } from "./UnavailableModelStore";
 
 /**
  * What the server learned by probing a credential. `unverifiable` is its own
- * answer on purpose — a provider NodeTool has no cheap check for, or one that
+ * answer on purpose — a provider Wisa has no cheap check for, or one that
  * did not answer, must not read as a working key.
  */
 export interface SecretValidation {

@@ -1,12 +1,12 @@
 /**
- * Playwright global setup: starts the real NodeTool backend server before any
+ * Playwright global setup: starts the real Wisa backend server before any
  * tests run, using an in-memory SQLite database pre-seeded with mock data.
  *
  * How it works:
  *   1. Spawns `packages/websocket/src/screenshot-server.ts` via tsx.
  *   2. The server initialises an in-memory DB, seeds it with realistic mock
  *      data (workflows, assets, threads, messages, secrets) and starts the
- *      full NodeTool HTTP + WebSocket API on port 7777.
+ *      full Wisa HTTP + WebSocket API on port 7777.
  *   3. globalSetup polls until the server is accepting TCP connections, then
  *      returns a teardown function that kills the process.
  *

@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 /**
- * DemoPlayer — renders the real NodeTool graph UI for a cast at a given time.
+ * DemoPlayer — renders the real Wisa graph UI for a cast at a given time.
  *
  * This is the single rendering surface shared by both demo harnesses:
  *   - Remotion composition (direct embed): renders <DemoPlayer> inline and

@@ -29,7 +29,7 @@ describe("app themes", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("starts every app with the NodeTool typography and box model", () => {
+  it("starts every app with the Wisa typography and box model", () => {
     expect(APP_ROOT_STYLES).toMatchObject({
       fontFamily: "var(--fontFamily1)",
       fontSize: "var(--fontSizeNormal)",

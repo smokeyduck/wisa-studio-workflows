@@ -98,7 +98,7 @@ describe("OAuthConsentPage", () => {
   it("names the app and the computer for a desktop sign-in", async () => {
     getOauthRequest.mockResolvedValue({
       ...REQUEST,
-      client_name: "NodeTool desktop apps",
+      client_name: "Wisa desktop apps",
       scope: "native",
       kind: "native",
       app_name: "node-editor",
@@ -106,7 +106,7 @@ describe("OAuthConsentPage", () => {
     });
     renderAt("/oauth/consent?request_id=req_1");
 
-    expect(await screen.findByText("NodeTool desktop apps")).toBeInTheDocument();
+    expect(await screen.findByText("Wisa desktop apps")).toBeInTheDocument();
     expect(screen.getByText("Node editor")).toBeInTheDocument();
     expect(screen.getByText("Studio Mac")).toBeInTheDocument();
     expect(screen.getByText(/Approve only if you started this sign-in/)).toBeInTheDocument();

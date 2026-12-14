@@ -1,6 +1,6 @@
 # Storybook
 
-Component catalog for the NodeTool design system.
+Component catalog for the Wisa design system.
 
 ## Run
 

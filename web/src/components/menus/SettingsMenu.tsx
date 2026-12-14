@@ -594,7 +594,7 @@ function SettingsPage() {
 
   // Tab 2: Integrations sidebar folders — Configuration mirrors the panel
   // top-to-bottom: the registry meta-sections (Local Model Servers, Search
-  // Provider, …) then Folders; Servers (localhost) and the Nodetool API token
+  // Provider, …) then Folders; Servers (localhost) and the Wisa API token
   // (hosted) follow.
   const integrationsSidebarSections = useMemo(() => {
     // Folders are host paths, which the cloud neither shows nor accepts.
@@ -639,7 +639,7 @@ function SettingsPage() {
             {
               category: "Credentials",
               items: [
-                { id: "nodetool-api-token", label: "Nodetool API" }
+                { id: "nodetool-api-token", label: "Wisa API" }
               ]
             }
           ]

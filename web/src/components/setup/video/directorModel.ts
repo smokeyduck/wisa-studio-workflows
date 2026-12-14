@@ -1,7 +1,7 @@
 /**
  * Which language model drafts the beats (PRD § 8.2).
  *
- * The step used to run on the curated NodeTool director with no way to change
+ * The step used to run on the curated Wisa director with no way to change
  * it, so an install whose server holds no platform key for the director's
  * delegate reached the plan button and failed there with
  * `missing NODETOOL_PLATFORM_ANTHROPIC_KEY` and nothing to change. The catalog

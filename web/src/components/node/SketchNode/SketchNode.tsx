@@ -369,7 +369,7 @@ function getSketchOutputImageUri(
 
 /**
  * Extract an image URI from a node result value.
- * Handles the two common Nodetool result shapes:
+ * Handles the two common Wisa result shapes:
  *   - direct image object  { type: "image", uri: "...", ... }
  *   - wrapped output       { output: { type: "image", uri: "..." } }
  */

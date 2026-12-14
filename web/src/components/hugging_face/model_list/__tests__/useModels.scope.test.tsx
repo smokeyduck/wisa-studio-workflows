@@ -107,7 +107,7 @@ describe("useModels scope", () => {
           kind: "server",
           state: "download_required",
           label: "Server",
-          reason: "Download the model files to the NodeTool host before use."
+          reason: "Download the model files to the Wisa host before use."
         }
       }
     ]);

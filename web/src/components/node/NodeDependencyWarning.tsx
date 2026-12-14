@@ -144,7 +144,7 @@ const NodeDependencyWarning: FC<NodeDependencyWarningProps> = ({
         </EditorButton>
       ) : (
         <div className="warning-text">
-          Install it on the machine running the NodeTool server to use this
+          Install it on the machine running the Wisa server to use this
           node.
         </div>
       )}

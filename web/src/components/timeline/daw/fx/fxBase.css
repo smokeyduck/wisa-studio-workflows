@@ -1,6 +1,6 @@
 /* FableSynth hardware look for the FX device views: the variables, panel,
    power LED, knob and stepper rules of fablesynth/index.css, scoped to the
-   .fablesynth root so nothing reaches NodeTool's own UI. */
+   .fablesynth root so nothing reaches Wisa's own UI. */
 
 .fablesynth {
   --bg: var(--palette-background-default);

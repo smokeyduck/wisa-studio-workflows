@@ -49,7 +49,7 @@ describe("onboardingCatalog data", () => {
     }
   });
 
-  it("does not offer the base pack — base nodes ship with NodeTool", () => {
+  it("does not offer the base pack — base nodes ship with Wisa", () => {
     expect(
       ONBOARDING_NODE_PACKS.some((p) => p.repoId.endsWith("/nodetool-base"))
     ).toBe(false);

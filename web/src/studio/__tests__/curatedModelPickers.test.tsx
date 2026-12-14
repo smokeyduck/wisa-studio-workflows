@@ -66,7 +66,7 @@ describe("Studio curated model pickers", () => {
   beforeEach(() => {
     spendableModels = null;
     useProviderOnboardingStore.setState({ open: false });
-    jest.mocked(useProviders).mockReturnValue({ providers: [{ provider: "nodetool", capabilities: ["text_to_image", "text_to_video", "text_to_speech"], access: "remote_api", display_name: "NodeTool" }], isLoading: false, isFetching: false, error: null });
+    jest.mocked(useProviders).mockReturnValue({ providers: [{ provider: "nodetool", capabilities: ["text_to_image", "text_to_video", "text_to_speech"], access: "remote_api", display_name: "Wisa" }], isLoading: false, isFetching: false, error: null });
   });
 
   it("filters curated models by every requested task", () => {

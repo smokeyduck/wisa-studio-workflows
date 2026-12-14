@@ -164,7 +164,7 @@ describe("ProjectFolderMigrationHost", () => {
         <ProjectFolderMigrationHost />
       </ThemeProvider>
     );
-    expect(screen.getByText(/macOS will ask whether NodeTool may use this folder/)).toBeInTheDocument();
+    expect(screen.getByText(/macOS will ask whether Wisa may use this folder/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Move files" }));
     expect(confirm).toHaveBeenCalledWith({ location: "/Users/me/Documents/NodeTool" });
 

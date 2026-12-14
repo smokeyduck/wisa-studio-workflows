@@ -56,7 +56,7 @@ describe("StaleDeployDialog", () => {
     renderDialog();
 
     expect(
-      screen.getByText(/could not load because NodeTool was updated/)
+      screen.getByText(/could not load because Wisa was updated/)
     ).toBeTruthy();
   });
 });

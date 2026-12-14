@@ -1,7 +1,7 @@
 /**
  * Optional node packs — node-menu visibility grouping.
  *
- * NodeTool ships hundreds of nodes. Many live in advanced or niche namespaces
+ * Wisa ships hundreds of nodes. Many live in advanced or niche namespaces
  * (file system, databases, document conversion, raw image processing, code
  * execution, third-party integrations, …) that clutter the node menu for the
  * average user without adding value to their first workflows.

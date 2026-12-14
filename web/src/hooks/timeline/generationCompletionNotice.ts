@@ -4,7 +4,7 @@
  * A render can take minutes, and the creator usually looks away while it
  * runs. Each landing shows a success toast. Landings that arrive close
  * together share one toast that counts them ("3 clips finished"), so a batch
- * does not stack a toast per clip. While NodeTool is not focused, a desktop
+ * does not stack a toast per clip. While Wisa is not focused, a desktop
  * notification goes out as well. While the browser has not been asked yet,
  * the toast offers to turn those alerts on.
  */

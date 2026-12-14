@@ -8,7 +8,7 @@ import {
 import { createVectorLayer } from "../components/sketch/vectorLayer";
 
 export interface ExampleSketch {
-  readonly category: "NodeTool" | "Ads" | "Movies" | "Art studies";
+  readonly category: "Wisa" | "Ads" | "Movies" | "Art studies";
   readonly slug: string;
   readonly name: string;
   readonly description: string;
@@ -17,11 +17,11 @@ export interface ExampleSketch {
 
 export const EXAMPLE_SKETCHES: readonly ExampleSketch[] = [
   {
-    category: "NodeTool",
+    category: "Wisa",
     slug: "nodetool-brief-to-screen",
-    name: "NodeTool: Brief to Screen",
+    name: "Wisa: Brief to Screen",
     description:
-      "A NodeTool launch-ad sketch with connected workflow nodes, a painted ribbon, and campaign copy.",
+      "A Wisa launch-ad sketch with connected workflow nodes, a painted ribbon, and campaign copy.",
     layers: [
       ["midnight-grid", "Midnight grid"],
       ["painted-ribbon", "Painted ribbon"],
@@ -31,9 +31,9 @@ export const EXAMPLE_SKETCHES: readonly ExampleSketch[] = [
     ]
   },
   {
-    category: "NodeTool",
+    category: "Wisa",
     slug: "nodetool-directors-desk",
-    name: "NodeTool: Director’s Desk",
+    name: "Wisa: Director’s Desk",
     description:
       "Plan a product film with three shot sketches, a shared brief, and a storyboard-to-timeline sequence.",
     layers: [

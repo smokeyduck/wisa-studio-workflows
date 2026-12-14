@@ -123,7 +123,7 @@ Two rules for the payload:
   credential format that survives, add the pattern there with a test.
 
 The user-facing flow is documented in
-[docs/troubleshooting.md](../../../docs/troubleshooting.md#report-a-bug-from-inside-nodetool).
+[docs/troubleshooting.md](../../../docs/troubleshooting.md#report-a-bug-from-inside-wisa).
 
 ## Node editor pitfalls
 

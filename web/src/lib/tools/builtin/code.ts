@@ -25,7 +25,7 @@ const portParam = z.object({
   type: z
     .string()
     .describe(
-      "NodeTool type name, e.g. 'str', 'int', 'float', 'bool', 'list', 'dict', 'image', 'audio', 'video', 'any'."
+      "Wisa type name, e.g. 'str', 'int', 'float', 'bool', 'list', 'dict', 'image', 'audio', 'video', 'any'."
     )
 });
 

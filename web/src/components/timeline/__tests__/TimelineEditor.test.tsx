@@ -230,7 +230,7 @@ describe("TimelineEditor", () => {
     (useTimeline as jest.Mock).mockReturnValue({ data: sequence, isLoading: false, isError: false });
     renderEditor();
     expect(screen.getByText("Future cut")).toBeInTheDocument();
-    expect(screen.getByText(`This timeline uses color version ${workingColorSpaceVersion}. This version of NodeTool supports up to version 1. Update NodeTool to edit or export it.`)).toBeInTheDocument();
+    expect(screen.getByText(`This timeline uses color version ${workingColorSpaceVersion}. This version of Wisa supports up to version 1. Update Wisa to edit or export it.`)).toBeInTheDocument();
     expect(screen.queryByTestId("tracks-region")).not.toBeInTheDocument();
     expect(useLoadTimelineIntoStore).not.toHaveBeenCalled();
     expect(useTimelineAutosave).not.toHaveBeenCalled();

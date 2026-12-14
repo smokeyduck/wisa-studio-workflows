@@ -244,7 +244,7 @@ const fetchWorkspaceFiles = async (
     id: workspaceId,
     path
   });
-  // `.nodetool/` is NodeTool's own data. It sits at the folder root only.
+  // `.nodetool/` is Wisa's own data. It sits at the folder root only.
   return data
     .filter((file) => !isReservedProjectEntry(file))
     .sort((a, b) =>

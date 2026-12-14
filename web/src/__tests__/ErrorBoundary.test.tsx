@@ -187,7 +187,7 @@ describe("ErrorBoundary", () => {
       </ThemeProvider>
     );
 
-    const logo = screen.getByRole("img", { name: "WISA Studio" });
+    const logo = screen.getByRole("img", { name: "Wisa" });
     expect(logo).toHaveAttribute("src", "/wisa-logo.png");
   });
 

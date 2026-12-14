@@ -164,7 +164,7 @@ export interface LookStepControls {
   generate: (signal?: AbortSignal) => Promise<void>;
   /**
    * Whether a bed can be rendered at all. The toggle is offered disabled
-   * rather than hidden, so the absence reads as a gap in what NodeTool
+   * rather than hidden, so the absence reads as a gap in what Wisa
    * curates rather than as a format that has no bed — and an enabled toggle
    * always produces one.
    */
@@ -602,7 +602,7 @@ const LookStepInternal: React.FC<LookStepProps> = ({
     [voices, t]
   );
 
-  // The curated tiles are NodeTool's own managed models, so only the cloud
+  // The curated tiles are Wisa's own managed models, so only the cloud
   // `nodetool` provider ever reports them. A desktop, self-hosted or BYOK
   // install offers none of them however many video providers it has, and the
   // step used to read that as a setup problem and hold the button. Where no

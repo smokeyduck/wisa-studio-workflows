@@ -552,7 +552,7 @@ export function useDirectGenJob(): UseDirectGenJobApi {
       failLayer(session, layerId, {
         kind: "network",
         message:
-          "The request never reached NodeTool. Check your connection and try again.",
+          "The request never reached Wisa. Check your connection and try again.",
         detail: causeDetail(cause)
       });
     }

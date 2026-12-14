@@ -4,7 +4,7 @@ import { installGlobal } from "../../test-utils/doubles";
 
 const AVAILABLE = [
   {
-    name: "NodeTool Base",
+    name: "Wisa Base",
     description: "Core nodes",
     repo_id: "nodetool-ai/nodetool-base"
   },
@@ -17,7 +17,7 @@ const AVAILABLE = [
 
 const INSTALLED = [
   {
-    name: "NodeTool Base",
+    name: "Wisa Base",
     description: "Core nodes",
     version: "1.0.0",
     repo_id: "nodetool-ai/nodetool-base",

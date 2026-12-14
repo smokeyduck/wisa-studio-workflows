@@ -105,7 +105,7 @@ const PROVIDER_ALIAS_NAMES: Record<string, string> = {
   // providers, so a provider reads the same in the picker (review F2).
   meshy: "Meshy",
   "meshy-ai": "Meshy",
-  nodetool: "NodeTool",
+  nodetool: "Wisa",
   rodin: "Rodin",
   "rodin-ai": "Rodin",
   mlx: "MLX",

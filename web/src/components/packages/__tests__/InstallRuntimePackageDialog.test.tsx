@@ -19,7 +19,7 @@ const renderDialog = () =>
 const whisper = {
   id: "whisper-cpp",
   name: "whisper.cpp",
-  description: "Transcribes audio inside the NodeTool backend.",
+  description: "Transcribes audio inside the Wisa backend.",
   installed: false,
   installing: false
 };

@@ -12,7 +12,7 @@ import {
 /**
  * Settings card for the GitHub Copilot provider. The provider uses the
  * machine's own `copilot` CLI, so there is no key to store and nothing for
- * NodeTool to install. The card shows the two commands and re-reads the models.
+ * Wisa to install. The card shows the two commands and re-reads the models.
  */
 export default function CopilotCard() {
   const { t } = useTranslation();

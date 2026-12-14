@@ -125,7 +125,7 @@ try {
       colorScheme: "dark",
     });
     page.on("pageerror", (e) => console.error(`[page] ${shot.id}: ${e.message}`));
-    // The casts need no backend. Cutting tRPC keeps a NodeTool server that
+    // The casts need no backend. Cutting tRPC keeps a Wisa server that
     // happens to run on this machine out of a frame that has to reproduce.
     await page.route(
       (url) => url.pathname.startsWith("/trpc/"),

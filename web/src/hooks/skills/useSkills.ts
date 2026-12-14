@@ -18,7 +18,7 @@ type Skill = RouterOutputs["skills"]["get"];
 type SkillListMutationContext = { previous: SkillsList | undefined };
 
 /**
- * The user's skills. `includeSystem` adds the ones NodeTool ships — read-only,
+ * The user's skills. `includeSystem` adds the ones Wisa ships — read-only,
  * flagged `system`, and invocable as `/<name>` like any other. Every surface
  * that shows the catalog wants them: the composer's `/` menu, the new-project
  * starters, and the skills panel, which marks them and offers only the actions

@@ -1,6 +1,6 @@
 /**
  * A stand-in for a local ComfyUI, for studies of people who bring their own
- * ComfyUI to NodeTool. It speaks ComfyUI's native HTTP and WebSocket protocol
+ * ComfyUI to Wisa. It speaks ComfyUI's native HTTP and WebSocket protocol
  * (`/object_info`, `/prompt`, `/ws`, `/history`, `/view`, `/upload/image`,
  * `/interrupt`, `/queue`, `/system_stats`, `/models`, `/embeddings`, each also
  * under `/api`), validates prompts the way ComfyUI does, streams the same

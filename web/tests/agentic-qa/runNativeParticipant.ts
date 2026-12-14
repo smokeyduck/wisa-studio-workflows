@@ -1,5 +1,5 @@
 /**
- * Blind participant for a native NodeTool desktop app (the Qt chat, node
+ * Blind participant for a native Wisa desktop app (the Qt chat, node
  * editor, or timeline), for the `ux-research` skill.
  *
  * The desktop counterpart of `runParticipant.ts`. It shares that runner's

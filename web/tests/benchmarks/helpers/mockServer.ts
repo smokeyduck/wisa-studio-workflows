@@ -2,7 +2,7 @@
  * Mock HTTP API server for documentation screenshot capture (legacy).
  *
  * NOTE: This mock server is no longer used by the screenshot automation.
- * The real NodeTool backend is now started instead — see:
+ * The real Wisa backend is now started instead — see:
  *   packages/websocket/src/screenshot-server.ts  (the backend entry point)
  *   web/tests/globalSetup.ts                     (spawns the backend)
  *

@@ -79,7 +79,7 @@ describe("notifySystem", () => {
     useSettingsStore.getState().setSoundNotifications(false);
     notifySystem({ body: "Done" });
     expect(show).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "NodeTool", silent: true })
+      expect.objectContaining({ title: "Wisa", silent: true })
     );
   });
 
@@ -99,7 +99,7 @@ describe("notifySystem", () => {
 
     const granted = installBrowserNotification("granted");
     notifySystem({ body: "Done", tag: "t" });
-    expect(granted).toHaveBeenCalledWith("NodeTool", { body: "Done", tag: "t" });
+    expect(granted).toHaveBeenCalledWith("Wisa", { body: "Done", tag: "t" });
   });
 
   it("offers a permission prompt only in a browser that was not asked", () => {

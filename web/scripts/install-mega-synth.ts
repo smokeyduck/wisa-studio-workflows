@@ -1,5 +1,5 @@
 /**
- * Install the Mega Synth demo workflow into the local NodeTool library.
+ * Install the Mega Synth demo workflow into the local Wisa library.
  *
  * Builds the same graph the perf harness stress-tests with
  * (src/perf/megaSynthPatch.ts), laid out for the editor, and creates it via

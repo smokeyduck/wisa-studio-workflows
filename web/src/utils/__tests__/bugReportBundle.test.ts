@@ -141,7 +141,7 @@ describe("buildBundleSections", () => {
 describe("buildIssueBody", () => {
   const base = {
     context,
-    systemInfo: "NodeTool version: 0.0.0",
+    systemInfo: "Wisa version: 0.0.0",
     description: "Resize throws on PNG",
     steps: "1. Add a Resize node",
     expected: "It resizes",

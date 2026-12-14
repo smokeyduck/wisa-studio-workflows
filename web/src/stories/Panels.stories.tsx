@@ -384,7 +384,7 @@ const SettingsPanel = () => {
             value={keys}
             onChange={setKeys}
             options={[
-              { value: "nodetool", label: "NodeTool" },
+              { value: "nodetool", label: "Wisa" },
               { value: "premiere", label: "Premiere Pro" },
               { value: "fcp", label: "Final Cut Pro" }
             ]}

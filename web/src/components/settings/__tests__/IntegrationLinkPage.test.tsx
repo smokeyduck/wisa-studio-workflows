@@ -53,7 +53,7 @@ describe("IntegrationLinkPage", () => {
     renderPage("?code=abc123");
 
     expect(
-      await screen.findByText(/link telegram account 12345 to your NodeTool account\?/i)
+      await screen.findByText(/link telegram account 12345 to your Wisa account\?/i)
     ).toBeInTheDocument();
     expect(describeLinkCode).toHaveBeenCalledWith({ code: "abc123" });
 

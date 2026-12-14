@@ -143,8 +143,8 @@ export function useSceneAiRender(): UseSceneAiRenderApi {
       pending.current.delete(requestId);
       throw new Error(
         cause instanceof Error
-          ? `The request never reached NodeTool: ${cause.message}`
-          : "The request never reached NodeTool. Check your connection and try again."
+          ? `The request never reached Wisa: ${cause.message}`
+          : "The request never reached Wisa. Check your connection and try again."
       );
     }
 

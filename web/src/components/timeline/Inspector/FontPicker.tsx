@@ -1,7 +1,7 @@
 /**
  * FontPicker — choose the family a text clip or a caption is set in.
  *
- * The list is ordered the way the endpoint returns it: the families NodeTool
+ * The list is ordered the way the endpoint returns it: the families Wisa
  * ships first, then whatever this machine has installed. Bundled ones are
  * marked portable, because that is the difference that matters at render time
  * — a bundled family draws identically in this preview, in an export and on

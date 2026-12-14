@@ -21,7 +21,7 @@ import {
 import { ThemeRoot } from "./components/ui_primitives";
 import ThemeNodetool from "./components/themes/ThemeNodetool";
 
-// Nodetool stores — seed metadata only (no NodeStore)
+// Wisa stores — seed metadata only (no NodeStore)
 import useMetadataStore from "./stores/MetadataStore";
 import { NodeData } from "./stores/NodeData";
 import { createReadOnlyNodeStore } from "./stores/readOnlyNodeStore";

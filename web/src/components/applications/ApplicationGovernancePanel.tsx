@@ -297,7 +297,7 @@ interface DeploySectionProps {
 }
 
 /**
- * The hidden link the app is served from, for people with no NodeTool account.
+ * The hidden link the app is served from, for people with no Wisa account.
  *
  * Only offered in production — the server refuses the whole surface elsewhere,
  * because a local install already answers without credentials and a "no login

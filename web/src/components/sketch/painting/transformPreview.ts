@@ -84,7 +84,7 @@ export function applyTransformPreviews(
       // that preserves any fields the update doesn't override.
       // Guard: layer.transform may be undefined for layers loaded from external
       // sources without default values applied (e.g. imageReference layers from
-      // the NodeTool backend). Fall back to identity so the merge doesn't throw.
+      // the Wisa backend). Fall back to identity so the merge doesn't throw.
       const baseTransform: LayerTransform = layer.transform ?? { ...IDENTITY_AFFINE };
       return { ...layer, transform: mergeTransformPreview(baseTransform, preview) };
     })

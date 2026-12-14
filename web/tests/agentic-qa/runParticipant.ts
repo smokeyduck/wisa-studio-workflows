@@ -1,7 +1,7 @@
 /**
  * Blind first-time-user participant for the `agentic-qa` skill.
  *
- * The coordinator knows NodeTool. The participant must not. This runner is the
+ * The coordinator knows Wisa. The participant must not. This runner is the
  * boundary between them: it starts one fresh Claude session whose only inputs
  * are the participant protocol, one task packet, and viewport screenshots, and
  * whose only tools are coordinate/keyboard actions on a fresh Playwright

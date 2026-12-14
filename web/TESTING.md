@@ -1,6 +1,6 @@
-# Testing Guide for NodeTool Web Application
+# Testing Guide for Wisa Web Application
 
-Testing guide for the NodeTool web application. Covers Jest, React Testing Library, and Playwright.
+Testing guide for the Wisa web application. Covers Jest, React Testing Library, and Playwright.
 
 ## Table of Contents
 

@@ -1,6 +1,6 @@
 # New UI Primitives Summary
 
-This document summarizes the new UI primitives added to streamline styling in the NodeTool application.
+This document summarizes the new UI primitives added to streamline styling in the Wisa application.
 
 ## Overview
 

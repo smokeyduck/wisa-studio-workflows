@@ -5,7 +5,7 @@
  * box takes the chat composer's triggers: `/` completes a skill and `@` picks
  * an asset or a library entity, so the opening turn is written the same way
  * every other turn is. A starter is one of the user's skills — their own or one
- * NodeTool ships — and the prompt is the one record of which was picked: a
+ * Wisa ships — and the prompt is the one record of which was picked: a
  * pill writes `/<name>` into the prompt, `/` completes it, and a hand-typed one
  * counts the same, so the pills light up from the text and can never disagree
  * with what the agent is handed. Blank documents keep
@@ -640,7 +640,7 @@ const NewProjectSurface = ({
   } = useFileHandling();
   const { uploadFiles, isUploading } = useComposerAssetUpload(addDroppedFiles);
   const { data: entities } = useEntities();
-  // Both the user's own skills and the ones NodeTool ships: either is a
+  // Both the user's own skills and the ones Wisa ships: either is a
   // starter, and either is invoked the same way.
   const { data: skills } = useSkills({ includeSystem: true });
   const summaries = useProjectSummaries();

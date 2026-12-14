@@ -38,7 +38,7 @@ interface FileStateProps {
 const fileName = (path: string): string => path.split("/").pop() ?? path;
 
 /**
- * An edited file NodeTool refused. The document keeps its last valid content,
+ * An edited file Wisa refused. The document keeps its last valid content,
  * which stays runnable, until the file is fixed.
  */
 const InvalidFileNotice = ({ projectId, file }: FileStateProps) => {

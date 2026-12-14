@@ -1,6 +1,6 @@
 /**
  * "Ask the chat agent" tutorial cast — a synthetic, backend-free capture of a
- * conversation with NodeTool's Global Chat: a question, a web-search tool
+ * conversation with Wisa's Global Chat: a question, a web-search tool
  * call, and a streamed answer. Exercises the real `ChatView` — message
  * bubbles, the tool-call card, and token-by-token streaming — with no
  * backend and no generated credits.

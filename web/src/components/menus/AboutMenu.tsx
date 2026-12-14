@@ -216,7 +216,7 @@ const AboutMenu: React.FC = memo(() => {
       return;
     }
 
-    const text = `NodeTool System Information
+    const text = `Wisa System Information
 =============================
 Version: ${VERSION}
 Git Commit: ${GIT_COMMIT_HASH}

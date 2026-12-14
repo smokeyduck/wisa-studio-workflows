@@ -16,7 +16,7 @@
 /** One declared input or output handle on the draft. */
 export interface CodeAssistantPort {
   name: string;
-  /** NodeTool type name, e.g. "str", "int", "list", "image", "any". */
+  /** Wisa type name, e.g. "str", "int", "list", "image", "any". */
   type: string;
 }
 

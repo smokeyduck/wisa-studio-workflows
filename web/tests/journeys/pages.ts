@@ -811,7 +811,7 @@ export class ProjectFilesPage {
     await this.tree().waitFor({ state: "visible" });
   }
 
-  /** Lists the folder again. Files does not follow changes made outside NodeTool. */
+  /** Lists the folder again. Files does not follow changes made outside Wisa. */
   async refresh(): Promise<void> {
     await this.page.getByRole("button", { name: "Refresh", exact: true }).click();
   }

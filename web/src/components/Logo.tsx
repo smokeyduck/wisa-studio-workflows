@@ -17,7 +17,7 @@ export default function Logo({ size = "small", decorative = false }: LogoProps) 
   return (
     <ResponsiveImage
       src={LOGO_SRC}
-      alt={decorative ? "" : "WISA Studio"}
+      alt={decorative ? "" : "Wisa"}
       fit="contain"
       showErrorFallback={false}
       sx={{

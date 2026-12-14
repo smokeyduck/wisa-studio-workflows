@@ -41,7 +41,7 @@ test("renders a consenting reference through speech and lipsync with the fake pr
   });
   await studio
     .getByRole("textbox", { name: "What should they say?" })
-    .fill("Hello from NodeTool.");
+    .fill("Hello from Wisa.");
   await studio
     .getByRole("checkbox", { name: "This is a real person", exact: true })
     .check();

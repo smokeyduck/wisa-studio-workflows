@@ -32,7 +32,7 @@ import WorkerApiKeySetup, { WORKER_PROVIDER_LABEL } from "./WorkerApiKeySetup";
 // A profile is a reusable template (target, image, GPU spec, token policy,
 // lifecycle limits); provisioning rents a GPU box from it.
 
-// The default NodeTool worker image. Editable — only override if you publish
+// The default Wisa worker image. Editable — only override if you publish
 // your own build of `python -m nodetool.worker`.
 const DEFAULT_WORKER_IMAGE = "ghcr.io/nodetool-ai/nodetool-worker:latest";
 // Combined worker + ComfyUI image. A worker from this image fronts a

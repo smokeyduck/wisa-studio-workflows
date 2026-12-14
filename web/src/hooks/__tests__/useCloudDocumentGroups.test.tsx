@@ -150,9 +150,9 @@ test("signed out: no group and no request", async () => {
 });
 
 test("a failed list is reported, and the other group still shows", async () => {
-  mockClient.timeline.list.query.mockRejectedValue(new Error("NodeTool Cloud could not be reached."));
+  mockClient.timeline.list.query.mockRejectedValue(new Error("Wisa Cloud could not be reached."));
   const { result } = setup();
-  await waitFor(() => expect(result.current.error?.message).toBe("NodeTool Cloud could not be reached."));
+  await waitFor(() => expect(result.current.error?.message).toBe("Wisa Cloud could not be reached."));
   expect(result.current.groups.map((group) => group.id)).toEqual(["cloudShared"]);
 });
 

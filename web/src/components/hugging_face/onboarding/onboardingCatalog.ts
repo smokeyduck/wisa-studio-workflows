@@ -52,7 +52,7 @@ export interface OnboardingEngine {
   runtimeId?: string;
   /**
    * Download page, when the engine is a separate application the user
-   * installs and runs outside NodeTool (Ollama). NodeTool connects to it.
+   * installs and runs outside Wisa (Ollama). Wisa connects to it.
    */
   separateInstallUrl?: string;
   docsUrl: string;
@@ -60,7 +60,7 @@ export interface OnboardingEngine {
 
 /**
  * The local engines, roughly ordered easiest-first. Ollama is a separate
- * application NodeTool connects to; the rest are installed from the Package
+ * application Wisa connects to; the rest are installed from the Package
  * Manager.
  */
 export const ONBOARDING_ENGINES: readonly OnboardingEngine[] = [
@@ -69,7 +69,7 @@ export const ONBOARDING_ENGINES: readonly OnboardingEngine[] = [
     name: "whisper.cpp",
     tagline: "Local speech transcription",
     formats: ["GGML"],
-    description: "Transcribe audio and live audio streams inside the NodeTool backend with local GGML models.",
+    description: "Transcribe audio and live audio streams inside the Wisa backend with local GGML models.",
     runtimeId: "whisper-cpp",
     docsUrl: "https://github.com/ggml-org/whisper.cpp"
   },
@@ -79,7 +79,7 @@ export const ONBOARDING_ENGINES: readonly OnboardingEngine[] = [
     tagline: "One-click local LLMs",
     formats: ["GGUF"],
     description:
-      "The simplest way to run chat and reasoning models locally. Pull a model by name and it runs on your GPU or CPU. Ollama is a separate app: install it from ollama.com and keep it running, and NodeTool connects to it.",
+      "The simplest way to run chat and reasoning models locally. Pull a model by name and it runs on your GPU or CPU. Ollama is a separate app: install it from ollama.com and keep it running, and Wisa connects to it.",
     separateInstallUrl: "https://ollama.com/download",
     docsUrl: "https://ollama.com"
   },
@@ -89,7 +89,7 @@ export const ONBOARDING_ENGINES: readonly OnboardingEngine[] = [
     tagline: "GGUF models in-process",
     formats: ["GGUF"],
     description:
-      "Runs GGUF language models directly inside the NodeTool backend — no separate server. Great for GGUF weights pulled straight from Hugging Face.",
+      "Runs GGUF language models directly inside the Wisa backend — no separate server. Great for GGUF weights pulled straight from Hugging Face.",
     runtimeId: "node-llama-cpp",
     docsUrl: "https://github.com/withcatai/node-llama-cpp"
   },
@@ -140,7 +140,7 @@ export interface OnboardingNodePack {
 export const HUGGINGFACE_PACK_REPO_ID = "nodetool-ai/nodetool-huggingface";
 
 /**
- * The optional node packs. Base nodes ship with NodeTool, so they are not
+ * The optional node packs. Base nodes ship with Wisa, so they are not
  * listed here — everything below is an extra install. Ollama needs no pack:
  * its provider and nodes are built in.
  */
@@ -271,7 +271,7 @@ export const ONBOARDING_MODELS: readonly OnboardingModel[] = [
   ollama(
     "gpt-oss:20b",
     "GPT-OSS 20B",
-    "OpenAI's open-weight reasoning model. NodeTool's default local chat model.",
+    "OpenAI's open-weight reasoning model. Wisa's default local chat model.",
     14.0,
     16,
     "chat",

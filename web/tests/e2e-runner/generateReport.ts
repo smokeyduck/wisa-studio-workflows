@@ -146,7 +146,7 @@ export function generateReport(
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(options.title ?? "NodeTool E2E Workflow Report")}</title>
+<title>${esc(options.title ?? "Wisa E2E Workflow Report")}</title>
 <style>
   :root { color-scheme: dark; }
   body { margin:0; background:#0B1120; color:#E2E8F0; font-family: system-ui, sans-serif; font-size:14px; }
@@ -182,7 +182,7 @@ export function generateReport(
 </style></head>
 <body>
 <header>
-  <h1>${esc(options.title ?? "NodeTool E2E Workflow Report")}</h1>
+  <h1>${esc(options.title ?? "Wisa E2E Workflow Report")}</h1>
   <div class="summary">
     <span><b class="pass">${passed}</b> passed</span>
     <span><b class="fail">${failed}</b> failed</span>

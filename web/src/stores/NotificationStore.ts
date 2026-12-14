@@ -41,7 +41,7 @@ export interface Notification {
   /** When true, replaces existing notifications with the same dedupeKey instead of accumulating. */
   replaceExisting?: boolean;
   /**
-   * Also show a desktop notification while NodeTool is not focused. Use it
+   * Also show a desktop notification while Wisa is not focused. Use it
    * for results the user waits on, such as a finished run. Pass `title` to
    * name the source; the toast content is the body and `dedupeKey` the tag.
    */

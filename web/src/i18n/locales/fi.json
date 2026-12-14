@@ -95,7 +95,7 @@
       "nativeSubtitle": "haluaa kirjautua NodeTool-tilillesi.",
       "app": "Sovellus",
       "device": "Laite",
-      "nativeNote": "Hyväksy vain, jos aloitit tämän kirjautumisen itse NodeTool-työpöytäsovelluksessa tällä tietokoneella. Sovellus voi sen jälkeen avata, muokata ja tallentaa pilviasiakirjojasi, kunnes kirjaudut ulos tai lopetat istunnon asetuksissa."
+      "nativeNote": "Hyväksy vain, jos aloitit tämän kirjautumisen itse Wisa-työpöytäsovelluksessa tällä tietokoneella. Sovellus voi sen jälkeen avata, muokata ja tallentaa pilviasiakirjojasi, kunnes kirjaudut ulos tai lopetat istunnon asetuksissa."
     },
     "integrations": {
       "loadingAccounts": "Ladataan yhdistettyjä tilejä",
@@ -105,7 +105,7 @@
       "disconnect": "Katkaise yhteys",
       "keep": "Säilytä",
       "disconnectFailed": "Tilin yhteyttä ei voitu katkaista. Yritä uudelleen.",
-      "connectDescription": "Linkitä {{provider}}-tilisi, niin voit keskustella NodeTool-agenttisi kanssa palvelussa {{provider}}. Ketjusi, aineistosi ja budjettisi pysyvät sinun.",
+      "connectDescription": "Linkitä {{provider}}-tilisi, niin voit keskustella Wisa-agenttisi kanssa palvelussa {{provider}}. Ketjusi, aineistosi ja budjettisi pysyvät sinun.",
       "connectProvider": "Yhdistä {{provider}}",
       "startLinkFailed": "Linkitystä ei voitu aloittaa. Yritä uudelleen.",
       "openTelegram": "Avaa Telegram ja paina Start",
@@ -119,7 +119,7 @@
       "expiredCodeEnd": "uudelleen saadaksesi uuden.",
       "backToNodeTool": "Takaisin NodeTooliin",
       "confirmLinkQuestion": "Linkitetäänkö {{provider}}-tili {{id}}?",
-      "confirmLinkDescription": "Se toimii NodeTool-tililläsi – ketjuillasi, aineistoillasi, salaisuuksillasi ja budjetillasi.",
+      "confirmLinkDescription": "Se toimii Wisa-tililläsi – ketjuillasi, aineistoillasi, salaisuuksillasi ja budjetillasi.",
       "confirmLinkFailed": "Linkitystä ei voitu viimeistellä. Koodi on ehkä juuri vanhentunut.",
       "confirm": "Vahvista",
       "linkSucceeded": "{{provider}}-tili {{id}} on linkitetty. Palaa keskusteluun ja sano hei."
@@ -645,7 +645,7 @@
       "title": "NodeToolista on saatavilla uusi versio",
       "reloadNow": "Lataa uudelleen nyt",
       "later": "Myöhemmin",
-      "chunkError": "Osaa sovelluksesta ei voitu ladata, koska NodeTool päivitettiin. Jatka lataamalla sivu uudelleen.",
+      "chunkError": "Osaa sovelluksesta ei voitu ladata, koska Wisa päivitettiin. Jatka lataamalla sivu uudelleen.",
       "updated": "Siirry uuteen versioon lataamalla sivu uudelleen.",
       "unsavedChanges": "Jos sinulla on tallentamattomia muutoksia, selain kysyy ennen uudelleenlatausta."
     }
@@ -1763,7 +1763,7 @@
       "ollamaChecking": "Tarkistetaan Ollama-yhteyttä…",
       "ollamaCheckFailed": "Ollamaa ei voitu tarkistaa. Yritä uudelleen.",
       "ollamaConnected": "Ollama on yhdistetty. Valitse tai lataa malli mallien hallinnassa.",
-      "ollamaUnavailable": "Yhdistä tietokoneesi Ollamaan NodeTool-työpöytäsovelluksella.",
+      "ollamaUnavailable": "Yhdistä tietokoneesi Ollamaan Wisa-työpöytäsovelluksella.",
       "ollamaUnreachable": "Ollamaan ei saada yhteyttä. Jos se on asennettu, avaa se. Muussa tapauksessa lataa se aloittaaksesi.",
       "checkOllamaAgain": "Tarkista uudelleen",
       "encryptedKeys": "API-avaimet salataan. Voit hallita tai poistaa niitä Asetuksissa.",
@@ -2230,7 +2230,7 @@
     },
     "login": {
       "cloudAlpha": "Pilvi-alfa",
-      "title": "Kirjaudu NodeTool Cloudiin",
+      "title": "Kirjaudu Wisa Cloudiin",
       "description": "Kuvaile, mitä haluat. Agentti rakentaa sen, ja voit ottaa ohjat missä vaiheessa tahansa.",
       "ownKeys": "Käytä omia API-avaimiasi ja maksa palveluntarjoajille niiden listahinnat.",
       "cloudAlphaNotice": "Pilvi on alfavaiheessa. Tuotantokäyttöön käytä",
@@ -2270,7 +2270,7 @@
     "errorBoundary": {
       "unknownError": "Tapahtui tuntematon virhe",
       "noStack": "Pinojäljitys ei ole saatavilla",
-      "logoAlt": "NodeTool-logo",
+      "logoAlt": "Wisa-logo",
       "heading": "Jokin meni vikaan",
       "description": "Tapahtui odottamaton virhe. Voit yrittää ladata sivun uudelleen. Jos ongelma toistuu, ota meihin yhteyttä, jotta voimme korjata sen.",
       "reload": "Lataa sivu uudelleen",
@@ -2615,7 +2615,7 @@
       "chatCount_one": "{{formattedCount}} keskustelumalli",
       "chatCount_other": "{{formattedCount}} keskustelumallia",
       "credentialsHelp": "URL ja avain salataan ja tallennetaan tilikohtaisesti. Samat arvot voivat tulla myös ympäristöstä muuttujina {{baseUrlEnv}} ja {{apiKeyEnv}}.",
-      "description": "Ohjaa NodeTool mihin tahansa välityspalvelimeen tai yhdyskäytävään, joka tukee OpenAI APIa. Sen keskustelu-, kuva- ja videomallit näkyvät vastaavissa solmuissa.",
+      "description": "Ohjaa Wisa mihin tahansa välityspalvelimeen tai yhdyskäytävään, joka tukee OpenAI APIa. Sen keskustelu-, kuva- ja videomallit näkyvät vastaavissa solmuissa.",
       "duplicateSlug": "Palveluntarjoaja tällä tunnuksella on jo olemassa.",
       "editTitle": "Muokkaa mukautettua palveluntarjoajaa",
       "emptyDescription": "Lisää perus-URL ja API-avain käyttääksesi mitä tahansa OpenAI-yhteensopivaa palveluntarjoajaa.",
@@ -2667,7 +2667,7 @@
         "Tähän selaimeen tallennettu satunnainen tunnus, joka vaihtuu 30 päivän välein, sekä satunnainen tunnus tälle istunnolle."
       ],
       "collectedTitle": "Mitä kerätään",
-      "diagnosticsDescription": "NodeTool ei kerää diagnostiikkaa eikä kaatumisraportteja. Ne vaatisivat oman luvan, erillään käyttötilastoista.",
+      "diagnosticsDescription": "Wisa ei kerää diagnostiikkaa eikä kaatumisraportteja. Ne vaatisivat oman luvan, erillään käyttötilastoista.",
       "diagnosticsTitle": "Diagnostiikka ja kaatumisraportit",
       "disableDescription": "Tämän poistaminen käytöstä poistaa anonyymin tunnuksen ja kaikki lähettämättömät tapahtumat tästä selaimesta välittömästi.",
       "never": "Ei koskaan kerätä",
@@ -4542,7 +4542,7 @@
         "categoryTabsLabel": "Luonnosluokat",
         "categories": {
           "all": "Kaikki",
-          "nodetool": "NodeTool",
+          "nodetool": "Wisa",
           "ads": "Mainokset",
           "movies": "Elokuvat",
           "artStudies": "Taideharjoitelmat"
@@ -6641,7 +6641,7 @@
         "showAllWaysHint": "Studiot, taidot, valmiit esimerkit, projektisi ja tyhjät dokumentit",
         "community": {
           "label": "Yhteisö",
-          "lead": "NodeTool on avointa lähdekoodia.",
+          "lead": "Wisa on avointa lähdekoodia.",
           "star": "Anna tähti GitHubissa",
           "discord": "Liity Discordiin"
         }
@@ -6701,8 +6701,8 @@
         "deleteIrreversible": "Tätä ei voi kumota.",
         "deleteFolderTrash": "Projektikansio siirretään roskakoriin.",
         "deleteFolderRemove": "Projektikansio ja kaikki sen tiedostot poistetaan pilvitallennustilasta.",
-        "deleteFolderKeep": "Projektikansio jää paikalleen kaikkine tiedostoineen. NodeTool poistaa vain sen sisällä olevan .nodetool-kansion.",
-        "deleteFolderMissing": "Projektikansioon ei saada yhteyttä, joten NodeTool jättää sen ennalleen.",
+        "deleteFolderKeep": "Projektikansio jää paikalleen kaikkine tiedostoineen. Wisa poistaa vain sen sisällä olevan .nodetool-kansion.",
+        "deleteFolderMissing": "Projektikansioon ei saada yhteyttä, joten Wisa jättää sen ennalleen.",
         "folderMovedAsideTo": "Roskakoriin ei saatu yhteyttä. Projektikansio siirrettiin sijaintiin {{path}}.",
         "folderMovedAside": "Roskakoriin ei saatu yhteyttä. Projektikansio siirrettiin projektien kansion .trash-kansioon.",
         "folderTrashFailedAt": "Projektikansiota ei voitu siirtää roskakoriin. Se on edelleen sijainnissa {{path}}.",
@@ -7852,7 +7852,7 @@
       "copyAllSystemInfo": "Kopioi kaikki järjestelmätiedot",
       "links": "Linkit",
       "githubRepository": "GitHub-repositorio",
-      "forum": "NodeTool-foorumi",
+      "forum": "Wisa-foorumi",
       "website": "Verkkosivusto",
       "privacyPolicy": "Tietosuojakäytäntö",
       "termsOfUse": "Käyttöehdot",
@@ -7900,7 +7900,7 @@
       "disconnectClientError": "Asiakkaan yhteyttä ei voitu katkaista: {{error}}"
     },
     "browserExtension": {
-      "description": "Nodetool-selainlaajennuksen avulla Live Browser Agent voi ohjata omaa sisäänkirjautunutta Chromeasi, automatisoida mediageneraatiosivustoja, tallentaa tuloksia aineistoina ja ladata aineistoja sivuille. Chrome ei voi asentaa sitä puolestasi, joten lataa se kerran pakkaamattomana alla olevien ohjeiden mukaan.",
+      "description": "Wisa-selainlaajennuksen avulla Live Browser Agent voi ohjata omaa sisäänkirjautunutta Chromeasi, automatisoida mediageneraatiosivustoja, tallentaa tuloksia aineistoina ja ladata aineistoja sivuille. Chrome ei voi asentaa sitä puolestasi, joten lataa se kerran pakkaamattomana alla olevien ohjeiden mukaan.",
       "checking": "Tarkistetaan…",
       "connected": "Laajennus yhdistetty",
       "notConnected": "Ei yhdistetty",
@@ -7911,7 +7911,7 @@
         "3": "Avaa chrome://extensions siinä Chromessa, jota käytät kohdesivustoille.",
         "4": "Ota käyttöön ”Developer mode” (oikeassa yläkulmassa).",
         "5": "Napsauta ”Load unpacked” ja valitse laajennuksen kansio.",
-        "6": "Avaa automatisoitava sivusto, napsauta Nodetool-laajennusta ja paina ”Attach to this tab”."
+        "6": "Avaa automatisoitava sivusto, napsauta Wisa-laajennusta ja paina ”Attach to this tab”."
       },
       "registrationFailed": "Selainsillan rekisteröinti epäonnistui",
       "connecting": "Yhdistetään…",
@@ -8978,7 +8978,7 @@
       "saved": "{{name}} tallennettu tunnisteella {{providerId}}",
       "removed": "Palveluntarjoaja poistettu",
       "heading": "OpenAI-yhteensopivat päätepisteet",
-      "description": "Ohjaa NodeTool mihin tahansa välityspalvelimeen tai yhdyskäytävään, joka tukee OpenAI API:a. Sen keskustelu-, kuva- ja videomallit näkyvät vastaavissa solmuissa.",
+      "description": "Ohjaa Wisa mihin tahansa välityspalvelimeen tai yhdyskäytävään, joka tukee OpenAI API:a. Sen keskustelu-, kuva- ja videomallit näkyvät vastaavissa solmuissa.",
       "addEndpoint": "Lisää päätepiste",
       "emptyTitle": "Ei vielä päätepisteitä",
       "emptyDescription": "Lisää perus-URL ja API-avain, niin voit käyttää mitä tahansa OpenAI-yhteensopivaa palveluntarjoajaa.",
@@ -9087,9 +9087,9 @@
       "loading": "Ladataan kansioasetuksia",
       "heading": "Kansioasetukset",
       "systemFolders": "Järjestelmäkansiot",
-      "systemFoldersDescription": "Avaa tärkeitä NodeTool-hakemistoja tiedostonhallinnassa.",
-      "installation": "NodeTool-asennus",
-      "logs": "NodeTool-lokit",
+      "systemFoldersDescription": "Avaa tärkeitä Wisa-hakemistoja tiedostonhallinnassa.",
+      "installation": "Wisa-asennus",
+      "logs": "Wisa-lokit",
       "assets": "Aineistojen tallennustila",
       "modelFolders": "Mallikansiot",
       "modelFoldersDescription": "Avaa mallien välimuistihakemistoja tiedostonhallinnassa.",
@@ -9176,15 +9176,15 @@
       "installed": "MCP asennettu kohteisiin {{labels}}",
       "installFailed": "MCP:n asennus epäonnistui: {{error}}",
       "removed": "MCP poistettu kohteista {{labels}}",
-      "bundleNotFound": "NodeTool-laajennuspakettia ei löytynyt.",
-      "openingBundle": "Avataan NodeTool-laajennus Claude Desktopissa. Vahvista asennus siellä.",
+      "bundleNotFound": "Wisa-laajennuspakettia ei löytynyt.",
+      "openingBundle": "Avataan Wisa-laajennus Claude Desktopissa. Vahvista asennus siellä.",
       "bundleRevealed": "nodetool.mcpb näytetty. Vedä se Claude Desktopiin → Settings → Extensions.",
       "extensionInstallFailed": "Laajennuksen asennus epäonnistui: {{error}}",
       "descriptionLead": "Käytä NodeToolia Claude Codesta, Codexista tai OpenCodesta protokollan",
       "modelContextProtocol": "Model Context Protocol",
       "descriptionTail": " kautta. Agentti saa NodeToolin työnkulut, mediageneroinnin, aineistot, solmut ja kokoelmat työkaluiksi.",
       "installOnMachine": "Asenna tälle koneelle",
-      "connectToServer": "Asiakas yhdistää tähän palvelimeen. Toimii, kun NodeTool on käynnissä.",
+      "connectToServer": "Asiakas yhdistää tähän palvelimeen. Toimii, kun Wisa on käynnissä.",
       "startNodeTool": "Asiakas käynnistää NodeToolin itse. Toimii, oli tämä sovellus käynnissä tai ei.",
       "remove": "Poista",
       "install": "Asenna",
@@ -9237,11 +9237,11 @@
       "shareAnalytics": "Jaa anonyymejä käyttötilastoja",
       "shareAnalyticsDescription": "Oletuksena pois päältä. Koskee vain kohdetta {{client}}. Sisään- tai uloskirjautuminen ei muuta asetusta, eikä se siirry toiseen NodeTool-sovellukseen.",
       "clients": {
-        "cloud_web": "NodeTool Cloud tässä selaimessa",
-        "local_desktop": "NodeTool-työpöytäsovellus tällä tietokoneella",
-        "local_web": "tämä paikallinen NodeTool-verkkosovellus tässä selaimessa",
+        "cloud_web": "Wisa Cloud tässä selaimessa",
+        "local_desktop": "Wisa-työpöytäsovellus tällä tietokoneella",
+        "local_web": "tämä paikallinen Wisa-verkkosovellus tässä selaimessa",
         "npm_cli": "nodetool-komentorivi",
-        "cloud_backend": "NodeTool Cloud -palvelin"
+        "cloud_backend": "Wisa Cloud -palvelin"
       },
       "disableDescription": "Kun tämä kytketään pois, anonyymi tunniste ja lähettämättömät tapahtumat poistetaan tästä selaimesta heti.",
       "unavailable": "Analytiikka ei ole käytettävissä, koska tämä selain estää paikallisen tallennustilan. Mitään ei lähetetä.",
@@ -9265,7 +9265,7 @@
       ],
       "retention": "Tapahtumat menevät tämän sovelluksen omalle palvelimelle, joka tarkistaa ne kiinteää luetteloa vasten eikä välitä mitään muuta. Raakatapahtumat poistetaan 30 päivän kuluttua. Sen jälkeen säilytetään vain päivittäiset määrät.",
       "diagnosticsTitle": "Diagnostiikka ja kaatumisraportit",
-      "diagnosticsDescription": "NodeTool ei kerää diagnostiikkaa eikä kaatumisraportteja. Ne vaatisivat oman, käyttötilastoista erillisen lupansa.",
+      "diagnosticsDescription": "Wisa ei kerää diagnostiikkaa eikä kaatumisraportteja. Ne vaatisivat oman, käyttötilastoista erillisen lupansa.",
       "recentEventsTitle": "Viimeisimmät tapahtumat",
       "noRecentEvents": "Tässä istunnossa ei ole vielä kirjattu tapahtumia.",
       "analyticsOff": "Mitään ei kirjata, kun käyttötilastot ovat pois päältä.",
@@ -9299,7 +9299,7 @@
         "unknown": "tunnistamaton manifesti"
       },
       "installState": {
-        "unknown": "Ei aktiivinen. Asennettu manifesti ei ole tuettu NodeTool-paketti, joten luottamusta ei voi myöntää.{{reason}}",
+        "unknown": "Ei aktiivinen. Asennettu manifesti ei ole tuettu Wisa-paketti, joten luottamusta ei voi myöntää.{{reason}}",
         "sandboxOnly": "Aktiivinen. Sen moduulit suoritetaan hiekkalaatikossa tuovan solmun oikeuksilla. Isäntäkoodia tai elinkaariskriptejä ei suoritettu.",
         "trusted": "Luotettu. Elinkaariskriptit suoritettiin asennetulle paketille.",
         "inactive": "Ei aktiivinen. Se asennettiin elinkaariskriptit poissa käytöstä, eikä se suorita isäntäkoodia ennen kuin hyväksyt luottamuksen."
@@ -9579,7 +9579,7 @@
           "connectedAccounts": "Yhdistetyt tilit",
           "mcpIntegration": "MCP-integraatio",
           "browserExtension": "Selainlaajennus",
-          "nodetoolApi": "Nodetool API",
+          "nodetoolApi": "Wisa API",
           "localModelServers": "Paikalliset mallipalvelimet",
           "providerOptions": "Palveluntarjoajien asetukset",
           "observability": "Havainnoitavuus",
@@ -9705,14 +9705,14 @@
         }
       },
       "apiToken": {
-        "intro": "Käytä Nodetool API:a työnkulkujen suorittamiseen ohjelmallisesti.",
+        "intro": "Käytä Wisa API:a työnkulkujen suorittamiseen ohjelmallisesti.",
         "documentationLink": "API-dokumentaatio GitHubissa",
         "securityNotice": "Tämä tunnus todentaa tilisi. Säilytä se turvassa äläkä jaa sitä julkisesti.",
         "copyTooltip": "Kopioi tunnus",
         "copyButton": "Kopioi tunnus"
       },
       "notifications": {
-        "tokenCopied": "Nodetool API -tunnus kopioitu leikepöydälle"
+        "tokenCopied": "Wisa API -tunnus kopioitu leikepöydälle"
       },
       "errors": {
         "saveAutoUpdates": "Automaattisten päivitysten asetuksen tallennus epäonnistui.",
@@ -9781,8 +9781,8 @@
         "advanced": "Lisäasetukset",
         "imagePresetLabel": "Työkoneen levykuvan esiasetus",
         "imagePreset": {
-          "worker": "NodeTool Worker",
-          "comfy": "NodeTool Worker + ComfyUI",
+          "worker": "Wisa Worker",
+          "comfy": "Wisa Worker + ComfyUI",
           "custom": "Mukautettu…"
         },
         "gpu": {
@@ -9891,13 +9891,13 @@
       "panelTitle": "Työkoneet",
       "apiKey": {
         "title": "Lisää {{provider}}-API-avain",
-        "description": "Työkoneet toimivat {{provider}}-tililläsi ja laskutetaan siellä. NodeTool tarkistaa avaimen ja tallentaa sen salattuna.",
+        "description": "Työkoneet toimivat {{provider}}-tililläsi ja laskutetaan siellä. Wisa tarkistaa avaimen ja tallentaa sen salattuna.",
         "settingsDescription": "{{provider}} kirjautuu asiakastunnuksella ja salaisuudella. Lisää molemmat kohdassa Asetukset → Mallit ja palveluntarjoajat.",
         "openSettings": "Avaa asetukset"
       },
       "setup": {
         "title": "Suorita graafeja vuokratulla GPU:lla",
-        "description": "Yhdistä RunPod kerran ja valitse GPU. NodeTool suorittaa sitten Python-solmusi sillä, ja joutilaat työkoneet keskeytyvät itsestään.",
+        "description": "Yhdistä RunPod kerran ja valitse GPU. Wisa suorittaa sitten Python-solmusi sillä, ja joutilaat työkoneet keskeytyvät itsestään.",
         "action": "Määritä työkone"
       },
       "presets": {
@@ -9945,7 +9945,7 @@
         "sendReport": "Lähetä raportti",
         "saveReportBundle": "Tallenna raporttipaketti",
         "hostedPrivacyNotice": "Raporttisi ja alla valitut tiedot lähetetään tälle NodeTool-palvelimelle. Tarkista sisältö ennen lähettämistä.",
-        "localPrivacyNotice": "Mitään ei lähetetä palvelimelle. NodeTool tallentaa zip-tiedoston latauskansioosi. Avaat sitten valmiiksi täytetyn GitHub-issuen ja liität zip-tiedoston siihen. Tarkista sisältö alta.",
+        "localPrivacyNotice": "Mitään ei lähetetä palvelimelle. Wisa tallentaa zip-tiedoston latauskansioosi. Avaat sitten valmiiksi täytetyn GitHub-issuen ja liität zip-tiedoston siihen. Tarkista sisältö alta.",
         "reportedFrom": "Ilmoitettu kohteesta: {{source}}",
         "sources": {
           "node-error": "Solmun virhe",
@@ -10780,8 +10780,8 @@
         "expiredCodeStart": "Tämä linkityskoodi on vanhentunut tai jo käytetty. Lähetä palvelussa {{provider}}",
         "expiredCodeEnd": "saadaksesi uuden linkin.",
         "backToNodeTool": "Takaisin NodeTooliin",
-        "confirmLinkQuestion": "Linkitetäänkö {{provider}}-tili {{id}} NodeTool-tiliisi?",
-        "confirmLinkDescription": "Tämä yhdistää ulkoisen tilin NodeTool-tiliin, jolle olet kirjautunut.",
+        "confirmLinkQuestion": "Linkitetäänkö {{provider}}-tili {{id}} Wisa-tiliisi?",
+        "confirmLinkDescription": "Tämä yhdistää ulkoisen tilin Wisa-tiliin, jolle olet kirjautunut.",
         "confirmLinkFailed": "Tilin linkittäminen epäonnistui. Linkki on ehkä vanhentunut tai jo käytetty.",
         "confirm": "Linkitä tili",
         "cancel": "Peruuta",
@@ -11913,7 +11913,7 @@
       "matchView": "Sovita näkymän kuvasuhteeseen",
       "formatHint": "Renderöinnit tallennetaan PNG-kuvina aineistoihisi.",
       "render": "Renderöi Blenderillä",
-      "requirement": "Vaatii Blender 5.2:n tai uudemman koneella, jolla NodeTool toimii.",
+      "requirement": "Vaatii Blender 5.2:n tai uudemman koneella, jolla Wisa toimii.",
       "earlierRenders": "Aiemmat renderöinnit",
       "showRender": "Näytä renderöinti: {{caption}}",
       "failed": "Epäonnistui",
@@ -13164,21 +13164,21 @@
       "stopTooltip": "Pysäytä nykyinen lataus. Voit aloittaa sen myöhemmin uudelleen."
     },
     "chromeExtension": {
-      "intro": "ChatGPT:llä ja Geminillä ei ole API:a tilaukseesi sisältyville kuville ja videoille. NodeTool-laajennus Chromelle antaa NodeToolin käyttää niitä oman, sisäänkirjautuneen selaimesi kautta.",
+      "intro": "ChatGPT:llä ja Geminillä ei ole API:a tilaukseesi sisältyville kuville ja videoille. Wisa-laajennus Chromelle antaa NodeToolin käyttää niitä oman, sisäänkirjautuneen selaimesi kautta.",
       "checking": "Tarkistetaan…",
       "connected": "Laajennus yhdistetty",
       "notConnected": "Laajennusta ei ole yhdistetty",
       "autoUpdate": "Tämä päivittyy itsestään, kun alla oleva käyttöönotto on tehty.",
       "whyAdd": "Miksi lisätä se",
       "benefitImages": "Luo kuvia ChatGPT:llä sekä kuvia ja Veo-videoita Geminillä tilauksilla, joista jo maksat. API-avainta ei tarvita, eikä kuvakohtaista laskua tule.",
-      "benefitAssets": "Jokainen tulos tallennetaan NodeTool-aineistoihisi valmiiksi työnkulkuja, luonnoksia ja aikajanaa varten.",
+      "benefitAssets": "Jokainen tulos tallennetaan Wisa-aineistoihisi valmiiksi työnkulkuja, luonnoksia ja aikajanaa varten.",
       "benefitAgent": "Agentti voi toimia millä tahansa sivustolla, jolle olet kirjautunut: se napsauttaa, kirjoittaa ja tallentaa mediaa omalla välilehdelläsi.",
       "howItWorks": "Miten se toimii",
-      "workflow": "Kun työnkulku tai keskustelu pyytää ChatGPT:ltä tai Geminiltä kuvaa tai videota, NodeTool löytää avoimen chatgpt.com- tai gemini.google.com-välilehtesi ja lähettää kehotteen sivuston oman sivun kautta. Valmis tiedosto palaa NodeTooliin. Salasanasi ja evästeesi pysyvät Chromessa, ja jokainen pyyntö näkyy ChatGPT- tai Gemini-historiassasi.",
-      "debuggingNotice": "Chrome näyttää pyynnön aikana palkin ”Nodetool is debugging this browser”. Laajennus ei tee mitään muilla välilehdillä.",
+      "workflow": "Kun työnkulku tai keskustelu pyytää ChatGPT:ltä tai Geminiltä kuvaa tai videota, Wisa löytää avoimen chatgpt.com- tai gemini.google.com-välilehtesi ja lähettää kehotteen sivuston oman sivun kautta. Valmis tiedosto palaa NodeTooliin. Salasanasi ja evästeesi pysyvät Chromessa, ja jokainen pyyntö näkyy ChatGPT- tai Gemini-historiassasi.",
+      "debuggingNotice": "Chrome näyttää pyynnön aikana palkin ”Wisa is debugging this browser”. Laajennus ei tee mitään muilla välilehdillä.",
       "setup": "Ota käyttöön",
       "step1": "Anna Chromen käynnistää NodeToolin selainsilta.",
-      "bridgeRegistered": "Valmis. NodeTool rekisteröi siltansa selaimiisi.",
+      "bridgeRegistered": "Valmis. Wisa rekisteröi siltansa selaimiisi.",
       "registering": "Rekisteröidään selaimiin…",
       "registrationFailed": "Selainsillan rekisteröinti epäonnistui",
       "tryAgain": "Yritä uudelleen",
@@ -13189,7 +13189,7 @@
       "downloadExtension": "Lataa laajennus",
       "step3": "Avaa chrome://extensions, ota Kehittäjätila käyttöön, napsauta Lataa pakkaamaton laajennus ja valitse kyseinen kansio.",
       "copyAddress": "Kopioi osoite",
-      "extensionAddressHelp": "Chrome ei avaa tätä osoitetta linkistä, joten liitä se osoiteriville. Jos NodeTool on jo luettelossa, napsauta sen uudelleenlatauspainiketta.",
+      "extensionAddressHelp": "Chrome ei avaa tätä osoitetta linkistä, joten liitä se osoiteriville. Jos Wisa on jo luettelossa, napsauta sen uudelleenlatauspainiketta.",
       "step4": "Kirjaudu ChatGPT:hen ja Geminiin Chromessa ja pidä nämä välilehdet auki."
     },
     "groupNode": {
@@ -13242,7 +13242,7 @@
       "freeTierLabel": "Ilmaistaso",
       "freeTierTooltip": "OpenRouter rajoittaa ilmaisia malleja minuutti- ja päiväkohtaisesti. Agenttiajot tekevät paljon pyyntöjä, joten ne jumittuvat tai epäonnistuvat usein ilmaisella mallilla. Saman mallin maksullinen reitti ei kuulu tämän rajan piiriin.",
       "defaultLabel": "Agenttien oletus",
-      "defaultTooltip": "NodeTool käyttää tätä mallia oletuksena agenttityöhön. Sitä ei ole vielä arvioitu tehtäväkohtaisesti: teksti-, kuva- tai videotyön testituloksia ei ole julkaistu."
+      "defaultTooltip": "Wisa käyttää tätä mallia oletuksena agenttityöhön. Sitä ei ole vielä arvioitu tehtäväkohtaisesti: teksti-, kuva- tai videotyön testituloksia ei ole julkaistu."
     },
     "searchLanguageModels": "Hae kielimalleja",
     "installProviderToUseModel": "Asenna {{installLabel}}, jotta voit käyttää tätä mallia.",
@@ -14365,7 +14365,7 @@
       "notInstalledTitle": "{{name}} ei ole asennettu",
       "openPackageManager": "Avaa paketinhallinta",
       "close": "Sulje",
-      "desktopOnlyDescription": "Tämä tarvitsee ohjelman {{name}}. Vain työpöytäsovellus voi asentaa sen. Asenna se paketinhallinnassa koneella, jolla NodeTool toimii.",
+      "desktopOnlyDescription": "Tämä tarvitsee ohjelman {{name}}. Vain työpöytäsovellus voi asentaa sen. Asenna se paketinhallinnassa koneella, jolla Wisa toimii.",
       "installedTitle": "{{name}} on asennettu",
       "done": "Valmis",
       "tryAgain": "Yritä käyttää sitä uudelleen.",
@@ -14412,8 +14412,8 @@
       "tryAgainLater": "Yritä myöhemmin uudelleen.",
       "cloudLoadFailure": "Pilvidokumentteja ei voitu luetella: {{error}}",
       "cloudLoadFailureSummary": "Cloud documents failed to list in the desktop app",
-      "cloudWindowStarting": "NodeTool käynnistyy vielä. Avaa pilviasiakirja uudelleen hetken kuluttua.",
-      "cloudWindowSignedOut": "Kirjaudu NodeTool Cloudiin avataksesi tämän asiakirjan.",
+      "cloudWindowStarting": "Wisa käynnistyy vielä. Avaa pilviasiakirja uudelleen hetken kuluttua.",
+      "cloudWindowSignedOut": "Kirjaudu Wisa Cloudiin avataksesi tämän asiakirjan.",
       "noMatching": "Ei vastaavia dokumentteja",
       "noMatchingDescription": "Tämä hakee vain dokumentteja. Keskustelut ovat Keskusteluissa ja lähetetyt tiedostot Kirjastossa.",
       "noDocuments": "Ei vielä dokumentteja",
@@ -14677,7 +14677,7 @@
       "getKey": "Hanki avain palvelusta {{provider}}",
       "saveAnyway": "Tallenna silti",
       "rejectedKey": "Palveluntarjoaja hylkäsi tämän avaimen.",
-      "regionSwitched": "{{provider}} hyväksyi tämän avaimen Manner-Kiinan palvelimellaan. NodeTool käyttää nyt sitä palvelinta.",
+      "regionSwitched": "{{provider}} hyväksyi tämän avaimen Manner-Kiinan palvelimellaan. Wisa käyttää nyt sitä palvelinta.",
       "hfMirrorNote": "Eikö huggingface.co vastaa? Aseta peilipalvelin, kuten https://hf-mirror.com, kohdassa Asetukset → Integraatiot → HF endpoint."
     },
     "hardware": {
@@ -17789,7 +17789,7 @@
       "download": "Lataa {{name}}",
       "learnMore": "Lue lisää",
       "localEngines": "Paikalliset moottorit",
-      "localEnginesDescription": "NodeTool suorittaa malleja näiden moottoreiden avulla. Ollama on helpoin aloitus; muut avaavat käyttöön lisää mallityyppejä.",
+      "localEnginesDescription": "Wisa suorittaa malleja näiden moottoreiden avulla. Ollama on helpoin aloitus; muut avaavat käyttöön lisää mallityyppejä.",
       "nodePacks": {
         "huggingFace": {
           "description": "Paikalliset kuva-, ääni- ja puhemallit Diffusersin ja Transformersin kautta."
@@ -17806,7 +17806,7 @@
         },
         "ollama": {
           "tagline": "Paikalliset LLM:t yhdellä napsautuksella",
-          "description": "Yksinkertaisin tapa suorittaa keskustelu- ja päättelymalleja paikallisesti. Nouda malli nimellä, ja se toimii GPU:llasi tai CPU:llasi. Ollama on erillinen sovellus: asenna se osoitteesta ollama.com ja pidä se käynnissä, niin NodeTool yhdistää siihen."
+          "description": "Yksinkertaisin tapa suorittaa keskustelu- ja päättelymalleja paikallisesti. Nouda malli nimellä, ja se toimii GPU:llasi tai CPU:llasi. Ollama on erillinen sovellus: asenna se osoitteesta ollama.com ja pidä se käynnissä, niin Wisa yhdistää siihen."
         },
         "node-llama-cpp": {
           "tagline": "GGUF-mallit prosessin sisällä",
@@ -20350,10 +20350,10 @@
   "onePassword": {
     "useOnePassword": "Käytä 1Passwordia",
     "title": "Käytä avainta 1Passwordista",
-    "connectIntro": "NodeTool lukee avaimen 1Password-sovelluksesta aina, kun sitä käytetään, joten avainta ei koskaan tallenneta NodeTooliin. Ota 1Password-sovelluksen asetuksista käyttöön SDK-integraatio. Kirjoita sitten tilisi nimi sellaisena kuin se näkyy sovelluksen sivupalkin yläosassa.",
+    "connectIntro": "Wisa lukee avaimen 1Password-sovelluksesta aina, kun sitä käytetään, joten avainta ei koskaan tallenneta NodeTooliin. Ota 1Password-sovelluksen asetuksista käyttöön SDK-integraatio. Kirjoita sitten tilisi nimi sellaisena kuin se näkyy sovelluksen sivupalkin yläosassa.",
     "accountLabel": "1Password-tili",
     "accountPlaceholder": "my.1password.com",
-    "approveHint": "Hyväksy NodeTool, kun 1Password-sovellus kysyy.",
+    "approveHint": "Hyväksy Wisa, kun 1Password-sovellus kysyy.",
     "connect": "Yhdistä",
     "connecting": "Odotetaan 1Passwordia",
     "connectFailed": "1Password-yhteys epäonnistui: {{message}}",
@@ -20368,7 +20368,7 @@
     "noItemsMatch": "Mikään kohde ei vastaa hakua.",
     "chooseItem": "Valitse kohde ja sitten kenttä, jossa avain on.",
     "noFields": "Tässä kohteessa ei ole kenttiä.",
-    "pickedHelp": "1Passwordista: {{path}}. NodeTool lukee sen aina, kun avainta käytetään."
+    "pickedHelp": "1Passwordista: {{path}}. Wisa lukee sen aina, kun avainta käytetään."
   },
   "timelineSimpleMode": {
     "modeLabel": "Editorin tila",
@@ -20745,19 +20745,19 @@
     },
     "migration": {
       "title": "Siirrä projektit kansioihin",
-      "intro": "NodeTool tallentaa nyt jokaisen projektin omaan kansioonsa tällä tietokoneella. Tiedostosi, työnkulkusi ja aikajanasi siirretään sinne, ja voit avata ne muissa sovelluksissa.",
+      "intro": "Wisa tallentaa nyt jokaisen projektin omaan kansioonsa tällä tietokoneella. Tiedostosi, työnkulkusi ja aikajanasi siirretään sinne, ja voit avata ne muissa sovelluksissa.",
       "planProjects": "Projektit, jotka saavat kansion",
       "planFiles": "Siirrettävät tiedostot",
       "planWorkflows": "Tiedostoina tallennettavat työnkulut",
       "planTimelines": "Tiedostoina tallennettavat aikajanat",
       "extraTitle": "Projektit, joilla on useita kansioita",
-      "extraBody": "Jokainen näistä projekteista säilyttää yhden kansion. NodeTool lopettaa muiden näyttämisen, ja niiden tiedostot jäävät paikoilleen.",
+      "extraBody": "Jokainen näistä projekteista säilyttää yhden kansion. Wisa lopettaa muiden näyttämisen, ja niiden tiedostot jäävät paikoilleen.",
       "extraKeeps": "{{project}} säilyttää kansion {{folder}}",
       "extraHidden": "Ei enää näkyvissä: {{folder}}",
       "location": "Sijainti",
       "changeLocation": "Vaihda sijaintia",
       "locationError": "Tätä sijaintia ei voi käyttää: {{error}}",
-      "permissionWarning": "macOS kysyy, saako NodeTool käyttää tätä kansiota. Valitse Salli tai valitse kansio, joka ei ole Dokumentit-, Työpöytä-, Lataukset- eikä iCloud Drive -kansiossa eikä ulkoisella asemalla.",
+      "permissionWarning": "macOS kysyy, saako Wisa käyttää tätä kansiota. Valitse Salli tai valitse kansio, joka ei ole Dokumentit-, Työpöytä-, Lataukset- eikä iCloud Drive -kansiossa eikä ulkoisella asemalla.",
       "safety": "Mitään ei katoa. Jokainen tiedosto kopioidaan ja tarkistetaan ennen kuin sen vanha kopio poistetaan. Voit jatkaa työskentelyä tiedostojen siirtyessä.",
       "later": "Ei nyt",
       "confirm": "Siirrä tiedostot",
@@ -20828,7 +20828,7 @@
     "neverUsed": "Ei käytetty kirjautumisen jälkeen",
     "end": "Lopeta istunto",
     "confirmTitle": "Lopetetaanko tämä istunto?",
-    "confirmBody": "NodeTool-työpöytäsovellukset laitteella {{device}} kirjautuvat ulos minuutin kuluessa.",
+    "confirmBody": "Wisa-työpöytäsovellukset laitteella {{device}} kirjautuvat ulos minuutin kuluessa.",
     "cancel": "Peruuta",
     "ended": "Istunto lopetettiin.",
     "endError": "Istuntoa ei voitu lopettaa: {{error}}",
@@ -20895,7 +20895,7 @@
     }
   },
   "cloudAccount": {
-    "title": "NodeTool Cloud -tili",
+    "title": "Wisa Cloud -tili",
     "description": "Yksi kirjautuminen tälle sovellukselle, solmueditorille ja aikajanalle tällä tietokoneella. Kirjautuminen sisään tai ulos täällä koskee kaikkia kolmea.",
     "signedInAs": "Kirjautunut käyttäjänä {{name}}",
     "server": "Palvelin: {{server}}",
@@ -20903,7 +20903,7 @@
     "signingIn": "Viimeistele kirjautuminen selaimessa",
     "serverEndPending": "Kirjauduttu ulos, istuntoa ei ole vielä päätetty palvelimella",
     "cloudOff": "Pilviominaisuudet ovat pois päältä tällä tietokoneella",
-    "noKeychain": "Tällä tietokoneella ei ole tunnistetietojen säilöä, joten kirjautuminen kestää, kunnes NodeTool suljetaan.",
+    "noKeychain": "Tällä tietokoneella ei ole tunnistetietojen säilöä, joten kirjautuminen kestää, kunnes Wisa suljetaan.",
     "signIn": "Kirjaudu sisään",
     "cancel": "Peruuta",
     "signOut": "Kirjaudu ulos",
@@ -20915,7 +20915,7 @@
       "waiting_other": "{{count}} pilviasiakirjassa on muutoksia, joita ei ole vielä lähetetty.",
       "unsent_one": "Palvelin hylkäsi {{count}} pilviasiakirjan muutokset.",
       "unsent_other": "Palvelin hylkäsi {{count}} pilviasiakirjan muutokset.",
-      "unknown": "NodeTool ei voinut tarkistaa lähettämättömiä muutoksia.",
+      "unknown": "Wisa ei voinut tarkistaa lähettämättömiä muutoksia.",
       "kept": "Jos kirjaudut ulos nyt, muutokset jäävät tälle tietokoneelle ja lähetetään, kun kirjaudut uudelleen sisään tällä tilillä.",
       "keep": "Säilytä tällä tietokoneella ja kirjaudu ulos",
       "wait": "Odota lähetystä",

@@ -22,7 +22,7 @@ const JOB = "summarize-text-job";
 const m = castMessages(WF, JOB);
 
 const ARTICLE =
-  "NodeTool is a visual platform for building AI workflows. Instead of writing " +
+  "Wisa is a visual platform for building AI workflows. Instead of writing " +
   "code, you connect nodes on a canvas — inputs, models, and outputs — and run " +
   "them as a graph. Each node does one job and passes its result to the next, " +
   "so you can prototype an idea, watch live output appear on the canvas, and " +
@@ -30,7 +30,7 @@ const ARTICLE =
 
 // Stream the summary in believable LLM-sized chunks.
 const SUMMARY_TOKENS = [
-  "NodeTool lets you build ",
+  "Wisa lets you build ",
   "AI workflows visually — ",
   "connect nodes on a canvas, ",
   "run them as a graph, ",

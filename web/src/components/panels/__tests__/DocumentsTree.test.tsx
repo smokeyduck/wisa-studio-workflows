@@ -692,11 +692,11 @@ it("lists the account's cloud documents and opens them with their origin, withou
 });
 
 it("says when the cloud documents could not be listed, and keeps the local ones", () => {
-  mockCloudGroups = { groups: [], error: new Error("NodeTool Cloud could not be reached.") };
+  mockCloudGroups = { groups: [], error: new Error("Wisa Cloud could not be reached.") };
   renderTree();
 
   expect(
-    screen.getByText("Cloud documents could not be listed: NodeTool Cloud could not be reached.")
+    screen.getByText("Cloud documents could not be listed: Wisa Cloud could not be reached.")
   ).toBeInTheDocument();
   expect(screen.getByText("Campaign Generator")).toBeInTheDocument();
 });
@@ -721,7 +721,7 @@ it("says when the cloud window cannot open yet", async () => {
   await user.click(screen.getByRole("treeitem", { name: /^Cloud Flow Workflow$/ }));
   await waitFor(() =>
     expect(useNotificationStore.getState().notifications.map((n) => n.content)).toContain(
-      "NodeTool is still starting. Open the cloud document again in a moment."
+      "Wisa is still starting. Open the cloud document again in a moment."
     )
   );
 });

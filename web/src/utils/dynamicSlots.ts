@@ -185,7 +185,7 @@ const NUMERIC_TYPES: ReadonlySet<string> = new Set(["int", "float", "number"]);
 /**
  * Type of a runtime value, as the runner sees it. Mirrors `inferValueType` in
  * `packages/kernel/src/dynamic-slots.ts` — notably, a tagged ref carries its
- * NodeTool type inline (`{ type: "image", … }`), so an image ref is an
+ * Wisa type inline (`{ type: "image", … }`), so an image ref is an
  * `image`, not an anonymous object.
  *
  * `undefined` means nothing can be said (null/undefined), which callers read

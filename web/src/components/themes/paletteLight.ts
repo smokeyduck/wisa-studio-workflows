@@ -297,7 +297,7 @@ export const paletteLight: NonNullable<ColorSystemOptions["palette"]> = {
   },
   divider: "#E4E4E7",
   // MUI derives these from fixed grey indices that assume a light-to-dark
-  // scale. The NodeTool grey scale runs dark-to-light in this scheme, so the
+  // scale. The Wisa grey scale runs dark-to-light in this scheme, so the
   // defaults would draw near-black chip outlines and switch tracks.
   AppBar: { defaultBg: wisa.pane },
   Avatar: { defaultBg: "#CDCDD3" },

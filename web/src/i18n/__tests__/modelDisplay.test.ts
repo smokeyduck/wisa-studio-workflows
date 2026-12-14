@@ -21,7 +21,7 @@ it.each([["fable", "Fable"], ["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "
 it("uses the resolved execution kind and preserves runtime names and custom reasons", () => {
   const original: ModelExecutionAvailability = {
     kind: "server", state: "ready", label: "Server", execution_site: "nodetool_host",
-    runtime_name: "Local runtime 2", reason: "Runs through Local runtime 2 on the NodeTool host."
+    runtime_name: "Local runtime 2", reason: "Runs through Local runtime 2 on the Wisa host."
   };
   const local = executionForDisplay({ execution: original }, true);
   expect(modelExecutionCopy(local, undefined, vi.t, original)).toEqual({

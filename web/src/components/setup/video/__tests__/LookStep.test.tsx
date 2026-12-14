@@ -610,7 +610,7 @@ describe("LookStep body", () => {
 });
 
 /**
- * The curated tiles are NodeTool's own managed models, which only the cloud
+ * The curated tiles are Wisa's own managed models, which only the cloud
  * `nodetool` provider reports. A BYOK or desktop install reports none of them
  * while offering several video providers of its own, and the step read that as
  * a setup problem: every tile disabled, "your providers offer no video model",

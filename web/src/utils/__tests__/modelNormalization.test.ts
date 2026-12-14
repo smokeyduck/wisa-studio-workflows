@@ -16,7 +16,7 @@ describe("modelNormalization", () => {
       kind: "server" as const,
       state: "ready" as const,
       label: "Server" as const,
-      reason: "Runs through Ollama on the NodeTool host.",
+      reason: "Runs through Ollama on the Wisa host.",
       execution_site: "nodetool_host" as const,
       runtime_name: "Ollama"
     };

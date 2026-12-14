@@ -2,7 +2,7 @@
 
 ## Overview
 
-The NodeTool client now supports real-time resource change notifications over the WebSocket connection. When database resources are created, updated, or deleted on the backend, the client automatically receives notifications and updates its local cache accordingly.
+The Wisa client now supports real-time resource change notifications over the WebSocket connection. When database resources are created, updated, or deleted on the backend, the client automatically receives notifications and updates its local cache accordingly.
 
 ## How It Works
 

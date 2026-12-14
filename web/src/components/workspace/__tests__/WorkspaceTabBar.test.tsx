@@ -111,7 +111,7 @@ describe("WorkspaceTabBar", () => {
     );
 
     try {
-      expect(screen.getByRole("img", { name: "WISA Studio" })).toBeVisible();
+      expect(screen.getByRole("img", { name: "Wisa" })).toBeVisible();
       await user.click(screen.getByRole("combobox", { name: /Language/ }));
       await user.click(screen.getByRole("option", { name: "Tiếng Việt" }));
       expect(screen.getByRole("button", { name: "Mở hoặc tạo thẻ" })).toBeVisible();

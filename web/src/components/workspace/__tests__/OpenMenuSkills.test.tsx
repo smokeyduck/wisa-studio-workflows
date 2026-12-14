@@ -25,7 +25,7 @@ describe("OpenMenu skills", () => {
       expect(mockOpenMenu.createSkill).toHaveBeenCalledWith({
         id: "minted-skill-id",
         name: expect.stringMatching(/^skill-[a-z0-9]+$/),
-        description: "A reusable skill for the NodeTool agent.",
+        description: "A reusable skill for the Wisa agent.",
         content:
           "# New skill\n\nDescribe what this skill does and when the agent should use it."
       })

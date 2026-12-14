@@ -200,7 +200,7 @@ export const useFileHandlers = () => {
         const jsonContent = await file.text();
         const jsonData = JSON.parse(jsonContent) as unknown;
         if (isNodetoolWorkflowJson(jsonData)) {
-          console.info("[drop/json] Detected NodeTool workflow JSON", {
+          console.info("[drop/json] Detected Wisa workflow JSON", {
             name: file.name
           });
           try {
@@ -217,7 +217,7 @@ export const useFileHandlers = () => {
             navigate(`/editor/${createdWorkflow.id}`);
             return { success: true, data: createdWorkflow };
           } catch (error) {
-            console.error("[drop/json] Failed creating workflow from NodeTool JSON", {
+            console.error("[drop/json] Failed creating workflow from Wisa JSON", {
               name: file.name,
               error
             });

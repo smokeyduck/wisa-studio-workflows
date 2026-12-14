@@ -1,6 +1,6 @@
 // Ask before reloading a tab that a new deploy left behind.
 //
-// NodeTool ships web/dist wholesale per deploy, so every content-hashed asset
+// Wisa ships web/dist wholesale per deploy, so every content-hashed asset
 // changes at once and an open tab keeps running the old bundle. Its lazy
 // chunks then 404 and Vite fires `vite:preloadError`. Reloading picks up the
 // fresh index.html, but doing it unasked drops the user out of what they were

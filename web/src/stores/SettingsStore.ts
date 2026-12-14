@@ -55,7 +55,7 @@ export interface Settings {
   soundNotifications: boolean;
   /**
    * Show a desktop notification when a run or chat reply finishes while
-   * NodeTool is not focused.
+   * Wisa is not focused.
    */
   systemNotifications: boolean;
   /**
@@ -348,7 +348,7 @@ export const useSettingsStore = create<SettingsStore>()(
         if (!isThemeContrast(settings.themeContrast)) {
           settings.themeContrast = DEFAULT_THEME_CONTRAST;
         }
-        // The NodeTool keyboard layout was removed. A stored value that is not
+        // The Wisa keyboard layout was removed. A stored value that is not
         // a current preset falls back to Premiere.
         if (
           settings.timelineKeyboardPreset !== "premiere" &&

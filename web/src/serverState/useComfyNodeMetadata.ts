@@ -5,7 +5,7 @@
  * `/api/comfy/nodes` returns one `comfy.<ClassName>` metadata record per
  * ComfyUI node class the selected target serves. The catalog depends on the
  * user's settings, so it is fetched on demand rather than at boot. The records render with the standard `BaseNode`, which is what
- * lets the NodeTool graph editor edit Comfy graphs unchanged.
+ * lets the Wisa graph editor edit Comfy graphs unchanged.
  */
 import { useEffect, useState } from "react";
 import { COMFY_NODE_PREFIX } from "@nodetool-ai/protocol";

@@ -8,7 +8,7 @@ import { parseAssistReply, type AssistReply } from "../storyboard/text/storyboar
 export type { AssistReply };
 
 export const DOCUMENT_ASSIST_SYSTEM_PROMPT = [
-  "You are a writing assistant inside NodeTool's document editor. The author selected a passage of a Markdown document and gave an instruction about it.",
+  "You are a writing assistant inside Wisa's document editor. The author selected a passage of a Markdown document and gave an instruction about it.",
   "Treat the passage as part of the whole document: weigh its purpose, its structure and the text around the passage.",
   "Keep the author's voice. Write in the language of the document unless the instruction says otherwise.",
   'Use mode "replace" when the instruction asks for a change to the passage. Then <text> holds only the replacement for the selected text, as plain text with inline Markdown.',

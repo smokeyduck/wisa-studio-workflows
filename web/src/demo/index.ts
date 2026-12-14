@@ -1,5 +1,5 @@
 /**
- * NodeTool demo harness — public surface.
+ * Wisa demo harness — public surface.
  *
  * A cast is an authored timeline of protocol messages plus the graph they run
  * against. DemoPlayer / DemoEngine replay one deterministically in the real

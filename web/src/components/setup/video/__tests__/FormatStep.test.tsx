@@ -48,7 +48,7 @@ const renderStep = () =>
 beforeEach(() => {
   save.mockClear();
   languageModels = [
-    { id: "nodetool/director", provider: "nodetool", name: "NodeTool Director" },
+    { id: "nodetool/director", provider: "nodetool", name: "Wisa Director" },
     { id: "gpt-5", provider: "openai", name: "GPT-5" }
   ];
   useTimelineStore.getState().reset();

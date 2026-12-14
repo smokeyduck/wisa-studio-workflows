@@ -31,7 +31,7 @@ export interface OnboardingProvider {
   /**
    * Authentication is OAuth-only — there is no API key to store, so the card
    * offers sign-in and nothing else. `secretKey` is a display id, not a secret
-   * NodeTool persists.
+   * Wisa persists.
    */
   oauthOnly?: boolean;
   /**

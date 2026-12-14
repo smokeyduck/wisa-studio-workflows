@@ -1,8 +1,8 @@
 /**
  * Documentation Screenshot Capture
  *
- * Takes screenshots of the real NodeTool UI. API calls are handled by the
- * real NodeTool backend (started by globalSetup.ts) running with an in-memory
+ * Takes screenshots of the real Wisa UI. API calls are handled by the
+ * real Wisa backend (started by globalSetup.ts) running with an in-memory
  * SQLite database pre-seeded with realistic mock data.
  *
  * Usage:
@@ -475,7 +475,7 @@ async function paintSchemeBackground(
 /**
  * Navigate to a page and wait for the app shell to finish loading.
  *
- * The app renders a "Loading NodeTool…" spinner until /api/nodes/metadata
+ * The app renders a "Loading Wisa…" spinner until /api/nodes/metadata
  * returns. A naive `networkidle` wait can race with that fetch, producing
  * black screenshots. We explicitly wait for the spinner element to disappear
  * before taking the picture.
@@ -495,7 +495,7 @@ async function gotoPage(
   // selector survives style refactors. The wait is generous because the dev
   // server may transpile metadata-heavy modules on first hit.
   const loadingOverlay = page.locator(
-    '[role="status"][aria-label="Loading NodeTool"]'
+    '[role="status"][aria-label="Loading Wisa"]'
   );
   if ((await loadingOverlay.count()) > 0) {
     await loadingOverlay.first().waitFor({ state: "hidden", timeout: 30_000 });

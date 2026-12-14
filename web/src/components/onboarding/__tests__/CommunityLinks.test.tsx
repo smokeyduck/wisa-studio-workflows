@@ -28,10 +28,10 @@ describe("CommunityLinks", () => {
     openSpy.mockRestore();
   });
 
-  it("says NodeTool is open source, inside a labelled group", () => {
+  it("says Wisa is open source, inside a labelled group", () => {
     renderLinks();
     const group = screen.getByRole("group", { name: "Community" });
-    expect(group).toHaveTextContent("NodeTool is open source.");
+    expect(group).toHaveTextContent("Wisa is open source.");
   });
 
   it("opens the repository from Star on GitHub", async () => {

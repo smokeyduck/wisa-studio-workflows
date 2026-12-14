@@ -232,7 +232,7 @@ describe("refreshWorkflow — external change merges into a dirty canvas", () =>
       currentWorkflowId: "wf-1"
     }));
 
-    // The file was edited outside NodeTool: A and B changed there, and the
+    // The file was edited outside Wisa: A and B changed there, and the
     // reconcile imported it.
     fetchWorkflowById.mockResolvedValue({
       ...baseWorkflow,

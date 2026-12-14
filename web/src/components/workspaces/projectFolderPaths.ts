@@ -1,6 +1,6 @@
 import type { FileManagerKind } from "../../utils/platform";
 
-/** NodeTool's own directory in a project folder. The Files tree never shows it. */
+/** Wisa's own directory in a project folder. The Files tree never shows it. */
 export const PROJECT_METADATA_DIR = ".nodetool";
 
 /** True for the reserved directory at the root of a project folder. */

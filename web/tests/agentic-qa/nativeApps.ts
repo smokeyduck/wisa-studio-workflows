@@ -1,5 +1,5 @@
 /**
- * The native NodeTool apps a desktop participant can be given, and how each
+ * The native Wisa apps a desktop participant can be given, and how each
  * starts against a study backend. Paths are the build directories each
  * app's README configures, relative to the repository root.
  */

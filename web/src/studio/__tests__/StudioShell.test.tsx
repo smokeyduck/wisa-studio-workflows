@@ -27,12 +27,12 @@ it("brands the localized Studio page title and does not translate a stored docum
     </ThemeProvider></I18nextProvider></MemoryRouter>
   );
   const { rerender } = render(page());
-  expect(document.title).toBe("Chỉnh sửa video · WISA Studio");
+  expect(document.title).toBe("Chỉnh sửa video · Wisa");
   await act(() => i18n.changeLanguage("en"));
-  expect(document.title).toBe("Edit video · WISA Studio");
+  expect(document.title).toBe("Edit video · Wisa");
   rerender(page("overlay 1"));
-  expect(document.title).toBe("overlay 1 · WISA Studio");
+  expect(document.title).toBe("overlay 1 · Wisa");
   await act(() => i18n.changeLanguage("vi"));
-  expect(document.title).toBe("overlay 1 · WISA Studio");
+  expect(document.title).toBe("overlay 1 · Wisa");
   expect(screen.getByText("Chỉnh sửa video")).toBeInTheDocument();
 });

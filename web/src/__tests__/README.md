@@ -1,6 +1,6 @@
-# Testing in NodeTool
+# Testing in Wisa
 
-This directory contains tests for the NodeTool web application.
+This directory contains tests for the Wisa web application.
 
 ## Testing Structure
 

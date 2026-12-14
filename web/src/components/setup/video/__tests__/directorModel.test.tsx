@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  *
  * The beats are drafted by a model the creator can pick, and never by one this
- * server cannot serve: the step used to run the curated NodeTool director
+ * server cannot serve: the step used to run the curated Wisa director
  * unconditionally and failed at the button with
  * `missing NODETOOL_PLATFORM_ANTHROPIC_KEY`.
  */
@@ -34,7 +34,7 @@ jest.mock("../../../../hooks/useModelsByProvider", () => ({
 const DIRECTOR = {
   id: "nodetool/director",
   provider: "nodetool",
-  name: "NodeTool Director"
+  name: "Wisa Director"
 };
 const GPT = { id: "gpt-5", provider: "openai", name: "GPT-5" };
 

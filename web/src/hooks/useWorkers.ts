@@ -156,7 +156,7 @@ const findAttached = (instances: WorkerInstance[]): WorkerInstance | null =>
   instances.find((instance) => instance.status === "attached") ?? null;
 
 /**
- * The instance this NodeTool is attached to, or null. Mounts only the instance
+ * The instance this Wisa is attached to, or null. Mounts only the instance
  * registry query — callers that just need the active worker should use this
  * rather than `useWorkers`, which also mounts the profile and API-key queries
  * and builds the eleven lifecycle mutations.
@@ -169,7 +169,7 @@ export const useActiveWorker = (): WorkerInstance | null => {
 interface UseWorkersResult {
   profiles: WorkerProfile[];
   instances: WorkerInstance[];
-  /** The instance the local NodeTool instance has attached to, if any. */
+  /** The instance the local Wisa instance has attached to, if any. */
   activeWorker: WorkerInstance | null;
   profilesQuery: UseQueryResult<WorkerProfile[], Error>;
   instancesQuery: UseQueryResult<WorkerInstance[], Error>;

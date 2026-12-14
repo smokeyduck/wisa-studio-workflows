@@ -1,5 +1,5 @@
 /**
- * Desktop notifications for events the user would miss while NodeTool is in
+ * Desktop notifications for events the user would miss while Wisa is in
  * the background: a finished run, a chat reply, a landed generation.
  *
  * Nothing is shown while the app has focus, since the in-app toast and the
@@ -11,19 +11,19 @@
 import { useSettingsStore } from "../stores/SettingsStore";
 
 export interface SystemNotificationOptions {
-  /** Defaults to "NodeTool". */
+  /** Defaults to "Wisa". */
   title?: string;
   body: string;
   /** A later notification with the same tag replaces this one. */
   tag?: string;
 }
 
-const DEFAULT_TITLE = "NodeTool";
+const DEFAULT_TITLE = "Wisa";
 
 const browserNotifications = (): typeof Notification | undefined =>
   typeof Notification === "undefined" ? undefined : Notification;
 
-/** Whether NodeTool is the window the user is looking at. */
+/** Whether Wisa is the window the user is looking at. */
 export function isAppFocused(): boolean {
   if (typeof document === "undefined") {
     return true;

@@ -1,9 +1,9 @@
 /**
- * Invite the user once, ever, to star the NodeTool repository on GitHub.
+ * Invite the user once, ever, to star the Wisa repository on GitHub.
  *
  * The invitation waits until the user has spent GITHUB_STAR_PROMPT_AFTER_MS
  * with the app open and focused, summed across sessions, so it reaches people
- * who have actually used NodeTool rather than anyone who just opened it. It is
+ * who have actually used Wisa rather than anyone who just opened it. It is
  * a regular toast with a "Star on GitHub" action and a close button, and it is
  * marked as shown the moment it appears, so dismissing it or ignoring it until
  * it fades both count. Both values persist in the onboarding store.

@@ -1,6 +1,6 @@
 # Drag & Drop Library
 
-Unified, type-safe drag and drop system for NodeTool.
+Unified, type-safe drag and drop system for Wisa.
 
 ## Quick Start
 

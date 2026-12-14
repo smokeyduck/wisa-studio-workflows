@@ -2,7 +2,7 @@
  * The bug-report form. Collects what happened, shows exactly which data will
  * leave the machine, and builds a zip of what the reporter left checked.
  *
- * Where the zip goes depends on where NodeTool runs. A local install or the
+ * Where the zip goes depends on where Wisa runs. A local install or the
  * desktop app saves it as a download and opens a pre-filled GitHub issue, so
  * no server holds a reporter's prompts. The hosted app sends the report to
  * its own backend (`bugReports.submit`), so a reporter needs no GitHub account.

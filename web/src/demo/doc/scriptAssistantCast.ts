@@ -44,7 +44,7 @@ const cast = [
 ];
 
 const LINES = [
-  scriptLine("line-1", "spk-host", "So — what does NodeTool actually do?"),
+  scriptLine("line-1", "spk-host", "So — what does Wisa actually do?"),
   scriptLine(
     "line-2",
     "spk-guest",
@@ -103,7 +103,7 @@ export const scriptAssistantCast: ScriptDocCast = {
   },
 
   doc: {
-    title: "What is NodeTool?",
+    title: "What is Wisa?",
     cast: [],
     sections: [scriptSection("sec-1", "Cold open", [])],
     timelineId: null,

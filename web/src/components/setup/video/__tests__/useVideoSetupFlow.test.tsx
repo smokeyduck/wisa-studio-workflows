@@ -87,7 +87,7 @@ beforeEach(() => {
   mockRpc.mockReset();
   mockRpc.mockImplementation(async () => ({}));
   languageModels = [
-    { id: "nodetool/director", provider: "nodetool", name: "NodeTool Director" }
+    { id: "nodetool/director", provider: "nodetool", name: "Wisa Director" }
   ];
 });
 

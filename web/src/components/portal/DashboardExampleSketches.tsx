@@ -91,7 +91,7 @@ const DashboardExampleSketches = () => {
       </FlexColumn>
       <TabGroup
         aria-label={t("pass3_16.portal.sketches.categoryTabsLabel")}
-        tabs={["All", "NodeTool", "Ads", "Movies", "Art studies"].map(
+        tabs={["All", "Wisa", "Ads", "Movies", "Art studies"].map(
           (categoryValue) => ({
             value: categoryValue,
             label: t(

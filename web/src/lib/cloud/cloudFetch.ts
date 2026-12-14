@@ -24,10 +24,10 @@ export class CloudRequestError extends Error {
   constructor(readonly code: CloudRequestErrorCode) {
     super(
       code === "SIGNED_OUT"
-        ? "Signed out of NodeTool Cloud. Sign in again to open cloud documents."
+        ? "Signed out of Wisa Cloud. Sign in again to open cloud documents."
         : code === "REFUSED"
           ? "The desktop app does not send this request to the cloud."
-          : "NodeTool Cloud could not be reached."
+          : "Wisa Cloud could not be reached."
     );
     this.name = "CloudRequestError";
   }

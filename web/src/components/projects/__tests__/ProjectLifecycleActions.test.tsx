@@ -45,11 +45,11 @@ type Folder = {
 
 const TRASH_TEXT = "The project folder moves to the trash.";
 const KEEP_TEXT =
-  "The project folder stays where it is with every file in it. NodeTool removes only the .nodetool folder inside it.";
+  "The project folder stays where it is with every file in it. Wisa removes only the .nodetool folder inside it.";
 const REMOVE_TEXT =
   "The project folder and every file in it are deleted from cloud storage.";
 const MISSING_TEXT =
-  "The project folder cannot be reached, so NodeTool leaves it as it is.";
+  "The project folder cannot be reached, so Wisa leaves it as it is.";
 
 /** Open the delete dialog for a project with `folder` and return its text. */
 async function openDeleteDialog(folder: Folder | null): Promise<HTMLElement> {
@@ -76,7 +76,7 @@ beforeEach(() => {
 });
 
 describe("ProjectLifecycleActions delete confirmation", () => {
-  it("says a folder NodeTool created moves to the trash, and shows its path", async () => {
+  it("says a folder Wisa created moves to the trash, and shows its path", async () => {
     const dialog = await openDeleteDialog({
       path: "/home/me/NodeTool/My Film",
       origin: "created",

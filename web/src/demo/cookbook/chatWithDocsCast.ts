@@ -33,7 +33,7 @@ const WF = "wf-cookbook-chat-with-docs";
 const JOB = "cookbook-chat-with-docs-job";
 const m = castMessages(WF, JOB);
 
-const QUESTION = "How do I deploy a NodeTool server?";
+const QUESTION = "How do I deploy a Wisa server?";
 const PASSAGES = [
   "Deploy with Docker: `nodetool serve --host 0.0.0.0`.",
   "RunPod, GCP, and Supabase targets are configured in deployment.yaml.",

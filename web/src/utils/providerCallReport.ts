@@ -67,7 +67,7 @@ export function formatProviderCallFailure(failure: ProviderCallFailed): string {
     const source =
       failure.request_source === "wire"
         ? "the body sent to the provider"
-        : "the arguments NodeTool passed";
+        : "the arguments Wisa passed";
     parts.push(
       "",
       `--- Request (${source}, redacted and truncated) ---`,

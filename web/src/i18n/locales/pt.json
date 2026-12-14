@@ -72,7 +72,7 @@
       "noRequestDescription": "Esta página precisa de um request_id. Reinicie a conexão do seu cliente MCP.",
       "expiredTitle": "Solicitação expirada ou já processada",
       "expiredDescription": "Esta solicitação de autorização não é mais válida. Reinicie a conexão do seu cliente MCP.",
-      "connectSubtitle": "deseja se conectar à sua conta NodeTool.",
+      "connectSubtitle": "deseja se conectar à sua conta Wisa.",
       "redirectsTo": "Redireciona para",
       "access": "Acesso",
       "localhostWarning": "Este cliente redireciona apenas para localhost. Certifique-se de ter iniciado esta conexão sozinho.",
@@ -92,10 +92,10 @@
       "signInWindowClosed": "Janela de login fechada?",
       "openAgain": "Abra novamente",
       "linkExpiry": ". O link expira após 10 minutos.",
-      "nativeSubtitle": "quer entrar na sua conta NodeTool.",
+      "nativeSubtitle": "quer entrar na sua conta Wisa.",
       "app": "Aplicativo",
       "device": "Dispositivo",
-      "nativeNote": "Aprove apenas se você iniciou este login em um aplicativo de desktop NodeTool neste computador. O aplicativo poderá abrir, editar e salvar seus documentos na nuvem até você sair ou encerrar a sessão nas Configurações."
+      "nativeNote": "Aprove apenas se você iniciou este login em um aplicativo de desktop Wisa neste computador. O aplicativo poderá abrir, editar e salvar seus documentos na nuvem até você sair ou encerrar a sessão nas Configurações."
     },
     "integrations": {
       "loadingAccounts": "Carregando contas conectadas",
@@ -105,7 +105,7 @@
       "disconnect": "Desconectar",
       "keep": "Mantenha",
       "disconnectFailed": "Não foi possível desconectar esta conta. Tente novamente.",
-      "connectDescription": "Vincule sua conta {{provider}} para conversar com seu agente NodeTool de {{provider}}. Seus tópicos, ativos e orçamento permanecem seus.",
+      "connectDescription": "Vincule sua conta {{provider}} para conversar com seu agente Wisa de {{provider}}. Seus tópicos, ativos e orçamento permanecem seus.",
       "connectProvider": "Conectar {{provider}}",
       "startLinkFailed": "Não foi possível iniciar a vinculação. Tente novamente.",
       "openTelegram": "Abra o Telegram e pressione Iniciar",
@@ -117,9 +117,9 @@
       "checkingLink": "Verificando este link",
       "expiredCodeStart": "Este código de link expirou ou já foi usado. Envie o robô",
       "expiredCodeEnd": "novamente para obter um novo.",
-      "backToNodeTool": "Voltar para NodeTool",
+      "backToNodeTool": "Voltar para Wisa",
       "confirmLinkQuestion": "Vincular conta {{provider}} {{id}}?",
-      "confirmLinkDescription": "Ele será executado como sua conta NodeTool – seus threads, ativos, segredos e orçamento.",
+      "confirmLinkDescription": "Ele será executado como sua conta Wisa – seus threads, ativos, segredos e orçamento.",
       "confirmLinkFailed": "Não foi possível completar o link. O código pode ter acabado de expirar.",
       "confirm": "Confirmar",
       "linkSucceeded": "{{provider}} conta {{id}} está vinculada. Volte para o chat e diga olá."
@@ -646,10 +646,10 @@
       "dontAskAgain": "Não pergunte novamente por esta sessão"
     },
     "staleDeploy": {
-      "title": "Uma nova versão do NodeTool está disponível",
+      "title": "Uma nova versão do Wisa está disponível",
       "reloadNow": "Recarregue agora",
       "later": "Mais tarde",
-      "chunkError": "Parte do aplicativo não pôde ser carregada porque o NodeTool foi atualizado. Recarregue para continuar.",
+      "chunkError": "Parte do aplicativo não pôde ser carregada porque o Wisa foi atualizado. Recarregue para continuar.",
       "updated": "Recarregue para mudar para a nova versão.",
       "unsavedChanges": "Se você tiver alterações não salvas, seu navegador perguntará antes de recarregar."
     }
@@ -657,14 +657,14 @@
   "screen_shell": {
     "privacy": {
       "usageStatistics": "Estatísticas de uso",
-      "title": "Ajudar a melhorar o NodeTool?",
+      "title": "Ajudar a melhorar o Wisa?",
       "description": "Compartilhe estatísticas de uso anônimas, como quantos fluxos de trabalho são executados e com que frequência eles falham. Nenhum prompt, conteúdo de fluxo de trabalho, nomes de arquivos ou detalhes de conta são enviados.",
       "details": "Veja exatamente o que é enviado",
       "noThanks": "Não, obrigado",
       "share": "Compartilhe estatísticas"
     },
     "githubStar": {
-      "message": "Gostando do NodeTool? Uma estrela no GitHub ajuda outras pessoas a encontrá-lo.",
+      "message": "Gostando do Wisa? Uma estrela no GitHub ajuda outras pessoas a encontrá-lo.",
       "action": "Estrela no GitHub"
     }
   },
@@ -1777,7 +1777,7 @@
       "ollamaChecking": "Verificando a conexão com o Ollama…",
       "ollamaCheckFailed": "Não foi possível verificar o Ollama. Tente novamente.",
       "ollamaConnected": "Ollama conectado. Escolha ou baixe um modelo no gerenciador de modelos.",
-      "ollamaUnavailable": "Use o aplicativo NodeTool para desktop para se conectar ao Ollama no seu computador.",
+      "ollamaUnavailable": "Use o aplicativo Wisa para desktop para se conectar ao Ollama no seu computador.",
       "ollamaUnreachable": "Não foi possível acessar o Ollama. Se estiver instalado, abra-o. Caso contrário, baixe-o para começar.",
       "checkOllamaAgain": "Verificar novamente",
       "encryptedKeys": "As chaves de API são criptografadas. Você pode gerenciá-los ou removê-los em Configurações.",
@@ -2250,11 +2250,11 @@
     },
     "login": {
       "cloudAlpha": "Nuvem alfa",
-      "title": "Faça login no NodeTool Cloud",
+      "title": "Faça login no Wisa Cloud",
       "description": "Descreva o que você deseja. O agente cria tudo e você pode assumir o controle em qualquer etapa.",
       "ownKeys": "Use suas próprias chaves de API e pague aos provedores de acordo com os preços de tabela.",
       "cloudAlphaNotice": "A nuvem está em alfa. Para trabalho de produção, use",
-      "ssoTitle": "Entrar no NodeTool",
+      "ssoTitle": "Entrar no Wisa",
       "ssoSignIn": "Entrar com {{provider}}",
       "ssoFailed": "Falha ao entrar ({{reason}}). Tente novamente ou peça acesso ao seu administrador.",
       "marketingOptIn": "Envie-me e-mails sobre novos lançamentos e ofertas gratuitas. Cancele quando quiser."
@@ -2290,7 +2290,7 @@
     "errorBoundary": {
       "unknownError": "Ocorreu um erro desconhecido",
       "noStack": "Nenhum rastreamento de pilha disponível",
-      "logoAlt": "Logotipo da NodeTool",
+      "logoAlt": "Logotipo da Wisa",
       "heading": "Algo deu errado",
       "description": "Ocorreu um erro inesperado. Você pode tentar recarregar a página. Se isso continuar acontecendo, entre em contato para que possamos consertar.",
       "reload": "Recarregar página",
@@ -2339,7 +2339,7 @@
       "balanceUnknown": "Não foi possível carregar o saldo credor — ele é desconhecido e não está vazio.",
       "adding": "Adicionando…",
       "addCredits": "Adicione {{count}} créditos (teste)",
-      "creditMeterNotice": "Os créditos medem apenas os modelos gerenciados do NodeTool - traga suas próprias chaves de provedor e essas chamadas permanecerão ilimitadas.",
+      "creditMeterNotice": "Os créditos medem apenas os modelos gerenciados do Wisa - traga suas próprias chaves de provedor e essas chamadas permanecerão ilimitadas.",
       "switchTo": "Mudar para {{plan}}",
       "creatingDraft": "Criando seu rascunho…",
       "anotherStartInProgress": "Outro começo está em andamento.",
@@ -2581,7 +2581,7 @@
       "noProvidersFound": "Nenhum provedor encontrado",
       "noProvidersMatch": "Nenhum provedor corresponde a “{{searchTerm}}”.",
       "notConnected": "Não conectado",
-      "partnerCreditsDescription": "Obtenha créditos de API de um provedor que trabalha com NodeTool.",
+      "partnerCreditsDescription": "Obtenha créditos de API de um provedor que trabalha com Wisa.",
       "providerGuides": "Guias de configuração para provedores suportados",
       "quickLinks": "Links rápidos",
       "secretRequired": "Insira uma chave de API.",
@@ -2637,7 +2637,7 @@
       "chatCount_one": "Modelo de bate-papo {{formattedCount}}",
       "chatCount_other": "{{formattedCount}} modelos de bate-papo",
       "credentialsHelp": "O URL e a chave são criptografados e armazenados por conta. Os mesmos valores podem vir do ambiente, como {{baseUrlEnv}} e {{apiKeyEnv}}.",
-      "description": "Aponte o NodeTool para qualquer proxy ou gateway que fale a API OpenAI. Seus modelos de chat, imagem e vídeo aparecem nos nós correspondentes.",
+      "description": "Aponte o Wisa para qualquer proxy ou gateway que fale a API OpenAI. Seus modelos de chat, imagem e vídeo aparecem nos nós correspondentes.",
       "duplicateSlug": "Já existe um provedor com esse ID.",
       "editTitle": "Editar provedor personalizado",
       "emptyDescription": "Adicione um URL base e uma chave de API para usar qualquer provedor compatível com OpenAI.",
@@ -2693,7 +2693,7 @@
         "Um ID aleatório mantido neste navegador que muda a cada 30 dias e um ID aleatório para esta sessão."
       ],
       "collectedTitle": "O que é coletado",
-      "diagnosticsDescription": "O NodeTool não coleta diagnósticos ou relatórios de falhas. Eles precisariam de permissão própria, separada das estatísticas de uso.",
+      "diagnosticsDescription": "O Wisa não coleta diagnósticos ou relatórios de falhas. Eles precisariam de permissão própria, separada das estatísticas de uso.",
       "diagnosticsTitle": "Diagnósticos e relatórios de falhas",
       "disableDescription": "Desativar isso exclui imediatamente o ID anônimo e quaisquer eventos não enviados deste navegador.",
       "never": "Nunca coletado",
@@ -2708,7 +2708,7 @@
       "resetAnonymousId": "Redefinir ID anônimo",
       "retention": "Os eventos vão para o próprio servidor deste aplicativo, que os verifica em uma lista fixa e não encaminha mais nada. Os eventos brutos são excluídos após 30 dias. Somente contagens diárias são mantidas depois disso.",
       "shareAnalytics": "Compartilhe estatísticas de uso anônimas",
-      "shareAnalyticsDescription": "Desativado por padrão. Aplica-se apenas a {{client}}. Entrar ou sair não altera isso e nunca é transferido para outro aplicativo NodeTool.",
+      "shareAnalyticsDescription": "Desativado por padrão. Aplica-se apenas a {{client}}. Entrar ou sair não altera isso e nunca é transferido para outro aplicativo Wisa.",
       "title": "Privacidade",
       "unavailable": "O Analytics não está disponível porque este navegador bloqueia o armazenamento local. Nada é enviado.",
       "whenEnabled": "Quando ativado"
@@ -4598,7 +4598,7 @@
         "categoryTabsLabel": "Categorias de esboço",
         "categories": {
           "all": "Todos",
-          "nodetool": "NodeTool",
+          "nodetool": "Wisa",
           "ads": "Anúncios",
           "movies": "Filmes",
           "artStudies": "Estudos de arte"
@@ -6725,7 +6725,7 @@
         "showAllWaysHint": "Estúdios, habilidades, exemplos prontos, seus projetos e documentos em branco",
         "community": {
           "label": "Comunidade",
-          "lead": "O NodeTool é de código aberto.",
+          "lead": "O Wisa é de código aberto.",
           "star": "Dar uma estrela no GitHub",
           "discord": "Entrar no Discord"
         }
@@ -6794,8 +6794,8 @@
         "deleteIrreversible": "Isto não pode ser desfeito.",
         "deleteFolderTrash": "A pasta do projeto é movida para a lixeira.",
         "deleteFolderRemove": "A pasta do projeto e todos os arquivos nela são excluídos do armazenamento em nuvem.",
-        "deleteFolderKeep": "A pasta do projeto fica onde está, com todos os arquivos. O NodeTool remove apenas a pasta .nodetool dentro dela.",
-        "deleteFolderMissing": "Não é possível acessar a pasta do projeto, então o NodeTool a deixa como está.",
+        "deleteFolderKeep": "A pasta do projeto fica onde está, com todos os arquivos. O Wisa remove apenas a pasta .nodetool dentro dela.",
+        "deleteFolderMissing": "Não é possível acessar a pasta do projeto, então o Wisa a deixa como está.",
         "folderMovedAsideTo": "Não foi possível acessar a lixeira. A pasta do projeto foi movida para {{path}}.",
         "folderMovedAside": "Não foi possível acessar a lixeira. A pasta do projeto foi movida para a pasta .trash na pasta de projetos.",
         "folderTrashFailedAt": "Não foi possível mover a pasta do projeto para a lixeira. Ela continua em {{path}}.",
@@ -7231,7 +7231,7 @@
     "tutorialsPage": {
       "newChatTitle": "Novo bate-papo",
       "title": "Tutoriais",
-      "subtitle": "Passo a passo curto e amigável para iniciantes do NodeTool",
+      "subtitle": "Passo a passo curto e amigável para iniciantes do Wisa",
       "workspace": "Espaço de trabalho",
       "tutorialCount_one": "{{count}} tutorial",
       "tutorialCount_other": "{{count}} tutoriais",
@@ -7958,7 +7958,7 @@
       "copyAllSystemInfo": "Copie todas as informações do sistema",
       "links": "Ligações",
       "githubRepository": "Repositório GitHub",
-      "forum": "Fórum NodeTool",
+      "forum": "Fórum Wisa",
       "website": "Site",
       "privacyPolicy": "Política de privacidade",
       "termsOfUse": "Termos de uso",
@@ -8007,18 +8007,18 @@
       "days_many": "{{count}} dias"
     },
     "browserExtension": {
-      "description": "A extensão do navegador Nodetool permite que o Live Browser Agent conduza seu próprio Chrome conectado, automatizando sites de geração de mídia, salvando resultados como ativos e fazendo upload de ativos nas páginas. O Chrome não pode instalá-lo para você, então carregue-o descompactado uma vez seguindo as etapas abaixo.",
+      "description": "A extensão do navegador Wisa permite que o Live Browser Agent conduza seu próprio Chrome conectado, automatizando sites de geração de mídia, salvando resultados como ativos e fazendo upload de ativos nas páginas. O Chrome não pode instalá-lo para você, então carregue-o descompactado uma vez seguindo as etapas abaixo.",
       "checking": "Verificando…",
       "connected": "Extensão conectada",
       "notConnected": "Não conectado",
       "installHint": "Instale e anexe a extensão para vê-la aqui.",
       "steps": {
-        "1": "Clique em “Conectar ao Chrome” abaixo uma vez, para que o Chrome possa iniciar a ponte do navegador do NodeTool.",
+        "1": "Clique em “Conectar ao Chrome” abaixo uma vez, para que o Chrome possa iniciar a ponte do navegador do Wisa.",
         "2": "Baixe a extensão (ou use a pasta de construção abaixo).",
         "3": "Abra chrome://extensions no Chrome que você usa para os sites de destino.",
         "4": "Ative o “modo de desenvolvedor” (canto superior direito).",
         "5": "Clique em “Carregar descompactado” e selecione a pasta de extensão.",
-        "6": "Abra um site para automatizar, clique na extensão Nodetool e pressione “Anexar a esta guia”."
+        "6": "Abra um site para automatizar, clique na extensão Wisa e pressione “Anexar a esta guia”."
       },
       "registrationFailed": "Falha no registro da ponte do navegador",
       "connecting": "Conectando…",
@@ -9113,7 +9113,7 @@
       "saved": "{{name}} salvo como {{providerId}}",
       "removed": "Provedor removido",
       "heading": "Endpoints compatíveis com OpenAI",
-      "description": "Aponte o NodeTool para qualquer proxy ou gateway que fale a API OpenAI. Seus modelos de chat, imagem e vídeo aparecem nos nós correspondentes.",
+      "description": "Aponte o Wisa para qualquer proxy ou gateway que fale a API OpenAI. Seus modelos de chat, imagem e vídeo aparecem nos nós correspondentes.",
       "addEndpoint": "Adicionar ponto de extremidade",
       "emptyTitle": "Ainda não há endpoints",
       "emptyDescription": "Adicione um URL base e uma chave de API para usar qualquer provedor compatível com OpenAI.",
@@ -9224,9 +9224,9 @@
       "loading": "Carregando configurações de pasta",
       "heading": "Configurações de pasta",
       "systemFolders": "Pastas do sistema",
-      "systemFoldersDescription": "Abra diretórios importantes do NodeTool em seu explorador de arquivos.",
-      "installation": "Instalação do NodeTool",
-      "logs": "Registros do NodeTool",
+      "systemFoldersDescription": "Abra diretórios importantes do Wisa em seu explorador de arquivos.",
+      "installation": "Instalação do Wisa",
+      "logs": "Registros do Wisa",
       "assets": "Armazenamento de ativos",
       "modelFolders": "Pastas de modelo",
       "modelFoldersDescription": "Abra diretórios de cache de modelo em seu explorador de arquivos.",
@@ -9313,25 +9313,25 @@
       "installed": "MCP instalado para {{labels}}",
       "installFailed": "Falha na instalação do MCP: {{error}}",
       "removed": "MCP removido de {{labels}}",
-      "bundleNotFound": "Não foi possível encontrar o pacote de extensão NodeTool.",
-      "openingBundle": "Abrindo a extensão NodeTool no Claude Desktop — confirme a instalação lá.",
+      "bundleNotFound": "Não foi possível encontrar o pacote de extensão Wisa.",
+      "openingBundle": "Abrindo a extensão Wisa no Claude Desktop — confirme a instalação lá.",
       "bundleRevealed": "Nodetool.mcpb revelado – arraste-o para Claude Desktop → Configurações → Extensões.",
       "extensionInstallFailed": "Falha na instalação da extensão: {{error}}",
-      "descriptionLead": "Use NodeTool de Claude Code, Codex ou OpenCode através do",
+      "descriptionLead": "Use Wisa de Claude Code, Codex ou OpenCode através do",
       "modelContextProtocol": "Protocolo de Contexto do Modelo",
-      "descriptionTail": ". O agente obtém fluxos de trabalho do NodeTool, geração de mídia, ativos, nós e coleções como ferramentas.",
+      "descriptionTail": ". O agente obtém fluxos de trabalho do Wisa, geração de mídia, ativos, nós e coleções como ferramentas.",
       "installOnMachine": "Instalar nesta máquina",
-      "connectToServer": "O cliente se conecta a este servidor. Funciona enquanto o NodeTool é executado.",
-      "startNodeTool": "O cliente inicia o próprio NodeTool. Funciona independentemente de este aplicativo ser executado ou não.",
+      "connectToServer": "O cliente se conecta a este servidor. Funciona enquanto o Wisa é executado.",
+      "startNodeTool": "O cliente inicia o próprio Wisa. Funciona independentemente de este aplicativo ser executado ou não.",
       "remove": "Remover",
       "install": "Instalar",
       "installAll": "Instalar tudo",
       "installFromTerminal": "Instalar a partir de um terminal",
-      "terminalDescription": "Registra o NodeTool com cada chicote de agente encontrado na máquina. O agente inicia o NodeTool sob demanda, portanto, este aplicativo não precisa ser executado.",
+      "terminalDescription": "Registra o Wisa com cada chicote de agente encontrado na máquina. O agente inicia o Wisa sob demanda, portanto, este aplicativo não precisa ser executado.",
       "runThis": "Execute isto",
       "copyCommand": "Comando copiar",
       "claudeDesktop": "Claude Desktop",
-      "claudeDesktopDescription": "Instale a extensão NodeTool que acompanha este aplicativo. Claude Desktop abre sua caixa de diálogo de instalação; confirme aí.",
+      "claudeDesktopDescription": "Instale a extensão Wisa que acompanha este aplicativo. Claude Desktop abre sua caixa de diálogo de instalação; confirme aí.",
       "installExtension": "Instalar extensão",
       "loading": "Carregando configurações do MCP"
     },
@@ -9372,13 +9372,13 @@
     "privacy": {
       "title": "Análise de produto",
       "shareAnalytics": "Compartilhe estatísticas de uso anônimas",
-      "shareAnalyticsDescription": "Desativado por padrão. Aplica-se apenas a {{client}}. Entrar ou sair não altera isso e nunca é transferido para outro aplicativo NodeTool.",
+      "shareAnalyticsDescription": "Desativado por padrão. Aplica-se apenas a {{client}}. Entrar ou sair não altera isso e nunca é transferido para outro aplicativo Wisa.",
       "clients": {
-        "cloud_web": "NodeTool Cloud neste navegador",
-        "local_desktop": "o aplicativo de desktop NodeTool neste computador",
-        "local_web": "este aplicativo da web NodeTool local neste navegador",
+        "cloud_web": "Wisa Cloud neste navegador",
+        "local_desktop": "o aplicativo de desktop Wisa neste computador",
+        "local_web": "este aplicativo da web Wisa local neste navegador",
         "npm_cli": "a linha de comando do nodetool",
-        "cloud_backend": "o servidor NodeTool Cloud"
+        "cloud_backend": "o servidor Wisa Cloud"
       },
       "disableDescription": "Desativar isso exclui imediatamente o ID anônimo e quaisquer eventos não enviados deste navegador.",
       "unavailable": "O Analytics não está disponível porque este navegador bloqueia o armazenamento local. Nada é enviado.",
@@ -9402,7 +9402,7 @@
       ],
       "retention": "Os eventos vão para o próprio servidor deste aplicativo, que os verifica em uma lista fixa e não encaminha mais nada. Os eventos brutos são excluídos após 30 dias. Somente contagens diárias são mantidas depois disso.",
       "diagnosticsTitle": "Diagnósticos e relatórios de falhas",
-      "diagnosticsDescription": "O NodeTool não coleta diagnósticos ou relatórios de falhas. Eles precisariam de permissão própria, separada das estatísticas de uso.",
+      "diagnosticsDescription": "O Wisa não coleta diagnósticos ou relatórios de falhas. Eles precisariam de permissão própria, separada das estatísticas de uso.",
       "recentEventsTitle": "Eventos recentes",
       "noRecentEvents": "Nenhum evento registrado nesta sessão ainda.",
       "analyticsOff": "Nada é registrado enquanto as estatísticas de uso estão desativadas.",
@@ -9436,13 +9436,13 @@
         "unknown": "manifesto não reconhecido"
       },
       "installState": {
-        "unknown": "Inativo. O manifesto instalado não é um pacote NodeTool compatível, portanto, a confiança não pode ser concedida.{{reason}}",
+        "unknown": "Inativo. O manifesto instalado não é um pacote Wisa compatível, portanto, a confiança não pode ser concedida.{{reason}}",
         "sandboxOnly": "Ativo. Seus módulos são executados dentro da sandbox com os recursos do nó de importação. Nenhum código de host e nenhum script de ciclo de vida foram executados.",
         "trusted": "Confiável. Os scripts de ciclo de vida foram executados no artefato que foi instalado.",
         "inactive": "Inativo. Ele é instalado com scripts de ciclo de vida desabilitados e não executa nenhum código de host até que você aprove a confiança."
       },
-      "installedByNodeTool_one": "Instalado por NodeTool ({{count}})",
-      "installedByNodeTool_other": "Instalado por NodeTool ({{count}})",
+      "installedByNodeTool_one": "Instalado por Wisa ({{count}})",
+      "installedByNodeTool_other": "Instalado por Wisa ({{count}})",
       "active": "ativo",
       "inactive": "inativo",
       "outsideInstallLedger": "Instalado fora do registro de instalação atual, portanto seu modo é desconhecido aqui.",
@@ -9471,7 +9471,7 @@
       "loadedNodes_many": "carregado (nós {{count}})",
       "registeredNodes_many": "Registrado ({{count}})",
       "skippedNodes_many": "Ignorado ({{count}})",
-      "installedByNodeTool_many": "Instalado por NodeTool ({{count}})",
+      "installedByNodeTool_many": "Instalado por Wisa ({{count}})",
       "discoveredPacks_many": "Pacotes descobertos ({{count}})"
     },
     "remoteSettings": {
@@ -9722,7 +9722,7 @@
           "connectedAccounts": "Contas conectadas",
           "mcpIntegration": "Integração MCP",
           "browserExtension": "Extensão do navegador",
-          "nodetoolApi": "API Nodetool",
+          "nodetoolApi": "API Wisa",
           "localModelServers": "Servidores de modelo local",
           "providerOptions": "Opções de provedor",
           "observability": "Observabilidade",
@@ -9746,7 +9746,7 @@
         },
         "systemNotifications": {
           "label": "Notificações na área de trabalho",
-          "description": "Mostre uma notificação do sistema quando uma resposta de execução ou bate-papo terminar enquanto o NodeTool estiver em segundo plano."
+          "description": "Mostre uma notificação do sistema quando uma resposta de execução ou bate-papo terminar enquanto o Wisa estiver em segundo plano."
         }
       },
       "updates": {
@@ -9848,14 +9848,14 @@
         }
       },
       "apiToken": {
-        "intro": "Use a API Nodetool para executar fluxos de trabalho de forma programática.",
+        "intro": "Use a API Wisa para executar fluxos de trabalho de forma programática.",
         "documentationLink": "Documentação da API no GitHub",
         "securityNotice": "Este token autentica sua conta. Mantenha-o seguro e não o compartilhe publicamente.",
         "copyTooltip": "Copiar token",
         "copyButton": "Copiar token"
       },
       "notifications": {
-        "tokenCopied": "Token da API Nodetool copiado para a área de transferência"
+        "tokenCopied": "Token da API Wisa copiado para a área de transferência"
       },
       "errors": {
         "saveAutoUpdates": "Falha ao salvar a preferência de atualização automática.",
@@ -9924,8 +9924,8 @@
         "advanced": "Avançado",
         "imagePresetLabel": "Predefinição de imagem do trabalhador",
         "imagePreset": {
-          "worker": "Trabalhador NodeTool",
-          "comfy": "Trabalhador NodeTool + ComfyUI",
+          "worker": "Trabalhador Wisa",
+          "comfy": "Trabalhador Wisa + ComfyUI",
           "custom": "Personalizado…"
         },
         "gpu": {
@@ -9992,10 +9992,10 @@
         "title": "Iniciar um trabalhador",
         "confirm": "Começar",
         "profileLabel": "Perfil",
-        "idleSummary_one": "Ele se conecta ao NodeTool quando está pronto e faz uma pausa após {{count}} minuto de inatividade.",
-        "idleSummary_other": "Ele se conecta ao NodeTool quando está pronto e faz uma pausa após {{count}} minutos de inatividade.",
-        "noIdleSummary": "Ele é anexado ao NodeTool quando está pronto. Este perfil não tem tempo limite de inatividade, portanto, interrompa o trabalho quando terminar.",
-        "idleSummary_many": "Ele se conecta ao NodeTool quando está pronto e faz uma pausa após {{count}} minutos de inatividade."
+        "idleSummary_one": "Ele se conecta ao Wisa quando está pronto e faz uma pausa após {{count}} minuto de inatividade.",
+        "idleSummary_other": "Ele se conecta ao Wisa quando está pronto e faz uma pausa após {{count}} minutos de inatividade.",
+        "noIdleSummary": "Ele é anexado ao Wisa quando está pronto. Este perfil não tem tempo limite de inatividade, portanto, interrompa o trabalho quando terminar.",
+        "idleSummary_many": "Ele se conecta ao Wisa quando está pronto e faz uma pausa após {{count}} minutos de inatividade."
       },
       "instance": {
         "uptime": "Tempo de atividade: {{value}}",
@@ -10058,13 +10058,13 @@
       "panelTitle": "Trabalhadores",
       "apiKey": {
         "title": "Adicione sua chave de API {{provider}}",
-        "description": "Os trabalhadores funcionam na sua conta {{provider}} e faturam lá. O NodeTool verifica a chave e a armazena criptografada.",
+        "description": "Os trabalhadores funcionam na sua conta {{provider}} e faturam lá. O Wisa verifica a chave e a armazena criptografada.",
         "settingsDescription": "{{provider}} faz login com um ID de cliente e um segredo. Adicione ambos em Configurações → Modelos e Provedores.",
         "openSettings": "Abra Configurações"
       },
       "setup": {
         "title": "Execute gráficos em uma GPU alugada",
-        "description": "Conecte o RunPod uma vez e escolha uma GPU. O NodeTool então executa seus nós Python nele e os trabalhadores ociosos fazem uma pausa por conta própria.",
+        "description": "Conecte o RunPod uma vez e escolha uma GPU. O Wisa então executa seus nós Python nele e os trabalhadores ociosos fazem uma pausa por conta própria.",
         "action": "Configurar um trabalhador"
       },
       "stock": {
@@ -10095,8 +10095,8 @@
         "openIssueInstructions": "Agora abra o problema do GitHub. Ele é pré-preenchido com sua descrição. Arraste o zip salvo para ele antes de enviar.",
         "sendReport": "Enviar relatório",
         "saveReportBundle": "Salvar pacote de relatórios",
-        "hostedPrivacyNotice": "Seu relatório e os dados verificados abaixo são enviados para este servidor NodeTool. Revise o que ele contém antes de enviá-lo.",
-        "localPrivacyNotice": "Nada é carregado. NodeTool salva um zip em seus downloads. Em seguida, você abre um problema pré-preenchido do GitHub e anexa o zip lá. Revise o que ele contém abaixo.",
+        "hostedPrivacyNotice": "Seu relatório e os dados verificados abaixo são enviados para este servidor Wisa. Revise o que ele contém antes de enviá-lo.",
+        "localPrivacyNotice": "Nada é carregado. Wisa salva um zip em seus downloads. Em seguida, você abre um problema pré-preenchido do GitHub e anexa o zip lá. Revise o que ele contém abaixo.",
         "reportedFrom": "Relatado por: {{source}}",
         "sources": {
           "node-error": "Erro de nó",
@@ -10167,7 +10167,7 @@
         "saveAction": "salvar",
         "saveFailed": "Não foi possível {{action}} o relatório: {{error}}",
         "skippedAttachments_many": "Arquivos {{count}} ignorados em {{size}}",
-        "discordHelp": "Quer conversar sobre isso? Pergunte no Discord do NodeTool."
+        "discordHelp": "Quer conversar sobre isso? Pergunte no Discord do Wisa."
       }
     }
   },
@@ -10926,7 +10926,7 @@
         "disconnect": "Desconectar",
         "keep": "Mantenha-se conectado",
         "disconnectFailed": "Não foi possível desconectar a conta.",
-        "connectDescription": "Conecte sua conta {{provider}} ao NodeTool.",
+        "connectDescription": "Conecte sua conta {{provider}} ao Wisa.",
         "connectProvider": "Conectar {{provider}}",
         "startLinkFailed": "Não foi possível iniciar a vinculação da conta.",
         "openTelegram": "Abra o Telegram e pressione Iniciar",
@@ -10940,9 +10940,9 @@
         "checkingLink": "Verificando links…",
         "expiredCodeStart": "Este código de link expirou ou já foi usado. Em {{provider}}, envie",
         "expiredCodeEnd": "para obter um novo link.",
-        "backToNodeTool": "Voltar para NodeTool",
-        "confirmLinkQuestion": "Vincular a conta {{provider}} {{id}} à sua conta NodeTool?",
-        "confirmLinkDescription": "Isso conectará a conta externa à conta do NodeTool na qual você está conectado.",
+        "backToNodeTool": "Voltar para Wisa",
+        "confirmLinkQuestion": "Vincular a conta {{provider}} {{id}} à sua conta Wisa?",
+        "confirmLinkDescription": "Isso conectará a conta externa à conta do Wisa na qual você está conectado.",
         "confirmLinkFailed": "Não foi possível vincular a conta. O link pode ter expirado ou já ter sido usado.",
         "confirm": "Vincular conta",
         "cancel": "Cancelar",
@@ -12087,7 +12087,7 @@
       "matchView": "Aspecto de visualização da correspondência",
       "formatHint": "As renderizações são salvas como imagens PNG em seus ativos.",
       "render": "Renderizar com Blender",
-      "requirement": "Precisa do Blender 5.2 ou mais recente na máquina que executa o NodeTool.",
+      "requirement": "Precisa do Blender 5.2 ou mais recente na máquina que executa o Wisa.",
       "earlierRenders": "Renderizações anteriores",
       "showRender": "Mostrar renderização: {{caption}}",
       "failed": "Falha",
@@ -13362,32 +13362,32 @@
       "stopTooltip": "Pare o download atual. Você pode reiniciá-lo mais tarde."
     },
     "chromeExtension": {
-      "intro": "ChatGPT e Gemini não possuem API para as imagens e vídeos que seu plano inclui. A extensão NodeTool para Chrome permite que o NodeTool os use por meio de seu próprio navegador conectado.",
+      "intro": "ChatGPT e Gemini não possuem API para as imagens e vídeos que seu plano inclui. A extensão Wisa para Chrome permite que o Wisa os use por meio de seu próprio navegador conectado.",
       "checking": "Verificando…",
       "connected": "Extensão conectada",
       "notConnected": "Extensão não conectada",
       "autoUpdate": "Isso é atualizado por conta própria assim que a configuração abaixo for concluída.",
       "whyAdd": "Por que adicionar",
       "benefitImages": "Gere imagens com ChatGPT, e imagens e vídeos Veo com Gemini, nos planos que você já paga. Não há chave de API nem cobrança por imagem.",
-      "benefitAssets": "Cada resultado é salvo em seus ativos do NodeTool, pronto para fluxos de trabalho, esboços e linha do tempo.",
+      "benefitAssets": "Cada resultado é salvo em seus ativos do Wisa, pronto para fluxos de trabalho, esboços e linha do tempo.",
       "benefitAgent": "O agente pode trabalhar em qualquer site em que você esteja conectado: ele clica, digita e salva mídia dentro de sua própria aba.",
       "howItWorks": "Como funciona",
-      "workflow": "Quando um fluxo de trabalho ou bate-papo solicita uma imagem ou vídeo ao ChatGPT ou Gemini, o NodeTool encontra sua guia chatgpt.com ou gemini.google.com aberta e envia a solicitação por meio da própria página do site. O arquivo finalizado volta para o NodeTool. Sua senha e cookies permanecem no Chrome e cada solicitação aparece em seu histórico do ChatGPT ou Gemini.",
-      "debuggingNotice": "O Chrome mostra uma barra “Nodetool está depurando este navegador” enquanto uma solicitação é executada. A extensão não faz nada em outras guias.",
+      "workflow": "Quando um fluxo de trabalho ou bate-papo solicita uma imagem ou vídeo ao ChatGPT ou Gemini, o Wisa encontra sua guia chatgpt.com ou gemini.google.com aberta e envia a solicitação por meio da própria página do site. O arquivo finalizado volta para o Wisa. Sua senha e cookies permanecem no Chrome e cada solicitação aparece em seu histórico do ChatGPT ou Gemini.",
+      "debuggingNotice": "O Chrome mostra uma barra “Wisa está depurando este navegador” enquanto uma solicitação é executada. A extensão não faz nada em outras guias.",
       "setup": "Configure",
-      "step1": "Deixe o Chrome iniciar a ponte do navegador do NodeTool.",
-      "bridgeRegistered": "Feito. NodeTool registrou sua ponte com seus navegadores.",
+      "step1": "Deixe o Chrome iniciar a ponte do navegador do Wisa.",
+      "bridgeRegistered": "Feito. Wisa registrou sua ponte com seus navegadores.",
       "registering": "Registrando-se em seus navegadores…",
       "registrationFailed": "Falha no registro da ponte do navegador",
       "tryAgain": "Tente novamente",
       "register": "Cadastre-se",
-      "step2Open": "Abra a pasta de extensão que acompanha o NodeTool.",
-      "step2Download": "Baixe a extensão que o NodeTool fornece e descompacte-a.",
+      "step2Open": "Abra a pasta de extensão que acompanha o Wisa.",
+      "step2Download": "Baixe a extensão que o Wisa fornece e descompacte-a.",
       "showFolder": "Mostrar pasta de extensão",
       "downloadExtension": "Baixar extensão",
       "step3": "Abra chrome://extensions, ative o modo Desenvolvedor, clique em Carregar descompactado e escolha essa pasta.",
       "copyAddress": "Copiar endereço",
-      "extensionAddressHelp": "O Chrome não abre este endereço a partir de um link, então cole-o na barra de endereço. Se o NodeTool já estiver na lista, clique no botão recarregar.",
+      "extensionAddressHelp": "O Chrome não abre este endereço a partir de um link, então cole-o na barra de endereço. Se o Wisa já estiver na lista, clique no botão recarregar.",
       "step4": "Faça login no ChatGPT e Gemini no Chrome e mantenha essas guias abertas."
     },
     "groupNode": {
@@ -13440,7 +13440,7 @@
       "freeTierLabel": "Plano gratuito",
       "freeTierTooltip": "O OpenRouter limita modelos gratuitos por minuto e por dia. Uma execução de agente faz muitas requisições, então com um modelo gratuito ela costuma travar ou falhar. A rota paga do mesmo modelo não está sujeita a esse limite.",
       "defaultLabel": "Padrão para agentes",
-      "defaultTooltip": "O NodeTool usa este modelo por padrão para trabalho de agentes. Ele ainda não foi classificado por tarefa: não há resultados de testes publicados para texto, imagem ou vídeo."
+      "defaultTooltip": "O Wisa usa este modelo por padrão para trabalho de agentes. Ele ainda não foi classificado por tarefa: não há resultados de testes publicados para texto, imagem ou vídeo."
     },
     "searchLanguageModels": "Modelos de linguagem de pesquisa",
     "installProviderToUseModel": "Instale {{installLabel}} para usar este modelo.",
@@ -14551,7 +14551,7 @@
       },
       "subtitle": {
         "runtimes": "Programas executados neste computador: mecanismos de IA locais, como llama.cpp e stable-diffusion.cpp, ferramentas de mídia, como FFmpeg, e idiomas. Os modelos locais e alguns nós precisam deles.",
-        "included": "Pacotes fornecidos com o NodeTool. Desligue um pacote para ocultar seus nós. Uma alternância de pacotes entra em vigor após a reinicialização do servidor. Os nós do provedor aparecem quando você adiciona sua chave de API.",
+        "included": "Pacotes fornecidos com o Wisa. Desligue um pacote para ocultar seus nós. Uma alternância de pacotes entra em vigor após a reinicialização do servidor. Os nós do provedor aparecem quando você adiciona sua chave de API.",
         "python": "Pacotes de nós do PyPI que são executados no trabalhador Python. O servidor é reiniciado após a instalação, atualização ou desinstalação de um pacote.",
         "thirdparty": "Pacotes de terceiros são executados em processo como usuário do servidor. Confie apenas em pacotes que você conhece."
       },
@@ -14607,7 +14607,7 @@
       "notInstalledTitle": "{{name}} não está instalado",
       "openPackageManager": "Abra o gerenciador de pacotes",
       "close": "Fechar",
-      "desktopOnlyDescription": "Isso precisa de {{name}}. Somente o aplicativo de desktop pode instalá-lo. Instale-o no Gerenciador de Pacotes da máquina que executa o NodeTool.",
+      "desktopOnlyDescription": "Isso precisa de {{name}}. Somente o aplicativo de desktop pode instalá-lo. Instale-o no Gerenciador de Pacotes da máquina que executa o Wisa.",
       "installedTitle": "{{name}} está instalado",
       "done": "Concluído",
       "tryAgain": "Tente novamente usá-lo.",
@@ -14654,8 +14654,8 @@
       "tryAgainLater": "Tente novamente mais tarde.",
       "cloudLoadFailure": "Não foi possível listar os documentos da nuvem: {{error}}",
       "cloudLoadFailureSummary": "Cloud documents failed to list in the desktop app",
-      "cloudWindowStarting": "O NodeTool ainda está iniciando. Abra o documento da nuvem novamente em instantes.",
-      "cloudWindowSignedOut": "Entre no NodeTool Cloud para abrir este documento.",
+      "cloudWindowStarting": "O Wisa ainda está iniciando. Abra o documento da nuvem novamente em instantes.",
+      "cloudWindowSignedOut": "Entre no Wisa Cloud para abrir este documento.",
       "noMatching": "Nenhum documento correspondente",
       "noMatchingDescription": "Isso pesquisa apenas documentos. As conversas estão nos bate-papos e os uploads estão na Biblioteca.",
       "noDocuments": "Ainda não há documentos",
@@ -14865,10 +14865,10 @@
     },
     "help": {
       "title": "Ajuda",
-      "openDocs": "Abra os documentos do NodeTool",
+      "openDocs": "Abra os documentos do Wisa",
       "docsLabel": "Documentos",
       "tabsAriaLabel": "Guias de ajuda",
-      "dataTypesTitle": "Tipos de dados NodeTool",
+      "dataTypesTitle": "Tipos de dados Wisa",
       "tabs": {
         "shortcuts": "Atalhos",
         "keyboard": "Teclado",
@@ -14922,7 +14922,7 @@
       "getKey": "Obtenha uma chave de {{provider}}",
       "saveAnyway": "Salve mesmo assim",
       "rejectedKey": "O provedor rejeitou esta chave.",
-      "regionSwitched": "{{provider}} aceitou esta chave no servidor da China continental. O NodeTool agora usa esse servidor.",
+      "regionSwitched": "{{provider}} aceitou esta chave no servidor da China continental. O Wisa agora usa esse servidor.",
       "hfMirrorNote": "Não consegue acessar huggingface.co? Defina um espelho como https://hf-mirror.com em Configurações → Integrações → HF endpoint."
     },
     "hardware": {
@@ -17645,7 +17645,7 @@
       }
     },
     "vst": {
-      "desktopOnly": "Os instrumentos VST são reproduzidos no aplicativo de desktop NodeTool. No navegador esta faixa é silenciosa.",
+      "desktopOnly": "Os instrumentos VST são reproduzidos no aplicativo de desktop Wisa. No navegador esta faixa é silenciosa.",
       "checking": "Procurando pelo host VST",
       "hostMissing": "O host VST não está instalado.",
       "plugin": "Instrumento VST",
@@ -18087,7 +18087,7 @@
       "download": "Baixar {{name}}",
       "learnMore": "Saiba mais",
       "localEngines": "Motores locais",
-      "localEnginesDescription": "NodeTool executa modelos por meio desses mecanismos. Ollama é o começo mais fácil; os outros desbloqueiam mais tipos de modelos.",
+      "localEnginesDescription": "Wisa executa modelos por meio desses mecanismos. Ollama é o começo mais fácil; os outros desbloqueiam mais tipos de modelos.",
       "nodePacks": {
         "huggingFace": {
           "description": "Modelos locais de imagem, áudio e fala via Difusores e Transformadores."
@@ -18100,15 +18100,15 @@
       "engines": {
         "whisper-cpp": {
           "tagline": "Transcrição de fala local",
-          "description": "Transcreva áudio e streams de áudio ao vivo dentro do backend do NodeTool com modelos GGML locais."
+          "description": "Transcreva áudio e streams de áudio ao vivo dentro do backend do Wisa com modelos GGML locais."
         },
         "ollama": {
           "tagline": "LLMs locais com um clique",
-          "description": "A maneira mais simples de executar modelos de chat e raciocínio localmente. Puxe um modelo pelo nome e ele será executado em sua GPU ou CPU. Ollama é um aplicativo separado: instale-o em ollama.com e mantenha-o em execução, e o NodeTool se conectará a ele."
+          "description": "A maneira mais simples de executar modelos de chat e raciocínio localmente. Puxe um modelo pelo nome e ele será executado em sua GPU ou CPU. Ollama é um aplicativo separado: instale-o em ollama.com e mantenha-o em execução, e o Wisa se conectará a ele."
         },
         "node-llama-cpp": {
           "tagline": "Modelos GGUF em processo",
-          "description": "Executa modelos de linguagem GGUF diretamente no backend do NodeTool — sem servidor separado. Ótimo para pesos GGUF retirados diretamente do Hugging Face."
+          "description": "Executa modelos de linguagem GGUF diretamente no backend do Wisa — sem servidor separado. Ótimo para pesos GGUF retirados diretamente do Hugging Face."
         },
         "transformers-js": {
           "tagline": "Modelos ONNX, em qualquer lugar",
@@ -19669,7 +19669,7 @@
   "i18n-next117": {
     "bootstrap": {
       "loading": "Carregando",
-      "loadingNodeTool": "Carregando NodeTool…",
+      "loadingNodeTool": "Carregando Wisa…",
       "metadataError": "Erro ao carregar metadados do aplicativo.",
       "refreshPage": "Atualizar página",
       "reportBug": "Reportar um bug",
@@ -19838,7 +19838,7 @@
     "notInstalled": "Não instalado",
     "checking": "Verificando a instalação…",
     "description": "Use sua conta do Google Antigravity para modelos de linguagem. Nenhuma chave de API necessária.",
-    "installDescription": "Baixa o Antigravity do Google nos dados do aplicativo NodeTool. Isso pode levar alguns minutos.",
+    "installDescription": "Baixa o Antigravity do Google nos dados do aplicativo Wisa. Isso pode levar alguns minutos.",
     "signIn": "Para entrar, copie este comando em um terminal neste computador. Conclua o login do Google e atualize os modelos.",
     "refreshModels": "Atualizar modelos",
     "statusUnavailable": "Status indisponível"
@@ -20480,7 +20480,7 @@
         "extend": "Adicione o clipe a estender."
       }
     },
-    "sendFailed": "Iniciado {{sent}} de {{count}} tomadas. O restante não chegou ao NodeTool. Verifique sua conexão e tente novamente.",
+    "sendFailed": "Iniciado {{sent}} de {{count}} tomadas. O restante não chegou ao Wisa. Verifique sua conexão e tente novamente.",
     "retakeFailed": "Não foi possível refazer: {{reason}}",
     "olderFailed": "Não foi possível carregar renderizações mais antigas.",
     "gridLabel": "Gerações",
@@ -20661,10 +20661,10 @@
   "onePassword": {
     "useOnePassword": "Usar 1Senha",
     "title": "Use uma chave do 1Password",
-    "connectIntro": "O NodeTool lê a chave do aplicativo 1Password cada vez que é usado, portanto, a chave nunca é armazenada no NodeTool. Nas configurações do aplicativo 1Password, ative a opção de integração com SDKs. Em seguida, insira o nome da sua conta conforme aparece na parte superior da barra lateral do aplicativo.",
+    "connectIntro": "O Wisa lê a chave do aplicativo 1Password cada vez que é usado, portanto, a chave nunca é armazenada no Wisa. Nas configurações do aplicativo 1Password, ative a opção de integração com SDKs. Em seguida, insira o nome da sua conta conforme aparece na parte superior da barra lateral do aplicativo.",
     "accountLabel": "1Conta com senha",
     "accountPlaceholder": "my.1password.com",
-    "approveHint": "Aprove o NodeTool quando o aplicativo 1Password solicitar.",
+    "approveHint": "Aprove o Wisa quando o aplicativo 1Password solicitar.",
     "connect": "Conectar",
     "connecting": "Esperando por 1Password",
     "connectFailed": "1A senha não conectou: {{message}}",
@@ -20679,7 +20679,7 @@
     "noItemsMatch": "Nenhum item corresponde à sua pesquisa.",
     "chooseItem": "Escolha um item e depois o campo que contém a chave.",
     "noFields": "Este item não possui campos.",
-    "pickedHelp": "De 1Senha: {{path}}. NodeTool lê cada vez que a chave é usada."
+    "pickedHelp": "De 1Senha: {{path}}. Wisa lê cada vez que a chave é usada."
   },
   "timelineSimpleMode": {
     "modeLabel": "Modo editor",
@@ -20956,17 +20956,17 @@
   },
   "localAgents": {
     "ariaLabel": "Seus agentes de código",
-    "heading": "Use {{agents}} com o NodeTool",
-    "description": "Encontrado neste computador. Converse com eles aqui no NodeTool e conecte-os para que possam usar o NodeTool pelo próprio terminal.",
+    "heading": "Use {{agents}} com o Wisa",
+    "description": "Encontrado neste computador. Converse com eles aqui no Wisa e conecte-os para que possam usar o Wisa pelo próprio terminal.",
     "connect": "Conectar {{agents}}",
     "connecting": "Conectando…",
     "connectFailed": "Não foi possível conectar. Verifique se o arquivo de configuração do agente pode ser gravado e tente novamente.",
-    "connectedHeading": "{{agents}} já pode usar o NodeTool",
+    "connectedHeading": "{{agents}} já pode usar o Wisa",
     "nextStep": "Reinicie {{agents}} e pergunte:",
-    "examplePrompt": "Use o NodeTool para listar meus workflows.",
+    "examplePrompt": "Use o Wisa para listar meus workflows.",
     "copyPrompt": "Copiar prompt",
     "codePromptIntro": "Para criar um workflow como código, peça:",
-    "codePrompt": "Use o NodeTool para criar um workflow como arquivo TypeScript. Comece com npx nodetool workflows init, verifique com tsc e salve com nodetool dsl push.",
+    "codePrompt": "Use o Wisa para criar um workflow como arquivo TypeScript. Comece com npx nodetool workflows init, verifique com tsc e salve com nodetool dsl push.",
     "done": "Concluído",
     "dismiss": "Ocultar",
     "connected": "Conectado",
@@ -20975,7 +20975,7 @@
     "signInChatGpt": "Entrar com o ChatGPT",
     "signingIn": "Aguardando o login…",
     "signInFirst": "Entre no {{agent}} neste computador para conversar com ele aqui.",
-    "connectHint": "Permite que criem workflows, gerem mídia e editem seus projetos no NodeTool pelo próprio terminal."
+    "connectHint": "Permite que criem workflows, gerem mídia e editem seus projetos no Wisa pelo próprio terminal."
   },
   "timelineClipPanels": {
     "noClip": "Nenhum clipe selecionado",
@@ -21056,19 +21056,19 @@
     },
     "migration": {
       "title": "Mova seus projetos para pastas",
-      "intro": "O NodeTool agora guarda cada projeto em uma pasta própria neste computador. Seus arquivos, fluxos de trabalho e linhas do tempo são movidos para lá, e você pode abri-los em outros apps.",
+      "intro": "O Wisa agora guarda cada projeto em uma pasta própria neste computador. Seus arquivos, fluxos de trabalho e linhas do tempo são movidos para lá, e você pode abri-los em outros apps.",
       "planProjects": "Projetos que recebem uma pasta",
       "planFiles": "Arquivos a mover",
       "planWorkflows": "Fluxos de trabalho salvos como arquivos",
       "planTimelines": "Linhas do tempo salvas como arquivos",
       "extraTitle": "Projetos com mais de uma pasta",
-      "extraBody": "Cada um destes projetos mantém uma pasta. O NodeTool deixa de mostrar as outras, e os arquivos delas ficam onde estão.",
+      "extraBody": "Cada um destes projetos mantém uma pasta. O Wisa deixa de mostrar as outras, e os arquivos delas ficam onde estão.",
       "extraKeeps": "{{project}} mantém {{folder}}",
       "extraHidden": "Não é mais exibida: {{folder}}",
       "location": "Local",
       "changeLocation": "Alterar local",
       "locationError": "Este local não pode ser usado: {{error}}",
-      "permissionWarning": "O macOS vai perguntar se o NodeTool pode usar esta pasta. Escolha Permitir ou escolha uma pasta fora de Documentos, Mesa, Downloads, iCloud Drive e unidades externas.",
+      "permissionWarning": "O macOS vai perguntar se o Wisa pode usar esta pasta. Escolha Permitir ou escolha uma pasta fora de Documentos, Mesa, Downloads, iCloud Drive e unidades externas.",
       "safety": "Nada se perde. Cada arquivo é copiado e verificado antes de a cópia antiga ser removida. Você pode continuar trabalhando enquanto os arquivos são movidos.",
       "later": "Agora não",
       "confirm": "Mover arquivos",
@@ -21124,14 +21124,14 @@
     "relinkNoPath": "Não foi possível ler o local desse arquivo. Escolha um arquivo neste computador.",
     "relinkFailed": "Falha ao vincular novamente: {{error}}",
     "remove": "Remover",
-    "removeTooltip": "Remover este recurso do NodeTool",
+    "removeTooltip": "Remover este recurso do Wisa",
     "removeTitle": "Remover \"{{name}}\"?",
-    "removeBody": "O recurso é removido do NodeTool. Os documentos que o usam não podem mais exibi-lo.",
+    "removeBody": "O recurso é removido do Wisa. Os documentos que o usam não podem mais exibi-lo.",
     "cancel": "Cancelar"
   },
   "deviceSessions": {
     "title": "Dispositivos conectados",
-    "description": "Computadores em que você entrou nos aplicativos para desktop do NodeTool. Os aplicativos de um computador compartilham uma sessão. Encerrar uma sessão desconecta esse computador.",
+    "description": "Computadores em que você entrou nos aplicativos para desktop do Wisa. Os aplicativos de um computador compartilham uma sessão. Encerrar uma sessão desconecta esse computador.",
     "empty": "Nenhum computador está conectado.",
     "unnamed": "Computador sem nome",
     "signedInFrom": "Conectado pelo {{app}} em {{date}}",
@@ -21139,7 +21139,7 @@
     "neverUsed": "Sem uso desde o login",
     "end": "Encerrar sessão",
     "confirmTitle": "Encerrar esta sessão?",
-    "confirmBody": "Os aplicativos de desktop NodeTool em {{device}} são desconectados em até um minuto.",
+    "confirmBody": "Os aplicativos de desktop Wisa em {{device}} são desconectados em até um minuto.",
     "cancel": "Cancelar",
     "ended": "Sessão encerrada.",
     "endError": "Não foi possível encerrar a sessão: {{error}}",
@@ -21206,7 +21206,7 @@
     }
   },
   "cloudAccount": {
-    "title": "Conta do NodeTool Cloud",
+    "title": "Conta do Wisa Cloud",
     "description": "Um login para este aplicativo, o editor de nós e a linha do tempo neste computador. Entrar ou sair aqui vale para os três.",
     "signedInAs": "Conectado como {{name}}",
     "server": "Servidor: {{server}}",
@@ -21214,7 +21214,7 @@
     "signingIn": "Conclua o login no navegador",
     "serverEndPending": "Desconectado, sessão ainda não encerrada no servidor",
     "cloudOff": "Os recursos de nuvem estão desativados neste computador",
-    "noKeychain": "Este computador não tem um armazenamento de credenciais, então o login dura até o NodeTool ser fechado.",
+    "noKeychain": "Este computador não tem um armazenamento de credenciais, então o login dura até o Wisa ser fechado.",
     "signIn": "Entrar",
     "cancel": "Cancelar",
     "signOut": "Sair",
@@ -21226,7 +21226,7 @@
       "waiting_other": "{{count}} documentos na nuvem têm alterações que ainda não foram enviadas.",
       "unsent_one": "O servidor recusou as alterações de {{count}} documento na nuvem.",
       "unsent_other": "O servidor recusou as alterações de {{count}} documentos na nuvem.",
-      "unknown": "O NodeTool não conseguiu verificar se há alterações por enviar.",
+      "unknown": "O Wisa não conseguiu verificar se há alterações por enviar.",
       "kept": "Se você sair agora, as alterações ficam neste computador e são enviadas quando você entrar novamente com esta conta.",
       "keep": "Manter neste computador e sair",
       "wait": "Esperar o envio",

@@ -26,12 +26,12 @@ describe("useWorkspaceDocumentTitle", () => {
       activeTabId: "game"
     });
     renderHook(() => useWorkspaceDocumentTitle());
-    expect(document.title).toBe("Lumen · WISA Studio");
+    expect(document.title).toBe("Lumen · Wisa");
 
     act(() => {
       useWorkspaceTabsStore.setState({ activeTabId: "personal" });
     });
-    expect(document.title).toBe("Personal · WISA Studio");
+    expect(document.title).toBe("Personal · Wisa");
   });
 
   it("changes an automatic workflow title while leaving a matching user title literal", async () => {
@@ -48,12 +48,12 @@ describe("useWorkspaceDocumentTitle", () => {
       wrapper: ({ children }: { children: ReactNode }) => createElement(I18nextProvider, { i18n }, children)
     });
     try {
-      expect(document.title).toBe("Quy trình mới · WISA Studio");
+      expect(document.title).toBe("Quy trình mới · Wisa");
       await act(() => i18n.changeLanguage("en"));
-      expect(document.title).toBe("New workflow · WISA Studio");
+      expect(document.title).toBe("New workflow · Wisa");
       await act(() => i18n.changeLanguage("vi"));
       act(() => useWorkspaceTabsStore.setState({ activeTabId: "user" }));
-      expect(document.title).toBe("New workflow · WISA Studio");
+      expect(document.title).toBe("New workflow · Wisa");
     } finally {
       unmount();
       mockWorkflows.length = 0;
@@ -61,7 +61,7 @@ describe("useWorkspaceDocumentTitle", () => {
   });
 
   it("falls back to the display brand without an active tab", () => {
-    expect(wisaDocumentTitle(null)).toBe("WISA Studio");
-    expect(wisaDocumentTitle("  ")).toBe("WISA Studio");
+    expect(wisaDocumentTitle(null)).toBe("Wisa");
+    expect(wisaDocumentTitle("  ")).toBe("Wisa");
   });
 });

@@ -1,7 +1,7 @@
 import { isNodetoolWorkflowJson } from "../dropHandlerUtils";
 
 describe("isNodetoolWorkflowJson", () => {
-  it("returns true for valid NodeTool workflow", () => {
+  it("returns true for valid Wisa workflow", () => {
     const workflow = {
       name: "My Workflow",
       graph: {

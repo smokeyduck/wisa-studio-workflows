@@ -1,5 +1,5 @@
 /**
- * The models NodeTool suggests when the user has expressed no preference.
+ * The models Wisa suggests when the user has expressed no preference.
  *
  * Two sources, in order:
  * 1. `NODETOOL_MODELS` — the curated managed catalog, served on platform keys.

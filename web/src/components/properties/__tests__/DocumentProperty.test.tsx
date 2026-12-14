@@ -181,7 +181,7 @@ describe("DocumentProperty", () => {
     });
   });
 
-  it("opens external document URLs in a NodeTool tab", async () => {
+  it("opens external document URLs in a Wisa tab", async () => {
     const uri = "https://example.com/report.pdf";
     renderWithTheme(
       <DocumentProperty {...props} value={{ type: "document", uri }} />

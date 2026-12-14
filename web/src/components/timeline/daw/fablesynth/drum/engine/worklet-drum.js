@@ -1263,7 +1263,7 @@ class DrumProcessor extends AudioWorkletProcessor {
     this.pautoSet = (k, v) => this.onMsg({ t: 'p', k, v });
     this.port.onmessage = (e) => this.onMsg(e.data);
     this.port.postMessage({ t: 'latency', n: this.latency });
-    // Timeline host (NodeTool): frame-stamped note events, every bus summed
+    // Timeline host (Wisa): frame-stamped note events, every bus summed
     // into output 0, and an offline render's whole state up front.
     const po = (options && options.processorOptions) || {};
     this.mixdown = !!po.mixdown;

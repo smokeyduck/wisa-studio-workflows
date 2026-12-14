@@ -41,7 +41,7 @@ interface PackTrust {
   allowUnlisted: boolean;
 }
 
-/** A first-party pack shipped with NodeTool and its enabled state. */
+/** A first-party pack shipped with Wisa and its enabled state. */
 interface BuiltinPack {
   id: string;
   name: string;

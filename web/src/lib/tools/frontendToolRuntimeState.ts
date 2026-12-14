@@ -11,7 +11,7 @@ export function getFrontendToolRuntimeState(): FrontendToolState {
     throw new Error(
       "Frontend tool runtime state is not initialized: no mounted editor " +
         "panel has registered the workflow runtime yet, so ui_* tools have " +
-        "nothing to run against. Open or reload the NodeTool workspace window " +
+        "nothing to run against. Open or reload the Wisa workspace window " +
         "(the editor panel mounts it), then retry."
     );
   }

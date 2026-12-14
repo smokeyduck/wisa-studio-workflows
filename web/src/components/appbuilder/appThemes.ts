@@ -13,7 +13,7 @@ import { BORDER_RADIUS, SPACING } from "../ui_primitives";
 /**
  * The inherited page contract for every mini app. Widgets can opt into a
  * different sanctioned type style, but unstyled content such as Markdown and
- * native form controls must still start from the NodeTool scale.
+ * native form controls must still start from the Wisa scale.
  */
 export const APP_ROOT_STYLES = {
   fontFamily: "var(--fontFamily1)",

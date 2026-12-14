@@ -102,7 +102,7 @@ describe("announceGenerationFinished", () => {
 
     setHidden(true);
     finish("req-2", 1_000 + COMPLETION_BURST_MS + 1);
-    expect(ctor).toHaveBeenCalledWith("NodeTool", {
+    expect(ctor).toHaveBeenCalledWith("Wisa", {
       body: '"Intro" finished generating.',
       tag: "timeline-generation-finished-seq-1"
     });

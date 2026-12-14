@@ -143,7 +143,7 @@ function Embed({ instance }: { instance: TimelineInstance }): React.JSX.Element 
               py: 1
             }}
           >
-            {noteShown ? <Caption>This demo is read-only. Edit for real in NodeTool.</Caption> : null}
+            {noteShown ? <Caption>This demo is read-only. Edit for real in Wisa.</Caption> : null}
           </FlexColumn>
         </FlexColumn>
       </TimelineProvider>

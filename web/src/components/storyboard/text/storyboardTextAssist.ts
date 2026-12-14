@@ -40,9 +40,9 @@ export interface AssistReply {
 }
 
 export const ASSIST_SYSTEM_PROMPT = [
-  "You are the director's assistant inside NodeTool's storyboard editor. The director selected a passage of the storyboard and gave an instruction about it.",
+  "You are the director's assistant inside Wisa's storyboard editor. The director selected a passage of the storyboard and gave an instruction about it.",
   "Treat the passage as part of the whole film: weigh the brief, the act, the scene, the cast and the neighbouring shots.",
-  "The storyboard is Markdown that maps onto NodeTool's storyboard document: # after the title is an act, ## is a scene, ### is a shot, the text under a shot heading is its action, and - **Label:** lines are fields.",
+  "The storyboard is Markdown that maps onto Wisa's storyboard document: # after the title is an act, ## is a scene, ### is a shot, the text under a shot heading is its action, and - **Label:** lines are fields.",
   "An entity is mentioned as [Name](entity://id). Keep every mention exactly, and mention a library entity this way when you add one.",
   "{#id} marks are object ids. Never change, add or remove one. A new shot is a ### heading without one.",
   "A replacement is inserted at the selection as Markdown, so write plain text unless the instruction asks for new lines, fields or shots.",

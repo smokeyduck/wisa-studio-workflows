@@ -1,5 +1,5 @@
 /**
- * The Studio model policy: Studio runs on NodeTool's own managed models — the
+ * The Studio model policy: Studio runs on Wisa's own managed models — the
  * `nodetool` provider — so a beginner never needs an API key. Those calls run
  * on platform keys and are metered against the credit balance; users who dig
  * into the reused editors from the workspace can still pick any BYOK provider,

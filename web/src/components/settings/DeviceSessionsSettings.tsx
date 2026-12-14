@@ -1,7 +1,7 @@
 /**
  * Settings → Integrations → Signed-in devices.
  *
- * One row per computer where the user signed in to the NodeTool desktop
+ * One row per computer where the user signed in to the Wisa desktop
  * apps. The node editor, the timeline and the desktop app on one computer
  * share a session, so they share a row. Ending a session deletes its tokens at once;
  * the apps on that computer show the signed-out state within a minute

@@ -101,7 +101,7 @@ const asRecord = (value: unknown): Record<string, unknown> | null =>
  * declares them — a body's static imports are the declaration — so this reads
  * the `code` property of each node, in any of the three graph shapes the
  * editor produces: a `data.properties` bag, a `properties` bag, or props
- * flattened onto `data`. NodeTool's own guest modules are mounted by the host,
+ * flattened onto `data`. Wisa's own guest modules are mounted by the host,
  * not fetched from the pack catalog, so they are left out.
  */
 export function collectSandboxModuleDeclarations(

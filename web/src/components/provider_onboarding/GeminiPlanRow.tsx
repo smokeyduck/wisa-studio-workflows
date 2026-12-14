@@ -23,7 +23,7 @@ interface GeminiPlanRowProps {
 }
 
 /**
- * Gemini on the person's Google plan. NodeTool cannot complete a Gemini
+ * Gemini on the person's Google plan. Wisa cannot complete a Gemini
  * sign-in: it runs in the person's own gemini.google.com tab through the
  * Chrome extension, so the row leads to the extension page.
  */

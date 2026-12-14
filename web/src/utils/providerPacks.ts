@@ -1,7 +1,7 @@
 /**
  * Provider packs — API-key-driven node availability.
  *
- * NodeTool treats the API key as the source of truth for provider nodes:
+ * Wisa treats the API key as the source of truth for provider nodes:
  *  - a provider's nodes are offered in the node menu, its search and the node
  *    library only when its key is set, unless the user turns on
  *    "show nodes that need a key" (see useNodeProviderFilter),

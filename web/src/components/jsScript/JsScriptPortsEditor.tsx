@@ -1,6 +1,6 @@
 /**
  * The declared input/output ports of a JS script: one row per port with its
- * name and NodeTool type, plus add and remove. A script declares its ports
+ * name and Wisa type, plus add and remove. A script declares its ports
  * rather than inheriting them from a graph, so this is the only place they
  * come from — everything downstream (the run dialog, test cases, validation)
  * reads what is declared here.
