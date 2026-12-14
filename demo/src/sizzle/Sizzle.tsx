@@ -184,7 +184,7 @@ const Mark: React.FC<{ size: number }> = ({ size }) => (
         lineHeight: 1,
       }}
     >
-      NodeTool
+      Wisa
     </div>
   </div>
 );

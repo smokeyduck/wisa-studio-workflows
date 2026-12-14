@@ -2,7 +2,7 @@
 /**
  * End-to-end smoke test for @nodetool-ai/sdk + the example app.
  *
- * Drives the same flow the browser does, against a running NodeTool server:
+ * Drives the same flow the browser does, against a running Wisa server:
  *
  *   1. nodetool.trpc.models.providers           — `fake` must be advertised
  *   2. nodetool.listLanguageModels()            — must include `fake-model-v1`

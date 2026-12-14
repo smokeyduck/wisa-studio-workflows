@@ -1,6 +1,6 @@
 /**
  * Scene 2 — the title card. After the hook fades to black, five quiet
- * seconds: the NodeTool mark and the line the hook used to rush past.
+ * seconds: the Wisa mark and the line the hook used to rush past.
  * Fades in from black and hands off to the canvas scene's crossfade.
  */
 import React from "react";
@@ -66,7 +66,7 @@ export const TitleScene: React.FC = () => {
             transform: `translateY(${(1 - line1In) * 18}px)`,
           }}
         >
-          Made in NodeTool.
+          Made in Wisa.
         </div>
         <div
           style={{

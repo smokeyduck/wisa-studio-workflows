@@ -1,4 +1,4 @@
-// Complete catalog of all 74 NodeTool providers (all 72 PROVIDER_IDS plus
+// Complete catalog of all 74 Wisa providers (all 72 PROVIDER_IDS plus
 // CustomOpenAIProvider and PythonProvider) for the QuickJS-ng provider bridge
 // experiment.
 

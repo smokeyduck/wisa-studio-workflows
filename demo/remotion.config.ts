@@ -1,6 +1,6 @@
 /**
  * Remotion configuration. The webpack override is what lets the bundler pull in
- * the real NodeTool web components (see src/webpackOverride.ts).
+ * the real Wisa web components (see src/webpackOverride.ts).
  */
 import { Config } from "@remotion/cli/config";
 import { webpackOverride } from "./src/webpackOverride";

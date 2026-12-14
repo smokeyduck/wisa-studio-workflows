@@ -1,6 +1,6 @@
-# NodeTool server-side workflow runner — Next.js on Vercel
+# Wisa server-side workflow runner — Next.js on Vercel
 
-A minimal Next.js (App Router) app that executes NodeTool workflows **on the
+A minimal Next.js (App Router) app that executes Wisa workflows **on the
 server** and streams the result to the browser. It uses
 [`@nodetool-ai/workflow-runner`](../../packages/workflow-runner)'s
 `createWorkflowHandler` — a Web-standard `(Request) => Response` — so there is
@@ -35,7 +35,7 @@ edge), keyed by `name ?? id` — so even a single constant node yields a result.
 
 ## Run locally
 
-These packages are part of the NodeTool monorepo and are **not published to
+These packages are part of the Wisa monorepo and are **not published to
 npm**, so build them once from the repo root first:
 
 ```bash

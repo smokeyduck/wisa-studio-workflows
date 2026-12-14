@@ -1,6 +1,6 @@
 /**
  * Marketing film for the Comfy "Open Source Higgsfield" story: the AURELI
- * coffee ad, from cast to cut, in NodeTool on ComfyUI.
+ * coffee ad, from cast to cut, in Wisa on ComfyUI.
  *
  * The surfaces are drawn and sped up. The footage is real: the film's shots were
  * rendered with open-weights LTX-2.3 on Comfy Cloud from a first and a last
@@ -25,7 +25,7 @@ import { C as THEME, FONT, MONO, R } from "../heroflow/theme";
 
 export const FPS = 30;
 
-/** Colors of the NodeTool logo, blue through violet to coral. */
+/** Colors of the Wisa logo, blue through violet to coral. */
 const BRAND = { blue: "#4FA0E4", violet: "#A371F0", coral: "#FF5F6D" };
 const BRAND_GRADIENT = `linear-gradient(100deg, ${BRAND.blue}, ${BRAND.violet} 50%, ${BRAND.coral})`;
 const C = { ...THEME, fuchsia: BRAND.coral, video: BRAND.violet, image: BRAND.blue };
@@ -158,7 +158,7 @@ const Title: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.stage, alignItems: "center", justifyContent: "center" }}>
       <Logo size={210} delay={0} />
-      <Kinetic text="NodeTool" size={170} delay={6} />
+      <Kinetic text="Wisa" size={170} delay={6} />
       <div style={{ fontSize: 48, fontWeight: 800, letterSpacing: -1, opacity: p, transform: `translateY(${(1 - p) * 24}px)`, background: BRAND_GRADIENT, WebkitBackgroundClip: "text", color: "transparent" }}>
         The open-source AI film studio, on ComfyUI
       </div>
@@ -523,7 +523,7 @@ const Close: React.FC = () => {
       <AbsoluteFill style={{ background: `rgba(5,6,10,${ease(f, 40, 70) * 0.82})`, alignItems: "center", justifyContent: "center" }}>
         <div style={{ opacity: ease(f, 48, 70), textAlign: "center" }}>
           <Logo size={150} delay={48} />
-          <div style={{ fontSize: 120, fontWeight: 800, letterSpacing: -4 }}>NodeTool</div>
+          <div style={{ fontSize: 120, fontWeight: 800, letterSpacing: -4 }}>Wisa</div>
           <div style={{ fontSize: 46, fontWeight: 600, marginTop: 10, background: BRAND_GRADIENT, WebkitBackgroundClip: "text", color: "transparent" }}>Open source. Rendering on ComfyUI.</div>
           <div style={{ fontSize: 32, color: C.dim, marginTop: 22, fontFamily: MONO }}>github.com/nodetool-ai/nodetool</div>
         </div>

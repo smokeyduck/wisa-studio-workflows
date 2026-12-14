@@ -5,7 +5,7 @@
  *
  *   Hook      0–104     the finished trailer pulls back into the editor,
  *                       then fades to black
- *   Title     96–246    five quiet seconds: logo + "Made in NodeTool."
+ *   Title     96–246    five quiet seconds: logo + "Made in Wisa."
  *   Canvas    238–658   Act 1: four takes render on the real graph canvas
  *   Timeline  650–1162  Act 2: the cut is built on the real timeline editor
  *   Cost      1162–1314 the honesty beat: your keys, provider prices
@@ -68,7 +68,7 @@ export const Promo: React.FC = () => {
       <Sequence
         from={TITLE_FROM}
         durationInFrames={CANVAS_FROM - TITLE_FROM + 8}
-        name="Title — Made in NodeTool"
+        name="Title — Made in Wisa"
       >
         <TitleScene />
       </Sequence>

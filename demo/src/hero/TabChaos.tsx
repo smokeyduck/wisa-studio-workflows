@@ -3,7 +3,7 @@
  * (marketing/POSITIONING_PLAN.md Part 5) — a 5 s silent loop.
  *
  * Five tool windows drift apart, each with its own export, its own bill, and
- * a hand-off between them. They then collapse into the real NodeTool canvas,
+ * a hand-off between them. They then collapse into the real Wisa canvas,
  * replayed from the promo cast: the resolution is product footage, only the
  * problem is drawn.
  *

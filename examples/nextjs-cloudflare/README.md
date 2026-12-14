@@ -1,6 +1,6 @@
-# NodeTool server-side workflow runner — Next.js on Cloudflare Workers
+# Wisa server-side workflow runner — Next.js on Cloudflare Workers
 
-A minimal Next.js (App Router) app that executes NodeTool workflows **on
+A minimal Next.js (App Router) app that executes Wisa workflows **on
 Cloudflare Workers** and streams the result to the browser. It uses
 [`@nodetool-ai/workflow-runner`](../../packages/workflow-runner)'s
 `createWorkflowHandler` — a Web-standard `(Request) => Response` — so there is
@@ -50,7 +50,7 @@ edge), keyed by `name ?? id` — so even a single constant node yields a result.
 
 ## Run locally
 
-These packages are part of the NodeTool monorepo and are **not published to
+These packages are part of the Wisa monorepo and are **not published to
 npm**, so build them once from the repo root first:
 
 ```bash

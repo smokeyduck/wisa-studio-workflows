@@ -197,7 +197,7 @@ export const HookScene: React.FC = () => {
       </div>
 
       {/* Hold the landed editor a beat, then fade to black — the title card
-          scene carries the "Made in NodeTool" line where it can be read. */}
+          scene carries the "Made in Wisa" line where it can be read. */}
       <AbsoluteFill
         style={{
           background: "#000",

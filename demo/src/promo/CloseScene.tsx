@@ -156,7 +156,7 @@ export const CloseScene: React.FC = () => {
                 lineHeight: 1,
               }}
             >
-              NodeTool
+              Wisa
             </div>
             <div
               style={{

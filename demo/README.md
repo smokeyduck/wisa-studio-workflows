@@ -1,6 +1,6 @@
-# NodeTool Demo Video Harness
+# Wisa Demo Video Harness
 
-Scripted, reproducible product-demo videos of the real NodeTool graph UI —
+Scripted, reproducible product-demo videos of the real Wisa graph UI —
 generations, streaming, and outputs — rendered with [Remotion](https://remotion.dev).
 
 The trick: instead of running the live backend (and paying provider rates)
@@ -45,7 +45,7 @@ the pipeline before authoring your own.
 
 ## Intro tutorial (no backend)
 
-A ready-to-render "How to use NodeTool" walkthrough ships alongside the sample:
+A ready-to-render "How to use Wisa" walkthrough ships alongside the sample:
 
 ```bash
 cd demo
@@ -123,7 +123,7 @@ per-example titles, camera beats, and captions live in `demo/src/workflows.ts`.
 
 ## Other UI surfaces (chat, timeline, documents)
 
-The graph editor isn't the only NodeTool UI that can star in a tutorial video.
+The graph editor isn't the only Wisa UI that can star in a tutorial video.
 The same "hand-author a cast, replay it through the real components, drive it
 from Remotion's clock" approach works for any surface whose state is a pure
 function of a handful of props or a small store. Every surface a user can open

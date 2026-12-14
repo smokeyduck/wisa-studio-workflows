@@ -1,4 +1,4 @@
-/* CSS Variables - NodeTool Theme */
+/* CSS Variables - Wisa Theme */
 :root {
   --bg-primary: #0a0a0f;
   --bg-secondary: #12121a;
@@ -31,7 +31,7 @@
   --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* NodeTool Theme Colors */
+/* Wisa Theme Colors */
 :root {
   --c-black: #020202;
   --c-bg-comment: #0F1115;

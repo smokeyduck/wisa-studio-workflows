@@ -1,7 +1,7 @@
 import { createNodetoolClient } from "@nodetool-ai/sdk";
 
 /**
- * Singleton client. Vite proxies `/trpc`, `/api`, and `/ws` to the NodeTool
+ * Singleton client. Vite proxies `/trpc`, `/api`, and `/ws` to the Wisa
  * server (default `http://localhost:7777`, override via `PROXY_API_TARGET`
  * env var when running `npm run dev`).
  *

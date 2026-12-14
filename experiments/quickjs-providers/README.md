@@ -1,6 +1,6 @@
 # QuickJS-ng Provider Bridge Experiment
 
-Tests whether NodeTool's unmodified TypeScript provider classes (all 72 `PROVIDER_IDS` plus `CustomOpenAIProvider` and `PythonProvider`, 74 classes total) run inside a native QuickJS-ng v0.18.0 guest when the host provides Web APIs in C++ (`fetch`, `Headers`, `Request`, `Response`, `Blob`, `File`, `FormData` with multipart serialization, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo`, `pipeThrough`, `AbortController`, `AbortSignal`, `TextEncoder`, `TextDecoder`, `URL`, `URLSearchParams`, `crypto`, `console`, timers) with zero guest JS polyfills.
+Tests whether Wisa's unmodified TypeScript provider classes (all 72 `PROVIDER_IDS` plus `CustomOpenAIProvider` and `PythonProvider`, 74 classes total) run inside a native QuickJS-ng v0.18.0 guest when the host provides Web APIs in C++ (`fetch`, `Headers`, `Request`, `Response`, `Blob`, `File`, `FormData` with multipart serialization, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo`, `pipeThrough`, `AbortController`, `AbortSignal`, `TextEncoder`, `TextDecoder`, `URL`, `URLSearchParams`, `crypto`, `console`, timers) with zero guest JS polyfills.
 
 See [REPORT.md](REPORT.md) for the full 74-provider findings, blocker taxonomy, measurements, and recommendation for `docs/plans/native-apps/full-plan.md` section 6.
 

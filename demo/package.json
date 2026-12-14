@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Remotion harness for NodeTool product-demo videos (replays recorded workflow casts).",
+  "description": "Remotion harness for Wisa product-demo videos (replays recorded workflow casts).",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "studio:marketing": "remotion studio src/marketing/index.tsx",

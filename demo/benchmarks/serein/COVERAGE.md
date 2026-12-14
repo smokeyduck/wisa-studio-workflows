@@ -1,7 +1,7 @@
 # Serein build: feature coverage
 
 One row for each item in [BRIEF.md](BRIEF.md) section 10. The status says
-whether the NodeTool features behind the item worked, worked with a
+whether the Wisa features behind the item worked, worked with a
 workaround, or failed. The numbers in the notes point to
 [DEFECTS.md](DEFECTS.md). Timeline `1336a629714e`, built by
 [build.js](build.js).

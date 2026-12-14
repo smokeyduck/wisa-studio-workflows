@@ -1,6 +1,6 @@
 # Workflow Runner
 
-A lightweight web interface that connects to the NodeTool backend via WebSockets.
+A lightweight web interface that connects to the Wisa backend via WebSockets.
 It can be served as a static page and is used by the desktop app to display
 workflow progress and chat logs during execution.
 
@@ -14,7 +14,7 @@ workflow progress and chat logs during execution.
 - `js/utils.js` – shared utilities (logging, HTML escaping)
 - `styles/` – CSS styling for the runner page
 
-Open `index.html` in a browser after starting the NodeTool server to see live
+Open `index.html` in a browser after starting the Wisa server to see live
 workflow updates.
 
 ## WebSocket Protocol
@@ -22,7 +22,7 @@ workflow updates.
 For the full protocol reference, see the [WebSocket API](../../docs/websocket-api.md)
 documentation page. The summary below covers the basics used by this runner.
 
-The runner communicates with the NodeTool backend over a single WebSocket
+The runner communicates with the Wisa backend over a single WebSocket
 connection. All frames are binary and encoded with [MessagePack](https://msgpack.org/).
 The default endpoint is `ws://localhost:7777/ws`.
 

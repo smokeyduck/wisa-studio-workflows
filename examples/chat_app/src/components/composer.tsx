@@ -86,7 +86,7 @@ export function Composer({ onSend, onStop, disabled, streaming }: Props) {
         <code className="rounded bg-muted/80 px-1.5 py-0.5 font-mono text-[10px]">
           @nodetool-ai/sdk
         </code>{" "}
-        — same WS protocol as the main NodeTool app
+        — same WS protocol as the main Wisa app
       </p>
     </div>
   );

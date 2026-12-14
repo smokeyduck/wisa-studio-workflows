@@ -1,6 +1,6 @@
 /**
  * The /node-based-workflows hero: a 22-second muted loop that builds,
- * checks and runs one real NodeTool workflow, then pulls back to the rest
+ * checks and runs one real Wisa workflow, then pulls back to the rest
  * of the node library.
  *
  *   0.0  "Every step is a node." slams in over the grid.
@@ -783,7 +783,7 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
         >
           {cap.step}
         </span>
-        NodeTool workflow
+        Wisa workflow
       </div>
       <div style={{ marginTop: 14, fontSize: 64, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.05 }}>
         {words.map((w, i) => {
@@ -1015,7 +1015,7 @@ const EndCard: React.FC<{ t: number }> = ({ t }) => {
         })}
       </div>
       <div style={{ marginTop: 44, fontSize: 34, fontWeight: 600, opacity: span(t, e0 + 1.1, e0 + 1.5) }}>
-        NodeTool
+        Wisa
       </div>
     </AbsoluteFill>
   );

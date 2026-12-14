@@ -584,7 +584,7 @@ export function EndCard(): React.JSX.Element {
           Your agent writes the game.
         </div>
         <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 96, letterSpacing: -2, color: COLOR.flame, transform: `translateY(${l2.y}px)`, opacity: l2.opacity, marginTop: 6 }}>
-          NodeTool makes the assets.
+          Wisa makes the assets.
         </div>
         <div
           style={{

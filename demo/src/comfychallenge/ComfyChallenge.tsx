@@ -1,6 +1,6 @@
 /**
  * The Comfy "Open Source Higgsfield" challenge film: a coffee ad made in
- * NodeTool, from brief to export, in at most two minutes.
+ * Wisa, from brief to export, in at most two minutes.
  *
  * Every beat draws a look-alike of the product surface in the hero reel's
  * style. A screen recording at `casts/comfy-challenge/beat-NN.mp4` replaces
@@ -188,7 +188,7 @@ const Hook: React.FC = () => (
   <AbsoluteFill style={{ background: C.stage }}>
     {video("h3-ad.mp4", false)}
     <Sequence durationInFrames={6 * FPS} layout="none">
-      <Caption text="This ad was generated in NodeTool with MiniMax H3 Max through Comfy Router." />
+      <Caption text="This ad was generated in Wisa with MiniMax H3 Max through Comfy Router." />
     </Sequence>
   </AbsoluteFill>
 );
@@ -212,7 +212,7 @@ const Title: React.FC<{ card?: "title" | "end" }> = ({ card = "title" }) => {
         {card === "title" ? (
           <>
             <div style={{ fontSize: 76, fontWeight: 800, maxWidth: 1500, lineHeight: 1.1 }}>
-              NodeTool: The Open-Source AI Filmmaking Studio
+              Wisa: The Open-Source AI Filmmaking Studio
             </div>
             <div style={{ fontSize: 40, color: C.dim }}>powered by ComfyUI</div>
           </>

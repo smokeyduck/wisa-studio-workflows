@@ -1,5 +1,5 @@
 /**
- * Typed facade for the embedded NodeTool demo player.
+ * Typed facade for the embedded Wisa demo player.
  *
  * The demo project imports the player from `@web-demo`. For type-checking, the
  * `@web-demo` specifier resolves here (tsconfig `paths`); at bundle time webpack

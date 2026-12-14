@@ -1,4 +1,4 @@
-// Extended test case runner for all 74 NodeTool providers, executed identically
+// Extended test case runner for all 74 Wisa providers, executed identically
 // inside QuickJS-ng and plain Node.
 
 import { runCase } from "./run-case.mjs";

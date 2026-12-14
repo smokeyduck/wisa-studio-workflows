@@ -42,7 +42,7 @@ export type TutorialProps = {
 };
 
 /**
- * The "How to use NodeTool" intro tutorial (and every graph-editor tutorial /
+ * The "How to use Wisa" intro tutorial (and every graph-editor tutorial /
  * cookbook video built on the same cast format).
  *
  * Three beats over one continuous take:

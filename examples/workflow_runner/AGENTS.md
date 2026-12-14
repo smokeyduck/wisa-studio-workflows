@@ -4,7 +4,7 @@
 
 ## Overview
 
-Standalone HTML/JavaScript application for running NodeTool workflows without the full editor. Used for embedding, sharing, and testing workflows.
+Standalone HTML/JavaScript application for running Wisa workflows without the full editor. Used for embedding, sharing, and testing workflows.
 
 ## Usage
 

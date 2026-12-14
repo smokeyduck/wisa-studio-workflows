@@ -30,7 +30,7 @@ export type WorkflowDemoProps = {
 };
 
 /**
- * The product-demo composition: replays a cast of the real NodeTool graph UI
+ * The product-demo composition: replays a cast of the real Wisa graph UI
  * driven by Remotion's frame clock, with an optional title card and captions.
  *
  * The replay is offset by `introSeconds` so the title card can play first while

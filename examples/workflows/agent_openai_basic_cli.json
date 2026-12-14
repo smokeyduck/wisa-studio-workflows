@@ -70,7 +70,7 @@
   },
   "params": {
     "system": "You are a concise assistant.",
-    "prompt": "Write one sentence about NodeTool workflows.",
+    "prompt": "Write one sentence about Wisa workflows.",
     "model": {
       "provider": "openai",
       "id": "gpt-4o",

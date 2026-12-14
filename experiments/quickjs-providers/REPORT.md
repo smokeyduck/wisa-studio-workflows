@@ -1,6 +1,6 @@
 # QuickJS-ng Provider Bridge Experiment Report
 
-Decides option O1 in [docs/plans/native-apps/full-plan.md](../../docs/plans/native-apps/full-plan.md#6-provider-bridge): whether existing TypeScript provider classes across NodeTool run streaming, non-streaming, embedding, and media calls inside a native QuickJS-ng guest when the host supplies only a streaming `fetch` network capability and implements all required Web APIs natively in C++.
+Decides option O1 in [docs/plans/native-apps/full-plan.md](../../docs/plans/native-apps/full-plan.md#6-provider-bridge): whether existing TypeScript provider classes across Wisa run streaming, non-streaming, embedding, and media calls inside a native QuickJS-ng guest when the host supplies only a streaming `fetch` network capability and implements all required Web APIs natively in C++.
 
 ## Guest runtime
 
@@ -9,7 +9,7 @@ Decides option O1 in [docs/plans/native-apps/full-plan.md](../../docs/plans/nati
 - **Provider source changes**: 49 of 62 HTTP/JS providers passed with zero source changes. Fixing the 4 mechanical Node-isms across 14 provider files plus `registerPackageAssetJson` in `@nodetool-ai/config` (and `claude-cli.ts` Option B `__hostProcess`) brought all **62 / 62 HTTP and pure-JS providers to 100% passing** and all **74 / 74 providers to `C1` load/instantiate passing** with zero guest JS polyfills. All 74 provider classes are bundled from `packages/runtime/dist/providers`, `packages/whisper-cpp/dist`, and `packages/transformers-js-provider/dist` with `esbuild` (`format: "esm"`, `platform: "browser"`, `target: "es2022"`, `minifySyntax: true`, `minifyWhitespace: true`, matching `native/graph-runner/guest/build.mjs`).
 - **Fake server**: [fake-server.mjs](fake-server.mjs) and [fake-server-extended.mjs](fake-server-extended.mjs) serve OpenAI Chat Completions, OpenAI Responses API (`/responses`), Anthropic Messages, Gemini and Vertex AI, AWS Bedrock Converse + binary EventStream, Ollama `/api/show` + `/api/chat` NDJSON, 4 embedding APIs, 18 media/audio/video/3D/ASR/MCP endpoints, and a shared public-HTTPS fake CDN (`https://cdn.nodetool-fake.test`) for `safeFetch()` downloads.
 
-## 1. All-providers test matrix (74 / 74 NodeTool providers)
+## 1. All-providers test matrix (74 / 74 Wisa providers)
 
 Tested every registered provider in `PROVIDER_IDS` (72) plus `CustomOpenAIProvider` and `PythonProvider` (74 total, catalogued in [providers-catalog.mjs](providers-catalog.mjs)), comparing unmodified QuickJS-ng execution directly against plain Node (`v24.22.1`):
 

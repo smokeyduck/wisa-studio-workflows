@@ -1,5 +1,5 @@
 /**
- * Webpack override that lets Remotion bundle the real NodeTool web components.
+ * Webpack override that lets Remotion bundle the real Wisa web components.
  *
  * Mirrors the two things web/vite.config.ts does to make `@nodetool-ai/*` and
  * the node UI bundle for the browser:
@@ -230,7 +230,7 @@ export const webpackOverride: WebpackOverrideFn = (config) => {
       conditionNames: Array.from(
         new Set(["nodetool-dev", ...existingConditions, "browser", "..."])
       ),
-      // NodeTool packages use the TS ESM convention of importing source files
+      // Wisa packages use the TS ESM convention of importing source files
       // with a `.js` extension (e.g. `./node-import.js` → `node-import.ts`).
       // Vite resolves this natively; webpack needs an explicit extensionAlias.
       extensionAlias: {

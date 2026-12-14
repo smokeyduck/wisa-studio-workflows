@@ -62,7 +62,7 @@ function framesFor(cast: DemoCast, introSeconds: number): number {
 export const Root: React.FC = () => {
   const sampleProps: WorkflowDemoProps = {
     castId: DEFAULT_CAST.id,
-    title: "NodeTool",
+    title: "Wisa",
     subtitle: "Visual AI workflows",
     introSeconds: 1.5,
     captions: [

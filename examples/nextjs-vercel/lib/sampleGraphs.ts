@@ -37,7 +37,7 @@ export const SAMPLE_GRAPHS: SampleGraph[] = [
           type: "nodetool.constant.String",
           name: "greeting",
           properties: {
-            value: "Hello from a server-side NodeTool workflow runner 👋"
+            value: "Hello from a server-side Wisa workflow runner 👋"
           }
         }
       ],
@@ -87,7 +87,7 @@ export const SAMPLE_GRAPHS: SampleGraph[] = [
           type: "openai.text.WebSearch",
           name: "answer",
           properties: {
-            query: "In one sentence, what is the NodeTool AI workflow platform?"
+            query: "In one sentence, what is the Wisa AI workflow platform?"
           }
         }
       ],

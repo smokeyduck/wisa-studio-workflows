@@ -1,4 +1,4 @@
-// Runs the QuickJS-ng provider bridge experiment across ALL 74 NodeTool
+// Runs the QuickJS-ng provider bridge experiment across ALL 74 Wisa
 // providers (every PROVIDER_IDS entry + CustomOpenAIProvider + PythonProvider)
 // against the local fake server and compares QuickJS-ng directly against plain
 // Node.

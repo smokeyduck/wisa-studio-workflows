@@ -1,7 +1,7 @@
 # Serein build: harness defects
 
 One entry for each harness defect met while building the film with the
-NodeTool MCP tools. Timeline `1336a629714e`. The build source is
+Wisa MCP tools. Timeline `1336a629714e`. The build source is
 [build.js](build.js).
 
 ## 1. The sandbox cannot read an asset that `upload_asset` created

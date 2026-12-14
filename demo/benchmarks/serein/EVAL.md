@@ -7,7 +7,7 @@ report it. Read it before you run or change the evaluation.
 ## 1. What it measures
 
 An agent gets [BRIEF.md](BRIEF.md) and builds a 26-second launch film with
-the NodeTool timeline harness only. The evaluation measures two things at
+the Wisa timeline harness only. The evaluation measures two things at
 once:
 
 1. **The film.** How close the result is to the brief, and how good it looks.
@@ -23,7 +23,7 @@ therefore the list of harness defects, ranked by the points they cost.
 
 ### The earlier benchmark
 
-The first benchmark was the NodeTool sizzle, in `demo/benchmarks/sizzle/`. An
+The first benchmark was the Wisa sizzle, in `demo/benchmarks/sizzle/`. An
 agent rebuilt a Remotion video from a frame-exact recipe, and a judge compared
 the rebuild with the reference video frame by frame. It taught four lessons.
 
@@ -78,7 +78,7 @@ A run has three roles. Each role is a separate agent session.
 
 | Role | Reads | Does | Must not |
 |---|---|---|---|
-| Builder | BRIEF.md, EVAL.md, JUDGE.md, the harness docs | Builds the film with the NodeTool MCP tools. Writes `build.js`, `DEFECTS.md` and `COVERAGE.md`. | Change the fixed files, the engine or the tools. Use another renderer for the picture. |
+| Builder | BRIEF.md, EVAL.md, JUDGE.md, the harness docs | Builds the film with the Wisa MCP tools. Writes `build.js`, `DEFECTS.md` and `COVERAGE.md`. | Change the fixed files, the engine or the tools. Use another renderer for the picture. |
 | Scorer | Everything | Runs `score.sh` and `sheets.sh`, starts the judges, combines the results, writes the run report. | Grade the picture. |
 | Judge (×2 or ×3) | JUDGE.md, BRIEF.md sections 5, 6 and 10, and the images | Grades the images and writes `judge.jsonl`. | Read the build files, the defect log or the builder's messages. |
 
@@ -90,7 +90,7 @@ builder. The judges must be fresh agents with image input.
 Run from the repository root.
 
 1. **Pin the version.** Record the commit hash of `demo/benchmarks/serein/`
-   and the NodeTool server commit. A result is valid only for those versions.
+   and the Wisa server commit. A result is valid only for those versions.
 2. **Build.** Give BRIEF.md to a builder session. Wait for
    `demo/out/serein-launch.mp4` and the three builder files.
 3. **Run the automatic checks.**

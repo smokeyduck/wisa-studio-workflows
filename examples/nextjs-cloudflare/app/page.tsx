@@ -86,7 +86,7 @@ export default function Home() {
 
   return (
     <main className="wrap">
-      <h1>NodeTool · server-side workflow runner</h1>
+      <h1>Wisa · server-side workflow runner</h1>
       <p className="sub">
         The graph below is executed on Cloudflare Workers by{" "}
         <code>createWorkflowHandler</code> and streamed back as Server-Sent

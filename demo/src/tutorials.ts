@@ -52,7 +52,7 @@ export const TUTORIALS: TutorialEntry[] = [
   entry("first-workflow", 30, {
     castId: "intro-tutorial",
     title: "Build your first workflow",
-    subtitle: "NodeTool · visual AI, no code",
+    subtitle: "Wisa · visual AI, no code",
     replayWindowMs: 24000,
     timeMap: [
       { presentationFromMs: 0, presentationToMs: 1000, castFromMs: 0, castToMs: 0 },

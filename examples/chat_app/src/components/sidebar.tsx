@@ -63,7 +63,7 @@ export function Sidebar({
         <div className="flex items-center gap-2">
           <Logo />
           <span className="text-sm font-semibold tracking-tight">
-            NodeTool <span className="text-muted-foreground">Chat</span>
+            Wisa <span className="text-muted-foreground">Chat</span>
           </span>
         </div>
         <div className="flex items-center gap-1">

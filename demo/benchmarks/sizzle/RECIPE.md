@@ -1,6 +1,6 @@
 # Sizzle Benchmark Recipe
 
-This recipe specifies the 32.6-second NodeTool sizzle cut completely. An agent
+This recipe specifies the 32.6-second Wisa sizzle cut completely. An agent
 uses it to rebuild the video with any toolchain. `score.sh` then compares the
 result with the reference render.
 
@@ -19,7 +19,7 @@ recipe replaces it.
 | A, re-render | Render the `Sizzle` composition from the pinned source. | The toolchain and the pinned inputs. |
 | B, rebuild | Build the video from this recipe. Do not read or run `Sizzle.tsx`. | The agent and its tools. This is the benchmark. |
 
-Tier B allows any tool: the NodeTool timeline harness, another editor, or new
+Tier B allows any tool: the Wisa timeline harness, another editor, or new
 code. The agent may use every pinned input below.
 
 ## Pinned inputs
@@ -56,7 +56,7 @@ through the product's own components. The casts are in `web/src/demo/`:
 | doc cast `script-assistant` | `web/src/demo/doc/scriptAssistantCast.ts` |
 
 A Tier B agent may produce this footage in any way. The options include the
-demo players, the `render_demo_surface` NodeTool tool, and a screen recording.
+demo players, the `render_demo_surface` Wisa tool, and a screen recording.
 The scene specification states the exact cast range and framing of each shot.
 
 The toolchain for the reference is Remotion 4.0.481 on Node 22.22 (the version
@@ -184,7 +184,7 @@ This is a centred single line with its own local frame `f`, and
 The mark is a horizontal row with its items centred vertically.
 
 - The row has `logo.png` drawn at `size × size`, then a gap of `0.28 × size`,
-  then the word `NodeTool`.
+  then the word `Wisa`.
 - The word is weight 800, `0.82 × size` px, letter-spacing `−0.035 × size`,
   line-height 1, in `TEXT`.
 
@@ -388,7 +388,7 @@ does not test them.
 | C1 | 12 | "Every model." slam, centred, over the dark backdrop. No takes visible. |
 | C2 | 60 | 3×2 take grid at half opacity, "One canvas." slammed over it. |
 | C3 | 115 | Grid shrunk and tilted counter-clockwise, text fading out. |
-| C4 | 150 | Mark and "NodeTool" centred, tagline below, ring gone. |
+| C4 | 150 | Mark and "Wisa" centred, tagline below, ring gone. |
 | C5 | 235 | Prompt box, both lines typed: "…a desert / chase across the flats." |
 | C6 | 250 | Chat window entering, flash still bright, "Direct." lower left, counter "01 / 07". |
 | C7 | 300 | Chat window settled, plan text "Board is up: six shots" visible. |
@@ -410,7 +410,7 @@ does not test them.
 3. Run `npx remotion render src/index.ts Sizzle out/sizzle-reference.mp4` in
    `demo/`. The render took about 2 minutes on an Apple Silicon laptop.
 
-The render does not need the NodeTool backend. The log shows one
+The render does not need the Wisa backend. The log shows one
 `TRPCClientError`, from a query in the embedded UI. The render ignores it.
 
 The encoder output is not byte-stable. Two renders from the same source had
@@ -464,10 +464,10 @@ mostly measured geometry and grain, not whether the video was right.
 | Candidate | G1 | G2 | G3 | Judge score |
 |---|---|---|---|---|
 | Second render of the same source | pass | 13/13 | 0.00 dB | 1.00 by construction. The spot-checked sheet was identical. |
-| NodeTool harness rebuild of the earlier 25.5 s cut, judged against that cut | fail, 765 frames | 14/14 on that cut | 1.06 dB on that cut | 0.69 (content 0.76, layout 0.73, moment 0.77, look 0.50) |
-| Unrelated 16 s NodeTool promo | fail, 480 frames | 0/13 | 21.30 dB | not judged |
+| Wisa harness rebuild of the earlier 25.5 s cut, judged against that cut | fail, 765 frames | 14/14 on that cut | 1.06 dB on that cut | 0.69 (content 0.76, layout 0.73, moment 0.77, look 0.50) |
+| Unrelated 16 s Wisa promo | fail, 480 frames | 0/13 | 21.30 dB | not judged |
 
-The harness rebuild is `demo/out/sizzle-harness.mp4`, from NodeTool timeline
+The harness rebuild is `demo/out/sizzle-harness.mp4`, from Wisa timeline
 `199e38b33195`. It was judged against a re-render of the earlier cut, with
 `SCENE_LABELS=0`, because the scene names in `sheets.sh` follow the current
 cut.

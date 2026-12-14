@@ -1,13 +1,13 @@
 # Serein Launch Film: Build Brief
 
 This brief tells an agent how to build a 26-second launch film for **Serein**,
-a fictional email app, in the NodeTool timeline harness. It covers the idea,
+a fictional email app, in the Wisa timeline harness. It covers the idea,
 the timing to the frame, every scene, the tools, the known engine defects and
 the acceptance checks. You need no other context.
 
 ## 1. The task
 
-Build the film with the NodeTool MCP tools only. Render it to
+Build the film with the Wisa MCP tools only. Render it to
 `demo/out/serein-launch.mp4`. Do not use Remotion, ffmpeg compositing, a
 screen recorder or image generation for the picture. `ffmpeg` is allowed for
 inspection only, for example to extract frames.
@@ -424,7 +424,7 @@ A 150 ms `glitch` transition joins the two cards.
 
 ## 7. Tools and workflow
 
-The NodeTool server runs at `http://localhost:7777`. The MCP server is
+The Wisa server runs at `http://localhost:7777`. The MCP server is
 `nodetool`. Read `docs/timeline-custom-animations.md` (the motion design
 guide) and the timeline sections of `docs/harnesses.md` before you start.
 

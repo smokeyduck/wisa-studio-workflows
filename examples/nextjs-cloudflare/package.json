@@ -2,7 +2,7 @@
   "name": "@nodetool-ai/example-nextjs-cloudflare",
   "private": true,
   "version": "0.0.0",
-  "description": "Next.js app that runs NodeTool workflows server-side on Cloudflare Workers (via OpenNext).",
+  "description": "Next.js app that runs Wisa workflows server-side on Cloudflare Workers (via OpenNext).",
   "scripts": {
     "dev": "next dev --port 3003",
     "build": "next build",

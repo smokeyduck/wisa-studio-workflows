@@ -1,4 +1,4 @@
-// Turns build.js into one sandbox action for the NodeTool MCP `execute_code` tool:
+// Turns build.js into one sandbox action for the Wisa MCP `execute_code` tool:
 // the same document, written with set_timeline_document and previewed at the frames given.
 // Usage: node guest.mjs [--render] [frame ...] > ../../out/serein-guest.js
 import { readFileSync } from "node:fs";

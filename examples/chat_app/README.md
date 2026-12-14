@@ -1,6 +1,6 @@
-# NodeTool Chat — shadcn/ui example
+# Wisa Chat — shadcn/ui example
 
-A polished React chat client for the NodeTool TypeScript server.
+A polished React chat client for the Wisa TypeScript server.
 Built with **Vite + React 19 + Tailwind + shadcn/ui** on top of
 [`@nodetool-ai/sdk`](../../packages/sdk).
 
@@ -49,7 +49,7 @@ nvm use
 npm install
 npm run build:packages
 
-# 2. Start the NodeTool server with the fake provider enabled
+# 2. Start the Wisa server with the fake provider enabled
 NODETOOL_ENABLE_FAKE_PROVIDER=1 npm run dev:nodetool -- serve --port 7777
 
 # 3. In another terminal, start the example dev server
@@ -60,7 +60,7 @@ npm run dev --workspace=@nodetool-ai/example-chat-app
 
 The Vite dev server proxies `/trpc`, `/api`, and `/ws` to
 `http://localhost:7777`. Override with `PROXY_API_TARGET=...` if your
-NodeTool server runs elsewhere.
+Wisa server runs elsewhere.
 
 ## End-to-end smoke test
 

@@ -4,7 +4,7 @@
  * replaces only the text, so every cut uses the same real film, stills,
  * clips and reference images, and the clock is shared.
  *
- * The Japanese and Korean cuts keep the English reel's models. The Chinese cut swaps the agent's model for DeepSeek V3, which NodeTool
+ * The Japanese and Korean cuts keep the English reel's models. The Chinese cut swaps the agent's model for DeepSeek V3, which Wisa
  * calls directly and which mainland users can reach. The still and clip
  * models stay Seedream 4 and Seedance Pro, because those made the film.
  * Product terms follow the app's zh-CN catalog (web/src/i18n/locales).
