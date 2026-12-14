@@ -1,4 +1,4 @@
-# NodeTool
+# Wisa
 
 [English](README.md) · [简体中文](README.zh-CN.md) · 日本語 · [한국어](README.ko.md)
 
@@ -6,12 +6,12 @@
 
 **AI映画を、ショットごとに演出する。** 一文から始めましょう。エージェントがストーリーを書き、ショットごとに静止画を描き、タイムライン上でクリップを編集します。クリップの料金を払う前に静止画を承認でき、どのショットも個別に撮り直せます。うまくいった手順は、もう一度実行できるワークフローとして保存できます。
 
-**[NodeTool Studioをダウンロード](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
+**[Wisaをダウンロード](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
 **[ブラウザで試す](https://app.nodetool.ai)**（アルファ版）·
 **[日本語の紹介ページ](https://nodetool.ai/ja)** ·
 **[ドキュメント（英語）](https://docs.nodetool.ai/)**
 
-![NodeTool：一文がビートシート、エンティティ、静止画とクリップの絵コンテ、完成した編集になるまで](marketing/public/hero-flow-ja-readme.gif)
+![Wisa：一文がビートシート、エンティティ、静止画とクリップの絵コンテ、完成した編集になるまで](marketing/public/hero-flow-ja-readme.gif)
 
 StudioはmacOS、Windows、Linux向けに無料のオープンソースで提供しています。Studioでは、ChatGPTまたはClaudeのプランでサインインすると、エージェントがそのプランで動きます。自分のプロバイダーAPIキーを追加して、上乗せなしの定価で支払うこともできます。
 
@@ -41,9 +41,9 @@ Studioでは、ChatGPTまたはClaudeでサインインすると、エージェ�
 | Claude | ○ | × | × |
 | Gemini | ○ | ○ | ○ |
 
-サブスクリプションが使えるのはデスクトップアプリのStudioだけで、Cloudでは使えません。Geminiには、サインインしているブラウザに[NodeTool Chrome拡張機能](https://docs.nodetool.ai/chrome-extension)（英語）が必要です。
+サブスクリプションが使えるのはデスクトップアプリのStudioだけで、Cloudでは使えません。Geminiには、サインインしているブラウザに[Wisa Chrome拡張機能](https://docs.nodetool.ai/chrome-extension)（英語）が必要です。
 
-ほかのモデルは、自分のプロバイダーAPIキーを **設定 → モデルとプロバイダー** に追加して使います。NodeToolはそのプロバイダーを直接呼び出し、料金はプロバイダーの定価で、間に課金の仕組みは挟みません。対応するオープンウェイトモデルは、MLX、Ollama、llama.cpp、vLLM、LM Studioでローカル実行でき、呼び出しごとのプロバイダー料金はかかりません。必要なハードウェアはモデルによって異なります。どのモデルがどこで動くかは [Models and Providers](docs/models-and-providers.md)（英語）にあります。
+ほかのモデルは、自分のプロバイダーAPIキーを **設定 → モデルとプロバイダー** に追加して使います。Wisaはそのプロバイダーを直接呼び出し、料金はプロバイダーの定価で、間に課金の仕組みは挟みません。対応するオープンウェイトモデルは、MLX、Ollama、llama.cpp、vLLM、LM Studioでローカル実行でき、呼び出しごとのプロバイダー料金はかかりません。必要なハードウェアはモデルによって異なります。どのモデルがどこで動くかは [Models and Providers](docs/models-and-providers.md)（英語）にあります。
 
 ## 日本語の画面
 
@@ -57,13 +57,13 @@ Studioでは、ChatGPTまたはClaudeでサインインすると、エージェ�
 
 ## Claude Codeなどのコーディングエージェントから使う
 
-NodeToolは、Claude Code、Codex、OpenCodeから使えるMCPサーバーとして動きます。次のコマンド一つで、見つかったクライアントすべてにサーバーを登録します。デスクトップアプリのインストールは不要です。
+Wisaは、Claude Code、Codex、OpenCodeから使えるMCPサーバーとして動きます。次のコマンド一つで、見つかったクライアントすべてにサーバーを登録します。デスクトップアプリのインストールは不要です。
 
 ```bash
 npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 ```
 
-詳しくは [NodeTool as an MCP Server](https://docs.nodetool.ai/mcp-server)（英語）を参照してください。
+詳しくは [Wisa as an MCP Server](https://docs.nodetool.ai/mcp-server)（英語）を参照してください。
 
 ## コントリビュート
 
@@ -71,6 +71,6 @@ npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 
 ## ライセンス
 
-NodeToolは [AGPL-3.0](LICENSE.txt) ライセンスで公開しています。
+Wisaは [AGPL-3.0](LICENSE.txt) ライセンスで公開しています。
 
 [GitHub](https://github.com/nodetool-ai/nodetool) · [ウェブサイト](https://nodetool.ai/ja)

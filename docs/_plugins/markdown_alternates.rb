@@ -67,7 +67,7 @@ module Jekyll
         "description: #{description.to_json}",
         "canonical: #{canonical}",
         "markdown: #{markdown}",
-        "product: NodeTool",
+        "product: Wisa",
         "source: https://github.com/nodetool-ai/nodetool/blob/main/docs/#{page.path}",
         "---",
         "",

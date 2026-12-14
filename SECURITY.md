@@ -31,8 +31,8 @@ In scope: the code in this repository, including the API server
 the mobile app (`mobile/`), and the published `@nodetool-ai/*` packages.
 
 Out of scope: vulnerabilities in third-party model providers or services that
-NodeTool calls, and issues that need an attacker who already controls the
-machine NodeTool runs on.
+Wisa calls, and issues that need an attacker who already controls the
+machine Wisa runs on.
 
 ## How we look for vulnerabilities
 

@@ -9,10 +9,10 @@ Every project has one folder. Workflow runs, agent tasks, and chat sessions in t
 
 ```
 ~/NodeTool/My Film            # PROJECTS_DIR, one folder per project
-~/NodeTool/My Film/.nodetool  # NodeTool's own files, hidden from Files
+~/NodeTool/My Film/.nodetool  # Wisa's own files, hidden from Files
 ```
 
-This page is for people working on NodeTool's code or debugging a server. What a project folder is and how to use one is on [Project folders](../workspaces.md).
+This page is for people working on Wisa's code or debugging a server. What a project folder is and how to use one is on [Project folders](../workspaces.md).
 
 ## Project folders
 
@@ -85,7 +85,7 @@ The outer project can have rows that name a file in an inner folder, created bef
 
 ### Open a folder as a project
 
-On the desktop app, **New project → Open folder…** makes a folder you already have into a project (`projects.openFolder({ path, name? })`). No file moves. In a folder that was never a project, NodeTool writes only `.nodetool/project.json`. The folder must be inside `NODETOOL_LOCAL_FILE_ROOTS` (your home folder by default), exist, and be writable. A folder that is another project's folder, sits inside one, or contains one is refused with that project's name. The check compares real paths, so a symlink into a project folder is refused too. A server with `NODETOOL_ENV=production` refuses it and shows no **Open folder** entry.
+On the desktop app, **New project → Open folder…** makes a folder you already have into a project (`projects.openFolder({ path, name? })`). No file moves. In a folder that was never a project, Wisa writes only `.nodetool/project.json`. The folder must be inside `NODETOOL_LOCAL_FILE_ROOTS` (your home folder by default), exist, and be writable. A folder that is another project's folder, sits inside one, or contains one is refused with that project's name. The check compares real paths, so a symlink into a project folder is refused too. A server with `NODETOOL_ENV=production` refuses it and shows no **Open folder** entry.
 
 ### Open a project folder from another machine
 
@@ -102,19 +102,19 @@ What happens depends on the project `.nodetool/project.json` names:
 | Yours, and its recorded folder still exists | The folder is a copy. It becomes a second project with a new ID, named after the folder unless you typed a name. Its assets, workflows and timelines get new IDs. |
 | Another user's, or a project you deleted | Refused: `This folder belongs to a project that cannot be opened here` |
 
-A copy shares no ID with the project it was copied from. NodeTool writes the new IDs into the copy: `.nodetool/project.json`, `.nodetool/assets.json`, and each workflow and timeline file, where an asset, workflow or timeline ID of the original is replaced by the ID of the copy's own asset, workflow or timeline. The original project, its rows and its folder are not changed. Editing a workflow in the copy changes the copy's file only. A copy of a folder NodeTool created still carries `.nodetool/created.json`, which names the original project and does not apply to the copy.
+A copy shares no ID with the project it was copied from. Wisa writes the new IDs into the copy: `.nodetool/project.json`, `.nodetool/assets.json`, and each workflow and timeline file, where an asset, workflow or timeline ID of the original is replaced by the ID of the copy's own asset, workflow or timeline. The original project, its rows and its folder are not changed. Editing a workflow in the copy changes the copy's file only. A copy of a folder Wisa created still carries `.nodetool/created.json`, which names the original project and does not apply to the copy.
 
 A folder opened this way is a folder you brought, on either machine. Deleting its project keeps every file in it except `.nodetool/`.
 
 An asset whose file is not in the folder gets its row and is marked offline. It reports as missing, and Relink or restoring the file at its path brings it back. The rest of the project opens. A media file the manifest does not list gets a new row, as in any folder.
 
-An ID in the folder that a row on this install already has is replaced by a new ID. This happens when the asset, workflow or timeline ID belongs to another user or to another project. The references to it in the folder's workflow and timeline files are rewritten to the new ID, and the row that had the ID is not changed. References are rewritten only for IDs of the 32-character form NodeTool generates.
+An ID in the folder that a row on this install already has is replaced by a new ID. This happens when the asset, workflow or timeline ID belongs to another user or to another project. The references to it in the folder's workflow and timeline files are rewritten to the new ID, and the row that had the ID is not changed. References are rewritten only for IDs of the 32-character form Wisa generates.
 
 A copy also gets its own asset for each file of the original project that the copied `.nodetool/assets.json` leaves out, when the copy has that file at the same path. The copy's references to it then name the copy's asset, and the original's asset is not changed.
 
 An open that fails after it rewrote IDs in the copy's files removes the rows it made. Before it rewrites a file it records each new ID with the ID it replaced in `.nodetool/restore-ids.json`, and the next open of the folder maps those IDs as well, so the references resolve. The open that succeeds removes the record. Two opens of folders run one after the other, in one server and across processes that share its database, so two projects never get the same folder.
 
-The files in the folder are read as untrusted input. A manifest entry is used only when its ID has the form NodeTool generates and its path names a file place inside the folder. A path that leaves the folder, names `.nodetool/`, is absolute, or reaches its file through a symbolic link out of the folder is left out. A folder that cannot be read stops the open, and no row is kept. A manifest's fingerprint is compared with the file, and its full SHA-256 is never stored: the background job computes it. Opening a folder never deletes or moves a file in it. The only files it changes are `.nodetool/project.json`, `.nodetool/assets.json` and `.nodetool/restore-ids.json`, and the workflow and timeline files in which an ID was replaced.
+The files in the folder are read as untrusted input. A manifest entry is used only when its ID has the form Wisa generates and its path names a file place inside the folder. A path that leaves the folder, names `.nodetool/`, is absolute, or reaches its file through a symbolic link out of the folder is left out. A folder that cannot be read stops the open, and no row is kept. A manifest's fingerprint is compared with the file, and its full SHA-256 is never stored: the background job computes it. Opening a folder never deletes or moves a file in it. The only files it changes are `.nodetool/project.json`, `.nodetool/assets.json` and `.nodetool/restore-ids.json`, and the workflow and timeline files in which an ID was replaced.
 
 ### Locate a moved folder
 
@@ -138,15 +138,15 @@ A `run_job` message that names a saved workflow without a graph takes the workfl
 
 A record with no project of its own runs in Personal. The folder is chosen once, when the run starts. A run started in one project keeps writing there after you switch to another project. When the folder is unreachable, the run does not start and reports `Project folder not found: <folder>`. No other folder is used in its place.
 
-NodeTool owns `.nodetool/` in every folder. Agent file tools, the Code node, JS scripts and save nodes cannot read, write, list or delete anything in it, and listings leave it out. The name is reserved at every depth, so a run in Personal cannot reach `projects/<id>/.nodetool/` of [a folder inside it](#a-folder-inside-another-projects-folder) either. Only a path segment that is exactly `.nodetool` counts: `.nodetool.md` and `fox.nodetool` are ordinary files. Deleting a directory keeps every `.nodetool/` below it, and a directory that holds one cannot be moved. The other files of a folder inside the run's folder are out of reach in the same way. In the native graph runner, node code that calls `fs.rm` with `recursive` or `fs.rename` on a directory with a `.nodetool/` anywhere below it gets `EACCES`, and nothing is removed or moved.
+Wisa owns `.nodetool/` in every folder. Agent file tools, the Code node, JS scripts and save nodes cannot read, write, list or delete anything in it, and listings leave it out. The name is reserved at every depth, so a run in Personal cannot reach `projects/<id>/.nodetool/` of [a folder inside it](#a-folder-inside-another-projects-folder) either. Only a path segment that is exactly `.nodetool` counts: `.nodetool.md` and `fox.nodetool` are ordinary files. Deleting a directory keeps every `.nodetool/` below it, and a directory that holds one cannot be moved. The other files of a folder inside the run's folder are out of reach in the same way. In the native graph runner, node code that calls `fs.rm` with `recursive` or `fs.rename` on a directory with a `.nodetool/` anywhere below it gets `EACCES`, and nothing is removed or moved.
 
 ## Assets are files in the folder
 
-Every asset NodeTool creates is one file in its project's folder plus an asset row: a workflow output, an asset a node saves, an image an agent generates in a chat, and a file you upload. Generated files go to `Generated/`, which stays flat. Its name is the asset's name with whitespace as dashes and the extension of its content type, so an image named "fox in snow" is `Generated/fox-in-snow.png`. A second asset of the same name is `fox-in-snow-2.png`. An auto-saved output takes the title of its node, or `<kind>_<node id>` when the node has none. A generation from the Create tab or a chat takes the first eight words of its prompt, so "A red fox, in the snow" is `Generated/A-red-fox-in-the-snow.png`. A generation with no prompt keeps `<capability>-<time>-<id>`.
+Every asset Wisa creates is one file in its project's folder plus an asset row: a workflow output, an asset a node saves, an image an agent generates in a chat, and a file you upload. Generated files go to `Generated/`, which stays flat. Its name is the asset's name with whitespace as dashes and the extension of its content type, so an image named "fox in snow" is `Generated/fox-in-snow.png`. A second asset of the same name is `fox-in-snow-2.png`. An auto-saved output takes the title of its node, or `<kind>_<node id>` when the node has none. A generation from the Create tab or a chat takes the first eight words of its prompt, so "A red fox, in the snow" is `Generated/A-red-fox-in-the-snow.png`. A generation with no prompt keeps `<capability>-<time>-<id>`.
 
-A file dropped on a directory in the Files tree is saved in that directory. A file uploaded anywhere else, such as on the canvas or in the asset browser, goes to `Imported/`. An upload names its project, and NodeTool refuses a project you do not own. An agent output with `output_file` is saved at that path, and a Save file node with "Save to workspace" on saves at its file name. Each is the asset's only file, so the agent and the next node read the same bytes the asset shows.
+A file dropped on a directory in the Files tree is saved in that directory. A file uploaded anywhere else, such as on the canvas or in the asset browser, goes to `Imported/`. An upload names its project, and Wisa refuses a project you do not own. An agent output with `output_file` is saved at that path, and a Save file node with "Save to workspace" on saves at its file name. Each is the asset's only file, so the agent and the next node read the same bytes the asset shows.
 
-The row keeps the asset's ID and the file's path in `workspace_path`. URLs and document references use the ID, so they stay valid when the file is renamed. Renaming the asset in NodeTool renames its file, and deleting the asset deletes its file. Moving an asset to another project, as assigning an entity does, moves its file into that project's folder under the same directory. Each of these is refused while a folder it needs is unreachable.
+The row keeps the asset's ID and the file's path in `workspace_path`. URLs and document references use the ID, so they stay valid when the file is renamed. Renaming the asset in Wisa renames its file, and deleting the asset deletes its file. Moving an asset to another project, as assigning an entity does, moves its file into that project's folder under the same directory. Each of these is refused while a folder it needs is unreachable.
 
 ### Use a Personal asset in a project
 
@@ -154,13 +154,13 @@ Personal is the library. In a named project, the image pickers (entity images, t
 
 Agent tools follow the same rule. When `edit_storyboard`, `edit_timeline`, `set_timeline_document`, the timeline code tools (`set_timeline_code`, `edit_timeline_code`, `rebake_timeline_code`) or `edit_sketch` stores an asset of another project, it copies the asset first, stores the copy's ID, and returns `copied_assets: [{ source_asset_id, asset_id }]`. The server function behind both is `copyAssetToProject` in `@nodetool-ai/asset-services`, reached from the web through `assets.copyToProject`.
 
-NodeTool never replaces a file when it picks a name. The file is created exclusively, so when another NodeTool process took the name first, or a file with it already exists in the destination folder, the new file gets the next free suffix. An asset created before project folders keeps its bytes in [asset storage](../storage.md) and reads as before until its file is moved into the folder.
+Wisa never replaces a file when it picks a name. The file is created exclusively, so when another Wisa process took the name first, or a file with it already exists in the destination folder, the new file gets the next free suffix. An asset created before project folders keeps its bytes in [asset storage](../storage.md) and reads as before until its file is moved into the folder.
 
 Large files are copied in chunks where the folder is a directory on the host. Saving an asset from a file on disk, renaming an asset's file and moving it to another directory read the file in pieces of about 1 MiB, so a file of 1 to 2 GiB does not need that much memory. The bytes go to a hidden staging file beside the target, `.<name>.<pid>.<id>.tmp`, and the target is then given the whole file in one step that fails when anything is at that name. A file another app saved under the name during the copy is never replaced, and the copy takes the next free suffix. A copy that fails removes only its staging file. A server that stops mid-copy leaves at most the staging file, which has no row. The partial content hash and the full content hash already read by range or by stream. A folder in object storage reads the whole file, because the storage adapters take bytes, and so does the move of an asset from before project folders. Those reads are bounded by `NODETOOL_MAX_UPLOAD_BYTES`.
 
 ### Upgrading from before project folders
 
-An install from before project folders has projects without a folder, workflows and timelines without a file, and asset bytes in asset storage. On the desktop app and on a local server, NodeTool asks before it moves them. The first launch after the upgrade shows what will happen: how many projects get a folder, how many files move, which projects have more than one workspace and which of those stop being shown, and the folder new project folders go in. **Change location** picks another folder, which must exist and be writable, and becomes the `PROJECTS_DIR` setting. On macOS a folder under Documents, Desktop, Downloads, iCloud Drive or an external volume makes macOS ask for permission first, and the dialog says so. **Move files** starts the migration. **Not now** asks again on the next launch.
+An install from before project folders has projects without a folder, workflows and timelines without a file, and asset bytes in asset storage. On the desktop app and on a local server, Wisa asks before it moves them. The first launch after the upgrade shows what will happen: how many projects get a folder, how many files move, which projects have more than one workspace and which of those stop being shown, and the folder new project folders go in. **Change location** picks another folder, which must exist and be writable, and becomes the `PROJECTS_DIR` setting. On macOS a folder under Documents, Desktop, Downloads, iCloud Drive or an external volume makes macOS ask for permission first, and the dialog says so. **Move files** starts the migration. **Not now** asks again on the next launch.
 
 Until then, a project from before project folders gets its folder only when a run or a chat turn in it starts. The other projects, files and assets wait. While the migration runs, one panel shows how many files moved, the project being worked on, **Pause** and **Resume**, and the files that could not move with **Try again**. When it is done it says where the files are. A paused migration stays paused after a restart, and a running one continues.
 
@@ -168,7 +168,7 @@ The migration runs without asking with `NODETOOL_WORKSPACE_STORAGE=cloud`, with 
 
 ### Existing assets move into the folder
 
-Assets created before project folders keep their bytes in asset storage under `<owner>/<asset id>.<ext>`. NodeTool moves them into their project's folder in the background. The move starts once the [migration](#upgrading-from-before-project-folders) is confirmed, after every project has its folder. From then on it starts again when the server starts and when a project is opened. A project shows "Moving files into the project folder" with a count while it runs. Every asset stays readable throughout, under the same ID and the same URL.
+Assets created before project folders keep their bytes in asset storage under `<owner>/<asset id>.<ext>`. Wisa moves them into their project's folder in the background. The move starts once the [migration](#upgrading-from-before-project-folders) is confirmed, after every project has its folder. From then on it starts again when the server starts and when a project is opened. A project shows "Moving files into the project folder" with a count while it runs. Every asset stays readable throughout, under the same ID and the same URL.
 
 Each asset moves on its own, in this order:
 
@@ -203,20 +203,20 @@ When a copy does not match the stored object, or the asset row changed while its
 
 ### The asset index follows the folder
 
-NodeTool compares a project's folder with its asset rows when the project is opened, after NodeTool writes a file into the folder, and, for a folder on this computer, when a file in it changes while the project is open. It applies these rules:
+Wisa compares a project's folder with its asset rows when the project is opened, after Wisa writes a file into the folder, and, for a folder on this computer, when a file in it changes while the project is open. It applies these rules:
 
 | Folder | Asset row | Result |
 | --- | --- | --- |
 | The file is at the row's path and unchanged | Exists | Nothing changes. |
 | The file is at the row's path and changed | Exists | The row records the new size, modification time and partial hash. The asset keeps its ID. Its thumbnail is replaced, its video proxy is remade, and its waveform is computed again. |
-| The file is gone and exactly one file with no row has the same content | Exists | The row points at that file and takes its file name as the asset name. A file moved or renamed outside NodeTool keeps its asset ID. |
+| The file is gone and exactly one file with no row has the same content | Exists | The row points at that file and takes its file name as the asset name. A file moved or renamed outside Wisa keeps its asset ID. |
 | The file is gone and no file, or more than one, has the same content | Exists | The asset is marked offline. It reports as missing and its URL serves nothing. |
 | An image, video, audio or 3D file | None | A row is created. An image, video or audio file gets its thumbnail before the row is announced. A 3D file gets none. |
 | Any other file | None | No row is created. The file gets a row the first time something uses it as an asset. |
 
 A move is often a copy followed by a delete. A media file with the same content as an asset's file therefore gets no row for its first 10 seconds. When the asset's file is gone by then, the asset points at the new file and keeps its ID. When both files are still there, the new file is a copy and gets its own row.
 
-After NodeTool writes into the folder, only the paths it wrote are compared. The other triggers compare the whole folder. A folder in object storage is read with one flat listing, which also tells which directories are the folders of other projects. A copy that [Collect](../storage.md#external-assets) published and has not yet given to its asset belongs to the linked asset, so it gets no row, even when NodeTool stopped before the row moved. The next Collect reuses it when it still holds the linked file's bytes.
+After Wisa writes into the folder, only the paths it wrote are compared. The other triggers compare the whole folder. A folder in object storage is read with one flat listing, which also tells which directories are the folders of other projects. A copy that [Collect](../storage.md#external-assets) published and has not yet given to its asset belongs to the linked asset, so it gets no row, even when Wisa stopped before the row moved. The next Collect reuses it when it still holds the linked file's bytes.
 
 The comparison never deletes a row and never changes a file. It skips `.nodetool/`, every directory whose name starts with a dot, `node_modules/`, and every [folder of another project or game](#a-folder-inside-another-projects-folder) inside this one. It does not follow symbolic links. A row that already names a file in a directory skipped by its name is still checked. A row that names a file in another project's folder is marked offline.
 
@@ -224,9 +224,9 @@ An offline asset comes back when a file appears at its path again, or when it is
 
 #### Changes made in another app
 
-While a project is open, NodeTool watches its folder. A file saved, moved, renamed, added or deleted by another app is compared within a few seconds, and only the changed paths are looked at. The asset keeps its ID, and its thumbnail URL changes so that no cached picture of the old file is shown. The server then tells the clients that list the folder's files, so the Files tree shows the new name without Refresh. The web app tells the server which project is open with the [`set_open_project`](../websocket-api.md#set_open_project) command, sent on the shared socket. The Files tree and the asset browser open that socket while they are shown. The watcher stops when no client has the project open, and moves with the project when Locate points it at another folder. A change made while the project is closed is picked up the next time it is opened.
+While a project is open, Wisa watches its folder. A file saved, moved, renamed, added or deleted by another app is compared within a few seconds, and only the changed paths are looked at. The asset keeps its ID, and its thumbnail URL changes so that no cached picture of the old file is shown. The server then tells the clients that list the folder's files, so the Files tree shows the new name without Refresh. The web app tells the server which project is open with the [`set_open_project`](../websocket-api.md#set_open_project) command, sent on the shared socket. The Files tree and the asset browser open that socket while they are shown. The watcher stops when no client has the project open, and moves with the project when Locate points it at another folder. A change made while the project is closed is picked up the next time it is opened.
 
-A folder in object storage is not watched, because only NodeTool writes to it. It is compared when the project is opened and after NodeTool writes into it.
+A folder in object storage is not watched, because only Wisa writes to it. It is compared when the project is opened and after Wisa writes into it.
 
 #### Same content, different files
 
@@ -257,7 +257,7 @@ Each project folder carries `.nodetool/assets.json`, next to `.nodetool/project.
 }
 ```
 
-`content_hash` is absent until the background job has read the file. NodeTool rewrites the manifest a moment after the index changes. New contents go to `.nodetool/assets.json.tmp` first and replace the manifest once they are complete, so an interrupted write leaves the previous manifest intact. The database stays the source NodeTool reads assets from. The manifest travels with the folder, and [opening the folder on another machine](#open-a-project-folder-from-another-machine) restores the asset IDs from it.
+`content_hash` is absent until the background job has read the file. Wisa rewrites the manifest a moment after the index changes. New contents go to `.nodetool/assets.json.tmp` first and replace the manifest once they are complete, so an interrupted write leaves the previous manifest intact. The database stays the source Wisa reads assets from. The manifest travels with the folder, and [opening the folder on another machine](#open-a-project-folder-from-another-machine) restores the asset IDs from it.
 
 ### Folders in the asset browser
 
@@ -276,7 +276,7 @@ Each asset shows the state of its file in the grid, the list, and the viewer. **
 
 ## Workflows are files in the folder
 
-Each workflow of a project is a JSON file in the project's folder, `Workflows/<name>.workflow.json`. The file is the document. The database row is the copy NodeTool runs from and reads when it lists workflows.
+Each workflow of a project is a JSON file in the project's folder, `Workflows/<name>.workflow.json`. The file is the document. The database row is the copy Wisa runs from and reads when it lists workflows.
 
 ```json
 {
@@ -293,39 +293,39 @@ Each workflow of a project is a JSON file in the project's folder, `Workflows/<n
 
 The file name is the workflow's name, and the file has no `name` field. Characters a file name cannot carry become spaces. The file is pretty-printed with these keys in this order and ends with a newline, so a diff shows only what changed. Owner, access, thumbnails and timestamps stay in the database. Version history stays in the database too. Example and package workflows are templates and are written to no folder.
 
-### Saving in NodeTool writes the file
+### Saving in Wisa writes the file
 
 Every save of a workflow writes its file: the editor and its autosave, the REST and tRPC API, the agent's workflow tools, and restoring a version. The write happens in the `Workflow` model, after the row is saved. The row then records the file's path in `file_path` and the SHA-256 of its content in `file_hash`. Saving a workflow that did not change leaves the file byte-identical.
 
-Renaming a workflow renames its file. Deleting a workflow deletes its file. Moving a workflow to another project moves its file to that project's folder. A file edit NodeTool has not seen is kept as a version before the file leaves the old folder. When that edit is not valid, the move is refused with an error that names the file, and the workflow and its file stay where they are. A second workflow with the same name gets `<name>-2.workflow.json`. NodeTool creates a new file exclusively and never replaces a file it did not write for that workflow.
+Renaming a workflow renames its file. Deleting a workflow deletes its file. Moving a workflow to another project moves its file to that project's folder. A file edit Wisa has not seen is kept as a version before the file leaves the old folder. When that edit is not valid, the move is refused with an error that names the file, and the workflow and its file stay where they are. A second workflow with the same name gets `<name>-2.workflow.json`. Wisa creates a new file exclusively and never replaces a file it did not write for that workflow.
 
-A workflow is saved even when its folder cannot be reached. The file is written, and renamed when the name changed, the next time the folder is compared. The same holds for a workflow saved by a host that does not write project files, such as a CLI command run against the database. `file_hash` keeps naming the file as NodeTool last wrote or imported it, so the comparison can tell a file nobody touched, which it writes, from a file that was edited, which it imports.
+A workflow is saved even when its folder cannot be reached. The file is written, and renamed when the name changed, the next time the folder is compared. The same holds for a workflow saved by a host that does not write project files, such as a CLI command run against the database. `file_hash` keeps naming the file as Wisa last wrote or imported it, so the comparison can tell a file nobody touched, which it writes, from a file that was edited, which it imports.
 
-A save never replaces a file edit NodeTool has not seen. Before it writes, the save compares the file with `file_hash`. When the file was edited since, for example by a `git pull` while the project was closed, the file's content is kept as a version named "File edit replaced by a save" and the save is then written. When the edited file is not valid, the file is left as it is and its error is recorded in `file_error`. The workflow is saved in the database either way.
+A save never replaces a file edit Wisa has not seen. Before it writes, the save compares the file with `file_hash`. When the file was edited since, for example by a `git pull` while the project was closed, the file's content is kept as a version named "File edit replaced by a save" and the save is then written. When the edited file is not valid, the file is left as it is and its error is recorded in `file_error`. The workflow is saved in the database either way.
 
 ### Editing the file updates the workflow
 
-A workflow file can be edited by hand, replaced by git, or changed by an agent with its file tools. NodeTool compares the files with the rows whenever it compares the asset index: when the project is opened, after NodeTool writes into the folder, and when a file changes while the project is open.
+A workflow file can be edited by hand, replaced by git, or changed by an agent with its file tools. Wisa compares the files with the rows whenever it compares the asset index: when the project is opened, after Wisa writes into the folder, and when a file changes while the project is open.
 
 | File | Result |
 | --- | --- |
 | Its hash equals `file_hash` | Nothing changes. |
 | Its hash differs and the file is valid | The workflow as it was is kept as a version named "Before file edit". The file's content is stored and open editors are told. |
 | Its hash differs and the file is not valid | The workflow is kept as it was. The reason is recorded in `file_error`. The file is not written again until it is valid. |
-| The file is gone | `file_error` reads "File missing". The workflow is kept. Saving it in NodeTool, or **Restore** above its editor, writes the file again. |
+| The file is gone | `file_error` reads "File missing". The workflow is kept. Saving it in Wisa, or **Restore** above its editor, writes the file again. |
 | The file was renamed or moved in the folder | The workflow follows it and takes the new file name as its name. A rename that changes only the case of the name counts, also in a folder that ignores case. |
 | A new file with an ID no workflow has | A workflow is created in this project. |
 | A new file with the ID of another workflow | The file gets a new ID, is rewritten with it, and becomes a new workflow. Duplicating a workflow file does this. |
 
-The whole file can be edited except `id`. A changed `id` in a file NodeTool knows is set back. A file without an `id` gets one. A `run_mode` that is missing or `null` reads as `workflow`.
+The whole file can be edited except `id`. A changed `id` in a file Wisa knows is set back. A file without an `id` gets one. A `run_mode` that is missing or `null` reads as `workflow`.
 
 An edited graph passes the checks `update_workflow` runs before it is stored: unknown node types, providers and models the runtime does not have, and wiring handles left in property values. A refused file gives the error that tool gives. The agent's workflow tools remain the better way for an agent to change a workflow, because they return the error in the tool result. A node keeps the position the file gives it. A node the file gives no position is placed automatically.
 
-All edits made to a file between two comparisons are stored as one change and leave one version. NodeTool does not rewrite a file it imports, so a text editor that has it open sees no change it did not make. The two exceptions are a restored `id` and a new ID for a duplicate.
+All edits made to a file between two comparisons are stored as one change and leave one version. Wisa does not rewrite a file it imports, so a text editor that has it open sees no change it did not make. The two exceptions are a restored `id` and a new ID for a duplicate.
 
 An exact copy of a workflow file waits 10 seconds before it becomes a workflow, as a copied media file does. When the original is gone by then, the copy is where the workflow moved to.
 
-When a workflow was saved by a host that writes no files and its file was edited as well, the file is imported and the saved workflow is the version. Restoring a version in NodeTool writes the row and the file together, so the restored graph is not taken for a file edit.
+When a workflow was saved by a host that writes no files and its file was edited as well, the file is imported and the saved workflow is the version. Restoring a version in Wisa writes the row and the file together, so the restored graph is not taken for a file edit.
 
 ### What the editor shows
 
@@ -342,7 +342,7 @@ A workflow that has no file gets one when the [migration](#upgrading-from-before
 
 ## Timelines are files in the folder
 
-Each timeline of a project is a JSON file in the project's folder, `Timelines/<name>.timeline.json`. It follows the rules of a workflow file: the file is the document, the database row is the copy NodeTool renders from, and the same save and compare steps keep the two in step.
+Each timeline of a project is a JSON file in the project's folder, `Timelines/<name>.timeline.json`. It follows the rules of a workflow file: the file is the document, the database row is the copy Wisa renders from, and the same save and compare steps keep the two in step.
 
 ```json
 {
@@ -365,7 +365,7 @@ Every save of a timeline writes its file: the editor's save, the tRPC and REST A
 
 Renaming, deleting, a name that is taken, and a folder that cannot be reached behave as they do for a workflow. Moving a timeline to another project moves its file to that project's folder, and an unseen or invalid file edit is treated as it is for a workflow. Copying a timeline into another project writes a file for the copy.
 
-A save never replaces a file edit NodeTool has not seen, as for a workflow. A valid file that was edited since NodeTool last wrote or imported it is kept as a version named "File edit replaced by a save", with the settings the file had, before the save is written. A file that is not valid is left as it is, and its error is recorded in `file_error`. The timeline is saved in the database either way.
+A save never replaces a file edit Wisa has not seen, as for a workflow. A valid file that was edited since Wisa last wrote or imported it is kept as a version named "File edit replaced by a save", with the settings the file had, before the save is written. A file that is not valid is left as it is, and its error is recorded in `file_error`. The timeline is saved in the database either way.
 
 ### Editing the file updates the timeline
 
@@ -383,7 +383,7 @@ An editor that has the timeline open reloads when `revision` rises. A save that 
 
 An edited document passes the checks `set_timeline_document` runs before it is stored. Fields a hand-written document leaves out are filled in, such as a track's `index` and a clip's `status`. A track that a clip names and the file does not declare is added. An asset reference in the form the asset tools print, `asset://<short id>.<ext>`, becomes the asset's full ID. A document with validation errors is refused, and `file_error` lists the errors that tool reports.
 
-`fps`, `width` and `height` are stored as the file gives them. A file that leaves one out keeps the value the timeline has. `duration_ms` is the end of the last clip. NodeTool computes it from the document when it imports the file, so an edit to the clips need not update it.
+`fps`, `width` and `height` are stored as the file gives them. A file that leaves one out keeps the value the timeline has. `duration_ms` is the end of the last clip. Wisa computes it from the document when it imports the file, so an edit to the clips need not update it.
 
 Restoring a version writes the row and the file together and raises `revision`. The restored document is not taken for a file edit.
 
@@ -415,7 +415,7 @@ A sketch file is one zip that Krita, GIMP and other OpenRaster readers open:
 | `nodetool/sketch.json` | The document, with each raster's `data` replaced by its PNG path. An `ntlayer:` envelope becomes `{ "ntlayer": { "image": "data/<layerId>.png", "bounds": … } }`. |
 | `nodetool/history/<entry>/<layerId>.png` | The rasters of the undo history |
 
-The JSON holds no base64 raster. Reading the zip puts the PNGs back into the document, so the row is the same document. The file hash is the hash of the zip's bytes. A zip without `nodetool/sketch.json`, saved by another app, is imported from `stack.xml` as plain raster layers, with groups flattened. The sketch as it was is kept as "Before file edit", and the file is then written again in NodeTool's form. A layer PNG the JSON names and the zip lacks refuses the file. Every save renders `mergedimage.png`, the thumbnail and the composite PNGs with the headless sketch renderer.
+The JSON holds no base64 raster. Reading the zip puts the PNGs back into the document, so the row is the same document. The file hash is the hash of the zip's bytes. A zip without `nodetool/sketch.json`, saved by another app, is imported from `stack.xml` as plain raster layers, with groups flattened. The sketch as it was is kept as "Before file edit", and the file is then written again in Wisa's form. A layer PNG the JSON names and the zip lacks refuses the file. Every save renders `mergedimage.png`, the thumbnail and the composite PNGs with the headless sketch renderer.
 
 The file name is the document's name, and the file has no `name` field. Owner, links to other documents and timestamps stay in the database. The editor of each of these documents shows the state of its file, and `projects.documents`, `projects.documentByFile` and `projects.restoreDocumentFile` include them.
 
@@ -435,7 +435,7 @@ A folder on the host would let a user browse the server's filesystem, so `NODETO
 
 ### Object storage must honor conditional writes
 
-A folder in object storage creates every new file with a conditional write, so a file is never replaced when NodeTool picks a name. S3 and S3-compatible endpoints get `If-None-Match: *`. An endpoint that accepts the header and ignores it, as older MinIO releases do, would replace the file instead.
+A folder in object storage creates every new file with a conditional write, so a file is never replaced when Wisa picks a name. S3 and S3-compatible endpoints get `If-None-Match: *`. An endpoint that accepts the header and ignores it, as older MinIO releases do, would replace the file instead.
 
 Before its first conditional write, each S3 adapter probes the endpoint. It writes a scratch object under `.storage-probe/` twice, the second time with `If-None-Match: *`, and expects the second write to be refused with `412` or `409`. It then deletes the scratch object. When the second write succeeds, the adapter refuses every conditional write, creates no file, and fails with `The storage endpoint <endpoint> ignores the If-None-Match header on writes`. A check followed by a plain write is not used as a fallback, because two writers could pass the check together.
 
@@ -478,7 +478,7 @@ Projects create and adopt their folders through `projects.create`, so no API cre
 | `The storage endpoint <endpoint> ignores the If-None-Match header on writes` | The folder's S3-compatible storage does not support conditional writes. Use AWS S3, Cloudflare R2, current MinIO, or a local project folder |
 | `Read the migration plan before confirming it`, `Only a migration that is under way can be paused` | A migration request in the wrong state. Read `projects.migration.status` first |
 | `Opening a folder as a project is disabled on this server` | Open folder or Locate with `NODETOOL_ENV=production` |
-| `Path '<path>' is inside .nodetool/, which NodeTool reserves for its own files` | A tool, node or script used a path in `.nodetool/`, at any depth |
+| `Path '<path>' is inside .nodetool/, which Wisa reserves for its own files` | A tool, node or script used a path in `.nodetool/`, at any depth |
 | `Path '<path>' is in the folder of another project inside this one` | A tool, node, script, upload or asset save used a path in [a folder inside this one](#a-folder-inside-another-projects-folder). Open that project to use its files |
 | `Path '<path>' holds the folder of another project` | A tool, node or script moved a directory that contains the folder of another project or a `.nodetool/` directory |
 | `"<path>" is in the folder of another project`, `holds the folder of another project and cannot be renamed or moved` | An asset browser folder was created in, moved into, or renamed around [a folder inside this one](#a-folder-inside-another-projects-folder) |

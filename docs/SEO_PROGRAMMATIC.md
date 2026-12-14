@@ -2,7 +2,7 @@
 layout: page
 title: "Programmatic SEO Playbook"
 permalink: /seo-programmatic
-description: "The page-machine plan for nodetool.ai — programmatic page engines adapted from the photoai.com playbook, mapped to NodeTool's real assets."
+description: "The page-machine plan for nodetool.ai — programmatic page engines adapted from the photoai.com playbook, mapped to Wisa's real assets."
 ---
 
 Companion to [SEO Strategy](SEO_STRATEGY.md). That document is the audit and roadmap; this one
@@ -17,10 +17,10 @@ Photo AI treats pages as a product output, not a content cost: adding a keyword 
 image both create a fully-optimized, schema-rich, interlinked page automatically. The thing to
 copy is the machine, not the pages.
 
-Three facts shape NodeTool's version:
+Three facts shape Wisa's version:
 
 1. **Photo AI's "UGC" pages did not wait for users.** The founder seeded `/photos/*` with his own
-   generations; user volume came later. NodeTool can do the same: batch-generate real outputs from
+   generations; user volume came later. Wisa can do the same: batch-generate real outputs from
    its own workflows and publish each run as a page. The outputs are genuine (real model, real
    prompt, real workflow) — what's seeded is who pressed the button. The line not to cross is
    fabricated attribution: no invented user names, no synthetic `Review`/`aggregateRating` markup.
@@ -30,7 +30,7 @@ Three facts shape NodeTool's version:
    URLs on docs.nodetool.ai took 7.8k impressions for 12 clicks (SEO Strategy §0.4) because the
    queries were "official docs" lookups for third-party libraries. Page count without intent match
    is a proven zero on this domain. Every engine below has an index gate for this reason.
-3. **NodeTool's unique assets are workflows and multi-provider model access.** A workflow has
+3. **Wisa's unique assets are workflows and multi-provider model access.** A workflow has
    structure an image doesn't: a rendered graph, a node list, typed inputs/outputs, a category.
    And the node packages expose the models people actually search for — Seedance, Veo, Kling,
    Sora, Hailuo, Wan, Seedream, FLUX, GPT-Image — each through several providers (Seedance alone
@@ -61,7 +61,7 @@ Page anatomy, in render order:
   competitor has this DOM.
 - **"Nodes in this workflow"**: one line per distinct node type — what it does, which provider
   runs it — with links into the model pages (Engine 3).
-- **How to run it**: open in NodeTool Cloud CTA plus the download path.
+- **How to run it**: open in Wisa Cloud CTA plus the download path.
 - **Related templates**: 8–9 links by shared tags/category — Photo AI's mechanism for circulating
   equity and crawl depth through the cluster.
 - **JSON-LD**: `HowTo` + `ItemList` via the existing `JsonLd.tsx`.
@@ -95,7 +95,7 @@ inference, not writing.
 - Below the output: model chip (→ its Engine 3 page), workflow chip (→ its Engine 1 page),
   provider, generation params. This block is what makes the page more than a bare asset.
 - ~9 related showcase links (shared model, shared workflow, shared tag) — the equity mesh.
-- "Remix this" CTA: opens the workflow in NodeTool Cloud with the prompt pre-filled.
+- "Remix this" CTA: opens the workflow in Wisa Cloud with the prompt pre-filled.
 - **JSON-LD**: `ImageObject`/`VideoObject` + `ItemList`, matching Photo AI's photo-page stack.
 
 **Volume math**: 37 templates × 3–4 models × 5–10 prompts is 500–1,500 pages from one weekend of
@@ -117,7 +117,7 @@ rank by the time real UGC arrives.
 ## Engine 3 — Model pages (`/models/*`)
 
 People search the model, not the tool: "seedance", "veo 3", "kling ai", "sora 2", "gpt image",
-"seedream", "wan 2.5", "flux". Every one of these is runnable in NodeTool today through multiple
+"seedream", "wan 2.5", "flux". Every one of these is runnable in Wisa today through multiple
 providers (verified in `packages/*-nodes/src`: Seedance via fal/kie/replicate/atlascloud, Veo via
 fal/kie/replicate/together, and so on). The honest angle writes itself: one canvas runs them all,
 through whichever provider is cheapest, on your own API keys.
@@ -125,7 +125,7 @@ through whichever provider is cheapest, on your own API keys.
 **`/models/<slug>`** ("Seedance", "Veo 3", "Kling 2.6", …):
 
 - Hero: 2–3 real outputs from Engine 2 (the showcase supplies every model page's proof).
-- What the model does, in NodeTool's words — capability, resolution/duration limits, what it's
+- What the model does, in Wisa's words — capability, resolution/duration limits, what it's
   best at. This slice is hand-written per model; it's the intent-match that node-docs pages lacked.
 - **Provider table**: which node packages expose it, BYOK pricing note per provider. This is the
   differentiator no single-provider page has, and it's generated from the package manifests.
@@ -133,12 +133,12 @@ through whichever provider is cheapest, on your own API keys.
 - Prompt examples: 5–10 showcase items for this model (→ Engine 2), each linked.
 - FAQ: "is Seedance free", "Seedance vs Kling, which is better" (→ Engine 3b), "can I run it
   locally". `FAQPage` markup.
-- Title: "Seedance in NodeTool — run it in a visual AI workflow (2026)".
+- Title: "Seedance in Wisa — run it in a visual AI workflow (2026)".
 
 **Engine 3b — model-vs-model comparisons** (`/models/veo-3-vs-kling-2-6` or similar). The
 highest-upside new dimension found in this revision. "veo vs kling", "sora vs veo 3",
 "seedance vs hailuo" are real queries with commercial intent, the SERPs are Reddit threads and
-listicles, and NodeTool can do the one thing they can't: **run the identical prompt through both
+listicles, and Wisa can do the one thing they can't: **run the identical prompt through both
 models and embed both outputs side by side**, generated by the same seeding pipeline as Engine 2.
 Feature table (resolution, duration, audio, price per clip via each provider), 3–4 same-prompt
 pairs, an honest "pick X when…" verdict, FAQ, and a CTA into the workflow that produced the
@@ -147,7 +147,7 @@ static listicle can copy. Pairs are data rows too: ~10 video models → ship the
 actually search, not all 45.
 
 **Freshness dimension**: model releases are page events. When fal/kie add a new model (they ship
-within days of release), a NodeTool model page + a same-day showcase batch can rank on
+within days of release), a Wisa model page + a same-day showcase batch can rank on
 "how to try <model>" while the query spikes and before the listicles consolidate. Keep a standing
 runbook: new model in a node package → entry in `modelEntries.ts` → seed 10 showcase runs → page
 live. Refresh version numbers in titles on each release (the Photo AI year-in-title trick, applied
@@ -171,9 +171,9 @@ feeding the same template:
    are exhausted.
 
 Do not copy the 15,000-word / 59-question body: Photo AI carries that on domain authority
-NodeTool doesn't have. Target ~2,500 words with the keyword-specific slice ≥ 30%. Title formula:
+Wisa doesn't have. Target ~2,500 words with the keyword-specific slice ≥ 30%. Title formula:
 front-load the keyword, add the concrete differentiator, short suffix — "AI Product Video
-Generator — Free, Open Source, Your API Keys | NodeTool". Numbers where honest; skip the emoji.
+Generator — Free, Open Source, Your API Keys | Wisa". Numbers where honest; skip the emoji.
 
 ## Engine 5 — Product comparison and alternatives mesh
 
@@ -182,9 +182,9 @@ Remaining work, per the teardown:
 
 - **`/alternatives/<competitor>` twins** — "comfyui alternative" and "nodetool vs comfyui" are
   different queries with different SERPs. One template: the competitor's real limitation, a 4–6
-  tool list (NodeTool first, honestly framed), feature table, FAQ, CTA.
-- **Year in the title, computed at build**: "NodeTool vs Langflow: Which Is Better? (2026)".
-- **In-content cross-link block** ("Compare NodeTool with other tools") on every page, beyond the
+  tool list (Wisa first, honestly framed), feature table, FAQ, CTA.
+- **Year in the title, computed at build**: "Wisa vs Langflow: Which Is Better? (2026)".
+- **In-content cross-link block** ("Compare Wisa with other tools") on every page, beyond the
   existing footer column — this is what makes the cluster rank as a unit.
 - **Wide net** (~20 competitors × 2 page types): the shipped six plus Flora, Krea, Freepik
   Spaces, Griptape Nodes, Reflet.ai (creative canvases); Lindy, Gumloop, Activepieces, Zapier AI,
@@ -212,10 +212,10 @@ Remaining work, per the teardown:
 Evaluated for this revision; the first two graduated into engines above, the rest are queued:
 
 1. **Model-vs-model comparisons** → Engine 3b. Highest upside: real query volume, weak SERPs,
-   and a same-prompt side-by-side only NodeTool can generate.
+   and a same-prompt side-by-side only Wisa can generate.
 2. **Task hubs** → Engine 4 axis 2.
 3. **"Ollama frontend" positioning page.** "ollama gui", "ollama frontend", "ollama web ui" carry
-   real volume; NodeTool genuinely is one (Ollama provider in `packages/runtime`). One hand-built
+   real volume; Wisa genuinely is one (Ollama provider in `packages/runtime`). One hand-built
    page (`/ollama`), same honest-table pattern as `/vs/*`, linking the local-first persona page.
    Quick win, do alongside Engine 5.
 4. **Prompt-library pages** ("seedance prompts", "veo 3 prompt examples"): curated collections of
@@ -235,10 +235,10 @@ Evaluated for this revision; the first two graduated into engines above, the res
 |---|---|---|---|
 | `/templates/*` | `HowTo` + `ItemList` | 8–9 related templates | `<Name> — free AI workflow template` |
 | `/showcase/*`, `/w/*` | `ImageObject`/`VideoObject` + `ItemList` | ~9 related showcase items | the prompt, verbatim |
-| `/models/*` | `SoftwareApplication` + `FAQPage` | sibling models + its prompt/showcase items | `<Model> in NodeTool — run it in a visual AI workflow (<year>)` |
+| `/models/*` | `SoftwareApplication` + `FAQPage` | sibling models + its prompt/showcase items | `<Model> in Wisa — run it in a visual AI workflow (<year>)` |
 | `/models/*-vs-*` | `BreadcrumbList` + `FAQPage` | all sibling model comparisons | `<A> vs <B>: same prompt, side by side (<year>)` |
-| Landing (tasks, personas) | `Product` + `FAQPage` | templates grid + sibling landings | `<Keyword> — Free, Open Source \| NodeTool` |
-| `/vs/*`, `/alternatives/*` | `BreadcrumbList` + `FAQPage` | all sibling comparisons | `NodeTool vs <X>: Which Is Better? (<year>)` |
+| Landing (tasks, personas) | `Product` + `FAQPage` | templates grid + sibling landings | `<Keyword> — Free, Open Source \| Wisa` |
+| `/vs/*`, `/alternatives/*` | `BreadcrumbList` + `FAQPage` | all sibling comparisons | `Wisa vs <X>: Which Is Better? (<year>)` |
 | `/faq/*` | `QAPage` | related FAQs + one money page | the question, verbatim |
 | `/ideas/*` | `ItemList` | every template in category | `<N> <category> workflow ideas (<year>)` |
 
@@ -247,7 +247,7 @@ Evaluated for this revision; the first two graduated into engines above, the res
   entries; `sitemap.ts` concatenates them. Standing rules stay: priority tiers, and no route
   ships without a sitemap entry, an `opengraph-image.tsx`, and a row in
   `marketing/tests/e2e/smoke.spec.ts` (which should walk the same data modules).
-- **Internal-link floor.** Photo AI runs ~400 internal links per page; NodeTool needs the
+- **Internal-link floor.** Photo AI runs ~400 internal links per page; Wisa needs the
   invariant, not the number: every page reachable from a hub, every page linking onward to 8+
   siblings, no orphans (the `/vs/*` pages spent their first day orphaned — SEO Strategy §1).
 - **Canonicals** self-referencing everywhere; near-duplicate showcase pages canonical to the
@@ -274,10 +274,10 @@ Revised: the showcase pipeline moves early because Engines 1, 3, and 4 all lead 
 Steps 1–6 take nodetool.ai from 21 indexed pages to ~600–800, every one output-first and from a
 fixed template, before any real user publishes anything.
 
-## Execution: NodeTool workflows run the machine
+## Execution: Wisa workflows run the machine
 
 The work splits cleanly into code that ships once and content that regenerates forever. The
-second half is exactly what NodeTool is for, so the SEO machine's production layer is NodeTool
+second half is exactly what Wisa is for, so the SEO machine's production layer is Wisa
 workflows run headlessly — which is also a marketing story in itself (the site's content is made
 by the product it sells, and the seeder workflows ship as `/templates/*` pages like any other).
 
@@ -289,7 +289,7 @@ plumbing in `marketing/`:
 2. `/models/[slug]` and `/models/[a]-vs-[b]` routes reading `modelEntries.ts`.
 3. `/showcase/[slug]` route reading the generated showcase manifest.
 
-**Layer 2 — content production (NodeTool workflows in `marketing/seo/workflows/`, DSL `.ts`
+**Layer 2 — content production (Wisa workflows in `marketing/seo/workflows/`, DSL `.ts`
 files, run via `nodetool workflows run <file> --params`).** Four workflows:
 
 - **Showcase Seeder** — inputs: template slug, model list, prompt count. An agent or
@@ -321,7 +321,7 @@ consumes them. That boundary keeps a bad generation batch revertable with `git r
 ## Guardrails
 
 - **The node-docs lesson is the null hypothesis.** Any engine can reproduce §0.4 (thousands of
-  impressions, no clicks) if pages chase queries whose intent NodeTool can't satisfy. The gate
+  impressions, no clicks) if pages chase queries whose intent Wisa can't satisfy. The gate
   for every new page type: name the query, say why that searcher wants a workflow tool, and check
   the unique slice answers it. Model pages pass because "run X cheaper via any provider" is what
   a model searcher wants next; node-reference pages failed because "pdfplumber docs" searchers
@@ -332,10 +332,10 @@ consumes them. That boundary keeps a bad generation batch revertable with `git r
   targets.
 - **Watch site-level dilution, not just per-page failure.** If a new engine's pages sit
   indexed-but-not-ranking after a quarter, prune or `noindex` the tail rather than adding more.
-  Photo AI's thin tail is carried by unique images; NodeTool's showcase pages have the same
+  Photo AI's thin tail is carried by unique images; Wisa's showcase pages have the same
   anchor, but template/model pages need their text to match intent too.
 - **Cap seeding spend.** The showcase pipeline's cost is inference; set a per-batch budget and
-  prefer models NodeTool gets via cheap providers for the long tail, reserving expensive models
+  prefer models Wisa gets via cheap providers for the long tail, reserving expensive models
   (Veo, Sora) for pages that target their queries.
 - **Measure per engine.** Segment GSC by URL prefix (`/templates/`, `/showcase/`, `/models/`,
   `/vs/`, `/alternatives/`, `/faq/`, `/ideas/`) plus conversions to `/studio` and `/pricing`. An

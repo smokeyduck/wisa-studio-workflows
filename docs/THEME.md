@@ -1,10 +1,10 @@
 ---
 layout: page
-title: "NodeTool Docs Theme"
+title: "Wisa Docs Theme"
 ---
 
-A custom Jekyll theme built for the NodeTool documentation: a calm, dark,
-high-contrast reading environment that matches the NodeTool app's palette.
+A custom Jekyll theme built for the Wisa documentation: a calm, dark,
+high-contrast reading environment that matches the Wisa app's palette.
 
 > This page documents the docs theme for contributors. It is **not** published
 > to docs.nodetool.ai (see the `exclude:` list in `_config.yml`).
@@ -13,7 +13,7 @@ high-contrast reading environment that matches the NodeTool app's palette.
 
 ### Color scheme
 
-The palette mirrors the NodeTool web app's `paletteDark.ts`. All colors are CSS
+The palette mirrors the Wisa web app's `paletteDark.ts`. All colors are CSS
 variables in `assets/css/main.scss`:
 
 | Token | Value | Use |
@@ -116,4 +116,4 @@ bundle exec jekyll serve --livereload   # http://localhost:4000
 
 ## License
 
-Part of the NodeTool project, under AGPL-3.0.
+Part of the Wisa project, under AGPL-3.0.

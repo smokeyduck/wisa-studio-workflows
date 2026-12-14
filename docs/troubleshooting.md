@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Troubleshooting Guide"
-description: "Find a NodeTool error by its message or symptom, with the likely cause and the fix."
+description: "Find a Wisa error by its message or symptom, with the likely cause and the fix."
 ---
 
 Search this page for the message on screen, or find the symptom below. Install problems (GPU drivers, CUDA) are in [Installation Troubleshooting]({{ '/installation' | relative_url }}#if-installing-goes-wrong).
@@ -14,10 +14,10 @@ Search this page for the message on screen, or find the symptom below. Install p
 - **Provider keys.** In **Settings → Models & Providers**, confirm the key for the node's provider. The model menu marks a provider without a key "API key required".
 - **Logs.** Press `l` in the editor to open the Logs panel (newest first, filter by **Info**, **Warn**, **Error**). `Ctrl/⌘ + Shift + T` opens the Trace panel with per-node timing.
 - **Local models.** In **Model Manager** (**Tools → Model Manager** in the desktop app), confirm the model is installed.
-- **Local servers.** For Ollama or another local engine, confirm it is running. NodeTool reports "Could not reach ..." when it is not.
+- **Local servers.** For Ollama or another local engine, confirm it is running. Wisa reports "Could not reach ..." when it is not.
 - **Preview nodes.** Add a Preview node after each major step to see where the data stops.
 
-> A failed node's **Report** button collects the error, node settings, and logs. See [Report a Bug from inside NodeTool](#report-a-bug-from-inside-nodetool).
+> A failed node's **Report** button collects the error, node settings, and logs. See [Report a Bug from inside Wisa](#report-a-bug-from-inside-wisa).
 {: .callout-tip}
 
 ---
@@ -41,7 +41,7 @@ Text in `<angle brackets>` varies with your workflow.
 | `Property "<path>" selects model "<model>", which provider "<provider>" does not offer.` | Workflow validation found a model id the provider does not list. | Choose a model from the node's model menu. |
 | `Property "<path>" selects provider "<provider>", which is not registered.` | Workflow validation found a provider that is not available on this install. | Choose a registered provider from the node's model menu. |
 | `Could not reach <provider>/<model>. Check your internet connection, proxy settings, and — for local providers — that the server is running.` | A network failure before the provider answered. | Check your connection and proxy, and start the local server if the provider is local. |
-| `Could not load Ollama models` | The model menu cannot reach Ollama. | Ollama is a separate program that NodeTool does not start. Install it from [ollama.com](https://ollama.com) and start it, or fix the `OLLAMA_API_URL` setting if it runs elsewhere. See [Models & Providers]({{ '/models-and-providers' | relative_url }}). |
+| `Could not load Ollama models` | The model menu cannot reach Ollama. | Ollama is a separate program that Wisa does not start. Install it from [ollama.com](https://ollama.com) and start it, or fix the `OLLAMA_API_URL` setting if it runs elsewhere. See [Models & Providers]({{ '/models-and-providers' | relative_url }}). |
 | `The <provider>/<model> request is too large for the model context window. Shorten the conversation or remove some attachments and try again.` | The prompt is longer than the model's context window. | Shorten the input, remove attachments, or use a model with a larger window. |
 | `Missing required workflow input "<name>"` | A workflow input has no value. | Give the input node a value, or pass the input when you run the workflow. |
 | `Cycle detected in graph; a cycle may only close on the "next" or "condition" input of a Loop node.` | The graph loops back on itself. | Remove the connection that closes the cycle, or wire it into a [Loop node]({{ '/nodes/nodetool/control/loop' | relative_url }})'s `next` or `condition` input. |
@@ -51,7 +51,7 @@ Text in `<angle brackets>` varies with your workflow.
 | `Collection '<name>' not found` | A search or index node names a collection that does not exist. | Run the indexing workflow first, and check the name matches. See [Collections]({{ '/collections' | relative_url }}). |
 | `Model is booting, taking minutes.` | A hosted model is starting up. This is a status, not a failure. | Wait for the node to finish starting. |
 | `WebSocket connection lost. The download may still be running on the server. Click Reconnect to restore progress updates.` | The Model Manager lost its live connection during a download. | Click **Reconnect**. If progress does not return, cancel and restart the download. |
-| `Failed to save workflow: Server unreachable` | The editor cannot reach the NodeTool server. | Check that the server is running, then save again. |
+| `Failed to save workflow: Server unreachable` | The editor cannot reach the Wisa server. | Check that the server is running, then save again. |
 
 ---
 
@@ -126,7 +126,7 @@ Start with `nodetool deploy logs <name>` and `nodetool deploy status <name>`. Re
     environment:
       HF_HOME: "/workspace/hf-cache"
   ```
-  NodeTool writes a generated `SECRETS_MASTER_KEY` there, and a `server_auth_token`, when it loads a `deployment.yaml` that lacks them.
+  Wisa writes a generated `SECRETS_MASTER_KEY` there, and a `server_auth_token`, when it loads a `deployment.yaml` that lacks them.
 - **Volume mount errors (self-hosted).** Container logs show "Permission denied" or "No such file". Verify host paths exist, check that the user running Docker has access, and use absolute paths.
 - **Docker not running (self-hosted).** Start the daemon with `sudo systemctl start docker`.
 - **Port conflict.** "Port already in use". Change `container.port` in `deployment.yaml`, or find the conflicting container with `docker ps` and stop it with `docker stop <id>`.
@@ -155,7 +155,7 @@ See [Workflow Debugging]({{ '/workflow-debugging' | relative_url }}) for more.
 
 Ask on [Discord](https://discord.gg/WmQTWZRcYE) or file a bug at [GitHub Issues](https://github.com/nodetool-ai/nodetool/issues).
 
-### Report a Bug from inside NodeTool
+### Report a Bug from inside Wisa
 
 Every error carries a **Report** button that opens a form. Entry points:
 
@@ -169,13 +169,13 @@ The form has three steps:
 
 1. **Describe it.** What went wrong, steps to reproduce, what you expected.
 2. **Check what you send.** The form lists every attachment: the error and stack trace, the failing node's settings, the workflow graph, the run logs, the browser console. Each row has a **View** button and a checkbox to leave it out. You can add screenshots.
-3. **Send or save it.** What happens depends on where you run NodeTool:
+3. **Send or save it.** What happens depends on where you run Wisa:
    - **Web app on a hosted server, such as nodetool.ai:** **Send report**
      stores your description and the checked files on that server, where its
      operators read them. You need no GitHub account.
    - **Desktop app or local server:** **Save report bundle** writes one zip to
      your downloads. **Open GitHub issue** then opens a pre-filled issue. Drag
-     the zip into it and submit. NodeTool uploads nothing, and the zip never
+     the zip into it and submit. Wisa uploads nothing, and the zip never
      leaves your machine if you close the dialog.
 
 Only the rows you leave checked are sent or saved. API keys, tokens and
@@ -183,7 +183,7 @@ embedded media are stripped before anything is written to the file.
 
 ### What to include when you ask elsewhere
 
-NodeTool version (**Settings → About**), operating system, the full error text, steps to reproduce, and the exported workflow JSON. The Report a Bug form gathers these for you.
+Wisa version (**Settings → About**), operating system, the full error text, steps to reproduce, and the exported workflow JSON. The Report a Bug form gathers these for you.
 
 ---
 

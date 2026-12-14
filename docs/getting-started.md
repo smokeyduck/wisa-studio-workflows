@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Quick Start"
-description: "Install NodeTool, connect a language model and a video model, and generate a video from one sentence with the Video flow."
+description: "Install Wisa, connect a language model and a video model, and generate a video from one sentence with the Video flow."
 ---
 
-Type one sentence, plan the beats, generate the clips, export an MP4. Most of the wait is video rendering. No NodeTool account is needed.
+Type one sentence, plan the beats, generate the clips, export an MP4. Most of the wait is video rendering. No Wisa account is needed.
 
 > **Runs:** cloud models, no graphics card needed. **Needs:** one language provider key and one video provider key.
 {: .callout-note}
@@ -16,7 +16,7 @@ Type one sentence, plan the beats, generate the clips, export an MP4. Most of th
 
 ## 1. Install and connect
 
-1. Install and open NodeTool: [Installation](installation.md).
+1. Install and open Wisa: [Installation](installation.md).
 2. Open **Settings → Models & Providers**, then sign in or paste an API key. The provider bills you directly.
 
 Connect a provider for each row you need:
@@ -41,7 +41,7 @@ Connect a provider for each row you need:
 
    > A 15-second ad for a desk lamp: a quiet desk at night, the lamp switches on.
 
-3. Press **Continue**. NodeTool keeps your progress if you close the tab.
+3. Press **Continue**. Wisa keeps your progress if you close the tab.
 
 Other starts: **Drop your media** (your own clips, audio, or images), **Start from a script**, **Start with a blank timeline** (skips the plan).
 
@@ -86,13 +86,13 @@ Then:
 ## 5. Edit and export
 
 1. Press **Retry N failed** to rerun failed clips. Generation continues if you close the tab.
-2. Edit the cut: drag to move, drag an edge to trim, `S` to split, `Delete` to remove. These are the default **NodeTool** keys. Press `?` to list them and switch the preset to Premiere Pro or Final Cut Pro.
+2. Edit the cut: drag to move, drag an edge to trim, `S` to split, `Delete` to remove. These are the default **Wisa** keys. Press `?` to list them and switch the preset to Premiere Pro or Final Cut Pro.
 3. Or ask the **Editor Assistant**: *"fade out the last clip"*.
 4. Press **Export video** to save an MP4. **Save as Asset** keeps it in your library.
 
 ![The timeline editor](assets/screenshots/timeline-editor.png)
 
-Every step is also an agent tool, and coding agents get the same tools over MCP: [NodeTool as an MCP Server](mcp-server.md).
+Every step is also an agent tool, and coding agents get the same tools over MCP: [Wisa as an MCP Server](mcp-server.md).
 
 ---
 

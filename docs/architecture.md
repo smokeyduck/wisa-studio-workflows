@@ -241,4 +241,4 @@ See [Python Bridge Protocol](python-bridge-protocol.md) for the full wire protoc
 - [API Reference](api-reference.md) -- REST and WebSocket API documentation
 - [Python Bridge Protocol](python-bridge-protocol.md) -- TS ↔ Python worker transport and message schemas
 - [Developer Guide](developer/) -- Building custom nodes and extensions
-- [Deployment Guide](deployment.md) -- Running NodeTool in production
+- [Deployment Guide](deployment.md) -- Running Wisa in production

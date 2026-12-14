@@ -4,15 +4,15 @@
 
 ## Decision requested
 
-Design the NodeTool game architecture for this product direction:
+Design the Wisa game architecture for this product direction:
 
 > The agent owns and maintains a game. It manages the game source and generated
 > assets, may write any Godot code the game needs, and works in a dedicated
 > project folder. A shipped template may seed the game, but it must not remain
 > the authority over the source after creation.
 
-The review must decide what a game is in NodeTool, where its files live, how the
-agent and workflows update it, and how NodeTool runs untrusted agent-authored
+The review must decide what a game is in Wisa, where its files live, how the
+agent and workflows update it, and how Wisa runs untrusted agent-authored
 Godot code safely. The answer should replace or narrow the current model in
 which a workflow graph fills a fixed template and an export node produces the
 Godot project.
@@ -29,7 +29,7 @@ Return a design with these sections:
 2. The smallest agent-facing interface that covers project creation, source
    editing, generated-asset installation, verification, playtesting, and build
    export.
-3. Persistent data shapes and ownership relationships among a NodeTool project,
+3. Persistent data shapes and ownership relationships among a Wisa project,
    workspace, game, workflow, asset, and chat thread.
 4. Folder layout and path rules for local and virtual workspaces.
 5. End-to-end sequences for creating a game, editing code, regenerating one
@@ -77,9 +77,9 @@ inside a project workspace, is open.
 
 ## Current architecture
 
-### NodeTool projects
+### Wisa projects
 
-A NodeTool project is a database row that groups related work. The row contains
+A Wisa project is a database row that groups related work. The row contains
 an id, user id, name, free-text kind, lifecycle timestamps, and an optional
 project-agent thread id. It does not contain a root directory or game-specific
 state.
@@ -158,7 +158,7 @@ unless a workflow binding supplies the intended one.
 
 ### Assets
 
-Generated media is stored as a NodeTool asset. Assets have `project_id`,
+Generated media is stored as a Wisa asset. Assets have `project_id`,
 workflow, node, and job provenance. Media tools may also write a workspace
 copy when given an output path.
 
@@ -176,7 +176,7 @@ this during project export.
 
 This creates two related records:
 
-1. the NodeTool asset, which carries provenance and can be reused
+1. the Wisa asset, which carries provenance and can be reused
 2. the installed file inside the Godot project, which Godot reads
 
 The new design must define which record owns the stable mapping and how a
@@ -470,7 +470,7 @@ builds/<game-id>/
   <platform exports and source archives>
 ```
 
-The reviewer should decide whether NodeTool metadata belongs in hidden files,
+The reviewer should decide whether Wisa metadata belongs in hidden files,
 database rows, workflow settings, asset metadata, or a combination. Godot must
 not depend on NodeTool-only metadata to run after download.
 
@@ -489,7 +489,7 @@ not depend on NodeTool-only metadata to run after download.
 - **F5 — Code authority is implicit.** Refresh preserves source files, but no
   game record declares that the folder is authoritative or records which
   template files have diverged.
-- **F6 — Asset identity is split.** NodeTool owns the generated asset record,
+- **F6 — Asset identity is split.** Wisa owns the generated asset record,
   while Godot owns a copied file. The mapping exists only while export computes
   it from slot metadata and deterministic paths.
 - **F7 — The hook model is too narrow.** The current skill directs edits toward
@@ -519,15 +519,15 @@ The reviewer may challenge these, but must address each one.
 - Regenerating one asset must preserve scripts, scenes, and all other installed
   assets.
 - Godot paths must be normal `res://` project paths. Downloaded projects must run
-  without NodeTool.
-- NodeTool asset provenance must survive installation so the agent can identify
+  without Wisa.
+- Wisa asset provenance must survive installation so the agent can identify
   and replace the source asset later.
 - A skipped verification must never be reported as successful verification.
 - Running agent-authored code must be a distinct, correctly classified action
   with an explicit trust and isolation model.
 - Local and cloud workspaces must share file semantics. Execution may differ,
   but the difference must be represented in results rather than hidden.
-- Deleting a NodeTool project must have defined behavior for the game source,
+- Deleting a Wisa project must have defined behavior for the game source,
   installed asset copies, generated asset records, builds, and active jobs.
 - Concurrent workflow and agent writes must not silently discard source edits.
 - Existing template-generated games need a migration or compatibility path.
@@ -556,9 +556,9 @@ provides identity, UI discovery, lifecycle, and agent operations.
 The design must prevent the database document and source metadata from becoming
 two competing authorities.
 
-### O3 — NodeTool project kind with one assigned workspace root
+### O3 — Wisa project kind with one assigned workspace root
 
-Treat a NodeTool project whose kind is `game` as the game identity. Assign one
+Treat a Wisa project whose kind is `game` as the game identity. Assign one
 workspace or workspace subdirectory as its source root. The project agent owns
 all source and generated assets there. No separate game row exists.
 
@@ -589,7 +589,7 @@ migration work.
 
 ## Design questions
 
-- **Q1 — Canonical identity:** Is the game a NodeTool project, a new game
+- **Q1 — Canonical identity:** Is the game a Wisa project, a new game
   document, a workflow, or only a workspace folder? Which object owns the
   stable id?
 - **Q2 — Source authority:** Which state is authoritative for project structure,
@@ -603,7 +603,7 @@ migration work.
   accidental editing of another game prevented?
 - **Q5 — Template role:** Is template use a one-time copy, a recorded upstream,
   or an ongoing merge source? Is creating a blank Godot project supported?
-- **Q6 — Asset installation:** What interface copies a NodeTool asset into the
+- **Q6 — Asset installation:** What interface copies a Wisa asset into the
   game, chooses a stable destination, writes `.tres` or scene references, and
   records provenance? Is the current slot contract retained as an optional
   helper rather than the project model?
@@ -645,7 +645,7 @@ migration work.
   `settings.game` and `games/<slug>` adopted without moving or overwriting their
   source?
 - **Q19 — Copy and delete:** What does copying a game copy? What does deletion
-  remove? How are shared NodeTool assets handled?
+  remove? How are shared Wisa assets handled?
 - **Q20 — Extensibility:** Can the same ownership model later support imported
   Godot repositories, Git-backed projects, multiple levels, plug-ins, and games
   that do not use a shipped asset manifest?
@@ -672,7 +672,7 @@ The selected design must describe these scenarios without hidden manual steps.
 
 ### A3 — Regenerate one asset
 
-1. Select the current player sprite’s NodeTool source asset.
+1. Select the current player sprite’s Wisa source asset.
 2. Generate and check a replacement.
 3. Install it into the existing game.
 4. Update dependent Godot resources only when the layout changed.
@@ -723,13 +723,13 @@ A preferred design should:
   export
 - keep workflows useful without making a workflow mandatory
 - hide asset-copy and Godot-resource bookkeeping behind a small interface
-- preserve NodeTool asset provenance and project ownership
+- preserve Wisa asset provenance and project ownership
 - work with local and virtual workspaces
 - classify and isolate code execution correctly
 - provide recovery from bad edits and stale concurrent writes
 - give the UI and agent one stable game id
 - migrate current games without data loss
-- keep a downloaded Godot project independent of NodeTool
+- keep a downloaded Godot project independent of Wisa
 
 ## Risks the review must address
 
@@ -742,7 +742,7 @@ A preferred design should:
 - **R4 — Broken references:** Moving or changing generated files can leave
   `.tscn`, `.tres`, scripts, and import sidecars pointing at missing paths.
 - **R5 — Untraceable assets:** A copied PNG or WAV can lose the id and generation
-  record of its NodeTool source.
+  record of its Wisa source.
 - **R6 — Cloud divergence:** A design that depends on `localDir` may work in
   Electron and fail in cloud storage.
 - **R7 — Unbounded project copies:** Source archives and build outputs can become
@@ -826,7 +826,7 @@ This list is an impact map, not a proposed patch:
 - improving model-generated sprite quality
 - implementing a Godot source editor in the browser
 - adding a general Git hosting product
-- deciding which platforms NodeTool should export first
+- deciding which platforms Wisa should export first
 - implementing the selected architecture in this document
 
 The design may require Git, a browser editor, or an isolated worker later. If

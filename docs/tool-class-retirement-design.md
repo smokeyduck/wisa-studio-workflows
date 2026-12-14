@@ -55,7 +55,7 @@ point is `call(moduleKey, exportName, args)`
 (`packages/agents/src/host-modules/dispatcher.ts:50`, validation ladder at
 `:101-133`) — the only inputs an implementation ever sees are the guest's arguments.
 That contract is exactly right for papaparse and fflate. It cannot serve a single
-NodeTool capability, because every one of the 180 needs state that exists only per run:
+Wisa capability, because every one of the 180 needs state that exists only per run:
 
 | Needs | Where it comes from today |
 |---|---|
@@ -456,7 +456,7 @@ App-aware hosts; `shell.ts` is their shared chrome and nothing else imports it. 
 of an App-aware host loses the asset gallery, workflow gallery, graph viewer, jobs
 dashboard, node catalog, and collections browser as inline surfaces. The data all
 remains reachable through actions; the *views* are gone, with no planned replacement.
-If NodeTool wants inline views again, the right vehicle is whatever succeeds MCP Apps
+If Wisa wants inline views again, the right vehicle is whatever succeeds MCP Apps
 upstream, not a parallel maintenance of 1,487 lines behind two tools.
 
 **Unscoped sessions: the concept goes away.** Today a session without
@@ -470,7 +470,7 @@ refuses the session at initialize with a message naming the fix. The
 backwards-compatibility renderer path dies with the bridge.
 
 **Discovery: the description is the contract, plus one cheap channel.** A client that
-lists two tools learns what NodeTool does from the `execute_code` description —
+lists two tools learns what Wisa does from the `execute_code` description —
 measured at 18,048 characters over the two-catalog belt (`~19k` on the full mount),
 carrying the action contract, the direct-tool list, the namespace docs, and the
 sandbox summary (`mcp-agent-tools.ts:486-494`). That is sufficient for a model and

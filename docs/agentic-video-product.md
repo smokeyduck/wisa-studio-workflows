@@ -1,6 +1,6 @@
 # Studio: the agentic-video carve-out
 
-Studio is a shell on the NodeTool platform for agentic video creation and
+Studio is a shell on the Wisa platform for agentic video creation and
 editing. It has two creation paths (storyboard and script), one finishing
 surface (the timeline editor), a curated model list, and a credits display
 instead of provider pricing.

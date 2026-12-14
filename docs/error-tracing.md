@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "Error Tracing"
-description: "How NodeTool records redacted error traces in its own database, exposes them to agents and bug reports, and makes them queryable in Supabase."
+description: "How Wisa records redacted error traces in its own database, exposes them to agents and bug reports, and makes them queryable in Supabase."
 ---
 
 # Error Tracing
 
-NodeTool records server failures, failed workflow runs and client crashes as
+Wisa records server failures, failed workflow runs and client crashes as
 redacted error traces in its own database. Agents can query them, a bug report
 can attach them, and on the hosted service they are queryable in Supabase.
 Nothing is sent to a third-party error tracker.
@@ -73,7 +73,7 @@ ORDER BY count(*) DESC;
 
 ## Syncing a local install
 
-Sync is off by default. To push a local install's traces to a NodeTool server,
+Sync is off by default. To push a local install's traces to a Wisa server,
 set both variables:
 
 | Variable | Value |

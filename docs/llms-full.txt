@@ -2,11 +2,11 @@
 layout: null
 permalink: /llms-full.txt
 ---
-# NodeTool Documentation — Full Text
+# Wisa Documentation — Full Text
 
 > {{ site.description }}
 
-This file concatenates the NodeTool guide documentation for LLM ingestion. The
+This file concatenates the Wisa guide documentation for LLM ingestion. The
 full per-node reference (900+ nodes) is omitted for size — browse it at
 {{ site.url }}/nodes/ or search at {{ site.url }}/search.json. Internal plans,
 PRDs and design docs (pages with `noindex: true`) are left out.

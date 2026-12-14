@@ -64,7 +64,7 @@ size, plus one bundle digest. To verify a bundle:
 3. The SHA-256 of that concatenation must equal `bundle_digest`.
 
 The index itself is not part of `files` — it carries the digest, so it cannot
-be covered by it. Consumers pin `bundle_digest`, the NodeTool `release`, and
+be covered by it. Consumers pin `bundle_digest`, the Wisa `release`, and
 `protocol_version`.
 
 ## Semantic diff categories

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Together AI: Add Models & Nodes"
-description: "How to add new Together AI models and workflow nodes to NodeTool — manifest entries, provider lists, codegen, and verification."
+description: "How to add new Together AI models and workflow nodes to Wisa — manifest entries, provider lists, codegen, and verification."
 ---
 
 > **Runs:** cloud. **Needs:** `TOGETHER_API_KEY`. The provider constructor throws `TOGETHER_API_KEY is required` without it.

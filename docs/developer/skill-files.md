@@ -2,7 +2,7 @@
 layout: page
 title: "Skill Files and Tools"
 permalink: /developer/skill-files
-description: "The SKILL.md format, where NodeTool loads system skills from, how the agent finds and loads skills, and the api-* reference skills."
+description: "The SKILL.md format, where Wisa loads system skills from, how the agent finds and loads skills, and the api-* reference skills."
 ---
 
 **Navigation**: [Docs index](../index.md) | [Skills](../skills.md) → **Skill Files and Tools**
@@ -14,7 +14,7 @@ System skills are files. Each lives in `packages/system-skills/<name>/SKILL.md`,
 ```markdown
 ---
 name: logo-reveal
-description: Animate a brand mark on a NodeTool timeline — stroke draw-on, mask wipe, staggered build, wordmark type, an idle loop, and landing the settle on a sound logo. Use for an intro sting, a sign-off, an end card, a splash, or a loader loop. Not for designing the mark itself.
+description: Animate a brand mark on a Wisa timeline — stroke draw-on, mask wipe, staggered build, wordmark type, an idle loop, and landing the settle on a sound logo. Use for an intro sting, a sign-off, an end card, a splash, or a loader loop. Not for designing the mark itself.
 ---
 
 # Logo Reveal → the sting
@@ -52,7 +52,7 @@ A user skill has the same three parts, edited as the **Name** and **Description*
 
 ---
 
-## Where NodeTool looks for system skills
+## Where Wisa looks for system skills
 
 On startup the agent loads system skills from the first of these that exists:
 

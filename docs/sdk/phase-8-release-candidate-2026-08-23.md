@@ -1,12 +1,12 @@
 # SDK v1 Phase 8 release candidate
 
 This is the review record for the first publishable HTTP plus execution-
-WebSocket SDK v1 contract. It is a candidate until a NodeTool release tag and
+WebSocket SDK v1 contract. It is a candidate until a Wisa release tag and
 release asset exist.
 
 ## Producer identity
 
-- NodeTool candidate commit: `bdf19bb57d33986fc323a8a51ac7a7d3d11c0a26`
+- Wisa candidate commit: `bdf19bb57d33986fc323a8a51ac7a7d3d11c0a26`
 - Protocol version: `1`
 - Bundle format: `1`
 - Contract digest: `b9297a9cddb7778fcadbd7ef288a82761f64afe75369f54fd3ad3bcdccab9554`
@@ -72,7 +72,7 @@ discovery WebSocket command remains.
 
 ## Release procedure
 
-1. Merge the NodeTool candidate and publish a NodeTool release.
+1. Merge the Wisa candidate and publish a Wisa release.
 2. Attach the deterministic contract bundle and this semantic operation list.
 3. Update `nodetool-sdk` from the released bundle so its lock records the
    release tag rather than `source_kind: candidate_commit`.

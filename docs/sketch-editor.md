@@ -13,7 +13,7 @@ The Sketch Editor is a pixel-painting canvas with layers. You paint a layer by h
 
 ## Open a sketch
 
-- **+** in the workspace tab bar, then **New sketch**. NodeTool creates a blank white image asset and opens it in edit mode. To edit an existing image, open the asset in a tab and switch it to edit mode.
+- **+** in the workspace tab bar, then **New sketch**. Wisa creates a blank white image asset and opens it in edit mode. To edit an existing image, open the asset in a tab and switch it to edit mode.
 - The left **Sketches** panel lists your sketch documents grouped by date.
 - Every sketch has its own URL, `/sketch/<documentId>`. Changes autosave.
 
@@ -80,7 +80,7 @@ Perspective and Deform work on one layer at a time. When several layers are sele
 
 Select a layer and open **Properties** to bind it to a generator.
 
-- **Prompt**: pick a provider and model, write a prompt, and generate text-to-image or image-to-image. Image-to-image takes a source layer, edit strength, and inference steps. Properties shows an estimated cost before you generate. Typing `@` in the prompt picks an entity from the library. At generation time NodeTool adds the entity's name, description, and reference image to the prompt.
+- **Prompt**: pick a provider and model, write a prompt, and generate text-to-image or image-to-image. Image-to-image takes a source layer, edit strength, and inference steps. Properties shows an estimated cost before you generate. Typing `@` in the prompt picks an entity from the library. At generation time Wisa adds the entity's name, description, and reference image to the prompt.
 - **Workflow**: click **Generate Layer** in the Properties toolbar and pick a workflow that returns an image. The workflow needs an `ImageOutput`, `MaskOutput`, or `Output` node, which marks what the workflow hands back. If it has several, choose which one feeds the layer.
 
 Each generation is a **version** on the layer. A layer is marked out of date when you edit its prompt, its settings, or a layer it is generated from. **Re-generate Stale** regenerates every out-of-date layer, starting with the layers that others depend on, and skips locked layers. Progress shows on the layer while it generates.

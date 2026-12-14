@@ -3,7 +3,7 @@ layout: page
 title: "Node Reference"
 ---
 
-A node is one step in a NodeTool workflow. It takes inputs, does one job such as calling a model, resizing an image or branching on a condition, and passes the result to the next node. This reference is generated from the node registry. Each node page shows the node type, its properties with their types, descriptions and defaults, and its outputs.
+A node is one step in a Wisa workflow. It takes inputs, does one job such as calling a model, resizing an image or branching on a condition, and passes the result to the next node. This reference is generated from the node registry. Each node page shows the node type, its properties with their types, descriptions and defaults, and its outputs.
 
 The reference covers 567 nodes in 86 namespaces, grouped below by what you work with.
 

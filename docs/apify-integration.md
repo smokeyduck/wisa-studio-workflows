@@ -5,13 +5,13 @@ description: "Add an Apify token so the agent can crawl sites, scrape search res
 
 With an Apify token, the agent can run Apify's ready-made scrapers ("actors") on Apify's machines: crawl a site to text, list businesses from Google Maps, read public Reddit or Instagram posts, or fetch YouTube subtitles. You ask in chat and the agent picks the actor.
 
-> **Runs:** cloud, on Apify. **Needs:** an Apify account and an Apify API token. **Cost:** Apify bills each actor run to your Apify account. NodeTool stops a chat turn after 10 runs or 5 USD of Apify spend.
+> **Runs:** cloud, on Apify. **Needs:** an Apify account and an Apify API token. **Cost:** Apify bills each actor run to your Apify account. Wisa stops a chat turn after 10 runs or 5 USD of Apify spend.
 {: .callout-note}
 
 ## Set up
 
 1. Create a token on Apify's [Integrations page](https://console.apify.com/account/integrations).
-2. In NodeTool, open **Settings → Models & providers**, find **Apify** under **Web search**, click **Connect**, and paste the token.
+2. In Wisa, open **Settings → Models & providers**, find **Apify** under **Web search**, click **Connect**, and paste the token.
 
 If the token is missing, the agent answers "No Apify API token is configured" and names the setting.
 
@@ -41,7 +41,7 @@ These actors run as soon as the agent picks them:
 | `apify/screenshot-url` | Screenshots of a page |
 | `streamers/youtube-scraper` | YouTube video details, and subtitles where the video has them |
 
-The agent can also search the Apify Store for other actors. Before it runs one that is not in this table, NodeTool asks you to approve it, the same way it asks before other actions that reach outside services. A server admin can change which actors run without asking. See [Integrations on Your Server](integrations-hosting.md#apify).
+The agent can also search the Apify Store for other actors. Before it runs one that is not in this table, Wisa asks you to approve it, the same way it asks before other actions that reach outside services. A server admin can change which actors run without asking. See [Integrations on Your Server](integrations-hosting.md#apify).
 
 ## Cost control
 

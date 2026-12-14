@@ -1,4 +1,4 @@
-# NodeTool
+# Wisa
 
 [![Stars](https://img.shields.io/github/stars/nodetool-ai/nodetool?style=social)](https://github.com/nodetool-ai/nodetool/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/nodetool-ai/nodetool/total?color=3fb950)](https://github.com/nodetool-ai/nodetool/releases)
@@ -15,13 +15,13 @@ cut video on a timeline where every shot can be redone on its own. Pay
 providers their list price on your own API keys, or run text and image models
 locally.
 
-**[Download NodeTool Studio](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
+**[Download Wisa](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
 **[Try Cloud (alpha)](https://app.nodetool.ai)** ·
 **[Quick start](#first-run-in-studio)** ·
 **[Documentation](https://docs.nodetool.ai/)** · **[MCP setup](#mcp)** ·
 **[Contribute](#contributing)**
 
-![NodeTool: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut](marketing/public/hero-flow-readme.gif)
+![Wisa: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut](marketing/public/hero-flow-readme.gif)
 
 One sentence becomes a short film. The agent outlines the story, designs the
 characters, draws a storyboard, generates the clips, and edits them together.
@@ -70,7 +70,7 @@ cost. See the [agent guide](https://docs.nodetool.ai/agents/) and
 
 ## Node workflows
 
-<a href="marketing/public/hero-nodes.mp4"><img src="marketing/public/hero-nodes-poster.webp" alt="A NodeTool workflow: five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut" width="640"></a>
+<a href="marketing/public/hero-nodes.mp4"><img src="marketing/public/hero-nodes-poster.webp" alt="A Wisa workflow: five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut" width="640"></a>
 
 Made it once? Run it again. Underneath every project is a node graph. Save the
 pipeline that worked and run it on the next episode, twenty ad variants, or the
@@ -97,12 +97,12 @@ plan's own limits.
 | Gemini | Yes | Yes | Yes |
 
 Subscriptions run in Studio, the desktop app, not in Cloud. Gemini also needs
-the [NodeTool Chrome extension](https://docs.nodetool.ai/chrome-extension) in
+the [Wisa Chrome extension](https://docs.nodetool.ai/chrome-extension) in
 the browser where you are signed in.
 
 Every other model runs on your own provider key, at the provider's price, with
 no billing unit in between, or locally on your own hardware. Local models have
-hardware requirements that depend on the model. [NodeTool
+hardware requirements that depend on the model. [Wisa
 Cloud](https://nodetool.ai/cloud) is in alpha and runs on hosted storage and
 cloud providers. [Models and Providers](docs/models-and-providers.md) lists
 what runs where.
@@ -124,7 +124,7 @@ the agent works in all of them.
 
 ### Storyboard
 
-<img src="marketing/public/surface-storyboard-poster.webp" alt="NodeTool storyboard" width="640">
+<img src="marketing/public/surface-storyboard-poster.webp" alt="Wisa storyboard" width="640">
 
 Board the film shot by shot. Pitch a concept, a style, and a shot count, and
 you get back a screenplay: one shot per card with action, camera, motion, and
@@ -143,7 +143,7 @@ The agent works the same board, with or without the editor open.
 
 ### Script and voice
 
-<img src="marketing/public/surface-script-poster.webp" alt="NodeTool script editor: the transcript panel beside the sequence it assembles into" width="640">
+<img src="marketing/public/surface-script-poster.webp" alt="Wisa script editor: the transcript panel beside the sequence it assembles into" width="640">
 
 Draft the dialogue, cast a provider, model, and voice per character, and
 audition alternate readings. Each voicing saves its own take with word timings,
@@ -153,7 +153,7 @@ every line that still needs it, then cuts the sequence for you.
 
 ### Timeline
 
-<img src="marketing/public/surface-timeline-poster.webp" alt="NodeTool timeline" width="640">
+<img src="marketing/public/surface-timeline-poster.webp" alt="Wisa timeline" width="640">
 
 Arrange, trim, and layer video and audio across tracks, down to the frame and
 the stem. Drop in your own footage, or bind a workflow to a clip and generate
@@ -163,7 +163,7 @@ when you ask it to tighten the opening.
 
 ### Sketch
 
-<img src="marketing/public/screen_sketch_editor.webp" alt="NodeTool sketch editor" width="640">
+<img src="marketing/public/screen_sketch_editor.webp" alt="Wisa sketch editor" width="640">
 
 Build a composition in layers with blend modes and masks, then bind a layer to
 a model or a workflow and generate where you are painting. Change a prompt or
@@ -173,7 +173,7 @@ receives the flattened image, the mask, and each layer on its own.
 
 ### 3D
 
-<img src="marketing/public/surface-3d-poster.webp" alt="NodeTool 3D scene editor" width="640">
+<img src="marketing/public/surface-3d-poster.webp" alt="Wisa 3D scene editor" width="640">
 
 Place primitives and lights in a scene by hand or by asking, then capture a
 view as a depth or composition reference for an image or video model. The same
@@ -183,18 +183,18 @@ every time.
 
 ### Game
 
-<img src="marketing/public/surface-game-poster.webp" alt="NodeTool game editor" width="640">
+<img src="marketing/public/surface-game-poster.webp" alt="Wisa game editor" width="640">
 
 Build a 2D or 3D game in a workspace tab and play it without leaving the
 editor. Place entities, give them behaviors or JavaScript, and bind generated
 sprites, sounds, and models to their slots. Ask the agent for a new enemy or a
 darker level and it edits the same draft. Publish a revision, then export it as
-a standalone web player that runs without NodeTool.
+a standalone web player that runs without Wisa.
 [Game editor guide →](https://docs.nodetool.ai/game-editor)
 
 ## Example timelines
 
-Each film below is a timeline document that ships with NodeTool, rendered to MP4.
+Each film below is a timeline document that ships with Wisa, rendered to MP4.
 Select a poster to watch the film. Open the example in the app to edit every
 clip, track, and effect.
 
@@ -241,14 +241,14 @@ The [showcase](https://nodetool.ai/showcase) and
 [template gallery](https://nodetool.ai/templates) hold the single workflows
 these films chain.
 
-## How NodeTool compares
+## How Wisa compares
 
 Most AI video apps run only on their own servers. They choose which models you
 get, sell you credits for each try, and hand back an exported video while the
-project stays in their app. NodeTool leaves those choices, and the project,
+project stays in their app. Wisa leaves those choices, and the project,
 with you. The table compares the category, not a product.
 
-| | NodeTool | Hosted AI video apps |
+| | Wisa | Hosted AI video apps |
 | :--- | :--- | :--- |
 | **Models** | Every major provider, on your own keys | The list they picked |
 | **When a better model ships** | Add it the day it ships | Wait for them to add it |
@@ -292,7 +292,7 @@ Everything the film surfaces do is reachable on the canvas without the film.
 - **[Game Editor](https://docs.nodetool.ai/game-editor)** — Build, play, and export 2D and 3D games
 - **[Document Editor](https://docs.nodetool.ai/document-editor)** — Write Markdown briefs with embedded shots, assistant edits, and snapshots
 - **[Node Packs](https://docs.nodetool.ai/packs)** — Available nodes and integrations
-- **[Custom Nodes](https://docs.nodetool.ai/developer/custom-nodes-guide)** — Extend NodeTool
+- **[Custom Nodes](https://docs.nodetool.ai/developer/custom-nodes-guide)** — Extend Wisa
 - **[Provider Guides](https://docs.nodetool.ai/developer/providers/)** — Add new models and nodes for any provider
 - **[Deployment](https://docs.nodetool.ai/deployment)** — Share your work
 - **[API Reference](https://docs.nodetool.ai/api)** — Programmatic access
@@ -300,13 +300,13 @@ Everything the film surfaces do is reachable on the canvas without the film.
 ## MCP
 
 **Give Claude Code a creative harness.** A harness is everything an agent works
-inside: tools, editors, models, keys, and a record of each step. NodeTool
+inside: tools, editors, models, keys, and a record of each step. Wisa
 supplies all five to the coding agent you already use. It can build and run a
 workflow, read the log of the step that failed, and save the fix as a new
 version, or work the storyboard, timeline, and other editors directly. See
 [nodetool.ai/agents](https://nodetool.ai/agents).
 
-Use NodeTool from Claude Code, Codex, or OpenCode. One command registers the
+Use Wisa from Claude Code, Codex, or OpenCode. One command registers the
 server with every client it finds. The desktop app is optional:
 
 ```bash
@@ -314,9 +314,9 @@ npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 ```
 
 The command starts the server once to check it, then writes each client's
-config. Restart the client and ask it to use NodeTool. For other clients,
+config. Restart the client and ask it to use Wisa. For other clients,
 `nodetool-mcp config` prints an `mcpServers` block. See
-[NodeTool as an MCP Server](https://docs.nodetool.ai/mcp-server).
+[Wisa as an MCP Server](https://docs.nodetool.ai/mcp-server).
 
 [![nodetool-ai/nodetool MCP server](https://glama.ai/mcp/servers/nodetool-ai/nodetool/badges/score.svg)](https://glama.ai/mcp/servers/nodetool-ai/nodetool)
 
@@ -345,11 +345,11 @@ nvm use                         # Requires nvm, reads the version from .nvmrc
 npm install
 npm run build:packages
 npm run workflow -- ./examples/workflows/hello_input_output_cli.json \
-  --input text='hello from NodeTool'
+  --input text='hello from Wisa'
 ```
 
 The input node named `text` connects to a `Reroute` output node. The command's
-JSON summary includes `hello from NodeTool` in its outputs. See
+JSON summary includes `hello from Wisa` in its outputs. See
 [`examples/workflows/README.md`](examples/workflows/README.md) for more CLI
 smoke tests and expected behavior. The creator workflow templates, mini apps,
 storyboards, timelines, and recipes shipped in Studio live in
@@ -444,7 +444,7 @@ PR and include their results.
 
 ## License and community
 
-NodeTool is licensed under [AGPL-3.0](LICENSE.txt).
+Wisa is licensed under [AGPL-3.0](LICENSE.txt).
 
 [GitHub](https://github.com/nodetool-ai/nodetool) ·
 [Discord](https://discord.gg/WmQTWZRcYE) · [Website](https://nodetool.ai)

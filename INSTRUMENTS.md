@@ -1,6 +1,6 @@
-# NodeTool Instruments
+# Wisa Instruments
 
-**15 open-source JUCE 8 instrument plugins** — built in C++20, shipped both in-process inside NodeTool and as standalone **VST3 · AU · Standalone** downloads for macOS, Windows, and Linux.
+**15 open-source JUCE 8 instrument plugins** — built in C++20, shipped both in-process inside Wisa and as standalone **VST3 · AU · Standalone** downloads for macOS, Windows, and Linux.
 
 ---
 
@@ -158,7 +158,7 @@ cmake --build native/instruments/build-plugins --config Release --parallel
 cmake --build native/instruments/build-plugins --config Release --target JunoX_All --parallel
 ```
 
-For in-process NodeTool integration details, architecture, and headless tests, see [`native/instruments/README.md`](native/instruments/README.md).
+For in-process Wisa integration details, architecture, and headless tests, see [`native/instruments/README.md`](native/instruments/README.md).
 
 ## License
 

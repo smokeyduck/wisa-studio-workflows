@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Anthropic (Claude): Provider Guide"
-description: "How NodeTool discovers Claude models and how to verify new model behavior."
+description: "How Wisa discovers Claude models and how to verify new model behavior."
 ---
 
 # Anthropic provider
@@ -58,7 +58,7 @@ When changing the recommendation:
 
 ### Thinking
 
-NodeTool uses manual thinking on models that accept `budget_tokens`:
+Wisa uses manual thinking on models that accept `budget_tokens`:
 
 ```json
 { "thinking": { "type": "enabled", "budget_tokens": 4096 } }
@@ -109,7 +109,7 @@ normal completed answer.
 
 ### Tools and content
 
-The provider maps NodeTool client tools to Anthropic `input_schema` definitions
+The provider maps Wisa client tools to Anthropic `input_schema` definitions
 without dropping supported schema constraints and maps `web_search` to
 `web_search_20250305`. Anthropic still lists that web
 search version as GA, alongside newer versions in the
@@ -141,7 +141,7 @@ Image input supports JPEG, PNG, GIF, and WebP through inline base64 blocks.
 Document input supports inline PDF data, HTTPS PDF URLs, and plain text, including
 document titles, context, and citation configuration. See Anthropic's
 [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
-for API limits. Uploaded Anthropic Files API ids are not part of NodeTool's shared
+for API limits. Uploaded Anthropic Files API ids are not part of Wisa's shared
 message contract. Citation ranges and source metadata remain structured on text
 content; the provider does not append citation Markdown to Claude's text.
 

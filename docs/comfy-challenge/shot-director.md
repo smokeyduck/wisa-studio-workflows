@@ -1,8 +1,8 @@
-# NodeTool on Comfy — Open Source Higgsfield challenge entry
+# Wisa on Comfy — Open Source Higgsfield challenge entry
 
-**NodeTool: the open-source AI filmmaking studio, rendering on ComfyUI.**
+**Wisa: the open-source AI filmmaking studio, rendering on ComfyUI.**
 
-Direct a film shot by shot in NodeTool's Storyboard. Pick a camera move for
+Direct a film shot by shot in Wisa's Storyboard. Pick a camera move for
 each shot, render it on **Comfy Cloud** with a pinned, open-weights ComfyUI
 workflow (Wan 2.2 or LTX-2.3), keep every take, and choose the take that goes
 into the timeline. The ComfyUI graph behind every render is one click away and
@@ -76,7 +76,7 @@ open-weights.
 ## Run it
 
 1. Get a Comfy API key at <https://platform.comfy.org> and add it as
-   `COMFY_API_KEY` in NodeTool Settings (it stays server-side).
+   `COMFY_API_KEY` in Wisa Settings (it stays server-side).
 2. Open a storyboard, give a shot a still and a camera move, and open
    **Render clip**. Choose one of the **(ComfyUI workflow)** models under
    Comfy Cloud and render. Render again for another take.
@@ -104,7 +104,7 @@ COMFY_API_KEY=... node scripts/comfy-challenge/golden-render.mjs --move "dolly i
 
 - Camera presets are **prompt guidance** for Wan 2.2, not geometric camera
   control. Motion quality varies per input.
-- Comfy Cloud reports no per-job cost to NodeTool, so the run record holds the
+- Comfy Cloud reports no per-job cost to Wisa, so the run record holds the
   job id but no price.
 - Real renders (job ids, outputs, latency) are listed in
   [`evidence.md`](evidence.md), including what has not been verified yet.

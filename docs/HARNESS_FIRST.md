@@ -1,6 +1,6 @@
 # Harness-First Engineering
 
-NodeTool is built by agents as much as by people. An agent cannot click a
+Wisa is built by agents as much as by people. An agent cannot click a
 button, watch a spinner, or eyeball a canvas — it can run a command, read a
 report, and act on a verdict. Harness-first engineering makes that the primary
 way every surface is exercised: **the headless harness is the interface; the
@@ -8,7 +8,7 @@ UI is a client of it.** Taken to its conclusion — and this repo takes it there
 — the harness is also the merge gate: a diff selects the checks that must
 pass, and the registry, not the author, decides what "verified" means.
 
-This is already true for most of NodeTool. Workflows have `nodetool validate`
+This is already true for most of Wisa. Workflows have `nodetool validate`
 and `nodetool debug`, mini apps have `app debug` and `app build`, timelines
 have `timeline validate/debug`, single nodes have `node run`, the planners and
 tool contracts have eighteen eval suites, the kernel has the Ring 0

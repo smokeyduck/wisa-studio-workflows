@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Examples"
-description: "Every kind of example that ships with NodeTool: apps, recipes, workflows, storyboards, timelines, sketches, 3D models, and games."
+description: "Every kind of example that ships with Wisa: apps, recipes, workflows, storyboards, timelines, sketches, 3D models, and games."
 ---
 
 Open **Examples** from the **More** panel, or choose **Browse examples** on the new-project screen. Each tab adds an editable copy to your project and the shipped original never changes. The page itself is covered in [Templates Gallery]({{ '/templates-gallery' | relative_url }}).
@@ -138,7 +138,7 @@ sting, a title card, or an end card, into any timeline. See
 
 ## Sketches
 
-Sketches are layered image documents, filtered by category: NodeTool, Ads,
+Sketches are layered image documents, filtered by category: Wisa, Ads,
 Movies, and Art studies. **Open sketch** creates your own copy. They need no
 model or API key to open. See [Sketch Editor]({{ '/sketch-editor' | relative_url }}).
 

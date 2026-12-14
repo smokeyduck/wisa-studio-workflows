@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Desktop App Views"
-description: "Windows, dialogs, menus, and tray surfaces unique to the NodeTool Electron desktop app."
+description: "Windows, dialogs, menus, and tray surfaces unique to the Wisa Electron desktop app."
 ---
 
 This page lists the views only the Electron desktop app has: boot splash, Package Manager, Log Viewer, update notice, extra windows, tray menu, and native menu bar. Everything inside the main window is in [User Interface]({{ '/user-interface' | relative_url }}) and [Workflow Editor]({{ '/workflow-editor' | relative_url }}). Platform and install details are in [Desktop App]({{ '/desktop-app' | relative_url }}).
@@ -12,7 +12,7 @@ This page lists the views only the Electron desktop app has: boot splash, Packag
 
 A splash appears in the main window while the backend and web app come online.
 
-It shows the NodeTool logo and the latest boot message from the backend, for example "Setting up Python runtime (one-time, ~1-2 min)...", "Installing Nodetool Python packages...", or "Updating 2 package(s)...". During setup it also shows a progress bar and a carousel of supported providers with a **Get API Key** link for each. A **Show Log** toggle expands the live startup log, and a folder button opens the raw log file.
+It shows the Wisa logo and the latest boot message from the backend, for example "Setting up Python runtime (one-time, ~1-2 min)...", "Installing Wisa Python packages...", or "Updating 2 package(s)...". During setup it also shows a progress bar and a carousel of supported providers with a **Get API Key** link for each. A **Show Log** toggle expands the live startup log, and a folder button opens the raw log file.
 
 If the backend fails to start, the splash shows "Backend failed to start" with the error and three buttons: **Retry start**, **Open logs**, and **Reinstall environment**.
 
@@ -30,7 +30,7 @@ Each list is searchable (press `/`) and has a status filter. The page opens on E
 
 ![Package Manager on the Node Packs tab](assets/screenshots/packages-manager.png)
 
-When a registry pack has a newer version, a notice reading "New Nodetool packs available" appears at the bottom right with the installed and latest versions. The notice points to the Package Manager for updating.
+When a registry pack has a newer version, a notice reading "New Wisa packs available" appears at the bottom right with the installed and latest versions. The notice points to the Package Manager for updating.
 
 See [Node Packs]({{ '/node-packs' | relative_url }}) for where packs come from and how to publish your own.
 
@@ -66,20 +66,20 @@ A small window (700×420) opened from **Tools → Performance Monitor**. It show
 
 ## System Tray
 
-The tray icon stays running while NodeTool is active. Click or right-click it to open the menu.
+The tray icon stays running while Wisa is active. Click or right-click it to open the menu.
 
 From the top, the menu has:
 
 | Item | What it does |
 |--------|--------------|
-| Status line | "NodeTool: Running on <port>" or "NodeTool: Stopped" (not clickable) |
+| Status line | "Wisa: Running on <port>" or "Wisa: Stopped" (not clickable) |
 | Start Service / Stop Service | Start or stop the backend. Each is enabled only when it applies |
-| Show NodeTool | Bring up the main window, or recreate it if it was closed |
+| Show Wisa | Bring up the main window, or recreate it if it was closed |
 | Log Viewer | Open the Log Viewer window |
 | Settings | Open Settings in the main window |
 | Open Log File | Open the raw log file in the OS file handler |
 | On Close Behavior | Radio list: **Ask Every Time**, **Quit Application**, **Keep Running in Background** |
-| Quit NodeTool | Stop the backend and exit |
+| Quit Wisa | Stop the backend and exit |
 
 On Windows, double-clicking the icon also shows the main window.
 
@@ -91,7 +91,7 @@ On Windows, double-clicking the icon also shows the main window.
 
 The main window has a native menu bar built in `menu.ts`.
 
-On macOS the app menu (**NodeTool**) holds the standard About, Services, Hide, Hide Others, Unhide, and **Quit** items. **Quit** uses the platform default and has no explicit accelerator.
+On macOS the app menu (**Wisa**) holds the standard About, Services, Hide, Hide Others, Unhide, and **Quit** items. **Quit** uses the platform default and has no explicit accelerator.
 
 ### File
 

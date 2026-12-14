@@ -1,4 +1,4 @@
-# PRD: NodeTool AI Timeline Editor
+# PRD: Wisa AI Timeline Editor
 
 Status: Draft, scoped for Slice 1 + Slice 2.
 Owner: Timeline Editor feature team.
@@ -8,11 +8,11 @@ Implementation note (July 2026): the shipped editor now extends this Slice 1 + 2
 
 ## 1. Summary
 
-The AI Timeline Editor is a **generation-aware** media sequencing surface for NodeTool. Users assemble videos, image sequences, audio pieces, ads, trailers, and social clips by arranging AI-generated and imported media on a multi-track timeline. Every generated clip is backed by a NodeTool graph (single node or pipeline), so clips remember how they were made and can be inspected, tweaked, regenerated, versioned, and exported without leaving the editor.
+The AI Timeline Editor is a **generation-aware** media sequencing surface for Wisa. Users assemble videos, image sequences, audio pieces, ads, trailers, and social clips by arranging AI-generated and imported media on a multi-track timeline. Every generated clip is backed by a Wisa graph (single node or pipeline), so clips remember how they were made and can be inspected, tweaked, regenerated, versioned, and exported without leaving the editor.
 
-This PRD adapts the closed PR #309 (`copilot/add-multi-track-timeline-editor`, 12k+ lines, asset-only timeline) to NodeTool's actual architecture. The PR is rewritten from scratch, reusing existing components, stores, primitives, and the Inspector pattern instead of duplicating them.
+This PRD adapts the closed PR #309 (`copilot/add-multi-track-timeline-editor`, 12k+ lines, asset-only timeline) to Wisa's actual architecture. The PR is rewritten from scratch, reusing existing components, stores, primitives, and the Inspector pattern instead of duplicating them.
 
-Positioning: **NodeTool Timeline is a generation-aware editor for AI media workflows.** Not "another video editor."
+Positioning: **Wisa Timeline is a generation-aware editor for AI media workflows.** Not "another video editor."
 
 ## 2. Scope
 
@@ -54,7 +54,7 @@ Positioning: **NodeTool Timeline is a generation-aware editor for AI media workf
 
 ## 3. Adaptation principles
 
-The original PR built parallel infrastructure for things NodeTool already has. The adaptation rule:
+The original PR built parallel infrastructure for things Wisa already has. The adaptation rule:
 
 > Reuse first. Build only what genuinely doesn't exist.
 
@@ -446,7 +446,7 @@ Goal: play the timeline at the playhead with all visible tracks composited and a
 
 Goal: produce a final video file (MP4 H.264 in Slice 3) that matches what preview shows, frame-accurate.
 
-**Strategy**: the timeline does not ship its own ffmpeg code. NodeTool already exposes a complete ffmpeg-backed node set in `packages/base-nodes/src/nodes/video.ts` and `audio.ts` (`ConcatVideoNode`, `TrimVideoNode`, `ResizeVideoNode`, `OverlayVideoNode`, `RotateVideoNode`, `SetSpeedVideoNode`, `ColorBalanceVideoNode`, `FrameToVideoNode`, `ConcatAudioNode`, `OverlayAudioNode`, `AudioMixerNode`, `FadeInAudioNode`, `FadeOutAudioNode`, `NormalizeAudioNode`, `CreateSilenceNode`, `TrimAudioNode`, etc.). Export compiles the timeline into a graph of these nodes and runs it through the existing `WorkflowRunner`. Reuses cost tracking, status streaming, error handling, OTel spans, and provider routing for free.
+**Strategy**: the timeline does not ship its own ffmpeg code. Wisa already exposes a complete ffmpeg-backed node set in `packages/base-nodes/src/nodes/video.ts` and `audio.ts` (`ConcatVideoNode`, `TrimVideoNode`, `ResizeVideoNode`, `OverlayVideoNode`, `RotateVideoNode`, `SetSpeedVideoNode`, `ColorBalanceVideoNode`, `FrameToVideoNode`, `ConcatAudioNode`, `OverlayAudioNode`, `AudioMixerNode`, `FadeInAudioNode`, `FadeOutAudioNode`, `NormalizeAudioNode`, `CreateSilenceNode`, `TrimAudioNode`, etc.). Export compiles the timeline into a graph of these nodes and runs it through the existing `WorkflowRunner`. Reuses cost tracking, status streaming, error handling, OTel spans, and provider routing for free.
 
 **Compiler**: `packages/timeline/src/compileExport.ts` — pure function `compile(sequence: TimelineSequence, opts: ExportOptions): Graph`. Produces a graph with this shape:
 

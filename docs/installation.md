@@ -1,17 +1,17 @@
 ---
 layout: page
-title: "Install NodeTool on Windows, macOS, or Linux"
-description: "Download NodeTool for Windows (Nodetool-Setup .exe), macOS (.dmg), or Linux (AppImage), then connect an AI provider so agents and media generation can run."
+title: "Install Wisa on Windows, macOS, or Linux"
+description: "Download Wisa for Windows (Nodetool-Setup .exe), macOS (.dmg), or Linux (AppImage), then connect an AI provider so agents and media generation can run."
 ---
 
-Download the installer from [nodetool.ai](https://nodetool.ai) (`.dmg` on macOS, `.exe` on Windows, AppImage on Linux), open NodeTool, then [connect a provider](#connect-an-ai-provider). Expected result: NodeTool opens, and the model dropdown in a node or chat lists at least one connected provider.
+Download the installer from [nodetool.ai](https://nodetool.ai) (`.dmg` on macOS, `.exe` on Windows, AppImage on Linux), open Wisa, then [connect a provider](#connect-an-ai-provider). Expected result: Wisa opens, and the model dropdown in a node or chat lists at least one connected provider.
 
 ---
 
 ## macOS
 
 1. Download the `.dmg` from [nodetool.ai](https://nodetool.ai). Builds exist for Apple Silicon (arm64) and Intel (x64). Check your Mac under Apple menu → About This Mac.
-2. Open the file and drag Nodetool into Applications.
+2. Open the file and drag Wisa into Applications.
 3. Open it from Applications. Released builds are signed and notarized, so macOS does not block the first launch.
 4. When a workflow records audio or video, macOS asks once for microphone or camera permission. Approve it or those nodes fail.
 
@@ -27,8 +27,8 @@ Ollama, and llama.cpp.
 ## Windows
 
 1. Download `Nodetool-Setup-<version>.exe` (64-bit x64) from [nodetool.ai](https://nodetool.ai).
-2. Run it and choose an install location. It adds a desktop shortcut and opens NodeTool when it finishes.
-3. Approve the Windows firewall prompt. NodeTool runs a local server on port 7777 that the app window talks to.
+2. Run it and choose an install location. It adds a desktop shortcut and opens Wisa when it finishes.
+3. Approve the Windows firewall prompt. Wisa runs a local server on port 7777 that the app window talks to.
 
 The installer and the app are code-signed.
 
@@ -36,7 +36,7 @@ The installer and the app are code-signed.
 
 ## Linux
 
-1. Download the AppImage from [nodetool.ai](https://nodetool.ai). It is the only Linux package NodeTool ships.
+1. Download the AppImage from [nodetool.ai](https://nodetool.ai). It is the only Linux package Wisa ships.
 2. Mark it executable and run it:
    ```bash
    chmod +x Nodetool-*.AppImage
@@ -56,12 +56,12 @@ Agents, chat, image, video, and speech nodes fail with a missing-provider error 
 - [Google Gemini](https://ai.google.dev): chat, images, Veo video, speech, transcription, embeddings.
 - [FAL](https://fal.ai) or [Replicate](https://replicate.com): image, video, and audio generation across many models.
 
-> NodeTool does not mark up provider prices. The provider bills you directly.
+> Wisa does not mark up provider prices. The provider bills you directly.
 {: .callout-note}
 
 API keys are stored encrypted on your computer, with the encryption key in your system keychain.
 
-Where a missing provider blocks you (a model dropdown, a node warning, the getting-started checklist), NodeTool opens the connect dialog in place.
+Where a missing provider blocks you (a model dropdown, a node warning, the getting-started checklist), Wisa opens the connect dialog in place.
 
 ![Connect an AI provider](assets/screenshots/provider-onboarding-dialog.png)
 
@@ -73,14 +73,14 @@ Every provider, what it generates, and its key name are in [Providers](providers
 
 ## Optional: run models on your computer {#what-downloads-later}
 
-Cloud providers need nothing else. To run models on your own machine, the quickest start is [Ollama](https://ollama.com): install it and run `ollama pull <model>`, and the model appears in NodeTool automatically. That covers chat and embeddings. Image and video generation on your machine need a graphics card and the model downloads below.
+Cloud providers need nothing else. To run models on your own machine, the quickest start is [Ollama](https://ollama.com): install it and run `ollama pull <model>`, and the model appears in Wisa automatically. That covers chat and embeddings. Image and video generation on your machine need a graphics card and the model downloads below.
 
-NodeTool starts without a Python environment. These pieces install when you need them:
+Wisa starts without a Python environment. These pieces install when you need them:
 
 - **Python.** Required by Python nodes. Install from **Tools → Package Manager → Engines & tools**, or accept the **Install required runtimes** prompt that appears when a workflow contains nodes that need a runtime. A workflow with no Python nodes never needs Python. Allow several GB of disk space.
 - **Python node packs.** HuggingFace and MLX nodes install from **Tools → Package Manager → Python nodes**, which sets up Python first if it is missing. The HuggingFace pack downloads a PyTorch build for your graphics card (several GB). See [Node Packs](node-packs.md#engines--tools-built-in-nodes-python-nodes-and-community-nodes).
 - **llama.cpp and whisper.cpp.** Built-in runners for language and speech models. Install them from **Tools → Package Manager → Engines & tools**.
-- **Ollama** is a separate program from [ollama.com](https://ollama.com). NodeTool does not ship or start it.
+- **Ollama** is a separate program from [ollama.com](https://ollama.com). Wisa does not ship or start it.
 - **Model weights.** Several GB each. Download from **Tools → Model Manager**.
 
 Without a graphics card or disk space, use a cloud provider ([Providers](providers.md), [Models & Providers](models-and-providers.md)).
@@ -122,26 +122,26 @@ Which graphics cards and drivers the HuggingFace pack supports is in
 
 ## If installing goes wrong
 
-For problems after NodeTool is running, see [Troubleshooting](troubleshooting.md).
+For problems after Wisa is running, see [Troubleshooting](troubleshooting.md).
 
 **A node says no provider is configured.** Nothing is connected, or the key is for a provider that cannot do what the node asks (Anthropic makes no images, FAL runs no chat). Connect one in **Settings → Models & Providers** and press **Test**. The [Providers page](providers.md#capability-matrix) lists what each provider can make.
 
 **The Python install fails.** It needs an internet connection and free disk space. Retry from **Tools → Package Manager**.
 
-**NodeTool does not see my graphics card.** Check your card and driver against [GPU requirements](advanced-install.md#gpu-requirements). On a card PyTorch cannot use, Ollama and llama.cpp still run on the GPU, or use a cloud provider.
+**Wisa does not see my graphics card.** Check your card and driver against [GPU requirements](advanced-install.md#gpu-requirements). On a card PyTorch cannot use, Ollama and llama.cpp still run on the GPU, or use a cloud provider.
 
 **A model download stalls or fails.** Usually disk space or network. See [Model Download Troubleshooting](troubleshooting.md#a-model-download-fails-or-stalls).
 
 **The app cannot reach its own server.** Approve the firewall prompt for the local server on port 7777. For Docker, see [Deployment Troubleshooting](troubleshooting.md#a-deployment-fails-or-the-service-wont-start).
 
-**Still stuck.** Ask on [Discord](https://discord.gg/WmQTWZRcYE) or open a [GitHub Issue](https://github.com/nodetool-ai/nodetool/issues) with your operating system and NodeTool version (Help → System Information).
+**Still stuck.** Ask on [Discord](https://discord.gg/WmQTWZRcYE) or open a [GitHub Issue](https://github.com/nodetool-ai/nodetool/issues) with your operating system and Wisa version (Help → System Information).
 
 ---
 
 ## Uninstalling
 
-- **Windows** — Settings → Apps → Nodetool → Uninstall.
-- **macOS** — drag Nodetool from Applications to the Trash.
+- **Windows** — Settings → Apps → Wisa → Uninstall.
+- **macOS** — drag Wisa from Applications to the Trash.
 - **Linux** — delete the AppImage file.
 
 Your settings live in `~/.config/nodetool/settings.yaml` (macOS and Linux) or

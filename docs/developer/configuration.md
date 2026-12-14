@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Configuration in Code"
-description: "How NodeTool code reads configuration, settings and secrets, plus the variables that only matter when developing, testing or building NodeTool."
+description: "How Wisa code reads configuration, settings and secrets, plus the variables that only matter when developing, testing or building Wisa."
 ---
 
 ```ts
@@ -12,7 +12,7 @@ const url = getEnv("OLLAMA_API_URL");     // undefined when unset
 const bucket = requireEnv("ASSET_BUCKET"); // throws a descriptive error when unset
 ```
 
-This page is for people working on NodeTool's code. Operators configure a server through [Server Configuration](../server-configuration.md) and [Environment Variables](../environment-variables.md). Users change settings in the app, see [Settings](../configuration.md).
+This page is for people working on Wisa's code. Operators configure a server through [Server Configuration](../server-configuration.md) and [Environment Variables](../environment-variables.md). Users change settings in the app, see [Settings](../configuration.md).
 
 ## Reading configuration
 

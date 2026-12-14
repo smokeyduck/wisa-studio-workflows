@@ -12,7 +12,7 @@ This is the only active plan for SDK contract convergence. It combines the
 server consolidation work with the C# SDK drift-prevention and usability work.
 All task status, design changes, and acceptance evidence belong in this file.
 
-**Execution status (2026-08-23):** NodeTool producer Phases 0 through 3 and
+**Execution status (2026-08-23):** Wisa producer Phases 0 through 3 and
 the Phase 5 producer gates are complete on branch
 `claude/sdk-trpc-consolidation-ut79fs` through commit `686a0d710e`. Phase 0
 evidence: `docs/sdk/phase-0-baseline-2026-08-22.md`. The byte-frozen goldens
@@ -39,14 +39,14 @@ Simplify the SDK implementation before its first public release:
 3. Implement each SDK operation through one transport-neutral server path.
 4. Declare each public HTTP or WebSocket operation once and generate route and
    contract artifacts from the shared operation registry.
-5. Keep tRPC for NodeTool's TypeScript applications, not as an SDK transport.
-6. Publish a deterministic contract bundle with each NodeTool release.
+5. Keep tRPC for Wisa's TypeScript applications, not as an SDK transport.
+6. Publish a deterministic contract bundle with each Wisa release.
 7. Make `nodetool-sdk` pin and mechanically consume that bundle.
 8. Detect server/SDK drift before either repository releases.
 9. Make the C# connection/session facade the public entry point. Keep each
    useful operation, but make transport clients implementation details.
 
-This reduces drift between NodeTool and the C# SDK. Moving the C# client to raw
+This reduces drift between Wisa and the C# SDK. Moving the C# client to raw
 tRPC would not solve drift by itself. It would replace a stable, language-neutral
 contract with tRPC URL encoding, envelopes, and internal procedure names.
 
@@ -206,7 +206,7 @@ must record the exact commands and commits used for the new baseline.
   users yet.
 - The TypeScript package uses tRPC and `/ws`; it does not depend on the public
   C# HTTP surface in the same way.
-- The NodeTool web application does not currently call the public SDK routes.
+- The Wisa web application does not currently call the public SDK routes.
 - The server and C# SDK duplicate some endpoint, DTO, and error knowledge, so
   they can drift even when each repository's local tests pass.
 
@@ -220,7 +220,7 @@ performance and durability controls:
 - asset persistence.
 
 The current C# `WorkflowExecutionOptions` defaults are job persistence, full
-events, and temporary asset persistence. Other NodeTool clients can use server
+events, and temporary asset persistence. Other Wisa clients can use server
 defaults with different asset behavior. The consolidation must keep every
 individual option and both sets of current defaults. A named preset is only a
 C# usability layer over these controls.
@@ -368,16 +368,16 @@ Build one versioned archive that contains:
 - JSON golden success and error fixtures;
 - exact execution MessagePack golden frames and their semantic JSON form;
 - per-file SHA-256 digests and one bundle digest;
-- protocol compatibility rules and the producing NodeTool commit/release.
+- protocol compatibility rules and the producing Wisa commit/release.
 
 Generation must be deterministic: stable ordering, line endings, archive
-metadata, and digests. Publish the same bytes as a NodeTool release asset and
+metadata, and digests. Publish the same bytes as a Wisa release asset and
 inside `@nodetool-ai/protocol`, or publish one location plus a verified pointer.
 If both locations are used, their bundle digests must match.
 
 ### 5.6 C# consumption boundary in `[nodetool-sdk]`
 
-Pin the NodeTool release, protocol version, and bundle digest in
+Pin the Wisa release, protocol version, and bundle digest in
 `contracts/sdk-v1/`. Normal builds and tests must work offline.
 
 Generate or mechanically verify only the internal wire layer:
@@ -560,7 +560,7 @@ reuses its generator and tests while replacing the public API baseline.
 
 - [x] Add `contracts/sdk-v1/` with the pinned manifest and bundle, or a lock
       file plus a verified local cache.
-- [x] Record NodeTool release, protocol version, bundle digest, and minimum
+- [x] Record Wisa release, protocol version, bundle digest, and minimum
       supported server version.
 - [x] Add an explicit contract-update command that fetches or copies a named
       release, verifies digests, regenerates the wire layer, runs conformance
@@ -616,13 +616,13 @@ their fixture inventory and keeps the same drift-detection mechanism.
 
 #### `[both]` compatibility matrix and update flow
 
-- [ ] Test SDK main against the minimum supported NodeTool release, latest
-      release, and NodeTool main/candidate contract.
-- [ ] Test a released SDK against NodeTool main before a contract-affecting
-      NodeTool release.
+- [ ] Test SDK main against the minimum supported Wisa release, latest
+      release, and Wisa main/candidate contract.
+- [ ] Test a released SDK against Wisa main before a contract-affecting
+      Wisa release.
 - [ ] Treat documented feature-disabled responses as supported outcomes.
 - [ ] Publish the tested server/SDK matrix with SDK releases.
-- [ ] Open an automated, review-required SDK contract update when NodeTool
+- [ ] Open an automated, review-required SDK contract update when Wisa
       publishes a new digest. Include manifest, generated changes, semantic
       diff, test results, and any proposed minimum-version change.
 - [ ] Never auto-merge a contract update.
@@ -705,7 +705,7 @@ Exit criteria:
 ### Phase 8 `[both]` - Define the first public contract
 
 Purpose: remove compatibility code before it becomes a released API. Work is
-sequential: NodeTool defines the contract, then the SDK pins and consumes it.
+sequential: Wisa defines the contract, then the SDK pins and consumes it.
 
 #### Phase 8A `[nodetool]` - Remove duplicate SDK transports
 
@@ -773,7 +773,7 @@ sequential: NodeTool defines the contract, then the SDK pins and consumes it.
 
 #### Phase 8C `[nodetool-sdk]` - Make the session the only normal entry point
 
-- [x] Pin the replacement NodeTool bundle and regenerate internal wire
+- [x] Pin the replacement Wisa bundle and regenerate internal wire
       metadata. The update must report every removed command and changed path.
 - [x] Remove SDK MessagePack discovery fixtures, DTO mappings, conformance
       tests, request correlation, retry paths, and dispatch code. Keep all
@@ -810,9 +810,9 @@ sequential: NodeTool defines the contract, then the SDK pins and consumes it.
 - [x] Replace Phase 0 HTTP and MessagePack goldens once. Delete obsolete
       discovery RPC fixtures, add the complete execution-wire fixtures, and do
       not teach tests to accept both contracts.
-- [x] Generate a new deterministic NodeTool bundle, pin its exact digest in the
+- [x] Generate a new deterministic Wisa bundle, pin its exact digest in the
       SDK, and prove that a second generation is byte-identical.
-- [x] Run NodeTool HTTP/service/auth/feature-policy tests and the full protocol
+- [x] Run Wisa HTTP/service/auth/feature-policy tests and the full protocol
       and websocket package tests.
 - [x] Run C# contract, session, execution, asset, model, VL, package, and lint
       gates. Prove there is no WebSocket connection during discovery.
@@ -823,7 +823,7 @@ sequential: NodeTool defines the contract, then the SDK pins and consumes it.
 
 Verification note (2026-08-23): the SDK Release package gate passed with 222
 core tests, 139 VL unit tests, and 5 VL document tests (1 live-server test
-skipped). The full NodeTool WebSocket run passed 2,315 tests and retained four
+skipped). The full Wisa WebSocket run passed 2,315 tests and retained four
 known Windows/environment baseline failures in local-file access, executable
 bit detection, and workspace storage setup; no SDK/tRPC-changed test failed.
 
@@ -837,7 +837,7 @@ Exit criteria:
   session-owned domain service.
 - General TypeScript tRPC callers retain end-to-end types, authentication,
   batching, and runtime input/output validation.
-- The NodeTool bundle and pinned SDK bundle have the same digest.
+- The Wisa bundle and pinned SDK bundle have the same digest.
 
 ### Phase 9 `[both]` - Publish the first SDK contract
 
@@ -854,7 +854,7 @@ claiming compatibility with an unreleased baseline.
 
 - [ ] Pin the exact Release A bundle rather than a candidate commit.
 - [ ] Publish the session-first C# and VL packages.
-- [ ] Document the minimum NodeTool release as Release A.
+- [ ] Document the minimum Wisa release as Release A.
 
 #### Release verification `[both]`
 
@@ -873,7 +873,7 @@ open a WebSocket. Published-artifact and live-server checks remain open.
 
 Exit criteria:
 
-- The published SDK pins the published NodeTool contract digest.
+- The published SDK pins the published Wisa contract digest.
 - The clean-environment smoke test passes without repository checkouts.
 - Release notes describe the supported HTTP and WebSocket boundary without
   migration text for unreleased compatibility code.
@@ -932,7 +932,7 @@ implementation or change SDK v1 behavior without the normal protocol process.
 - authenticated-server smoke test;
 - reverse-proxy subpath smoke test;
 - published producer and matching consumer compatibility row;
-- NodeTool web, Electron, CLI, C# SDK, and VL non-regression checks relevant to
+- Wisa web, Electron, CLI, C# SDK, and VL non-regression checks relevant to
   the changed services;
 - published artifact digest equals the digest pinned by the SDK update.
 
@@ -968,7 +968,7 @@ counterpart.
     shared client-link policy.
 15. **`[nodetool-sdk]` PR 4:** pin the replacement bundle, remove WebSocket
     discovery, migrate VL, and reduce the public surface.
-16. **`[both]` release changes:** publish NodeTool, pin its released digest,
+16. **`[both]` release changes:** publish Wisa, pin its released digest,
     publish C#/VL, and run the clean-environment smoke test.
 
 ## 10. Risks and controls
@@ -996,7 +996,7 @@ counterpart.
 
 ## 11. Definition of done
 
-- [ ] One NodeTool service/handler path implements each request/response
+- [ ] One Wisa service/handler path implements each request/response
       operation, and one declared publisher path emits each server event.
 - [ ] Protocol declarations match the implemented HTTP registration,
       WebSocket dispatcher, and event-publisher inventories.
@@ -1010,7 +1010,7 @@ counterpart.
       `{ "code", "message", "retryable" }` error shape without `detail`.
 - [ ] Multipart upload, MessagePack execution, streaming, cancellation, and
       reconnect behavior remain intact.
-- [ ] NodeTool publishes one deterministic contract bundle per release.
+- [ ] Wisa publishes one deterministic contract bundle per release.
 - [ ] `nodetool-sdk` pins and verifies that bundle offline.
 - [ ] C# wire changes are generated or mechanically verified.
 - [ ] The public C# API is session-first and contains no raw transport client
@@ -1031,7 +1031,7 @@ counterpart.
 1. **Resolved 2026-08-23:** There are no supported external consumers of the
    four SDK-related tRPC procedures. Remove them in Phase 8 after repeating the
    in-repository audit.
-2. **Resolved for release:** The NodeTool release asset is the authoritative
+2. **Resolved for release:** The Wisa release asset is the authoritative
    contract bundle. If `@nodetool-ai/protocol` also carries the staged bundle,
    it must contain identical bytes and the same digest.
 3. **Resolved for release:** No planned operation appears in the public v1

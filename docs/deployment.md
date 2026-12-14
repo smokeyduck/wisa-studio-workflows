@@ -1,16 +1,16 @@
 ---
 layout: page
 title: "Deployment Guide"
-description: "Choose between self-hosting the NodeTool server with Docker and renting GPU workers (RunPod, Vast, Verda) for graphs that need a GPU."
+description: "Choose between self-hosting the Wisa server with Docker and renting GPU workers (RunPod, Vast, Verda) for graphs that need a GPU."
 ---
 
-NodeTool deploys two kinds of machine. A **server** runs the app that people open in a browser. A **worker** is a rented GPU that your NodeTool connects to for Python nodes.
+Wisa deploys two kinds of machine. A **server** runs the app that people open in a browser. A **worker** is a rented GPU that your Wisa connects to for Python nodes.
 
 |  | **Server** | **Worker** |
 |---|---|---|
-| Who connects | people and the web UI connect in | your NodeTool connects out to it |
+| Who connects | people and the web UI connect in | your Wisa connects out to it |
 | Lifetime | long-lived, always on | short-lived: start, attach, stop |
-| What you hand out | a URL | nothing, NodeTool stores its address and token |
+| What you hand out | a URL | nothing, Wisa stores its address and token |
 | Cost | your own host | **bills while it exists, so stop or terminate it** |
 | Guide | [Self-Hosted Deployment](self-hosted-deployment.md) | [Worker Deployment](worker-deployment.md) |
 
@@ -20,7 +20,7 @@ Server deployment is Docker only. Docker Compose, a plain `docker run` or `podma
 
 | I want to... | Go to |
 |--------------|-------|
-| **Run the NodeTool server on my own machine or host** | [Self-Hosted Deployment](self-hosted-deployment.md) |
+| **Run the Wisa server on my own machine or host** | [Self-Hosted Deployment](self-hosted-deployment.md) |
 | **Install the CLI, run from source, or set up Python nodes and GPU drivers** | [Advanced Installs](advanced-install.md) |
 | **Rent a GPU to run Python nodes (RunPod, Vast, Verda)** | [Worker Deployment](worker-deployment.md) |
 | **Cap memory, CPU, and GPU for the server container** | [Docker Resource Management](docker-resource-management.md) |

@@ -97,7 +97,7 @@ an element error today.
 
 `PlaybackClock` does not change. The research shows two clock models: audio
 master (Diffusion Studio, the mediabunny player) and wall-clock frame counter
-(Remotion, WebAV). NodeTool plays continuous audio through `AudioGraph`, so the
+(Remotion, WebAV). Wisa plays continuous audio through `AudioGraph`, so the
 audio clock stays master and video follows it.
 
 ### D4. Late frames: draw the best frame while playing, wait when paused

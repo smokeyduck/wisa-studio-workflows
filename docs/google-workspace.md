@@ -7,16 +7,16 @@ description: "Connect a Google account so the agent can search Drive, read and s
 
 Connect a Google account and the agent can work in your Drive, Gmail, Docs, Sheets and Calendar. You ask in chat, for example "Summarize the unread mail from this week" or "Add tomorrow's shoot to my calendar."
 
-> **Runs:** cloud, on Google's services. **Needs:** a NodeTool account you sign in to, and a Google account. There is no API key to paste.
+> **Runs:** cloud, on Google's services. **Needs:** a Wisa account you sign in to, and a Google account. There is no API key to paste.
 {: .callout-note}
 
-Google Workspace needs a login, because the connection is stored with your NodeTool account. A desktop install without a login does not show it. A self-hosted server with a login needs a Google OAuth client first. See [Integrations on Your Server](integrations-hosting.md#google-workspace).
+Google Workspace needs a login, because the connection is stored with your Wisa account. A desktop install without a login does not show it. A self-hosted server with a login needs a Google OAuth client first. See [Integrations on Your Server](integrations-hosting.md#google-workspace).
 
 ## Connect a Google account
 
 1. Open **Settings → Models & providers**. The **Google Workspace** card sits above the provider list and shows **Not connected**.
 2. Click **Connect**. Google's consent screen opens.
-3. Approve the access NodeTool asks for. Google sends you back, and the card shows **Connected** with your account name.
+3. Approve the access Wisa asks for. Google sends you back, and the card shows **Connected** with your account name.
 
 Signing in with Google and connecting Google Workspace are separate steps. The login asks only who you are. Access to Drive, Gmail, Docs, Sheets and Calendar is granted when you click **Connect**.
 
@@ -30,7 +30,7 @@ Signing in with Google and connecting Google Workspace are separate steps. The l
 | Sheets | Read a range such as `Sheet1!A1:D50`, append rows, overwrite a range, create a spreadsheet |
 | Calendar | List your calendars, list upcoming events, create an event with attendees, delete an event. Your primary calendar unless you name another |
 
-Every Google action, reading included, reaches your real account. In the *Default* [permission mode](global-chat.md#permission-modes), NodeTool asks before each one. In *Auto* it runs them without asking. Workflows can use the same tools through a Code node. See [Categorize Mails](workflows/categorize-mails.md) for an example.
+Every Google action, reading included, reaches your real account. In the *Default* [permission mode](global-chat.md#permission-modes), Wisa asks before each one. In *Auto* it runs them without asking. Workflows can use the same tools through a Code node. See [Categorize Mails](workflows/categorize-mails.md) for an example.
 
 ## Things to try
 
@@ -41,9 +41,9 @@ Every Google action, reading included, reaches your real account. In the *Defaul
 
 ## Disconnect
 
-Click **Disconnect** on the Google Workspace card. NodeTool deletes the stored Google connection and shows "Disconnected Google Workspace. Use Connect to restore access."
+Click **Disconnect** on the Google Workspace card. Wisa deletes the stored Google connection and shows "Disconnected Google Workspace. Use Connect to restore access."
 
-This removes the connection from NodeTool only. To revoke access on Google's side as well, remove NodeTool from your Google account's third-party access page.
+This removes the connection from Wisa only. To revoke access on Google's side as well, remove Wisa from your Google account's third-party access page.
 
 ## Gmail without a Google login
 

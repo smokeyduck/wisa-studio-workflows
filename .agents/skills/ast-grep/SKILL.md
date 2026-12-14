@@ -322,7 +322,7 @@ Contains detailed documentation for ast-grep rule syntax:
 
 Load these references when detailed rule syntax information is needed.
 
-## NodeTool notes
+## Wisa notes
 
 Vendored from https://github.com/ast-grep/agent-skill @ c2a9bc1 (2026-07-03).
 The CLI is not a repo dependency — run it via:

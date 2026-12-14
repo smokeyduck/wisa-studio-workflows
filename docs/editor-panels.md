@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Editor Panels"
-description: "Every panel around the NodeTool Workflow Editor — left, right, bottom, and floating."
+description: "Every panel around the Wisa Workflow Editor — left, right, bottom, and floating."
 ---
 
 The [Workflow Editor]({{ '/workflow-editor' | relative_url }}) has a left panel, an Inspector on the right, a bottom panel for diagnostics, and a composer bar over the canvas.

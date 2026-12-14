@@ -98,7 +98,7 @@ The `cn-*` personas pair with a packet in `"locale": "zh-CN"` and
 Give their tasks in Chinese.
 
 A persona changes how the participant reads the screen, not what it knows
-about NodeTool. Never put product knowledge in a persona. The `comfy-*`
+about Wisa. Never put product knowledge in a persona. The `comfy-*`
 personas know ComfyUI, which is another product, and pair with the fake
 ComfyUI in [runtime.md](../../agentic-qa/references/runtime.md#a-fake-local-comfyui).
 

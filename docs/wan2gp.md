@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Wan2GP"
-description: "Generate video, images, audio and 3D models in NodeTool with Wan2GP: install it from the Package Manager, or point NodeTool at a Wan2GP server you run, and use the lib.wan2gp nodes or the wangp provider."
+description: "Generate video, images, audio and 3D models in Wisa with Wan2GP: install it from the Package Manager, or point Wisa at a Wan2GP server you run, and use the lib.wan2gp nodes or the wangp provider."
 ---
 
 [Wan2GP](https://github.com/deepbeepmeep/Wan2GP) runs Wan, LTX-2, MiniMax
-H3, Flux, Qwen and other models. NodeTool talks to its MCP server, and the
+H3, Flux, Qwen and other models. Wisa talks to its MCP server, and the
 models run in Wan2GP's own process and Python environment. Two parts use it:
 
 - the `lib.wan2gp` nodes, for workflows;
@@ -28,7 +28,7 @@ models run in Wan2GP's own process and Python environment. Two parts use it:
   install **Wan2GP**, or pick a Wan2GP model in the model menu and install it
   there. It needs the Python runtime, which installs first.
 - **CLI:** `nodetool runtime add wan2gp`. It needs a Python 3.10 or newer and
-  [uv](https://docs.astral.sh/uv/), from the NodeTool conda environment or
+  [uv](https://docs.astral.sh/uv/), from the Wisa conda environment or
   PATH. `--python` and `--uv` name others, and `--profile RTX_40` picks a
   hardware profile instead of the detected one.
 
@@ -38,11 +38,11 @@ Allow about 12 GB of disk before any model. If the install stops with a message 
 
 With Wan2GP installed, the model menu marks each Wan2GP model as ready or to download. **Download** fetches the model's weights, and the bar shows how much is left. A cancelled download starts the cut-off file again. A generation also downloads what its model lacks before it runs. A server you run yourself manages its own files. See [Wan2GP Server](wan2gp-server.md#files-and-catalog) for where the files go.
 
-NodeTool starts the installed Wan2GP the first time a node or the provider needs it, and stops it after 15 minutes without calls to free GPU memory.
+Wisa starts the installed Wan2GP the first time a node or the provider needs it, and stops it after 15 minutes without calls to free GPU memory.
 
 Running Wan2GP on another machine or in Docker? See [Wan2GP Server](wan2gp-server.md#run-wan2gp-yourself).
 
-## 2. Point NodeTool at the server
+## 2. Point Wisa at the server
 
 If you installed Wan2GP from the Package Manager, there is nothing to set. To use a server you run yourself, enter its address as **WAN2GP_MCP_URL** in **Settings → Integrations**. A changed setting applies to the next call, without a restart. Add **WAN2GP_MCP_TOKEN** if the server sits behind a proxy that asks for a token.
 
@@ -66,7 +66,7 @@ Speech models list their preset voices or languages. Music models that need a fi
 Wan2GP is under the WanGP Community License 2.0. You may use it for free,
 including for client work. Selling it, white-labelling it, embedding it in a
 paid product, or offering paid hosted access to it needs a separate license
-from its author. NodeTool does not ship Wan2GP: the Package Manager downloads
+from its author. Wisa does not ship Wan2GP: the Package Manager downloads
 it from its GitHub repository when you install it. Each model has a separate license. MiniMax
 H3's license excludes the European Union, the United Kingdom, South Korea and
 the United States, and LTX-2's requires a paid license above 10 million US

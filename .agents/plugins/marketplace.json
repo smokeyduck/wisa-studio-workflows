@@ -1,7 +1,7 @@
 {
   "name": "nodetool-plugins",
   "interface": {
-    "displayName": "NodeTool Plugins"
+    "displayName": "Wisa Plugins"
   },
   "plugins": [
     {

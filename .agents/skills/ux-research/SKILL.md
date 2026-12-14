@@ -1,12 +1,12 @@
 ---
 name: ux-research
-description: Run a UX research study on NodeTool with blind agent participants who get small tasks, work out the UI from screenshots, and write down their experience, then synthesize the observations into tracked insights and follow-ups.
+description: Run a UX research study on Wisa with blind agent participants who get small tasks, work out the UI from screenshots, and write down their experience, then synthesize the observations into tracked insights and follow-ups.
 disable-model-invocation: true
 ---
 
 # UX research: small tasks, blind participants
 
-Learn how a newcomer understands NodeTool's interface: what they expect, which
+Learn how a newcomer understands Wisa's interface: what they expect, which
 words and controls they read correctly, and where their model of the product
 differs from how it works. A study answers research questions. It does not
 certify that a journey works, which is what [agentic-qa](../agentic-qa/SKILL.md)
@@ -19,7 +19,7 @@ does.
 | Participant writes | A step log and a final account | A think-aloud diary, a post-task questionnaire after each task, and a closing account |
 | Output | Findings `F1`, fixes, and regressions | Insights `I1`, severity, recommendations, and a validation study |
 
-**You are the researcher, not the participant.** You may know NodeTool and read
+**You are the researcher, not the participant.** You may know Wisa and read
 its repository. The participant must receive neither your knowledge nor this
 skill. The knowledge boundary, the environment, and the runner are the ones in
 agentic-qa. Read its [section 3](../agentic-qa/SKILL.md#3-enforce-the-knowledge-boundary)
@@ -27,7 +27,7 @@ and [runtime.md](../agentic-qa/references/runtime.md) before the first session,
 and follow them unchanged. Never use your own agent tool, a fork, or a browser
 MCP for a participant.
 
-This is an engineering skill. Do not load NodeTool's product skills into the
+This is an engineering skill. Do not load Wisa's product skills into the
 participant.
 
 ## 1. Plan the study

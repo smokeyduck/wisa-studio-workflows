@@ -1,5 +1,5 @@
 # Site settings
-title: NodeTool Documentation
+title: Wisa Documentation
 description: >-
   Open-source agent-first creative workspace. Agents build images, video,
   storyboards, timelines, and games in real editors, and you keep an editable
@@ -28,7 +28,7 @@ logo: /assets/logo.png
 twitter:
   card: summary_large_image
 social:
-  name: NodeTool
+  name: Wisa
   links:
     - https://github.com/nodetool-ai/nodetool
     - https://discord.gg/WmQTWZRcYE

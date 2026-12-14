@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Topaz: Add Models & Nodes"
-description: "Runbook for adding new Topaz image/video API endpoints and model variants to NodeTool."
+description: "Runbook for adding new Topaz image/video API endpoints and model variants to Wisa."
 ---
 
 **Navigation**: [docs/developer/index.md](../index.md) → **Topaz provider guide**

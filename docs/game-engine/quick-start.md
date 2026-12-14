@@ -29,6 +29,6 @@ See [Ask the assistant](/game-editor#ask-the-assistant) for more prompts.
 
 ## Publish or export
 
-Publish the draft to create a revision that players can open. To share a game outside NodeTool, [export a standalone build](/game-engine/publishing).
+Publish the draft to create a revision that players can open. To share a game outside Wisa, [export a standalone build](/game-engine/publishing).
 
 To start a blank game, the new-project screen offers 2D or 3D. The guided **+ New → Game** flow starts in 2D.

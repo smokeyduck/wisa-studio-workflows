@@ -3,7 +3,7 @@ layout: page
 title: "Agent CLI"
 ---
 
-`nodetool agent run` gives the NodeTool agent one objective, lets it work with the same tools as chat, and prints the final answer to stdout. Progress (tool calls, plans, and tasks) streams to stderr, so you can pipe the answer into a file or another command. There is no configuration file.
+`nodetool agent run` gives the Wisa agent one objective, lets it work with the same tools as chat, and prints the final answer to stdout. Progress (tool calls, plans, and tasks) streams to stderr, so you can pipe the answer into a file or another command. There is no configuration file.
 
 Agent commands ship in the `cli-chat` command feature. Install it once:
 
@@ -75,7 +75,7 @@ the gate escalates. An explicit `--permission-mode` still applies. With
 ### Tools
 
 The agent gets the same tools as chat: files, search, browser, PDF, vision,
-critique, memory, assets, and todo lists, plus the NodeTool tools for workflows,
+critique, memory, assets, and todo lists, plus the Wisa tools for workflows,
 nodes, jobs, apps, models, and media generation. You cannot narrow the set from
 the command line, because `nodetool agent run` has no `--tools` flag.
 
@@ -134,4 +134,4 @@ nodetool agent run -p anthropic -m claude-sonnet-5 \
 
 - [Chat & Agents](global-chat-agents.md) — Agent system overview
 - [Chat CLI](chat-cli.md) — Interactive chat interface
-- [NodeTool CLI](cli.md) — Complete CLI reference
+- [Wisa CLI](cli.md) — Complete CLI reference

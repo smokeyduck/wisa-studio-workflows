@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Game Editor"
-description: "Build, play, publish, and export 2D and 3D games in NodeTool's built-in engine."
+description: "Build, play, publish, and export 2D and 3D games in Wisa's built-in engine."
 ---
 
-A game in NodeTool is either 2D or 3D for its whole life. The editor builds it, plays it, and exports it as a web player, desktop app, or mobile app. For engine features and runtime limits, see the [Native Game Engine guide](/game-engine/).
+A game in Wisa is either 2D or 3D for its whole life. The editor builds it, plays it, and exports it as a web player, desktop app, or mobile app. For engine features and runtime limits, see the [Native Game Engine guide](/game-engine/).
 
 ![Game Editor with the Kindle example open: the scene tree, the title scene in the viewport, the asset browser, and the inspector](assets/screenshots/game-editor.png)
 
@@ -135,13 +135,13 @@ Choose **Publish** (disabled while the draft saves). The 2D dialog lists changes
 
 If another session published first, you get **Game was modified concurrently**. Reload, merge your edits, and publish again.
 
-**Play in new tab** opens `/game/<game ID>`, which loads the **saved draft** (not the last published version) through your own account, so only the owner can open it. The button is disabled until the draft is saved. To give someone a game that runs without NodeTool, [build a standalone web player](#build-a-standalone-web-build) or a [desktop app](#build-a-desktop-app).
+**Play in new tab** opens `/game/<game ID>`, which loads the **saved draft** (not the last published version) through your own account, so only the owner can open it. The button is disabled until the draft is saved. To give someone a game that runs without Wisa, [build a standalone web player](#build-a-standalone-web-build) or a [desktop app](#build-a-desktop-app).
 
 ---
 
 ## Build a standalone web build
 
-A folder of static files for one published version that plays without a NodeTool server.
+A folder of static files for one published version that plays without a Wisa server.
 
 - Editor: ⋮ menu, **Web player**. The zip holds the last published version, not the draft.
 - Command line: `nodetool game build game.json --out game-build`. See [`nodetool game`](cli.md#nodetool-game).

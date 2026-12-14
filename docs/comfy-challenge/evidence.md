@@ -1,4 +1,4 @@
-# NodeTool on Comfy — render evidence
+# Wisa on Comfy — render evidence
 
 Real Comfy runs behind the [challenge entry](shot-director.md), recorded on
 2026-11-03 from a cloud container with a Comfy API key. Every value below comes
@@ -28,7 +28,7 @@ window light." The take opens on the still, then drifts into a window scene in
 the last second. The direction mentions a window that the still does not show,
 so the default direction is now grounded in what the still contains (below).
 
-## Job 2: the NodeTool workflow, headless
+## Job 2: the Wisa workflow, headless
 
 Command (the source image is passed as a `file://` ref because the CLI run
 context does not resolve `package://` assets):

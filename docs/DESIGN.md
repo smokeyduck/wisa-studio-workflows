@@ -2,10 +2,10 @@
 layout: page
 title: "Design System"
 permalink: /design
-description: "NodeTool design system reference — typography, spacing, color, border radius, motion, z-index, and editor tokens."
+description: "Wisa design system reference — typography, spacing, color, border radius, motion, z-index, and editor tokens."
 ---
 
-# NodeTool Design System
+# Wisa Design System
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) | [UI Primitives Strategy](../web/src/components/ui_primitives/STRATEGY.md)
 
@@ -774,7 +774,7 @@ In TSX, `design-tokens/motion-tokens` flags any object-literal `transition` / `a
 ## 6. Depth — Z-Index and Elevation
 
 Two separate scales serve two different concerns:
-- **`Z_INDEX`** — in-content stacking layers (dropdowns, overlays, modals, tooltips, toasts within the NodeTool UI)
+- **`Z_INDEX`** — in-content stacking layers (dropdowns, overlays, modals, tooltips, toasts within the Wisa UI)
 - **`theme.zIndex`** — MUI framework layers + Nodetool-specific command layers
 
 ### Z_INDEX — content layer
@@ -796,7 +796,7 @@ import { Z_INDEX } from "../ui_primitives";
 | `Z_INDEX.tooltip` | 300 | Tooltips |
 | `Z_INDEX.toast` | 400 | Toasts and notifications |
 
-### theme.zIndex — MUI + Nodetool layers
+### theme.zIndex — MUI + Wisa layers
 
 Use via `theme.zIndex.*` when you need to co-ordinate with MUI framework components.
 
@@ -1468,7 +1468,7 @@ voice in [BRAND.md](BRAND.md).
 
 | Part | Rule |
 |---|---|
-| Case | Sentence case: "Default models", "Take screenshot", "Duplicate layer", never "Default Models". Proper nouns, product and provider names keep their case ("NodeTool", "OpenAI", "ComfyUI", "Hugging Face"), and so do acronyms ("API key", "3D model"). Node titles are names and keep the case the node defines ("Text To Image") |
+| Case | Sentence case: "Default models", "Take screenshot", "Duplicate layer", never "Default Models". Proper nouns, product and provider names keep their case ("Wisa", "OpenAI", "ComfyUI", "Hugging Face"), and so do acronyms ("API key", "3D model"). Node titles are names and keep the case the node defines ("Text To Image") |
 | Ellipsis | One "…" character, never three dots: "Saving…", "Type or select…". On a menu row or button it means the action asks for more before it runs |
 | Delete | The action destroys the thing: a layer, a track, a version, a file, a note, a keyframe. "Delete layer", "Delete track?" |
 | Remove | The action takes the thing out of a container and it still exists elsewhere: from favorites, a group, a queue or a folder; an attached file or reference; a tag; a vault or workspace whose files stay on disk; something applied to an object, such as an effect, a transition or a mask designation. "Remove from favorites", "Remove reference" |
@@ -1762,7 +1762,7 @@ what failed and offers a way on.
 | A load or an operation failed inside a panel, dialog or page | `ErrorBanner` from `components/support/`: `AlertBanner severity="error"` with the Report control and an optional retry |
 | The content of a surface could not load at all | `EmptyState variant="error"` in place of the content, with a retry action, plus the Report control |
 | A user action failed and the surface is fine | `useAlertNotifier("error")` |
-| The user's own script or input produced the error (a script test run, a bad expression) | `AlertBanner severity="error"`, without Report, because it is not a NodeTool fault |
+| The user's own script or input produced the error (a script test run, a bad expression) | `AlertBanner severity="error"`, without Report, because it is not a Wisa fault |
 | A run was cancelled, expired or will not work as set up | `AlertBanner severity="warning"`, `compact` in a dense panel |
 | A count of failed items in a status bar, or a failed tile | `StatusIndicator status="error"` with the count as `label`, or `StatusPill tone="failed"` on the tile |
 | A list row whose item failed | The row's status mark (`StatusIndicator`, a status tile) carries the failure. Its secondary line stays `text.secondary` |
@@ -1839,22 +1839,22 @@ Documented rationale for choices that differ from common defaults.
 
 ### Body text at 15px (not 16px)
 
-The WCAG accessibility guidance and many style guides recommend 16px as the minimum body text size. NodeTool uses 15px (`--fontSizeNormal`) because the application is a **dense developer tool** (workflow editor, inspector, code runners) where screen real estate is precious and users are primarily on desktop. VS Code uses 13px, GitHub uses 14px, Linear uses 14px. At 15px on a 1x display, readability is acceptable; the `font-size` root setting in the user's browser can still scale it up, and WCAG 1.4.4 (Resize Text) is met as long as text reflows at 200% zoom without loss of content. If the product ever targets general-audience screens or mobile as a primary surface, revisit this.
+The WCAG accessibility guidance and many style guides recommend 16px as the minimum body text size. Wisa uses 15px (`--fontSizeNormal`) because the application is a **dense developer tool** (workflow editor, inspector, code runners) where screen real estate is precious and users are primarily on desktop. VS Code uses 13px, GitHub uses 14px, Linear uses 14px. At 15px on a 1x display, readability is acceptable; the `font-size` root setting in the user's browser can still scale it up, and WCAG 1.4.4 (Resize Text) is met as long as text reflows at 200% zoom without loss of content. If the product ever targets general-audience screens or mobile as a primary surface, revisit this.
 
 ### 4px base grid (not 8px)
 
-Material Design and Apple HIG both recommend an 8px grid. NodeTool uses a 4px grid because it needs intermediate densities (2px micro-gaps inside node controls, 6px compact padding) that an 8px grid cannot express without off-grid values. The 8px steps still exist (`SPACING.md` = 8px, `SPACING.xl` = 16px) as the default spacing rhythm; the finer steps are used only in the editor's dense control surfaces.
+Material Design and Apple HIG both recommend an 8px grid. Wisa uses a 4px grid because it needs intermediate densities (2px micro-gaps inside node controls, 6px compact padding) that an 8px grid cannot express without off-grid values. The 8px steps still exist (`SPACING.md` = 8px, `SPACING.xl` = 16px) as the default spacing rhythm; the finer steps are used only in the editor's dense control surfaces.
 
 ### Flat token tier (no primitive → semantic → component layering)
 
-The W3C Design Tokens Community Group specification (DTCG, stable as of 2025.10) recommends a three-tier model: primitive tokens → semantic/alias tokens → component tokens, expressed in a `.tokens.json` file. NodeTool uses a flat semantic tier only — `SPACING.md`, `BORDER_RADIUS.sm`, `c_node_bg` — because:
+The W3C Design Tokens Community Group specification (DTCG, stable as of 2025.10) recommends a three-tier model: primitive tokens → semantic/alias tokens → component tokens, expressed in a `.tokens.json` file. Wisa uses a flat semantic tier only — `SPACING.md`, `BORDER_RADIUS.sm`, `c_node_bg` — because:
 - The codebase is a single product, not a multi-brand system. The main benefit of the primitive tier (reusing raw values across brands) does not apply.
 - TypeScript constant objects provide type safety and tree-shaking that a JSON token file does not.
 - The DTCG format is valuable if you want Figma/Storybook/other tools to consume the tokens directly. When that need arises, generate the `.tokens.json` from the TypeScript source — do not author two separate files.
 
 ### Motion: duration and easing bundled, not separated
 
-Some systems separate `duration.fast = 120ms` from `easing.standard = ease` to allow independent variation. NodeTool bundles them (`MOTION.fast = "120ms ease"`) because: (a) all transitions use the same easing curve (`ease`), so separation adds API surface with no benefit; (b) property shorthands (`MOTION.border = "border-color 200ms ease"`) already encode all three values. If you ever need a different easing (e.g. a spring curve for a specific animation), use `MOTION.slow` as the duration tier and add a named constant for the specific animation.
+Some systems separate `duration.fast = 120ms` from `easing.standard = ease` to allow independent variation. Wisa bundles them (`MOTION.fast = "120ms ease"`) because: (a) all transitions use the same easing curve (`ease`), so separation adds API surface with no benefit; (b) property shorthands (`MOTION.border = "border-color 200ms ease"`) already encode all three values. If you ever need a different easing (e.g. a spring curve for a specific animation), use `MOTION.slow` as the duration tier and add a named constant for the specific animation.
 
 ---
 

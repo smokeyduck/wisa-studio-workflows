@@ -1,6 +1,6 @@
 ---
 name: agentic-qa
-description: Run screenshot-driven first-time-user QA for NodeTool, using isolated novice agents to discover navigation, attempt user goals, and report evidenced UX friction.
+description: Run screenshot-driven first-time-user QA for Wisa, using isolated novice agents to discover navigation, attempt user goals, and report evidenced UX friction.
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 Assess whether someone can understand and use the product from what it actually
 shows them, rather than whether someone who knows the implementation can operate it.
 
-**You are the QA coordinator, not the novice participant.** You may know NodeTool
+**You are the QA coordinator, not the novice participant.** You may know Wisa
 and inspect its repository. The participant must receive neither your knowledge
 nor this skill. Start each independent cold session as a new process of the
 participant runner (`web/tests/agentic-qa/runParticipant.ts`). Never use your own
@@ -18,7 +18,7 @@ inherit the project instructions, memory, git status, and DOM-reading tools.
 Keep environment setup, blind exploration, and technical diagnosis separate.
 
 This is an engineering QA skill, not a shipped in-product authoring skill. Do not
-load NodeTool's product skills into the participant.
+load Wisa's product skills into the participant.
 
 ## 1. Resolve the run contract
 

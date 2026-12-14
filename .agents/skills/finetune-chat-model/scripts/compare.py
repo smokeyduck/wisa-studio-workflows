@@ -38,7 +38,7 @@ RESULT_PATTERNS = {
     "importErrors": re.compile(
         r"is not defined in this action\. Nothing carries over"
         r"|which that module does not export"
-        r"|which is not a NodeTool capability module"),
+        r"|which is not a Wisa capability module"),
     "unknownOps": re.compile(r"ops\[\d+\] names .{1,200}?; expected one of"),
     "revisionConflicts": re.compile(r"revision[ _]conflict", re.IGNORECASE),
 }

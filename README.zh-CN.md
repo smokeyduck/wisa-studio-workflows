@@ -1,4 +1,4 @@
-# NodeTool
+# Wisa
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -6,12 +6,12 @@
 
 **逐个镜头，导演你的 AI 电影。** 从一句话开始。智能体编写故事，为每个镜头绘制一张静帧，并在时间线上剪辑片段。在为片段付费之前先审批静帧，任何镜头都可以单独重拍，把有效的做法保存为可以再次运行的工作流。
 
-**[下载 NodeTool Studio](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
+**[下载 Wisa](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
 **[在浏览器中试用](https://app.nodetool.ai)**（alpha）·
 **[中文介绍](https://nodetool.ai/zh)** ·
 **[文档（英文）](https://docs.nodetool.ai/)**
 
-![NodeTool：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及完成的剪辑](marketing/public/hero-flow-zh-readme.gif)
+![Wisa：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及完成的剪辑](marketing/public/hero-flow-zh-readme.gif)
 
 Studio 免费且开源，支持 macOS、Windows 和 Linux。
 
@@ -31,7 +31,7 @@ Studio 免费且开源，支持 macOS、Windows 和 Linux。
 
 ## 模型与服务商
 
-在 **设置 → 模型和提供方** 中添加服务商的 API 密钥，NodeTool 就会直接调用该服务商，按官方价格付费，不加价。
+在 **设置 → 模型和提供方** 中添加服务商的 API 密钥，Wisa 就会直接调用该服务商，按官方价格付费，不加价。
 
 | 服务商 | 能做什么 | 中国大陆密钥 |
 | :--- | :--- | :--- |
@@ -59,13 +59,13 @@ Studio 免费且开源，支持 macOS、Windows 和 Linux。
 
 ## 在 Claude Code 等编程智能体中使用
 
-NodeTool 可以作为 MCP 服务器，供 Claude Code、Codex 或 OpenCode 使用。一条命令会为找到的每个客户端注册服务器，不需要安装桌面应用：
+Wisa 可以作为 MCP 服务器，供 Claude Code、Codex 或 OpenCode 使用。一条命令会为找到的每个客户端注册服务器，不需要安装桌面应用：
 
 ```bash
 npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 ```
 
-详见 [NodeTool as an MCP Server](https://docs.nodetool.ai/mcp-server)（英文）。
+详见 [Wisa as an MCP Server](https://docs.nodetool.ai/mcp-server)（英文）。
 
 ## 参与贡献
 
@@ -73,6 +73,6 @@ npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 
 ## 许可证
 
-NodeTool 以 [AGPL-3.0](LICENSE.txt) 许可证发布。
+Wisa 以 [AGPL-3.0](LICENSE.txt) 许可证发布。
 
 [GitHub](https://github.com/nodetool-ai/nodetool) · [网站](https://nodetool.ai/zh)

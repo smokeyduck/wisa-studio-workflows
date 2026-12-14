@@ -9,7 +9,7 @@ browser state of its parent session only when the runner supports it. Until
 then, run persistence as the last part of the task session itself.
 
 Use the persona from the packet example in [runtime.md](runtime.md) unless the
-user names one. Do not name NodeTool features in a goal.
+user names one. Do not name Wisa features in a goal.
 
 Run a goal by its protocol in [protocols/](protocols/README.md), which holds
 its packet, pass criteria, checks, routes, and known behavior. The protocols

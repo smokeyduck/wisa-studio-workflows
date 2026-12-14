@@ -7,7 +7,7 @@ title: "Summarize RSS"
 
 Fetches an RSS feed, gathers its entries into one text, and summarizes it.
 
-> This tutorial does not ship as an importable template. Build it manually by following the steps below. NodeTool has no RSS node, so the fetch is a `Code` node.
+> This tutorial does not ship as an importable template. Build it manually by following the steps below. Wisa has no RSS node, so the fetch is a `Code` node.
 
 ## Demo
 

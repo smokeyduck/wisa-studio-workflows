@@ -19,7 +19,7 @@ Each trigger starts a workflow automatically in the background when its event ha
 
 ## What a trigger is
 
-Saving the workflow records each trigger node. NodeTool tracks whether the trigger is on, when it last fired, the last error, and how many runs it has started. Saving never turns a trigger on. A new trigger starts off, and an existing one keeps the state you last set.
+Saving the workflow records each trigger node. Wisa tracks whether the trigger is on, when it last fired, the last error, and how many runs it has started. Saving never turns a trigger on. A new trigger starts off, and an existing one keeps the state you last set.
 
 When an event arrives, the server starts a separate run and gives the event to the trigger node, which passes it to the nodes on its outputs. Triggered runs happen in the background and appear in your run history like any other job.
 
@@ -255,16 +255,16 @@ The route enforces these limits:
 
 The `404`, `401`, and `410` responses, and the idempotency rules, are described in [Triggering a Workflow by Webhook](api-reference.md#triggering-a-workflow-by-webhook).
 
-## Use n8n with NodeTool
+## Use n8n with Wisa
 
-n8n and NodeTool can start each other's workflows over HTTP.
+n8n and Wisa can start each other's workflows over HTTP.
 
-- **n8n calls NodeTool.** Save a workflow with a Webhook Trigger and arm it. In n8n, add an HTTP Request node with the method `POST`, the trigger's webhook URL, and the header `x-webhook-secret` set to the secret from the popover. The JSON body arrives on the trigger's `body` output. See [Calling a webhook](#calling-a-webhook).
-- **NodeTool calls n8n.** Add a Code node and `fetch` the URL of an n8n Webhook node, with the method and body the n8n node expects. See [JavaScript Sandbox](javascript-sandbox.md). The Code node's `fetch` refuses loopback and private network addresses, so the n8n URL must be a public one.
+- **n8n calls Wisa.** Save a workflow with a Webhook Trigger and arm it. In n8n, add an HTTP Request node with the method `POST`, the trigger's webhook URL, and the header `x-webhook-secret` set to the secret from the popover. The JSON body arrives on the trigger's `body` output. See [Calling a webhook](#calling-a-webhook).
+- **Wisa calls n8n.** Add a Code node and `fetch` the URL of an n8n Webhook node, with the method and body the n8n node expects. See [JavaScript Sandbox](javascript-sandbox.md). The Code node's `fetch` refuses loopback and private network addresses, so the n8n URL must be a public one.
 
 ## Where triggers run
 
-Triggers run inside the NodeTool server process. Nothing fires while the server is stopped.
+Triggers run inside the Wisa server process. Nothing fires while the server is stopped.
 
 - **Desktop.** The server runs on your computer, so file watch triggers see your own folders. The webhook URL points at that local server, so an outside service can reach it only if you expose the port.
 - **Self-hosted.** The server watches folders on the machine it runs on, which inside a container is the container's filesystem. Mount the folder into the container. See [Self-Hosted Deployment](self-hosted-deployment.md).

@@ -4,7 +4,7 @@
 
 ## Problem
 
-A person who writes text in NodeTool has two places to do it, and neither one
+A person who writes text in Wisa has two places to do it, and neither one
 is a complete editor.
 
 - **The project browser.** A text file opens in a code editor
@@ -376,7 +376,7 @@ plan.
 - **R22 — Outside writes convert against a base.** A write that did not come
   through the editor (another Markdown editor, `edit_file` on a closed
   document, a workflow run) is turned into block operations by comparing it
-  with the content NodeTool last saved. An unchanged block produces no
+  with the content Wisa last saved. An unchanged block produces no
   operation and keeps its id.
 - **R30 — Document display (zoom and paper theme).** The editor supports
   smooth visual zoom in and out to a comfortable reading size without changing

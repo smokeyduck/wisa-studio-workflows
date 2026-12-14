@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Node Packs"
-description: "Extend NodeTool with additional nodes and sandbox libraries, from the built-in packs or from npm."
+description: "Extend Wisa with additional nodes and sandbox libraries, from the built-in packs or from npm."
 ---
 
 A pack is an npm package that adds nodes and sandbox libraries. Built-in packs are switched on or off in the app. Others install from npm:
@@ -35,8 +35,8 @@ Open **Tools > Package Manager** in the desktop app, or go to `/packages` in the
 ### Engines & tools, Built-in nodes, Python nodes, and Community nodes
 
 - **Engines & tools** manages programs that run on this computer: local AI engines such as llama.cpp and stable-diffusion.cpp, media tools such as yt-dlp, and languages such as Python. Local models and some nodes need them.
-- **Built-in nodes** lists the packs that ship with NodeTool. Switch a pack on or off, then restart the server. The base pack is always on. Provider packs that need an API key are not listed. Their nodes appear after you add the key in **Settings > Models & Providers**.
-- **Python nodes** lists the Python node packs that NodeTool offers. They install from PyPI. Use **Install**, **Update**, or **Uninstall**, or **Update all** when several have updates. Installing a pack sets up Python first if it is missing.
+- **Built-in nodes** lists the packs that ship with Wisa. Switch a pack on or off, then restart the server. The base pack is always on. Provider packs that need an API key are not listed. Their nodes appear after you add the key in **Settings > Models & Providers**.
+- **Python nodes** lists the Python node packs that Wisa offers. They install from PyPI. Use **Install**, **Update**, or **Uninstall**, or **Update all** when several have updates. Installing a pack sets up Python first if it is missing.
   - A pack installs at its newest stable release, not a version tied to the app version. Prereleases are skipped.
   - Each install or update resolves the new pack together with every Python pack already installed, so shared dependencies such as PyTorch stay at versions all of them accept.
   - The HuggingFace pack gets the PyTorch build that matches your graphics card. See [GPU requirements](advanced-install.md#gpu-requirements).

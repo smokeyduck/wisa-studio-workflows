@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "TypeScript SDK"
-description: "Use @nodetool-ai/sdk to call the NodeTool server from TypeScript with a typed tRPC client and a chat WebSocket."
+description: "Use @nodetool-ai/sdk to call the Wisa server from TypeScript with a typed tRPC client and a chat WebSocket."
 ---
 
 `@nodetool-ai/sdk` is a typed tRPC client for the server's `AppRouter` plus `ChatSocket`, an event-emitter wrapper around the chat WebSocket. The source is in `packages/sdk/src/`.
@@ -25,7 +25,7 @@ The package is ESM only and declares `engines.node` as `>=22.0.0`. `ws` is an op
 npm install ws
 ```
 
-Inside the NodeTool monorepo, depend on it as `@nodetool-ai/sdk: "*"`.
+Inside the Wisa monorepo, depend on it as `@nodetool-ai/sdk: "*"`.
 
 ## Exports
 

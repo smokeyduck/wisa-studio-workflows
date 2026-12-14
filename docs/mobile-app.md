@@ -4,7 +4,7 @@ title: "Mobile App"
 description: "Run Mini-Apps and chat from iOS and Android."
 ---
 
-The mobile app runs Mini-Apps, chats with models, and shows jobs on iOS and Android. It runs on the phone and talks to a NodeTool server you provide: your desktop, a self-hosted instance, or NodeTool Cloud. Workflows run on that server, not on the phone. You build and edit workflows on desktop or web.
+The mobile app runs Mini-Apps, chats with models, and shows jobs on iOS and Android. It runs on the phone and talks to a Wisa server you provide: your desktop, a self-hosted instance, or Wisa Cloud. Workflows run on that server, not on the phone. You build and edit workflows on desktop or web.
 
 > **Runs:** the UI on the phone (iOS, Android, or a browser), the workflows on your server. **Needs:** a reachable server (`http://` or `https://`) and a sign-in. Store releases are not available yet, so install from source (see below). **Hardware:** not measured.
 {: .callout-note}
@@ -31,7 +31,7 @@ The app opens on a **Login** screen with **Continue with Google** (Supabase auth
 ### Build from source
 
 ```bash
-# Clone the NodeTool repository
+# Clone the Wisa repository
 git clone https://github.com/nodetool-ai/nodetool.git
 cd nodetool/mobile
 
@@ -72,7 +72,7 @@ The default host is `http://localhost:7777`. The URL must start with `http://` o
 | Android Emulator | `http://10.0.2.2:7777` |
 | Physical Device | `http://<your-computer-ip>:7777` |
 
-> **Physical devices** must be on the same network as your NodeTool server.
+> **Physical devices** must be on the same network as your Wisa server.
 
 ---
 

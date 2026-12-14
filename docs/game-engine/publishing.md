@@ -34,4 +34,4 @@ To build and smoke-test from a terminal, see [`nodetool game`](/cli#nodetool-gam
 
 ## Play on a phone
 
-The NodeTool mobile app plays a game's published revision. See [Play on a Phone](/game-engine/mobile-player).
+The Wisa mobile app plays a game's published revision. See [Play on a Phone](/game-engine/mobile-player).

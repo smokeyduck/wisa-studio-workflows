@@ -5,20 +5,20 @@ permalink: /projects
 description: "Group the documents for one job under a project, start a project from a skill, and file, copy, export, import, archive, or delete them."
 ---
 
-A project is a folder. In the desktop app it is a real folder on your disk, `~/NodeTool/<project name>` unless you pick another place. On NodeTool Cloud it is a folder in cloud storage. The project's workflows, timelines, storyboards, scripts, sketches, mini apps, generated media and uploads are files in that folder, and every run, agent and node in the project reads and writes there. [Project folders](workspaces.md) lists what goes where.
+A project is a folder. In the desktop app it is a real folder on your disk, `~/NodeTool/<project name>` unless you pick another place. On Wisa Cloud it is a folder in cloud storage. The project's workflows, timelines, storyboards, scripts, sketches, mini apps, generated media and uploads are files in that folder, and every run, agent and node in the project reads and writes there. [Project folders](workspaces.md) lists what goes where.
 
-| | Desktop app | NodeTool Cloud |
+| | Desktop app | Wisa Cloud |
 |---|---|---|
 | Where the folder is | `~/NodeTool/<project name>` on your disk, or a folder you choose | Cloud storage, one folder per project |
 | Choose the place | **Location** in **New project**, or **PROJECTS DIR** under **Settings → Integrations → Folders** | No |
 | Open a folder you already have | **New project → Open folder…** | No |
 | Use the files in other apps | Yes: Finder, File Explorer, git, a text editor | No. The **Project files** panel and the asset browser show them |
 
-The project card reads status, stills, and spend from the documents in the project. Chats, version history, jobs and spend records stay in NodeTool's database, not in the folder.
+The project card reads status, stills, and spend from the documents in the project. Chats, version history, jobs and spend records stay in Wisa's database, not in the folder.
 
 ## The Personal project
 
-Every account has a **Personal** project. It is where documents land when you have not switched to a named project. You cannot archive or delete it, and it does not appear as a card in the project list. Its folder sits in NodeTool's data folder: `~/.local/share/nodetool/workspaces/` on macOS and Linux, `%APPDATA%\nodetool\workspaces\` on Windows.
+Every account has a **Personal** project. It is where documents land when you have not switched to a named project. You cannot archive or delete it, and it does not appear as a card in the project list. Its folder sits in Wisa's data folder: `~/.local/share/nodetool/workspaces/` on macOS and Linux, `%APPDATA%\nodetool\workspaces\` on Windows.
 
 ## Projects from before project folders
 
@@ -48,10 +48,10 @@ Click a card to open the project.
 
 1. Describe the work in the prompt. Type `/` to pick a skill, or `@` to attach an asset or a reference.
 2. Optionally add **Reference images** and pick **References** from your library, which the agent can then use.
-3. Pick a model with **Select a model**. If no language model is connected, NodeTool opens provider setup first.
+3. Pick a model with **Select a model**. If no language model is connected, Wisa opens provider setup first.
 4. Click **Send to chat**.
 
-A starter is a skill: the saved instructions a chat turn loads when it reads `/<name>`. The pills under the prompt list skills NodeTool ships, such as `product-commercial` and `short-film`, and [skills you wrote](skills.md). Skills you used on earlier projects come first, and the rest fold behind a **N more** pill. Picking a pill writes `/<name>` into the prompt, and deleting the command from the prompt clears the pill. You can also start with no skill, and then the prompt is the whole ask.
+A starter is a skill: the saved instructions a chat turn loads when it reads `/<name>`. The pills under the prompt list skills Wisa ships, such as `product-commercial` and `short-film`, and [skills you wrote](skills.md). Skills you used on earlier projects come first, and the rest fold behind a **N more** pill. Picking a pill writes `/<name>` into the prompt, and deleting the command from the prompt clears the pill. You can also start with no skill, and then the prompt is the whole ask.
 
 Send to chat opens a chat tab in the active project. The agent plans the documents the work needs and builds them. See [Global Chat](global-chat.md) for how chat tabs work and [References](entities.md) for the library.
 
@@ -99,7 +99,7 @@ in the asset store and moves into the new folder when the project is opened.
 
 A project can have workspaces besides its folder, such as a game's. The file
 names which one was the project folder, and that one becomes the new
-project's folder. A file exported before NodeTool recorded this has no such
+project's folder. A file exported before Wisa recorded this has no such
 name. Its folder is then taken to be the default workspace for a Personal
 project and the oldest workspace for any other project.
 
@@ -138,11 +138,11 @@ What delete does to the project folder depends on who made it:
 
 | Folder | On delete |
 |---|---|
-| NodeTool created it on this machine | The folder moves to the OS trash. When the server cannot reach the OS trash, the folder moves to `.trash/<name>-<timestamp>` inside the projects folder, and a notice names the new place. On Windows the folder always goes to `.trash`. |
-| NodeTool created it in cloud storage | The folder and every file in it are deleted. |
-| You brought it | Every file stays where it is. NodeTool removes only the `.nodetool` folder inside it. |
+| Wisa created it on this machine | The folder moves to the OS trash. When the server cannot reach the OS trash, the folder moves to `.trash/<name>-<timestamp>` inside the projects folder, and a notice names the new place. On Windows the folder always goes to `.trash`. |
+| Wisa created it in cloud storage | The folder and every file in it are deleted. |
+| You brought it | Every file stays where it is. Wisa removes only the `.nodetool` folder inside it. |
 
-NodeTool marks each folder it creates. A folder without that mark counts as one you brought. That includes a folder you added by hand before projects had folders and a project folder created before NodeTool marked folders.
+Wisa marks each folder it creates. A folder without that mark counts as one you brought. That includes a folder you added by hand before projects had folders and a project folder created before Wisa marked folders.
 
 To rename a project, double-click its name at the left of the tab bar, or right-click it and choose **Rename**. The Personal project cannot be renamed. You can also ask the agent to rename, archive, or find a project.
 

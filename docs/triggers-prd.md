@@ -10,7 +10,7 @@
 
 ## 1. Summary
 
-A NodeTool workflow runs when a human presses Run. Triggers make it run on its own: at 8am every weekday, when a webhook fires, when a file lands in a folder, when a client approves a draft.
+A Wisa workflow runs when a human presses Run. Triggers make it run on its own: at 8am every weekday, when a webhook fires, when a file lands in a folder, when a client approves a draft.
 
 Five trigger nodes ship in the palette today (`nodetool.triggers.*`). None of them work as an automation, and one of them cannot work at all. Behind them sits a kernel trigger runtime and six database tables that were ported from the Python codebase and never connected to anything.
 
@@ -47,7 +47,7 @@ The code is careful and well tested. It guards races that cannot happen, because
 
 ### 2.3 Why this matters now
 
-Every workflow in NodeTool is a thing a person opens. Triggers are what turn it into a thing that runs while they sleep. For the target user that difference is most of the product's value: the report writes itself on Monday morning, the brief becomes a proposal before anyone reads the email, the render starts overnight.
+Every workflow in Wisa is a thing a person opens. Triggers are what turn it into a thing that runs while they sleep. For the target user that difference is most of the product's value: the report writes itself on Monday morning, the brief becomes a proposal before anyone reads the email, the render starts overnight.
 
 ---
 

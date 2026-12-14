@@ -2,7 +2,7 @@
 layout: page
 title: "Agent Memory System"
 permalink: /agent-memory
-description: "Unified, structured memory shared by every agent, task, and step in NodeTool — accessed via tool calls with progressive disclosure."
+description: "Unified, structured memory shared by every agent, task, and step in Wisa — accessed via tool calls with progressive disclosure."
 ---
 
 **Navigation**: [Developer Guide](developer/index.md) | [Architecture](architecture.md) → **Agent Memory**

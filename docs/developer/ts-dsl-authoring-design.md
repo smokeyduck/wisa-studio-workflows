@@ -1,6 +1,6 @@
 # TypeScript workflow authoring
 
-The DSL defines operations in the existing NodeTool graph. The visual editor,
+The DSL defines operations in the existing Wisa graph. The visual editor,
 validator, kernel, and canonical source exporter share that graph. A factory
 call registers an operation and does not execute a provider request.
 

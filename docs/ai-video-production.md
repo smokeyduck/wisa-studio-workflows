@@ -2,7 +2,7 @@
 layout: page
 title: "AI Video Production"
 permalink: /ai-video-production
-description: "Plan a product or social video, generate up to three takes per shot, compare the results, and finish the accepted cut in NodeTool."
+description: "Plan a product or social video, generate up to three takes per shot, compare the results, and finish the accepted cut in Wisa."
 ---
 
 A guided flow plans beats, a storyboard, or a script, you review the plan, and each shot or beat generates one to three takes. A take is a preview. It enters the cut only when you set it as current, choose **Use take**, or approve a draft.

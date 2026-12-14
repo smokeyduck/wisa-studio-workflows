@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Storage"
-description: "Where a NodeTool server keeps asset bytes and temp files (local disk, S3, Supabase), the variables for each backend, linked files, retention, and failure behavior."
+description: "Where a Wisa server keeps asset bytes and temp files (local disk, S3, Supabase), the variables for each backend, linked files, retention, and failure behavior."
 ---
 
 A server keeps asset bytes and temp files on local disk by default, or in an S3-compatible or Supabase bucket. `NODETOOL_STORAGE_BACKEND` picks one backend for both, each with its own bucket.

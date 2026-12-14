@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Authentication"
-description: "How the NodeTool server decides who a request is: Supabase mode, SSO mode, Local mode, access tokens, and the trust settings for proxies and Docker."
+description: "How the Wisa server decides who a request is: Supabase mode, SSO mode, Local mode, access tokens, and the trust settings for proxies and Docker."
 ---
 
 A self-hosted server picks how people sign in from its environment. The desktop app needs none of this: its server answers only your own computer. Endpoint auth requirements are in the [API Reference](api-reference.md#authentication-and-headers), and every variable is in [Environment Variables](environment-variables.md).
@@ -67,7 +67,7 @@ The server accepts these credentials. The token prefixes are listed in the [API 
 | SSO session | Everything | SSO mode only. Created by the server after an OIDC sign-in. Expires after `OIDC_SESSION_TTL_SECONDS` |
 | Access token | Everything, in every mode | Created by a signed-in person for an agent or MCP client, and revocable. A token that fails its check falls through to the mode's own rules |
 | MCP OAuth token | `/mcp` only | Issued by the MCP OAuth flow. Refused with `invalid_token` anywhere else, or after the server moved to another address. See [MCP production](mcp-production.md) |
-| Desktop session | Everything, including `/mcp` | Issued when a person signs in from the NodeTool desktop apps. See [Desktop sign-in](#desktop-sign-in) |
+| Desktop session | Everything, including `/mcp` | Issued when a person signs in from the Wisa desktop apps. See [Desktop sign-in](#desktop-sign-in) |
 | Deployed app session | `/ws` only | Issued to a visitor of a deployed mini app, and confined to that app |
 | Messaging-bridge token | Everything, as the linked user | Used by messaging bridges such as the Telegram bot. Enabled only when `NODETOOL_INTEGRATION_TOKEN` is set to 16 or more characters |
 | `SERVER_AUTH_TOKEN` | Everything, as user `1` | Local mode only. See [Static token and API users](#static-token-and-api-users) |
@@ -149,16 +149,16 @@ SAML is not built in. Providers that only speak SAML can sit behind an OIDC brid
 
 ### Setting it up
 
-1. Register NodeTool as a client (an "application") in your identity provider. Use the authorization code grant. Set the redirect URI to `https://<your NodeTool address>/api/auth/oidc/callback`.
-2. Set the variables below on the NodeTool server and restart it.
-3. Open NodeTool. The login screen shows **Sign in with** followed by `OIDC_PROVIDER_NAME`.
+1. Register Wisa as a client (an "application") in your identity provider. Use the authorization code grant. Set the redirect URI to `https://<your Wisa address>/api/auth/oidc/callback`.
+2. Set the variables below on the Wisa server and restart it.
+3. Open Wisa. The login screen shows **Sign in with** followed by `OIDC_PROVIDER_NAME`.
 
 | Variable | Required | Effect |
 |---|---|---|
 | `OIDC_ISSUER` | yes | Issuer URL. The server reads `<issuer>/.well-known/openid-configuration`, and the `issuer` in that document must match. Must be `https`, except on `localhost`. |
 | `OIDC_CLIENT_ID` | yes | Client ID registered with the provider. ID tokens must name it as their audience. |
 | `OIDC_CLIENT_SECRET` | no | Client secret for a confidential client. Sent with `client_secret_basic`, or with `client_secret_post` when the provider supports only that. Unset, the server acts as a public client that relies on PKCE. |
-| `NODETOOL_PUBLIC_URL` | one of these two | The address users open NodeTool at. The redirect URI is this plus `/api/auth/oidc/callback`, and the browser lands on this address after sign-in. |
+| `NODETOOL_PUBLIC_URL` | one of these two | The address users open Wisa at. The redirect URI is this plus `/api/auth/oidc/callback`, and the browser lands on this address after sign-in. |
 | `OIDC_REDIRECT_URL` | one of these two | The full callback URL, when it cannot be derived from `NODETOOL_PUBLIC_URL`. |
 | `AUTH_REDIRECT_URL` | no | Where the browser lands after sign-in, when the web app is served from another address than the API, such as the Vite dev server. |
 | `OIDC_SCOPES` | no | Space- or comma-separated scopes. Default `openid email profile`. `openid` is always added. |
@@ -166,7 +166,7 @@ SAML is not built in. Providers that only speak SAML can sit behind an OIDC brid
 | `OIDC_ALLOWED_DOMAINS` | no | Comma-separated email domains allowed to sign in. Requires an `email` claim with `email_verified: true`. Providers that omit `email_verified`, such as Microsoft Entra ID, are refused: use `OIDC_ALLOWED_GROUPS` there. |
 | `OIDC_ALLOWED_GROUPS` | no | Comma-separated groups allowed to sign in. A user needs at least one. |
 | `OIDC_GROUPS_CLAIM` | no | Claim holding the groups. Default `groups`. A dotted path reads a nested claim, such as `realm_access.roles` for Keycloak realm roles. Most providers include groups only when asked, through a scope or a client mapper. |
-| `OIDC_ADMIN_GROUPS` | no | Comma-separated groups whose members are NodeTool admins. Read from the same claim as `OIDC_ALLOWED_GROUPS`. |
+| `OIDC_ADMIN_GROUPS` | no | Comma-separated groups whose members are Wisa admins. Read from the same claim as `OIDC_ALLOWED_GROUPS`. |
 | `OIDC_SESSION_TTL_SECONDS` | no | Session lifetime, from 300 to 2592000. Default 43200 (12 hours). |
 | `NODETOOL_OAUTH_GRANT_MAX_AGE_DAYS` | no | Maximum age of a desktop session or MCP OAuth grant, from 1 to 3650 days, or `0` for no maximum. Refreshing never extends it. Default 30 in SSO mode, no maximum otherwise. |
 
@@ -185,7 +185,7 @@ NODETOOL_PUBLIC_URL=https://nodetool.example.com
 
 ### Users, sessions, and admins
 
-Each person's NodeTool user ID is the first 32 hexadecimal characters of SHA-256 over the issuer and their `sub` claim. It stays the same across sign-ins and never changes when their email or name does. A different issuer gives the same person a different ID, so changing `OIDC_ISSUER` starts everyone with an empty library.
+Each person's Wisa user ID is the first 32 hexadecimal characters of SHA-256 over the issuer and their `sub` claim. It stays the same across sign-ins and never changes when their email or name does. A different issuer gives the same person a different ID, so changing `OIDC_ISSUER` starts everyone with an empty library.
 
 Each sign-in creates or refreshes the person's entry in the user directory with their email, name and groups. The server also logs `SSO sign-in` with the user ID and email.
 
@@ -197,9 +197,9 @@ A person is an admin when any of these holds:
 
 Access tokens and the MCP OAuth flow work in SSO mode as they do in Supabase mode. Google Workspace tools stay off, because an SSO sign-in carries no Google token.
 
-A session is a signed token, not a database row. Signing out in NodeTool drops it from the browser and leaves the identity provider's own session alone, so the next **Sign in** may complete without a prompt.
+A session is a signed token, not a database row. Signing out in Wisa drops it from the browser and leaves the identity provider's own session alone, so the next **Sign in** may complete without a prompt.
 
-An admin can disable an account on the Admin page. The server then refuses that user's requests and access tokens with 403 `account_disabled`, closes their open WebSocket connections, and refuses their next sign-in. With several replicas, the others apply the change within 30 seconds. Removing a user at the identity provider stops their new sign-ins. Their SSO session lasts until `OIDC_SESSION_TTL_SECONDS` runs out, and their desktop sessions and MCP OAuth grants end at `NODETOOL_OAUTH_GRANT_MAX_AGE_DAYS`. Their access tokens keep working until revoked, so disable the account in NodeTool as well. Rotating `SECRETS_MASTER_KEY` signs everyone out at once.
+An admin can disable an account on the Admin page. The server then refuses that user's requests and access tokens with 403 `account_disabled`, closes their open WebSocket connections, and refuses their next sign-in. With several replicas, the others apply the change within 30 seconds. Removing a user at the identity provider stops their new sign-ins. Their SSO session lasts until `OIDC_SESSION_TTL_SECONDS` runs out, and their desktop sessions and MCP OAuth grants end at `NODETOOL_OAUTH_GRANT_MAX_AGE_DAYS`. Their access tokens keep working until revoked, so disable the account in Wisa as well. Rotating `SECRETS_MASTER_KEY` signs everyone out at once.
 
 ### The Admin page
 
@@ -221,7 +221,7 @@ Above the list, **Edit default limits** and **Edit default permissions** set wha
 
 An admin can cap what each person spends on the server's own provider keys, on the Admin page. There are two budgets: language-model tokens (input plus output), and media generation (image, video, audio and 3D) in USD. Each applies per UTC day or month. A default applies to everyone. A person given limits of their own uses those instead, and an empty limit there means no limit.
 
-Only work paid with the server's keys counts. Each generation records whose key paid: the person's, when they saved that provider's key in Settings, or the server's otherwise. Generations recorded before NodeTool tracked this count as the server's. A local model with no key counts as the server's too, because it runs on the server.
+Only work paid with the server's keys counts. Each generation records whose key paid: the person's, when they saved that provider's key in Settings, or the server's otherwise. Generations recorded before Wisa tracked this count as the server's. A local model with no key counts as the server's too, because it runs on the server.
 
 The limit is checked before a chat turn, a workflow run, or a direct generation starts, using the price estimate for media work. A run already admitted finishes even when it crosses the limit, and the next one is refused with a message that names the budget. Workflow runs are checked by the models their nodes select, so a node that calls a model without selecting one is not checked. With several replicas, a limit change reaches the others within 30 seconds.
 
@@ -250,7 +250,7 @@ The **Sharing** button on a person's row on the Admin page lists what that perso
 
 ### Desktop sign-in
 
-The NodeTool desktop apps sign in to a server through the same OAuth flow as MCP clients. The app opens the server's sign-in page in the browser. The person approves on a consent page that names the app and the computer, and the browser returns to a loopback address the app listens on.
+The Wisa desktop apps sign in to a server through the same OAuth flow as MCP clients. The app opens the server's sign-in page in the browser. The person approves on a consent page that names the app and the computer, and the browser returns to a loopback address the app listens on.
 
 Desktop sign-in needs a server that enforces authentication (Supabase or SSO mode) and has `NODETOOL_PUBLIC_URL` set to an `https` address or a loopback address. It works whether or not the MCP endpoint is mounted. In Local mode the routes answer 404, because there is no account to sign in to.
 

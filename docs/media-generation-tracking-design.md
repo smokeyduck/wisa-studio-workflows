@@ -40,7 +40,7 @@ The row records four independent dimensions:
 
 | Dimension | States | Meaning |
 |---|---|---|
-| Submission | `accepted`, `submitting`, `submitted`, `submission_unknown` | Whether NodeTool accepted and identified the provider submission |
+| Submission | `accepted`, `submitting`, `submitted`, `submission_unknown` | Whether Wisa accepted and identified the provider submission |
 | Provider | `unknown`, `queued`, `running`, `succeeded`, `failed`, `cancelled` | The provider's observed execution state |
 | Output | `pending`, `saving`, `ready`, `retrying`, `unavailable` | Whether the provider result has been recorded and saved |
 | Attachment | `pending`, `attached`, `superseded`, `target_deleted`, `retrying` | Whether a destination attachment is current |

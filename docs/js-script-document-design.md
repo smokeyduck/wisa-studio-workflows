@@ -7,7 +7,7 @@ noted inline under **Implementation note**.
 
 ## Problem
 
-Reusable JavaScript exists in NodeTool in exactly two forms, and neither is a
+Reusable JavaScript exists in Wisa in exactly two forms, and neither is a
 document a user can open, edit, test, and share:
 
 1. **A Code node body** — a `code` string inside one workflow's graph. It

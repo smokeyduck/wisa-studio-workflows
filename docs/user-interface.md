@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "NodeTool User Interface"
-description: "Tour of the NodeTool interface."
+title: "Wisa User Interface"
+description: "Tour of the Wisa interface."
 ---
 
 New here? Start with [Getting Started](getting-started.md).
@@ -42,7 +42,7 @@ The [mobile app](mobile-app.md) has its own Chat, Mini-Apps, and Graph Editor. T
 
 A project is a folder that holds the documents and media of one job, such as a
 board, a script, a cut, or the key art. In the desktop app it is a real folder on
-your disk, `~/NodeTool/<project name>` by default. On NodeTool Cloud it is a
+your disk, `~/NodeTool/<project name>` by default. On Wisa Cloud it is a
 folder in cloud storage. The **Project files** section of the left panel shows it. The
 **Project** selector at the left of the tab bar switches the active project, and
 new documents land in it as files.
@@ -71,7 +71,7 @@ Type what you want ("generate image"), or browse the categories on the left.
 **Connect two nodes**: drag from an output circle on the right of one node to an
 input circle on the left of another.
 
-> **Tip**: drop a connection on empty space and NodeTool offers only the nodes
+> **Tip**: drop a connection on empty space and Wisa offers only the nodes
 > that accept that type.
 
 Select a node and the Inspector on the right shows its properties, input and

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Supabase Deployment Integration"
-description: "Set up Supabase auth and Storage buckets for a deployed NodeTool server: environment variables, bucket names, and failure messages."
+description: "Set up Supabase auth and Storage buckets for a deployed Wisa server: environment variables, bucket names, and failure messages."
 ---
 
 A deployed server uses Supabase for login (JWTs checked against your project's `/auth/v1/user` endpoint) and, separately, for asset storage in Storage buckets.
@@ -20,14 +20,14 @@ container:
 > **Runs:** on a self-hosted Docker server (see [Self-Hosted Deployment](self-hosted-deployment.md)) with a Supabase project you control. **Needs:** the project's URL, service role key, and anon key. **Ports:** none beyond the server's own.
 {: .callout-note}
 
-The service role key bypasses Row Level Security, so RLS policies do not restrict what the NodeTool server reads or writes.
+The service role key bypasses Row Level Security, so RLS policies do not restrict what the Wisa server reads or writes.
 
 ---
 
 ## Setup
 
 1. **Create buckets.** In the Supabase dashboard open **Storage** and create `assets` (permanent assets, private or public) and `assets-temp` (temporary files, private). A public bucket gives direct URLs anyone can open. A private bucket gives signed URLs.
-2. **Set the variables** above in `container.environment`, or export them in the shell. Add `AUTH_REDIRECT_URL` when serving NodeTool behind a domain, and add it to the Supabase project's redirect allow list.
+2. **Set the variables** above in `container.environment`, or export them in the shell. Add `AUTH_REDIRECT_URL` when serving Wisa behind a domain, and add it to the Supabase project's redirect allow list.
 3. **Deploy.** Run `nodetool deploy apply <target-name>`, which recreates the container with the new environment. With Docker Compose, put the variables in `.env` (the bundled `docker-compose.yml` forwards it through `env_file`) and run `docker compose up -d`. See [Self-Hosted Deployment](self-hosted-deployment.md#authentication--login-screen).
 
 ---
@@ -42,7 +42,7 @@ Supabase auth turns on when **both** `SUPABASE_URL` and `SUPABASE_KEY` are set. 
 
 `NODETOOL_STORAGE_BACKEND` (`file`, `s3`, `supabase`, default `file`) selects storage. `SUPABASE_URL` and `SUPABASE_KEY` enable **auth** only, and storage uses Supabase only with `NODETOOL_STORAGE_BACKEND=supabase`.
 
-- `file`: local filesystem under `ASSET_FOLDER`, then `STORAGE_PATH`, then the NodeTool data directory's `assets` folder.
+- `file`: local filesystem under `ASSET_FOLDER`, then `STORAGE_PATH`, then the Wisa data directory's `assets` folder.
 - `s3`: requires `ASSET_BUCKET` and `TEMP_BUCKET`, with optional `S3_REGION` and `S3_ENDPOINT` (or `S3_ENDPOINT_URL`).
 - `supabase`: requires `SUPABASE_URL`, `SUPABASE_KEY`, `ASSET_BUCKET`, and `TEMP_BUCKET`.
 

@@ -18,7 +18,7 @@ The **Examples** page lists shipped workflows, apps, storyboards, timelines, ske
 | **3D models** | **Open model** saves the model as an asset in your project and opens it in the 3D editor |
 | **Games** | **Play and edit** adds a copy |
 
-Sketches are 1200 × 900 with five vector layers each, and a category row filters them (All, NodeTool, Ads, Movies, Art studies). The 3D models tab groups low-poly glTF models into packs: Adventure, Dungeon, Platformer, Seaside, Sci-fi, and Sci-fi outpost. Neither tab needs a model or API key. See [Sketch Editor](sketch-editor.md) for editing sketches.
+Sketches are 1200 × 900 with five vector layers each, and a category row filters them (All, Wisa, Ads, Movies, Art studies). The 3D models tab groups low-poly glTF models into packs: Adventure, Dungeon, Platformer, Seaside, Sci-fi, and Sci-fi outpost. Neither tab needs a model or API key. See [Sketch Editor](sketch-editor.md) for editing sketches.
 
 ---
 
@@ -63,7 +63,7 @@ Each Workflows card shows a thumbnail, title, description, and:
 - **Required setup** and **Runtime**, when the graph needs them.
 - **Estimated cost**, computed from published node prices. A graph with unpriced nodes shows "at least" or "unknown" with the count of unpriced nodes.
 
-Model fields in shipped templates are empty. When you open one, NodeTool fills each from your own default model for that type. If a model is missing, the **Recommended Models** dialog offers to install it.
+Model fields in shipped templates are empty. When you open one, Wisa fills each from your own default model for that type. If a model is missing, the **Recommended Models** dialog offers to install it.
 
 ![Recommended Models from Template](assets/screenshots/recommended-models.png)
 

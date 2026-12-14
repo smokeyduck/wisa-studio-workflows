@@ -365,7 +365,7 @@ Savings of each cut, measured on top of S1:
 The largest remaining items in S3: `better-sqlite3` (26.5 MB locally),
 `drizzle-orm` (9.9 MB), `openai` (9.3 MB),
 `@mixmark-io/domino` via `turndown` (7.4 MB), `@anthropic-ai/sdk` (6.1 MB), and
-NodeTool's own `dist/` (50 MB apparent: 16 MB JavaScript, 15 MB maps, 14 MB
+Wisa's own `dist/` (50 MB apparent: 16 MB JavaScript, 15 MB maps, 14 MB
 declarations).
 
 ### 8.4 Budget
@@ -987,7 +987,7 @@ and whether it ran a script.
 
 - A local test registry fixture serves packuments for packed tarballs, as in
   the section 11.2 experiments. It runs the real installer against packed
-  NodeTool tarballs without the public registry.
+  Wisa tarballs without the public registry.
 - Clean-core tests (6.4).
 - Real decode with `media` (section 7).
 - Re-exec: a TTY-simulated `run` with a missing pack installs, re-executes,
@@ -1053,7 +1053,7 @@ Node 22 (npm 10.9.x) and Node 24 (npm 11.x):
 
 - R1. Third-party transitive dependencies of packs float within their ranges.
   A new upstream release can change a pack's closure after the CLI ships. Only
-  NodeTool packages, allowlisted script packages, and shared-identity libraries
+  Wisa packages, allowlisted script packages, and shared-identity libraries
   are pinned.
 - R2. A global CLI upgrade removes packs (E4). The restore line and
   `packs add --restore` cover it, but an unattended upgrade leaves runs failing

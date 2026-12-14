@@ -14,7 +14,7 @@ This page lists which models exist for each task. Keys and setup for each provid
 | | Local | Cloud (bring your own key) |
 |---|---|---|
 | Data | Stays on your disk | Sent to the provider |
-| Cost | Free after download | Billed by the provider at its own price, with no NodeTool markup |
+| Cost | Free after download | Billed by the provider at its own price, with no Wisa markup |
 | Network | Works offline | Needs internet |
 | Models | What you downloaded | Latest provider releases |
 
@@ -28,7 +28,7 @@ Missing key, rejected key, rate limit, and insufficient balance errors are descr
 
 ## Cloud models
 
-Add a key in **Settings → Models & Providers** and that provider's models appear in the node's model dropdown. Chat model lists usually come straight from the provider, so new releases show up without an update. Image, video, audio, and 3D model lists ship with NodeTool and grow with each release. Model names below are examples. The secret each provider needs is in [Providers](providers.md).
+Add a key in **Settings → Models & Providers** and that provider's models appear in the node's model dropdown. Chat model lists usually come straight from the provider, so new releases show up without an update. Image, video, audio, and 3D model lists ship with Wisa and grow with each release. Model names below are examples. The secret each provider needs is in [Providers](providers.md).
 
 ### Text & chat models (LLMs)
 
@@ -95,14 +95,14 @@ Reasoning, tool calling, and vision input are available where the provider suppo
 
 ### Models for agents
 
-An agent calls NodeTool's tools on every step, so its model must support tool calling. The language model picker labels each model with what NodeTool knows about it:
+An agent calls Wisa's tools on every step, so its model must support tool calling. The language model picker labels each model with what Wisa knows about it:
 
 | Label | Meaning |
 |---|---|
 | No tools | The provider says the model can't call tools, so agents can't use it. |
 | Free tier | An OpenRouter `:free` route. OpenRouter [limits free models](https://openrouter.ai/docs/api-reference/limits) to 20 requests a minute, and to 50 a day on an account that has bought fewer than 10 credits. An agent run makes a request per step, so a long run often stalls or fails. The paid route of the same model is not under these limits. |
-| Agent default | A model NodeTool uses by default for agent work: Claude Sonnet 5, GPT-5.4 mini and GPT-5 mini. |
-| No label | NodeTool has no information either way. The model may work. |
+| Agent default | A model Wisa uses by default for agent work: Claude Sonnet 5, GPT-5.4 mini and GPT-5 mini. |
+| No label | Wisa has no information either way. The model may work. |
 
 The labels say whether a model can run an agent. They do not say which model is best for text, image, or video work.
 

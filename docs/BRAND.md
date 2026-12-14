@@ -2,14 +2,14 @@
 layout: page
 title: "Brand & Verbal Guidelines"
 permalink: /brand
-description: "NodeTool brand and verbal guidelines — positioning, voice, messaging pillars, lexicon, and feature-to-benefit framing."
+description: "Wisa brand and verbal guidelines — positioning, voice, messaging pillars, lexicon, and feature-to-benefit framing."
 ---
 
-# NodeTool Brand & Verbal Guidelines
+# Wisa Brand & Verbal Guidelines
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) | [Writing Style](WRITING_STYLE.md) → **Brand & Verbal Guidelines**
 
-What NodeTool says about itself, and in whose voice. [WRITING_STYLE.md](WRITING_STYLE.md)
+What Wisa says about itself, and in whose voice. [WRITING_STYLE.md](WRITING_STYLE.md)
 governs prose mechanics — the words that are banned and the sentences that get
 cut. This file governs the message: positioning, pillars, lexicon, and how a
 feature becomes a benefit. Both apply to the marketing site, product copy,
@@ -31,11 +31,11 @@ change.
   the same editable workflows and documents as the creator. Keep AI in the
   primary category label.
 - **The contrast.** A one-shot generation: you pay for a roll and get back a
-  flat file you cannot edit. NodeTool returns a project instead, with the
+  flat file you cannot edit. Wisa returns a project instead, with the
   storyboard, the takes, the voice lines, and the multi-track cut still open.
   Name the contrast as a category ("most AI video apps", "hosted AI apps"),
   never as a product.
-- **For agent builders.** NodeTool is the open-source creative harness: the
+- **For agent builders.** Wisa is the open-source creative harness: the
   tools, editors, models, keys, and step record an agent works inside. It
   serves the built-in agent and Claude Code, Codex, or Cursor over MCP.
 
@@ -49,7 +49,7 @@ appears, and [where "creative harness" belongs](../marketing/NARRATIVE.md#the-ha
 
 ## 2. Voice
 
-NodeTool speaks like a senior technical director: capable, practical,
+Wisa speaks like a senior technical director: capable, practical,
 transparent, unpretentious.
 
 - **Pragmatic, not hyperbolic.** No "magic", "wizardry", "mind-blowing". We
@@ -101,7 +101,7 @@ models.
 
 ### Pillar 4 — Built to integrate
 
-NodeTool is the open-source creative harness inside someone's stack, not a
+Wisa is the open-source creative harness inside someone's stack, not a
 destination that holds them. The same tools the built-in agent uses are on the
 MCP server, the CLI, and the API.
 
@@ -116,7 +116,7 @@ CLI.
 | "Your keys, at the provider's list price." | "500 credits / month." | Studio sells no credits. Provider list price is the product. |
 | "Run the agent on the $20 plan you already pay for." | "Free AI video." | Plan runs count against the plan's limits, and video needs Gemini. |
 | "Local models and cloud providers." | "The web app." | Ollama, MLX, and llama.cpp support matters to privacy-bound teams. |
-| "Repeatable workflows." | "Generate a video." | Anyone generates one video. NodeTool builds the system that generates a hundred. |
+| "Repeatable workflows." | "Generate a video." | Anyone generates one video. Wisa builds the system that generates a hundred. |
 | "Connect the models you want." | "Powered by AI." | Name the models (Flux, Veo, Kling, Claude, Gemini) to show we are model-agnostic. |
 | "A Seedream 5 Lite still that costs $0.03 on Kie.ai costs $0.03 here." | "No markup." | Concrete beats categorical. Read prices from the calculator catalog. |
 | "Most AI video apps hand back a flat MP4." | A competitor's name in body copy. | Compare categories. Named comparisons live on `/alternatives/*`. |
@@ -128,8 +128,8 @@ CLI.
 | Term | Means |
 |---|---|
 | Workspace | The product category: shared project context, agents, and editors. |
-| Studio | The desktop edition of NodeTool. |
-| Cloud | The browser edition, in alpha. Say "alpha" wherever it is offered. |
+| Wisa | The product name and the name of the desktop app. Use this spelling. |
+| Wisa Cloud | The hosted browser edition, in alpha. Say "alpha" wherever it is offered. |
 | Canvas | The node editor surface inside the workspace. |
 | Project | The editable result: board, script, timeline, and the files behind them. |
 | Take | One generated version of a shot or voice line. |
@@ -142,13 +142,17 @@ CLI.
 | Provider rates | What the user pays. No middleman. |
 | Brief / context | The input a creator supplies. |
 
+The rebrand changes display names, not compatibility identifiers. Keep the
+`nodetool` command, `@nodetool-ai` package scope, existing URLs and app IDs,
+and on-disk data locations unchanged.
+
 **Avoid.**
 
 | Term | Instead |
 |---|---|
 | Prompt engineering | brief, context, direction |
 | Magic box / black box | name the mechanism |
-| Credits / gems / coins / tokens (as billing, in Studio copy) | provider rates, list price, your plan |
+| Credits / gems / coins / tokens (as billing) | provider rates, list price, your plan |
 | Chatbot (for the agent) | agent |
 | Powered by AI | name the models |
 | Users (in creator-facing copy) | creators, directors, filmmakers, teams, developers |

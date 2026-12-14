@@ -1,6 +1,6 @@
 # MCP on a production server
 
-NodeTool serves MCP over streamable HTTP at `/mcp`. A client configured like this reaches the agent toolbelt (workflows, assets, nodes, collections, jobs):
+Wisa serves MCP over streamable HTTP at `/mcp`. A client configured like this reaches the agent toolbelt (workflows, assets, nodes, collections, jobs):
 
 ```json
 {
@@ -76,7 +76,7 @@ environment:
   NODETOOL_PUBLIC_URL: "https://your-server"
 ```
 
-Then, in Claude, open **Settings → Connectors → Add custom connector**, enter `https://your-server/mcp`, and leave the OAuth client ID and secret empty. Claude opens NodeTool's consent page. Sign in there if needed, then approve.
+Then, in Claude, open **Settings → Connectors → Add custom connector**, enter `https://your-server/mcp`, and leave the OAuth client ID and secret empty. Claude opens Wisa's consent page. Sign in there if needed, then approve.
 
 When the web app runs on its own origin, set `NODETOOL_WEB_URL` to that origin, such as `https://app.example.com`. `/oauth/authorize` then sends the browser to the consent page there, where the user's session lives. Unset, the consent page opens on `NODETOOL_PUBLIC_URL`. A user who must sign in there returns to wherever sign-in lands, usually the web app's start page, and the consent step is lost.
 

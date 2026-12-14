@@ -47,7 +47,7 @@ not establish correctness.
 
 ## Sources
 
-Patterns synthesized from these community skills, adapted to NodeTool's stack:
+Patterns synthesized from these community skills, adapted to Wisa's stack:
 
 - [theclaymethod/unslop](https://github.com/theclaymethod/unslop) — humanizing AI-generated prose
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) — banned phrases and structural red flags
@@ -56,4 +56,4 @@ Patterns synthesized from these community skills, adapted to NodeTool's stack:
 - [vercel-labs/agent-skills/composition-patterns](https://github.com/vercel-labs/agent-skills) — composition over boolean-prop proliferation
 - [vercel-labs/agent-skills/react-best-practices](https://github.com/vercel-labs/agent-skills) — React/Next performance rules
 - [awesome-skills/code-review-skill](https://github.com/awesome-skills/code-review-skill) — React 19 / TypeScript review patterns
-- NodeTool's own [`AGENTS.md`](../../../AGENTS.md) and [`STRATEGY.md`](../../../web/src/components/ui_primitives/STRATEGY.md)
+- Wisa's own [`AGENTS.md`](../../../AGENTS.md) and [`STRATEGY.md`](../../../web/src/components/ui_primitives/STRATEGY.md)

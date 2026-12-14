@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "HuggingFace Integration"
-description: "How NodeTool uses Hugging Face: the hosted Inference Providers nodes, local Transformers.js nodes, Hub downloads, tokens, and gated models."
+description: "How Wisa uses Hugging Face: the hosted Inference Providers nodes, local Transformers.js nodes, Hub downloads, tokens, and gated models."
 ---
 
 # <img src="assets/icons/huggingface.svg" width="28" height="28" style="vertical-align: middle; display: inline-block;" alt="HuggingFace" /> HuggingFace Integration
@@ -9,7 +9,7 @@ description: "How NodeTool uses Hugging Face: the hosted Inference Providers nod
 > **Runs:** hosted on Hugging Face, or locally, depending on the option below. **Needs:** a Hugging Face token for hosted models and gated downloads, nothing for public local models.
 {: .callout-note}
 
-NodeTool uses Hugging Face in four ways. Pick the one that matches what you want to do.
+Wisa uses Hugging Face in four ways. Pick the one that matches what you want to do.
 
 ## Which one do I want?
 
@@ -43,7 +43,7 @@ These nodes need a token with the **Inference Providers** permission, saved as `
 
 ## Transformers.js nodes (local, no key)
 
-The `transformers.*` nodes run small models inside the NodeTool backend. They need no key and no Python.
+The `transformers.*` nodes run small models inside the Wisa backend. They need no key and no Python.
 
 - **Text:** Text Classification, Token Classification, Question Answering, Summarization, Translation, Text Generation, Fill Mask, Feature Extraction, Zero Shot Classification
 - **Vision:** Image Classification, Object Detection, Image To Text, Zero Shot Image Classification
@@ -53,13 +53,13 @@ Install the **Transformers.js** runtime from the Package Manager first. Without 
 
 ## Local Python pack
 
-The optional `nodetool-huggingface` pack adds local nodes for image, audio and speech models. Install it from **Package Manager → Python nodes**, which sets up Python first if it is missing. The desktop app installs the PyTorch build that matches your graphics card. See [GPU requirements](advanced-install.md#gpu-requirements). Without the desktop app, see [Python nodes without the desktop app](advanced-install.md#python-nodes-without-the-desktop-app). NodeTool does not install the pack by default. When the Python worker runs, its local provider appears as `huggingface-local`, so it does not clash with the hosted `huggingface` provider.
+The optional `nodetool-huggingface` pack adds local nodes for image, audio and speech models. Install it from **Package Manager → Python nodes**, which sets up Python first if it is missing. The desktop app installs the PyTorch build that matches your graphics card. See [GPU requirements](advanced-install.md#gpu-requirements). Without the desktop app, see [Python nodes without the desktop app](advanced-install.md#python-nodes-without-the-desktop-app). Wisa does not install the pack by default. When the Python worker runs, its local provider appears as `huggingface-local`, so it does not clash with the hosted `huggingface` provider.
 
 The Models Manager recognizes the model types this pack uses, such as Flux (including Kontext, Canny, Depth, and Redux), Stable Diffusion 1.5, XL, and 3, Qwen Image and Qwen Image Edit, ControlNet, IP Adapter, and LoRA. MLX variants are also detected. The pack's own node reference ships with the pack.
 
 ## Authentication and gated models
 
-Create a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and paste it into the HuggingFace card in **Settings → Models & Providers**. That one token covers the provider, the `huggingface.*` nodes and Models Manager downloads. For a gated repo, download the model in the Models Manager before you run the workflow. A Python node that downloads on its own may not receive the Settings token. In that case set `HF_TOKEN` in the environment before starting NodeTool, or run `hf auth login`. Which feature reads the token from where, the cache folders and the Hub mirror setting are in [Hugging Face tokens and cache](server-configuration.md#hugging-face-tokens-and-cache).
+Create a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and paste it into the HuggingFace card in **Settings → Models & Providers**. That one token covers the provider, the `huggingface.*` nodes and Models Manager downloads. For a gated repo, download the model in the Models Manager before you run the workflow. A Python node that downloads on its own may not receive the Settings token. In that case set `HF_TOKEN` in the environment before starting Wisa, or run `hf auth login`. Which feature reads the token from where, the cache folders and the Hub mirror setting are in [Hugging Face tokens and cache](server-configuration.md#hugging-face-tokens-and-cache).
 
 ### Gated models
 
@@ -75,7 +75,7 @@ A blocked download shows a message starting `Hugging Face blocked this download`
 
 **`HF_TOKEN is not configured`.** Add the token in **Settings → Models & Providers**.
 
-**The HuggingFace provider reports a missing client package.** A normal NodeTool install includes it. Reinstall NodeTool.
+**The HuggingFace provider reports a missing client package.** A normal Wisa install includes it. Reinstall Wisa.
 
 **401 or 403 on a download.** The repo is gated or private, or the token is missing. Follow [Gated models](#gated-models). The CLI and Python nodes may not read the Settings token. See [which token each feature reads](server-configuration.md#hugging-face-tokens-and-cache).
 

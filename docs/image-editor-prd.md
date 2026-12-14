@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "PRD: AI Image Editor"
-description: "Layer-aware, generation-aware image editing for NodeTool. The clip→workflow pattern from the Timeline, applied to layers."
+description: "Layer-aware, generation-aware image editing for Wisa. The clip→workflow pattern from the Timeline, applied to layers."
 ---
 
-# PRD: NodeTool AI Image Editor
+# PRD: Wisa AI Image Editor
 
 Status: Draft, scoped for Slice 1 + Slice 2.
 Owner: Image Editor feature team.
@@ -12,7 +12,7 @@ Last updated: 2026-05-09.
 
 ## 1. Summary
 
-The AI Image Editor is a **generation-aware, layer-based** image editing surface for NodeTool — a Photoshop-class editor where every layer can be (a) imported, (b) hand-painted, or (c) backed by an embedded NodeTool workflow that generates and re-generates that layer's pixels on demand. Generated layers remember how they were made and can be inspected, tweaked, regenerated, versioned, and round-tripped to the Node Editor without leaving the image.
+The AI Image Editor is a **generation-aware, layer-based** image editing surface for Wisa — a Photoshop-class editor where every layer can be (a) imported, (b) hand-painted, or (c) backed by an embedded Wisa workflow that generates and re-generates that layer's pixels on demand. Generated layers remember how they were made and can be inspected, tweaked, regenerated, versioned, and round-tripped to the Node Editor without leaving the image.
 
 The editor surface itself already exists on the `sketch-editor-rc` branch: WebGPU-composited layers, 12 blend modes, 15 tools (brush, pencil, eraser, fill, gradient, shapes, transform, crop, blur, clone-stamp, eyedropper, text, select, move, segment), pressure-sensitive painting, layer effects (brightness/contrast, hue/saturation, exposure), SAM segmentation, undo/redo, and a serialized document format. Today that editor lives only as a modal inside the `SketchNode` / `ImageEditorNode` workflow node.
 
@@ -21,7 +21,7 @@ This PRD does two things:
 1. **Promote** the existing sketch editor from a node-modal to a **top-level editor** alongside the Workflow (canvas), Chain, Timeline, and Chat editors. Same code, new shell, new route, persistent document model.
 2. **Adapt the clip→workflow binding pattern** from the Timeline Editor PRD onto layers. Each generated layer is backed by exactly one `Workflow` row (`run_mode = "layer"`); editing the layer's `Input*` nodes in the inspector queues a regeneration; successful generations append to a per-layer version history and replace the layer's pixel data.
 
-Positioning: **NodeTool Image Editor is a generation-aware Photoshop for AI-driven image production.** Not "another raster editor."
+Positioning: **Wisa Image Editor is a generation-aware Photoshop for AI-driven image production.** Not "another raster editor."
 
 This PRD deliberately mirrors the structure, terminology, and reuse boundaries of `docs/timeline-editor-prd.md`. Where the Timeline says "clip", the Image Editor says "layer". Where the Timeline says "track", the Image Editor says "layer group" or "artboard". Everything else — clone-on-create, dependency hashing, version pruning, linked vs. variation duplication, workflow round-trip, status badges — is the same pattern.
 

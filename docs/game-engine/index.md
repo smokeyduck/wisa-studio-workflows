@@ -2,7 +2,7 @@
 layout: page
 title: "Game Engine"
 permalink: /game-engine/
-description: "Build, playtest, and export 2D and 3D games in NodeTool."
+description: "Build, playtest, and export 2D and 3D games in Wisa."
 ---
 
 Build 2D platformers, shooters, and exploration games, or 3D platformers, first-person games, and puzzles. You edit a game in the [Game Editor](/game-editor), ask the assistant to change it, and publish it or export it as a standalone web or desktop build.
@@ -26,7 +26,7 @@ A game is either 2D or 3D. It cannot mix the two or change dimension after creat
 - Music, sound effects, mixing, and spatial sound. See [Audio](/game-engine/audio).
 - Keyboard, mouse, gamepad, and touch input, with camera look in 3D. See [Input and cameras](/game-engine/input-cameras).
 - Scripts, HUD widgets, and player saves. See [Scripts](/game-engine/scripts), [HUD and UI](/game-engine/hud-screens), and [Saving player progress](/game-engine/saves-replay).
-- Standalone web, desktop, and mobile export, and a player in the NodeTool mobile app. See [Publishing](/game-engine/publishing) and [Play on a phone](/game-engine/mobile-player).
+- Standalone web, desktop, and mobile export, and a player in the Wisa mobile app. See [Publishing](/game-engine/publishing) and [Play on a phone](/game-engine/mobile-player).
 
 ## Current limitations
 

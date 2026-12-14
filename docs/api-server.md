@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "API Server Overview"
-description: "Run the full NodeTool HTTP and WebSocket server with `nodetool server serve`: install, flags, environment variables, and health checks."
+description: "Run the full Wisa HTTP and WebSocket server with `nodetool server serve`: install, flags, environment variables, and health checks."
 ---
 
-`nodetool server serve` runs the full NodeTool server: the REST API, `/trpc`,
+`nodetool server serve` runs the full Wisa server: the REST API, `/trpc`,
 WebSocket workflow execution and chat at `/ws`, the `/mcp` endpoint, and the
 OpenAI-compatible `/v1` routes. It also serves the built web app when one is
 present.

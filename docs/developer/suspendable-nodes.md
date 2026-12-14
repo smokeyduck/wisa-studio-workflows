@@ -1,13 +1,13 @@
 ---
 layout: page
 title: "Suspendable Nodes"
-description: "Why NodeTool has no pause/resume node API, and what WaitNode actually does."
+description: "Why Wisa has no pause/resume node API, and what WaitNode actually does."
 parent: Developer Guide
 ---
 
 # Suspendable Nodes
 
-NodeTool has no suspend/resume API. There is no `SuspendableState`, no
+Wisa has no suspend/resume API. There is no `SuspendableState`, no
 `SuspendableNode` interface, no `suspendWorkflow()`, and no
 `WorkflowSuspendedError`. `RunResult.status` (`packages/kernel/src/runner.ts`)
 is `"completed" | "failed" | "cancelled"`, and `JobStatus`

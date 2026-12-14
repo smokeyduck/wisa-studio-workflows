@@ -119,7 +119,7 @@ These nodes start from a document a person already approved and re-run it (a boa
 
 ### Driving it from outside
 
-`nodetool mcp serve` exposes NodeTool over MCP (stdio) as an `execute_code` action tool plus a few direct tools. Inside an action, the storyboard, script, entity, and timeline tools are available, so an external agent can search nodes, build and run workflows, and generate media. `nodetool mcp install` writes the config for Claude Code, Codex, or OpenCode. See [NodeTool as an MCP Server](../mcp-server.md).
+`nodetool mcp serve` exposes Wisa over MCP (stdio) as an `execute_code` action tool plus a few direct tools. Inside an action, the storyboard, script, entity, and timeline tools are available, so an external agent can search nodes, build and run workflows, and generate media. `nodetool mcp install` writes the config for Claude Code, Codex, or OpenCode. See [Wisa as an MCP Server](../mcp-server.md).
 
 ## Storyboard editor internals {#storyboard-editor}
 
@@ -436,7 +436,7 @@ Errors:
 | Final Cut Pro | FCPXML | sequence format, active media, timing, tracks, and markers |
 | Premiere Pro | Legacy FCP XML | sequence format, active media, audio and video tracks, timing, markers, Basic Motion (scale, rotation, position, anchor), opacity, constant speed and reverse, clip volume, fades, track fader and pan, with keyframes |
 
-The export report names missing media and edits that need baking, including effects, masks, 3D transforms, speed ramps and freezes, presets and keyframes on other properties, captions, and unsupported clip types. FCPXML also lists transforms, opacity, speed, volume, and fades. NodeTool never reports an incomplete editable export as lossless.
+The export report names missing media and edits that need baking, including effects, masks, 3D transforms, speed ramps and freezes, presets and keyframes on other properties, captions, and unsupported clip types. FCPXML also lists transforms, opacity, speed, volume, and fades. Wisa never reports an incomplete editable export as lossless.
 
 ## Sketch and 3D tools {#sketch-3d}
 

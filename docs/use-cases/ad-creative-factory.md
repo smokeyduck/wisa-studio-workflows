@@ -18,7 +18,7 @@ and one offer. Each matrix cell becomes a staged, animated, voiced vertical ad.
 
 ## How it works
 
-This page describes a graph design. NodeTool does not ship it as a template, so
+This page describes a graph design. Wisa does not ship it as a template, so
 there is nothing to open under Examples. Build it on the canvas from the nodes
 named below, or start from one of the shipped ad workflows listed under
 [Next steps](#next-steps).

@@ -11,7 +11,7 @@ client). The worker-side `blender_handler.py` lives in nodetool-core.
 
 ## Summary
 
-Blender runs as a headless processor over the glTF document NodeTool already
+Blender runs as a headless processor over the glTF document Wisa already
 has. A new `packages/blender-nodes` package ships `nodetool.blender.*` nodes
 that take a `Model3DRef` and return an image, a video, a model, or an exported
 file. Every node builds a JSON job and hands it, with its input bytes, to a
@@ -592,7 +592,7 @@ Advantages: pip-installable into the existing Python venv or conda env,
 so the Electron Package Manager could install it, and the Python worker
 already has Python. Disadvantages: each `bpy` release pins one Python minor
 (the current one requires 3.13 exactly), the wheel is a few hundred MB, and
-the op script would run inside NodeTool's Python process instead of a child
+the op script would run inside Wisa's Python process instead of a child
 the host runner can bound and kill. Rejected for now. The job contract in D4
 is process-agnostic, so a `bpy` runner can be added as a third `BlenderRunner`
 without changing a node.
@@ -618,7 +618,7 @@ Advantages: one 3D socket type, FBX and USD flow through the same edges as
 GLB. Disadvantages: every consumer of `model_3d` assumes glTF, from the
 editor to `validate_model3d` to `RenderToImage`, so the field would need a
 check at each of them, and a missing `format` on old refs would have to mean
-`glb` forever. Rejected until NodeTool decides `Model3DRef` is a general 3D
+`glb` forever. Rejected until Wisa decides `Model3DRef` is a general 3D
 asset. An `AssetRef` with `metadata.format` carries the same information
 without changing what an existing edge means.
 
@@ -657,7 +657,7 @@ cloud profile, and runs only on a local workspace.
 - Blender writes a `.crash.txt` into its temp directory (`$TMPDIR`) on a
   segfault, never next to the scratch files. It is included in the
   `bad_result` message when present.
-- Process crash of the NodeTool server mid-render: the child is orphaned.
+- Process crash of the Wisa server mid-render: the child is orphaned.
   Stage 1 accepts this. Stage 4's worker owns its process tree.
 - Cloud workspace: `scratchDir()` returns a real temp directory on the
   server, so the node runs without `localDir`. Nothing is written to the
@@ -686,16 +686,16 @@ and the hash key (bytes plus job) is a small follow-up if it becomes one.
 ## Security and Privacy
 
 What the local runner is: hardening. What it is not: a sandbox. Blender runs
-as the NodeTool OS user with that user's filesystem and network reach, and
+as the Wisa OS user with that user's filesystem and network reach, and
 nothing in this design changes that. The claims below are the ones the
 implementation can keep.
 
 - Trust boundary: the glTF bytes and the props come from the workflow
   author. The op script and Blender come from the install. The only paths
-  NodeTool passes to Blender are files it wrote into the scratch directory,
+  Wisa passes to Blender are files it wrote into the scratch directory,
   and the only paths it reads back are the ones the job declared (D4).
   Neither stops `bpy` code from opening other paths. Nothing in Stage 1 runs
-  `bpy` code NodeTool did not ship.
+  `bpy` code Wisa did not ship.
 - `--disable-autoexec` stops scripts embedded in a scene from running.
   `--factory-startup` and the `BLENDER_USER_*` redirects stop the user's
   add-ons and startup scripts from loading. A glTF carries no script, so the
@@ -710,7 +710,7 @@ implementation can keep.
   the node. File names in the job pass
   `jobFileNameSchema`, so `..` and separators never reach `job.json`.
 - Untrusted Blender execution, meaning a `RunScript` node or a `.blend` from
-  someone else, needs the worker tier. The worker is a container NodeTool
+  someone else, needs the worker tier. The worker is a container Wisa
   provisions and reaps, with a bearer token and blobs as the only file
   channel. That is the isolation boundary, and the cloud profile keeps the
   nodes off the shared server until it exists (D8).

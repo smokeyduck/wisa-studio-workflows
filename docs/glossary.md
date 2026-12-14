@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Glossary"
-description: "Definitions of NodeTool terms: workflow, node, asset, agent, provider, job, and more."
+description: "Definitions of Wisa terms: workflow, node, asset, agent, provider, job, and more."
 ---
 
 Each entry gives a definition, then a technical note where one applies.
@@ -10,7 +10,7 @@ Each entry gives a definition, then a technical note where one applies.
 
 ## Core Concepts
 
-### NodeTool
+### Wisa
 An open-source workspace where you connect nodes into workflows and use agents to generate media, run models, and build apps.
 
 ### Workflow
@@ -82,7 +82,7 @@ The agent interface. Chat with a model, run workflows, or let the agent plan and
 The panel on the right that shows settings for the selected node.
 
 ### Project
-A folder that holds the documents and media of one job. In the desktop app it is a real folder on your disk, `~/NodeTool/<project name>` by default. On NodeTool Cloud it is a folder in cloud storage. See [Projects](projects.md) and [Project folders](workspaces.md).
+A folder that holds the documents and media of one job. In the desktop app it is a real folder on your disk, `~/NodeTool/<project name>` by default. On Wisa Cloud it is a folder in cloud storage. See [Projects](projects.md) and [Project folders](workspaces.md).
 
 *Technical: The code calls the folder the project's workspace. Runs in the project read and write it through `context.workspace`.*
 
@@ -147,7 +147,7 @@ A multi-track sequence of video, audio, image, overlay, and subtitle clips that 
 The script-to-screen video pipeline: a Director agent writes the screenplay, the storyboard gates spend shot by shot, and one click assembles the cut into the timeline. See [Creative Agent](creative-agent.md).
 
 ### Credit
-The unit of NodeTool's hosted balance. Credits are spent only by calls through the `nodetool` provider on the hosted cloud. Calls on your own provider keys never use them. See [Costs and Credits](costs-and-credits.md).
+The unit of Wisa's hosted balance. Credits are spent only by calls through the `nodetool` provider on the hosted cloud. Calls on your own provider keys never use them. See [Costs and Credits](costs-and-credits.md).
 
 ### Director
 The agent in the Creative Agent pipeline that turns a brief into a typed screenplay of scenes and shots. See [Creative Agent](creative-agent.md).
@@ -156,7 +156,7 @@ The agent in the Creative Agent pipeline that turns a brief into a typed screenp
 A reusable character, location, style, or prop that you define once and cast into shots so it stays consistent. Earlier versions called it an entity. See [References](entities.md).
 
 ### MCP (Model Context Protocol)
-An open protocol for giving an agent tools. NodeTool runs as an MCP server, so Claude Code, Codex, Cursor, and other clients can use workflows, assets, and editors. See [MCP Server](mcp-server.md).
+An open protocol for giving an agent tools. Wisa runs as an MCP server, so Claude Code, Codex, Cursor, and other clients can use workflows, assets, and editors. See [MCP Server](mcp-server.md).
 
 ### Memory
 Short notes that an agent saves in one conversation and recalls in later ones, such as project facts, decisions, and references to assets it made. See [Memory](memory.md).
@@ -182,7 +182,7 @@ The part of the server that answers requests from the app: saving and loading wo
 *Technical: Node.js HTTP server (via `@nodetool-ai/websocket`) handling the OpenAI-compatible `/v1/chat/completions` endpoint and REST routes such as `/api/workflows`.*
 
 ### Proxy
-An optional service in front of NodeTool for routing and TLS in production deployments.
+An optional service in front of Wisa for routing and TLS in production deployments.
 
 *Technical: Reverse proxy that terminates TLS and forwards to the API server.*
 
@@ -196,7 +196,7 @@ An identifier that tracks a conversation in Chat. Each chat thread has its own h
 ## Data & Storage
 
 ### Asset
-A file NodeTool stores: an image, audio, video, document, or 3D model. Assets can be reused across workflows, sketches, timelines, and chats.
+A file Wisa stores: an image, audio, video, document, or 3D model. Assets can be reused across workflows, sketches, timelines, and chats.
 
 ### Collection
 A searchable store of documents used for RAG.
@@ -211,7 +211,7 @@ A special database that stores text as mathematical vectors, enabling semantic s
 ### RAG (Retrieval-Augmented Generation)
 A model answers using your own documents as context. It retrieves relevant snippets first, then generates an answer from them.
 
-*In NodeTool: Use the Hybrid Search node to retrieve documents, then pass them to an Agent node through a Template node.*
+*In Wisa: Use the Hybrid Search node to retrieve documents, then pass them to an Agent node through a Template node.*
 
 ### Embedding
 A list of numbers (a vector) that represents text or an image. Similar content has similar vectors, which enables semantic search.
@@ -226,17 +226,17 @@ A setting that controls how varied a model's output is. Low values (0.0–0.3) g
 Reducing the numeric precision of a model's weights to shrink it. A Q4 model uses 4-bit weights (smaller, less accurate) and Q8 uses 8-bit (larger, more accurate). Quantized models fit on hardware with less memory.
 
 ### Fine-tuning
-The process of further training an existing AI model on your own data to specialize it for a particular task. NodeTool can use fine-tuned models from providers like HuggingFace or OpenAI.
+The process of further training an existing AI model on your own data to specialize it for a particular task. Wisa can use fine-tuned models from providers like HuggingFace or OpenAI.
 
 ---
 
 ## Development Terms
 
 ### DAG (Directed Acyclic Graph)
-The structure of a workflow. Data flows one way and the graph has no cycles. NodeTool derives the execution order from the connections.
+The structure of a workflow. Data flows one way and the graph has no cycles. Wisa derives the execution order from the connections.
 
 ### DSL (Domain Specific Language)
-NodeTool's TypeScript API (`@nodetool-ai/dsl`) for building workflows in code. See the [TypeScript DSL guide](developer/ts-dsl-guide.md).
+Wisa's TypeScript API (`@nodetool-ai/dsl`) for building workflows in code. See the [TypeScript DSL guide](developer/ts-dsl-guide.md).
 
 ### Node Pack
 A bundle of related nodes you install to add capabilities. See [Node Packs](node-packs.md).

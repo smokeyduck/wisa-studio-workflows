@@ -2,10 +2,10 @@
 layout: page
 title: "Changelog"
 permalink: /changelog
-description: "How NodeTool releases are published, where to read the full changelog, and a summary of the last three months of changes."
+description: "How Wisa releases are published, where to read the full changelog, and a summary of the last three months of changes."
 ---
 
-NodeTool publishes its changes in two places.
+Wisa publishes its changes in two places.
 
 | Where | What it holds |
 |-------|---------------|

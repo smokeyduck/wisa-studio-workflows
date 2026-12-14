@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Workflow Debugging Guide"
-description: "Learn how to debug NodeTool workflows, inspect data between nodes, and troubleshoot errors."
+description: "Learn how to debug Wisa workflows, inspect data between nodes, and troubleshoot errors."
 ---
 
 Debug a workflow by reading node status, adding Preview nodes, checking logs, and isolating the failing node. Prerequisites: a workflow open in the [editor]({{ '/workflow-editor' | relative_url }}).
@@ -150,8 +150,8 @@ Compare two entries in the **Versions** panel and look at the nodes and connecti
 
 ## Getting More Help
 
-1. **Click Report on the failed node.** The form collects the error, the node's settings, the workflow and the logs. The hosted app sends it to the NodeTool team. A local install saves a zip you drag into a pre-filled GitHub issue. See [Report a Bug from inside NodeTool](troubleshooting.md#report-a-bug-from-inside-nodetool).
-2. **Ask on [Discord](https://discord.gg/WmQTWZRcYE)** with an exported copy of the workflow, a screenshot, and your OS and NodeTool version.
+1. **Click Report on the failed node.** The form collects the error, the node's settings, the workflow and the logs. The hosted app sends it to the Wisa team. A local install saves a zip you drag into a pre-filled GitHub issue. See [Report a Bug from inside Wisa](troubleshooting.md#report-a-bug-from-inside-wisa).
+2. **Ask on [Discord](https://discord.gg/WmQTWZRcYE)** with an exported copy of the workflow, a screenshot, and your OS and Wisa version.
 
 To debug from code, with workflow JSON, server logs, and the command line, see [Debugging Workflows from Code](developer/workflow-debugging.md).
 

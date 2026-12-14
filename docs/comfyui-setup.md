@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "ComfyUI Setup: Endpoint and Ports"
-description: "Point NodeTool's ComfyUI nodes at a server: a ComfyUI on your computer or another machine on your network, Comfy Cloud, or a rented GPU."
+description: "Point Wisa's ComfyUI nodes at a server: a ComfyUI on your computer or another machine on your network, Comfy Cloud, or a rented GPU."
 ---
 
-This page covers connecting NodeTool to a ComfyUI server and what that server must have installed.
+This page covers connecting Wisa to a ComfyUI server and what that server must have installed.
 
 > **Runs:** on your computer, another machine, a rented GPU, or Comfy Cloud. **Needs:** a Comfy key for Comfy Cloud, nothing for a local ComfyUI. The default local address is `127.0.0.1:8188`.
 {: .callout-note}
@@ -46,17 +46,17 @@ No credential is sent, so the server has to accept requests without one.
 
 ### Where `127.0.0.1` is resolved from
 
-The ComfyUI nodes run on the NodeTool server, not in your browser tab.
-`127.0.0.1:8188` means port 8188 on the machine running the NodeTool server. In
+The ComfyUI nodes run on the Wisa server, not in your browser tab.
+`127.0.0.1:8188` means port 8188 on the machine running the Wisa server. In
 the desktop app that server runs on your computer, so a local ComfyUI is reached
-with the default. If your NodeTool server runs somewhere else, such as a Docker
+with the default. If your Wisa server runs somewhere else, such as a Docker
 container or a self-hosted machine, that machine must be able to reach ComfyUI,
 and `127.0.0.1` there means that machine.
 
 ### ComfyUI on another machine on your network
 
 A ComfyUI that listens only on its own machine cannot be reached from any other
-machine, including the one running NodeTool. ComfyUI has a `--listen` option that
+machine, including the one running Wisa. ComfyUI has a `--listen` option that
 makes it accept connections from the network, and `--port` changes the port from
 8188. Both belong to ComfyUI, so see [ComfyUI's documentation](https://docs.comfy.org)
 for the exact syntax and for install steps.
@@ -69,13 +69,13 @@ so keep it on a network you trust.
 
 ## On a rented GPU
 
-Open the Workers panel and select **Start** beside a model. NodeTool rents a
+Open the Workers panel and select **Start** beside a model. Wisa rents a
 RunPod GPU from a tested template and tries the next GPU when RunPod has no
 capacity. When the row shows **Ready**, copy its URL into the `endpoint` of
 **Run ComfyUI Workflow**. The first start can take several minutes.
 
 The GPU shuts down after the time shown on the card and deletes its files, while
-the NodeTool server runs. Anyone with the URL can use it. MiniMax H3 is tested.
+the Wisa server runs. Anyone with the URL can use it. MiniMax H3 is tested.
 Wan 2.2 and LTX 2.3 are untested.
 
 Other ways to run ComfyUI on a rented GPU, including keeping it private behind a
@@ -107,8 +107,8 @@ minutes per job, 60 on Pro. Provider details are in
 ## What the server must already have
 
 A workflow in API format names its checkpoints, LoRAs, VAEs, and node classes by
-string. The ComfyUI that runs the workflow resolves those names, not NodeTool.
-NodeTool downloads no weights and installs no extensions.
+string. The ComfyUI that runs the workflow resolves those names, not Wisa.
+Wisa downloads no weights and installs no extensions.
 
 So the server needs, before the first run:
 
@@ -127,9 +127,9 @@ offending node. The full message list is in [Troubleshooting](comfyui.md#trouble
 
 ### Checking what is there
 
-NodeTool cannot list what a ComfyUI server has installed. Open ComfyUI's own UI
+Wisa cannot list what a ComfyUI server has installed. Open ComfyUI's own UI
 on that address and check the loader dropdowns. For Comfy Cloud there is nothing to
-check from NodeTool, because what is installed is Comfy's business. That is why
+check from Wisa, because what is installed is Comfy's business. That is why
 the provider adds no models to the model pickers, as
 [Providers › Comfy Cloud](providers.md#comfy-cloud) notes.
 
@@ -170,7 +170,7 @@ reachable but missing something the workflow names.
 ## Related
 
 - [ComfyUI](comfyui.md): the three nodes, the loader, and the outputs
-- [ComfyUI Recipes](comfyui-recipes.md): worked examples of ComfyUI nodes inside NodeTool graphs
+- [ComfyUI Recipes](comfyui-recipes.md): worked examples of ComfyUI nodes inside Wisa graphs
 - [Worker Deployment](worker-deployment.md#comfyui-on-a-worker): renting a GPU and running ComfyUI on a worker
 - [ComfyUI from Code](developer/comfyui.md): the v2 API, the worker bridge, and running without the editor
 - [Providers](providers.md): Comfy Cloud alongside every other provider, and where keys go

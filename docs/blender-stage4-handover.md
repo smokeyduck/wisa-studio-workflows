@@ -24,7 +24,7 @@ Stage 4 is not part of #5570 and needs its own PR.
 file under `blender_ops/` as an extra blob keyed by relative path
 (`run_job.py`, `framing.py`, `ops/render_image.py`, …). The worker writes them
 into its scratch directory and runs `run_job.py`, so a worker image carries
-Blender and nothing from NodeTool, and cannot drift from the release that
+Blender and nothing from Wisa, and cannot drift from the release that
 issued the job. `executeBlender` keeps these blobs outside `job.inputs` and
 rejects a blob whose key collides with a declared input. `BlenderExecutorError`
 codes map to `BlenderJobError` one for one, and an unknown code keeps the

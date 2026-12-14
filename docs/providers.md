@@ -1,19 +1,19 @@
 ---
 layout: page
-title: "Connect OpenAI, Anthropic, Gemini & Ollama to NodeTool"
+title: "Connect OpenAI, Anthropic, Gemini & Ollama to Wisa"
 description: "Provider reference: what each provider offers, the secret it needs, local servers, and what happens on a missing key or rate limit."
 ---
 
 Open **Settings → Models & Providers**, find the provider, and paste its key. The provider's models then appear in every model dropdown. A **Test** button on each card checks that the key works. See [Getting keys in](#getting-keys-in) for the sign-in dialog and the command line.
 
-> **Runs:** cloud for API providers, local for Ollama, vLLM, LM Studio, llama.cpp, ACE-Step, Wan2GP, and Transformers.js. **Needs:** one secret per cloud provider (named in each section), none for local servers. **Billing:** the provider bills you directly with no NodeTool markup. Only the `nodetool` provider, which exists in NodeTool's hosted cloud, is the exception (see [NodeTool managed models](#nodetool-managed-models)).
+> **Runs:** cloud for API providers, local for Ollama, vLLM, LM Studio, llama.cpp, ACE-Step, Wan2GP, and Transformers.js. **Needs:** one secret per cloud provider (named in each section), none for local servers. **Billing:** the provider bills you directly with no Wisa markup. Only the `nodetool` provider, which exists in Wisa's hosted cloud, is the exception (see [Wisa managed models](#wisa-managed-models)).
 {: .callout-note}
 
 [Models & Providers](models-and-providers.md) lists which models exist for each task, and [Local Models](models.md) covers what runs on your machine. This page says which key each provider needs and what it offers. Self-hosting or setting up a cloud account such as Azure, Bedrock, or Vertex AI? See [Cloud account configuration](developer/providers/index.md#cloud-account-configuration).
 
 ## Capability matrix
 
-A blank cell means the provider does not offer that task through NodeTool's generic nodes. Providers are grouped as in [Models & Providers](models-and-providers.md#text--chat-models-llms). Find a provider by name in the group tables below.
+A blank cell means the provider does not offer that task through Wisa's generic nodes. Providers are grouped as in [Models & Providers](models-and-providers.md#text--chat-models-llms). Find a provider by name in the group tables below.
 
 ### Major cloud providers (direct)
 
@@ -187,11 +187,11 @@ Moonshot runs Kimi chat models. Text only. Cloud only, keyed by `KIMI_API_KEY`. 
 
 ### Sarvam AI
 
-Sarvam AI covers chat, text-to-speech (Bulbul models), and speech-to-text (Saaras models) with a focus on Indian languages. Cloud only, keyed by `SARVAM_API_KEY`. Sarvam's translation, transliteration, and batch speech-to-text APIs are not available in NodeTool.
+Sarvam AI covers chat, text-to-speech (Bulbul models), and speech-to-text (Saaras models) with a focus on Indian languages. Cloud only, keyed by `SARVAM_API_KEY`. Sarvam's translation, transliteration, and batch speech-to-text APIs are not available in Wisa.
 
 ### MiniMax
 
-MiniMax covers chat, image (Image-01), video (Hailuo 2.3), text-to-speech, and music generation with Music 3.0 and covers of a reference song. Speech recognition and embeddings are not available through NodeTool, so use another provider for those. Cloud only, keyed by `MINIMAX_API_KEY`. Set `MINIMAX_REGION` to `china` for a key from the mainland platform. See the [MiniMax provider guide](developer/providers/minimax.md).
+MiniMax covers chat, image (Image-01), video (Hailuo 2.3), text-to-speech, and music generation with Music 3.0 and covers of a reference song. Speech recognition and embeddings are not available through Wisa, so use another provider for those. Cloud only, keyed by `MINIMAX_API_KEY`. Set `MINIMAX_REGION` to `china` for a key from the mainland platform. See the [MiniMax provider guide](developer/providers/minimax.md).
 
 ### Z.ai
 
@@ -280,19 +280,19 @@ HuggingFace sends chat, image, text-to-video, speech, transcription, and embeddi
 
 Codex reaches GPT chat models and GPT Image generation through your ChatGPT sign-in instead of an API key, and usage bills against that subscription. Sign in with the **Codex** card in **Settings → Models & Providers**. No `OPENAI_API_KEY` is needed. The `codex` nodes are Web Search and Create Image. Embeddings, moderation, speech, transcription, translation, and realtime nodes need an API key and stay in `openai`.
 
-The `nodetool` command line also uses the Codex CLI's login. Run `codex login` and choose ChatGPT, and `--provider codex` works without a NodeTool sign-in. NodeTool reads `$CODEX_HOME/auth.json` (`~/.codex/auth.json` by default) and writes refreshed tokens back to it, so both tools stay signed in. A NodeTool sign-in comes first, then `CODEX_ACCESS_TOKEN`, then the Codex CLI login. The server and desktop app read only the NodeTool sign-in. Without `--model`, a Codex run uses the first model your account's Codex catalog lists, because the models on offer differ by ChatGPT plan.
+The `nodetool` command line also uses the Codex CLI's login. Run `codex login` and choose ChatGPT, and `--provider codex` works without a Wisa sign-in. Wisa reads `$CODEX_HOME/auth.json` (`~/.codex/auth.json` by default) and writes refreshed tokens back to it, so both tools stay signed in. A Wisa sign-in comes first, then `CODEX_ACCESS_TOKEN`, then the Codex CLI login. The server and desktop app read only the Wisa sign-in. Without `--model`, a Codex run uses the first model your account's Codex catalog lists, because the models on offer differ by ChatGPT plan.
 
 ### Claude Agent SDK
 
-Claude Agent SDK reaches Claude through your local, signed-in Claude Code, and usage bills against your Claude subscription instead of per-token API spend. Install [Claude Code](https://claude.com/claude-code) first. NodeTool finds it automatically, or you can set **CLAUDE_CLI_PATH** in Settings → Integrations. There is no API key. Sign in with the **Claude Code** card in **Settings → Models & Providers**. It supports tool calls and inline PNG, JPEG, GIF, or WebP images. A remote image URL is rejected, so resolve media references first. It is not available in NodeTool's hosted cloud because it needs a program on your computer. See the [Anthropic provider guide](developer/providers/anthropic.md).
+Claude Agent SDK reaches Claude through your local, signed-in Claude Code, and usage bills against your Claude subscription instead of per-token API spend. Install [Claude Code](https://claude.com/claude-code) first. Wisa finds it automatically, or you can set **CLAUDE_CLI_PATH** in Settings → Integrations. There is no API key. Sign in with the **Claude Code** card in **Settings → Models & Providers**. It supports tool calls and inline PNG, JPEG, GIF, or WebP images. A remote image URL is rejected, so resolve media references first. It is not available in Wisa's hosted cloud because it needs a program on your computer. See the [Anthropic provider guide](developer/providers/anthropic.md).
 
 ### Antigravity
 
-Antigravity reaches the models in Google's Antigravity CLI, including Gemini, on your signed-in Antigravity account. There is no API key. In a local NodeTool, open **Settings → Models & providers → Antigravity** and select **Install Antigravity**. Then copy the sign-in command into a terminal, complete Google sign-in, and select **Refresh models**. The model list is whatever the CLI reports, with effort level part of each model name (for example `gemini-3.1-pro-high`). Prompts must be text, because a message with images fails. Image generation takes tens of seconds. NodeTool blocks the CLI's own shell and file tools. It is not available in NodeTool's hosted cloud.
+Antigravity reaches the models in Google's Antigravity CLI, including Gemini, on your signed-in Antigravity account. There is no API key. In a local Wisa, open **Settings → Models & providers → Antigravity** and select **Install Antigravity**. Then copy the sign-in command into a terminal, complete Google sign-in, and select **Refresh models**. The model list is whatever the CLI reports, with effort level part of each model name (for example `gemini-3.1-pro-high`). Prompts must be text, because a message with images fails. Image generation takes tens of seconds. Wisa blocks the CLI's own shell and file tools. It is not available in Wisa's hosted cloud.
 
 ### GitHub Copilot
 
-GitHub Copilot reaches the models your Copilot account offers through the GitHub Copilot CLI. There is no API key. Install the CLI (`npm install -g @github/copilot`), then run `copilot login` once in a terminal. The model list comes from your account, and `auto` lets Copilot pick. Prompts must be text. Copilot does not generate images here. NodeTool blocks the CLI's shell, file, and URL tools, so the CLI reaches only the tools NodeTool offers.
+GitHub Copilot reaches the models your Copilot account offers through the GitHub Copilot CLI. There is no API key. Install the CLI (`npm install -g @github/copilot`), then run `copilot login` once in a terminal. The model list comes from your account, and `auto` lets Copilot pick. Prompts must be text. Copilot does not generate images here. Wisa blocks the CLI's shell, file, and URL tools, so the CLI reaches only the tools Wisa offers.
 
 ## Media specialists
 
@@ -342,7 +342,7 @@ UseAPI generates image and video through your own Google Flow and Dreamina accou
 
 ### vgenv
 
-vgenv is an independent API for MiniMax H3 video, not affiliated with MiniMax. It runs text-to-video, image-to-video with a first and optional last frame, and reference-to-video with up to nine ordered images, in Fast, Standard, Enhanced, and Quality tiers at 480p or 768p and 4 to 15 seconds. Prompts are sent as written. No chat. Cloud only, keyed by `VGENV_API_KEY`. vgenv bills each video from a prepaid balance when it starts and releases the hold if the job is cancelled or fails on its side. NodeTool cancels the job when you stop a run.
+vgenv is an independent API for MiniMax H3 video, not affiliated with MiniMax. It runs text-to-video, image-to-video with a first and optional last frame, and reference-to-video with up to nine ordered images, in Fast, Standard, Enhanced, and Quality tiers at 480p or 768p and 4 to 15 seconds. Prompts are sent as written. No chat. Cloud only, keyed by `VGENV_API_KEY`. vgenv bills each video from a prepaid balance when it starts and releases the hold if the job is cancelled or fails on its side. Wisa cancels the job when you stop a run.
 
 ### ToAPIs
 
@@ -354,19 +354,19 @@ The `kling` provider calls Kling AI (Kuaishou) directly. Video covers Kling 4.0,
 
 ### Black Forest Labs
 
-The `bfl` provider calls the Black Forest Labs API directly. Images cover FLUX 3.1 Image in quality and fast modes, FLUX 3 Image, FLUX 3 Image Klein, FLUX.2 [max], [pro], [flex], [klein] 9B and [klein] 4B, FLUX.1 Kontext [max] and [pro], and FLUX1.1 [pro] Ultra. All but Ultra edit from reference images, and FLUX 3.1 Image also inpaints with a mask. Video is FLUX 3 Video: text-to-video, image-to-video with a first and optional last frame, and extension at the end of a clip, at 5 to 20 seconds and 720p to 4K. FLUX 3 Max video is sold only through fal, so use the `fal_ai` provider for it. Results expire 10 minutes after they are ready, and NodeTool downloads them as soon as the task finishes. A stopped run stops waiting, but the task still finishes and is billed. No chat. Cloud only, keyed by `BFL_API_KEY` from the [BFL dashboard](https://dashboard.bfl.ai/).
+The `bfl` provider calls the Black Forest Labs API directly. Images cover FLUX 3.1 Image in quality and fast modes, FLUX 3 Image, FLUX 3 Image Klein, FLUX.2 [max], [pro], [flex], [klein] 9B and [klein] 4B, FLUX.1 Kontext [max] and [pro], and FLUX1.1 [pro] Ultra. All but Ultra edit from reference images, and FLUX 3.1 Image also inpaints with a mask. Video is FLUX 3 Video: text-to-video, image-to-video with a first and optional last frame, and extension at the end of a clip, at 5 to 20 seconds and 720p to 4K. FLUX 3 Max video is sold only through fal, so use the `fal_ai` provider for it. Results expire 10 minutes after they are ready, and Wisa downloads them as soon as the task finishes. A stopped run stops waiting, but the task still finishes and is billed. No chat. Cloud only, keyed by `BFL_API_KEY` from the [BFL dashboard](https://dashboard.bfl.ai/).
 
 
 ### Giky
 
-The `giky` provider calls [Giky API](https://gikyapi.com/docs/) with your own key and bills your prepaid Giky balance. It offers one model, Seedance 2.5, for image-to-video from a first frame and an optional last frame, at 4 to 30 seconds, 480p to 1080p, and the aspect ratios `adaptive`, 16:9, 9:16, 1:1, 4:3, 3:4 and 21:9. Giky prices it per second by resolution in its public [model catalog](https://gikyapi.com/api/catalog), so check the current rate there before a long clip. NodeTool uploads the frames to Giky's temporary storage, creates the task with an `Idempotency-Key`, and polls it every 5 seconds. A task in `needs_review` keeps being polled and is never resubmitted. If it is still under review when the wait ends, the run fails with that state so you can check it in the Giky dashboard. An insufficient balance (HTTP 402) or an idempotency conflict (HTTP 409) fails the run with that reason, and a rate limit (HTTP 429) is retried after `Retry-After`. NodeTool never falls back to another provider or model. A stopped run cancels a task that is still queued. A task already submitted upstream finishes and is billed. No chat. Cloud only, keyed by `GIKY_API_KEY`.
+The `giky` provider calls [Giky API](https://gikyapi.com/docs/) with your own key and bills your prepaid Giky balance. It offers one model, Seedance 2.5, for image-to-video from a first frame and an optional last frame, at 4 to 30 seconds, 480p to 1080p, and the aspect ratios `adaptive`, 16:9, 9:16, 1:1, 4:3, 3:4 and 21:9. Giky prices it per second by resolution in its public [model catalog](https://gikyapi.com/api/catalog), so check the current rate there before a long clip. Wisa uploads the frames to Giky's temporary storage, creates the task with an `Idempotency-Key`, and polls it every 5 seconds. A task in `needs_review` keeps being polled and is never resubmitted. If it is still under review when the wait ends, the run fails with that state so you can check it in the Giky dashboard. An insufficient balance (HTTP 402) or an idempotency conflict (HTTP 409) fails the run with that reason, and a rate limit (HTTP 429) is retried after `Retry-After`. Wisa never falls back to another provider or model. A stopped run cancels a task that is still queued. A task already submitted upstream finishes and is billed. No chat. Cloud only, keyed by `GIKY_API_KEY`.
 ### Comfy Cloud
 
 Comfy Cloud runs a ComfyUI workflow on cloud.comfy.org, with no local ComfyUI install or GPU. It is reached through the **Run ComfyUI Workflow (Comfy Cloud)** node rather than a model dropdown, because the graph you paste in names its own models. Cloud only, keyed by `COMFY_API_KEY` from [platform.comfy.org](https://platform.comfy.org). The same key also authenticates partner API nodes inside the graph. See [ComfyUI](comfyui.md).
 
 ### Cohere
 
-Cohere provides text embeddings (`embed-v4.0` and the English and multilingual v3 line). No chat and no reranking in NodeTool. Cloud only, keyed by `COHERE_API_KEY`.
+Cohere provides text embeddings (`embed-v4.0` and the English and multilingual v3 line). No chat and no reranking in Wisa. Cloud only, keyed by `COHERE_API_KEY`.
 
 ### Voyage AI
 
@@ -392,23 +392,23 @@ Rodin generates 3D assets from text or a reference image, through the **Text To 
 
 ### Ollama
 
-Ollama runs chat and embedding models on your computer, with no API key and no per-token cost. It is a separate program: install it from [ollama.com](https://ollama.com) and keep it running, because NodeTool does not ship or start it. Pull a model with `ollama pull <model>` and it appears in NodeTool. The server address is `http://127.0.0.1:11434` unless you change `OLLAMA_API_URL` in **Settings → Integrations → Local Model Servers**. See the [Ollama provider guide](developer/providers/ollama.md).
+Ollama runs chat and embedding models on your computer, with no API key and no per-token cost. It is a separate program: install it from [ollama.com](https://ollama.com) and keep it running, because Wisa does not ship or start it. Pull a model with `ollama pull <model>` and it appears in Wisa. The server address is `http://127.0.0.1:11434` unless you change `OLLAMA_API_URL` in **Settings → Integrations → Local Model Servers**. See the [Ollama provider guide](developer/providers/ollama.md).
 
 ### vLLM
 
-vLLM connects NodeTool to a vLLM server you host, for chat, embeddings, and transcription. Models appear once the server address is set. vLLM does not report which task a model is for, so every served model is offered for each task and the server rejects an unsupported call. Set `VLLM_BASE_URL` (no default) and `VLLM_API_KEY` if your deployment requires one. See [Local Inference](developer/providers/local-inference.md).
+vLLM connects Wisa to a vLLM server you host, for chat, embeddings, and transcription. Models appear once the server address is set. vLLM does not report which task a model is for, so every served model is offered for each task and the server rejects an unsupported call. Set `VLLM_BASE_URL` (no default) and `VLLM_API_KEY` if your deployment requires one. See [Local Inference](developer/providers/local-inference.md).
 
 ### LM Studio
 
-LM Studio connects to the local server in LM Studio's desktop app. Enable it under LM Studio → Local Server and NodeTool picks up loaded models. The default address is `http://127.0.0.1:1234`, changed with `LMSTUDIO_API_URL`. `LMSTUDIO_API_KEY` is optional. See [Local Inference](developer/providers/local-inference.md).
+LM Studio connects to the local server in LM Studio's desktop app. Enable it under LM Studio → Local Server and Wisa picks up loaded models. The default address is `http://127.0.0.1:1234`, changed with `LMSTUDIO_API_URL`. `LMSTUDIO_API_KEY` is optional. See [Local Inference](developer/providers/local-inference.md).
 
 ### llama.cpp
 
-llama.cpp connects NodeTool to a `llama-server` you run, for chat. Tool calling works for any model it serves. Set `LLAMA_CPP_URL` (required, no default). See [Local Inference](developer/providers/local-inference.md).
+llama.cpp connects Wisa to a `llama-server` you run, for chat. Tool calling works for any model it serves. Set `LLAMA_CPP_URL` (required, no default). See [Local Inference](developer/providers/local-inference.md).
 
 ### llama.cpp local
 
-llama.cpp local runs GGUF models inside NodeTool, with no separate server. It serves chat and embeddings. Install it from the Package Manager. Models are GGUF files in the shared llama.cpp cache and the Hugging Face cache. To add other folders, such as a ComfyUI `models` folder, set `MODEL_FOLDERS` in the **Folders** settings. Every GGUF language model found there appears in the model picker. The picker also offers GGUF models to download. `NODE_LLAMA_CPP_GPU_BACKEND` selects `auto`, `metal`, `cuda`, `vulkan`, or `cpu`. No key. Local only.
+llama.cpp local runs GGUF models inside Wisa, with no separate server. It serves chat and embeddings. Install it from the Package Manager. Models are GGUF files in the shared llama.cpp cache and the Hugging Face cache. To add other folders, such as a ComfyUI `models` folder, set `MODEL_FOLDERS` in the **Folders** settings. Every GGUF language model found there appears in the model picker. The picker also offers GGUF models to download. `NODE_LLAMA_CPP_GPU_BACKEND` selects `auto`, `metal`, `cuda`, `vulkan`, or `cpu`. No key. Local only.
 
 ### stable-diffusion.cpp
 
@@ -418,15 +418,15 @@ stable-diffusion.cpp generates images locally: text-to-image and image-to-image.
 
 ### ACE-Step
 
-ACE-Step (provider id `acestep`) generates music for the timeline's music mode: text-to-music, repaint and lego (add an instrument to a mix). It starts the `ace-server` binary from the `acestep` runtime package on the first request, or uses the server `ACESTEP_SERVER_URL` names. Install it from **Tools → Package Manager → Engines & tools**, or run `nodetool runtime add acestep`. `ACESTEP_SERVER_PATH` selects another `ace-server`, and `ACESTEP_MODELS_DIR` another folder of ACE-Step GGUF files. The model files come from `Serveurperso/ACE-Step-1.5-GGUF`. The first-run set is the text encoder, the language model, the turbo DiT and the VAE. The base DiT downloads on the first Add instrument. The catalog is in `packages/config/src/acestep-models.ts`, and the provider routes turbo for text-to-music and repaint, base for lego. NodeTool builds `ace-server` for macOS on Apple silicon only. The native timeline runs the install and the model download through the `acestep_*` commands of the [WebSocket API](websocket-api.md#rpc-commands). No key. Local only.
+ACE-Step (provider id `acestep`) generates music for the timeline's music mode: text-to-music, repaint and lego (add an instrument to a mix). It starts the `ace-server` binary from the `acestep` runtime package on the first request, or uses the server `ACESTEP_SERVER_URL` names. Install it from **Tools → Package Manager → Engines & tools**, or run `nodetool runtime add acestep`. `ACESTEP_SERVER_PATH` selects another `ace-server`, and `ACESTEP_MODELS_DIR` another folder of ACE-Step GGUF files. The model files come from `Serveurperso/ACE-Step-1.5-GGUF`. The first-run set is the text encoder, the language model, the turbo DiT and the VAE. The base DiT downloads on the first Add instrument. The catalog is in `packages/config/src/acestep-models.ts`, and the provider routes turbo for text-to-music and repaint, base for lego. Wisa builds `ace-server` for macOS on Apple silicon only. The native timeline runs the install and the model download through the `acestep_*` commands of the [WebSocket API](websocket-api.md#rpc-commands). No key. Local only.
 
 ### Wan2GP
 
-Wan2GP generates video, images, speech, and music through [Wan2GP](wan2gp.md): text-to-video, image-to-video, reference-to-video, text-to-image, image-to-image, text-to-speech (with voice cloning on models that take a reference voice), and text-to-music. Install it from **Tools → Package Manager → Engines & tools**. NodeTool then starts its server on demand, and the model picker downloads each model's files. To use a server you run yourself, set `WAN2GP_MCP_URL`. The model list is the server's own. Local only.
+Wan2GP generates video, images, speech, and music through [Wan2GP](wan2gp.md): text-to-video, image-to-video, reference-to-video, text-to-image, image-to-image, text-to-speech (with voice cloning on models that take a reference voice), and text-to-music. Install it from **Tools → Package Manager → Engines & tools**. Wisa then starts its server on demand, and the model picker downloads each model's files. To use a server you run yourself, set `WAN2GP_MCP_URL`. The model list is the server's own. Local only.
 
 ### Transformers.js
 
-Transformers.js runs small models inside NodeTool for chat, text-to-speech, music (MusicGen, instrumental only), transcription, and embeddings. Models download from the Hugging Face Hub on first use. Tool calling is off. No key. Local only. The matching workflow nodes are in [HuggingFace Integration](huggingface.md#transformersjs-nodes-local-no-key).
+Transformers.js runs small models inside Wisa for chat, text-to-speech, music (MusicGen, instrumental only), transcription, and embeddings. Models download from the Hugging Face Hub on first use. Tool calling is off. No key. Local only. The matching workflow nodes are in [HuggingFace Integration](huggingface.md#transformersjs-nodes-local-no-key).
 
 ### whisper.cpp
 
@@ -438,9 +438,9 @@ When the Python worker runs with a matching pack installed, it adds its own prov
 
 ## Custom and managed
 
-### NodeTool managed models
+### Wisa managed models
 
-The `nodetool` provider runs a curated model catalog on NodeTool's own keys and meters usage against a credit balance. It exists only in NodeTool's hosted cloud. Desktop and self-hosted installs do not have it and use your own keys for every provider here.
+The `nodetool` provider runs a curated model catalog on Wisa's own keys and meters usage against a credit balance. It exists only in Wisa's hosted cloud. Desktop and self-hosted installs do not have it and use your own keys for every provider here.
 
 ### Custom OpenAI-compatible endpoints
 
@@ -478,7 +478,7 @@ Beside text-to-music, providers can implement four operations on an existing son
 
 ## Getting keys in
 
-When a missing provider blocks you (a model dropdown, a node warning, the getting-started checklist), NodeTool opens the **Connect an AI provider** dialog. It groups providers under **Sign in with your account** (Claude subscription, OpenAI, Hugging Face) and **Use an API key**. On desktop it also points at Ollama for running locally at no cost. A pasted key is checked against the provider before it is saved. If the provider rejects it, the dialog does not save it unless you choose to. If the provider cannot be reached, the key is saved and the dialog says it is unverified.
+When a missing provider blocks you (a model dropdown, a node warning, the getting-started checklist), Wisa opens the **Connect an AI provider** dialog. It groups providers under **Sign in with your account** (Claude subscription, OpenAI, Hugging Face) and **Use an API key**. On desktop it also points at Ollama for running locally at no cost. A pasted key is checked against the provider before it is saved. If the provider rejects it, the dialog does not save it unless you choose to. If the provider cannot be reached, the key is saved and the dialog says it is unverified.
 
 ![Connect an AI provider](assets/screenshots/provider-onboarding-dialog.png)
 
@@ -486,7 +486,7 @@ When a missing provider blocks you (a model dropdown, a node warning, the gettin
 
 ![Models & Providers settings](assets/screenshots/settings-providers-test.png)
 
-NodeTool stores every key encrypted in a local database, not in a plaintext config file. See [Server Configuration](server-configuration.md#secret-storage-and-master-key) for how the encryption key is managed.
+Wisa stores every key encrypted in a local database, not in a plaintext config file. See [Server Configuration](server-configuration.md#secret-storage-and-master-key) for how the encryption key is managed.
 
 From the command line:
 
@@ -496,9 +496,9 @@ nodetool secrets list                   # list stored keys (values are never sho
 nodetool secrets get OPENAI_API_KEY     # print a stored value
 ```
 
-You can also set the variable in `.env.development.local` or your shell. A secret stored in NodeTool wins over an environment variable of the same name, and the environment variable is the fallback when nothing is stored. `FAL_KEY` is accepted in place of `FAL_API_KEY`. See [Environment files](server-configuration.md#environment-files) for the full load order.
+You can also set the variable in `.env.development.local` or your shell. A secret stored in Wisa wins over an environment variable of the same name, and the environment variable is the fallback when nothing is stored. `FAL_KEY` is accepted in place of `FAL_API_KEY`. See [Environment files](server-configuration.md#environment-files) for the full load order.
 
-Local providers (Ollama, vLLM, LM Studio, llama.cpp) take a server address instead of a key. Set it under **Settings → Integrations → Local Model Servers**. In NodeTool's hosted cloud these providers are not available. Self-hosting? See [Provider details for contributors](developer/providers/index.md#provider-details-for-contributors) for the environment variables.
+Local providers (Ollama, vLLM, LM Studio, llama.cpp) take a server address instead of a key. Set it under **Settings → Integrations → Local Model Servers**. In Wisa's hosted cloud these providers are not available. Self-hosting? See [Provider details for contributors](developer/providers/index.md#provider-details-for-contributors) for the environment variables.
 
 ## If it fails
 
@@ -522,11 +522,11 @@ The same records are readable from the terminal: `nodetool costs summary`, `cost
 
 ## Remaining credit
 
-The provider card in **Settings → Models & Providers** shows the credit left on the account, for providers whose API reports it to the key NodeTool already holds. Press **Test** on a card to read it again. Providers that report nothing show nothing, which means unknown, not unlimited.
+The provider card in **Settings → Models & Providers** shows the credit left on the account, for providers whose API reports it to the key Wisa already holds. Press **Test** on a card to read it again. Providers that report nothing show nothing, which means unknown, not unlimited.
 
 These providers report credit: OpenRouter, DeepSeek, Moonshot (Kimi), kie.ai, FAL, ElevenLabs, Meshy AI, Topaz, AtlasCloud, Evolink, Comfy Cloud, and Giky. OpenRouter reports only the spending cap left on a key, and FAL reports a balance only for a key with the billing permission.
 
-When a call fails because the account cannot pay, NodeTool marks that key out of credit for 15 minutes. A rate limit does not count. While a key is marked, the model finder skips the provider and says so. A balance read that shows credit again clears the mark.
+When a call fails because the account cannot pay, Wisa marks that key out of credit for 15 minutes. A rate limit does not count. While a key is marked, the model finder skips the provider and says so. A balance read that shows credit again clears the mark.
 
 OpenAI, Anthropic, Gemini, Groq, Mistral, xAI, Together AI, Replicate, Cohere, Hugging Face, MiniMax, Z.ai, and Cerebras do not report remaining credit to a regular API key. Codex and Claude Agent SDK run on subscription plans with no public usage figure. These providers rely on the payment-failure mark alone. Self-hosting? See [Credit balance endpoints](developer/providers/index.md#credit-balance-endpoints).
 
@@ -536,8 +536,8 @@ See the [Provider Guides](developer/providers/index.md) for how to add one.
 
 ## See also
 
-- [Installation](installation.md): install NodeTool on Windows, macOS, Linux
-- [Comparisons](comparisons.md): NodeTool vs. ComfyUI, n8n, Dify, Flowise, Langflow, Weavy
+- [Installation](installation.md): install Wisa on Windows, macOS, Linux
+- [Comparisons](comparisons.md): Wisa vs. ComfyUI, n8n, Dify, Flowise, Langflow, Weavy
 - [Chat API](chat-api.md): WebSocket API for chat interactions and provider routing
 - [Global Chat](global-chat.md) and [Agent Mode](global-chat.md#agent-mode): using providers interactively and through the planning agent
 - [Workflow API](workflow-api.md): building workflows with providers

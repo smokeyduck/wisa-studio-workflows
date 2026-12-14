@@ -13,8 +13,8 @@ All keys are under `pass3_33.projects.lifecycle` in
 | `confirmDeleteBody` (changed) | Delete {{projectName}} and all of its documents, conversations, jobs, and assets stored outside the project folder. |
 | `deleteFolderTrash` | The project folder moves to the trash. |
 | `deleteFolderRemove` | The project folder and every file in it are deleted from cloud storage. |
-| `deleteFolderKeep` | The project folder stays where it is with every file in it. NodeTool removes only the .nodetool folder inside it. |
-| `deleteFolderMissing` | The project folder cannot be reached, so NodeTool leaves it as it is. |
+| `deleteFolderKeep` | The project folder stays where it is with every file in it. Wisa removes only the .nodetool folder inside it. |
+| `deleteFolderMissing` | The project folder cannot be reached, so Wisa leaves it as it is. |
 | `folderMovedAsideTo` | The trash could not be reached. The project folder moved to {{path}}. |
 | `folderMovedAside` | The trash could not be reached. The project folder moved to the .trash folder in the projects folder. |
 | `folderTrashFailedAt` | The project folder could not be moved to the trash. It stays at {{path}}. |
@@ -52,4 +52,4 @@ Check four things in each language:
    after the copy is checked. It must not say that nothing is deleted.
 4. `{{project}}`, `{{folder}}`, `{{error}}`, `{{done}}`, `{{total}}`,
    `{{count}}`, `{{name}}`, `{{reason}}` and `{{path}}` are untouched, and
-   NodeTool, macOS and iCloud Drive stay as written.
+   Wisa, macOS and iCloud Drive stay as written.

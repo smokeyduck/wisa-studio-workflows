@@ -43,7 +43,7 @@ The shipped code answers both by keeping a process alive inside the graph, then 
                                           (state, next_fire_at, attempts, cost)
 ```
 
-One loop drives the middle. Everything on the left inserts or updates a row. Everything on the right is unchanged NodeTool.
+One loop drives the middle. Everything on the left inserts or updates a row. Everything on the right is unchanged Wisa.
 
 ---
 

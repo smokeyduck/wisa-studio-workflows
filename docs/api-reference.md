@@ -1,14 +1,14 @@
 ---
 layout: page
 title: "API Reference"
-description: "REST, WebSocket, and OpenAI-compatible API endpoints for NodeTool workflows, chat, and model access."
+description: "REST, WebSocket, and OpenAI-compatible API endpoints for Wisa workflows, chat, and model access."
 ---
 
 
 
 ## Server Architecture
 
-NodeTool runs a single Fastify HTTP + WebSocket server (`@nodetool-ai/websocket` — `packages/websocket/src/server.ts`). The same process serves:
+Wisa runs a single Fastify HTTP + WebSocket server (`@nodetool-ai/websocket` — `packages/websocket/src/server.ts`). The same process serves:
 
 - REST routes under `/api/*` (workflows, assets, storage, and the surfaces in the matrix below). Jobs, models, and settings are tRPC procedures, not REST. See [tRPC Procedures](#trpc-procedures).
 - OpenAI-compatible `/v1/chat/completions` and `/v1/models`.
@@ -49,7 +49,7 @@ For detailed schemas, see [Chat API](chat-api.md) and [Workflow API](workflow-ap
 | Examples  | `/api/workflows/examples/{package}/{example}` | `GET`  | none                                           | no                          | One example with its full `graph`, unlike the list; `404` when the package has no example by that name |
 | Triggers  | `/api/webhooks/{token}`           | `POST`            | `x-webhook-secret` header (no session)         | no                          | Deliver an event to a `webhook` trigger registration; wakes the workflow without waiting for the next poll |
 | Integrations | `/api/integrations/{provider}/link/start` | `POST`     | `NODETOOL_INTEGRATION_TOKEN` bearer (no session) | no                        | Mint a one-time link code and the URL that redeems it; 10-minute TTL |
-| Integrations | `/api/integrations/{provider}/link/complete` | `POST`  | `NODETOOL_INTEGRATION_TOKEN` bearer (no session) | no                        | Redeem a link code, binding the external account to a NodeTool user |
+| Integrations | `/api/integrations/{provider}/link/complete` | `POST`  | `NODETOOL_INTEGRATION_TOKEN` bearer (no session) | no                        | Redeem a link code, binding the external account to a Wisa user |
 | Integrations | `/api/integrations/{provider}/token` | `POST`            | `NODETOOL_INTEGRATION_TOKEN` bearer (no session) | no                        | Exchange a linked external id for a one-hour delegated user token; `409` in local single-user mode |
 | Integrations | `/api/integrations/{provider}/link` | `DELETE`           | `NODETOOL_INTEGRATION_TOKEN` bearer (no session) | no                        | Unlink an external account; `{"unlinked": false}` when it was not linked |
 | MCP OAuth | `/.well-known/oauth-protected-resource` | `GET`       | none                                           | no                          | RFC 9728 resource metadata for `/mcp`; `404` unless the flow is enabled. The path-inserted form `…/mcp` returns the same document |
@@ -448,7 +448,7 @@ curl -X POST "http://localhost:7777/api/webhooks/nosuchtoken" \
 
 A messaging bridge — the `nodetool telegram` bot, and later Discord — is not a
 browser and holds no user credential. It proves *which external account* is
-speaking, and the server decides which NodeTool user that is. The four
+speaking, and the server decides which Wisa user that is. The four
 `/api/integrations/{provider}/*` routes are that exchange. `{provider}` is
 `telegram` or `discord`; anything else is `400`.
 
@@ -565,7 +565,7 @@ Design and the bot's side of the flow:
 
 ### MCP OAuth Discovery
 
-For `/mcp`, NodeTool is both the OAuth authorization server and the protected
+For `/mcp`, Wisa is both the OAuth authorization server and the protected
 resource. An MCP client that meets a `401` on `/mcp` follows the
 `WWW-Authenticate` challenge to two discovery documents and takes the endpoint
 URLs from there — so a client needs no NodeTool-specific configuration beyond
@@ -581,7 +581,7 @@ curl "https://nodetool.example.com/.well-known/oauth-protected-resource"
   "authorization_servers": ["https://nodetool.example.com"],
   "scopes_supported": ["mcp"],
   "bearer_methods_supported": ["header"],
-  "resource_name": "NodeTool MCP"
+  "resource_name": "Wisa MCP"
 }
 ```
 
@@ -634,7 +634,7 @@ stays the alternative for a client that does not do OAuth. See
 
 ### Chat API (OpenAI-Compatible)
 
-NodeTool exposes OpenAI-compatible endpoints, so you can use standard OpenAI clients:
+Wisa exposes OpenAI-compatible endpoints, so you can use standard OpenAI clients:
 
 ```bash
 # Simple chat completion
@@ -981,7 +981,7 @@ holds a Final Cut Pro 7 XML (xmeml) sequence, such as Premiere Pro's
 File > Export > Final Cut Pro XML zipped with its media. Media is matched by
 file name in any folder of the zip. The response adds `format: "premiere_xml"`,
 `missing_clips` (clips whose file was not in the zip), and `warnings` (what
-had no NodeTool counterpart, such as transitions or nested sequences).
+had no Wisa counterpart, such as transitions or nested sequences).
 
 `POST /api/timelines/import-zip` reads the zip back as a multipart form. `file`
 is required; `project_id` defaults to `"default"` (no project) and `name`
@@ -1113,7 +1113,7 @@ on an audio clip: `count` abs-max values of channel 0 (1 to 20000, default
 ```
 
 libav decodes the asset as a stream, in process, reading a local file in place. The result
-is cached under the NodeTool cache directory, keyed by the asset, the file's
+is cached under the Wisa cache directory, keyed by the asset, the file's
 size and mtime (or the row's `updated_at` on a store with no local file), and
 `count`, so a file changed in place gets new peaks. The `x-peaks-cache` header
 is `hit` or `miss`. A non-media asset or a bad `count` is a `400`, an asset you
@@ -1243,7 +1243,7 @@ string `"credits"`:
 ```
 
 A provider that refuses the key still answers `200`, with the reason spelled out
-— the SPA treats a gateway status as a bug in NodeTool, so the failure is carried
+— the SPA treats a gateway status as a bug in Wisa, so the failure is carried
 in the body instead:
 
 ```json
@@ -1440,7 +1440,7 @@ not a REST route.
 
 ### Installing a Shipped Example App
 
-NodeTool ships a set of curated mini apps. They are `ApplicationBundle` files on
+Wisa ships a set of curated mini apps. They are `ApplicationBundle` files on
 disk rather than database rows, so listing and reading one touches no user data.
 The routes still sit behind session auth, and installing one writes into the
 caller's library.
@@ -1631,7 +1631,7 @@ An id the caller does not own is also a `404`. The CLI wraps the same call as
 ### Exporting an App as a Standalone Project
 
 `GET /api/applications/{id}/export-project` returns the app as a JavaScript
-project that runs without NodeTool, zipped under a `<project-name>/` folder.
+project that runs without Wisa, zipped under a `<project-name>/` folder.
 `?released=1` exports the released snapshot, as for `export-bundle`.
 
 ```bash
@@ -1768,7 +1768,7 @@ to disk; see [CLI](cli.md#nodetool-app-debug-application_id_or_file).
 The web app reads and writes boards over `/trpc/storyboards.*`. `GET
 /api/storyboards/{id}/export-zip` is the one non-tRPC door, because the body is
 a binary archive rather than JSON. Reach for it to hand a board to someone
-without a NodeTool account — a director, a client, a review thread.
+without a Wisa account — a director, a client, a review thread.
 
 ```bash
 curl "http://localhost:7777/api/storyboards/<storyboard_id>/export-zip" \
@@ -1830,7 +1830,7 @@ revision, the same build the agent's `build_native_game` capability makes (see
 [Game Editor](game-editor.md)).
 
 `GET /api/games/{id}/export-zip` streams the build as a zip. Reach for it to
-hand a playable game to someone without a NodeTool account.
+hand a playable game to someone without a Wisa account.
 
 ```bash
 curl "http://localhost:7777/api/games/<game_id>/export-zip?target=web" \
@@ -3096,7 +3096,7 @@ async function runWorkflow(workflowId, params) {
 // For real-time progress, run the workflow over the WebSocket endpoint instead.
 // See the WebSocket API page and examples/workflow_runner/js/workflow-runner.js.
 
-// Using OpenAI SDK (works with NodeTool!)
+// Using OpenAI SDK (works with Wisa!)
 import OpenAI from 'openai';
 
 const openai = new OpenAI({
@@ -3138,7 +3138,7 @@ print("Outputs:", result["outputs"])
 
 # For real-time progress, run the workflow over the WebSocket endpoint instead.
 
-# Use with OpenAI Python SDK (works with NodeTool!)
+# Use with OpenAI Python SDK (works with Wisa!)
 from openai import OpenAI
 
 client = OpenAI(api_key=TOKEN, base_url=f"{BASE_URL}/v1")

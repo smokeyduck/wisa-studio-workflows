@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Google Gemini: Add Models"
-description: "How to add new Gemini text, image, Veo and Omni video, and Lyria music models to NodeTool's Gemini provider."
+description: "How to add new Gemini text, image, Veo and Omni video, and Lyria music models to Wisa's Gemini provider."
 ---
 
 The Gemini provider supports seven modalities: text/chat, image generation, video generation, music generation, TTS, ASR, and embeddings. Language models are auto-discovered from the API; every other modality uses a hand-maintained array in the provider file.
@@ -70,7 +70,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/models?key=$GEMINI_API_KE
   | jq '[.models[] | select(.supportedGenerationMethods[] | contains("generateContent")) | .name]'
 ```
 
-Token/chat cost is priced through `@pydantic/genai-prices`. NodeTool maps the `"gemini"` provider to `"google"` in `GENAI_PROVIDER_MAP`.
+Token/chat cost is priced through `@pydantic/genai-prices`. Wisa maps the `"gemini"` provider to `"google"` in `GENAI_PROVIDER_MAP`.
 
 ### 2. Image model
 

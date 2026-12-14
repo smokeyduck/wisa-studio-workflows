@@ -2,10 +2,10 @@
 layout: page
 title: "Portable Workflow Runner"
 permalink: /developer/workflow-runner
-description: "Run a NodeTool workflow graph from a Web-standard request handler on Node, Bun, Deno, Vercel, Cloudflare Workers, or in the browser."
+description: "Run a Wisa workflow graph from a Web-standard request handler on Node, Bun, Deno, Vercel, Cloudflare Workers, or in the browser."
 ---
 
-`@nodetool-ai/workflow-runner` runs a workflow graph without the NodeTool server. It wraps the kernel `WorkflowRunner` in two things: an async generator that yields live messages, and a `(Request) => Response` handler that streams those messages as Server-Sent Events. Both use only Web-standard APIs, so the same code runs on serverless and edge platforms. A separate `./browser` entry runs graphs inside a web page.
+`@nodetool-ai/workflow-runner` runs a workflow graph without the Wisa server. It wraps the kernel `WorkflowRunner` in two things: an async generator that yields live messages, and a `(Request) => Response` handler that streams those messages as Server-Sent Events. Both use only Web-standard APIs, so the same code runs on serverless and edge platforms. A separate `./browser` entry runs graphs inside a web page.
 
 You supply the graph, a node registry, and optionally a processing context. Storage, secrets, and the cache come in through the context.
 
@@ -212,7 +212,7 @@ The curated browser set is `ALL_BROWSER_NODES`, exported from `@nodetool-ai/base
 - Nodes that need native modules, subprocesses, or the file system run only on `node`. The Blender nodes are an example. See [Blender Nodes](../blender.md).
 - Browser runs cover only browser-tagged nodes. Graphs that use other nodes must run on a server.
 - The handler sends no authentication and does not limit request size or run time. Add checks in `beforeRun` and in your platform.
-- The request body is JSON, and the response is Server-Sent Events as text. It does not use the MsgPack WebSocket protocol of the NodeTool server.
+- The request body is JSON, and the response is Server-Sent Events as text. It does not use the MsgPack WebSocket protocol of the Wisa server.
 - There is no persistence. Jobs, assets, and run history are not stored unless you pass a context with storage.
 - Request cancellation passes through `req.signal`. A client that disconnects stops the run.
 

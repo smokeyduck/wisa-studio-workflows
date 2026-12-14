@@ -1,4 +1,4 @@
-// NodeTool Documentation Theme - Interactive JavaScript
+// Wisa Documentation Theme - Interactive JavaScript
 // Keeps the cyberpunk aesthetic while improving performance and accessibility.
 
 (function() {

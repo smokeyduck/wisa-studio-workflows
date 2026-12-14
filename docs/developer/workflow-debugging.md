@@ -73,7 +73,7 @@ diff working_workflow.json broken_workflow.json
 
 ## Server logs
 
-When you run NodeTool from the command line, `nodetool serve` accepts only `--host` and `--port`. The log level comes from the environment: `NODETOOL_LOG_LEVEL`, then `LOG_LEVEL`, with `info` as the default. Valid levels are `debug`, `info`, `warn`, and `error`. Logs go to stderr unless `NODETOOL_LOG_FILE` names a file.
+When you run Wisa from the command line, `nodetool serve` accepts only `--host` and `--port`. The log level comes from the environment: `NODETOOL_LOG_LEVEL`, then `LOG_LEVEL`, with `info` as the default. Valid levels are `debug`, `info`, `warn`, and `error`. Logs go to stderr unless `NODETOOL_LOG_FILE` names a file.
 
 ```bash
 # Debug logging

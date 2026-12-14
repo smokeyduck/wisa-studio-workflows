@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "ComfyUI Recipes"
-description: "What a ComfyUI workflow is good for once it is a node in a NodeTool graph: LLM-written prompts, batches, stored assets, cuts, mini apps, and chat."
+description: "What a ComfyUI workflow is good for once it is a node in a Wisa graph: LLM-written prompts, batches, stored assets, cuts, mini apps, and chat."
 ---
 
 Patterns for what surrounds a ComfyUI node: where the prompt comes from, how often it runs, where the files go, and what triggers it. For the nodes and their properties see [ComfyUI](comfyui.md), and for the server see [ComfyUI Setup](comfyui-setup.md).
@@ -13,7 +13,7 @@ Patterns for what surrounds a ComfyUI node: where the prompt comes from, how oft
 A loaded workflow becomes a node with typed handles. Every dynamic input is
 keyed `<comfyNodeId>:<field>` and takes the value ComfyUI would otherwise read
 from the prompt JSON. Every dynamic output is keyed `<comfyNodeId>:<kind>` and
-carries a NodeTool media ref, one per file. The ids are the keys of your
+carries a Wisa media ref, one per file. The ids are the keys of your
 API-format export, so a `CLIPTextEncode` saved as node `6` exposes `6:text`,
 a `LoadImage` saved as node `10` exposes `10:image`, and a `SaveImage` saved as
 node `9` emits on `9:image`. Which fields are offered, and which are never
@@ -28,7 +28,7 @@ Two facts shape every recipe below:
   there is no handle, and the prompt keeps its exported value. See
   [Loading a workflow](comfyui.md#loading-a-workflow).
 - **The node runs on the server, not in your browser.** All three ComfyUI nodes
-  are server-side, so `endpoint` has to resolve from wherever the NodeTool
+  are server-side, so `endpoint` has to resolve from wherever the Wisa
   backend runs. A `127.0.0.1:8188` that works on your laptop is not the same
   address to a cloud install.
 
@@ -95,7 +95,7 @@ of the fan-out: when the queue stays full for a minute, the node fails with
 
 ## Recipe 3 · A stored asset in, a stored asset out
 
-**What it does.** Feeds a NodeTool image asset into a `LoadImage` node and puts
+**What it does.** Feeds a Wisa image asset into a `LoadImage` node and puts
 what comes back into an asset folder.
 
 **Nodes.** Image Input, Run ComfyUI Workflow, Save Image
@@ -207,8 +207,8 @@ and upscale graphs. The message names which side gave up:
 minutes per job (60 on Pro) regardless of what you set here.
 
 **Cancellation.** Cancelling a run stops the job on a ComfyUI server and on Comfy
-Cloud, so Comfy stops billing. It does not stop a run on a NodeTool worker: the
-ComfyUI prompt keeps running there while NodeTool stops waiting, so set
+Cloud, so Comfy stops billing. It does not stop a run on a Wisa worker: the
+ComfyUI prompt keeps running there while Wisa stops waiting, so set
 `timeout` accordingly. The error messages are in
 [Troubleshooting](comfyui.md#troubleshooting).
 

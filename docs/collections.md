@@ -4,7 +4,7 @@ title: "Collections"
 description: "Create a collection, add your documents to it, and search it by meaning from a workflow or the assistant."
 ---
 
-A collection holds the text of your documents, split into short passages, so a workflow or the assistant can find the passages that answer a question. This is how NodeTool answers questions from your own documents (often called RAG, retrieval-augmented generation).
+A collection holds the text of your documents, split into short passages, so a workflow or the assistant can find the passages that answer a question. This is how Wisa answers questions from your own documents (often called RAG, retrieval-augmented generation).
 
 ![Collections Explorer](assets/screenshots/collections-explorer.png)
 
@@ -59,7 +59,7 @@ The assistant can list, create, search and add to your collections. Ask it, for 
 
 ## Where Collections Are Stored
 
-On the desktop app, collections live in `vectorstore.db` in the NodeTool data folder, separate from your workflows and assets. Nothing leaves your computer unless the embedding model is a cloud provider. A server can store collections in Supabase instead, see [Vector Storage](vector-storage.md). Scripts can add files over the [API](api-reference.md#indexing-a-file-into-a-collection).
+On the desktop app, collections live in `vectorstore.db` in the Wisa data folder, separate from your workflows and assets. Nothing leaves your computer unless the embedding model is a cloud provider. A server can store collections in Supabase instead, see [Vector Storage](vector-storage.md). Scripts can add files over the [API](api-reference.md#indexing-a-file-into-a-collection).
 
 ## If it fails
 

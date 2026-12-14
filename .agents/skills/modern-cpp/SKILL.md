@@ -7,7 +7,7 @@ description: Guides C++ code toward modern idioms (C++20/23/26). Use when writin
 
 Guide for writing modern C++ using C++20, C++23, and C++26 idioms. Focuses on patterns that eliminate vulnerability classes and reduce boilerplate, with a security emphasis from Trail of Bits.
 
-## NodeTool Project Rules
+## Wisa Project Rules
 
 These rules take precedence over the rest of this skill when you work in
 `native/timeline/`. The plan in
@@ -64,17 +64,17 @@ truth when the two differ.
 | Raw owning pointers | `std::unique_ptr`, `std::shared_ptr` | RAII ownership semantics |
 | C arrays (`int arr[N]`) | `std::array<int, N>` | Bounds-aware, value semantics |
 | Pointer + length params | `std::span<T>` | Non-owning, bounds-checkable |
-| `printf` / `sprintf` | `std::format` (`std::print` is C++23, not in NodeTool) | Type-safe, no buffer overflow |
+| `printf` / `sprintf` | `std::format` (`std::print` is C++23, not in Wisa) | Type-safe, no buffer overflow |
 | C-style casts `(int)x` | `static_cast<int>(x)` | Explicit intent, auditable |
 | `#define` constants | `constexpr` variables | Scoped, typed, debuggable |
 | SFINAE / `enable_if` | Concepts + `requires` | Readable constraints and errors |
-| Error codes + out params | `std::expected<T, E>` (C++23; NodeTool uses `std::optional` or a result struct) | Composable, type-safe errors |
+| Error codes + out params | `std::expected<T, E>` (C++23; Wisa uses `std::optional` or a result struct) | Composable, type-safe errors |
 | `union` | `std::variant` | Type-safe, no silent UB |
 | Raw `mutex.lock()/unlock()` | `std::scoped_lock` | Exception-safe, no deadlocks |
 | `std::thread` | `std::jthread` | Auto-join, stop token support |
-| `assert()` macro | `contract_assert` (C++26, not in NodeTool) | Visible to tooling, configurable |
-| Manual CRTP | Deducing `this` (C++23, not in NodeTool) | Simpler, no template boilerplate |
-| Macro code generation | Reflection (C++26, not in NodeTool; moc stays) | Zero-overhead, composable |
+| `assert()` macro | `contract_assert` (C++26, not in Wisa) | Visible to tooling, configurable |
+| Manual CRTP | Deducing `this` (C++23, not in Wisa) | Simpler, no template boilerplate |
+| Macro code generation | Reflection (C++26, not in Wisa; moc stays) | Zero-overhead, composable |
 
 See [anti-patterns.md](./references/anti-patterns.md) for the full table (30+ patterns).
 
@@ -86,7 +86,7 @@ What are you doing?
 +-- Writing new C++ code?
 |   +-- Use modern idioms by default (C++20/23)
 |   +-- Choose the newest standard your compiler supports
-|   |   (NodeTool: C++20 only, see NodeTool Project Rules)
+|   |   (Wisa: C++20 only, see Wisa Project Rules)
 |   +-- See Feature Tiers below
 |
 +-- Modernizing existing code?
@@ -137,7 +137,7 @@ These improve safety without changing your C++ standard version:
 - **Compiler hardening flags** — `-D_FORTIFY_SOURCE=3`, `-fstack-protector-strong`, `-ftrivial-auto-var-init=zero`
 - **Hardened libc++** — `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST` for ~0.3% overhead bounds-checking
 - **Sanitizers in CI** — ASan + UBSan as minimum; TSan for concurrent code
-- **Warning flags** — `-Wall -Wextra -Wpedantic -Werror` (NodeTool: package V owns the flags and measures `-Werror` against a baseline)
+- **Warning flags** — `-Wall -Wextra -Wpedantic -Werror` (Wisa: package V owns the flags and measures `-Werror` against a baseline)
 - **Hardened libstdc++** — `-D_GLIBCXX_ASSERTIONS` bounds-checks `operator[]` and similar calls on GCC's standard library
 
 See [compiler-hardening.md](./references/compiler-hardening.md).
@@ -162,7 +162,7 @@ See [cpp26-features.md](./references/cpp26-features.md).
 
 ### Essential Flags (GCC + Clang)
 
-In NodeTool, package V sets these flags. A package does not add them.
+In Wisa, package V sets these flags. A package does not add them.
 
 ```
 -Wall -Wextra -Wpedantic -Werror
@@ -206,7 +206,7 @@ See [compiler-hardening.md](./references/compiler-hardening.md) for the full gui
 
 - [ ] Use smart pointers for ownership, raw pointers only for non-owning observation
 - [ ] Prefer `std::span` over pointer + length for function parameters
-- [ ] Use `std::expected` for functions that can fail with typed errors (NodeTool: `std::optional` or a result struct, as the surrounding code does)
+- [ ] Use `std::expected` for functions that can fail with typed errors (Wisa: `std::optional` or a result struct, as the surrounding code does)
 - [ ] Constrain templates with concepts, not SFINAE
 - [ ] Enable compiler hardening flags and hardened libc++ in all builds
 - [ ] Run ASan + UBSan in CI; add TSan for concurrent code
@@ -227,7 +227,7 @@ See [compiler-hardening.md](./references/compiler-hardening.md) for the full gui
 ## Source
 
 Adapted from [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/modern-cpp/skills/modern-cpp)
-under [CC BY-SA 4.0](../LICENSE-trailofbits-skills). NodeTool changed this
-file: it added the NodeTool Project Rules section and the NodeTool notes in
+under [CC BY-SA 4.0](../LICENSE-trailofbits-skills). Wisa changed this
+file: it added the Wisa Project Rules section and the Wisa notes in
 the anti-pattern table, the decision tree, Tier 2, the flag reference and
 the checklist. The reference files are unchanged.

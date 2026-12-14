@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "Mini Apps on Mobile"
-description: "Open and run a Mini App from the NodeTool mobile app: where apps come from, which widgets render natively, and what the phone does differently."
+description: "Open and run a Mini App from the Wisa mobile app: where apps come from, which widgets render natively, and what the phone does differently."
 ---
 
-The mobile app lists the apps on your NodeTool server, renders each document with native controls, and runs its workflow on the server. It does not edit apps. Authoring stays in the desktop [App Builder](app-builder.md).
+The mobile app lists the apps on your Wisa server, renders each document with native controls, and runs its workflow on the server. It does not edit apps. Authoring stays in the desktop [App Builder](app-builder.md).
 
-> **Runs:** on the NodeTool server the app is connected to, never on the phone. **Needs:** a server URL set in Settings (see [Mobile App](mobile-app.md)) and an app built in the desktop or web app.
+> **Runs:** on the Wisa server the app is connected to, never on the phone. **Needs:** a server URL set in Settings (see [Mobile App](mobile-app.md)) and an app built in the desktop or web app.
 {: .callout-note}
 
 ## Finding your apps
@@ -52,7 +52,7 @@ The document decides layout and behavior. Only the controls differ:
 
 ![Chat widgets in a Mini App on mobile](assets/screenshots/mobile-mini-app-chat.png)
 
-A widget with no mobile renderer shows "<widget name> opens in the NodeTool desktop or web app." in its place. This covers catalog widgets without a renderer and widget types from a newer builder than the installed app. The Chat Composer has no image attachments on mobile.
+A widget with no mobile renderer shows "<widget name> opens in the Wisa desktop or web app." in its place. This covers catalog widgets without a renderer and widget types from a newer builder than the installed app. The Chat Composer has no image attachments on mobile.
 
 ## What the phone does differently
 

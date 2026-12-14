@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Replicate: Add Models & Nodes"
-description: "How to add a new Replicate model as a NodeTool node using the codegen pipeline."
+description: "How to add a new Replicate model as a Wisa node using the codegen pipeline."
 ---
 
 > **Runs:** cloud. **Needs:** `REPLICATE_API_TOKEN`. The provider constructor throws `REPLICATE_API_TOKEN is required` without it. Codegen also needs the token.
@@ -93,7 +93,7 @@ Minimal entry (no image inputs):
 }
 ```
 
-Entry with image inputs (Replicate types these as `string`; NodeTool needs `image`/`video`/`audio`):
+Entry with image inputs (Replicate types these as `string`; Wisa needs `image`/`video`/`audio`):
 
 ```typescript
 "acme-org/my-img2img": {

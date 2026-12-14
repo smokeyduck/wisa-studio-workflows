@@ -8,7 +8,7 @@ Companion: [Implementation tasks](tasks.md).
 
 A creator working on multiple deliverables needs to know which work belongs
 together and resume each deliverable without rebuilding their working context.
-NodeTool groups project documents, but its shared tab list and inconsistently
+Wisa groups project documents, but its shared tab list and inconsistently
 scoped resource surfaces allow unrelated work to appear together. A project
 selector must control resource ownership and execution context as well as
 navigation.

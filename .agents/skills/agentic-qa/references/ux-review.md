@@ -47,4 +47,4 @@ element instead.
 
 Separate a participant tool limit from a product defect. A blocked link that
 opened a tab stranded one participant until the runner gained `close_tab`. That
-was a runner gap, not a NodeTool finding.
+was a runner gap, not a Wisa finding.

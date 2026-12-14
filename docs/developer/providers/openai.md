@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "OpenAI: Add Models"
-description: "How to add new OpenAI models to NodeTool — chat models appear automatically; image models require a one-line code edit."
+description: "How to add new OpenAI models to Wisa — chat models appear automatically; image models require a one-line code edit."
 ---
 
 The OpenAI integration lives in `packages/runtime/src/providers/openai-provider.ts`, registered as `PROVIDER_IDS.OPENAI = "openai"` in `packages/protocol/src/api-types.ts`.

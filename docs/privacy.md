@@ -2,21 +2,21 @@
 layout: page
 title: "Privacy and Data Handling"
 permalink: /privacy
-description: "Where NodeTool stores your data, how secrets are encrypted, what leaves your machine, and how local, self-hosted, and hosted modes differ."
+description: "Where Wisa stores your data, how secrets are encrypted, what leaves your machine, and how local, self-hosted, and hosted modes differ."
 ---
 
 This page describes what the code does with your data. It is not a contract. The hosted service at app.nodetool.ai may publish separate terms.
 
 ## Short version
 
-- Workflows, assets, chat history, and settings are stored on the machine that runs the NodeTool server.
+- Workflows, assets, chat history, and settings are stored on the machine that runs the Wisa server.
 - Provider API keys are stored encrypted in the local database.
 - Data leaves the machine when a node calls a provider you configured, when you install or download something, and when you turn on an opt-in feature.
 - The desktop app contains no analytics. Error traces stay in your own database.
 
 ## Where data is stored
 
-The NodeTool server keeps its state in a data directory. The desktop app runs this server on `127.0.0.1`, so it is reachable only from your machine.
+The Wisa server keeps its state in a data directory. The desktop app runs this server on `127.0.0.1`, so it is reachable only from your machine.
 
 | What | Default location |
 |------|------------------|
@@ -29,17 +29,17 @@ The NodeTool server keeps its state in a data directory. The desktop app runs th
 
 Desktop users can keep separate data sets in vaults. Each vault has its own database, assets, and collections. See [Desktop App](desktop-app.md#desktop-only-settings).
 
-NodeTool does not set a retention limit on your workflows, assets, or chat messages. History such as autosaves, old versions, finished jobs, and run events is trimmed only when you ask, or on a schedule if you set `NODETOOL_STORAGE_AUTO_CLEANUP`. The windows are listed in [Configuration](configuration.md).
+Wisa does not set a retention limit on your workflows, assets, or chat messages. History such as autosaves, old versions, finished jobs, and run events is trimmed only when you ask, or on a schedule if you set `NODETOOL_STORAGE_AUTO_CLEANUP`. The windows are listed in [Configuration](configuration.md).
 
 ## How secrets are encrypted
 
-Provider keys and other secrets are saved in the database as ciphertext. NodeTool encrypts each secret with AES-256-GCM, using a per-user key derived from a master key with PBKDF2-SHA256.
+Provider keys and other secrets are saved in the database as ciphertext. Wisa encrypts each secret with AES-256-GCM, using a per-user key derived from a master key with PBKDF2-SHA256.
 
 The master key comes from the first of these that exists:
 
 1. The `SECRETS_MASTER_KEY` environment variable.
 2. The operating system keychain: macOS Keychain, Windows Credential Manager, or the Linux Secret Service.
-3. A new key that NodeTool generates and saves to the keychain.
+3. A new key that Wisa generates and saves to the keychain.
 
 In the Docker image, if `SECRETS_MASTER_KEY` is unset the entrypoint generates a key and saves it to `/workspace/.secrets_master_key` on the data volume.
 
@@ -49,7 +49,7 @@ A database copied to another machine can be decrypted only where the master key 
 
 ### Provider calls
 
-When a node or agent uses a cloud model, the server sends the prompt, input media, and the parameters to that provider with your key. This covers chat models, image, video, and audio generation, speech and transcription, embeddings, and web search tools such as SerpAPI. The provider's own policy then applies. NodeTool does not route these calls through a NodeTool server and does not mark up prices. See [Models and Providers](models-and-providers.md#local-vs-cloud).
+When a node or agent uses a cloud model, the server sends the prompt, input media, and the parameters to that provider with your key. This covers chat models, image, video, and audio generation, speech and transcription, embeddings, and web search tools such as SerpAPI. The provider's own policy then applies. Wisa does not route these calls through a Wisa server and does not mark up prices. See [Models and Providers](models-and-providers.md#local-vs-cloud).
 
 Nodes that take a URL, such as a web fetch or an image URL, contact that URL. The server applies SSRF checks to URLs supplied by callers, providers, or models. See [URL Egress Inventory](url-egress-inventory.md).
 
@@ -77,7 +77,7 @@ The desktop app and self-hosted installs load no analytics. The web app loads th
 
 ## Error traces
 
-NodeTool records server failures, failed workflow runs, and client crashes as error traces in its own database. It sends nothing to a third-party error tracker. A trace stores the error type, message, stack, app version, platform, and ids such as job and workflow ids. It does not store prompts, node inputs, outputs, or request bodies. Redaction removes credentials, tokens, email addresses, IP addresses, and home-directory names before a trace is saved. Traces older than 30 days are pruned.
+Wisa records server failures, failed workflow runs, and client crashes as error traces in its own database. It sends nothing to a third-party error tracker. A trace stores the error type, message, stack, app version, platform, and ids such as job and workflow ids. It does not store prompts, node inputs, outputs, or request bodies. Redaction removes credentials, tokens, email addresses, IP addresses, and home-directory names before a trace is saved. Traces older than 30 days are pruned.
 
 Set `NODETOOL_ERROR_TRACES=off` to stop capture. The whole mechanism is described in [Error Tracing](error-tracing.md).
 
@@ -105,7 +105,7 @@ The server picks its mode from its environment. Both `SUPABASE_URL` and `SUPABAS
 
 A self-hosted Docker server from `docker-compose.yml` runs in Local mode with no login. Do not expose it to the internet as it is. See [Self-Hosted Deployment](self-hosted-deployment.md), [Authentication](authentication.md), and [Security Hardening](security-hardening.md).
 
-On NodeTool's hosted cloud, a generation can run on a curated model catalog with NodeTool's own provider keys and a credit balance. That provider is cloud-only. See [Costs and Credits](costs-and-credits.md#your-own-keys-or-hosted-credits).
+On Wisa's hosted cloud, a generation can run on a curated model catalog with Wisa's own provider keys and a credit balance. That provider is cloud-only. See [Costs and Credits](costs-and-credits.md#your-own-keys-or-hosted-credits).
 
 ## Export and erase your data
 

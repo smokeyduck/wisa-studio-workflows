@@ -1,6 +1,6 @@
 # Public SDK Protocol v1 Scope
 
-This document defines the first public NodeTool SDK transport boundary. The
+This document defines the first public Wisa SDK transport boundary. The
 declaration registry and generated artifacts are authoritative for individual
 schemas and status codes.
 
@@ -64,7 +64,7 @@ must ignore response fields they do not understand.
 Binary frames contain one MessagePack object. Execution commands keep their
 existing job correlation, cancellation, reconnect/replay, streaming input,
 streaming output, live progress, and terminal delivery behavior. JSON-text mode
-may remain available for NodeTool diagnostics, but it is not the C# SDK's
+may remain available for Wisa diagnostics, but it is not the C# SDK's
 public execution encoding.
 
 The byte-exact execution fixture is
@@ -115,5 +115,5 @@ The following remain internal:
 - provider-specific request objects;
 - runner implementation details and legacy full-workflow editor responses.
 
-The SDK uses NodeTool's existing workflow, validation, runner, job, model, and
+The SDK uses Wisa's existing workflow, validation, runner, job, model, and
 asset services; it does not introduce a second execution engine.

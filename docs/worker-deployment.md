@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Worker Deployment"
-description: "Provision a RunPod, Vast.ai or Verda GPU worker, attach it to NodeTool to run Python nodes remotely, and stop or terminate it with the cost guard."
+description: "Provision a RunPod, Vast.ai or Verda GPU worker, attach it to Wisa to run Python nodes remotely, and stop or terminate it with the cost guard."
 ---
 
-A worker is a rented GPU box running the NodeTool Python worker image. Your local NodeTool instance attaches to it, runs Python nodes there, and stops it afterward. Start one from the **Workers** panel in the app ([Attaching from the UI](#attaching-from-the-ui)) or with `nodetool worker` ([Quick start (CLI)](#quick-start-cli)).
+A worker is a rented GPU box running the Wisa Python worker image. Your local Wisa instance attaches to it, runs Python nodes there, and stops it afterward. Start one from the **Workers** panel in the app ([Attaching from the UI](#attaching-from-the-ui)) or with `nodetool worker` ([Quick start (CLI)](#quick-start-cli)).
 
 > **Runs:** on a RunPod pod, a Vast.ai instance, or a Verda VM. **Needs:** `RUNPOD_API_KEY`, `VAST_API_KEY`, or `VERDA_CLIENT_ID` and `VERDA_CLIENT_SECRET`, and a worker image that serves `python -m nodetool.worker` on port 7777. **Bills** while the worker exists. **Hardware:** the worker image needs NVIDIA driver 580 or newer on the host (see [Worker images](#worker-images)).
 {: .callout-note}
@@ -20,7 +20,7 @@ Workers differ from a [server](self-hosted-deployment.md): a server is long-live
 | What | A declarative, reusable preset | A live, running worker |
 | Lifetime | Permanent until you delete it | Ephemeral — spin up, attach, tear down |
 | Holds | target, image, GPU, vCPU, volume size, optional SSH public key, token policy, idle timeout, max lifetime | the provider's pod/instance id, the `ws://` or `wss://` URL, the bearer token, status, estimated cost |
-| Stored | NodeTool's database | NodeTool's database |
+| Stored | Wisa's database | Wisa's database |
 
 **Provisioning** a profile launches an instance. Instances are never written to `deployment.yaml`, so declarative config cannot resurrect a torn-down pod. The UI and the CLI read the same records.
 
@@ -29,7 +29,7 @@ Workers differ from a [server](self-hosted-deployment.md): a server is long-live
 ## Prerequisites
 
 - A **RunPod** API key ([console settings](https://www.runpod.io/console/user/settings)), a **Vast.ai** API key, or a **Verda** cloud API client id and secret ([API credentials](https://docs.verda.com/welcome-to-verda/api-credentials/)). Verda's cloud credentials are separate from its inference key and are deleted when the team member who created them leaves the project.
-- A worker image that runs `python -m nodetool.worker` on port 7777 with bearer-token auth, either published or built from a NodeTool Python package.
+- A worker image that runs `python -m nodetool.worker` on port 7777 with bearer-token auth, either published or built from a Wisa Python package.
 
 ### Worker images
 
@@ -38,7 +38,7 @@ Workers differ from a [server](self-hosted-deployment.md): a server is long-live
 | `ghcr.io/nodetool-ai/nodetool-worker:latest` | The lean Python worker | Python nodes, HuggingFace pipelines, LLM providers |
 | `ghcr.io/nodetool-ai/nodetool-worker-comfy:latest` | Worker + a co-located, loopback-only ComfyUI | Everything above **plus** the **Run ComfyUI Workflow (Worker)** node |
 
-The worker image installs PyTorch 2.14 from PyPI, whose Linux build uses CUDA 13.0, so the GPU host needs NVIDIA driver 580 or newer. On an older driver the HuggingFace nodes run on the CPU or fail their VRAM checks. NodeTool does not filter hosts by CUDA version, so check the driver of the host you rent.
+The worker image installs PyTorch 2.14 from PyPI, whose Linux build uses CUDA 13.0, so the GPU host needs NVIDIA driver 580 or newer. On an older driver the HuggingFace nodes run on the CPU or fail their VRAM checks. Wisa does not filter hosts by CUDA version, so check the driver of the host you rent.
 
 The ComfyUI image reaches ComfyUI through the worker, so ComfyUI is never exposed outside the container. The **Run ComfyUI Workflow (Worker)** node runs an API-format ComfyUI workflow on it. Pick it from the **Worker image preset** dropdown in the Profiles editor or pass `--image ghcr.io/nodetool-ai/nodetool-worker-comfy:latest`. See [ComfyUI](comfyui.md).
 
@@ -71,8 +71,8 @@ Verda rents virtual machines, so a profile needs two images: the guest OS (`osIm
 
 Cost-relevant differences from RunPod and Vast:
 
-- **Verda bills a shut-down instance at the full rate**, so NodeTool's pause does not shut the machine down. It deletes the instance and retains the OS volume, which ends the GPU charge and keeps the model cache. Resuming boots a **new machine** from that volume, so its IP and provider handle change.
-- **Terminate deletes the OS volume permanently.** A trashed volume still holds storage quota and can be restored only for a charge, so NodeTool does not use it. Cached models are gone.
+- **Verda bills a shut-down instance at the full rate**, so Wisa's pause does not shut the machine down. It deletes the instance and retains the OS volume, which ends the GPU charge and keeps the model cache. Resuming boots a **new machine** from that volume, so its IP and provider handle change.
+- **Terminate deletes the OS volume permanently.** A trashed volume still holds storage quota and can be restored only for a charge, so Wisa does not use it. Cached models are gone.
 - **Only Pay As You Go is used**, in prepaid ten-minute increments. Running out of balance can discontinue instances and delete volumes. Long-term contracts and spot instances are never chosen for you.
 - **A bearer token is required.** The worker publishes port 7777 on a public IP, and Verda's [security guide](https://docs.verda.com/cpu-and-gpu-instances/securing-your-instance/) notes that a UFW rule does not block a Docker-published port. The provider refuses a worker with no token, so keep `token_policy` on `generate`.
 
@@ -88,7 +88,7 @@ Open the **Workers** tab in the bottom panel.
 4. **Reconcile** runs the orphan check on demand. **Stop All** pauses every listed worker.
 5. A status-bar badge shows an attached worker and offers **Stop attached worker**, which pauses it.
 
-Attaching re-points NodeTool's Python bridge at the worker's `wss://` URL and token without a restart. Detaching reverts to the local stdio worker. The attached worker is stored in NodeTool's database, so a self-hosted Docker server that shares that database can adopt a worker the same way.
+Attaching re-points Wisa's Python bridge at the worker's `wss://` URL and token without a restart. Detaching reverts to the local stdio worker. The attached worker is stored in Wisa's database, so a self-hosted Docker server that shares that database can adopt a worker the same way.
 
 ---
 
@@ -184,11 +184,11 @@ GPU pods and Vast instances bill continuously, with no scale-to-zero in pod mode
 | Guard | What it does |
 |-------|--------------|
 | **Terminate** | Issues the provider's real delete/destroy for the worker and its volume, never just a status flip. Available in the Workers panel. |
-| **Idle auto-pause** | The reaper **pauses** an instance after its profile's `idle_timeout_minutes` with no traffic between NodeTool and the worker. Attaching or resuming resets the clock. |
+| **Idle auto-pause** | The reaper **pauses** an instance after its profile's `idle_timeout_minutes` with no traffic between Wisa and the worker. Attaching or resuming resets the clock. |
 | **Hard TTL** | Optional `max_lifetime_minutes`. The reaper **terminates** an instance older than this regardless of activity. If both limits fire, the TTL wins. |
-| **Orphan reconcile** | At server startup and on **Reconcile**, NodeTool compares its `running` and `attached` instances with the provider's live list. Workers killed out-of-band are marked `stopped`. Running provider workers the DB doesn't track are reported as **orphans** with a live count and estimated cost. The panel banner tells you to stop them in your provider console, because NodeTool holds no record to act on. |
+| **Orphan reconcile** | At server startup and on **Reconcile**, Wisa compares its `running` and `attached` instances with the provider's live list. Workers killed out-of-band are marked `stopped`. Running provider workers the DB doesn't track are reported as **orphans** with a live count and estimated cost. The panel banner tells you to stop them in your provider console, because Wisa holds no record to act on. |
 
-The reaper runs inside the NodeTool server and checks every 60 seconds. If you provision from the CLI with no server running, nothing enforces the idle timeout or TTL, so terminate by hand. A failed database write during `provision` terminates the new worker so nothing untracked keeps billing.
+The reaper runs inside the Wisa server and checks every 60 seconds. If you provision from the CLI with no server running, nothing enforces the idle timeout or TTL, so terminate by hand. A failed database write during `provision` terminates the new worker so nothing untracked keeps billing.
 
 A profile that sets neither `--idle-timeout` nor `--max-lifetime` opts its instances out of the reaper. Set both on every profile unless that is deliberate.
 
@@ -196,11 +196,11 @@ A profile that sets neither `--idle-timeout` nor `--max-lifetime` opts its insta
 
 ## How provisioning works
 
-1. NodeTool reads the profile and picks the target's provider (RunPod, Vast or Verda).
+1. Wisa reads the profile and picks the target's provider (RunPod, Vast or Verda).
 2. With `token_policy` `generate`, it creates a random bearer token for the worker.
 3. The provider starts the image on the chosen GPU with persistent storage for the model cache (`HF_HOME=/workspace/huggingface`), waits until the box runs, and returns its WebSocket URL.
-4. NodeTool records the instance as `provisioning`, then `running`.
-5. On attach, NodeTool marks the instance `attached` and points its Python bridge at the URL and token.
+4. Wisa records the instance as `provisioning`, then `running`.
+5. On attach, Wisa marks the instance `attached` and points its Python bridge at the URL and token.
 
 Every worker is recorded in the database before you see it, so a forgotten pod can be found and stopped from the Workers panel.
 
@@ -208,13 +208,13 @@ Every worker is recorded in the database before you see it, so a forgotten pod c
 
 ## ComfyUI on a worker
 
-There are two ways to run ComfyUI on a rented GPU. Expose a plain ComfyUI and use **Run ComfyUI Workflow**, or deploy the NodeTool ComfyUI worker and use **Run ComfyUI Workflow (Worker)**. The one-click **Start** button in the Workers panel is the shortest path and is described in [ComfyUI Setup](comfyui-setup.md#on-a-rented-gpu).
+There are two ways to run ComfyUI on a rented GPU. Expose a plain ComfyUI and use **Run ComfyUI Workflow**, or deploy the Wisa ComfyUI worker and use **Run ComfyUI Workflow (Worker)**. The one-click **Start** button in the Workers panel is the shortest path and is described in [ComfyUI Setup](comfyui-setup.md#on-a-rented-gpu).
 
 ### Expose ComfyUI yourself
 
 Run ComfyUI on a pod and reach the port from outside: a RunPod pod's HTTP proxy URL, a Cloudflare tunnel, or an SSH tunnel. Put the resulting `https://` URL in the `endpoint` of **Run ComfyUI Workflow**. The scheme is derived from the endpoint, so an `https://` address upgrades the WebSocket to `wss://` on its own.
 
-This publishes ComfyUI to whoever holds the URL. The node sends no `Authorization` header, so the proxy URL is the only secret, and anyone with it can queue prompts, read `/history`, and download outputs. Put a tunnel with its own auth in front of it, or use the NodeTool ComfyUI worker below.
+This publishes ComfyUI to whoever holds the URL. The node sends no `Authorization` header, so the proxy URL is the only secret, and anyone with it can queue prompts, read `/history`, and download outputs. Put a tunnel with its own auth in front of it, or use the Wisa ComfyUI worker below.
 
 `nodetool worker` can rent this pod from any ComfyUI image:
 
@@ -227,11 +227,11 @@ The command waits for `/system_stats`, then prints the `https://` endpoint. It t
 
 To start from a RunPod template, replace `--image` with `--template <id>`. RunPod supplies the template's image, environment, ports and disks, and `--disk` overrides the volume size. The template must publish the `--comfy` port. A pod that bills for a volume keeps billing after `worker stop`, and `nodetool worker terminate <id>` ends all billing.
 
-- `--max-lifetime` is required, and only a running NodeTool API server enforces it. Without the server, stop the pod yourself.
+- `--max-lifetime` is required, and only a running Wisa API server enforces it. Without the server, stop the pod yourself.
 - `--idle-timeout` and `--attach` are rejected. The idle clock reads worker bridge traffic, and this pod has no bridge.
 - The persistent volume mounts at `/workspace`. An image that keeps ComfyUI or its models in that path needs its own copy step at start.
 
-### The NodeTool ComfyUI worker
+### The Wisa ComfyUI worker
 
 Deploy `ghcr.io/nodetool-ai/nodetool-worker-comfy:latest`, which runs a co-located ComfyUI that stays loopback-only inside the container, and drive it with **Run ComfyUI Workflow (Worker)** (`lib.comfy.RunWorkflowOnWorker`). The node connects to `worker_url` (default `ws://127.0.0.1:7777/ws`, use `wss://` for a proxied pod) with the worker's bearer token in the `worker_token` property. ComfyUI's own ports are never published.
 
@@ -251,7 +251,7 @@ The direct node can speak the Comfy API v2 through Comfy-Org's `comfy-api-proxy`
 - **`Worker profile not found: <name>`** or **`Unsupported worker target: <target>`**: the profile name or `--target` is wrong. Targets are `runpod`, `vast`, `verda`.
 - **`Verda workers publish port 7777 on a public IP, so a bearer token is required.`**: use `token_policy` `generate`.
 - **`Worker instance '<id>' runs a ComfyUI server with no worker bridge, so it cannot attach.`**: use its endpoint in `lib.comfy.RunWorkflow`. A plain ComfyUI image is supported on `runpod` only (`Target '<target>' does not support an unmodified ComfyUI image. Use runpod.`).
-- **Orphan banner after Reconcile**: the provider has running workers NodeTool has no record of. Stop them in the provider console.
+- **Orphan banner after Reconcile**: the provider has running workers Wisa has no record of. Stop them in the provider console.
 
 ## Related
 

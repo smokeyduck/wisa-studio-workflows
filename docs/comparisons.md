@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Why NodeTool"
-description: "How NodeTool differs from hosted AI platforms, and how it compares to ComfyUI, Dify, Flowise, Langflow, n8n, and Figma Weave (formerly Weavy)."
+title: "Why Wisa"
+description: "How Wisa differs from hosted AI platforms, and how it compares to ComfyUI, Dify, Flowise, Langflow, n8n, and Figma Weave (formerly Weavy)."
 ---
 
 <p class="why-lead">
@@ -22,7 +22,7 @@ description: "How NodeTool differs from hosted AI platforms, and how it compares
     <p class="why-path-foot">One change means doing it all again.</p>
   </div>
   <div class="why-path why-path-new">
-    <p class="why-path-label">With NodeTool</p>
+    <p class="why-path-label">With Wisa</p>
     <ol class="why-chain">
       <li>Write one brief</li>
       <li>The agent drafts, boards, renders, and cuts</li>
@@ -62,7 +62,7 @@ description: "How NodeTool differs from hosted AI platforms, and how it compares
   <article class="why-own">
     <span class="why-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></span>
     <h3>The provider's own price</h3>
-    <p>A Seedream 5 Lite still that costs $0.03 on Kie.ai costs $0.03 here, billed by Kie.ai to your account. On your own keys NodeTool takes no cut.</p>
+    <p>A Seedream 5 Lite still that costs $0.03 on Kie.ai costs $0.03 here, billed by Kie.ai to your account. On your own keys Wisa takes no cut.</p>
   </article>
   <article class="why-own">
     <span class="why-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>
@@ -77,7 +77,7 @@ description: "How NodeTool differs from hosted AI platforms, and how it compares
 </div>
 
 <aside class="why-callout">
-  <p class="why-callout-kicker">Where NodeTool fits</p>
+  <p class="why-callout-kicker">Where Wisa fits</p>
   <h3>Pick the model and the price</h3>
   <p>
     FAL, Replicate, and KIE each sell Seedance at a different price. You pick
@@ -87,10 +87,10 @@ description: "How NodeTool differs from hosted AI platforms, and how it compares
 
 ## An open studio and a hosted platform
 
-<div class="why-table" role="region" aria-label="NodeTool compared with a hosted AI platform" tabindex="0">
+<div class="why-table" role="region" aria-label="Wisa compared with a hosted AI platform" tabindex="0">
   <table>
     <thead>
-      <tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col">NodeTool</th><th scope="col">Hosted platforms</th></tr>
+      <tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col">Wisa</th><th scope="col">Hosted platforms</th></tr>
     </thead>
     <tbody>
       <tr><th scope="row">Models</th><td>Many providers, switched per node</td><td>The list they picked</td></tr>
@@ -109,41 +109,41 @@ description: "How NodeTool differs from hosted AI platforms, and how it compares
 <div class="why-vs-grid">
   <a class="why-vs" href="https://nodetool.ai/alternatives/comfyui">
     <h3>ComfyUI</h3>
-    <p>Local image graphs. NodeTool adds video, audio, and text, and runs an exported ComfyUI graph as a node.</p>
+    <p>Local image graphs. Wisa adds video, audio, and text, and runs an exported ComfyUI graph as a node.</p>
   </a>
   <a class="why-vs" href="https://nodetool.ai/alternatives/figma-weave">
     <h3>Figma Weave (Weavy)</h3>
-    <p>A hosted canvas on credits. NodeTool is open source and runs on your own keys.</p>
+    <p>A hosted canvas on credits. Wisa is open source and runs on your own keys.</p>
   </a>
   <a class="why-vs" href="https://nodetool.ai/alternatives/n8n">
     <h3>n8n</h3>
-    <p>Connects business apps. NodeTool is built for creative AI and media generation.</p>
+    <p>Connects business apps. Wisa is built for creative AI and media generation.</p>
   </a>
   <a class="why-vs" href="https://nodetool.ai/alternatives/dify">
     <h3>Dify</h3>
-    <p>Mostly text apps. NodeTool adds native image, video, and music generation.</p>
+    <p>Mostly text apps. Wisa adds native image, video, and music generation.</p>
   </a>
   <a class="why-vs" href="https://nodetool.ai/alternatives/flowise">
     <h3>Flowise</h3>
-    <p>Chatbots on a canvas. NodeTool builds those too, next to media generation.</p>
+    <p>Chatbots on a canvas. Wisa builds those too, next to media generation.</p>
   </a>
   <a class="why-vs" href="https://nodetool.ai/alternatives/langflow">
     <h3>Langflow</h3>
-    <p>Text pipelines. NodeTool adds image, video, and music on the same canvas.</p>
+    <p>Text pipelines. Wisa adds image, video, and music on the same canvas.</p>
   </a>
 </div>
 
-Already have a tuned ComfyUI graph? It keeps working inside NodeTool. See [ComfyUI](comfyui.md).
+Already have a tuned ComfyUI graph? It keeps working inside Wisa. See [ComfyUI](comfyui.md).
 
 ## Next steps
 
 <div class="why-next">
   <a class="why-next-card" href="{{ '/getting-started' | relative_url }}">
     <strong>Quick Start →</strong>
-    <span>Install NodeTool and run a first project.</span>
+    <span>Install Wisa and run a first project.</span>
   </a>
   <a class="why-next-card" href="{{ '/models-and-providers' | relative_url }}">
     <strong>Models &amp; Providers →</strong>
-    <span>Every model NodeTool supports, and how to connect a key.</span>
+    <span>Every model Wisa supports, and how to connect a key.</span>
   </a>
 </div>

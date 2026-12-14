@@ -1,7 +1,7 @@
 # Runtime Install Design: One Model for Desktop, CLI and Server
 
 Status: revision 2. Migration steps 1, 2 and 4 are implemented. Step 4
-lives in `@nodetool-ai/runtime-install`. Step 3 is open. Scope: how NodeTool installs and finds optional
+lives in `@nodetool-ai/runtime-install`. Step 3 is open. Scope: how Wisa installs and finds optional
 software on every host: npm runtime libraries, the conda environment, Python
 packages and uv tools. It extends the
 [Runtime Package Interface](https://github.com/nodetool-ai/nodetool/blob/main/docs/runtime-package-interface.md), which the
@@ -51,7 +51,7 @@ Precedence rules:
   the app downloads the pinned 2.3.3-0 into `userData/micromamba`
   (`installer.ts:314`).
 - The Python bridge takes the `pythonPath` option or `NODETOOL_PYTHON`. Next it
-  takes an active `CONDA_PREFIX` whose name or path marks a NodeTool env and
+  takes an active `CONDA_PREFIX` whose name or path marks a Wisa env and
   whose interpreter exists. Last it tries a default list per platform, which
   includes Miniconda, Anaconda and `/opt` paths
   (`packages/runtime/src/python-stdio-bridge.ts:466`).
@@ -114,7 +114,7 @@ Other hosts:
 
 ## 3. Prior art
 
-NodeTool is a runtime with plugins that ships on npm, not a library used inside
+Wisa is a runtime with plugins that ships on npm, not a library used inside
 a project. Tools of that kind own an install directory and run npm or a
 downloader into it, whatever way the tool itself was installed:
 
@@ -131,7 +131,7 @@ downloader into it, whatever way the tool itself was installed:
   run: `npx playwright install`. ([Puppeteer configuration](https://pptr.dev/guides/configuration))
 
 Libraries used inside a project (ESLint, Prettier) do the opposite: the user's
-`package.json` owns the plugins. That model needs a project, which a NodeTool
+`package.json` owns the plugins. That model needs a project, which a Wisa
 user does not always have.
 
 ### 3.1 Measured npm resolution
@@ -176,7 +176,7 @@ Non-goals:
 - No shared npm root between the desktop app and the CLI (D2).
 - No change to how TypeScript node packs install. The pack spec owns that.
 - No file moves of existing installs.
-- No install from `serve`, `mcp serve`, the job runner, chat or NodeTool agent
+- No install from `serve`, `mcp serve`, the job runner, chat or Wisa agent
   tools (pack spec 13.1). An external agent that runs `nodetool runtime add` in
   the user's shell acts as the user, as with any CLI command.
 - The Docker image never installs at run time.
@@ -257,9 +257,9 @@ function applyRuntimeEnv(env?: NodeJS.ProcessEnv): void;
 The bridge tries interpreters in this order (Q2):
 
 1. The `pythonPath` option, then `NODETOOL_PYTHON`.
-2. On the `source` host only, an active NodeTool `CONDA_PREFIX`.
+2. On the `source` host only, an active Wisa `CONDA_PREFIX`.
 3. `runtimeLocations().condaEnv`.
-4. On the other hosts, an active NodeTool `CONDA_PREFIX`.
+4. On the other hosts, an active Wisa `CONDA_PREFIX`.
 5. The current default lists, kept for envs that nothing recorded (F12).
 
 ### 5.4 The registry (`@nodetool-ai/protocol`)
@@ -458,7 +458,7 @@ Structured forms (D12):
   `allowScripts` is not a security boundary in npm 11.16 (F9).
 - **D7. Withdrawn.** No files move (D1, D2).
 - **D8. `runtime add` covers every kind, from the CLI command layer only
-  (revised).** The servers, the job runner, chat and NodeTool agent tools never
+  (revised).** The servers, the job runner, chat and Wisa agent tools never
   install (pack spec 13.1). There is no install capability. An external agent
   in the user's shell runs the same command a person runs.
 - **D9. Every kind keeps a bring-your-own path, and the error names it.**

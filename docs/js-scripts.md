@@ -19,7 +19,7 @@ For what the sandbox allows, its limits, and its imports, see [JavaScript Sandbo
 ## Create a script
 
 1. Open **JS Scripts** in the left sidebar.
-2. Select the **New JS script** button (+). NodeTool creates "Untitled JS script" and opens it as a workspace tab.
+2. Select the **New JS script** button (+). Wisa creates "Untitled JS script" and opens it as a workspace tab.
 
 The sidebar panel lists your scripts, newest first, and **Search JS scripts...** filters them by name or description. Select a script to open it in a tab.
 

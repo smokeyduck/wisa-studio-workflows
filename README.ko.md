@@ -1,4 +1,4 @@
-# NodeTool
+# Wisa
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · 한국어
 
@@ -6,12 +6,12 @@
 
 **AI 영화를 샷 단위로 연출하세요.** 한 문장으로 시작하세요. 에이전트가 이야기를 쓰고, 샷마다 스틸 이미지를 그리고, 타임라인에서 클립을 편집합니다. 클립 비용을 내기 전에 스틸을 확인하고 승인할 수 있고, 어떤 샷이든 따로 다시 만들 수 있습니다. 잘 된 과정은 다시 실행할 수 있는 워크플로로 저장하세요.
 
-**[NodeTool Studio 다운로드](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
+**[Wisa 다운로드](https://github.com/nodetool-ai/nodetool/releases/latest)** ·
 **[브라우저에서 사용해 보기](https://app.nodetool.ai)**(알파) ·
 **[한국어 소개 페이지](https://nodetool.ai/ko)** ·
 **[문서(영어)](https://docs.nodetool.ai/)**
 
-![NodeTool: 한 문장이 비트 시트, 등장인물, 스틸과 클립으로 된 스토리보드, 완성된 편집본이 되기까지](marketing/public/hero-flow-ko-readme.gif)
+![Wisa: 한 문장이 비트 시트, 등장인물, 스틸과 클립으로 된 스토리보드, 완성된 편집본이 되기까지](marketing/public/hero-flow-ko-readme.gif)
 
 Studio는 macOS, Windows, Linux용 무료 오픈소스입니다. Studio에서 ChatGPT 또는 Claude 플랜으로 로그인하면 에이전트가 그 플랜으로 실행됩니다. 내 프로바이더 API 키를 추가해 추가 요금 없이 정가로 결제할 수도 있습니다.
 
@@ -41,9 +41,9 @@ Studio에서 ChatGPT 또는 Claude로 로그인하면 에이전트가 종량제 
 | Claude | ○ | × | × |
 | Gemini | ○ | ○ | ○ |
 
-구독은 데스크톱 앱인 Studio에서만 쓸 수 있고 Cloud에서는 쓸 수 없습니다. Gemini는 로그인한 브라우저에 [NodeTool Chrome 확장 프로그램](https://docs.nodetool.ai/chrome-extension)(영어)이 필요합니다.
+구독은 데스크톱 앱인 Studio에서만 쓸 수 있고 Cloud에서는 쓸 수 없습니다. Gemini는 로그인한 브라우저에 [Wisa Chrome 확장 프로그램](https://docs.nodetool.ai/chrome-extension)(영어)이 필요합니다.
 
-다른 모델은 내 프로바이더 API 키를 **설정 → 모델 및 제공자**에 추가해 사용합니다. NodeTool이 해당 프로바이더를 직접 호출하며, 요금은 프로바이더 정가이고 중간에 별도 과금이 없습니다. 지원되는 오픈 웨이트 모델은 MLX, Ollama, llama.cpp, vLLM, LM Studio로 로컬에서 실행할 수 있으며 호출당 프로바이더 요금이 없습니다. 필요한 하드웨어는 모델에 따라 다릅니다. 어떤 모델이 어디서 실행되는지는 [Models and Providers](docs/models-and-providers.md)(영어)에 있습니다.
+다른 모델은 내 프로바이더 API 키를 **설정 → 모델 및 제공자**에 추가해 사용합니다. Wisa이 해당 프로바이더를 직접 호출하며, 요금은 프로바이더 정가이고 중간에 별도 과금이 없습니다. 지원되는 오픈 웨이트 모델은 MLX, Ollama, llama.cpp, vLLM, LM Studio로 로컬에서 실행할 수 있으며 호출당 프로바이더 요금이 없습니다. 필요한 하드웨어는 모델에 따라 다릅니다. 어떤 모델이 어디서 실행되는지는 [Models and Providers](docs/models-and-providers.md)(영어)에 있습니다.
 
 ## 한국어 화면
 
@@ -57,13 +57,13 @@ Studio에서 ChatGPT 또는 Claude로 로그인하면 에이전트가 종량제 
 
 ## Claude Code 같은 코딩 에이전트에서 사용하기
 
-NodeTool은 Claude Code, Codex, OpenCode에서 쓸 수 있는 MCP 서버로 동작합니다. 아래 명령 하나로 찾은 모든 클라이언트에 서버를 등록합니다. 데스크톱 앱을 설치할 필요는 없습니다.
+Wisa은 Claude Code, Codex, OpenCode에서 쓸 수 있는 MCP 서버로 동작합니다. 아래 명령 하나로 찾은 모든 클라이언트에 서버를 등록합니다. 데스크톱 앱을 설치할 필요는 없습니다.
 
 ```bash
 npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 ```
 
-자세한 내용은 [NodeTool as an MCP Server](https://docs.nodetool.ai/mcp-server)(영어)를 참고하세요.
+자세한 내용은 [Wisa as an MCP Server](https://docs.nodetool.ai/mcp-server)(영어)를 참고하세요.
 
 ## 기여하기
 
@@ -71,6 +71,6 @@ npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 
 ## 라이선스
 
-NodeTool은 [AGPL-3.0](LICENSE.txt) 라이선스로 공개됩니다.
+Wisa은 [AGPL-3.0](LICENSE.txt) 라이선스로 공개됩니다.
 
 [GitHub](https://github.com/nodetool-ai/nodetool) · [웹사이트](https://nodetool.ai/ko)

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "AtlasCloud: Add Models & Nodes"
-description: "How to add a new AtlasCloud model or node to NodeTool by editing the manifest and rebuilding."
+description: "How to add a new AtlasCloud model or node to Wisa by editing the manifest and rebuilding."
 ---
 
 **Navigation**: [Developer Index](../index.md) | [Providers Overview](../../providers.md) → **AtlasCloud**

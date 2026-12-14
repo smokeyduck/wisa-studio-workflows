@@ -7,7 +7,7 @@ title: "Fetch Papers"
 
 Fetches the README of a GitHub list of research papers, keeps the links that point at PDFs, and downloads each PDF into the run workspace.
 
-> This tutorial does not ship as an importable template. Build it manually by following the steps below. NodeTool has no HTTP request or download node, so both network steps are `Code` nodes that call the sandbox `fetch`.
+> This tutorial does not ship as an importable template. Build it manually by following the steps below. Wisa has no HTTP request or download node, so both network steps are `Code` nodes that call the sandbox `fetch`.
 
 ## Demo
 

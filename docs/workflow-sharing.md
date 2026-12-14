@@ -31,7 +31,7 @@ A viewer can open the workflow. An editor can also save changes and see its vers
 1. Open the workflow in the editor and choose **Share Workflow…** from the command menu, or click the share button on the workflow's row in the **Documents** panel.
 2. In the **Share "workflow name"** dialog, click **Copy view link**, **Copy edit link**, or **Copy public link**.
 
-The link is copied to your clipboard. If the browser blocks clipboard access, NodeTool tells you the link was created, and you can copy it from the **Active links** list in the dialog.
+The link is copied to your clipboard. If the browser blocks clipboard access, Wisa tells you the link was created, and you can copy it from the **Active links** list in the dialog.
 
 Each role has one active link per workflow. Clicking the same button again returns the existing link instead of making a new one.
 
@@ -62,7 +62,7 @@ A collaborator can also remove themselves from a workflow they were given access
 
 ## Accept a share link
 
-Opening a view or edit link takes you to a page that says "Opening shared workflow…". NodeTool adds you as a collaborator with the link's role and sends you to the workflow in the editor.
+Opening a view or edit link takes you to a page that says "Opening shared workflow…". Wisa adds you as a collaborator with the link's role and sends you to the workflow in the editor.
 
 If the link is invalid or revoked, you see "This share link is invalid or has been revoked. Ask the workflow owner for a new one." with a **Go to editor** button. Public links cannot be accepted this way, since they do not grant access.
 

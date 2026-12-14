@@ -6,7 +6,7 @@ description: "How the ComfyUI nodes work underneath: the derived workflow contra
 
 This page is for developers and operators who drive the ComfyUI nodes from code, an agent, or a server. Using the nodes from the editor is covered in [ComfyUI](../comfyui.md), [ComfyUI Setup](../comfyui-setup.md) and [ComfyUI Recipes](../comfyui-recipes.md).
 
-> **Runs:** on your ComfyUI server, a NodeTool GPU worker, or Comfy Cloud. **Needs:** a NodeTool checkout for the CLI examples, and a reachable ComfyUI endpoint or `COMFY_API_KEY`. **Hardware:** whatever the workflow's models need on the server.
+> **Runs:** on your ComfyUI server, a Wisa GPU worker, or Comfy Cloud. **Needs:** a Wisa checkout for the CLI examples, and a reachable ComfyUI endpoint or `COMFY_API_KEY`. **Hardware:** whatever the workflow's models need on the server.
 {: .callout-note}
 
 ---
@@ -28,9 +28,9 @@ If they don't appear in the node menu, `lib.comfy` is in the **Developer Tools**
 
 ## The derived workflow contract
 
-A Comfy workflow (`run_mode: "comfy"`) has the same contract as a NodeTool workflow, and its stored graph holds only ComfyUI nodes. You can pick it wherever a workflow is accepted: `run_workflow`, a mini app operation, an asset transform, the Workflow node, or the SDK interface.
+A Comfy workflow (`run_mode: "comfy"`) has the same contract as a Wisa workflow, and its stored graph holds only ComfyUI nodes. You can pick it wherever a workflow is accepted: `run_workflow`, a mini app operation, an asset transform, the Workflow node, or the SDK interface.
 
-NodeTool derives the contract from the graph. It finds one input per `LoadImage`, `LoadAudio` and `LoadVideo` node, one `prompt` input for the positive prompt, and one output per `Save*` node. A second input or output of the same kind gets a numbered name, such as `image_2`, so adding a node can change a name.
+Wisa derives the contract from the graph. It finds one input per `LoadImage`, `LoadAudio` and `LoadVideo` node, one `prompt` input for the positive prompt, and one output per `Save*` node. A second input or output of the same kind gets a numbered name, such as `image_2`, so adding a node can change a name.
 
 A subgraph runs as one Comfy job when it holds ComfyUI nodes and no other runnable nodes besides Input and Output nodes.
 
@@ -78,7 +78,7 @@ submit. Everything else matches the Cloud node's run: the submit carries an
 idempotency key and retries a `429` for up to 60 seconds, media inputs are
 uploaded through the asset API and deduplicated by a blake3 hash of the bytes,
 the run is followed over SSE with polling as the fallback when the stream drops,
-and cancelling the NodeTool run calls the job's cancel endpoint.
+and cancelling the Wisa run calls the job's cancel endpoint.
 
 Outputs use the same `<comfyNodeId>:<kind>` convention as the Cloud node rather
 than ComfyUI's history payload: `image`, `audio` and `video` carry a media ref,
@@ -103,7 +103,7 @@ Then set `endpoint` to `127.0.0.1:8189` and `api` to `v2`. Leaving `api` on `v2`
 
 Use this when ComfyUI runs on a rented GPU and should not be exposed. Deploy the
 `ghcr.io/nodetool-ai/nodetool-worker-comfy:latest` image (selectable as
-*NodeTool Worker + ComfyUI* in the worker profile dialog — see
+*Wisa Worker + ComfyUI* in the worker profile dialog — see
 [Worker Deployment](../worker-deployment.md)). That worker runs a co-located,
 loopback-only ComfyUI and proxies it over the bridge; ComfyUI's own ports are
 never published.
@@ -208,7 +208,7 @@ While the job runs, the SSE stream drives the node: sampler progress becomes
 `node_progress`, and logs, status changes and queue position go to the run log.
 When the stream ends the node refreshes the job over HTTP and decides on that
 status, so a deployment with no live SSE still finishes correctly. Cancelling
-the NodeTool run calls the job's cancel, so the job stops on Comfy's side too
+the Wisa run calls the job's cancel, so the job stops on Comfy's side too
 rather than running on unwatched.
 
 ### Outputs
@@ -224,13 +224,13 @@ bytes already went out on the dynamic slots, so this frame is metadata.
 
 ### Limits
 
-Comfy's own, not NodeTool's:
+Comfy's own, not Wisa's:
 
 - **Concurrent jobs**: 1, 3 or 5 at a time depending on the plan. A full queue
   answers `429`; the SDK waits the `Retry-After` and resubmits until a 60 second
   budget runs out, then the node fails with `Comfy queue is full: …`.
 - **Runtime**: 30 minutes per job, 60 on Pro. The node's `timeout` bounds the
-  NodeTool side of the same run.
+  Wisa side of the same run.
 - **Credit**: an account without enough credit gets `402` from the submit and
   the node fails with `Comfy account has insufficient credits: …`.
 
@@ -255,7 +255,7 @@ model ids beginning with `comfyui-gpu/`, displayed as **(Comfy GPU)**.
 It covers image generation and editing, video generation and editing, reference
 video, music, speech, audio transforms, text generation and image-to-3D.
 
-At execution, NodeTool reads Cloud's node schemas, converts the selected saved
+At execution, Wisa reads Cloud's node schemas, converts the selected saved
 template to an API prompt, binds the request's inputs, uploads its media and
 submits one GPU job. Templates with missing Cloud nodes, partner API nodes or
 incompatible widget layouts fail before submission. Input counts are checked
@@ -301,7 +301,7 @@ types when the job is submitted.
 
 ## Comfy Router internals
 
-- **Catalog**: `comfy-router-catalog.ts` lists each model with the NodeTool
+- **Catalog**: `comfy-router-catalog.ts` lists each model with the Wisa
   tasks it serves, generated by `scripts/generate-comfy-router-catalog.mjs` from
   every schema's input and output modalities and required fields. Run it with
   `COMFY_API_KEY` set to pick up new models. At runtime the table is
@@ -325,7 +325,7 @@ types when the job is submitted.
 - **Chat**: Anthropic Messages for `anthropic/*`, Gemini `contents` when the
   schema declares it, OpenAI chat completions otherwise, with tool calls. The
   reply arrives whole, as one chunk.
-- **Cost**: the Router reports credits per run (`X-Comfy-Credits-Used`); NodeTool
+- **Cost**: the Router reports credits per run (`X-Comfy-Credits-Used`); Wisa
   does not convert them to a cost record yet.
 - **Open weights**: these are partner APIs. For an open-weights run, use a
   ComfyUI graph with open models through the nodes above.
@@ -406,7 +406,7 @@ npm run dev:nodetool -- validate <workflow_id>
 npm run dev:nodetool -- validate comfy-graph.json --json
 ```
 
-It checks the **NodeTool** graph: unknown node types, missing required
+It checks the **Wisa** graph: unknown node types, missing required
 properties, dangling or mis-typed edges, and model properties naming a provider
 or a model id that does not exist (which is what catches a bad model on the
 `EnhancePrompt` node in Recipe 1). It never opens a socket to ComfyUI, so
@@ -478,7 +478,7 @@ supports dynamic inputs, `RunWorkflowInputs` names the four static properties
 literal under that key is stored as a dynamic property and injected into
 `prompt["6"].inputs.text` at run time. An upstream node's output handle under a
 key such as `"10:image"` becomes an edge into that handle, which is how a
-NodeTool media ref reaches a `Load*` node.
+Wisa media ref reaches a `Load*` node.
 
 The generated function declares one output slot, `output`, which carries the raw
 ComfyUI history (the job manifest when `api` is `v2`). It declares none of the `<comfyNodeId>:<kind>` slots, because

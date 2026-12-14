@@ -15,7 +15,7 @@ works, but:
 
 - Every spec-conforming MCP client (Claude Desktop, Claude Code, VS Code,
   ChatGPT connectors) already speaks the OAuth discovery flow: hit the server,
-  get a 401, discover the authorization server, open a browser, done. NodeTool
+  get a 401, discover the authorization server, open a browser, done. Wisa
   answers that first unauthenticated request with a bare 401 — no
   `WWW-Authenticate` header (`packages/websocket/src/lib/ws-upgrade.ts`) — so
   the automatic flow dead-ends and the user is back to pasting tokens.
@@ -27,7 +27,7 @@ works, but:
 
 ## Decision summary
 
-1. **NodeTool is both the resource server and the authorization server.** The
+1. **Wisa is both the resource server and the authorization server.** The
    MCP spec lets the AS be a separate entity, but there is no external AS to
    point at in either auth mode: Local mode has no IdP at all, and Supabase
    GoTrue does not serve arbitrary third-party OAuth clients (no RFC 8414
@@ -56,7 +56,7 @@ works, but:
 ## Roles and endpoints
 
 ```
-MCP client            NodeTool server (one Fastify app, NODETOOL_PUBLIC_URL)
+MCP client            Wisa server (one Fastify app, NODETOOL_PUBLIC_URL)
 ----------            -------------------------------------------------------
                       Resource server:
                         POST/GET/DELETE /mcp                (exists)
@@ -80,7 +80,7 @@ SPA fallback (`server.ts`), or `/.well-known/*` gets served `index.html`.
 sequenceDiagram
     participant B as Browser
     participant C as MCP client
-    participant N as NodeTool (RS + AS)
+    participant N as Wisa (RS + AS)
 
     C->>N: POST /mcp (no token)
     N->>C: 401, WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp", scope="mcp"
@@ -139,7 +139,7 @@ endpoint path) and the root document:
   "authorization_servers": ["<PUBLIC_URL>"],
   "scopes_supported": ["mcp"],
   "bearer_methods_supported": ["header"],
-  "resource_name": "NodeTool MCP"
+  "resource_name": "Wisa MCP"
 }
 ```
 
@@ -335,7 +335,7 @@ escape hatch for an operator who wants token-paste only.
 - **Granular scopes / step-up.** One `mcp` scope until a real consumer needs a
   narrower one; the challenge plumbing (403 + `insufficient_scope`) is where
   it would land.
-- **NodeTool as AS for anything but `/mcp`.** The REST/tRPC surface keeps its
+- **Wisa as AS for anything but `/mcp`.** The REST/tRPC surface keeps its
   existing token types.
 - **JWT access tokens / introspection endpoint.** One process is both AS and
   RS; a DB lookup is simpler and revocation is immediate.

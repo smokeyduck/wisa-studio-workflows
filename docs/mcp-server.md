@@ -1,21 +1,21 @@
 ---
 layout: page
-title: "NodeTool as an MCP Server"
+title: "Wisa as an MCP Server"
 permalink: /mcp-server
-description: "Use NodeTool from Claude Code, Codex, OpenCode, Antigravity, Cursor, or any MCP client. One command registers the server. The desktop app is optional."
+description: "Use Wisa from Claude Code, Codex, OpenCode, Antigravity, Cursor, or any MCP client. One command registers the server. The desktop app is optional."
 ---
 
-Run one command to give Claude Code, Codex, OpenCode, or Antigravity access to NodeTool workflows, assets, and media generation. The desktop app is optional.
+Run one command to give Claude Code, Codex, OpenCode, or Antigravity access to Wisa workflows, assets, and media generation. The desktop app is optional.
 
 ```bash
 npx -y @nodetool-ai/cli-mcp install
 ```
 
-Restart the harness, then ask it: "Use NodeTool to list my workflows." To have it build a workflow it keeps, see [Workflows as TypeScript files](#workflows-as-typescript-files).
+Restart the harness, then ask it: "Use Wisa to list my workflows." To have it build a workflow it keeps, see [Workflows as TypeScript files](#workflows-as-typescript-files).
 
 In the desktop app, the home screen finds Claude Code, Codex, and Antigravity on the machine and offers **Connect**, which writes the same entries.
 
-> **Runs:** locally over stdio, or against a running NodeTool server over HTTP. **Needs:** Node.js 22 or later. Generation tools need provider keys (see [Provider keys](#provider-keys)).
+> **Runs:** locally over stdio, or against a running Wisa server over HTTP. **Needs:** Node.js 22 or later. Generation tools need provider keys (see [Provider keys](#provider-keys)).
 {: .callout-note}
 
 For the tool names and the protocol details, see the [MCP Tool Reference](developer/mcp-tools.md).
@@ -87,15 +87,15 @@ Claude Desktop can also install the bundled extension from the desktop app: open
 
 ## What the agent can do
 
-The agent works with your NodeTool data and providers:
+The agent works with your Wisa data and providers:
 
 - It lists, builds, validates, and runs workflows, and saves, finds, and views assets.
 - It generates images, video, speech, and music, and transcribes audio. Generation tools use the providers you configured.
 - It searches node types and reads their inputs and outputs.
-- It lists NodeTool skills. In Claude Code each skill also appears as a slash command.
+- It lists Wisa skills. In Claude Code each skill also appears as a slash command.
 - It opens your mini apps (see [Mini apps in the host](#mini-apps-in-the-host)).
 
-The agent does the rest by writing JavaScript that NodeTool runs in a sandbox. The full list of tools is in the [MCP Tool Reference](developer/mcp-tools.md).
+The agent does the rest by writing JavaScript that Wisa runs in a sandbox. The full list of tools is in the [MCP Tool Reference](developer/mcp-tools.md).
 
 ## Workflows as TypeScript files
 
@@ -119,7 +119,7 @@ updates the workflow. The commands need the workflow feature:
 
 ## Provider keys
 
-Store a key once in the NodeTool secret store:
+Store a key once in the Wisa secret store:
 
 ```bash
 nodetool secrets store FAL_API_KEY
@@ -145,7 +145,7 @@ docker run -i --rm -e FAL_API_KEY=... nodetool-mcp
 
 `nodetool-mcp serve` checks for a running classic API server on `127.0.0.1` at port 7777 (or `PORT`), over HTTPS when `TLS_CERT` and `TLS_KEY` are set. When one answers its MCP handshake, the stdio process forwards every request to it. Actions then run in that process, and an open editor shows the agent's changes as they happen.
 
-When no server answers, `nodetool-mcp serve` runs its own MCP server over the default NodeTool data directory. The agent keeps full access to workflows, assets, and generation.
+When no server answers, `nodetool-mcp serve` runs its own MCP server over the default Wisa data directory. The agent keeps full access to workflows, assets, and generation.
 
 To connect a client to a running server over HTTP instead, install with `--http`. That entry works only while the server runs:
 
@@ -154,7 +154,7 @@ nodetool-mcp install --http                       # http://127.0.0.1:7777/mcp
 nodetool-mcp install --url http://127.0.0.1:8000/mcp
 ```
 
-For a NodeTool server on another machine, create an access token in **Settings → Integrations → MCP integration → Connect an agent remotely**. See [MCP on a production server](mcp-production.md) for the server side.
+For a Wisa server on another machine, create an access token in **Settings → Integrations → MCP integration → Connect an agent remotely**. See [MCP on a production server](mcp-production.md) for the server side.
 
 ## Mini apps in the host
 
@@ -162,7 +162,7 @@ Ask the agent to open one of your mini apps. In a host that supports the [MCP Ap
 
 The screen is the app's default working instance, the same one **Run** opens in Studio. It runs the released version when the app has one, otherwise the draft. Each run is an app run with origin `agent`: the app's spend budget applies, and the run appears in the app's run history.
 
-Model pickers offer the models the app's own graphs use. Widgets that edit NodeTool documents, such as Storyboard and Timeline, show a note that they work only in NodeTool.
+Model pickers offer the models the app's own graphs use. Widgets that edit Wisa documents, such as Storyboard and Timeline, show a note that they work only in Wisa.
 
 A run is tracked by the server process that started it. When another replica answers, or the server restarted, the screen reports that the run is gone. The run still finishes, and its result is in the app's run history in Studio.
 
@@ -184,7 +184,7 @@ A managed or sandboxed environment can keep `~/.codex` read-only, or start with 
 
 | Layer | Check | What it proves |
 |---|---|---|
-| NodeTool server | `nodetool-mcp status --check` | The server starts over stdio and lists its tools. This does not need Codex. |
+| Wisa server | `nodetool-mcp status --check` | The server starts over stdio and lists its tools. This does not need Codex. |
 | Codex registration | `codex mcp list` | Codex reads a config that contains the `nodetool` entry. |
 | Codex login | `codex login status` | Codex can call its model. Without a login, Codex fails before it starts any MCP server. |
 
@@ -199,11 +199,11 @@ codex mcp list
 
 `CODEX_HOME` starts empty, so Codex asks for a login again there. Codex keeps its login in that directory, so a login made with the default directory does not carry over. If the environment can only provide a read-only Codex config, ask its owner to add the block that `nodetool-mcp install --codex` prints, or connect a client that the environment lets you configure.
 
-The `codex` provider inside NodeTool (`nodetool agent run -p codex`) is a separate path. It reads the Codex CLI login from `CODEX_HOME` (default `~/.codex`), not this MCP registration.
+The `codex` provider inside Wisa (`nodetool agent run -p codex`) is a separate path. It reads the Codex CLI login from `CODEX_HOME` (default `~/.codex`), not this MCP registration.
 
-## Add other MCP servers to NodeTool
+## Add other MCP servers to Wisa
 
-The other direction also works: the NodeTool agent can use the tools of any MCP server, such as Blender, Hugging Face, or a script of your own.
+The other direction also works: the Wisa agent can use the tools of any MCP server, such as Blender, Hugging Face, or a script of your own.
 
 Open **Settings → Integrations → MCP integration → External servers** in the desktop app. Select **Add server** and fill in:
 
@@ -211,7 +211,7 @@ Open **Settings → Integrations → MCP integration → External servers** in t
 - **Name**: the label shown in the list.
 - **Connection**: one of two transports.
   - **Command (stdio)**: a command, arguments (one per line), environment variables (one `KEY=value` per line), and an optional working directory. Stdio servers are not available on some hosted deployments, which accept only HTTP servers.
-  - **HTTP URL**: an `http` or `https` URL and optional request headers, one `KEY=value` per line. NodeTool tries streamable HTTP and falls back to SSE.
+  - **HTTP URL**: an `http` or `https` URL and optional request headers, one `KEY=value` per line. Wisa tries streamable HTTP and falls back to SSE.
 
 A literal environment or header value is stored encrypted. `${SECRET_NAME}` reads the secret `SECRET_NAME` from your API keys instead.
 
@@ -224,5 +224,5 @@ A workflow can call the same servers in two ways. Both reach only your own enabl
 - **Call MCP Tool node** (`lib.mcp.CallMcpTool`): pick a server and a tool, and the tool's arguments become inputs. The node names one server and one tool, so you chose that call when you built the workflow, and it runs the same way in a background run that nobody watches. A tool that answers with an error fails the node. The outputs are `text`, `result` (the structured content, if any) and `resource_links`. Image content in a result is not passed on.
 - **Code node**: import the tools from `@nodetool-ai/sandbox-nodetool/mcp`, for example `import { mcp_home_get_state } from "@nodetool-ai/sandbox-nodetool/mcp"`. Here the code picks the tool at run time, so the run's permission gate applies. A tool its server marks read-only (`readOnlyHint`) runs. Any other tool asks for approval on every call, and a background run has nobody to ask, so the gate denies it. Use the Call MCP Tool node for a write that a background run must make. A Code node that does not mention an MCP tool opens no connection.
 
-Workflow runs reach these servers only on a NodeTool server, not in `nodetool run`. Secrets a server was started with are blanked out of its results and errors. Treat what a tool returns as data from a third party.
+Workflow runs reach these servers only on a Wisa server, not in `nodetool run`. Secrets a server was started with are blanked out of its results and errors. Treat what a tool returns as data from a third party.
 

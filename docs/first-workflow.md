@@ -80,14 +80,14 @@ Drag from Text To Image's **output** circle, release on empty space, and pick **
 
 ![The connection menu after a drag from Text To Image's output](assets/screenshots/first-workflow-connection-menu.png)
 
-NodeTool adds a connected **Preview** node. Preview has one input, **Value**, and shows whatever reaches it. Connect the Agent's **text** output to a second Preview to see the written prompt next to the picture.
+Wisa adds a connected **Preview** node. Preview has one input, **Value**, and shows whatever reaches it. Connect the Agent's **text** output to a second Preview to see the written prompt next to the picture.
 
 ## 7. Save and run
 
 Press `Ctrl/⌘ + S` to save. Then click **Run entire workflow** in the bottom
 toolbar, or press `Ctrl/⌘ + Enter`.
 
-If a model is not selected, NodeTool stops the run and marks the unset model field in the Inspector.
+If a model is not selected, Wisa stops the run and marks the unset model field in the Inspector.
 
 While it runs, a moving colored ring marks the working node, the Agent streams its text, the run control reads **Starting**, **Queued**, or **Running**, and **Completed in** badges show per-node time.
 

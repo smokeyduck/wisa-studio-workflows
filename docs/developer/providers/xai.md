@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "xAI (Grok): Add Models"
-description: "How to add new Grok chat, image, and video models to NodeTool's xAI provider."
+description: "How to add new Grok chat, image, and video models to Wisa's xAI provider."
 ---
 
 `XAIProvider` sits at `packages/runtime/src/providers/xai-provider.ts`. It extends `OpenAICompatProvider`, so chat uses xAI's OpenAI-compatible Chat Completions endpoint. It overrides model discovery and the four image and video generation methods to call xAI's REST API directly. Each modality lists the static `XAI_KNOWN_MODELS` catalog first, then any further models from xAI's `/v1/models` listing.

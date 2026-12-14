@@ -64,9 +64,9 @@ example uses still evidence rather than implying that a playable trailer exists.
 | Homepage “Explore all recipes” | `/recipes` | None | Correct collection. |
 | Homepage “Download” | `/download` | `Download CTA`, property `os` | Correct intent step. Source page, placement, target, and edition are absent. |
 | Homepage “Try Cloud in your browser (alpha)” | `https://app.nodetool.ai` | `Try Cloud`, no properties | Edition and alpha status are clear. Product activation is not measured. |
-| Recipe “Download NodeTool Studio” | `/download` | None | Named destination is correct. The highest-intent recipe exit is not attributable to a recipe. |
+| Recipe “Download Wisa” | `/download` | None | Named destination is correct. The highest-intent recipe exit is not attributable to a recipe. |
 | Recipe “See every step” | `#guided-flow` | None | Correct in-page destination. |
-| Recipe hub “Open NodeTool” | `https://app.nodetool.ai/workspace` | None | Generic product entry loses the selected job and omits the alpha qualifier. |
+| Recipe hub “Open Wisa” | `https://app.nodetool.ai/workspace` | None | Generic product entry loses the selected job and omits the alpha qualifier. |
 | Advertising “Try now” | `#product-video` | None | It is an in-page scroll, not a runnable job. |
 | Advertising workflow detail | `/use-cases/product-video` | None | It bypasses the ad and catalogue proof routes. |
 | Download platform card | Matched GitHub release asset, or the latest-release page on lookup failure | `Download`, property `os` | The fallback remains reachable but is not a direct installer despite the card label. Successful installation is not measured. |
@@ -145,7 +145,7 @@ safe when the receiver throws.
 
 The four files under `marketing/public/recipes/` were opened as ZIP archives.
 `unzip -tq` passed for every file. Their manifests use bundle format version 2,
-target NodeTool `0.7.0-rc.40`, and contain no assets.
+target Wisa `0.7.0-rc.40`, and contain no assets.
 
 | Public file | Workflow count | Manifest result | Relation to promoted proof |
 | --- | ---: | --- | --- |

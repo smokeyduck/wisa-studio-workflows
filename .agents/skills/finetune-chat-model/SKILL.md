@@ -1,6 +1,6 @@
 ---
 name: finetune-chat-model
-description: "Fine-tune a local model for NodeTool chat end to end: sample graded teacher runs, export SFT records, train a QLoRA adapter on a Runpod GPU, quantize to GGUF, evaluate on llama.cpp against the frozen validation split, and analyse the traces. Use when running, repeating or changing that loop. For the training code itself (render, loss mask), read scripts/finetune/README.md."
+description: "Fine-tune a local model for Wisa chat end to end: sample graded teacher runs, export SFT records, train a QLoRA adapter on a Runpod GPU, quantize to GGUF, evaluate on llama.cpp against the frozen validation split, and analyse the traces. Use when running, repeating or changing that loop. For the training code itself (render, loss mask), read scripts/finetune/README.md."
 ---
 
 # Fine-tune a chat model

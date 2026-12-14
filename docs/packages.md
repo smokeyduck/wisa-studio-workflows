@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Package Registry Guide"
-description: "How NodeTool packages are structured, registered, and managed in the TypeScript ecosystem."
+description: "How Wisa packages are structured, registered, and managed in the TypeScript ecosystem."
 ---
 
 A pack is an npm package that exports node classes and a `register(registry)` function. At startup the server registers the enabled built-in packs and every trusted installed pack:
@@ -22,15 +22,15 @@ First-party workspace packages are listed in the [Package catalogue](#package-ca
 The **Package Manager** (**Tools > Package Manager** in the desktop app, or `/packages` in the web UI) has four lists:
 
 - **Engines & tools** manages programs that run on this computer: local AI engines such as llama.cpp and stable-diffusion.cpp, media tools such as yt-dlp, and languages such as Python.
-- **Built-in nodes** shows the packs that ship with NodeTool. Each has an Enabled/Disabled switch, except the core pack, which is always on. Provider packs that need an API key are not listed here. Their nodes appear once you set the matching key.
-- **Python nodes** lists the Python node packs that NodeTool offers, with Install, Update, and Uninstall buttons. They install from PyPI at their newest stable release, resolved together with the packs already installed. See [Node Packs](node-packs.md#engines--tools-built-in-nodes-python-nodes-and-community-nodes).
+- **Built-in nodes** shows the packs that ship with Wisa. Each has an Enabled/Disabled switch, except the core pack, which is always on. Provider packs that need an API key are not listed here. Their nodes appear once you set the matching key.
+- **Python nodes** lists the Python node packs that Wisa offers, with Install, Update, and Uninstall buttons. They install from PyPI at their newest stable release, resolved together with the packs already installed. See [Node Packs](node-packs.md#engines--tools-built-in-nodes-python-nodes-and-community-nodes).
 - **Community nodes** installs an npm package by name and lists the packs the app has installed. See [Node Packs](node-packs.md).
 
 Installing and removing run only in the desktop app. The web UI shows status.
 
 ![Package Manager](assets/screenshots/packages-manager.png)
 
-Toggling a pack takes effect after the NodeTool server restarts. The choices are saved in `~/.config/nodetool/packs.json` (`enabledBuiltins` and `disabledBuiltins`).
+Toggling a pack takes effect after the Wisa server restarts. The choices are saved in `~/.config/nodetool/packs.json` (`enabledBuiltins` and `disabledBuiltins`).
 
 ## Package catalogue
 

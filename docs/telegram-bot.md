@@ -2,21 +2,21 @@
 layout: page
 title: "Telegram Bot"
 permalink: /telegram-bot
-description: "Chat with your NodeTool agent from Telegram: link your account, use the bot commands, and run the bridge on your own server."
+description: "Chat with your Wisa agent from Telegram: link your account, use the bot commands, and run the bridge on your own server."
 ---
 
-Link your Telegram account and you can message your NodeTool agent from Telegram. Each message runs as a chat turn on your NodeTool account, with your tools, assets and budget, and the answer streams back into the chat.
+Link your Telegram account and you can message your Wisa agent from Telegram. Each message runs as a chat turn on your Wisa account, with your tools, assets and budget, and the answer streams back into the chat.
 
-> **Runs:** on your NodeTool server, through a Telegram bot that the server's admin runs. **Needs:** a Telegram account and a NodeTool account you sign in to. A desktop install without a login cannot link Telegram.
+> **Runs:** on your Wisa server, through a Telegram bot that the server's admin runs. **Needs:** a Telegram account and a Wisa account you sign in to. A desktop install without a login cannot link Telegram.
 {: .callout-note}
 
 If you run your own server, set up the bot first. See [Run the bridge (self-hosting)](#run-the-bridge-self-hosting).
 
 ## Link your account
 
-Link once, from NodeTool or from Telegram. Both ways create the same link.
+Link once, from Wisa or from Telegram. Both ways create the same link.
 
-**From NodeTool**
+**From Wisa**
 
 1. Open **Settings → Integrations → Connected accounts**.
 2. Click **Connect Telegram**.
@@ -26,7 +26,7 @@ Link once, from NodeTool or from Telegram. Both ways create the same link.
 **From Telegram**
 
 1. Send the bot `/link`.
-2. Open the link it replies with, while signed in to NodeTool.
+2. Open the link it replies with, while signed in to Wisa.
 3. Check that the page names your Telegram account, then click **Confirm**.
 4. Go back to the chat and say hello.
 
@@ -69,7 +69,7 @@ Send `/unlink` in the chat, or open **Settings → Integrations → Connected ac
 
 ## Run the bridge (self-hosting)
 
-This part is for whoever runs the NodeTool server. The bridge is a separate process, started with `nodetool telegram serve`, that passes messages between Telegram and the server. It can run on the server machine or anywhere that reaches both the server and Telegram.
+This part is for whoever runs the Wisa server. The bridge is a separate process, started with `nodetool telegram serve`, that passes messages between Telegram and the server. It can run on the server machine or anywhere that reaches both the server and Telegram.
 
 The server must use a login, such as Supabase auth. See [Authentication](authentication.md).
 

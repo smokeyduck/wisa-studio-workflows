@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Desktop App"
-description: "What the NodeTool desktop app is, which platforms it supports, where it keeps your data, and how to update, find logs, and uninstall it."
+description: "What the Wisa desktop app is, which platforms it supports, where it keeps your data, and how to update, find logs, and uninstall it."
 permalink: /desktop-app
 ---
 
-The desktop app is an Electron build of the web editor for Windows, macOS, and Linux. It starts the NodeTool server on your machine, so workflows, assets, and the database stay local.
+The desktop app is an Electron build of the web editor for Windows, macOS, and Linux. It starts the Wisa server on your machine, so workflows, assets, and the database stay local.
 
 > **Runs:** locally on Windows (x64), macOS (Apple Silicon and Intel), and Linux (AppImage). **Needs:** one model source, local or a cloud API key (see [Installation](installation.md)). Python is optional and installs on demand.
 {: .callout-note}
@@ -30,11 +30,11 @@ Install steps per OS: [Installation](installation.md#macos).
 
 A boot splash shows the current step while the local server starts, and the first start takes longer. If the server does not start, the splash offers **Retry start**, **Open logs**, and **Reinstall environment**.
 
-On macOS and Linux, NodeTool shows a one-time dialog explaining that it will use the system keychain to protect your stored API keys. Windows does not show it.
+On macOS and Linux, Wisa shows a one-time dialog explaining that it will use the system keychain to protect your stored API keys. Windows does not show it.
 
 What is optional:
 
-- **A Python environment.** Only nodes written in Python need it, such as HuggingFace and MLX nodes, and those nodes also need their pack from **Package Manager → Python nodes**. NodeTool sets the environment up on demand, from **Tools → Package Manager** or when you run a workflow that needs it. See [What downloads later](installation.md#what-downloads-later).
+- **A Python environment.** Only nodes written in Python need it, such as HuggingFace and MLX nodes, and those nodes also need their pack from **Package Manager → Python nodes**. Wisa sets the environment up on demand, from **Tools → Package Manager** or when you run a workflow that needs it. See [What downloads later](installation.md#what-downloads-later).
 - **Local model runners and models.** llama.cpp, whisper.cpp, and model files download only when you install them. Ollama is a separate download from [ollama.com](https://ollama.com). A cloud provider needs none of this.
 - **A provider.** You do need one model source to run agents or generate media. See [Connect an AI provider](installation.md#connect-an-ai-provider).
 
@@ -42,7 +42,7 @@ What is optional:
 
 ## The local server
 
-The app starts its own backend on `127.0.0.1`, so it is reachable only from your machine. It tries port 7777 first. If that port is taken, it uses the next free one, up to 50 ports higher. The tray menu shows the port in use ("NodeTool: Running on <port>"). The server starts when the app launches and stops when you quit.
+The app starts its own backend on `127.0.0.1`, so it is reachable only from your machine. It tries port 7777 first. If that port is taken, it uses the next free one, up to 50 ports higher. The tray menu shows the port in use ("Wisa: Running on <port>"). The server starts when the app launches and stops when you quit.
 
 If the app cannot reach its server on Windows, approve the firewall prompt. See [If installing goes wrong](installation.md#if-installing-goes-wrong).
 

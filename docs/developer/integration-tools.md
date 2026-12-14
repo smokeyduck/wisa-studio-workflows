@@ -130,8 +130,8 @@ between a Maps scrape and a full-page crawl. When the byte limit bites, whole
 rows are dropped, never partial ones, and the result says so.
 
 Files are different. Actors return URLs into Apify's storage and **those URLs
-expire**, so binary output is fetched by the host through NodeTool's SSRF-screened
-`safeFetch` and written to NodeTool storage, capped at 100 MB and cut off mid-
+expire**, so binary output is fetched by the host through Wisa's SSRF-screened
+`safeFetch` and written to Wisa storage, capped at 100 MB and cut off mid-
 download if a server declares no length. Text and JSON come back inline —
 storing a copy of a string just creates a second handle on it. An import that
 fails reports itself and leaves the remote URL in place rather than discarding a
@@ -165,7 +165,7 @@ model routes around by accident. Loopback, RFC1918, link-local, CGNAT, cloud
 metadata, and the IPv6 forms that smuggle an IPv4 address are all refused; plain
 `http` to a public host is allowed, since actors legitimately crawl such sites.
 
-Apify running on Apify's machines does not make this moot: a self-hosted NodeTool
+Apify running on Apify's machines does not make this moot: a self-hosted Wisa
 reachable from the internet, or an internal hostname that resolves inside a
 customer VPC, are both real targets.
 

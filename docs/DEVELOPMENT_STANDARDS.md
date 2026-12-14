@@ -2,10 +2,10 @@
 layout: page
 title: "Development Standards"
 permalink: /development-standards
-description: "Canonical development standards for NodeTool — enforceable rules and aspirational targets, derived from best practices for the actual stack in use."
+description: "Canonical development standards for Wisa — enforceable rules and aspirational targets, derived from best practices for the actual stack in use."
 ---
 
-# NodeTool Development Standards
+# Wisa Development Standards
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) → **Development Standards**
 
@@ -23,11 +23,11 @@ When in doubt, the order of precedence is:
 
 ## 1. TypeScript
 
-NodeTool is TypeScript-first. Strict mode is on everywhere (`tsconfig.base.json`, `web/tsconfig.json`, `electron/tsconfig.json`).
+Wisa is TypeScript-first. Strict mode is on everywhere (`tsconfig.base.json`, `web/tsconfig.json`, `electron/tsconfig.json`).
 
 ### Compiler roles
 
-NodeTool uses TypeScript 7's native `tsc` for normal builds and type-checks.
+Wisa uses TypeScript 7's native `tsc` for normal builds and type-checks.
 Compiler watch commands use the TypeScript 6 fallback because TypeScript 7.0.2
 can start watch mode without detecting later filesystem changes on Linux and in
 containers ([upstream issue](https://github.com/microsoft/TypeScript/issues/63646)).

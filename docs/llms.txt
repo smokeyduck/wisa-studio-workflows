@@ -2,17 +2,17 @@
 layout: null
 permalink: /llms.txt
 ---
-# NodeTool Documentation
+# Wisa Documentation
 
 > {{ site.description }}
 
-NodeTool is an open-source, agent-first creative workspace. Agents and people work in the same editors: node workflows, storyboards, a multi-track video timeline, sketches, scripts, 3D models, and a built-in 2D and 3D game engine. External agents such as Claude Code and Codex use the same tools over MCP. Runs on macOS, Windows, Linux (Studio), or in the browser (Cloud, alpha). AGPL-3.0.
+Wisa is an open-source, agent-first creative workspace. Agents and people work in the same editors: node workflows, storyboards, a multi-track video timeline, sketches, scripts, 3D models, and a built-in 2D and 3D game engine. External agents such as Claude Code and Codex use the same tools over MCP. Runs on macOS, Windows, Linux (Studio), or in the browser (Cloud, alpha). AGPL-3.0.
 
 ## Getting Started
 
-- [Introduction]({{ site.url }}/): Overview of NodeTool — Studio vs Cloud, what you can build.
-- [Why NodeTool]({{ site.url }}/comparisons): How NodeTool compares to ComfyUI, n8n, LangChain, etc.
-- [Installation]({{ site.url }}/installation): Install NodeTool Studio on macOS, Windows, or Linux.
+- [Introduction]({{ site.url }}/): Overview of Wisa — Studio vs Cloud, what you can build.
+- [Why Wisa]({{ site.url }}/comparisons): How Wisa compares to ComfyUI, n8n, LangChain, etc.
+- [Installation]({{ site.url }}/installation): Install Wisa on macOS, Windows, or Linux.
 - [Quick Start]({{ site.url }}/getting-started): Install, run a template, edit and iterate.
 - [Your First Workflow]({{ site.url }}/first-workflow): Build a four-node workflow from an empty canvas: connect, save, run, and change it.
 - [Agents and Automation]({{ site.url }}/agents/): Install, discover node schemas, validate and run workflows programmatically.
@@ -26,7 +26,7 @@ NodeTool is an open-source, agent-first creative workspace. Agents and people wo
 - [Node catalog]({{ site.url }}/nodes/catalog.json): Machine-readable node types, inputs, outputs, and documentation URLs.
 - [Agents]({{ site.url }}/global-chat-agents): Planning agents, tools, multi-step execution.
 - [Models]({{ site.url }}/models-and-providers): Local and cloud model providers.
-- [Glossary]({{ site.url }}/glossary): Terminology used across NodeTool.
+- [Glossary]({{ site.url }}/glossary): Terminology used across Wisa.
 
 ## Workflow Editor
 
@@ -87,7 +87,7 @@ NodeTool is an open-source, agent-first creative workspace. Agents and people wo
 - [Custom Providers]({{ site.url }}/custom-providers): Add any OpenAI-compatible endpoint as a provider.
 - [HuggingFace]({{ site.url }}/huggingface): Models from the Hub.
 - [ComfyUI]({{ site.url }}/comfyui): Run ComfyUI workflows directly, over a GPU worker, or on Comfy Cloud.
-- [ComfyUI Setup]({{ site.url }}/comfyui-setup): Getting a ComfyUI endpoint NodeTool can reach, and what must be installed on it.
+- [ComfyUI Setup]({{ site.url }}/comfyui-setup): Getting a ComfyUI endpoint Wisa can reach, and what must be installed on it.
 - [ComfyUI Recipes]({{ site.url }}/comfyui-recipes): Composing a ComfyUI node with the rest of a graph, and running one headless.
 - [Models Manager]({{ site.url }}/models-manager): Download and manage local models.
 - [Costs & Credits]({{ site.url }}/costs-and-credits): Cost estimates, spend tracking, limits, and hosted credits.
@@ -102,7 +102,7 @@ NodeTool is an open-source, agent-first creative workspace. Agents and people wo
 ## Integrations
 
 - [Google Workspace and Email]({{ site.url }}/google-workspace): Connect a Google account so agents can use Drive, Gmail, Docs, Sheets and Calendar, or read mail over IMAP.
-- [Telegram Bot]({{ site.url }}/telegram-bot): Chat with your NodeTool agent from Telegram: BotFather setup, account linking, allowlist.
+- [Telegram Bot]({{ site.url }}/telegram-bot): Chat with your Wisa agent from Telegram: BotFather setup, account linking, allowlist.
 - [Apify]({{ site.url }}/apify-integration): Run Apify actors from agents and the sandbox.
 - [SerpAPI]({{ site.url }}/serpapi-integration): Search any SerpAPI engine through one discovered capability.
 
@@ -131,7 +131,7 @@ NodeTool is an open-source, agent-first creative workspace. Agents and people wo
 - [CLI Overview]({{ site.url }}/cli): `nodetool` command reference.
 - [Chat CLI]({{ site.url }}/chat-cli): Interactive chat with agent mode.
 - [Agent CLI]({{ site.url }}/agent-cli): Run agent configs from the terminal.
-- [MCP Server]({{ site.url }}/mcp-server): Use NodeTool from Claude Code, Codex, OpenCode, or any MCP client.
+- [MCP Server]({{ site.url }}/mcp-server): Use Wisa from Claude Code, Codex, OpenCode, or any MCP client.
 - [MCP on a Server]({{ site.url }}/mcp-production): Serve the /mcp endpoint on a production server and authenticate agents.
 - [Chat Server]({{ site.url }}/chat-server): Serve the OpenAI-compatible chat API via `nodetool serve`.
 - [API Server]({{ site.url }}/api-server): REST + WebSocket API server.
@@ -145,7 +145,7 @@ NodeTool is an open-source, agent-first creative workspace. Agents and people wo
 
 ## Developers
 
-- [Developer Guide]({{ site.url }}/developer/): Build and extend NodeTool.
+- [Developer Guide]({{ site.url }}/developer/): Build and extend Wisa.
 - [Architecture]({{ site.url }}/architecture): Backend packages, kernel, runtime, providers.
 - [Packages]({{ site.url }}/packages): NPM workspace package map.
 - [Python Bridge Protocol]({{ site.url }}/python-bridge-protocol): Stdio msgpack bridge to Python nodes.
@@ -171,6 +171,6 @@ NodeTool is an open-source, agent-first creative workspace. Agents and people wo
 - [Tips & Tricks]({{ site.url }}/tips-and-tricks): Productivity shortcuts.
 - [Keyboard Shortcuts]({{ site.url }}/keyboard-shortcuts): Every keyboard shortcut by surface.
 - [FAQ]({{ site.url }}/faq): Answers to common questions with links to the pages that cover them.
-- [Privacy and Data]({{ site.url }}/privacy): Where NodeTool stores data and what leaves your machine.
+- [Privacy and Data]({{ site.url }}/privacy): Where Wisa stores data and what leaves your machine.
 - [Upgrading]({{ site.url }}/upgrading): Update the desktop app or a self-hosted server, and back up first.
 - [Changelog]({{ site.url }}/changelog): Recent releases and where to find the full changelog.

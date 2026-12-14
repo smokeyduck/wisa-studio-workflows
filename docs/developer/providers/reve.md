@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Reve: Add Models & Nodes"
-description: "Runbook for adding new Reve image API endpoints and model versions to NodeTool."
+description: "Runbook for adding new Reve image API endpoints and model versions to Wisa."
 ---
 
 **Navigation**: [docs/developer/index.md](../index.md) → **Reve provider guide**
@@ -50,7 +50,7 @@ There is no manifest or code-generation script. Each node is a hand-written `Bas
 - `REVE_POSTPROCESSING` — optional post-generation operations (`upscale`, `remove_background`, `fit_image`, `effect`).
 - `reveGenerate(context, endpoint, body, nodeId)` — drops empty fields from `body` and calls `context.callProviderEndpoint` with provider `reve` and model `reve-{endpoint}`. The runtime `ReveProvider` holds `REVE_API_KEY`, POSTs to `https://api.reve.com/v1/image/{endpoint}` and writes the generation record. Returns the parsed `ReveImageResponse`.
 - `refToBase64(ref, context)` — converts an `ImageRef`-like value to a base64 string; handles inline data, data URIs, `asset://`, `file://`, and remote URLs.
-- `reveImageToRef(base64)` — wraps the response `image` field into a NodeTool `ImageRef` object; attaches dimensions via `sharp` when available.
+- `reveImageToRef(base64)` — wraps the response `image` field into a Wisa `ImageRef` object; attaches dimensions via `sharp` when available.
 
 The runtime provider (`reve-provider.ts`) is the one Reve transport. Its `callEndpoint` accepts the model ids `reve-create`, `reve-edit` and `reve-remix`, one per endpoint. It also implements `textToImage` and `imageToImage` for the generic image-generation picker in the UI. A new Reve endpoint needs a model id in `REVE_ENDPOINT_MODELS` in the provider and a node in `reve-nodes`. Nodes never read the API key.
 

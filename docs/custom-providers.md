@@ -2,10 +2,10 @@
 layout: page
 title: "Custom Providers"
 permalink: /custom-providers
-description: "Add any OpenAI-compatible endpoint, such as a proxy, gateway or self-hosted router, as a NodeTool provider."
+description: "Add any OpenAI-compatible endpoint, such as a proxy, gateway or self-hosted router, as a Wisa provider."
 ---
 
-A custom provider is an endpoint that speaks the OpenAI API, added by URL instead of by code. Use it for a proxy, a gateway, a self-hosted router, or any vendor that NodeTool has no built-in provider for. Its chat, image and video models then appear in the matching model pickers. For the built-in providers see [Providers](providers.md).
+A custom provider is an endpoint that speaks the OpenAI API, added by URL instead of by code. Use it for a proxy, a gateway, a self-hosted router, or any vendor that Wisa has no built-in provider for. Its chat, image and video models then appear in the matching model pickers. For the built-in providers see [Providers](providers.md).
 
 ## Add an endpoint
 
@@ -19,17 +19,17 @@ A custom provider is an endpoint that speaks the OpenAI API, added by URL instea
 | Provider ID | Yes | A short ID for this endpoint that is saved in your workflows, such as `myproxy`. It starts with a lowercase letter, then lowercase letters, digits or underscores, 1 to 32 characters. It follows the name as you type, and you can edit it before saving. This page calls it the slug |
 | Base URL | Yes | The endpoint address, `http` or `https`, including the version path it serves, usually `/v1`. Trailing slashes are removed |
 | API key | No | Sent to the endpoint. Leave it empty for endpoints that accept anonymous requests, such as a local router |
-| Chat models | No | Comma-separated chat model ids. Leave it empty and NodeTool asks the endpoint for its model list (`GET <base URL>/models`, the standard OpenAI listing request) |
+| Chat models | No | Comma-separated chat model ids. Leave it empty and Wisa asks the endpoint for its model list (`GET <base URL>/models`, the standard OpenAI listing request) |
 | Image models | No | Image model ids to add. Calls go to `/images/generations` |
 | Video models | No | Video model ids to add. Calls go to `/videos` |
 
 The provider id is `custom_<slug>`. A Provider ID of `myproxy` becomes `custom_myproxy`. That id is written into saved workflows and model references, so the slug cannot be changed after you create the endpoint.
 
-After you save, NodeTool runs a test automatically.
+After you save, Wisa runs a test automatically.
 
 ## Model discovery
 
-NodeTool finds models in this order:
+Wisa finds models in this order:
 
 1. If you typed ids into **Chat models**, it offers those and does not call `/models`.
 2. Otherwise it sends `GET <base URL>/models`. The request times out after 5 seconds so an unreachable endpoint cannot stall the model menu.
@@ -59,7 +59,7 @@ CUSTOM_MYPROXY_BASE_URL=https://proxy.example.com/v1
 CUSTOM_MYPROXY_API_KEY=sk-...
 ```
 
-The variable names are `CUSTOM_<SLUG>_BASE_URL` and `CUSTOM_<SLUG>_API_KEY` with the slug in upper case. A stored value takes precedence over the environment variable. The endpoint's name and model lists are always stored in NodeTool's settings, so the environment variables replace only the URL and key.
+The variable names are `CUSTOM_<SLUG>_BASE_URL` and `CUSTOM_<SLUG>_API_KEY` with the slug in upper case. A stored value takes precedence over the environment variable. The endpoint's name and model lists are always stored in Wisa's settings, so the environment variables replace only the URL and key.
 
 A provider with no base URL counts as unconfigured and its models do not appear.
 
@@ -69,7 +69,7 @@ Click **Edit** on the card. All fields except the slug can change. The API key f
 
 ## Remove an endpoint
 
-Click **Remove** and confirm. NodeTool deletes the endpoint and both stored secrets. Workflows that reference its models stop resolving, so switch their nodes to another model first.
+Click **Remove** and confirm. Wisa deletes the endpoint and both stored secrets. Workflows that reference its models stop resolving, so switch their nodes to another model first.
 
 ## Where the models appear
 

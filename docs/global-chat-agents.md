@@ -28,7 +28,7 @@ Each chat message is a request to the agent. It plans the steps, picks models, b
 - [Memory](memory.md): what the agent remembers between chats.
 - [Agent CLI](agent-cli.md): run the agent from a terminal.
 - [Chat CLI](chat-cli.md) and [Chat Server](chat-server.md): automate chats or build your own interface.
-- [NodeTool as an MCP Server](mcp-server.md): drive NodeTool from Claude Code, Codex, OpenCode, or another MCP client.
+- [Wisa as an MCP Server](mcp-server.md): drive Wisa from Claude Code, Codex, OpenCode, or another MCP client.
 - [Chat API](chat-api.md): start chats and run tools from code.
 
 ## Typical requests

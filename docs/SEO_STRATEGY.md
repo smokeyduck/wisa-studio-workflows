@@ -75,7 +75,7 @@ findings, each with the action it forces.
    langflow 216 vs 48 — losing only n8n (87 vs 232) and jan (57 vs 110). §0.9 warned about
    cannibalization between the weavy and figma-weave pages; the export shows it is the general case,
    not a special one. **Action:** make `/alternatives/<slug>` canonical, 301 `/vs/<slug>` → it, and
-   delete one template. Keep the "X vs NodeTool" query surface as H2 sections inside the
+   delete one template. Keep the "X vs Wisa" query surface as H2 sections inside the
    alternatives page. Move `/vs/n8n` and `/vs/jan`'s copy angle across before redirecting them,
    since those two out-rank their twins.
 
@@ -107,7 +107,7 @@ findings, each with the action it forces.
      "movie poster billing block generator" (12), "movie billing block generator" (5), "billing
      block creator/maker" (7), "credit block generator" (2). ~170 impressions of buy-intent
      currently absorbed by `/use-cases/movie-poster`. A poster billing block is a text-layout job
-     NodeTool can do end to end, and the query has no strong incumbent. **Ship a page for it.**
+     Wisa can do end to end, and the query has no strong incumbent. **Ship a page for it.**
    - **Brand asset generator.** "brand asset generator" 126 impressions at position 6.1, **0
      clicks**, plus "brand assets generator" (15) and "brand asset tool" (7).
      `/apps/brand-asset-generator` already exists (193 impressions, position 8.4, 1.04%). This is a
@@ -146,7 +146,7 @@ findings, each with the action it forces.
 8. **Third-party documentation queries are a permanent ~620-impression tax on sitewide CTR.** 119
    queries — pdfplumber `extract_text`, stable diffusion img2img/controlnet/inpainting "official
    docs", notion api, aws s3, apify, plus `site:`/`ext:`/`after:` operators — took 619 impressions
-   and **zero clicks**. They will never click a NodeTool page. **Action:** exclude them before
+   and **zero clicks**. They will never click a Wisa page. **Action:** exclude them before
    reading any CTR figure, and never optimize a page for them.
 
 9. **AI-assistant traffic is now measurable, and it arrives shaped like conversation.** 64 queries
@@ -212,7 +212,7 @@ two query sets, and the second one is growing:
    [designtools.fyi](https://designtools.fyi/tools/figma-weave)). A `/vs/weavy` page that never
    mentions Figma reads stale to searchers and to the AI assistants in §0.8.
 2. **"figma weave alternative"** — the new term. Wireflow, Astorie, and Krea already run dedicated
-   pages for it; NodeTool had zero surface.
+   pages for it; Wisa had zero surface.
 
 What shipped 2026-07-16:
 
@@ -266,7 +266,7 @@ clicks / 40.1k impressions by country. Eight findings, each with the action it f
 4. **Docs earn 39% of impressions and 0.4% CTR.** docs.nodetool.ai: 75 clicks / 18.9k impressions.
    The 375 node-reference URLs in the export took 7.8k impressions for **12 clicks** — the queries
    are "official docs" lookups for third-party libraries (pdfplumber, stable diffusion img2img,
-   mlx_whisper) that will never click a NodeTool page. Do not invest in ranking node pages further;
+   mlx_whisper) that will never click a Wisa page. Do not invest in ranking node pages further;
    fix their meta (§4.3) and move on.
 5. **The node-docs restructure orphaned 234 of 460 docs URLs in the export (~6.9k impressions) with
    no redirects.** `nodes/comfy/*`, `nodes/mlx/*`, `nodes/huggingface/image_to_image/*`,
@@ -292,7 +292,7 @@ clicks / 40.1k impressions by country. Eight findings, each with the action it f
 8. **AI assistants are a real, visible acquisition channel.** Dozens of queries in the export are
    LLM-generated: persona-length prompts ("shortlist node-based ai editors that let design teams…"),
    `site:`/`after:` operators, and conversational follow-ups ("which is free", "are any of these
-   open source?", "you sure?"). NodeTool is being evaluated inside AI-assisted research sessions.
+   open source?", "you sure?"). Wisa is being evaluated inside AI-assisted research sessions.
    Actions: add `llms.txt` to nodetool.ai (docs already has one); keep license/pricing/free-tier
    facts as plain crawlable text on `/pricing` and every `/vs/*` page; extend the existing JSON-LD
    (`JsonLd.tsx`, currently on a handful of pages) to all indexed routes.
@@ -326,7 +326,7 @@ Five gaps stand out:
   internal link from an existing page.
 - **No blog.** Every competitor identified in research below (Dify, n8n, Flowise, Langflow, Lindy,
   Gumloop, Vellum, StackAI, Wireflow) runs a blog and ranks on "X vs Y" and "best tools for Z"
-  queries, which is exactly the traffic NodeTool needs and currently cedes to them.
+  queries, which is exactly the traffic Wisa needs and currently cedes to them.
 - **3 use-case pages for 61 shipped example workflows.** The `useCaseEntries.ts` pattern (a single
   data array plus a matching page folder) is already built to scale — it's just underused by a
   factor of 20.
@@ -341,14 +341,14 @@ content depth, not technical hygiene.
 
 ## 2. Competitive landscape
 
-Three groups of tools currently absorb the search intent NodeTool could capture:
+Three groups of tools currently absorb the search intent Wisa could capture:
 
 **LLM/agent workflow builders** — Dify, Flowise, Langflow, n8n. StackAI's comparison names Dify
 "the best starting point for most teams in 2026" on debugging and knowledge-base features; Langflow
 is positioned for teams that need custom Python nodes and LangGraph; Flowise for the fastest path
 to a RAG chatbot; n8n where orchestration (retries, branches, schedules) is the hard part
 ([Runchat comparison](https://runchat.com/p/runchat/runchat-vs-comfyui-vs-n8n-vs-langflow-visual-ai-to-55)).
-None of these natively render image, video, or audio — they're text/LLM-first, which is NodeTool's
+None of these natively render image, video, or audio — they're text/LLM-first, which is Wisa's
 opening.
 
 **Node-based creative canvases** — ComfyUI (already covered at `/vs/comfyui`), Weavy (covered at
@@ -358,7 +358,7 @@ plus Flora, Freepik Spaces, Krea, Layer AI, Griptape Nodes, and Reflet.ai — al
 ["2026: The Year of the Node-Based Editor"](https://medium.com/@fadimantium/2026-the-year-of-the-node-based-editor-941f0f15d467)
 roundup and multiple "Weavy alternatives" posts
 ([Wireflow](https://www.wireflow.ai/blog/top-8-ai-weavy-alternatives)). Most are browser-only,
-credit-metered SaaS with no local execution and no BYOK — the same gap NodeTool already argues
+credit-metered SaaS with no local execution and no BYOK — the same gap Wisa already argues
 against Weavy, reusable against this whole category.
 
 **Local-first AI tooling** — Ollama, LM Studio, Jan, Open WebUI cover local chat; none combine
@@ -366,7 +366,7 @@ local inference with cloud generation or a visual workflow canvas
 ([overchat.ai roundup](https://overchat.ai/ai-hub/best-offline-ai-apps),
 [needaitool.com roundup](https://www.needaitool.com/blogs/local-ai-apps-2026-ollama-lm-studio-open-webui)).
 
-**Net position**: NodeTool is the only tool showing up across all three searches — LLM/agent
+**Net position**: Wisa is the only tool showing up across all three searches — LLM/agent
 builders don't do media, creative canvases don't do local models or agents, local-first tools don't
 do workflows. That's the argument every comparison page and use-case page should make concrete,
 not assert abstractly.
@@ -399,7 +399,7 @@ to give paid/social traffic a landing page that speaks their language instead of
 homepage.
 
 `/marketing` (`marketing/src/app/marketing/page.tsx`) follows the `/creatives` pattern — headline,
-"why marketing teams choose NodeTool" section, a lead use-case feature, community/CTA — and is in
+"why marketing teams choose Wisa" section, a lead use-case feature, community/CTA — and is in
 `sitemap.ts` at priority 0.8/monthly, the main nav, and the footer "Solutions" column:
 
 - **Lead use case**: Product Video Generator (`use-cases/product-video`, already `category:
@@ -420,10 +420,10 @@ Pattern already proven at `marketing/src/app/vs/comfyui/page.tsx` and `vs/weavy/
 on what people are already comparing:
 
 1. ~~`/vs/langflow` — pull in the "no media generation" gap~~ **Shipped 2026-07-02.** Angle used:
-   both cover agents/RAG; only NodeTool generates media natively (Langflow is MIT, has a
+   both cover agents/RAG; only Wisa generates media natively (Langflow is MIT, has a
    macOS/Windows desktop app — the honest table concedes both).
 2. ~~`/vs/flowise` — same gap, plus BYOK vs. hosted credits~~ **Shipped 2026-07-02.** Angle used:
-   Flowise is the fastest path to a LangChain RAG chatbot; NodeTool covers the same agent/RAG
+   Flowise is the fastest path to a LangChain RAG chatbot; Wisa covers the same agent/RAG
    ground and adds native image, video, and music generation plus editing tools on the same canvas.
 3. ~~`/vs/n8n` — orchestration-only vs. orchestration + native generation~~ **Shipped 2026-07-02.**
    Angle used: "workflows that create, not just connect", plus AGPL-3.0 (open source) vs.
@@ -433,7 +433,7 @@ on what people are already comparing:
 4. `/vs/flora` (or a combined "AI canvas alternatives" page covering Flora, Freepik Spaces, Krea)
 5. ~~`/vs/dify` — RAG/agent platform, no creative media~~ **Shipped 2026-07-02.** Angle used: Dify
    is a strong text-first LLM app platform (prompt orchestration, knowledge bases, agent
-   debugging); NodeTool starts from the same agent/RAG ground and adds native media generation and
+   debugging); Wisa starts from the same agent/RAG ground and adds native media generation and
    editing tools. License claim about Dify's modified Apache 2.0 terms is hedged ("check Dify's own
    license file for current terms") rather than asserted precisely, since Dify's commercial-use
    conditions change between releases.
@@ -466,7 +466,7 @@ sustains a steady stream of long-tail landing pages without a content team.
 `docs/nodes/<provider>/` and `docs/developer/providers/<provider>.md` already exist for FAL, KIE,
 Gemini, ElevenLabs, Together, Replicate, Ollama, HuggingFace, Topaz, AtlasCloud, and more (20+
 providers). These are developer docs, not landing pages, but each one is a near-zero-cost target
-for provider-name search traffic ("FAL nodes for NodeTool", "use Kling in NodeTool") once they carry
+for provider-name search traffic ("FAL nodes for Wisa", "use Kling in Wisa") once they carry
 proper titles/descriptions and get linked from `/developers`. No new pages needed here — just meta
 tags on what already exists (see §5).
 
@@ -475,9 +475,9 @@ tags on what already exists (see §5).
 No blog exists. This is the biggest structural gap relative to every competitor in §2. Recommended
 scope, not a general-purpose blog:
 
-- **Comparison/roundup posts** that NodeTool can legitimately win a mention in: "best ComfyUI
+- **Comparison/roundup posts** that Wisa can legitimately win a mention in: "best ComfyUI
   alternatives 2026", "open source Weavy alternatives", "local-first AI tools 2026" — these are the
-  exact post titles already ranking for competitors (§2 sources). Writing NodeTool's own version,
+  exact post titles already ranking for competitors (§2 sources). Writing Wisa's own version,
   plus getting listed in the external ones (see §6), covers both sides.
 - **Cookbook walkthroughs** built directly from `docs/cookbook/core-concepts.md` and the 15+
   recipes in `docs/cookbook.md` — these already exist as docs; a blog post is a rewrite with a
@@ -514,15 +514,15 @@ scope, not a general-purpose blog:
 Content only ranks if something points at it:
 
 - **"Alternatives to X" roundups** (Wireflow, Lindy, Vellum, Gumloop, StackAI, and similar sites
-  identified in §2 already publish and rank these lists) — get NodeTool listed via outreach when a
+  identified in §2 already publish and rank these lists) — get Wisa listed via outreach when a
   new comparison or use-case page ships. This is lower effort than link-building from scratch and
   targets people already close to a decision.
-- **Directories already listing NodeTool**: futuretools.io, theaidb.com, SourceForge (confirmed via
+- **Directories already listing Wisa**: futuretools.io, theaidb.com, SourceForge (confirmed via
   search in this audit). Keep listings current with each release; check for others in the same
   category (There's An AI For That, AI Tools Directory sites).
   Adjacent projects to note for competitive tracking, not for outreach: `alvinreal/awesome-opensource-ai`
   and `light-and-ray/awesome-alternative-uis-for-comfyui` on GitHub — both are community-curated
-  lists where a PR adding NodeTool is a legitimate, low-effort listing (not unsolicited outreach).
+  lists where a PR adding Wisa is a legitimate, low-effort listing (not unsolicited outreach).
 - **GitHub topics and README SEO**: confirm the repo carries relevant GitHub topics (`ai-workflow`,
   `comfyui-alternative`, `llm-agents`, `node-based`, `local-first`) — these surface in GitHub's own
   search and get scraped into "awesome-*" lists.
@@ -545,7 +545,7 @@ for the shipped record.
    template (finding 3).~~ **Shipped 2026-08-10.** The wildcard redirect lives in
    `marketing/next.config.mjs`; `src/app/vs/` is gone; the head-to-head copy (at-a-glance cards and
    explainer, with `competitorBulletTone` honored) now renders on the alternatives page, so the
-   "NodeTool vs X" queries keep on-page support and the n8n/jan angles came across with it. Five
+   "Wisa vs X" queries keep on-page support and the n8n/jan angles came across with it. Five
    fields that only described the retired page (`vsTitle`, `vsDescription`, `vsOgTitle`,
    `vsOgDescription`, `heroHeading`) were deleted from the type and all 13 records;
    `ComparisonMesh`'s `basePath` prop went with them. Note the status code: Next's

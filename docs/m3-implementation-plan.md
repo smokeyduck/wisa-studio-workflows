@@ -3,7 +3,7 @@
 Task breakdown for milestone M3 of
 [sandbox-package-design.md](sandbox-package-design.md): the config-only
 module form. A pack declares `{"name": ".", "kind": "js", "npm": "js-yaml"}`
-and NodeTool produces the guest module from the npm dependency — bundled,
+and Wisa produces the guest module from the npm dependency — bundled,
 statically scanned, admission-probed, and cached by content.
 
 Grounding, verified against the tree:

@@ -127,7 +127,7 @@ and the same flags, forward the port with `ssh -N -L 18090:127.0.0.1:8090`
 (through `run-detached.sh`), and run `eval-model.sh` with
 `FT_LLAMA_URL=http://127.0.0.1:18090`. Start the server only once the GPU has
 the memory free: training held about 34 GB of the H100. The lanes run the
-NodeTool harness on this machine, and v3 waited for 8 GB of free RAM before
+Wisa harness on this machine, and v3 waited for 8 GB of free RAM before
 starting four of them.
 
 ## Check before moving on

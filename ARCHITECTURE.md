@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the architecture of NodeTool — a visual AI workflow platform that runs across desktop, web, and mobile. It covers both the TypeScript backend (the `packages/` monorepo) and the React frontend (the `web/` application), along with the Electron desktop shell and React Native mobile app.
+This document describes the architecture of Wisa — a visual AI workflow platform that runs across desktop, web, and mobile. It covers both the TypeScript backend (the `packages/` monorepo) and the React frontend (the `web/` application), along with the Electron desktop shell and React Native mobile app.
 
 ---
 

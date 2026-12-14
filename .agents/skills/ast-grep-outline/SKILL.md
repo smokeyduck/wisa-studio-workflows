@@ -80,7 +80,7 @@ types, follow re-export chains, or build a call graph. Use `ast-grep run`,
 `rg`, or compiler-backed tools for those questions, then outline the candidate
 files they surface.
 
-## NodeTool notes
+## Wisa notes
 
 Vendored from https://github.com/ast-grep/agent-skill @ c2a9bc1 (2026-07-03).
 Run via `npx --yes --package @ast-grep/cli ast-grep outline <args>` (bare

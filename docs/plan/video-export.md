@@ -136,7 +136,7 @@ successful ones.
 
 Reuse the existing media packaging code. Address archive size limits explicitly
 through streaming, Zip64 support or a folder-based alternative. Preserve the
-NodeTool project as an optional archive, clearly separate from files another
+Wisa project as an optional archive, clearly separate from files another
 editor can import. Record checksums and required external media.
 
 Acceptance: move a package to another machine, verify its manifest and media,

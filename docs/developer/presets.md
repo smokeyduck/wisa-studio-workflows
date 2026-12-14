@@ -83,7 +83,7 @@ A [Wan2GP](../wan2gp.md) model id is the model's `model_type`, the stem of its
 `defaults/` file, such as `ti2v_2_2_fastwan`. The `wangp` provider reports it
 unchanged. `modelFamily` maps them as follows:
 
-| Wan2GP family | NodeTool family | How it matches |
+| Wan2GP family | Wisa family | How it matches |
 |---|---|---|
 | Wan 2.1 and Wan 2.2, including `uni3c`, `prism` and the Chrono Edit image models | `local-wan` | The exact, case-insensitive `localWan` allowlist in `packages/presets/src/families.ts`: WanGP v19.02 ids plus the legacy `fun_camera` |
 | LTX-2 (`ltx2_*`) | `ltx` | The hosted LTX pattern, which already matches `ltx2` |
@@ -254,11 +254,11 @@ nodetool presets eject <id> --model <model id> --provider <provider> [--mode vid
 
 `list --kind studio` lists the studios. `--mode` and `--family` describe generation presets, so either one leaves studios out. `show` reads a preset or a studio. `compile` and `eject` refuse a studio id and name it as a studio.
 
-`compile` prints `{ prompt, params, applied, warnings }` as JSON. Pass `--provider nodetool` to resolve a NodeTool delegate model first. From source, prefix with `npm run dev:nodetool --`.
+`compile` prints `{ prompt, params, applied, warnings }` as JSON. Pass `--provider nodetool` to resolve a Wisa delegate model first. From source, prefix with `npm run dev:nodetool --`.
 
 ## Previews
 
-A preset card shows a short muted loop when the preset has a `preview`. The loops are not in git. They are rendered by NodeTool, uploaded to a public Supabase Storage bucket through the storage adapter, and each preset file stores the `url`, the `poster` and a `run` pointer to its run record.
+A preset card shows a short muted loop when the preset has a `preview`. The loops are not in git. They are rendered by Wisa, uploaded to a public Supabase Storage bucket through the storage adapter, and each preset file stores the `url`, the `poster` and a `run` pointer to its run record.
 
 Previews render on Dreamina through the signed-in Chrome tab, so they are tuned on the `seedance` family. Other families have no preview of their own. An `image_edit` preset renders the edited still on the image model that made the source still, and its preview is a three-second crossfade from the source to the edit. A `video_edit` restyle renders through Seedance reference-to-video with the published dolly-in preview as its reference video, because Dreamina has no video-to-video mode.
 
@@ -351,7 +351,7 @@ Agents can set `look_preset_ids` with `edit_storyboard` on `set_board`, `add_sho
 Install a local data-only directory with `nodetool packs presets add ./my-pack`.
 `nodetool packs presets list` lists installed packs and
 `nodetool packs presets remove <id>` removes one. These commands use the
-same NodeTool data directory as the server. Reload the web app after changing
+same Wisa data directory as the server. Reload the web app after changing
 packs. The server and CLI read the current catalogue for each request, so
 `nodetool presets list` and the agent preset tools include installed presets.
 

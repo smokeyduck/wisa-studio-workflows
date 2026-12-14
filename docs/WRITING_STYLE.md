@@ -2,7 +2,7 @@
 layout: page
 title: "Writing Style"
 permalink: /writing-style
-description: "How to write docs, READMEs, and AGENTS.md files for NodeTool — concise, direct, no AI slop."
+description: "How to write docs, READMEs, and AGENTS.md files for Wisa — concise, direct, no AI slop."
 ---
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) | [DEVELOPMENT_STANDARDS §19](DEVELOPMENT_STANDARDS.md#19-documentation--comments) | [Brand & Verbal Guidelines](BRAND.md) → **Writing Style**
@@ -47,18 +47,18 @@ Don't open sentences with these out of habit: `Furthermore` · `Moreover` · `Ad
 
 ### Off-brand product terms
 
-These are wrong about NodeTool, not just inflated. Full table with replacements in [BRAND.md § Lexicon](BRAND.md#5-lexicon).
+These are wrong about Wisa, not just inflated. Full table with replacements in [BRAND.md § Lexicon](BRAND.md#5-lexicon).
 
 `credits` / `gems` / `coins` / `tokens` (as billing — say `provider rates`, `at cost`, `list price`) · `chatbot` (for the agent — say `agent`) · `powered by AI` (name the models) · `prompt engineering` (say `brief`, `context`, `direction`) · `magic` / `magic box` / `black box` (name the mechanism) · `users` in creator-facing copy (say `creators`, `directors`, `developers`)
 
 ### Banned patterns
 
-- **The "it's not just X, it's Y" frame.** "NodeTool isn't just a tool, it's a workspace." Cut it. State what it is.
+- **The "it's not just X, it's Y" frame.** "Wisa isn't just a tool, it's a workspace." Cut it. State what it is.
 - **Rule of three for rhythm.** "Fast, reliable, and scalable." Three adjectives where one fact would do. List specifics or pick the one that matters.
 - **"Whether you're X or Y" openers.** Address the reader's actual task instead.
 - **Bold-label bullets that restate the label.** `**Live Preview**: See a live preview` — the body must add information the label doesn't.
 - **Emoji as decoration** in body text or headings. Status markers in a comparison table (✅ / ⚠️ / ❌) are fine.
-- **Concluding summary paragraphs** ("In conclusion…", "Overall, NodeTool…") that repeat what was already said.
+- **Concluding summary paragraphs** ("In conclusion…", "Overall, Wisa…") that repeat what was already said.
 - **Em-dash overuse.** One per paragraph at most. A comma, period, or parenthesis usually reads cleaner.
 
 ## Write like this
@@ -68,7 +68,7 @@ These are wrong about NodeTool, not just inflated. Full table with replacements 
 | "Seamlessly integrate with your existing workflow" | "Runs your workflow over the API" |
 | "A comprehensive suite of powerful tools" | "12 built-in tools" (name them, or link the list) |
 | "Leverage the power of local models" | "Run models locally" |
-| "NodeTool empowers you to unlock your creativity" | "NodeTool wires every model onto one canvas" |
+| "Wisa empowers you to unlock your creativity" | "Wisa wires every model onto one canvas" |
 | "It's worth noting that the cache is per-URL" | "The cache is per-URL." |
 | "Robust error handling ensures reliability" | "Errors surface in the node; the run keeps going" |
 | "In today's fast-paced AI landscape…" | (delete — start with the point) |

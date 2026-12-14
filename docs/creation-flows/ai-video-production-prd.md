@@ -7,7 +7,7 @@ Companions: [Guided Creation Flows](prd.md), [internal AI Video Production imple
 
 ## 1. Summary
 
-NodeTool will extend its existing Video, Storyboard, and Script guided flows with three AI-video production capabilities:
+Wisa will extend its existing Video, Storyboard, and Script guided flows with three AI-video production capabilities:
 
 1. Turn a creative brief and product references into an editable production plan.
 2. Generate performances using reusable character entities, script speakers, and voice bindings.
@@ -58,7 +58,7 @@ The performance route may comprise multiple provider calls. It is not considered
 
 Long-video highlight extraction, podcast clipping, automatic reframing, public galleries, publishing, campaign-scale variant matrices, dubbing, automated creative scoring, new music infrastructure, and automatic effect selection are excluded.
 
-Website research is not required for the first release. URLs may be retained as references, but NodeTool must not imply that it inspected a page it did not fetch. Initial production uses supplied descriptions, images, entities, and approved facts.
+Website research is not required for the first release. URLs may be retained as references, but Wisa must not imply that it inspected a page it did not fetch. Initial production uses supplied descriptions, images, entities, and approved facts.
 
 This PRD does not implement masked character replacement, extension, or other deferred native-editing actions. It does not change unrelated Image, Workflow, or Game flows.
 
@@ -144,7 +144,7 @@ Cloud uses managed defaults and a small compatible choice set. Local mode retain
 
 Before Generate, block missing required references, missing voice/audio inputs, inaccessible assets, unsupported treatments, and invalid timing. Explain the specific blocker. Unknown pricing must be labeled, not displayed as zero; never manufacture estimates.
 
-The creator may generate a clearly identified supported subset, leaving other slots unresolved. NodeTool may not silently omit unsupported shots. Any material change to inputs, take counts, or execution route invalidates the reviewed submission estimate.
+The creator may generate a clearly identified supported subset, leaving other slots unresolved. Wisa may not silently omit unsupported shots. Any material change to inputs, take counts, or execution route invalidates the reviewed submission estimate.
 
 Keep the Storyboard flow's existing initial destination and still-first behavior. Performance and clip generation are explicit board actions after setup, with their own estimate; Generate your storyboard must not silently become a more expensive full-video batch.
 
@@ -342,7 +342,7 @@ Measure progression from plan review to generation, generation to first preview,
 
 Telemetry must not record raw product briefs, dialogue, prompts, or reference URLs by default. Use identifiers, durations, status codes, counts, and approved operational metadata.
 
-The release is not complete when NodeTool can output a video. It is complete when a creator can plan it in an existing guided flow, preserve identity and product references, compare generated alternatives, accept an editable cut, and revise one part without destabilizing the rest.
+The release is not complete when Wisa can output a video. It is complete when a creator can plan it in an existing guided flow, preserve identity and product references, compare generated alternatives, accept an editable cut, and revise one part without destabilizing the rest.
 
 ## 15. Repository touchpoints and source baseline
 

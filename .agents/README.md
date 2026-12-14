@@ -1,6 +1,6 @@
 # Claude starter kit
 
-Everything here exists so a fresh session can build, run, and verify NodeTool
+Everything here exists so a fresh session can build, run, and verify Wisa
 without being told how.
 
 ## What's in it
@@ -10,14 +10,14 @@ without being told how.
 | `commands/serve.md` | `/serve` — start the API on :7777 in the background and poll until it answers. |
 | `commands/verify.md` | `/verify` — typecheck, lint, test, and fix what breaks. |
 | `commands/onboard.md` | `/onboard <area>` — locate the owning workspace, entry point, nearest example, and the pitfalls that apply. |
-| `skills/` | Repository engineering skills, plus a symlink per NodeTool skill into `packages/system-skills/`. The `.claude` symlink exposes the same files to Claude Code. |
+| `skills/` | Repository engineering skills, plus a symlink per Wisa skill into `packages/system-skills/`. The `.claude` symlink exposes the same files to Claude Code. |
 | `skills/<name>/agents/openai.yaml` | Codex's invocation policy, where a skill is typed rather than reached for. |
 
 ## Engineering skills
 
 `skills/` also carries the engineering skills from
 [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), vendored at
-commit `8b36d4f` (license kept at `skills/LICENSE-mattpocock-skills`). They are adapted to NodeTool's repository rules and sit alongside its authoring skills.
+commit `8b36d4f` (license kept at `skills/LICENSE-mattpocock-skills`). They are adapted to Wisa's repository rules and sit alongside its authoring skills.
 
 Type these to invoke them (`disable-model-invocation: true` — Claude never
 reaches for them on its own):
@@ -49,7 +49,7 @@ you can also type them:
 | `/resolving-merge-conflicts` | Work an in-progress merge or rebase hunk by hunk. |
 | `/wizard` | Generate a bash wizard for steps only a human can perform. |
 
-## NodeTool skills ship with the product
+## Wisa skills ship with the product
 
 These cover the product surfaces rather than the engineering loop. Each one is
 a **system skill**: the document lives in
@@ -102,7 +102,7 @@ replacing them wholesale.
 ## Codex reads the same skills
 
 Codex scans `.agents/skills` at the repository root, and `.claude` is a symlink
-to `.agents`, so both agents read one tree — including the NodeTool skills,
+to `.agents`, so both agents read one tree — including the Wisa skills,
 which are themselves symlinks into `packages/system-skills/`. Codex follows a
 symlinked skill folder to its target, so the two hops resolve.
 

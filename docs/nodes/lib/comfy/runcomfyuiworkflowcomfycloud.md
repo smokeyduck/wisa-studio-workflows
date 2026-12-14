@@ -17,7 +17,7 @@ Run a ComfyUI workflow on Comfy Cloud via the Comfy API v2.
     Use cases:
     - Run a ComfyUI workflow without hosting a GPU
     - Generate images or video from an exported API-format workflow
-    - Embed Comfy Cloud generation inside a NodeTool workflow
+    - Embed Comfy Cloud generation inside a Wisa workflow
 
 ## Properties
 

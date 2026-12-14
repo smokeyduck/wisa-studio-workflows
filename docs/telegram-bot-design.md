@@ -10,18 +10,18 @@
 
 ## 1. Summary
 
-A Telegram bot that gives Telegram users access to NodeTool's unified agent loop, **multi-tenant from the start**: each Telegram user links their own NodeTool account once (`/link`), and from then on every message to the bot is a turn in that user's own chat threads — their tools, their assets, their secrets, their budget. Streaming text, visible tool activity, and generated files come back into the chat.
+A Telegram bot that gives Telegram users access to Wisa's unified agent loop, **multi-tenant from the start**: each Telegram user links their own Wisa account once (`/link`), and from then on every message to the bot is a turn in that user's own chat threads — their tools, their assets, their secrets, their budget. Streaming text, visible tool activity, and generated files come back into the chat.
 
 Telegram is the first platform because it is the cheapest one that proves the whole design. Bots are DM-first by nature — users message a bot directly, no server/guild to join, no install mode — so the conversation-ownership question that makes group chat hard (whose account runs, whose budget pays, whose data the agent may touch) does not arise: **v1 handles private chats only**, where the answer is always the one linked human in the chat. There is no gateway WebSocket, no privileged intents, no platform verification program: the Bot API is plain HTTPS, consumable by long polling or a webhook. Groups are deferred (§13, phase 4), and Discord follows as a second adapter on the same core (§13, phase 5).
 
-The bot is a **bridge process, not a second agent runtime**. It ships as `packages/telegram` (`@nodetool-ai/telegram`), depends on `@nodetool-ai/sdk` (and nothing platform-specific — the Bot API is called with `fetch`), and talks to a running NodeTool server over the existing `/ws` chat protocol. It owns exactly two translations: Telegram updates → `chat_message` commands, and `ProcessingMessage` frames → Telegram messages. The agent loop, tools, permissions, thread persistence, per-user cost tracking, and credit gating are the server's, unchanged. The one server-side addition this design requires is the identity layer in §5: an external-identity table and two routes for linking and delegated tokens — deliberately provider-generic, so the later Discord adapter reuses them untouched.
+The bot is a **bridge process, not a second agent runtime**. It ships as `packages/telegram` (`@nodetool-ai/telegram`), depends on `@nodetool-ai/sdk` (and nothing platform-specific — the Bot API is called with `fetch`), and talks to a running Wisa server over the existing `/ws` chat protocol. It owns exactly two translations: Telegram updates → `chat_message` commands, and `ProcessingMessage` frames → Telegram messages. The agent loop, tools, permissions, thread persistence, per-user cost tracking, and credit gating are the server's, unchanged. The one server-side addition this design requires is the identity layer in §5: an external-identity table and two routes for linking and delegated tokens — deliberately provider-generic, so the later Discord adapter reuses them untouched.
 
 ## 2. Design goals
 
 - **D1. Zero new agent surface.** The bot reaches the same `WebSocketClientSession` chat path the web UI uses (`chat_message` / `resume_chat` over `/ws`). No forked loop, no second toolbelt assembly, no drift.
-- **D2. Tenant isolation is the server's, not the bot's.** Every turn runs on a token scoped to the sender's NodeTool user, so thread history, assets, memories, secrets, and the credit gate isolate per user by the server's existing rules. The bot never enforces isolation itself — it only presents the right identity.
+- **D2. Tenant isolation is the server's, not the bot's.** Every turn runs on a token scoped to the sender's Wisa user, so thread history, assets, memories, secrets, and the credit gate isolate per user by the server's existing rules. The bot never enforces isolation itself — it only presents the right identity.
 - **D3. The bot holds no user credentials.** One service token identifies the bot to the server; per-user access is a short-lived delegated token the server mints per connection from its own Telegram↔user mapping. A compromised bot host leaks the service token (revocable, mints nothing without the server) — not a store of user tokens.
-- **D4. One conversation, one thread, both sides.** A private chat maps to NodeTool threads owned by the linked user, so conversations are resumable from the web UI, the CLI, and Telegram alike, and survive bot restarts — the bot keeps no conversation state.
+- **D4. One conversation, one thread, both sides.** A private chat maps to Wisa threads owned by the linked user, so conversations are resumable from the web UI, the CLI, and Telegram alike, and survive bot restarts — the bot keeps no conversation state.
 - **D5. Small dependency cone.** The bot process needs no database, no secret store, no native modules, and no Telegram SDK — `@nodetool-ai/sdk` + `ws` + `fetch`. It can run on a different machine than the server.
 - **D6. Fail visible, recover silent.** A dropped WebSocket resumes the in-flight turn via `resume_chat {thread_id, last_seq}`; a dead server produces one status message in the chat, not silence.
 - **D7. Headlessly drivable.** The frame renderer, update routing, and link flow are pure modules exercised by a fake-Telegram/fake-socket harness ([docs/HARNESS_FIRST.md](HARNESS_FIRST.md)); the Bot API calls are the only part a test cannot own, and even those fake cleanly because the adapter's HTTP surface is eight methods.
@@ -32,7 +32,7 @@ Non-goals for v1: group chats and channels (phase 4); Discord (phase 5); voice/v
 ## 3. Architecture
 
 ```
-Telegram Bot API (HTTPS)                     NodeTool server
+Telegram Bot API (HTTPS)                     Wisa server
   getUpdates / webhook                               │
         │                                            │
         ▼                                            │
@@ -53,13 +53,13 @@ Telegram Bot API (HTTPS)                     NodeTool server
 Identity (server-side, §5):
   bot ── service token ──▶ POST /api/integrations/telegram/token ──▶ delegated user token
   user ── /link ──▶ one-time URL ──▶ signed-in web session ──▶ external_identities row
-       (or t.me/<bot>?start=<code> deep link, started from the NodeTool settings page)
+       (or t.me/<bot>?start=<code> deep link, started from the Wisa settings page)
 ```
 
 One Node.js bridge process, four modules:
 
 - **TelegramAdapter** (`src/telegram-adapter.ts`) — owns the Bot API. Consumes updates (long polling by default, webhook mode for hosted deployments), accepts private-chat messages and commands, rejects everything else, downloads attachments via `getFile`, and executes `RenderPlan`s (`sendMessage`, `editMessageText`, `sendDocument`/`sendPhoto`, `sendChatAction`). All Telegram knowledge — update shapes, parse mode, retry on 429 with `retry_after` — lives here.
-- **IdentityClient** (`src/identity-client.ts`) — resolves a Telegram user id to a delegated NodeTool token via the server's integration routes (§5), with an in-memory cache keyed by token expiry. Also drives the link/unlink flows, including the `/start <code>` deep-link payload.
+- **IdentityClient** (`src/identity-client.ts`) — resolves a Telegram user id to a delegated Wisa token via the server's integration routes (§5), with an in-memory cache keyed by token expiry. Also drives the link/unlink flows, including the `/start <code>` deep-link payload.
 - **TurnRouter** (`src/turn-router.ts`) — owns one `ChatSocket` per Telegram user with an in-flight turn, authenticated with that user's delegated token. Serializes turns per conversation (a second message while a turn runs is queued, mirroring the server's own `chatTurnRegistry` per-thread lock), forwards frames to the renderer, and handles reconnect/resume — including re-minting an expired delegated token before reconnecting.
 - **FrameRenderer** (`src/frame-renderer.ts`) — pure function domain: folds `ProcessingMessage` frames (`chunk`, `tool_call_update`, `message`, `output_update`, `error`, `job_update`) into a `RenderPlan` (create/edit/finalize/attach operations), applying Telegram's 4096-char limit and an edit-rate throttle. No I/O, no Telegram types — the adapter maps plan operations onto Bot API calls.
 
@@ -82,7 +82,7 @@ A message from an unlinked user gets one reply: what the bot is, and a `/link` p
 
 ### Thread identity
 
-A private chat is a permanent channel, not one conversation, so the chat maps to a **sequence** of NodeTool threads: the derived id is `telegram-<chatId>-<uid8>-<n>`, where `n` starts at 1 and `/new` increments it. `<uid8>` is a short hash of the NodeTool user id: thread ids are globally unique across users, so a purely chat-derived id would let one tenant occupy an id another tenant's derivation produces (a chat can be re-linked to a different account, and chat ids are not secret) — the hash makes cross-tenant id collision structurally impossible rather than merely unlikely. The current `n` is recoverable without bot-side state: on the first turn after a restart, the bot lists the user's threads via tRPC (`threads.list`, filtered by the id prefix) and resumes the highest `n`.
+A private chat is a permanent channel, not one conversation, so the chat maps to a **sequence** of Wisa threads: the derived id is `telegram-<chatId>-<uid8>-<n>`, where `n` starts at 1 and `/new` increments it. `<uid8>` is a short hash of the Wisa user id: thread ids are globally unique across users, so a purely chat-derived id would let one tenant occupy an id another tenant's derivation produces (a chat can be re-linked to a different account, and chat ids are not secret) — the hash makes cross-tenant id collision structurally impossible rather than merely unlikely. The current `n` is recoverable without bot-side state: on the first turn after a restart, the bot lists the user's threads via tRPC (`threads.list`, filtered by the id prefix) and resumes the highest `n`.
 
 The server creates thread rows lazily from client-supplied ids (`ensureThreadExists` in `packages/websocket/src/session/chat-turn.ts`), always under the authenticated user — so the thread belongs to the linked account and appears in that user's web-UI thread list.
 
@@ -101,13 +101,13 @@ external_identities (
   id            TEXT PRIMARY KEY,
   provider      TEXT NOT NULL,          -- "telegram" (later: "discord")
   external_id   TEXT NOT NULL,          -- Telegram user id
-  user_id       TEXT NOT NULL,          -- NodeTool user
+  user_id       TEXT NOT NULL,          -- Wisa user
   linked_at     TEXT NOT NULL,
   UNIQUE(provider, external_id)
 )
 ```
 
-One NodeTool user may link several Telegram accounts; one Telegram account maps to exactly one NodeTool user.
+One Wisa user may link several Telegram accounts; one Telegram account maps to exactly one Wisa user.
 
 ### Link flow
 
@@ -116,10 +116,10 @@ Two directions, one table row either way:
 **Bot-initiated (`/link`):**
 
 1. The bot calls `POST /api/integrations/telegram/link/start {external_id}` with its **service token** (`NODETOOL_INTEGRATION_TOKEN`, a dedicated static token the server recognizes as the messaging integration — not a user token). The server stores a one-time link code (10-minute TTL) and returns a URL.
-2. The bot sends the user the URL. The user opens it, signs in to NodeTool normally (Supabase mode: their real account; local mode: user "1"), and confirms "Link Telegram account `<name>`?" on a minimal confirmation page.
+2. The bot sends the user the URL. The user opens it, signs in to Wisa normally (Supabase mode: their real account; local mode: user "1"), and confirms "Link Telegram account `<name>`?" on a minimal confirmation page.
 3. Confirming writes the `external_identities` row. The pending code is single-use; an unconfirmed code expires.
 
-**Web-initiated (deep link):** the NodeTool settings page ("Connect Telegram") mints the same one-time code for the signed-in user and renders `https://t.me/<bot>?start=<code>`. Pressing **Start** in Telegram delivers `/start <code>` to the bot, which completes the link via `POST /api/integrations/telegram/link/complete {external_id, code}` (service token). This direction has less friction — no mid-chat URL to trust — and the confirmation is implicit in who minted the code while signed in.
+**Web-initiated (deep link):** the Wisa settings page ("Connect Telegram") mints the same one-time code for the signed-in user and renders `https://t.me/<bot>?start=<code>`. Pressing **Start** in Telegram delivers `/start <code>` to the bot, which completes the link via `POST /api/integrations/telegram/link/complete {external_id, code}` (service token). This direction has less friction — no mid-chat URL to trust — and the confirmation is implicit in who minted the code while signed in.
 
 `/unlink` deletes the row (bot-initiated, service token, scoped to that `external_id`), and the settings page offers unlink to the signed-in user.
 
@@ -173,7 +173,7 @@ Outbound, per frame (all folding in FrameRenderer, all I/O in TelegramAdapter):
 ### Interrupt and disconnect
 
 - `/stop` — or tapping the inline **⏹ Stop** button the bot attaches to the status message — sends `stop(threadId)`; the server emits `generation_stopped`, rendered as `⏹ stopped`. In a private chat the sender is necessarily the owner, so no permission check is needed. (Inline keyboards are a first-class Bot API primitive; the stop button costs nothing and previews the phase-3 approval buttons.)
-- On socket drop mid-turn: re-mint the delegated token if expired, reconnect with backoff (the SDK's `ChatSocket` already does this), then `resume_chat {thread_id, last_seq}` replays missed frames into the same renderer state. Only after resume also fails does the chat get one `⚠️ lost connection to NodeTool` message.
+- On socket drop mid-turn: re-mint the delegated token if expired, reconnect with backoff (the SDK's `ChatSocket` already does this), then `resume_chat {thread_id, last_seq}` replays missed frames into the same renderer state. Only after resume also fails does the chat get one `⚠️ lost connection to Wisa` message.
 
 ## 7. Commands
 
@@ -183,7 +183,7 @@ Registered once via `setMyCommands` (so they autocomplete in the Telegram UI), h
 |---|---|
 | `/start [code]` | welcome + link state; with a deep-link payload, completes web-initiated linking (§5) |
 | `/link` / `/unlink` | account linking (§5) |
-| `/new` | rotate this chat onto a fresh NodeTool thread |
+| `/new` | rotate this chat onto a fresh Wisa thread |
 | `/stop` | cancel the in-flight turn |
 | `/model [id]` | show or set this user's model override (stored server-side in the user's settings via tRPC, so it survives bot restarts) |
 | `/workflow <id> [params]` | run a turn with `workflow_target: "workflow"` against one of **the user's own** saved workflows — the server's workflow-chatbot path enforces ownership |
@@ -191,23 +191,23 @@ Registered once via `setMyCommands` (so they autocomplete in the Telegram UI), h
 
 ## 8. Attachments
 
-**Inbound:** a Telegram attachment is a `file_id`; the bot resolves it with `getFile` and downloads from the Bot API file endpoint (bot-side download capped at 20 MB by the platform). Photos are passed as image content parts on the chat message (the server's `resolveContentForProvider` inlines them for the provider). Documents are uploaded to the user's NodeTool assets on the delegated token and described in the content (`[Attached file: report.pdf, 1.2 MB, asset://…]`) so the agent reaches them with its normal asset tools — unlike Discord's public CDN URLs, Telegram file URLs embed the bot token, so they must never be handed to the agent as fetchable links. Voice notes: phase 2, via the server's `transcribe_audio`.
+**Inbound:** a Telegram attachment is a `file_id`; the bot resolves it with `getFile` and downloads from the Bot API file endpoint (bot-side download capped at 20 MB by the platform). Photos are passed as image content parts on the chat message (the server's `resolveContentForProvider` inlines them for the provider). Documents are uploaded to the user's Wisa assets on the delegated token and described in the content (`[Attached file: report.pdf, 1.2 MB, asset://…]`) so the agent reaches them with its normal asset tools — unlike Discord's public CDN URLs, Telegram file URLs embed the bot token, so they must never be handed to the agent as fetchable links. Voice notes: phase 2, via the server's `transcribe_audio`.
 
 **Outbound:** asset references on the final message and `output_update` frames are fetched from the server on the delegated token and sent as photos/documents (≤ 50 MB upload). Over the limit, the bot posts the asset's server URL instead — useful only where users can reach the server, so it is stated plainly rather than pretended around.
 
 ## 9. Security and access control
 
 - **Tenant isolation** is delegated-token deep, not bot deep (D2): thread listing, asset fetches, workflow runs, collections, secrets, the credit gate, and cost attribution all execute server-side as the linked user. The bot contains no cross-tenant code path to get wrong.
-- **Credentials.** The bot's env carries two secrets: the Telegram bot token and the NodeTool service token. Per-user tokens are short-lived, in-memory only (D3). Provider API keys stay in the server's secret store, per user. The bot token additionally leaks through file URLs (§8), which is why inbound files are re-homed as assets instead of passed as links.
+- **Credentials.** The bot's env carries two secrets: the Telegram bot token and the Wisa service token. Per-user tokens are short-lived, in-memory only (D3). Provider API keys stay in the server's secret store, per user. The bot token additionally leaks through file URLs (§8), which is why inbound files are re-homed as assets instead of passed as links.
 - **Server exposure.** Multi-tenant means the server runs in Supabase (or another enforcing) auth mode; the integration routes refuse to start-link when the server is in local single-user mode with localhost trust, because "link any Telegram user to user 1" is not linking. Local mode remains supported for the personal-deployment case, where every chat is user "1" and `/link` replies "this server is single-user; you're already in".
 - **Permission mode.** Turns run with `permission_mode: "auto"`: there is no interactive approver on this surface, and the server's `default` mode would park every write/execute tool on a `tool_approval_request` forever. In the multi-tenant frame this is materially safer than a shared-account design — the tools act on the sender's own data under the sender's own budget — but it is still the most consequential setting and sits at the top of the config with a comment. Phase 3 maps approval requests onto inline-keyboard buttons and makes the mode configurable.
-- **Prompt injection.** Private-chat-only v1 has no channel-history or co-participant vectors: every byte the agent sees was typed or attached by the account owner it acts as. The residual risks are the ones NodeTool already owns server-side (fetched web content, attachment contents).
+- **Prompt injection.** Private-chat-only v1 has no channel-history or co-participant vectors: every byte the agent sees was typed or attached by the account owner it acts as. The residual risks are the ones Wisa already owns server-side (fetched web content, attachment contents).
 - **Abuse.** Linking is the admission gate (optionally allowlisted); per-user rate limiting beyond the turn queue is the server's credit gate doing its normal job. The link URL is the one phishing-shaped artifact, so the confirmation page names the Telegram account being linked, the code is single-use with a 10-minute TTL — and the web-initiated deep link avoids mid-chat URLs entirely, so it is the flow the docs lead with.
 - **Update authenticity.** Long polling is authenticated by the bot token; webhook mode verifies `X-Telegram-Bot-Api-Secret-Token` on every delivery and rejects everything else.
 
 ## 10. Global deployment
 
-One official bot can serve the hosted NodeTool cloud globally: the bridge is multi-tenant and stateless, so "global" is one bridge deployment pointed at `api.nodetool.ai` in webhook mode (horizontally scalable, §3), one `@NodeTool` bot username, and nothing else. Telegram imposes no guild caps, verification program, or privileged-intent review — the platform frictions that complicate the equivalent Discord rollout do not exist here.
+One official bot can serve the hosted Wisa cloud globally: the bridge is multi-tenant and stateless, so "global" is one bridge deployment pointed at `api.nodetool.ai` in webhook mode (horizontally scalable, §3), one `@NodeTool` bot username, and nothing else. Telegram imposes no guild caps, verification program, or privileged-intent review — the platform frictions that complicate the equivalent Discord rollout do not exist here.
 
 Self-hosted servers each register their own bot with @BotFather (a two-minute step) and run the bridge next to their server in polling mode. A central relay — the official bot fronting third-party servers — is rejected for the same reason as a bot-side token store (§12): it would make NodeTool-operated infrastructure a credential holder and traffic hub for servers it does not run. The code is identical in both cases — same package, different `TELEGRAM_BOT_TOKEN`/`NODETOOL_API_URL`.
 

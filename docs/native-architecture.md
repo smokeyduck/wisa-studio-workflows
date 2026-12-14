@@ -1,6 +1,6 @@
 # Native architecture
 
-The native apps are C++20 and Qt Quick. They reach data only through one interface, the Host. The Host answers from a server or from the local machine. Where it needs NodeTool's TypeScript rules, it runs them in QuickJS guests.
+The native apps are C++20 and Qt Quick. They reach data only through one interface, the Host. The Host answers from a server or from the local machine. Where it needs Wisa's TypeScript rules, it runs them in QuickJS guests.
 
 For ownership, threading, and sanitizer rules, see [native/AGENTS.md](../native/AGENTS.md). Build and test commands are in each library's README under `native/`.
 

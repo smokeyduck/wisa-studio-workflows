@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Provider Guides: Add Models & Nodes"
-description: "Per-provider runbooks for adding new models and nodes to NodeTool — written for coding agents and contributors."
+description: "Per-provider runbooks for adding new models and nodes to Wisa — written for coding agents and contributors."
 ---
 
 One runbook per provider for adding models and nodes. Each guide names the files, the command to run, and a snippet. Find the provider's mechanism below first: it decides whether a new model needs zero code, a manifest entry, or a codegen run.
@@ -108,8 +108,8 @@ Several providers issue keys that work in one region only.
 - **Gateways:** Requesty, Opper, Cheaper Inference, API Route, Runcrate, Standard Compute, UberLLM, and Morse each read `/v1/models` and keep chat rows through the shared model classifier. See the [OpenAI-compatible providers guide](openai-compatible.md).
 - **Kling AI and ToAPIs:** neither has a cancel endpoint, so a stopped run stops waiting but the task still finishes and is billed. Kling's model list is a static array in `kling-provider.ts`.
 - **HuggingFace:** model lists are the most-liked models per task, fetched from the Hub and cached for 10 minutes.
-- **Antigravity:** each turn spawns `agy` in an empty scratch directory. Turns that offer NodeTool tools run on `agy acp`, with the tools served as an MCP server on a loopback port under a per-turn bearer token. Shell commands stay blocked because `--dangerously-skip-permissions` is never passed.
-- **GitHub Copilot:** the CLI runs over `copilot --acp` with `--deny-tool` rules for its shell, file, URL and memory tools. NodeTool's tools are served as an HTTP MCP server on a loopback port.
+- **Antigravity:** each turn spawns `agy` in an empty scratch directory. Turns that offer Wisa tools run on `agy acp`, with the tools served as an MCP server on a loopback port under a per-turn bearer token. Shell commands stay blocked because `--dangerously-skip-permissions` is never passed.
+- **GitHub Copilot:** the CLI runs over `copilot --acp` with `--deny-tool` rules for its shell, file, URL and memory tools. Wisa's tools are served as an HTTP MCP server on a loopback port.
 - **llama.cpp local:** the downloadable GGUF list is a curated list in `node-llama-cpp-models.ts` plus `node-llama-cpp-trending.generated.ts`. A nightly workflow (`.github/workflows/gguf-trending-sync.yml`) runs `npm run sync:gguf-trending` and opens a PR when the trending list changes. It keeps chat models from the trusted publishers in `scripts/gguf/sources.json`, skips uncensored and merged variants, picks one Q4 file of 20 GB or less per repo, and keeps up to 50 models.
 - **stable-diffusion.cpp:** the catalog is `packages/runtime/src/providers/sdcpp-models.ts`. The provider reads a checkpoint's architecture from its tensor names and picks default steps, guidance and size. The model id of a folder checkpoint is the file's absolute path.
 - **whisper.cpp:** runs through the optional `@fugood/whisper.node` package. `WHISPER_CPP_MODELS_DIR` adds a model directory and `WHISPER_CPP_GPU_BACKEND` selects `auto`, `metal`, `cuda`, `vulkan`, or `cpu`. `whisper_cpp.LiveTranscription` uses Silero VAD or fixed windows. The `whisper_cpp_server` provider posts audio to a `whisper-server` at `WHISPER_CPP_SERVER_URL`.
@@ -118,7 +118,7 @@ Several providers issue keys that work in one region only.
 
 ### Credit balance endpoints
 
-The provider card in **Settings → Models & Providers** shows remaining credit for providers whose API reports it to the key NodeTool already holds. The code is `packages/runtime/src/providers/provider-credits.ts`. Balance reads are cached for 10 minutes per key, and a payment failure marks a key out of credit for 15 minutes.
+The provider card in **Settings → Models & Providers** shows remaining credit for providers whose API reports it to the key Wisa already holds. The code is `packages/runtime/src/providers/provider-credits.ts`. Balance reads are cached for 10 minutes per key, and a payment failure marks a key out of credit for 15 minutes.
 
 | Provider | Endpoint read | What it reports |
 |---|---|---|

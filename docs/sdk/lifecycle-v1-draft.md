@@ -17,10 +17,10 @@ schema-validating builders for:
   runnable decisions and redacted probe failures;
 - execution preflight composition for worker, target, capacity, and queue
   readiness, again through injected read-only probes;
-- one transport-neutral orchestrator and an adapter over NodeTool's existing
+- one transport-neutral orchestrator and an adapter over Wisa's existing
   owner/public/collaborator workflow authorization and graph-derived
   interface service;
-- a principal-bound NodeTool service that reuses per-user credential,
+- a principal-bound Wisa service that reuses per-user credential,
   registered-provider, and owner-scoped asset checks;
 - locally authoritative Node/TypeScript, hydrated Python bridge, and
   allow-listed FFmpeg/FFprobe runtime probes;

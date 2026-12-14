@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Creative Workflow Patterns
-parent: NodeTool Workflow Cookbook
+parent: Wisa Workflow Cookbook
 nav_order: 2
 ---
 

@@ -2,12 +2,12 @@
 layout: page
 title: "MCP Tool Reference"
 permalink: /developer/mcp-tools
-description: "The tools, resources, and prompts NodeTool's MCP server offers, how ids and local connections work, and the mini app protocol behind open_app."
+description: "The tools, resources, and prompts Wisa's MCP server offers, how ids and local connections work, and the mini app protocol behind open_app."
 ---
 
-**Navigation**: [Docs index](../index.md) | [NodeTool as an MCP Server](../mcp-server.md) → **MCP Tool Reference**
+**Navigation**: [Docs index](../index.md) | [Wisa as an MCP Server](../mcp-server.md) → **MCP Tool Reference**
 
-This page is for engineers who call NodeTool's MCP server from their own client or change what it offers. To install the server in a harness, see [NodeTool as an MCP Server](../mcp-server.md). The sandbox tool list is in the [CLI reference](../cli.md#what-the-mcp-server-exposes).
+This page is for engineers who call Wisa's MCP server from their own client or change what it offers. To install the server in a harness, see [Wisa as an MCP Server](../mcp-server.md). The sandbox tool list is in the [CLI reference](../cli.md#what-the-mcp-server-exposes).
 
 A tool call the harness sends:
 
@@ -36,11 +36,11 @@ Everything beyond the direct tools goes through `execute_code`, which runs sandb
 | `view_image` | Return an image as MCP image content so the agent can see the pixels. Takes an asset id, `asset://` URI, public `https://` URL, or `data:` URI. A local connection also accepts an absolute disk path. For a stored asset or an `https://` input, the result also carries a public `url` the chat can display. It shows the image at its stored size, or downscaled to 768 pixels on the long side with `detail: "low"`, and the result reports which. It does not crop. |
 | `upload_asset` | Save bytes in your asset library. Takes `content_base64`, or an absolute `file_path` on a local connection. Returns the asset id and URI. |
 | `download_asset` | Return a signed public `url` for an asset you own, or write it to an absolute `output_path` on a local connection. It never returns the bytes inline. |
-| `list_skills` | List NodeTool skills, the shipped ones and your own, by name and description. Takes an optional `query`. |
+| `list_skills` | List Wisa skills, the shipped ones and your own, by name and description. Takes an optional `query`. |
 | `load_skill` | Return one skill's full instructions by name. |
 | `list_directory` | List files and subdirectories in a workspace directory. |
 | `download_file` | Download a file from a URL, or from an `asset://` URI, a `/api/storage/` key, or a `data:` URI, into the workspace. |
-| `run_subtask` | Hand a task to a child agent that has the NodeTool toolbelt. |
+| `run_subtask` | Hand a task to a child agent that has the Wisa toolbelt. |
 | `list_generations` | List your media generations, newest first, with status, cost and asset ids. Generations an MCP tool call started are included. |
 | `get_generation` | Return one generation's record by its `generation_id`. |
 | `await_generation` | Wait for a generation started with `background: true` to settle, then return its record with the asset ids. |

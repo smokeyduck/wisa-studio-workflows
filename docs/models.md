@@ -17,15 +17,15 @@ Open **More** on the left rail, choose **Model Manager**, and use **Get Started*
 
 ### Ollama
 
-**Ollama** downloads and runs chat and embedding models by name. It is a separate program: install it from [ollama.com](https://ollama.com) and keep it running. NodeTool does not ship or start it. NodeTool connects to `http://127.0.0.1:11434` unless you set another address. Models you pull with Ollama appear in NodeTool, and the Model Manager lists them.
+**Ollama** downloads and runs chat and embedding models by name. It is a separate program: install it from [ollama.com](https://ollama.com) and keep it running. Wisa does not ship or start it. Wisa connects to `http://127.0.0.1:11434` unless you set another address. Models you pull with Ollama appear in Wisa, and the Model Manager lists them.
 
 ### llama.cpp and GGUF
 
-**llama.cpp** runs GGUF model files on CPU or GPU. GGUF files are often quantized, which means the model's numbers are stored at lower precision so the file is smaller and needs less memory. NodeTool reaches llama.cpp two ways. The **llama.cpp** provider talks to a `llama-server` you run yourself. The **llama.cpp local** provider runs GGUF files inside NodeTool, so there is no server to manage. Install it from the Package Manager.
+**llama.cpp** runs GGUF model files on CPU or GPU. GGUF files are often quantized, which means the model's numbers are stored at lower precision so the file is smaller and needs less memory. Wisa reaches llama.cpp two ways. The **llama.cpp** provider talks to a `llama-server` you run yourself. The **llama.cpp local** provider runs GGUF files inside Wisa, so there is no server to manage. Install it from the Package Manager.
 
 ### Transformers.js
 
-**Transformers.js** runs small models for embeddings, speech, classification, and text generation inside NodeTool. It works on any platform and needs no Python. Install it as a runtime from the Package Manager. See [HuggingFace Integration](huggingface.md#transformersjs-nodes-local-no-key).
+**Transformers.js** runs small models for embeddings, speech, classification, and text generation inside Wisa. It works on any platform and needs no Python. Install it as a runtime from the Package Manager. See [HuggingFace Integration](huggingface.md#transformersjs-nodes-local-no-key).
 
 ### MLX Framework (Apple Silicon)
 
@@ -39,7 +39,7 @@ MLX runs language models such as Llama, Qwen, and Mistral, vision-language model
 
 ### Wan2GP
 
-**Wan2GP** runs Wan, LTX-2, MiniMax H3 and other video, image, and speech models in its own server. Install it from the Package Manager, or run your own. No model loads inside NodeTool itself. See [Wan2GP](wan2gp.md).
+**Wan2GP** runs Wan, LTX-2, MiniMax H3 and other video, image, and speech models in its own server. Install it from the Package Manager, or run your own. No model loads inside Wisa itself. See [Wan2GP](wan2gp.md).
 
 ### Comparison
 

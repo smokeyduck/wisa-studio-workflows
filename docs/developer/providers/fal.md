@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "FAL: Add Models & Nodes"
-description: "How to add a new FAL endpoint as a generated NodeTool node — from config entry to running node."
+description: "How to add a new FAL endpoint as a generated Wisa node — from config entry to running node."
 ---
 
 A codegen pipeline fetches each endpoint's OpenAPI schema from `fal.ai`, converts it to a manifest, and the runtime loads node classes from that manifest. FAL nodes are not hand-written.

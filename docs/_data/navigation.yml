@@ -8,7 +8,7 @@
   pages:
     - title: "Home"
       url: "/"
-    - title: "Why NodeTool"
+    - title: "Why Wisa"
       url: "/comparisons"
     - title: "Installation"
       url: "/installation"

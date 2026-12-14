@@ -1,12 +1,12 @@
 ---
-title: "NodeTool landing strategy: proof to repeatable work"
+title: "Wisa landing strategy: proof to repeatable work"
 noindex: true
 sitemap: false
 ---
 
-# NodeTool landing strategy: proof to repeatable work
+# Wisa landing strategy: proof to repeatable work
 
-NodeTool should make its existing work easier to inspect and repeat before
+Wisa should make its existing work easier to inspect and repeat before
 expanding its page catalogue. A finished asset earns attention. A recorded
 revision in the same project proves control. A working handoff into that project
 turns interest into product use.
@@ -21,7 +21,7 @@ not evidence that a design increases conversion.
 ## Diagnosis and choices
 
 F1. The gap is between evidence and action. Strong creative platforms frequently join an input,
-a visible result, and a creation action. NodeTool already has recipe, app,
+a visible result, and a creation action. Wisa already has recipe, app,
 template, model, and task pages. Its [recipe detail implementation](../../marketing/src/app/recipes/%5Bslug%5D/page.tsx)
 puts guided setup before production proof and sends its primary action to a
 generic Cloud workspace. The bundle is present in data but absent from this
@@ -56,7 +56,7 @@ ranked pages.
 | [Positioning plan](../../marketing/POSITIONING_PLAN.md) includes an enemy section, a homepage calculator, illustrative recipe prices, and an earlier launch schedule. | Its own page-architecture section gives the narrative precedence. D2 and D8 follow the narrative. Illustrative prices never become run charges. Use the dependency gates below instead of restarting completed launch work.                                                                                        |
 | Research proposes `/workflows/product-video`, broad category routes, and shipping recipe pages first.                                                                 | Recipe pages already exist. D3 improves their proof and handoff. No parallel `/workflows/*` namespace. Reuse existing task and use-case routes when their intent fits.                                                                                                                                             |
 | Research proposes graph tabs and a full agent turn on recipe pages.                                                                                                   | The [recipe production plan](../plans/marketing-recipes/MASTERPLAN.md) requires guided flows and direct document operations for these examples. Their primary proof is script, board, and timeline. Workflow bundles remain a clearly labeled alternative. Graph-first execution proof belongs on developer pages. |
-| Narrative recommends Studio and one primary download verb. Current recipe pages instead lead with “Open NodeTool” into Cloud.                                         | D4 explicitly chooses the narrative's Studio recommendation for this work. Implementers must reconcile page copy and narrative in the same change. “Download workflow” is a secondary file action. “Try now” may identify an actual alpha run, with its destination disclosed.                                     |
+| Narrative recommends Studio and one primary download verb. Current recipe pages instead lead with “Open Wisa” into Cloud.                                         | D4 explicitly chooses the narrative's Studio recommendation for this work. Implementers must reconcile page copy and narrative in the same change. “Download workflow” is a secondary file action. “Try now” may identify an actual alpha run, with its destination disclosed.                                     |
 | Narrative retains sample-fidelity guidance for legacy samples. Current recipe entries have `sample: null` and separate production-run records.                        | Do not invent a fidelity ratio from a null sample or copy the old manifest's model list onto the new media. Extend evidence for the actual production run.                                                                                                                                                         |
 | [Brand](../BRAND.md) defines workspace as the category and Studio as the desktop edition. Narrative's older phrasing rule says Studio is the product.                 | Use the brand's category in positioning. Name Studio or Cloud when the edition affects setup, hosting, or execution.                                                                                                                                                                                               |
 | Positioning plan proposes a leaderboard and enterprise brand QA.                                                                                                      | Defer both. A benchmark needs a repeatable test set and measured runs. Enterprise claims need shipped controls and customer evidence. Neither is required for the first proof release.                                                                                                                             |
@@ -106,8 +106,8 @@ is not evidence that an old URL still resolves. No new generic `/ai-video` or
 
 ### Homepage proof and recipe detail
 
-Use “How teams are using NodeTool” as the existing section label, with an
-explicit “NodeTool example projects” descriptor until named customer stories
+Use “How teams are using Wisa” as the existing section label, with an
+explicit “Wisa example projects” descriptor until named customer stories
 exist. Each card shows a job, result, review status, and one detail link. Audio
 starts only on request. Moving previews need posters and a reduced-motion
 fallback. The trailer card remains a still board.
@@ -303,5 +303,5 @@ units, unlimited offers, unverified customer counts, or enterprise promises.
 Do not clone effect names, campaign copy, or media. Do not turn each keyword
 variant into a page or surround a small example with repeated search phrases.
 Do not advertise a public generator until it executes. These patterns either
-conflict with [NodeTool's brand](../BRAND.md), obscure its product entry, or
+conflict with [Wisa's brand](../BRAND.md), obscure its product entry, or
 require evidence and capabilities this strategy has not established.

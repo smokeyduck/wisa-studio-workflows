@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Custom Nodes Guide (TypeScript)"
-description: "How to author, package, register, and distribute custom NodeTool nodes in a TypeScript pack."
+description: "How to author, package, register, and distribute custom Wisa nodes in a TypeScript pack."
 ---
 
 A custom node lives in a standalone npm package (a pack). The server finds it at startup through a `nodetool` field in `package.json` and calls its `register` export. [Node Patterns](node-patterns.md) and [Node Reference](node-reference.md) cover the same TypeScript API in less depth. [Node Examples](node-examples.md) covers Python nodes reached through the Python bridge.
@@ -43,7 +43,7 @@ npm install --save @nodetool-ai/node-sdk @nodetool-ai/runtime @nodetool-ai/proto
 npm install --save-dev typescript @types/node vitest
 ```
 
-`nodetool package init` scaffolds a similar package. It writes the `nodetool` field and an empty `export function register(...)`, but its `tsconfig.json` lacks `experimentalDecorators`. Add the compiler flags from [§5](#5-tsconfigjson) before you write nodes. The scaffold's `build` script is `node ../../scripts/run-tsc.mjs`, a path that only exists inside the NodeTool monorepo, so outside it change the script to `tsc`.
+`nodetool package init` scaffolds a similar package. It writes the `nodetool` field and an empty `export function register(...)`, but its `tsconfig.json` lacks `experimentalDecorators`. Add the compiler flags from [§5](#5-tsconfigjson) before you write nodes. The scaffold's `build` script is `node ../../scripts/run-tsc.mjs`, a path that only exists inside the Wisa monorepo, so outside it change the script to `tsc`.
 
 `src/nodes/reverse.ts`:
 
@@ -76,7 +76,7 @@ export function register(registry: NodeRegistry): void {
 }
 ```
 
-Add a `nodetool` field to `package.json` (see [§3](#3-packagejson-and-the-pack-manifest)), build with `tsc`, then `npm link` (or `npm install`) into your NodeTool workspace and restart the server. The node appears in the menu as **Reverse Text** under `mypack.text`.
+Add a `nodetool` field to `package.json` (see [§3](#3-packagejson-and-the-pack-manifest)), build with `tsc`, then `npm link` (or `npm install`) into your Wisa workspace and restart the server. The node appears in the menu as **Reverse Text** under `mypack.text`.
 
 
 ## 2. Package layout
@@ -106,7 +106,7 @@ Keep the public surface in `src/index.ts` minimal: re-export node classes and th
 {
   "name": "@acme/cool-nodes",
   "version": "0.1.0",
-  "description": "Cool custom nodes for NodeTool",
+  "description": "Cool custom nodes for Wisa",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -146,7 +146,7 @@ The **`nodetool`** field is what makes the package a pack. At startup the loader
 
 > The loader uses the `"."` entry of `exports` (a string, or the `import` condition falling back to `default`, which may be nested), or `main`, or `index.js` — in that order. A `nodetool` field that fails schema validation logs a warning and the package is skipped.
 
-**Where the loader looks.** It scans every `node_modules` directory from the working directory up to the filesystem root, plus the directories listed in `NODETOOL_OPTIONAL_NODE_MODULES` (one path) and `NODETOOL_PACK_SEARCH_PATHS` (a list separated by commas, semicolons, or the platform path separator). It then scans the root holding the sandbox packs that ship with NodeTool (`NODETOOL_SHIPPED_PACKS_DIR` overrides that root). When two directories hold a package of the same name, the first one found wins. Packs load once at server start. The `packs.reload` tRPC mutation re-runs the scan, but it cannot unload nodes that are already registered.
+**Where the loader looks.** It scans every `node_modules` directory from the working directory up to the filesystem root, plus the directories listed in `NODETOOL_OPTIONAL_NODE_MODULES` (one path) and `NODETOOL_PACK_SEARCH_PATHS` (a list separated by commas, semicolons, or the platform path separator). It then scans the root holding the sandbox packs that ship with Wisa (`NODETOOL_SHIPPED_PACKS_DIR` overrides that root). When two directories hold a package of the same name, the first one found wins. Packs load once at server start. The `packs.reload` tRPC mutation re-runs the scan, but it cannot unload nodes that are already registered.
 
 
 ## 4. Trust model and governance
@@ -251,7 +251,7 @@ Only `nodeType` is enforced.
 
 | Member                 | Type                              | Purpose |
 |------------------------|-----------------------------------|---------|
-| `metadataOutputTypes`    | `{ [name]: typeString }`          | Maps output handle name → NodeTool type string. Declare every output the node returns: a node with no declared outputs has no output handles. |
+| `metadataOutputTypes`    | `{ [name]: typeString }`          | Maps output handle name → Wisa type string. Declare every output the node returns: a node with no declared outputs has no output handles. |
 | `isStreamingInput`       | `boolean`                         | Marks the node as consuming a stream via the `run(...)` hook (pair with `inputMode = "stream"`). |
 | `supportsDynamicInputs`  | `boolean`                         | Allows users to add/remove input handles in the UI; read/write them with `getDynamic` / `setDynamic`. |
 | `inputMode`              | `"buffered" \| "stream" \| "controlled"` | How inputs are consumed. Default (`undefined`) is buffered. |
@@ -288,7 +288,7 @@ abstract process(context?: ProcessingContext): Promise<Record<string, unknown>>
 
 | Option              | Type                              | Purpose |
 |---------------------|-----------------------------------|---------|
-| `type`              | `string` **(required)**           | NodeTool type string — see [§8](#8-the-type-system). |
+| `type`              | `string` **(required)**           | Wisa type string — see [§8](#8-the-type-system). |
 | `default`           | `unknown`                         | Default value when no upstream input is connected. |
 | `title`             | `string`                          | Display name in the UI. Defaults to the field name. |
 | `description`       | `string`                          | Tooltip text. |
@@ -384,7 +384,7 @@ These render as model pickers in the UI:
 
 `"date"`, `"datetime"`, `"image_size"`, `"enum"` — render with specialised inputs.
 
-The vocabulary is open: asset and node-defined types are allowed. Use NodeTool's spellings, not JSON Schema or TypeScript ones. `integer`, `string`, `boolean`, `object`, and `array` are not types here, and a dynamic slot declared with one of them is rejected because the handle would never connect to an `int` or `str` input.
+The vocabulary is open: asset and node-defined types are allowed. Use Wisa's spellings, not JSON Schema or TypeScript ones. `integer`, `string`, `boolean`, `object`, and `array` are not types here, and a dynamic slot declared with one of them is rejected because the handle would never connect to an `int` or `str` input.
 
 
 ## 9. Declaring outputs

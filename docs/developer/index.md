@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Developer Guide"
-description: "Build custom nodes, extend NodeTool with TypeScript, and integrate workflows programmatically."
+description: "Build custom nodes, extend Wisa with TypeScript, and integrate workflows programmatically."
 ---
 
 A minimal TypeScript node:
@@ -80,7 +80,7 @@ Full walkthrough: [Custom Nodes Guide](custom-nodes-guide.md) (packaging, govern
 
 ## Contributing
 
-Contribute to [NodeTool on GitHub](https://github.com/nodetool-ai/nodetool).
+Contribute to [Wisa on GitHub](https://github.com/nodetool-ai/nodetool).
 
 - [Dev Environment](../dev-environment.md) -- Installing in locked-down containers and running WebGPU tests without a Vulkan driver.
 - [Harness Reference](../harnesses.md) -- `nodetool validate`, `debug`, `node run`, `harness gate` and the other checks contributors run.

@@ -93,7 +93,7 @@ Trust internal code. Validate at boundaries (user input, network, file system, I
 - `try { ... } catch { return null }` followed by callers that just check for null — propagate the error.
 - Custom `Error` subclasses with no extra fields and no distinct `catch` handler anywhere.
 
-NodeTool rule: throw `Error` objects, not strings; comment **intentionally** empty catch blocks (the comment is the WHY).
+Wisa rule: throw `Error` objects, not strings; comment **intentionally** empty catch blocks (the comment is the WHY).
 
 **Bad:**
 ```ts
@@ -122,7 +122,7 @@ function getNode(id: string): Node | undefined {
 
 ## 4. TypeScript slop
 
-NodeTool runs strict mode. Lean on it.
+Wisa runs strict mode. Lean on it.
 
 **Hunt for:**
 
@@ -194,7 +194,7 @@ function NodeBadge({ node, ref, onSelect }: Props) {
 
 ## 6. Zustand slop
 
-NodeTool uses Zustand 5. Multi-key object selectors need `useShallow` (from `zustand/react/shallow`); the legacy `(selector, shallow)` second-argument form was removed in v5. The rules in [`web/src/stores/AGENTS.md`](../../../../web/src/stores/AGENTS.md) are not optional.
+Wisa uses Zustand 5. Multi-key object selectors need `useShallow` (from `zustand/react/shallow`); the legacy `(selector, shallow)` second-argument form was removed in v5. The rules in [`web/src/stores/AGENTS.md`](../../../../web/src/stores/AGENTS.md) are not optional.
 
 **Hunt for:**
 
@@ -222,7 +222,7 @@ const selected = useNodeStore(
 
 ## 7. MUI / styling slop
 
-NodeTool uses MUI v7 **wrapped by `web/src/components/ui_primitives/`**. Raw MUI imports are slop in component files.
+Wisa uses MUI v7 **wrapped by `web/src/components/ui_primitives/`**. Raw MUI imports are slop in component files.
 
 **Hunt for:**
 

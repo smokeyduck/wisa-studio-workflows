@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Use Cases"
-description: "What people make with NodeTool, by kind of work: product marketing, ads, film, creator content, localization, design, games, team tools, and private local AI."
+description: "What people make with Wisa, by kind of work: product marketing, ads, film, creator content, localization, design, games, team tools, and private local AI."
 image: /assets/use-cases/poster-singularity-1.png
 ---
 
-What people make with NodeTool, grouped by kind of work. Each section links to
+What people make with Wisa, grouped by kind of work. Each section links to
 the [Cookbook]({{ '/cookbook' | relative_url }}) recipes that start that work, and the
 [showcase walkthroughs](#showcase-walkthroughs) at the end take finished
 projects apart step by step. Models run on your provider keys, hosted credits,
@@ -89,7 +89,7 @@ Start from the [team recipes]({{ '/cookbook' | relative_url }}#tools-for-a-team)
 
 ## Developers
 
-NodeTool runs inside other tools as well as on its own. Claude Code and other
+Wisa runs inside other tools as well as on its own. Claude Code and other
 agents drive it through the [MCP server]({{ '/mcp-server' | relative_url }}).
 Your code calls workflows over the [API]({{ '/api-reference' | relative_url }})
 or runs them with the [CLI]({{ '/cli' | relative_url }}). New node types are
@@ -99,7 +99,7 @@ written in TypeScript, as covered in the
 ## Private and local AI
 
 Run language, image, and speech models on your own computer, so your files
-never leave it. A team can run its own NodeTool server. See
+never leave it. A team can run its own Wisa server. See
 [Local vs Cloud]({{ '/models' | relative_url }}) and
 [Self-Hosted]({{ '/self-hosted-deployment' | relative_url }}).
 
@@ -216,5 +216,5 @@ the node lists on their pages.
   <a class="doc-card" href="{{ '/cookbook' | relative_url }}"><strong>Cookbook</strong><span>The skill, flow, or app that starts each kind of project, and when to turn it into a workflow.</span></a>
   <a class="doc-card" href="{{ '/workflows/' | relative_url }}"><strong>Examples</strong><span>Every shipped example: apps, recipes, workflows, storyboards, timelines, sketches, 3D models, and games.</span></a>
   <a class="doc-card" href="{{ '/skills' | relative_url }}"><strong>Shipped Skills</strong><span>The procedures the agent follows for each kind of project.</span></a>
-  <a class="doc-card" href="{{ '/getting-started' | relative_url }}"><strong>Quick Start</strong><span>Install NodeTool and make a first project.</span></a>
+  <a class="doc-card" href="{{ '/getting-started' | relative_url }}"><strong>Quick Start</strong><span>Install Wisa and make a first project.</span></a>
 </div>

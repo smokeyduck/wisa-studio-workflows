@@ -21,7 +21,7 @@ baseline.
 - CLI TypeScript check passed.
 - CLI source smoke executed the base-node DSL fixture in pretty and JSON modes;
   both returned output value `99` with exit code zero.
-- Live backend health returned NodeTool `0.7.0-rc.32`.
+- Live backend health returned Wisa `0.7.0-rc.32`.
 - Live Vite web root returned HTTP 200.
 - Live web workspace loaded 81 workflows, connected to the local worker,
   emitted primitive outputs, and cancelled the test run cleanly. The saved

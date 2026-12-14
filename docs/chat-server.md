@@ -4,7 +4,7 @@ title: "Serving Chat (OpenAI-Compatible API)"
 description: "Serve chat over an OpenAI-compatible HTTP API with `nodetool server serve`."
 ---
 
-`nodetool server serve` starts the full NodeTool server, which exposes an
+`nodetool server serve` starts the full Wisa server, which exposes an
 **OpenAI-compatible** chat API on `127.0.0.1:7777` by default.
 
 ## Quick Start
@@ -29,7 +29,7 @@ The server provides:
 - `GET /v1/models` — OpenAI-compatible model list.
 - `/ws` — the WebSocket endpoint used by the editor and `nodetool chat --url`.
 
-`/v1` passes the request straight to one provider. It does not run the NodeTool agent, so there are no tools beyond the `tools` you send. The agent loop is reached over `/ws`. Requests go through the server's normal authentication. See [Authentication](authentication.md#authentication-modes).
+`/v1` passes the request straight to one provider. It does not run the Wisa agent, so there are no tools beyond the `tools` you send. The agent loop is reached over `/ws`. Requests go through the server's normal authentication. See [Authentication](authentication.md#authentication-modes).
 
 ## Chat Completions: `POST /v1/chat/completions`
 

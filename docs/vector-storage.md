@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Vector Storage"
-description: "Choose where a NodeTool server keeps collections: the local SQLite store or a Supabase project with pgvector."
+description: "Choose where a Wisa server keeps collections: the local SQLite store or a Supabase project with pgvector."
 ---
 
 Collections are stored in a vector database. A server keeps them in a local SQLite file by default, or in a Supabase project for a multi-user deployment.
@@ -17,7 +17,7 @@ nodetool serve
 
 | `NODETOOL_VECTOR_PROVIDER` | When to use | Setup |
 |---|---|---|
-| `sqlite-vec` (default) | Desktop app, or a server on one machine | None. First use creates `vectorstore.db` in the NodeTool data folder. |
+| `sqlite-vec` (default) | Desktop app, or a server on one machine | None. First use creates `vectorstore.db` in the Wisa data folder. |
 | `supabase` | A hosted multi-user deployment backed by a Supabase or PostgreSQL project with pgvector | Install the SQL migration once, then set `SUPABASE_URL` and `SUPABASE_KEY`. |
 
 Any other value makes every collection request fail. An unknown name fails with `Unknown NODETOOL_VECTOR_PROVIDER: '<value>'`.
@@ -26,7 +26,7 @@ Any other value makes every collection request fail. An unknown name fails with 
 
 | Variable | Purpose |
 |---|---|
-| `VECTORSTORE_DB_PATH` | The SQLite file. Default `vectorstore.db` in the NodeTool data folder, separate from the main database |
+| `VECTORSTORE_DB_PATH` | The SQLite file. Default `vectorstore.db` in the Wisa data folder, separate from the main database |
 
 The file needs disk headroom for everything you index. Back it up with the rest of the data folder.
 
@@ -42,7 +42,7 @@ These are the variables the Supabase storage backend uses, so one project can ho
 
 ### One-time SQL install
 
-NodeTool creates no tables itself. Run [`packages/vectorstore/sql/supabase-migration.sql`](https://github.com/nodetool-ai/nodetool/blob/main/packages/vectorstore/sql/supabase-migration.sql) once through the Supabase SQL editor or `supabase migration`. It creates:
+Wisa creates no tables itself. Run [`packages/vectorstore/sql/supabase-migration.sql`](https://github.com/nodetool-ai/nodetool/blob/main/packages/vectorstore/sql/supabase-migration.sql) once through the Supabase SQL editor or `supabase migration`. It creates:
 
 - `nodetool_vec_collections`, one row per collection (name, metadata, dimension, metric).
 - `nodetool_vec_records`, the chunks of every collection with their embeddings. Renaming a collection needs no rewrite of its chunks.

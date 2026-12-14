@@ -15,7 +15,7 @@ The 3D Editor edits scenes made of boxes, spheres, planes, cylinders, cones, rin
 
 ## What a 3D model is
 
-A 3D model in NodeTool is a `.glb` or `.gltf` file, the standard formats for 3D models. A `.glb` holds everything in one file. A `.gltf` can refer to separate files for textures and data. A new model is a `.glb`, and **Save** always writes a `.glb` back over the same asset, so the asset stays the same.
+A 3D model in Wisa is a `.glb` or `.gltf` file, the standard formats for 3D models. A `.glb` holds everything in one file. A `.gltf` can refer to separate files for textures and data. A new model is a `.glb`, and **Save** always writes a `.glb` back over the same asset, so the asset stays the same.
 
 | File | Opens in the editor | Notes |
 |---|---|---|
@@ -28,7 +28,7 @@ When a model is not editable, or the tab is in view mode, you get the viewer ins
 
 ## Creating or opening a model
 
-1. **New model.** **+** in the workspace tab bar, then **New 3D model**. NodeTool creates an asset in the current project holding one box named "Box" and opens it in edit mode.
+1. **New model.** **+** in the workspace tab bar, then **New 3D model**. Wisa creates an asset in the current project holding one box named "Box" and opens it in edit mode.
 2. **From an asset.** Open a `.glb` or `.gltf` in the asset viewer and click **Edit in 3D Editor** (library assets only).
 3. **From the examples.** The Examples page **3D models** tab lists low-poly game models in six packs: Adventure, Dungeon, Platformer, Seaside, Sci-fi, and Sci-fi outpost. **Open model** copies the model into the current project and opens the copy.
 4. **From the agent.** See [Ask the assistant](#ask-the-assistant).
@@ -52,7 +52,7 @@ The ground grid has a red X axis and a blue Z axis. The built-in studio lighting
 | **Add** | Adds a shape, light, or empty group. See [Adding and deleting objects](#adding-and-deleting-objects) |
 | Duplicate, delete | Act on the selected object and its children |
 | Keyboard shortcuts | Lists every shortcut |
-| Assistant | Shows or hides the chat panel. NodeTool remembers whether you left it open |
+| Assistant | Shows or hides the chat panel. Wisa remembers whether you left it open |
 | **Export** | Downloads the scene or the selected object as a file. See [Exporting](#exporting) |
 | **Save** | Writes the scene back to the asset. A dot next to the model name marks unsaved changes |
 | Close | Returns the tab to view mode. With unsaved changes, it asks before discarding them |

@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Costs and credits"
-description: "How NodeTool estimates what a run will cost, tracks what it did cost, and limits spend, with your own provider keys or on hosted credits."
+description: "How Wisa estimates what a run will cost, tracks what it did cost, and limits spend, with your own provider keys or on hosted credits."
 ---
 
-NodeTool estimates a run's cost before it starts, records each provider call's cost afterward, and caps spend in agent runs, mini apps, workflow runs, and storyboards. Hosted credits are the one case where NodeTool itself meters usage.
+Wisa estimates a run's cost before it starts, records each provider call's cost afterward, and caps spend in agent runs, mini apps, workflow runs, and storyboards. Hosted credits are the one case where Wisa itself meters usage.
 
 ---
 
@@ -12,14 +12,14 @@ NodeTool estimates a run's cost before it starts, records each provider call's c
 
 | | Your own provider keys | Hosted credits |
 |---|---|---|
-| Who bills you | The provider (fal, OpenAI, Anthropic, and so on) | NodeTool, against a credit balance |
-| NodeTool's role | Estimates the cost and records the spend | Also enforces the balance before a run starts |
-| Where it exists | Every install | Only NodeTool's hosted cloud |
+| Who bills you | The provider (fal, OpenAI, Anthropic, and so on) | Wisa, against a credit balance |
+| Wisa's role | Estimates the cost and records the spend | Also enforces the balance before a run starts |
+| Where it exists | Every install | Only Wisa's hosted cloud |
 | Provider | Each provider you configure | The `nodetool` provider |
 
-With your own keys, NodeTool does not mark up a provider's price and never charges you. The provider invoices you. Local models (Ollama, vLLM, LM Studio, llama.cpp) need no key and have no catalog price. See [Providers](providers.md).
+With your own keys, Wisa does not mark up a provider's price and never charges you. The provider invoices you. Local models (Ollama, vLLM, LM Studio, llama.cpp) need no key and have no catalog price. See [Providers](providers.md).
 
-Hosted credits exist only where the `nodetool` provider is available. That provider runs a curated model catalog on NodeTool's own keys and is cloud-only. Desktop and self-hosted installs do not have it, so the credit features below do not apply to them. Calls on your own keys never reduce a credit balance, even on a hosted server where both kinds coexist. On the hosted cloud, a provider key in the server's environment is never used for your calls. Without a key of your own, the free text model `nodetool/free` runs on NodeTool's OpenRouter key and costs no credits.
+Hosted credits exist only where the `nodetool` provider is available. That provider runs a curated model catalog on Wisa's own keys and is cloud-only. Desktop and self-hosted installs do not have it, so the credit features below do not apply to them. Calls on your own keys never reduce a credit balance, even on a hosted server where both kinds coexist. On the hosted cloud, a provider key in the server's environment is never used for your calls. Without a key of your own, the free text model `nodetool/free` runs on Wisa's OpenRouter key and costs no credits.
 
 ---
 
@@ -46,7 +46,7 @@ Hover a row to see how the figure was reached, such as `5 s × $0.205/s at 720p`
 |---|---|
 | `~$0.40` | The price rests on an assumed default, such as a 1 s duration or the base resolution. The real run can land on either side. |
 | `≥ $0.40` | The figure leaves out a cost the catalog says exists, so the real cost is at least this. |
-| A question mark and `—` | NodeTool has no price for this node's model. Hover the icon for the reason. |
+| A question mark and `—` | Wisa has no price for this node's model. Hover the icon for the reason. |
 | `N nodes without a known price are excluded from the total` | The total adds up only the priced rows. |
 | `incomplete` in the collapsed header | At least one node is unpriced. |
 
@@ -56,7 +56,7 @@ An unpriced node is listed, never hidden, and counts as zero in the total. Treat
 
 Prices are list prices that ship with the app and are refreshed by a nightly sync. A line at the bottom of the table names the source ([genspend.io](https://genspend.io) and provider catalogs) and the date the prices were last updated.
 
-For a model on a given provider, NodeTool looks up that provider's own published price. It uses a published price grid (resolution, duration, audio) when one exists, and otherwise the provider's single catalog rate, converted to a per-run figure. It never substitutes another provider's price for the same model, because a reseller's rate differs from the vendor's. If the catalog prices the model only on other providers, the row stays unpriced and the tooltip names them. A price quoted in a unit with no fixed value, such as bare "credits" or "units", is also left unpriced instead of added to the total.
+For a model on a given provider, Wisa looks up that provider's own published price. It uses a published price grid (resolution, duration, audio) when one exists, and otherwise the provider's single catalog rate, converted to a per-run figure. It never substitutes another provider's price for the same model, because a reseller's rate differs from the vendor's. If the catalog prices the model only on other providers, the row stays unpriced and the tooltip names them. A price quoted in a unit with no fixed value, such as bare "credits" or "units", is also left unpriced instead of added to the total.
 
 Managed `nodetool` models are priced at the rate of the model behind them.
 
@@ -122,7 +122,7 @@ In the [creative agent](creative-agent.md#the-storyboard-plan-pick-a-still-then-
 
 ### Hosted credits
 
-On NodeTool's hosted cloud, a run that uses one of NodeTool's managed models is checked against your credit balance before it starts. A run is refused when:
+On Wisa's hosted cloud, a run that uses one of Wisa's managed models is checked against your credit balance before it starts. A run is refused when:
 
 - The model is not open for credits. This is refused regardless of balance.
 - The balance is empty, or does not cover the run's estimate. The message reads like `This run needs about N credits but M remain.`
@@ -139,7 +139,7 @@ One credit is one US cent (USD 0.01) of provider spend. Your balance is the cred
 | Creator | 3,000 | $12 per month |
 | Pro | 10,000 | $40 per month |
 
-You see the balance as a credits chip in the **Studio** header. Hover it for the plan and how many credits are used, and click it to open the **Plan & credits** page. That page lists the plans, and **Switch to** buttons change your plan. Credits meter NodeTool's managed models only. Calls on your own provider keys stay unmetered.
+You see the balance as a credits chip in the **Studio** header. Hover it for the plan and how many credits are used, and click it to open the **Plan & credits** page. That page lists the plans, and **Switch to** buttons change your plan. Credits meter Wisa's managed models only. Calls on your own provider keys stay unmetered.
 
 Running your own server? See [Hosted credits](self-hosted-deployment.md#hosted-credits) for the operator settings.
 

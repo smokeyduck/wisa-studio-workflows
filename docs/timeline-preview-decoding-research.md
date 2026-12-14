@@ -7,7 +7,7 @@ playback? Specifically, do they drive preview from `<video>` elements or from a
 WebCodecs/WASM decode pipeline, and what clock, prefetch, seek, and fallback
 designs do they use?
 
-The NodeTool timeline preview plays `<video>` elements, syncs them to an
+The Wisa timeline preview plays `<video>` elements, syncs them to an
 `AudioContext` clock, and composites them in WebGPU
 (`web/src/components/timeline/preview/PreviewCompositor.tsx`). Export decodes
 with mediabunny and WebCodecs (`web/src/components/timeline/render/SequentialVideoSource.ts`)
@@ -22,15 +22,15 @@ Every engine with published source that targets editing and was updated in
 mediabunny-like iterator: Remotion `@remotion/media`, Diffusion Studio Core v4,
 and WebAV. The engines that still play `<video>` elements in preview are
 animation tools first (Motion Canvas, Revideo, Etro) or a project with the same
-preview/export split NodeTool has today (Omniclip). The large commercial editors
+preview/export split Wisa has today (Omniclip). The large commercial editors
 that published anything (CapCut, Kapwing, Clipchamp) describe WebCodecs or WASM
 decoding, but none of them documents its preview loop.
 
 The evidence supports the move. No engine examined solves `<video>` drift better
-than NodeTool's current rate-correction loop. The engines that have frame-exact
+than Wisa's current rate-correction loop. The engines that have frame-exact
 preview get it by not using `<video>` for preview at all.
 
-Two design choices differ between the WebCodecs engines, and NodeTool must pick
+Two design choices differ between the WebCodecs engines, and Wisa must pick
 one for each:
 
 1. **Clock owner.** Diffusion Studio uses `AudioContext.currentTime` as the
@@ -170,7 +170,7 @@ decoder detail.
   to perfect results always"
   ([w3c/media-and-entertainment#4](https://github.com/w3c/media-and-entertainment/issues/4)).
 
-## Implications for NodeTool (inference)
+## Implications for Wisa (inference)
 
 These points are inferences from the evidence above, not observations.
 
@@ -178,7 +178,7 @@ These points are inferences from the evidence above, not observations.
    build preview on the same `CanvasSink`/`VideoSampleSink` iterators that
    `SequentialVideoSource` already uses. Use one frame source for both paths.
 2. **Keep the `AudioContext` as master.** Diffusion Studio and the mediabunny
-   example do this, and NodeTool already does. Remotion's frame-counter clock
+   example do this, and Wisa already does. Remotion's frame-counter clock
    suits a frame-stepped composition, not continuous audio playback.
 3. **Pick a late frame policy per mode.** During playback, draw the best
    available frame (Diffusion Studio). When paused or scrubbing, wait for the
@@ -190,7 +190,7 @@ These points are inferences from the evidence above, not observations.
    does this. Reverse playback has no published solution: Remotion does not
    support it, and the others restart per step.
 6. **Keep `<video>` as a fallback only.** Remotion falls back to FFmpeg for
-   unsupported codecs, WebAV falls back to software decode, and NodeTool export
+   unsupported codecs, WebAV falls back to software decode, and Wisa export
    falls back to seeked elements. The current drift loop can stay as that
    fallback path.
 
@@ -204,4 +204,4 @@ These points are inferences from the evidence above, not observations.
 - The Diffusion Studio findings come from a minified bundle, not readable
   source.
 - No source measures the cut latency or memory use of a WebCodecs preview with
-  many concurrent clips. NodeTool must measure that itself.
+  many concurrent clips. Wisa must measure that itself.

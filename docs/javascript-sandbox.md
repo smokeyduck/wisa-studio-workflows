@@ -5,7 +5,7 @@ permalink: /javascript-sandbox
 description: "Run untrusted JavaScript in a QuickJS WebAssembly sandbox with no eval, no ambient modules, CPU and memory limits, and a fetch that refuses private networks."
 ---
 
-NodeTool runs untrusted JavaScript in QuickJS, a small JavaScript engine compiled to WebAssembly. Code nodes, agent code actions and saved JS scripts all go through one function, `runInSandbox` (`packages/agents/src/js-sandbox.ts`), and get the same protections:
+Wisa runs untrusted JavaScript in QuickJS, a small JavaScript engine compiled to WebAssembly. Code nodes, agent code actions and saved JS scripts all go through one function, `runInSandbox` (`packages/agents/src/js-sandbox.ts`), and get the same protections:
 
 - The program's heap lives inside the WebAssembly instance, apart from the host's V8 heap.
 - `eval` and `Function` are deleted before user code runs.
@@ -137,7 +137,7 @@ await output("report", await media.toDocument(bytes, { mimeType, filename: "repo
 
 Every call is async — `await` all seven.
 
-A ref resolves from any of the forms the rest of NodeTool produces: `asset://`,
+A ref resolves from any of the forms the rest of Wisa produces: `asset://`,
 a storage path (`/api/storage/<key>`), an `https:` URL, a `data:` URI, a
 `package://` asset shipped inside a node package, and a plain file path. Pass
 the whole input object, not its `uri` — `media.bytes(inputs.pdf)` — so the ref's
@@ -183,11 +183,11 @@ const config = yaml.load(inputs.text);
 await output("config", config);
 ```
 
-NodeTool ships these packs (`packages/sandbox-packs/`, one directory each): `-dates` (date-fns),
+Wisa ships these packs (`packages/sandbox-packs/`, one directory each): `-dates` (date-fns),
 `-yaml` (js-yaml), `-markdown` (marked), `-qr` (uqr), `-color` (culori),
 `-decimal` (decimal.js), `-jmespath` (jmespath), `-stats` (simple-statistics),
-`-rrule` (rrule), `-gif` (gifenc), `-dsl` (NodeTool's graph builder),
-`-flow` (NodeTool's node callables), `-game` (NodeTool's game document
+`-rrule` (rrule), `-gif` (gifenc), `-dsl` (Wisa's graph builder),
+`-flow` (Wisa's node callables), `-game` (Wisa's game document
 builder) and `-timeline` (motion-graphics timelines as code) run
 inside the guest; `-csv` (papaparse), `-html` (cheerio + turndown), `-xml`
 (fast-xml-parser), `-diff` (diff), `-zip` (fflate), `-ocr` (tesseract.js),
@@ -197,7 +197,7 @@ inside the guest; `-csv` (papaparse), `-html` (cheerio + turndown), `-xml`
 the host behind a generated facade, because they need Node builtins or a DOM,
 or carry a limit the guest could not enforce on itself (zip's 50 MB inflation
 cap). Four more carry
-NodeTool's own code rather than a library — `-aws` signs a request with SigV4,
+Wisa's own code rather than a library — `-aws` signs a request with SigV4,
 and `-notion`, `-supabase` and `-twilio` build an authenticated one —
 and none of them sends it:
 the guest passes what comes back to its own `fetch`, under the run's fetch cap
@@ -355,7 +355,7 @@ one the host granted.
   execution timeout — QuickJS's wrapper exposes no interrupt input — but
   `runInSandbox` returns as soon as the signal fires.
 - **The platform API is scoped to the caller's own rows.** Every capability
-  that reads or writes NodeTool's own data resolves the row against the run's
+  that reads or writes Wisa's own data resolves the row against the run's
   user id, and missing and not-yours are one answer so a run cannot probe for
   ids. What is deliberately *not* reachable is written down per procedure in
   `packages/websocket/src/trpc/sandbox-coverage.ts` and checked against the

@@ -1,6 +1,6 @@
 # URL egress inventory
 
-Where NodeTool's server can be told to open an outbound request, who tells it,
+Where Wisa's server can be told to open an outbound request, who tells it,
 and what decides whether it may.
 
 A URL that reaches this process is rarely typed by the person who owns the
@@ -317,7 +317,7 @@ hash and size.
   `GET /api/comfy/nodes`, and `GET /api/comfy/server-status` — a self-hosted ComfyUI named by the `COMFY_SERVER_URL`
   setting. It is normally localhost or the LAN, the same case as
   `comfy-executor.ts`, and the setting holder picks the address.
-- `packages/integration-nodes/src/nodes/comfy-worker-transport.ts` — a NodeTool
+- `packages/integration-nodes/src/nodes/comfy-worker-transport.ts` — a Wisa
   worker named by the `COMFY_WORKER_URL` setting. The setting holder picks the
   address, the same case as `COMFY_SERVER_URL`.
 - `packages/integration-nodes/src/nodes/comfy-sdk.ts` — the Comfy API v2

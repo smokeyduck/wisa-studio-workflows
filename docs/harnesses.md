@@ -164,7 +164,7 @@ npm run build:mcpb        # → dist/nodetool.mcpb (runs an end-to-end smoke tes
 Builds a one-file MCP bundle that Claude Desktop (and other MCPB-aware
 agents) installs by drag-and-drop. The bundle is a stdio↔streamable-HTTP
 bridge (`scripts/mcpb/bridge.mjs`, packed by `scripts/build-mcpb.mjs`) that
-talks to a running NodeTool server's `/mcp` endpoint — no native modules, so
+talks to a running Wisa server's `/mcp` endpoint — no native modules, so
 one artifact covers macOS/Windows/Linux. When the server isn't running the
 bridge starts anyway in offline mode: it serves a `nodetool_status` tool with
 startup instructions, retries in the background, and hot-attaches (with
@@ -592,7 +592,7 @@ Checks a workflow against the node registry **without running it** — unknown
 node types, missing required properties, unselected models, model properties
 naming an unregistered provider or a model id that provider does not offer,
 dangling and mis-typed edges, dynamic slots typed with a
-JSON-Schema/TypeScript name instead of NodeTool's (`integer` → `int`), DSL
+JSON-Schema/TypeScript name instead of Wisa's (`integer` → `int`), DSL
 wiring handles left in a property bag (a connection that was never made), and
 Code
 node bodies. On a DB-id target, where the store is reachable, it also warns
@@ -1318,7 +1318,7 @@ user and an install writes no bytes.
 
 `node scripts/build-example-storyboards.mjs` builds them from
 `scripts/example-storyboards/boards.mjs` and preserves the checked-in stills.
-The stills were rendered through the NodeTool CLI, then resized to 1280×720
+The stills were rendered through the Wisa CLI, then resized to 1280×720
 JPEGs for shipping. To render a new shot, run
 `npm run dev:nodetool -- generate atlascloud bytedance/seedream-v4.5 "<shot prompt>" --aspect-ratio 16:9 -o <shot>.jpg`.
 `--draw-stills` draws a vector fallback from the spec when no image provider is
@@ -1804,7 +1804,7 @@ npm run dev:nodetool -- presets eject camera.dolly-zoom --provider <provider> --
 A non-empty `warnings` array means a preset has no fragment for the model's family
 and used `default`. An unknown id, an unsupported mode or a stack that breaks the
 slot and conflict rules fails with the reason. `--provider nodetool`
-resolves a NodeTool delegate model to its underlying model before the family is
+resolves a Wisa delegate model to its underlying model before the family is
 chosen. `eject` writes the graph that the web's **Open as workflow** creates.
 
 The agent-facing form is `list_presets`, `get_preset` and `compile_presets`, and
@@ -2101,7 +2101,7 @@ there rather than from a copy that drifts.
 **guest** means the compiler bundles the library into QuickJS. **host** means it
 runs where the sandbox runs — needed when the library wants Node builtins or a
 DOM, when it carries a limit the guest could not enforce on itself (zip's
-50 MB inflation cap), or when the code is NodeTool's own and a config-only pack
+50 MB inflation cap), or when the code is Wisa's own and a config-only pack
 therefore cannot ship it.
 
 Two packs are authored guest code rather than a library: `-dsl` builds a
@@ -2155,7 +2155,7 @@ them sends it**. The guest passes what comes back to its own `fetch`, so the
 run's fetch cap and SSRF guard still apply. Credentials
 come from `nodetool.secrets.get(name)`, which a Code node can narrow to the
 names it declares in its `secrets` property. A host pack's manifest entry is
-`{"kind": "host", "host": "<id>"}`, and the id resolves only through NodeTool's
+`{"kind": "host", "host": "<id>"}`, and the id resolves only through Wisa's
 own `SANDBOX_HOST_MODULES` table, which pins the one package allowed to declare
 it — a third-party pack can never bring host code. The implementations live in
 `packages/agents/src/host-modules/`, with every safety limit inside them.
@@ -2168,7 +2168,7 @@ third-party code, on third-party machines, against a URL a model chose, and
 bills for it. Apify is now a **capability module**
 (`@nodetool-ai/sandbox-nodetool/apify`): the token never leaves the host, every
 actor passes an allowlist and a session budget, actor inputs are SSRF-screened,
-cancellation aborts the remote run, and files it produces become NodeTool
+cancellation aborts the remote run, and files it produces become Wisa
 assets. See [Integration Tools](developer/integration-tools.md#apify).
 
 **SerpAPI is a capability module** (`@nodetool-ai/sandbox-nodetool/serpapi`),
@@ -2197,7 +2197,7 @@ user to sign in again. A server with no Google login offers none of
 it — see `NODETOOL_GOOGLE_WORKSPACE` in
 [docs/configuration.md](configuration.md).
 
-**NodeTool's own settings are a capability module**
+**Wisa's own settings are a capability module**
 (`@nodetool-ai/sandbox-nodetool/settings`, also `nodetool.settings.*`), and the
 shape of it is the point: `list_settings`, `get_setting` and `set_setting` cover
 ordinary configuration, `list_secrets` reports which credentials this install
@@ -2295,7 +2295,7 @@ node scripts/mutation-score.mjs --survivors kernel       # survivors from the sn
 
 Asks OpenAI, Gemini, fal, KIE and, where one is installed, a local acestep.cpp
 `ace-server` for one real response each and decodes it with the same production
-decoder a run uses. A cassette proves NodeTool still handles
+decoder a run uses. A cassette proves Wisa still handles
 a response a provider gave us *once*; it cannot notice that the provider changed
 the response today.
 
@@ -2466,7 +2466,7 @@ surface means adding it to `packages/cli-harness/src/harness/registry.ts` — wi
 harness or its debt written down.
 
 `harness list` distinguishes commands available in an installed CLI from
-checks that require a NodeTool checkout. Its JSON entries carry
+checks that require a Wisa checkout. Its JSON entries carry
 `requiresCheckout`. `gate` requires the checkout's Git metadata, scripts, and
 workspace dependencies. Outside a checkout it returns an actionable error.
 
@@ -2760,7 +2760,7 @@ npm run dev:nodetool -- collections delete my_docs --yes        # Delete (skip c
 
 ### nodetool costs
 
-Aggregates the per-call cost records NodeTool tracks for every provider call,
+Aggregates the per-call cost records Wisa tracks for every provider call,
 read straight from the local DB — no server needed. LLM calls carry token
 counts; image, video and audio generation carries the billing unit, the
 quantity and the unit price behind the charge (`costs list` prints them in a
@@ -2896,7 +2896,7 @@ npm run dev:nodetool -- storage refresh-cache-control
 Signs in to providers that use an account instead of an API key. `auth claude`
 runs the same OAuth flow the `claude` CLI does and writes the tokens to the
 Claude Agent SDK's credential file (`$CLAUDE_CONFIG_DIR/.credentials.json`,
-default `~/.claude/.credentials.json`), so a NodeTool login and a `claude login`
+default `~/.claude/.credentials.json`), so a Wisa login and a `claude login`
 are interchangeable — the Claude Agent provider picks it up with no extra
 configuration.
 
@@ -2925,7 +2925,7 @@ npm run dev:nodetool -- secrets get OPENAI_API_KEY              # Print value
 
 ### nodetool worker (Rented GPU Workers)
 
-Provisions a RunPod/Vast worker a NodeTool instance attaches to for Python
+Provisions a RunPod/Vast worker a Wisa instance attaches to for Python
 nodes, and manages the HuggingFace cache on it over the WebSocket bridge — no
 server needed for `worker models`. A worker bills by the minute, so
 `--idle-timeout` and `stop` are part of the flow.
@@ -3038,7 +3038,7 @@ compatibility, or operating-system IME behavior.
 
 ## Observing Agent Execution
 
-NodeTool emits a hierarchy of OpenTelemetry spans that an analyzer agent can
+Wisa emits a hierarchy of OpenTelemetry spans that an analyzer agent can
 ingest to study and optimize prompts/agents/workflows:
 
 ```

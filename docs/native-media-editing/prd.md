@@ -7,7 +7,7 @@
 
 ## 1. Summary
 
-NodeTool will edit existing media through fixed actions on the media itself.
+Wisa will edit existing media through fixed actions on the media itself.
 The primary interaction is:
 
 > Select a clip, choose an action, generate a candidate, audition it in the
@@ -25,7 +25,7 @@ creates nor exposes a graph.
 
 ## 2. Problem statement
 
-NodeTool can generate timeline media and can revise a storyboard clip through
+Wisa can generate timeline media and can revise a storyboard clip through
 `video_edit`, but it does not provide one reliable editing interaction for any
 existing timeline clip.
 
@@ -161,7 +161,7 @@ P0 covers timeline clips and storyboard shots only.
 | Generate transition | Select a cut between adjacent clips and set overlap or duration. | Cut-level transition candidate. | P2, dedicated cut apply operation required. |
 
 **New take** and **Edit video** never share a label. Imported footage offers
-**Edit video**, but does not offer **New take** unless NodeTool has an explicit
+**Edit video**, but does not offer **New take** unless Wisa has an explicit
 reproducible generation recipe.
 
 The initial reference-conditioned production route and the production-flow
@@ -235,7 +235,7 @@ The result is appended to the existing take list through
 accepted media, or timeline structure.
 
 Before the first edit of a clip whose active asset is not represented in
-`versions`, NodeTool records that active media as the baseline take.
+`versions`, Wisa records that active media as the baseline take.
 
 Each editing take records:
 

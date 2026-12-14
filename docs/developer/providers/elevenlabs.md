@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "ElevenLabs: Add Models & Nodes"
-description: "How to add ElevenLabs TTS models, voices, and nodes to NodeTool — with exact paths, code snippets, and a verification checklist."
+description: "How to add ElevenLabs TTS models, voices, and nodes to Wisa — with exact paths, code snippets, and a verification checklist."
 ---
 
 > **Runs:** cloud. **Needs:** `ELEVENLABS_API_KEY`. The provider constructor throws `ELEVENLABS_API_KEY is required` without it. The realtime nodes throw `ELEVENLABS_API_KEY is not configured`.

@@ -17,7 +17,7 @@ Run a ComfyUI workflow on a ComfyUI server.
     Use cases:
     - Generate images with an existing ComfyUI workflow
     - Call a local or remote ComfyUI server (RunPod, etc.)
-    - Embed ComfyUI generation inside a NodeTool workflow
+    - Embed ComfyUI generation inside a Wisa workflow
 
 ## Properties
 

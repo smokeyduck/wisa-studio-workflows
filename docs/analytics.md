@@ -1,6 +1,6 @@
 # Product Analytics
 
-NodeTool's product analytics are opt-in, anonymous, and limited to a fixed list
+Wisa's product analytics are opt-in, anonymous, and limited to a fixed list
 of typed events. This page describes what is collected, how each client asks
 for consent, and how events travel and are stored. The code lives in
 `packages/analytics` (`@nodetool-ai/analytics`).

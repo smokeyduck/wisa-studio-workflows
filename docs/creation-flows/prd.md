@@ -60,7 +60,7 @@ buttons, Video Count toggle) are not part of any flow. See § 4.3.
 
 ### 3.2 Storyboard surface
 
-| Reference | NodeTool today | Where |
+| Reference | Wisa today | Where |
 | --- | --- | --- |
 | S2 genre | None. Director takes brief and style only. | `hooks/storyboard/useDirectScreenplay.ts` |
 | S2 screenplay review | None. Direct writes shots straight onto the board. `setScreenplay` also copies the Director's `style_bible` into `board.style`. | `stores/storyboard/StoryboardStore.ts` `setScreenplay` |
@@ -1270,7 +1270,7 @@ Copy follows [BRAND.md § Lexicon](../BRAND.md#5-lexicon): no billing terms, no
 | E4 | What image do you want? · What is it for? · Refine the brief · Re-refine · Continue to look · Choose the look · Generate your image · Pick · Make more variations |
 | E5 | What should this workflow do? · What kind of workflow? · Plan the steps · Re-plan · Continue to setup · Models and how it runs · Build your workflow · Graph built · Validated · Test run |
 
-## Appendix B — Reference to NodeTool map (E1)
+## Appendix B — Reference to Wisa map (E1)
 
 | Reference element | Reuse | Build |
 | --- | --- | --- |

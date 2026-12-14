@@ -10,7 +10,7 @@
 
 ## 1. Summary
 
-A NodeTool workflow is deterministic: the graph says what happens, in what order, with what data. That is its strength — and the reason a single flaky HTTP call at 3am kills a 200-item pipeline that was 97% done.
+A Wisa workflow is deterministic: the graph says what happens, in what order, with what data. That is its strength — and the reason a single flaky HTTP call at 3am kills a 200-item pipeline that was 97% done.
 
 The Workflow Supervisor gives a run a safety net. When a node fails after its own retries are spent, the run doesn't die: an agent wakes up, looks at what the node was doing, and makes one of four calls — **Retry**, **Repair**, **Skip**, or **Stop**. Then it goes back to sleep. On a clean run the supervisor costs nothing: zero LLM calls, zero latency, zero dollars.
 

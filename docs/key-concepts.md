@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Key Concepts"
-description: "Workflows, nodes, connections, assets, sketches, timelines, agents, and models in NodeTool, with a saved workflow as an example."
+description: "Workflows, nodes, connections, assets, sketches, timelines, agents, and models in Wisa, with a saved workflow as an example."
 ---
 
 A workflow is a graph of nodes and edges. This is the saved form of the shipped example "Ad Copy in Three Registers" (node `data` and layout fields trimmed):
@@ -60,16 +60,16 @@ Examples:
 A **connection** is a line that carries one node's output into another node's
 input.
 
-Drag from an output to an input. NodeTool rejects mismatched types, so an image output only connects to an input that accepts images. Hover over a line to see what is passing through it. The full list of types and the
+Drag from an output to an input. Wisa rejects mismatched types, so an image output only connects to an input that accepts images. Hover over a line to see what is passing through it. The full list of types and the
 conversion rules are in [Data Types and Connections]({{ '/data-types' | relative_url }}).
 
 ### Assets
 
-An **asset** is any file NodeTool stores for you: an image, video, audio clip,
+An **asset** is any file Wisa stores for you: an image, video, audio clip,
 PDF, text file, 3D model, or anything else a node can read or write. Assets live
 in the Asset Explorer and can be used again in any workflow, sketch, timeline,
 or chat. Each asset is a file in its [project folder](workspaces.md): a real
-folder on your disk in the desktop app, a folder in cloud storage on NodeTool
+folder on your disk in the desktop app, a folder in cloud storage on Wisa
 Cloud.
 
 - Drag an image asset onto a workflow and it becomes an input.
@@ -116,7 +116,7 @@ Create and open them from the Apps panel in the left sidebar. See [Mini Apps](mi
 
 ## How everything fits together
 
-Most work in NodeTool follows one loop:
+Most work in Wisa follows one loop:
 
 1. **Get some material.** Upload files, produce them with a workflow, paint a
    sketch, or export a timeline. All of it becomes assets.
@@ -189,7 +189,7 @@ You choose per node, so one step can use an online model while the rest runs loc
 | **Preview**                | A node that displays whatever reaches it, for checking your work            |
 | **Run**                    | Execute the workflow                                                        |
 | **Asset**                  | A stored file used by workflows, sketches, timelines, chats, or collections |
-| **Project**                | A folder holding one job's documents and media: on your disk in the desktop app, in cloud storage on NodeTool Cloud |
+| **Project**                | A folder holding one job's documents and media: on your disk in the desktop app, in cloud storage on Wisa Cloud |
 | **Sketch**                 | A layered image document for painting, masking, and combining               |
 | **Timeline**               | Tracks for arranging video, audio, and images over time                     |
 | **Clip**                   | One piece of media placed on a timeline track                               |
@@ -206,7 +206,7 @@ You choose per node, so one step can use an online model while the rest runs loc
 
 On <kbd>Ctrl/⌘ + Enter</kbd>:
 
-1. NodeTool reads the lines to work out which node depends on which.
+1. Wisa reads the lines to work out which node depends on which.
 2. Each node starts the moment its inputs have arrived. Nodes that don't depend
    on each other run at the same time.
 3. Results appear in preview and output nodes while they are still being

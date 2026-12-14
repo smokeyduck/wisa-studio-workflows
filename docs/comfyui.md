@@ -1,20 +1,20 @@
 ---
 layout: page
 title: "ComfyUI"
-description: "Run ComfyUI workflows inside NodeTool: on a ComfyUI server you run, on a NodeTool GPU worker, or on Comfy Cloud."
+description: "Run ComfyUI workflows inside Wisa: on a ComfyUI server you run, on a Wisa GPU worker, or on Comfy Cloud."
 ---
 
-A ComfyUI workflow exported in **API (prompt) format** loads into a NodeTool node. Its
+A ComfyUI workflow exported in **API (prompt) format** loads into a Wisa node. Its
 `Load*` nodes become typed inputs and its `Save*` nodes become typed outputs.
 
-> **Runs:** on your ComfyUI server, a NodeTool GPU worker, or Comfy Cloud. **Needs:** a reachable ComfyUI server for the first two, a Comfy Cloud key for Comfy Cloud. **Hardware:** whatever the workflow's models need on the server. NodeTool does not measure it.
+> **Runs:** on your ComfyUI server, a Wisa GPU worker, or Comfy Cloud. **Needs:** a reachable ComfyUI server for the first two, a Comfy Cloud key for Comfy Cloud. **Hardware:** whatever the workflow's models need on the server. Wisa does not measure it.
 {: .callout-note}
 
 ---
 
 ## Quickstart
 
-From a workflow you already have to a run inside NodeTool.
+From a workflow you already have to a run inside Wisa.
 
 1. **Export in API format.** In ComfyUI use **Save (API Format)**. The regular
    save writes the UI format, which every ComfyUI node here rejects.
@@ -42,11 +42,11 @@ ComfyUI's text-to-image graph and shows a `prompt` input and an image
 node classes of your Comfy target (see [Choose where Comfy workflows run](#choose-where-comfy-workflows-run)).
 
 A subgraph runs as one Comfy job when it holds ComfyUI nodes and nothing else
-except Input and Output nodes. Put any NodeTool nodes the job needs, such as an
+except Input and Output nodes. Put any Wisa nodes the job needs, such as an
 LLM that writes the prompt, outside the subgraph and connect them to its inputs.
 
-A workflow whose graph holds only ComfyUI nodes can be used wherever NodeTool
-accepts a workflow: chat, a mini app, or another workflow. How NodeTool derives
+A workflow whose graph holds only ComfyUI nodes can be used wherever Wisa
+accepts a workflow: chat, a mini app, or another workflow. How Wisa derives
 its inputs and outputs is in [ComfyUI from Code](developer/comfyui.md#the-derived-workflow-contract).
 
 ---
@@ -61,7 +61,7 @@ A ComfyUI node earns its place when the graph itself is the point:
 - **The workflow already exists.** A tuned ControlNet chain, a multi-pass
   upscale, a regional-prompting setup runs as it is, with no porting.
 - **The technique lives in custom nodes.** Anything a ComfyUI extension does
-  that no NodeTool node covers stays available, because the workflow executes on
+  that no Wisa node covers stays available, because the workflow executes on
   ComfyUI.
 - **The weights are yours.** Checkpoints and LoRAs on your own disk never leave
   the machine that runs them.
@@ -75,7 +75,7 @@ list can drive a batch. See [ComfyUI Recipes](comfyui-recipes.md).
 
 | | Run ComfyUI Workflow | Run ComfyUI Workflow (Worker) | Run ComfyUI Workflow (Comfy Cloud) |
 |---|---|---|---|
-| Runs on | A ComfyUI server you can reach: your computer, another machine, or a rented GPU | A NodeTool GPU worker that runs ComfyUI for you | Comfy Cloud, Comfy's hosted service |
+| Runs on | A ComfyUI server you can reach: your computer, another machine, or a rented GPU | A Wisa GPU worker that runs ComfyUI for you | Comfy Cloud, Comfy's hosted service |
 | Credential | None | The worker's token | A Comfy key |
 | GPU | Yours | The rented worker's | Comfy's |
 | Workflow loader in the editor | Yes | No (see [limitations](#known-limitations)) | Yes |
@@ -100,7 +100,7 @@ it finishes.
 
 ### Run ComfyUI Workflow (Worker)
 
-Use this when ComfyUI runs on a GPU you rented through NodeTool and should not be
+Use this when ComfyUI runs on a GPU you rented through Wisa and should not be
 exposed to the internet. Set `worker_url` and `worker_token` from the worker's
 row in the Workers panel, and fill the `workflow` property. Provisioning the
 worker is covered in [Worker Deployment](worker-deployment.md#comfyui-on-a-worker).
@@ -119,7 +119,7 @@ node inside the workflow.
 | `timeout` | `600` | Seconds to wait for the job. Comfy caps a run at 30 minutes, 60 on Pro. |
 | `previews` | `false` | Write a line to the run log for each preview frame Comfy sends. |
 
-Limits come from Comfy, not NodeTool:
+Limits come from Comfy, not Wisa:
 
 - **Concurrent jobs**: 1, 3 or 5 at a time depending on the plan. If the queue
   stays full for a minute the node fails with `Comfy queue is full`.
@@ -212,7 +212,7 @@ The selector next to the Run button sets where every Comfy workflow runs:
 |---|---|---|
 | Comfy Cloud | Comfy Cloud | A Comfy key |
 | ComfyUI server | A ComfyUI server you run | Its URL, in the **ComfyUI server URL** field |
-| Worker | A NodeTool worker that runs ComfyUI | The worker's URL, and its token if it has one |
+| Worker | A Wisa worker that runs ComfyUI | The worker's URL, and its token if it has one |
 
 A target that is not configured fails the run. It never falls back to another
 target. The first run log line names the target, and the node menu shows that
@@ -235,7 +235,7 @@ Luma, Runway), speech (ElevenLabs) and chat (Claude, GPT, Gemini). They appear i
 every model picker under **Comfy Cloud**, including Create, the composer,
 storyboards and the generic generation nodes. No ComfyUI graph is involved.
 
-Comfy reports credits per run, and NodeTool does not convert them to a cost
+Comfy reports credits per run, and Wisa does not convert them to a cost
 record yet. These are partner APIs. For an open-weights run, use a ComfyUI graph
 with open models through the nodes above. How requests are built and queued is in
 [ComfyUI from Code](developer/comfyui.md#comfy-router-internals).
@@ -252,8 +252,8 @@ with open models through the nodes above. How requests are built and queued is i
   `<comfyNodeId>:<kind>` pattern of the other nodes. Check the names against a
   real run before wiring downstream nodes.
 - **The worker node returns all files at the end** instead of one at a time.
-- **Cancelling a NodeTool run does not stop a worker run.** The ComfyUI prompt
-  keeps running on the worker while NodeTool stops waiting. Use the `timeout`
+- **Cancelling a Wisa run does not stop a worker run.** The ComfyUI prompt
+  keeps running on the worker while Wisa stops waiting. Use the `timeout`
   property to bound it.
 - **The Comfy Cloud node reports no cost.** Comfy's job response carries no cost
   field, so the Comfy Cloud column in a run's cost breakdown stays empty. The
@@ -294,4 +294,4 @@ The technical background is in [ComfyUI from Code](developer/comfyui.md#the-work
 - [ComfyUI from Code](developer/comfyui.md): setting a workflow from code, the v2 API, the worker bridge, and running without the editor
 - [Worker Deployment](worker-deployment.md#comfyui-on-a-worker): renting a GPU for ComfyUI
 - [Providers](providers.md): the Comfy Cloud provider and its key
-- [Comparisons](comparisons.md): how NodeTool and ComfyUI differ as tools
+- [Comparisons](comparisons.md): how Wisa and ComfyUI differ as tools

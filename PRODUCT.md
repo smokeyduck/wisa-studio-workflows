@@ -10,11 +10,11 @@ Creators, directors, filmmakers, developers, and small production teams building
 
 ## Product Purpose
 
-NodeTool is an open-source, agent-first creative workspace for images, video, audio, text, and apps. Humans and agents collaborate on the exact same editable projects and pipelines. We succeed when a creator goes from brief to finished asset without losing context, surrendering model choice, or paying marked-up platform credits.
+Wisa is an open-source, agent-first creative workspace for images, video, audio, text, and apps. Humans and agents collaborate on the exact same editable projects and pipelines. We succeed when a creator goes from brief to finished asset without losing context, surrendering model choice, or paying marked-up platform credits.
 
 ## Brand Personality
 
-Capable, pragmatic, transparent. NodeTool feels like a precision workbench: information-dense when the task demands it, plainspoken in its copy, and upfront about costs and tradeoffs.
+Capable, pragmatic, transparent. Wisa feels like a precision workbench: information-dense when the task demands it, plainspoken in its copy, and upfront about costs and tradeoffs.
 
 ## Anti-References
 

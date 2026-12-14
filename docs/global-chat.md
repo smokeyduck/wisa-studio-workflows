@@ -81,7 +81,7 @@ generation time.
 
 ## Slash commands: / for skills
 
-Type `/` at the start of a word in the composer to open a list of your skills and the skills NodeTool ships. Picking one inserts `/<skill name> ` into the message so the agent loads that skill for the request. The list filters by skill name and description as you type. See [Skills](skills.md) for how to write one and for the full catalog.
+Type `/` at the start of a word in the composer to open a list of your skills and the skills Wisa ships. Picking one inserts `/<skill name> ` into the message so the agent loads that skill for the request. The list filters by skill name and description as you type. See [Skills](skills.md) for how to write one and for the full catalog.
 
 ---
 
@@ -172,15 +172,15 @@ Chat agents have access to these tools:
 | **Code** | Execute JavaScript in a sandboxed environment, including calculations |
 | **HTTP** | Make HTTP requests to external APIs |
 | **PDF** | Extract text and data from PDF documents |
-| **Assets** | Upload, organize, and manage NodeTool assets |
+| **Assets** | Upload, organize, and manage Wisa assets |
 | **Vectors** | Query and manage vector database collections |
 | **Google** | Search Drive and read and send Gmail, after you connect a Google account. See [Google Workspace](google-workspace.md) |
 
 ### Tools from other MCP servers
 
-In the desktop app, add an MCP server in **Settings → Integrations → MCP integration → External servers**, and its tools join the agent's toolbelt on the next message. See [Add other MCP servers to NodeTool](mcp-server.md#add-other-mcp-servers-to-nodetool) for the fields and secrets.
+In the desktop app, add an MCP server in **Settings → Integrations → MCP integration → External servers**, and its tools join the agent's toolbelt on the next message. See [Add other MCP servers to Wisa](mcp-server.md#add-other-mcp-servers-to-wisa) for the fields and secrets.
 
-To use NodeTool from another agent instead, see [NodeTool as an MCP Server](mcp-server.md).
+To use Wisa from another agent instead, see [Wisa as an MCP Server](mcp-server.md).
 
 ---
 

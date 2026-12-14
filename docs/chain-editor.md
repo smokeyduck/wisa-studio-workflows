@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Chain Editor"
-description: "A linear, card-based way to author workflows in NodeTool."
+description: "A linear, card-based way to author workflows in Wisa."
 ---
 
 The Chain Editor edits a workflow as an ordered list of cards, one node per card, and reads and writes the same workflow format as the [graph editor]({{ '/workflow-editor' | relative_url }}).

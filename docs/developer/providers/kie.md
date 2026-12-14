@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "KIE: Add Models & Nodes"
-description: "Runbook for adding KIE (kie.ai) models and nodes to NodeTool."
+description: "Runbook for adding KIE (kie.ai) models and nodes to Wisa."
 ---
 
 > **Runs:** cloud. **Needs:** `KIE_API_KEY`. Calls throw `KIE_API_KEY is not configured` without it.

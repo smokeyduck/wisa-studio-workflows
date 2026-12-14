@@ -9,7 +9,7 @@ across five tasks. Rankings now *lead* the agent's default model choice
 
 ## The problem
 
-NodeTool lists `fal-ai/kling-video/v3/pro` (FAL) and `kling/v3-pro` (kie) as
+Wisa lists `fal-ai/kling-video/v3/pro` (FAL) and `kling/v3-pro` (kie) as
 two unrelated models. They are two routes to one model. The picker shows the
 same model many times, nothing orders a list of 80 video models by quality,
 and `find_model` ranks candidates only by the static `RECOMMENDED_MODELS`
@@ -40,7 +40,7 @@ reads it (§1); this section describes what the pricing side provides:
   suffix stripping, and the guards that keep it honest (a family name that
   matches too many ids is dropped as ambiguous, a capability flag that
   refutes a task blocks the match).
-- `scripts/genspend/match.mjs` resolves an upstream model to NodeTool ids
+- `scripts/genspend/match.mjs` resolves an upstream model to Wisa ids
   through a five-tier trust ladder (`alias` > `variant` > `provider-id` >
   `receipt` > `catalog`), and `scripts/genspend/aliases.json` is the
   hand-pin escape hatch: pin a match the comparison cannot see, or block a
@@ -64,7 +64,7 @@ pattern, read through the same kind of lookup.**
 No new `CanonicalModel` registry, no new `MODEL_ALIASES` table in runtime
 code. Each Artificial Analysis row already carries a stable `slug`, and that
 slug is the canonical id: the id that groups every provider route to one
-model. The routes themselves come from NodeTool's own providers (the model
+model. The routes themselves come from Wisa's own providers (the model
 lists `getAvailable*Models()` return), so a model needs a provider route, and
 nothing else, to be ranked. The rankings sync reads no price catalog and
 shares no data with the GenSpend sync. Only the naming helper
@@ -132,7 +132,7 @@ matching:
 
 - `canonical` groups routes. Each route carries the tasks it serves, with
   identical rankings for tasks shared by routes to the same model.
-- `tasks` keys are NodeTool's own `supportedTasks` vocabulary
+- `tasks` keys are Wisa's own `supportedTasks` vocabulary
   (`text_to_image`, `image_to_video`, …), which is what the AA media API's
   per-task leaderboards map onto. **No single overall score per model** — a
   model mediocre at text-to-image can lead at editing.
@@ -155,7 +155,7 @@ filter still applies to a pinned route.
 Operationally it copies the pricing sync verbatim: nightly workflow, opens a
 PR only when something moved, `sync:model-rankings:check` fails CI when the
 artifact and a fresh measurement disagree, no API key in the shipped app, no
-network call at startup. NodeTool is local-first; a ranking that evaporates
+network call at startup. Wisa is local-first; a ranking that evaporates
 when a leaderboard site is down is worse than a week-stale snapshot.
 
 ### 3. Reading it: a lookup, not a field on the wire types
@@ -231,7 +231,7 @@ being the sole ordering.
 per model, routes as sub-entries with per-route price from the pricing
 catalog. Sort ranked models by task rank above the unranked remainder
 (alphabetical, as today) under an "All models" divider — the full list stays
-complete; NodeTool's selling point of offering everything is untouched.
+complete; Wisa's selling point of offering everything is untouched.
 Badges (`Best quality`, `Best value`, `Fastest` where duration data exists)
 are computed in the picker from rank + price. Web reads the accessor module
 directly, as it reads prices today; mobile reads the enriched
@@ -241,8 +241,8 @@ directly, as it reads prices today; mobile reads the enriched
 
 - **No `ModelRoute` runtime object and no route scores.** The draft's
   per-route latency (42s vs 58s) and reliability (99.6% vs 98.9%) numbers
-  have no data source — NodeTool has no fleet telemetry and should not
-  invent numbers. Route facts NodeTool can actually stand behind are price
+  have no data source — Wisa has no fleet telemetry and should not
+  invent numbers. Route facts Wisa can actually stand behind are price
   (shipped) and, later, the user's own prediction ledger (`nodetool costs`)
   for observed local latency. When such a source exists, it becomes another
   lookup keyed `provider:model_id`; the shape is ready for it.

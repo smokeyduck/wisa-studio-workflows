@@ -34,7 +34,7 @@ preliminary interview or tracker setup.
 | Prepare a procedure requiring human access | [wizard](../wizard/SKILL.md) |
 | Configure tracker and domain-document conventions | [setup-matt-pocock-skills](../setup-matt-pocock-skills/SKILL.md) |
 
-## Choose a NodeTool surface
+## Choose a Wisa surface
 
 Product work is routed by the document the user wants, not by the tool they
 named. Each of these loads the rest of what it needs.

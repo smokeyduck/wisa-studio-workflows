@@ -1,6 +1,6 @@
 ---
 name: e2e-testing
-description: "Write, repair, or diagnose Playwright E2E tests for NodeTool web and workflow harnesses using existing suites and fixtures."
+description: "Write, repair, or diagnose Playwright E2E tests for Wisa web and workflow harnesses using existing suites and fixtures."
 origin: ECC
 ---
 

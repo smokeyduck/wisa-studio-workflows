@@ -24,7 +24,7 @@ Point by point against what came before:
 - **No `@nodetool-ai/dsl/flow` export.** `startFlow`, `invoke`, `invokeStream`
   and the streaming adapters stay in `packages/dsl/src/flow/`, consumed by the
   capability module. They are the backend, not the API; a caller who wants them
-  is inside NodeTool.
+  is inside Wisa.
 - **Streaming input is arrays only, v1.** §4.4's `AsyncIterable` on an input
   handle does not cross the guest boundary, so a `run`-contract node's inputs
   widen to `T | T[]` and nothing more. The host adapter still accepts an

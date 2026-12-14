@@ -7,7 +7,7 @@ description: "Presets are catalogue entries (camera moves, looks, effects) that 
 
 **Navigation**: [Docs index](index.md) | [Storyboard Editor](storyboard-editor.md) | [Harnesses](harnesses.md#nodetool-presets) → **Presets**
 
-A preset is a named piece of direction, such as a dolly zoom, a Kodak film stock or a glass-shatter effect. When you generate, NodeTool adds wording for the model you chose to your prompt, so you pick the move or look instead of phrasing it yourself.
+A preset is a named piece of direction, such as a dolly zoom, a Kodak film stock or a glass-shatter effect. When you generate, Wisa adds wording for the model you chose to your prompt, so you pick the move or look instead of phrasing it yourself.
 
 > **Runs:** locally. **Needs:** no API key to browse presets or open one as a workflow. The generation that uses a preset needs the model's provider key or a local model (see [Providers](providers.md)). **Costs:** choosing a preset is free. The render is billed by the provider at its rates.
 {: .callout-note}
@@ -49,7 +49,7 @@ A card plays a short preview loop when you hover it or focus it with the keyboar
 
 ## Wording for different models
 
-Each model family reads prompts differently, so a preset carries separate wording per family. When a preset has none for your model, NodeTool uses its general wording and shows a warning on the preset chip and under the shot's **Prompts** preview. The render still runs.
+Each model family reads prompts differently, so a preset carries separate wording per family. When a preset has none for your model, Wisa uses its general wording and shows a warning on the preset chip and under the shot's **Prompts** preview. The render still runs.
 
 The **Prompts** preview in the shot editor shows the exact clip prompt, with preset wording included, before you spend anything.
 
@@ -76,7 +76,7 @@ Open **+ New → Lipsync**, or choose **Talking head** under studios on the star
 
 The studio generates speech first and uses that audio to animate the picture. The clip appears in the studio and in **Generations**. Closing the tab keeps your work and the running generation.
 
-For a real person, select **This is a real person** and confirm that you have their consent. Replacing the picture clears the confirmation. NodeTool rejects a real-person request without it.
+For a real person, select **This is a real person** and confirm that you have their consent. Replacing the picture clears the confirmation. Wisa rejects a real-person request without it.
 
 ## Share presets
 

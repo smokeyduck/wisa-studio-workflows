@@ -11,7 +11,7 @@ With a SerpAPI key, the agent can search more than plain web results: Google Sch
 ## Set up
 
 1. Copy your key from SerpAPI's [API key page](https://serpapi.com/manage-api-key).
-2. In NodeTool, open **Settings → Models & providers**, find **SerpAPI** under **Web search**, click **Connect**, and paste the key.
+2. In Wisa, open **Settings → Models & providers**, find **SerpAPI** under **Web search**, click **Connect**, and paste the key.
 
 If the key is missing, the agent answers "No SerpAPI key is configured" and names the setting.
 
@@ -43,6 +43,6 @@ The agent uses web search for ordinary questions and SerpAPI search when it need
 |---|---|
 | "No SerpAPI key is configured" | Add the key as in [Set up](#set-up). |
 | SerpAPI refuses searches | Your plan may be used up. Ask the agent how many searches are left this month. |
-| The agent reports that the engine catalog is unavailable | NodeTool reads the list of engines and their parameters from SerpAPI's website. If that page cannot be read, SerpAPI search stops working until it can. Plain web search still works. |
+| The agent reports that the engine catalog is unavailable | Wisa reads the list of engines and their parameters from SerpAPI's website. If that page cannot be read, SerpAPI search stops working until it can. Plain web search still works. |
 
 Calling SerpAPI from Code nodes and the full tool reference are in [Integration Tools](developer/integration-tools.md#serpapi).

@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "NodeTool Cookbook"
-description: "Recipes for what people make in NodeTool: product films, ads, short films, explainers, images, 3D sets, games, mini apps, and the workflows that repeat them."
+title: "Wisa Cookbook"
+description: "Recipes for what people make in Wisa: product films, ads, short films, explainers, images, 3D sets, games, mini apps, and the workflows that repeat them."
 ---
 
 ## How a recipe runs
@@ -143,7 +143,7 @@ first when the game plays correctly but feels flat.
 | An agent that browses, extracts, and fills forms | `/nodetool-browser-agent` | [Chat & Agents]({{ '/global-chat-agents' | relative_url }}) |
 | A run on a schedule, a file drop, or a webhook | A trigger node in a workflow | [Triggers]({{ '/triggers' | relative_url }}) |
 | A procedure the agent should follow every time | Your own skill | [Skills]({{ '/skills' | relative_url }}) |
-| NodeTool driven by another agent or your code | The MCP server or the API | [MCP Server]({{ '/mcp-server' | relative_url }}), [API]({{ '/api-reference' | relative_url }}) |
+| Wisa driven by another agent or your code | The MCP server or the API | [MCP Server]({{ '/mcp-server' | relative_url }}), [API]({{ '/api-reference' | relative_url }}) |
 
 > When you repeat the same instructions across chats, save them as a
 > [skill]({{ '/skills' | relative_url }}). It then appears in the `/` list with
@@ -190,7 +190,7 @@ many results, and how to check a graph before it spends.
 
 ### Start from a template
 
-Open **Examples** on the left rail and load one. NodeTool opens a private copy,
+Open **Examples** on the left rail and load one. Wisa opens a private copy,
 so the original stays unchanged. The
 [Templates Gallery]({{ '/templates-gallery' | relative_url }}) lists them all.
 

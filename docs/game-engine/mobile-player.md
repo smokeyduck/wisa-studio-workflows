@@ -2,10 +2,10 @@
 layout: page
 title: "Play on a Phone"
 permalink: /game-engine/mobile-player
-description: "Open a published game in the NodeTool mobile app, and fix the errors you may see."
+description: "Open a published game in the Wisa mobile app, and fix the errors you may see."
 ---
 
-The NodeTool mobile app plays a game's current published revision. Open **Apps**, tap the controller button in the header, and pick a game.
+The Wisa mobile app plays a game's current published revision. Open **Apps**, tap the controller button in the header, and pick a game.
 
 > **Runs:** on the phone, in the app's web view. **Needs:** a connection to the server to start a game. 3D games need WebGL2 in the web view.
 {: .callout-note}

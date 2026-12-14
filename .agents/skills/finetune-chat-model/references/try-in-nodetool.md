@@ -1,4 +1,4 @@
-# Phase 6: try the model in NodeTool by hand
+# Phase 6: try the model in Wisa by hand
 
 Goal: a person uses the fine-tuned model in the real product, which the eval
 does not cover: multi-request sessions, real documents, and the UI.

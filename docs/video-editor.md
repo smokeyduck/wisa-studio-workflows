@@ -84,7 +84,7 @@ The preview composites every visible, unmuted track in real time.
 - **Text-to-image / image-to-image** — on an overlay track, generate a still from a prompt, optionally from a source clip.
 - **Image-to-video** — animate an image clip from its Inspector. See [Image to Video](#image-to-video).
 - **Text-to-speech / text-to-music** — on an audio track, synthesize speech or music.
-- **Workflow** — bind _any_ NodeTool workflow with an output node to the clip.
+- **Workflow** — bind _any_ Wisa workflow with an output node to the clip.
 
 The add menu opens prompt-first: type a prompt, pick a model, and press `Enter` to drop a clip at the playhead. Workflow-bound clips are under the **Templates** and **All workflows** tabs. The menu also adds a 3D model clip and an adjustment layer.
 
@@ -105,7 +105,7 @@ Binding a workflow makes a copy private to the clip and shows the workflow's inp
 The Inspector content depends on the selection:
 
 - **Imported clip** — timing, render (transform, opacity, blend mode), and media controls, plus sections for time remap, keyframes, effects, mask and matte, tracking, Smart Reframe, and AI Edit where they apply.
-- **Generated clip** — a vertical **node stack** of the bound workflow's nodes, each with its parameters (reusing NodeTool's property fields) and a per-node status indicator, with a **Generate** or **Regenerate** button. The clip-actions row has **Duplicate**, **Regenerate as new clip**, **Lock**, **Replace Output**, and **Open in Node Editor**. The **History** section lists versions.
+- **Generated clip** — a vertical **node stack** of the bound workflow's nodes, each with its parameters (reusing Wisa's property fields) and a per-node status indicator, with a **Generate** or **Regenerate** button. The clip-actions row has **Duplicate**, **Regenerate as new clip**, **Lock**, **Replace Output**, and **Open in Node Editor**. The **History** section lists versions.
 - **Text or shape clip** — content and appearance controls for text, fill, stroke, geometry, and corner radius.
 
 Every visual clip includes an **Animate** section. Add an entrance, exit, emphasis, or loop preset, then adjust its timing, easing, and preset parameters.
@@ -159,7 +159,7 @@ Preview and export render the same animation. Developers: timeline document fiel
 - **Export for Premiere Pro** downloads a zip with a Final Cut Pro 7 XML sequence, the media its clips use, and `export-report.txt`. In Premiere Pro, choose **File > Import** and pick the XML. Video, image, and audio clips keep their tracks, positions, in and out points, constant speed, opacity, volume, and enabled state. A video's own sound lands on a linked audio track. Text, shapes, captions, effects, animations, transitions, and fades are not carried, and the report lists every clip affected. If Premiere asks to link media, locate one file in the `media` folder and it relinks the rest.
 - **Export for Final Cut Pro / Resolve** downloads a zip with an FCPXML 1.10 sequence, the media its clips use, and `export-report.txt`. In Final Cut Pro, choose **File > Import > XML**. In DaVinci Resolve, choose **File > Import > Timeline**. Video and audio clips keep their track, position, trim, and markers. Image clips, effects, transforms, opacity, speed changes, volume, and fades are listed in the report and need rendering to video first. If the editor shows clips as offline, relink them to the `media` folder.
 - **Export media (.zip)** downloads the original file of every video, image, and audio clip under `media/`, untrimmed, with `clips.csv` listing each clip's track, timeline start and end, source in-point, and file.
-- **Import** (the upload button beside **New timeline** in the timeline list) takes a NodeTool project zip or a Premiere Pro sequence. For Premiere, choose **File > Export > Final Cut Pro XML**, zip the XML together with its media files, and import the zip. NodeTool matches media by file name and creates a new timeline with the same tracks, clip positions, in points, constant speed, opacity, volume, enabled state, and markers. Transitions become overlapping cuts. Nested sequences, titles, generators, and effects are left out, and the import says what it skipped.
+- **Import** (the upload button beside **New timeline** in the timeline list) takes a Wisa project zip or a Premiere Pro sequence. For Premiere, choose **File > Export > Final Cut Pro XML**, zip the XML together with its media files, and import the zip. Wisa matches media by file name and creates a new timeline with the same tracks, clip positions, in points, constant speed, opacity, volume, enabled state, and markers. Transitions become overlapping cuts. Nested sequences, titles, generators, and effects are left out, and the import says what it skipped.
 
 Change the sequence width, height, frame rate, and tempo in **Project settings**.
 

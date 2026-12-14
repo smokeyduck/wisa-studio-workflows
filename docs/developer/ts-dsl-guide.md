@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "TypeScript DSL for AI Workflows: Build Graphs in Code"
-description: "Write NodeTool workflows in TypeScript with @nodetool-ai/dsl: typed node factories, IDE autocompletion, and the same JSON graph the visual editor opens."
+description: "Write Wisa workflows in TypeScript with @nodetool-ai/dsl: typed node factories, IDE autocompletion, and the same JSON graph the visual editor opens."
 ---
 
 `@nodetool-ai/dsl` has typed factory functions that build a workflow graph in code and serialize it to the same JSON the visual editor opens.
@@ -27,7 +27,7 @@ Install from npm:
 npm install @nodetool-ai/dsl
 ```
 
-Or inside the NodeTool monorepo, all workspace packages are available after `npm install` at the repo root.
+Or inside the Wisa monorepo, all workspace packages are available after `npm install` at the repo root.
 
 The package root is the only public entry point. `package.json` also exports `./flow`, but that is the internal native-flow backend, not a supported API (see the [native flow design](../dsl-native-flow-design.md)). A subpath import of a generated namespace file does not resolve.
 Run `npm run codegen --workspace=packages/dsl` and read

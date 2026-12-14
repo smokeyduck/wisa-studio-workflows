@@ -1,7 +1,7 @@
 # Phase 8A caller and execution-wire audit
 
 Date: 2026-08-23
-NodeTool base: `origin/main` at `7729d6691a`
+Wisa base: `origin/main` at `7729d6691a`
 SDK audit checkout: `nodetool-sdk` at `2c57c93`
 
 This audit replaces the Phase 0 compatibility inventory. It defines what the
@@ -38,10 +38,10 @@ The unified runner still dispatches these compatibility commands:
 - `get_capabilities`
 - `preflight_workflow`
 
-No NodeTool web, mobile, or Electron caller uses them. The C# execution client
+No Wisa web, mobile, or Electron caller uses them. The C# execution client
 still implements the four discovery commands as an optional compatibility path.
 Capabilities and preflight have HTTP clients. Phase 8C removes the C# command
-path after it pins the replacement NodeTool bundle. Phase 8A removes the server
+path after it pins the replacement Wisa bundle. Phase 8A removes the server
 dispatchers after the execution contract below is declared and frozen.
 
 ## C# execution commands sent to `/ws`

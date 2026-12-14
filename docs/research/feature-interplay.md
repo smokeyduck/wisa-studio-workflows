@@ -1,8 +1,8 @@
-# NodeTool feature interplay
+# Wisa feature interplay
 
 ## Research question
 
-How can someone combine NodeTool's features into an editable production system, predict what changes when an input changes, and reuse that system elsewhere?
+How can someone combine Wisa's features into an editable production system, predict what changes when an input changes, and reuse that system elsewhere?
 
 This is an initial source and documentation study, with comparisons against first-party Houdini, TouchDesigner, and ComfyUI references. It is not a runtime usability audit. Connections marked **source** were inspected in implementation. Connections marked **guide** are documented behavior that still needs an end-to-end check. Proposed improvements are not claims that an equivalent feature is absent everywhere.
 
@@ -125,11 +125,11 @@ These contradictions were checked against the source paths above. They should no
 
 ## Reference systems: what to borrow
 
-| Reference | Verified mechanism | Application to NodeTool | Limit |
+| Reference | Verified mechanism | Application to Wisa | Limit |
 | --- | --- | --- | --- |
 | [Houdini digital assets](https://www.sidefx.com/docs/houdini/assets/intro.html) | Networks become reusable nodes with promoted controls and optional bundled files. | Let a useful composition expose a small input/output interface and remain inspectable. Build on nested workflows, JS scripts and app operations. | Reusable-node packaging alone does not solve cross-document freshness. |
 | [Houdini TOP cooking](https://www.sidefx.com/docs/houdini/tops/cooking.html) | Dirty work items indicate changes. Cooking can target selected work or an output. | Show downstream impact before rerunning expensive AI steps. Separate marking stale from spending money. | SideFX explicitly documents that replacing/deleting intermediate result files does not automatically dirty consuming work items. Do not idealize its dependency tracking. |
-| [TouchDesigner custom parameters](https://derivative.ca/UserGuide/Custom_Parameters) | Components and script operators expose custom parameter pages with types, defaults and ranges. | Reusable tools should expose meaningful controls in a familiar inspector, regardless of their implementation. | This is a parameter-interface reference, not evidence that NodeTool should adopt continuous execution for paid model calls. |
+| [TouchDesigner custom parameters](https://derivative.ca/UserGuide/Custom_Parameters) | Components and script operators expose custom parameter pages with types, defaults and ranges. | Reusable tools should expose meaningful controls in a familiar inspector, regardless of their implementation. | This is a parameter-interface reference, not evidence that Wisa should adopt continuous execution for paid model calls. |
 | [ComfyUI subgraph blueprints](https://github.com/Comfy-Org/workflow_templates/blob/main/README.md) | Reusable subgraph components appear as single nodes, separately from full workflow templates. | Make the distinction between a starting example and a reusable operation explicit in discovery and authoring. | A convenient subgraph does not by itself establish a shared version/update policy. |
 
 The design lesson is predictable composition: compatible values, reusable operations, explicit dependencies, inspectable intermediate results, and control over updates. It does not require every document to become the same kind of graph.

@@ -160,7 +160,7 @@ Repeats must read as copies at a glance. *Logic.*
 | Hover | Raise the body by the hover overlay. Show trim, loop and fade grips | `action.hover` / `Ui.Theme.actionHover` | Logic |
 | Selected | See 1.3 | | Logic |
 | Muted | Gray header band and body, the dot before the name, content at 50% opacity | `text.disabled` / `Ui.Theme.textDisabled` | Logic |
-| Disabled (not rendered) | As muted, plus a diagonal hatch on the body | same | Differs (D68): Logic has no separate disabled state. NodeTool keeps generated regions out of the mix without deleting them |
+| Disabled (not rendered) | As muted, plus a diagonal hatch on the body | same | Differs (D68): Logic has no separate disabled state. Wisa keeps generated regions out of the mix without deleting them |
 | Locked | A 12 lock icon in the header band, right of the name. The region does not move or trim. The cursor is the default arrow | `ICON_SIZE.xs` / `Ui.Metrics.iconXs` | Logic (protected track) |
 | Alias | Name in italics | | Logic |
 | Generating | A determinate or running indicator in the header band. The body stays visible | see [Progress and generation status](../DESIGN.md#progress-and-generation-status) | Differs: no Logic equivalent |
@@ -216,7 +216,7 @@ needs it.*
 
 | Item | Rule | Tag |
 |---|---|---|
-| Name | "Step Editor" on every surface | Differs: Logic calls it Step Sequencer. NodeTool already uses "Step Editor" |
+| Name | "Step Editor" on every surface | Differs: Logic calls it Step Sequencer. Wisa already uses "Step Editor" |
 | Step | Square cell. Off: subtle border, no fill. On: track color fill. Value modes show a bar inside the cell from the bottom | Logic |
 | Row header | Icon, name, mute, solo, then the row menu. Same height as a step | Logic |
 | Edit mode | One selector above the grid. The mode applies to all rows | Logic |

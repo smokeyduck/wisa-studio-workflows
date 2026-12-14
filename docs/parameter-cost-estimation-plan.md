@@ -5,7 +5,7 @@ additively only.*
 
 ## 1. The problem
 
-The cost estimate NodeTool shows (and gates budgets on) is `unit_price × quantity`, where
+The cost estimate Wisa shows (and gates budgets on) is `unit_price × quantity`, where
 `quantity` is only fan-out (`num_images` etc.). The unit is carried but never applied:
 
 - A model billed **per video second** is estimated at one second, whatever `duration` the node
@@ -21,7 +21,7 @@ The cost estimate NodeTool shows (and gates budgets on) is `unit_price × quanti
 GenSpend now publishes all of this — per-spec `variants[]`, `surcharges[]`, `capabilities`
 (clip-length envelopes), and `dataFlags[]` — through `GET /api/v1/export` (~92 KB gzipped) and
 prices it with `POST /api/v1/quote`. The plan: pull the parameterized data in the nightly sync,
-compute locally from the shipped snapshot (NodeTool is local-first; the browser bundle and the
+compute locally from the shipped snapshot (Wisa is local-first; the browser bundle and the
 packaged Electron backend must both price without a network call), and verify our arithmetic
 against `/quote` in the sync workflow, where the network already exists.
 
@@ -29,7 +29,7 @@ against `/quote` in the sync workflow, where the network already exists.
 
 ```
 scripts/sync-genspend-pricing.mjs             nightly pull → generated JSON   ← CHANGES
-scripts/genspend/{match,normalize,inventory}  GenSpend↔NodeTool id matching   ← stays
+scripts/genspend/{match,normalize,inventory}  GenSpend↔Wisa id matching   ← stays
 packages/model-pricing/src/genspend-catalog.ts  typed catalog wrapper         ← CHANGES (schema v3)
 packages/model-pricing/src/index.ts           getModelUnitPrice lookup        ← CHANGES (param-aware)
 packages/node-sdk/src/cost-estimate.ts        estimateWorkflowCost            ← CHANGES (units × params)
@@ -41,7 +41,7 @@ packages/websocket/src/sdk/sdk-static-preflight-service.ts  preflight         �
 ```
 
 The matching pipeline (alias → variant → receipt → provider-id → catalog, in
-`scripts/genspend/match.mjs`) is unchanged: it answers "which NodeTool `provider:model_id` keys
+`scripts/genspend/match.mjs`) is unchanged: it answers "which Wisa `provider:model_id` keys
 does this GenSpend offering price", and that question is the same whether the value stored is a
 scalar or a grid. FAL and kie keep their own catalogs and keep winning the lookup order — this
 plan parameterizes the GenSpend tier only (a later PR can apply the same unit arithmetic to the

@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Models Manager"
-description: "Browse, download, and manage AI models for your NodeTool workflows."
+description: "Browse, download, and manage AI models for your Wisa workflows."
 ---
 
-The **Model Manager** lists the local models NodeTool can run, searches the Hugging Face Hub, and downloads what you pick. Cloud models do not appear here because they need a key, not a download (see [Providers](providers.md)). For the catalog see [Supported Models](models.md).
+The **Model Manager** lists the local models Wisa can run, searches the Hugging Face Hub, and downloads what you pick. Cloud models do not appear here because they need a key, not a download (see [Providers](providers.md)). For the catalog see [Supported Models](models.md).
 
 > **Runs:** locally or on an attached worker. **Needs:** no key for public repos, a Hugging Face token for gated ones (see [HuggingFace](huggingface.md#authentication-and-gated-models)). **Hardware:** each row carries a fit badge computed against your machine's memory budget.
 {: .callout-note}
@@ -30,7 +30,7 @@ On an empty local install the Manager opens on **Get Started** once, so you do n
 
 ### Get Started
 
-The hardware card shows what NodeTool detected and a memory budget, which you can leave on **Auto-detect** or set from 4 GB to 48 GB. The engine guide covers Ollama, llama.cpp, Transformers.js, Hugging Face / Diffusers, and MLX (Apple Silicon only), and shows which ones you still need to install. Ollama is a separate download from [ollama.com](https://ollama.com) that must be running. The others install from the Package Manager. The model list below it can be filtered by capability: chat, vision, image generation, speech to text, text to speech, and embeddings. Entries that fit your budget sort first. Sizes and memory figures are approximate.
+The hardware card shows what Wisa detected and a memory budget, which you can leave on **Auto-detect** or set from 4 GB to 48 GB. The engine guide covers Ollama, llama.cpp, Transformers.js, Hugging Face / Diffusers, and MLX (Apple Silicon only), and shows which ones you still need to install. Ollama is a separate download from [ollama.com](https://ollama.com) that must be running. The others install from the Package Manager. The model list below it can be filtered by capability: chat, vision, image generation, speech to text, text to speech, and embeddings. Entries that fit your budget sort first. Sizes and memory figures are approximate.
 
 ### Local and worker scope
 
@@ -64,7 +64,7 @@ Selecting an active goal or format chip again clears it. Changing the source or 
 ### Reading a model row
 
 - A **status** badge with the reason on hover, for example when a runtime the model needs is not installed.
-- A **fit** badge: **Fits your machine**, **Tight fit**, or **Needs ~N GB**. NodeTool estimates it from the model's size against the memory budget on the Get Started tab.
+- A **fit** badge: **Fits your machine**, **Tight fit**, or **Needs ~N GB**. Wisa estimates it from the model's size against the memory budget on the Get Started tab.
 - **Works with N nodes**, which opens a dialog listing the nodes that can use the model.
 - The task tag, which links to trending models with that tag on Hugging Face.
 

@@ -2,14 +2,14 @@
 layout: page
 title: "UX Guidelines"
 permalink: /ux-guidelines
-description: "NodeTool UX guidelines — rules for entry points, models, saving, empty states, errors, labels, and small windows, drawn from the UX research studies."
+description: "Wisa UX guidelines — rules for entry points, models, saving, empty states, errors, labels, and small windows, drawn from the UX research studies."
 ---
 
-# NodeTool UX Guidelines
+# Wisa UX Guidelines
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) | [Design System](DESIGN.md) | [Brand & Verbal Guidelines](BRAND.md) → **UX Guidelines**
 
-How a NodeTool screen should behave for someone who has never seen it. The
+How a Wisa screen should behave for someone who has never seen it. The
 rules come from the UX research studies: blind agent sessions on a
 disposable copy of the app, each working out the UI from screenshots. Every
 rule cites the insight it comes from. The insight log, with evidence counts
@@ -188,7 +188,7 @@ Switching to View or closing a tab must keep the draft.
   image (`study-5-I5`). "Done" is gone: View/Edit in the document bar
   leaves the editor, and "Save to image" is its one action.
 
-Most NodeTool documents save as you go, so people assume all of them do. A
+Most Wisa documents save as you go, so people assume all of them do. A
 surface that does not autosave saves on close.
 
 ### 3.2 An action changes only what the person aimed at, or says what else it changed

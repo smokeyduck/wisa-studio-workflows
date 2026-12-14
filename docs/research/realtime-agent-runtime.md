@@ -1,6 +1,6 @@
 # Realtime agent runtime: source inspection and current integration options
 
-This research supports the [virtual-agent implementation plan](../plans/realtime-virtual-agents.md). The question is which semantics NodeTool must own to build a modular runtime without depending on Pipecat.
+This research supports the [virtual-agent implementation plan](../plans/realtime-virtual-agents.md). The question is which semantics Wisa must own to build a modular runtime without depending on Pipecat.
 
 ## Evidence boundary
 
@@ -10,7 +10,7 @@ Inspection covered frame scheduling, frame types, output transport, TTS, LLM too
 
 ## Findings from Pipecat code
 
-| Finding | Observed implementation | Implication for NodeTool |
+| Finding | Observed implementation | Implication for Wisa |
 | --- | --- | --- |
 | F8. Priority and cancellation are separate properties | `FrameProcessorQueue` orders initialization before system frames, then ordinary frames, preserving order within a tier. `_start_interruption` preserves uninterruptible work while cancelling interruptible processing. | Use a priority control path and explicit cancellation policy. Do not put interrupt/close behind buffered audio. |
 | F9. Terminal events must survive interruption | `EndFrame` is ordered and uninterruptible. `CancelFrame` stops immediately. `FunctionCallResultFrame` preserves a produced result. | Distinguish graceful drain, response interruption, and forced session shutdown. Preserve committed tool outcomes without replaying their speech. |
@@ -31,7 +31,7 @@ Pinned implementation references:
 
 Two tests make useful acceptance scenarios. `test_terminal_frames_survive_interruption` checks that a queued end frame reaches the sink during interruption. `test_advertised_handlers_register_with_node_call_options` checks that Flows passes cancellation and timeout settings to registered tools, including defaults that differ from the underlying LLM service. These support requiring explicit policies rather than inheriting framework defaults. [Processor tests](https://github.com/pipecat-ai/pipecat/blob/fda1d5e0cde9625c8dcef7b653ed731c2ce63672/tests/test_frame_processor.py#L455), [Flows tests](https://github.com/pipecat-ai/pipecat/blob/fda1d5e0cde9625c8dcef7b653ed731c2ce63672/tests/test_flows_manager.py#L322)
 
-The reusable ideas are ordering, identities, cancellation scopes, and explicit commit points. NodeTool does not need Pipecat's full frame taxonomy, Python class hierarchy, or generalized multi-agent infrastructure to implement the initial guide.
+The reusable ideas are ordering, identities, cancellation scopes, and explicit commit points. Wisa does not need Pipecat's full frame taxonomy, Python class hierarchy, or generalized multi-agent infrastructure to implement the initial guide.
 
 ## Broader research and adapter shortlist
 
@@ -41,18 +41,18 @@ The reusable ideas are ordering, identities, cancellation scopes, and explicit c
 | LiveKit Agents | Its realtime capabilities distinguish context/tool/instruction updates, transcript synchronization, and message truncation. Adaptive interruption handling distinguishes acknowledgments from genuine interruptions, with deployment and model restrictions. | Use a capability matrix. Do not assume Node/Python feature parity or that transport-only adoption includes these agent features. |
 | Deepgram Flux | Provides committed end-of-turn events and optional eager/resumed events. Its guide recommends committed turns as the simpler starting point. | Evaluate provider-owned endpointing as an alternative to local VAD plus a separate turn model. Select one authoritative endpointing policy per profile. |
 | Cartesia streaming TTS | Context cancellation only halts requests that have not started generating, according to the inspected docs. Context and flush IDs associate output with synthesis input. | Always discard stale output locally. Provider cancel and synthesis flush are different from clearing playback. |
-| Gemini Live | Context compression, connection rotation, resumption handles, and GoAway handling are separate lifecycle features. | Future duplex adapters must own provider reconnect logic while the NodeTool visitor session retains its identity and policy. |
-| LiveAvatar LITE | Accepts externally produced audio while leaving STT, model, and TTS orchestration to the caller. Events include interrupt, audio-buffer clearing, and utterance commitment. | A video-only provider fits the proposed architecture without replacing NodeTool's dialogue engine. |
+| Gemini Live | Context compression, connection rotation, resumption handles, and GoAway handling are separate lifecycle features. | Future duplex adapters must own provider reconnect logic while the Wisa visitor session retains its identity and policy. |
+| LiveAvatar LITE | Accepts externally produced audio while leaving STT, model, and TTS orchestration to the caller. Events include interrupt, audio-buffer clearing, and utterance commitment. | A video-only provider fits the proposed architecture without replacing Wisa's dialogue engine. |
 | Browser audio processing | Capture constraints expose echo cancellation, noise suppression, and automatic gain control independently of the chosen application transport. | WebRTC is not the sole source of echo cancellation. Check supported constraints, actual track settings, and venue acoustics. |
 
 Sources: [LiveKit AudioSource](https://docs.livekit.io/reference/client-sdk-node/classes/AudioSource.html), [pinned AudioSource implementation](https://github.com/livekit/node-sdks/blob/7af545433d9b923eb496da4274f65e122d44ef40/packages/livekit-rtc/src/audio_source.ts#L68), [realtime capabilities](https://docs.livekit.io/reference/agents-js/interfaces/agents.llm.RealtimeCapabilities.html), [adaptive interruption restrictions](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/), [Flux eager turns](https://developers.deepgram.com/docs/flux/voice-agent-eager-eot), [Cartesia cancellation](https://docs.cartesia.ai/use-the-api/tts-websocket/contexts), [Cartesia flush IDs](https://docs.cartesia.ai/use-the-api/tts-websocket/context-flushing-and-flush-i-ds), [Gemini session lifecycle](https://aistudio.google.com/docs/live-api/session-management), [LiveAvatar LITE](https://docs.liveavatar.com/docs/lite-mode/overview), [LiveAvatar events](https://docs.liveavatar.com/docs/lite-mode/events), [capture constraints](https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API/Constraints).
 
 LiveAvatar's inspected event contract requires 24 kHz mono PCM16 input and recommends approximately one-second input chunks. That is a separate buffering decision from microphone transport frame size. Measure its effect on startup delay before selecting it for the pilot. Do not impose that chunk size on the voice path. [LiveAvatar events](https://docs.liveavatar.com/docs/lite-mode/events)
 
-Retrieval need not require a model tool-call round trip. LiveKit documents retrieval before generation in a text pipeline. For NodeTool, preload a small approved exhibit brief and retrieve once against committed user text when an answer requires more evidence. Use explicit tools for optional queries and actions. Cache only by authorized knowledge revision, exhibit, language, and query. [Retrieval integration](https://docs.livekit.io/agents/logic/external-data/)
+Retrieval need not require a model tool-call round trip. LiveKit documents retrieval before generation in a text pipeline. For Wisa, preload a small approved exhibit brief and retrieve once against committed user text when an answer requires more evidence. Use explicit tools for optional queries and actions. Cache only by authorized knowledge revision, exhibit, language, and query. [Retrieval integration](https://docs.livekit.io/agents/logic/external-data/)
 
 ## What remains unproven
 
 The shortlist is based on documented interfaces, not comparative benchmarks. Test required languages, children's speech if relevant, pronunciation of collection names, venue noise, provider cancellation, native Node dependencies, and regional hosting before choosing defaults. Do not treat a provider's low-latency claim as end-to-end performance evidence.
 
-Pipecat's core license does not establish licenses for bundled models or commercial services. Preserve applicable notices if implementation code is reused. Keep the initial NodeTool implementation independently designed around the observed contracts and behavior tests.
+Pipecat's core license does not establish licenses for bundled models or commercial services. Preserve applicable notices if implementation code is reused. Keep the initial Wisa implementation independently designed around the observed contracts and behavior tests.

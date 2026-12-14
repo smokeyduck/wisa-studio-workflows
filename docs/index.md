@@ -4,7 +4,7 @@ description: "Open-source agent-first creative workspace. Create images, video, 
 ---
 
 <section class="home-hero">
-  <p class="eyebrow">NodeTool documentation</p>
+  <p class="eyebrow">Wisa documentation</p>
   <h1>Open-source agent-first creative workspace</h1>
   <p class="lead">
     Agents build and revise workflows that make images, video, audio, and text.
@@ -188,7 +188,7 @@ description: "Open-source agent-first creative workspace. Create images, video, 
   <p class="section-kicker">Examples</p>
   <h2 id="featured-use-cases">Start from an example</h2>
   <p class="section-lead">
-    Every video below is a NodeTool timeline. Open one, swap in your own
+    Every video below is a Wisa timeline. Open one, swap in your own
     product, copy, and footage, and render it.
   </p>
   <h3 id="ad-recipes" class="example-heading">Ad recipes</h3>
@@ -252,7 +252,7 @@ description: "Open-source agent-first creative workspace. Create images, video, 
   </div>
   <h3 id="timeline-examples" class="example-heading">Timeline examples</h3>
   <p class="example-lead">
-    Finished films that ship with NodeTool. Open one in the timeline editor and
+    Finished films that ship with Wisa. Open one in the timeline editor and
     change the scenes, text, and motion.
   </p>
   <div class="recipe-grid films">
@@ -367,15 +367,15 @@ plan's own limits.
 | Gemini | Yes | Yes | Yes |
 
 Subscriptions run in Studio, not in Cloud. Gemini also needs the
-[NodeTool Chrome extension]({{ '/chrome-extension' | relative_url }}) in the
+[Wisa Chrome extension]({{ '/chrome-extension' | relative_url }}) in the
 browser where you are signed in. For any other model, add your own provider
-key and pay that provider its list price. NodeTool adds nothing on top. See
+key and pay that provider its list price. Wisa adds nothing on top. See
 [Models and providers]({{ '/models-and-providers' | relative_url }}) and
 [Costs and credits]({{ '/costs-and-credits' | relative_url }}).
 
-## Use NodeTool from Claude Code
+## Use Wisa from Claude Code
 
-Claude Code, Codex, and Cursor can connect to NodeTool over MCP and use the same tools, editors, models, and keys as the built-in agent. See [NodeTool as an MCP Server]({{ '/mcp-server' | relative_url }}) for setup.
+Claude Code, Codex, and Cursor can connect to Wisa over MCP and use the same tools, editors, models, and keys as the built-in agent. See [Wisa as an MCP Server]({{ '/mcp-server' | relative_url }}) for setup.
 
 ## Studio or Cloud
 
@@ -383,14 +383,14 @@ Same source, same workflows. Both AGPL-3.0.
 
 <div class="pattern-grid">
   <article class="pattern-card">
-    <h5>NodeTool Studio — desktop</h5>
+    <h5>Wisa — desktop</h5>
     <p>
       Free on macOS, Windows, and Linux. Runs local models through Ollama, MLX, and llama.cpp, offline once the models are downloaded. Connects your ChatGPT, Claude, or Gemini plan and your own provider keys.
     </p>
     <a href="https://nodetool.ai/studio">Download Studio →</a>
   </article>
   <article class="pattern-card">
-    <h5>NodeTool Cloud — browser, alpha</h5>
+    <h5>Wisa Cloud — browser, alpha</h5>
     <p>
       Hosted, no install, for looking around before you download. Same canvas and nodes on your own keys for OpenAI, Anthropic, Gemini, Replicate, FAL, ElevenLabs, and HuggingFace. No local models and no subscriptions.
     </p>
@@ -431,7 +431,7 @@ More creative patterns — directed films, reference-consistent batches, script-
 ## Get started
 
 <ol class="step-sequence">
-  <li><a href="{{ '/installation' | relative_url }}">Download NodeTool</a> for macOS, Windows, or Linux.</li>
+  <li><a href="{{ '/installation' | relative_url }}">Download Wisa</a> for macOS, Windows, or Linux.</li>
   <li><a href="{{ '/getting-started' | relative_url }}#1-install-and-connect">Connect a language, image, and video model.</a></li>
   <li><a href="{{ '/getting-started' | relative_url }}#2-say-what-you-want">Ask the agent for a storyboard, render it, and export the film.</a></li>
 </ol>
@@ -439,7 +439,7 @@ More creative patterns — directed films, reference-consistent batches, script-
 ## Find what you need
 
 <div class="card-grid">
-  <a class="doc-card" href="{{ '/getting-started' | relative_url }}"><strong>Get started</strong><span>Install NodeTool, connect a model, and make a first short film with the agent.</span></a>
+  <a class="doc-card" href="{{ '/getting-started' | relative_url }}"><strong>Get started</strong><span>Install Wisa, connect a model, and make a first short film with the agent.</span></a>
   <a class="doc-card" href="{{ '/key-concepts' | relative_url }}"><strong>Core concepts</strong><span>Agents, nodes, workflows, assets, and how they fit together.</span></a>
   <a class="doc-card" href="{{ '/workflow-editor' | relative_url }}"><strong>Workflow editor</strong><span>Build, run, and debug node graphs on the canvas.</span></a>
   <a class="doc-card" href="{{ '/creative-agent' | relative_url }}"><strong>Creative editors</strong><span>Storyboards, timelines, sketches, 3D, games, and audio.</span></a>
@@ -448,7 +448,7 @@ More creative patterns — directed films, reference-consistent batches, script-
   <a class="doc-card" href="{{ '/nodes/' | relative_url }}"><strong>Node reference</strong><span>Every node, grouped by what it works with.</span></a>
   <a class="doc-card" href="{{ '/cookbook' | relative_url }}"><strong>Cookbook</strong><span>Worked patterns you can copy into your own projects.</span></a>
   <a class="doc-card" href="{{ '/mini-apps' | relative_url }}"><strong>Mini apps</strong><span>Turn a workflow into a small app other people can run.</span></a>
-  <a class="doc-card" href="{{ '/deployment' | relative_url }}"><strong>Self-hosting</strong><span>Run NodeTool on your own server with Docker.</span></a>
+  <a class="doc-card" href="{{ '/deployment' | relative_url }}"><strong>Self-hosting</strong><span>Run Wisa on your own server with Docker.</span></a>
   <a class="doc-card" href="{{ '/developer/' | relative_url }}"><strong>Developers</strong><span>Custom nodes, the TypeScript DSL, and the APIs.</span></a>
   <a class="doc-card" href="{{ '/troubleshooting' | relative_url }}"><strong>Help</strong><span>Error messages, fixes, FAQ, and keyboard shortcuts.</span></a>
 </div>

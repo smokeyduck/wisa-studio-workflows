@@ -82,7 +82,7 @@ override onto an expensive model spends more than the ledger says. The request c
 - **network-failure**: no body reached the decoder (DNS, timeout, a 5xx, an
   HTML gateway page). Reported, does not fail the job.
 - **schema-failure**: the provider answered and the response no longer decodes
-  into what NodeTool needs. Fails the job.
+  into what Wisa needs. Fails the job.
 
 `--strict-network` fails on network failures too, for a manual run where the
 network is known good.

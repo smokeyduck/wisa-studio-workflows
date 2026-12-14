@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Workflow Concepts
-parent: NodeTool Workflow Cookbook
+parent: Wisa Workflow Cookbook
 nav_order: 1
 ---
 

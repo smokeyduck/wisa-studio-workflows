@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "MiniMax: Add Models & Nodes"
-description: "How to add new MiniMax models or workflow nodes to the NodeTool repo."
+description: "How to add new MiniMax models or workflow nodes to the Wisa repo."
 ---
 
 > **Runs:** cloud. **Needs:** `MINIMAX_API_KEY`. The provider constructor throws `MINIMAX_API_KEY is required` without it.

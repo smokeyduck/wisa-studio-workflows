@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Workflow API Guide"
-description: "Create, query, and run NodeTool workflows over the Editor and Server REST APIs."
+description: "Create, query, and run Wisa workflows over the Editor and Server REST APIs."
 ---
 
 
@@ -275,7 +275,7 @@ Both return the normal workflow shape (`id`, `name`, `description`, `graph`,
 
 ## Example Templates
 
-The example workflows NodeTool ships are served from disk rather than the
+The example workflows Wisa ships are served from disk rather than the
 database, so they need no token and exist on a fresh install.
 
 ```bash
@@ -345,5 +345,5 @@ shows how to consume `job_update`, `node_update`, and `node_progress` messages.
 - Grab the [example runner](https://github.com/nodetool-ai/nodetool/tree/main/examples/workflow_runner) (`examples/workflow_runner`).
 - Open `index.html` in a browser locally.
 - Select the endpoint (local or `api.nodetool.ai` for alpha users).
-- Enter an API token from the NodeTool settings dialog.
+- Enter an API token from the Wisa settings dialog.
 - Select a workflow and run it.

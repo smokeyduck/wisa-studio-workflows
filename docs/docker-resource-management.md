@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Docker Resource Management"
-description: "Memory, CPU, GPU, and volume settings for NodeTool server containers, and why nodetool deploy apply sets none of the limits."
+description: "Memory, CPU, GPU, and volume settings for Wisa server containers, and why nodetool deploy apply sets none of the limits."
 ---
 
 ```bash

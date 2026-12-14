@@ -25,7 +25,7 @@ shots and 26 seconds.
 
 The storyboard editor runs every step, and each step leaves something you can
 change before the next one spends anything. This is an editor workflow, not a
-workflow template, and NodeTool does not ship the DEEP board. The shipped
+workflow template, and Wisa does not ship the DEEP board. The shipped
 boards are under **Examples** in the sidebar, **Storyboards** tab.
 
 {% mermaid %}

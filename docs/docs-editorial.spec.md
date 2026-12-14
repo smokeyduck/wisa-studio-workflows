@@ -7,7 +7,7 @@ covers word choice for all prose in the repo. This spec covers what a docs
 page must contain and what it must leave out.
 
 A reader opens the docs to build a mental model, copy a working pattern, or
-debug a failure. They are already using NodeTool. A page that sells the
+debug a failure. They are already using Wisa. A page that sells the
 product, or repeats a schema in sentences, delays all three.
 
 ## Invariants
@@ -46,11 +46,11 @@ first one, and Docs CI runs it on every pull request that touches `docs/`.
 
 | Pattern | Example | Fix |
 |---|---|---|
-| Value-proposition opener | "NodeTool's agent-first workspace lets you orchestrate…" | Delete. Start with what the feature does. |
+| Value-proposition opener | "Wisa's agent-first workspace lets you orchestrate…" | Delete. Start with what the feature does. |
 | Why-it-matters essay | Two paragraphs on why flat video files are a problem | Delete, or keep one sentence that states the mechanism. |
 | Schema in prose | "The `temperature` parameter controls the temperature." | Delete the sentence. Keep the table row. |
 | Narrated obvious UI | "Click the button in the top right to open Settings, then navigate to…" | "Open **Settings → Providers**." |
-| Repeated setup | Installing NodeTool or adding an API key at the top of every guide | Link [Installation](installation.md) or [Providers](providers.md) once in Prerequisites. |
+| Repeated setup | Installing Wisa or adding an API key at the top of every guide | Link [Installation](installation.md) or [Providers](providers.md) once in Prerequisites. |
 | Bold-label bullet that restates its label | `**Live preview**: See a live preview.` | Say what the preview shows, or cut the bullet. |
 | Closing summary | "In summary, the Storyboard Editor…" | Delete. |
 | Feature tour without a result | A list of every panel with no task attached | Replace with one task that uses the panels, or a reference table. |
@@ -68,7 +68,7 @@ second job to the page that owns it.
 | Concept | The mental model of one subsystem | A trace, state diff, file tree, or payload | Step-by-step UI tutorials, positioning |
 | Guide | One reproducible task end to end | Prerequisites with constraints, numbered steps, the output file or screen | Feature overviews, install and API key setup beyond a link |
 | Reference | Fast lookup | Tables of inputs, outputs, types, defaults, ranges, errors | Introductory essays, sentences that restate a field |
-| Developer | Extend or drive NodeTool from code | Minimal working code, flags, config, wire examples | GUI walkthroughs, what an AI agent is |
+| Developer | Extend or drive Wisa from code | Minimal working code, flags, config, wire examples | GUI walkthroughs, what an AI agent is |
 
 ### Page map
 
@@ -80,7 +80,7 @@ second job to the page that owns it.
 | Reference | `providers`, `mini-apps-reference`, `configuration`, `keyboard-shortcuts`, `cli`, `api-reference`, `workflow-api`, `websocket-api`, `chat-api`, `harnesses`, `python-bridge-protocol`, `costs-and-credits`, `nodes/` |
 | Developer | `developer/` and its pages, `javascript-sandbox`, `js-scripts`, `mcp-server`, `mcp-production`, `node-packs`, `dev-environment`, `packages` |
 
-`comparisons` (Why NodeTool), `index`, `faq`, `privacy`, and `changelog`
+`comparisons` (Why Wisa), `index`, `faq`, `privacy`, and `changelog`
 are positioning or help pages. They follow the invariants but no template.
 
 ## Templates

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Server Configuration"
-description: "Configure a self-hosted NodeTool server: environment files, the secrets master key, 1Password, Supabase, TLS, Python nodes, multi-instance delivery, and reconnect windows."
+description: "Configure a self-hosted Wisa server: environment files, the secrets master key, 1Password, Supabase, TLS, Python nodes, multi-instance delivery, and reconnect windows."
 ---
 
 A self-hosted server reads its configuration from environment variables and `.env` files. The desktop app sets these for you. Every variable is listed in [Environment Variables](environment-variables.md).
@@ -55,13 +55,13 @@ Rotating `SECRETS_MASTER_KEY` makes every stored secret unreadable, and it signs
 
 ## 1Password on a Server
 
-A secret can hold a [1Password secret reference](configuration.md#1password-secret-references) instead of the key. NodeTool picks the first 1Password backend whose settings are present:
+A secret can hold a [1Password secret reference](configuration.md#1password-secret-references) instead of the key. Wisa picks the first 1Password backend whose settings are present:
 
 | Backend | Selected when | Authentication |
 |---|---|---|
 | 1Password Connect server | `OP_CONNECT_HOST` and `OP_CONNECT_TOKEN` are set | The Connect token |
 | SDK with a service account | `OP_SERVICE_ACCOUNT_TOKEN` is set | The service account token. Use this for servers and Docker. |
-| SDK through the desktop app | An account is connected in Settings, or `NODETOOL_1PASSWORD_ACCOUNT` is set to the account name shown in the 1Password sidebar, or its UUID | The 1Password app asks you to approve NodeTool, and the approval lasts until 10 minutes of inactivity. |
+| SDK through the desktop app | An account is connected in Settings, or `NODETOOL_1PASSWORD_ACCOUNT` is set to the account name shown in the 1Password sidebar, or its UUID | The 1Password app asks you to approve Wisa, and the approval lasts until 10 minutes of inactivity. |
 | 1Password CLI (`op read`) | None of the above | Whatever `op` is signed in with |
 
 | Variable | Default | Effect |
@@ -71,11 +71,11 @@ A secret can hold a [1Password secret reference](configuration.md#1password-secr
 | `NODETOOL_1PASSWORD_CACHE_TTL_SECONDS` | `300` | How long a read value stays in memory. A rotated item is picked up after this time. |
 | `NODETOOL_1PASSWORD_USER_REFERENCES` | `true` on a local install, `false` on a shared deployment | Whether references stored by users in Settings or with `nodetool secrets set` are read |
 
-Every reference is read with the server's 1Password credentials. On a shared deployment (`SUPABASE_URL` and `SUPABASE_KEY` set), a user who stored a reference could read any item the server's service account can see. NodeTool therefore ignores user-stored references there and reads only references in the server's environment. Set `NODETOOL_1PASSWORD_USER_REFERENCES=true` only when every user may read every item the service account can see.
+Every reference is read with the server's 1Password credentials. On a shared deployment (`SUPABASE_URL` and `SUPABASE_KEY` set), a user who stored a reference could read any item the server's service account can see. Wisa therefore ignores user-stored references there and reads only references in the server's environment. Set `NODETOOL_1PASSWORD_USER_REFERENCES=true` only when every user may read every item the service account can see.
 
 A reference that cannot be read counts as an unset secret. The server log names the reference and the reason, never the value.
 
-References resolve wherever NodeTool reads a stored secret. Variables the server reads directly from its environment, and `SECRETS_MASTER_KEY`, are not covered. To cover them, start the server under [`op run`](https://developer.1password.com/docs/cli/reference/commands/run/), which replaces every reference in the environment first:
+References resolve wherever Wisa reads a stored secret. Variables the server reads directly from its environment, and `SECRETS_MASTER_KEY`, are not covered. To cover them, start the server under [`op run`](https://developer.1password.com/docs/cli/reference/commands/run/), which replaces every reference in the environment first:
 
 ```bash
 op run --env-file=.env -- nodetool serve
@@ -216,17 +216,17 @@ Create a token at [huggingface.co/settings/tokens](https://huggingface.co/settin
 | Hub search in the Model Manager | The `HF_TOKEN` or `HUGGING_FACE_HUB_TOKEN` environment variable, sent when set |
 | Downloads a Python node starts while it runs | The stored `HF_TOKEN` when the node declares it, otherwise the worker's environment and token file |
 
-A token pasted in Settings covers Model Manager downloads. A Python node that downloads on its own may not receive it. In that case set `HF_TOKEN` in the environment before starting NodeTool, or run `hf auth login`.
+A token pasted in Settings covers Model Manager downloads. A Python node that downloads on its own may not receive it. In that case set `HF_TOKEN` in the environment before starting Wisa, or run `hf auth login`.
 
 ### Cache locations
 
-Hub downloads use the standard Hugging Face hub cache, `~/.cache/huggingface/hub` by default. NodeTool resolves it the way the `huggingface_hub` library does: `HF_HUB_CACHE`, then `HUGGINGFACE_HUB_CACHE`, then `$HF_HOME/hub`, then `$XDG_CACHE_HOME/huggingface/hub`. Downloads, the **Installed** list, llama.cpp, whisper.cpp, and the Python worker all read the same directory. On Linux with `XDG_CACHE_HOME` set, as in the Flatpak build, the desktop app keeps using `~/.cache/huggingface/hub` when it already holds models. The full rule is under [`HF_HUB_CACHE`](environment-variables.md).
+Hub downloads use the standard Hugging Face hub cache, `~/.cache/huggingface/hub` by default. Wisa resolves it the way the `huggingface_hub` library does: `HF_HUB_CACHE`, then `HUGGINGFACE_HUB_CACHE`, then `$HF_HOME/hub`, then `$XDG_CACHE_HOME/huggingface/hub`. Downloads, the **Installed** list, llama.cpp, whisper.cpp, and the Python worker all read the same directory. On Linux with `XDG_CACHE_HOME` set, as in the Flatpak build, the desktop app keeps using `~/.cache/huggingface/hub` when it already holds models. The full rule is under [`HF_HUB_CACHE`](environment-variables.md).
 
 Transformers.js models download to `<data-dir>/transformers-js-cache`, or to `TRANSFORMERS_JS_CACHE_DIR` if set. This cache is separate from the Hugging Face hub cache. Ollama keeps its models in its own directory.
 
 ### Hub mirror
 
-Where huggingface.co is unreachable, set `HF_ENDPOINT` to a mirror such as `https://hf-mirror.com`, in **Settings** under HF or in the environment. Model Manager downloads, Hub search, llama.cpp GGUF downloads, and Transformers.js model downloads then use that host, and your HF token is sent to it. The Settings value applies to downloads the server starts, `nodetool models list-hf` and `download-hf`, and Python node downloads. Transformers.js models fetched on first run, and Python nodes, read it when the server starts, so restart NodeTool after you change it. Inference Providers, sign-in, and the token check stay on huggingface.co.
+Where huggingface.co is unreachable, set `HF_ENDPOINT` to a mirror such as `https://hf-mirror.com`, in **Settings** under HF or in the environment. Model Manager downloads, Hub search, llama.cpp GGUF downloads, and Transformers.js model downloads then use that host, and your HF token is sent to it. The Settings value applies to downloads the server starts, `nodetool models list-hf` and `download-hf`, and Python node downloads. Transformers.js models fetched on first run, and Python nodes, read it when the server starts, so restart Wisa after you change it. Inference Providers, sign-in, and the token check stay on huggingface.co.
 
 ## Agent Run Limits
 

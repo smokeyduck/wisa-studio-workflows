@@ -1,12 +1,12 @@
 ---
 layout: page
-title: "NodeTool Documentation"
+title: "Wisa Documentation"
 ---
 
 
-This directory contains the markdown files for the NodeTool documentation. The site is built using [Jekyll](https://jekyllrb.com/), a static site generator that converts markdown files into a complete website, and deployed to <https://docs.nodetool.ai> via the `Deploy Jekyll site to Pages` GitHub Action (`.github/workflows/jekyll.yml`).
+This directory contains the markdown files for the Wisa documentation. The site is built using [Jekyll](https://jekyllrb.com/), a static site generator that converts markdown files into a complete website, and deployed to <https://docs.nodetool.ai> via the `Deploy Jekyll site to Pages` GitHub Action (`.github/workflows/jekyll.yml`).
 
-The documentation uses a custom-built **dark theme** that mirrors the NodeTool app's palette (Inter type, a deep `#08090A` background, restrained blue/magenta accents). See [THEME.md](THEME.md) for complete theme documentation.
+The documentation uses a custom-built **dark theme** that mirrors the Wisa app's palette (Inter type, a deep `#08090A` background, restrained blue/magenta accents). See [THEME.md](THEME.md) for complete theme documentation.
 
 ## Prerequisites
 
@@ -113,7 +113,7 @@ docs/
 
 The custom dark theme includes:
 
-- **Palette**: Deep `#08090A` background with restrained blue/magenta accents, matching the NodeTool app's `paletteDark.ts`
+- **Palette**: Deep `#08090A` background with restrained blue/magenta accents, matching the Wisa app's `paletteDark.ts`
 - **Subtle effects**: A gently animated grid background (`.cyber-grid`)
 - **Typography**: Inter for headings and body, JetBrains Mono for code
 - **Interactive Elements**:

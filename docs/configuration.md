@@ -15,13 +15,13 @@ Open **Settings** from the gear in the top bar or with `Ctrl + ,` (`⌘ + ,` on 
 | **General** | Editor, Updates and Vaults (desktop app), Appearance, Execution, Canvas & navigation, Default models, and **Autosave & version history** |
 | **Models & providers** | API keys for cloud providers, local model servers, and custom providers. See [Models & Providers](models-and-providers.md) |
 | **Permissions** | Which assistant tools run without asking. A tool set to **Ask** shows a prompt in the chat before it runs |
-| **Integrations** | Server settings in groups such as Local model servers and Data & storage, Folders, and Connected accounts. A local install adds **MCP integration** and **Browser extension**. A remote server adds **Signed-in devices**, and **Nodetool API** when you are signed in |
+| **Integrations** | Server settings in groups such as Local model servers and Data & storage, Folders, and Connected accounts. A local install adds **MCP integration** and **Browser extension**. A remote server adds **Signed-in devices**, and **Wisa API** when you are signed in |
 | **Privacy** | Product analytics, what is collected, diagnostics, and recent events |
 | **About** | Version, operating system, features, and links |
 
 ## API Keys and Secrets
 
-API keys you paste in **Settings → Models & providers** are stored encrypted in NodeTool's database. The encryption key lives in your operating system's keychain (macOS Keychain, Windows Credential Manager, or Linux Secret Service). Keys are never written to a plain-text file.
+API keys you paste in **Settings → Models & providers** are stored encrypted in Wisa's database. The encryption key lives in your operating system's keychain (macOS Keychain, Windows Credential Manager, or Linux Secret Service). Keys are never written to a plain-text file.
 
 ![Settings Subviews](assets/screenshots/settings-api-keys.png)
 
@@ -37,18 +37,18 @@ Instead of the key itself, a secret can hold a [1Password secret reference](http
 op://<vault>/<item>/[<section>/]<field>
 ```
 
-NodeTool reads the item each time the key is used, so the key is never stored in NodeTool.
+Wisa reads the item each time the key is used, so the key is never stored in Wisa.
 
 1. In the 1Password app settings, turn on the option to integrate with SDKs.
 2. In **Settings → Models & providers**, open a provider's key dialog and choose **Use 1Password**.
-3. The first time, enter your 1Password account name as it appears at the top of the app's sidebar, and approve NodeTool when 1Password asks.
+3. The first time, enter your 1Password account name as it appears at the top of the app's sidebar, and approve Wisa when 1Password asks.
 4. Pick the vault, item and field, or paste a reference such as `op://Dev/OpenAI/credential`. **Test connection** checks the key the reference points to.
 
 The approval lasts until 10 minutes of inactivity in 1Password. A reference that cannot be read counts as a missing key. On a shared server, references are read with the server's own 1Password account. See [1Password on a Server](server-configuration.md#1password-on-a-server).
 
 ## Version History and Cleanup
 
-NodeTool keeps workflow versions, run history and generation records in its database. **Settings → General → Autosave & version history** sets how long each is kept, shows the database size, and has **Clean** and **Compact database** buttons.
+Wisa keeps workflow versions, run history and generation records in its database. **Settings → General → Autosave & version history** sets how long each is kept, shows the database size, and has **Clean** and **Compact database** buttons.
 
 | Setting | Default |
 |---------|---------|
@@ -65,7 +65,7 @@ With **Automatic cleanup** on, expired history is removed at most once every 24 
 
 ## Environment Variables
 
-The desktop app needs no environment variables. When you run NodeTool from a terminal or a source checkout, it reads variables from the environment and from `.env` files:
+The desktop app needs no environment variables. When you run Wisa from a terminal or a source checkout, it reads variables from the environment and from `.env` files:
 
 ```bash
 cp .env.example .env.development.local   # your own overrides, kept out of version control

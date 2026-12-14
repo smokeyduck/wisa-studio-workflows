@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: "Diagnose code failures, intermittent bugs, and performance regressions. For NodeTool workflow-run failures, use nodetool-troubleshooter."
+description: "Diagnose code failures, intermittent bugs, and performance regressions. For Wisa workflow-run failures, use nodetool-troubleshooter."
 ---
 
 # Diagnosing Bugs

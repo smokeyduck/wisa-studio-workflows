@@ -1,10 +1,10 @@
 ---
 layout: page
-title: "NodeTool CLI: Run AI Workflows and Agents from the Terminal"
+title: "Wisa CLI: Run AI Workflows and Agents from the Terminal"
 description: "Install the nodetool CLI from npm to run AI workflows, call LLMs, start a server and manage jobs, assets and secrets from a terminal or CI job."
 ---
 
-The `nodetool` CLI is an npm package that runs NodeTool workflows, LLM calls, agents and servers from a terminal or a CI job, with no editor open. It needs Node.js 22 or later and only the API key of the provider you use:
+The `nodetool` CLI is an npm package that runs Wisa workflows, LLM calls, agents and servers from a terminal or a CI job, with no editor open. It needs Node.js 22 or later and only the API key of the provider you use:
 
 ```bash
 npm install -g @nodetool-ai/cli
@@ -25,7 +25,7 @@ nodetool run flow.json --params '{"topic":"rivers"}'
 | Check a workflow before running it | [`nodetool validate`](#nodetool-validate-workflow_id_or_file) | built in |
 | Chat in the terminal | [`nodetool chat`](#nodetool-chat) | `cli-chat` |
 | Run an agent on a task | [`nodetool agent`](#nodetool-agent) | `cli-chat` |
-| Serve NodeTool tools to Claude Code or Codex | [`nodetool mcp`](#nodetool-mcp) | `cli-mcp` |
+| Serve Wisa tools to Claude Code or Codex | [`nodetool mcp`](#nodetool-mcp) | `cli-mcp` |
 | Generate an image or video | [`nodetool generate`](#nodetool-generate-provider-model-prompt) | `cli-workflow` |
 
 Install a feature with `nodetool packs add <feature> --yes`. Every command has its own `--help`.
@@ -520,7 +520,7 @@ retry is opt-in per node: [workflow-supervisor-design.md](workflow-supervisor-de
 
 ### `nodetool db migrate`
 
-Applies NodeTool migrations to a PostgreSQL/Supabase database. For Supabase, use the **direct connection URL** from Settings → Database (port `5432`), not the transaction pooler URL.
+Applies Wisa migrations to a PostgreSQL/Supabase database. For Supabase, use the **direct connection URL** from Settings → Database (port `5432`), not the transaction pooler URL.
 
 **Options:**
 
@@ -928,7 +928,7 @@ nodetool apps export-bundle <application_id> -o my.app.json --released
 
 #### `nodetool apps export-project <application_id|bundle_file>`
 
-Export an application as a standalone JavaScript project that runs without NodeTool: a Vite + React UI and a Node
+Export an application as a standalone JavaScript project that runs without Wisa: a Vite + React UI and a Node
 server that runs the app's workflows and JS scripts in process, with no database. Takes an application id from the local
 database or an exported `.app.json` bundle. See [`@nodetool-ai/app-export`](https://github.com/nodetool-ai/nodetool/blob/main/packages/app-export/README.md) for what
 the project contains.
@@ -1157,7 +1157,7 @@ authored motion did not fit the clip.
 | `unknown_effect` | warning | A clip effect type this build cannot apply; the layer draws ungraded |
 | `mask_path_invalid` | warning | A mask `kind` or path `d` that cannot rasterize; the layer draws unmasked |
 | `unknown_shape_kind` | warning | A `shapeStyle.kind` this build has no geometry for; the shape draws nothing |
-| `font_not_portable` | warning | A font family NodeTool does not ship; every host resolves it against its own installed fonts, so the editor preview and the render can differ |
+| `font_not_portable` | warning | A font family Wisa does not ship; every host resolves it against its own installed fonts, so the editor preview and the render can differ |
 | `matte_source_invalid` | warning | A clip is matted by an adjustment clip, which has no pixels, so the layer draws unmatted |
 | `crop_degenerate` | warning | A crop whose left and right, or top and bottom, sum to 1 or more, so the clip draws its whole source |
 | `bake_stale` | warning | A bake rendered from a style the clip no longer has, so the live 3D layer draws instead |
@@ -1275,7 +1275,7 @@ nodetool timeline preflight --json
 #### `nodetool timeline preview <timeline_or_storyboard>`
 
 Serves a web page that previews a timeline or a storyboard, for review on a
-machine with no display, such as a cloud host where an agent runs NodeTool.
+machine with no display, such as a cloud host where an agent runs Wisa.
 The target is a timeline or storyboard JSON file, a `timeline_sequences` row
 id, or a `storyboards` row id. A file whose document has a `shots` array is a
 storyboard. An id is looked up as a timeline sequence first.
@@ -1683,7 +1683,7 @@ Two more variables apply to the native engine:
 
 | Variable | Effect |
 | --- | --- |
-| `NODETOOL_NATIVE_GAME_EXPORTER` | Path to a Node script that replaces the bundled `native-game-export.mjs` for desktop exports. NodeTool runs it with `node` and passes `--document`, `--output`, and, when set, `--assets-root` and `--build-dir` or `--runtime-dir`. The script prints one JSON report on stdout. The `--target web` export ignores it. |
+| `NODETOOL_NATIVE_GAME_EXPORTER` | Path to a Node script that replaces the bundled `native-game-export.mjs` for desktop exports. Wisa runs it with `node` and passes `--document`, `--output`, and, when set, `--assets-root` and `--build-dir` or `--runtime-dir`. The script prints one JSON report on stdout. The `--target web` export ignores it. |
 | `NODETOOL_NATIVE_GAME_EDITOR_SOCKET` | Socket of a running native editor. The agent's native-game editor tool connects to it and fails with `A live native editor is not configured` when it is unset. `nodetool game native editor` takes the socket from `--socket` instead. |
 
 ```bash
@@ -2165,7 +2165,7 @@ nodetool search status --json
 
 ### `nodetool costs`
 
-Report what NodeTool has spent on LLM and provider calls. Every call writes a
+Report what Wisa has spent on LLM and provider calls. Every call writes a
 row carrying its cost and token counts; these subcommands aggregate them
 straight from the local database, so no server has to be running.
 
@@ -2336,7 +2336,7 @@ Manage encrypted secrets. With a token (`--token` or `NODETOOL_API_TOKEN`) the
 commands call the server. Without one they use the local store, which needs
 `SECRETS_MASTER_KEY` to write. The local store is the database every run reads
 (`nodetool node run`, chat, the desktop app): `DB_PATH`, a SQLite
-`DATABASE_URL`, or `nodetool.sqlite3` in the NodeTool data directory
+`DATABASE_URL`, or `nodetool.sqlite3` in the Wisa data directory
 (`~/.local/share/nodetool` on macOS and Linux, `%APPDATA%\nodetool` on
 Windows). `nodetool info` prints its path.
 
@@ -2441,7 +2441,7 @@ or unreadable, and gives the command that sets it.
 Sign in to providers that use an account instead of an API key. Today that is
 Claude: `auth claude` runs the same OAuth flow the `claude` CLI does and writes
 the tokens to the Claude Agent SDK's credential file
-(`~/.claude/.credentials.json`), so a NodeTool login and a `claude login` are
+(`~/.claude/.credentials.json`), so a Wisa login and a `claude login` are
 interchangeable. The Claude Agent provider picks the file up with no further
 configuration. No database and no server are involved.
 
@@ -2583,7 +2583,7 @@ nodetool models recommended --check-servers
 
 Five subcommands search the Hub and manage the local HuggingFace cache. They
 talk to the Hub's HTTP API and the cache on disk, so they need no running
-NodeTool server. Reach for them when you want to find a repo id for a local
+Wisa server. Reach for them when you want to find a repo id for a local
 model node, or pull the weights before a workflow needs them.
 
 - `hf-types` — print the nodetool HF model types, one per line, followed by a
@@ -2702,7 +2702,7 @@ nodetool generate fal_ai flux-schnell "a logo" --aspect-ratio 1:1 -n 4 -o ./out/
 nodetool generate fal_ai flux-dev "restyle this" --image in.png --strength 0.6
 
 # Speech
-nodetool generate openai gpt-4o-mini-tts "Welcome to NodeTool" --kind speech --voice alloy -o hello.mp3
+nodetool generate openai gpt-4o-mini-tts "Welcome to Wisa" --kind speech --voice alloy -o hello.mp3
 
 # Video, after picking a model from the priced list
 nodetool generate fal_ai --kind video --list-models
@@ -2716,8 +2716,8 @@ nodetool generate fal_ai <video-model-id> "waves at dusk" --kind video --duratio
 MCP commands require the explicitly installed `@nodetool-ai/cli-mcp` feature.
 The examples invoke its `nodetool-mcp` binary directly.
 
-Register NodeTool as an MCP server in Claude Code, Codex, OpenCode, and Antigravity, check
-the result, or run the server. See [NodeTool as an MCP Server](mcp-server.md)
+Register Wisa as an MCP server in Claude Code, Codex, OpenCode, and Antigravity, check
+the result, or run the server. See [Wisa as an MCP Server](mcp-server.md)
 for the setup guide.
 
 **Subcommands:** `install`, `uninstall`, `status`, `config`, `serve`
@@ -2770,8 +2770,8 @@ timeline app. The command looks for the relay in this order and stops at the
 first file it finds:
 
 1. The `--relay` path.
-2. `NodeTool Timeline.app/Contents/Helpers/nodetool-mcp-relay` in `/Applications`, then `~/Applications`.
-3. On Windows, `nodetool-mcp-relay.exe` in the `NodeTool Timeline` folder under `%LOCALAPPDATA%\Programs`, `%ProgramFiles%` or `%ProgramFiles(x86)%`.
+2. `Wisa Timeline.app/Contents/Helpers/nodetool-mcp-relay` in `/Applications`, then `~/Applications`.
+3. On Windows, `nodetool-mcp-relay.exe` in the `Wisa Timeline` folder under `%LOCALAPPDATA%\Programs`, `%ProgramFiles%` or `%ProgramFiles(x86)%`.
 4. `native/timeline/build/nodetool-mcp-relay` in a checkout, found from the working directory or from this package.
 
 When none exists, the command exits 1 and names `--relay`. `uninstall` and
@@ -2798,7 +2798,7 @@ browser tools:
 
 - **`execute_code`** — the CodeAct action tool, built by the same
   `createChatCodeActSession` the in-app chat agent runs on, so the two surfaces cannot drift.
-  Everything NodeTool can do is reached from inside an action: workflow building and debugging
+  Everything Wisa can do is reached from inside an action: workflow building and debugging
   (`create_workflow`, `validate_workflow`, `debug_workflow`, `debug_app`, the `ui_*`
   graph editing tools), media generation (`generate_image`, `generate_video`, `generate_speech`,
   `transcribe_audio`, …), files (`read_file`, `write_file`, `edit_file`, `glob`, `grep`), web
@@ -2809,11 +2809,11 @@ browser tools:
 - **`view_image`** — direct, because image content cannot ride a sandbox action's JSON
   observation envelope.
 - **`upload_asset`** — save base64 bytes in the user's asset library, or read an
-  absolute path on the local NodeTool server. It returns the asset ID and URI.
+  absolute path on the local Wisa server. It returns the asset ID and URI.
 - **`download_asset`** — return a signed public URL for an owned asset, or write
-  its bytes to an absolute path on the local NodeTool server. It never returns
+  its bytes to an absolute path on the local Wisa server. It never returns
   the bytes inline.
-- **`list_skills`** and **`load_skill`** — list NodeTool skills, shipped and the
+- **`list_skills`** and **`load_skill`** — list Wisa skills, shipped and the
   user's own, and read one in full. MCP has no system prompt, so a client sees
   no skill catalog without them.
 - **`open_app`** — open a mini app. It links to the `ui://nodetool/mini-app.html`
@@ -2948,7 +2948,7 @@ See the [Agent CLI](agent-cli.md) reference for full details.
 
 Two different things, and the CLI keeps them apart. A **server** is long-lived
 and people connect in to it — `nodetool deploy` manages one over Docker. A
-**worker** is a rented GPU that a NodeTool instance connects out to, bills by
+**worker** is a rented GPU that a Wisa instance connects out to, bills by
 the minute, and is meant to be torn down — `nodetool worker` provisions it. See
 [Deployment](deployment.md) for which one you want.
 
@@ -3130,7 +3130,7 @@ The full walkthrough, including what `--attach` changes locally, is
 #### `nodetool worker models`
 
 Manage the HuggingFace cache on the worker itself, over the WebSocket bridge —
-no NodeTool server has to be running. Pre-pulling weights here is what keeps the
+no Wisa server has to be running. Pre-pulling weights here is what keeps the
 first run of a graph from paying the download on rented GPU time.
 
 The `[worker-id]` argument is optional: omit it and the command uses the
@@ -3162,12 +3162,12 @@ nodetool worker models delete <worker-id> --repo-id stabilityai/sdxl-turbo
 ### `nodetool telegram`
 
 Run the Telegram bridge: it turns private-chat messages into turns on the agent
-loop of a running NodeTool server, and streams the answers back. The bridge
+loop of a running Wisa server, and streams the answers back. The bridge
 holds no conversation state and no user credentials — the agent loop, tools,
 permissions, threads, and cost tracking all stay on the server, which the
 bridge reaches over `/ws` as the linked user.
 
-Reach for it when you want NodeTool answering from a phone without opening the
+Reach for it when you want Wisa answering from a phone without opening the
 web UI. The server it talks to must have `NODETOOL_INTEGRATION_TOKEN` set, or
 the linking routes the bridge calls do not exist.
 
@@ -3221,7 +3221,7 @@ silently polling. Design notes: [telegram-bot-design.md](telegram-bot-design.md)
 
 ### `nodetool extension`
 
-Set up and check the bridge between NodeTool and the [Chrome extension](chrome-extension.md). The bridge needs no server: Chrome starts the native messaging host when the extension connects, and local clients reach it over a unix socket.
+Set up and check the bridge between Wisa and the [Chrome extension](chrome-extension.md). The bridge needs no server: Chrome starts the native messaging host when the extension connects, and local clients reach it over a unix socket.
 
 **Subcommands:** `install`, `status`
 
@@ -3284,7 +3284,7 @@ the registry with its harness — or with its debt written down.
 #### `nodetool harness list`
 
 List every harness and its capabilities. Each command is marked as available
-in the installed CLI or requiring a NodeTool checkout. `--json` adds a
+in the installed CLI or requiring a Wisa checkout. `--json` adds a
 `requiresCheckout` flag to each registry entry. Repository checks need the
 checkout's scripts and workspace dependencies.
 
@@ -3366,7 +3366,7 @@ covers the new contract.
 
 #### `nodetool harness gate [files...]`
 
-Run from a NodeTool Git checkout. Outside a checkout, the command exits with an
+Run from a Wisa Git checkout. Outside a checkout, the command exits with an
 explanation and supports `--json` errors. For local documents in an installed
 CLI, use `validate`, `jsscript test`, `app debug`, or `timeline debug`.
 
@@ -3459,7 +3459,7 @@ nodetool package list --json
 ```
  name          │ version     │ description         │ nodes
 ───────────────┼─────────────┼─────────────────────┼───────
- nodetool-base │ 0.6.3-rc.41 │ Nodetool Base nodes │ 0
+ nodetool-base │ 0.6.3-rc.41 │ Wisa Base nodes │ 0
 ```
 
 `--available` prints the Python packs in `PYTHON_NODE_PACKS` (`packages/protocol/src/python-packs.ts`). See
@@ -3524,7 +3524,7 @@ change builds a new copy of that project from its lockfile, verifies the
 integrity pins and loads the packs in a fresh process, then switches to it.
 A failed change leaves the previous packs in place and keeps the failed copy
 for inspection until the next successful change. `packs doctor` also warns
-about NodeTool packages in a `node_modules` folder above the CLI or the packs
+about Wisa packages in a `node_modules` folder above the CLI or the packs
 directory, which packs ignore. Deleting
 `<data dir>/packs` removes every pack. The next `packs add` starts again.
 
@@ -3610,7 +3610,7 @@ detected PyTorch index, with a CPU fallback.
 `blender` installs the newest Blender 5.2 release from download.blender.org
 after checking it against the SHA-256 file Blender publishes. `chrome`
 installs the current stable Chrome for Testing build. Both unpack into the
-NodeTool data directory, where the Blender nodes and the headless 3D renders
+Wisa data directory, where the Blender nodes and the headless 3D renders
 look for them after `BLENDER_PATH` and `CHROME_PATH`.
 
 ### `nodetool reliability`
@@ -3803,7 +3803,7 @@ and what it said between calls, not only which tools fired.
 Before any model reviews a run, a pure pass derives what the transcript decides
 on its own, and each finding names an owner. A tool that errored repeatedly, or
 answered the same call identically three times, is a `harness` finding — the
-fix is a schema or an error string in NodeTool's own code. A run that called no
+fix is a schema or an error string in Wisa's own code. A run that called no
 tool at all is a `prompt` finding. A run that took far more calls than the job
 needs is `unattributed`, because whether that is a prompt failing to describe
 the short path or a tool surface forcing the long one is the judgement a pure

@@ -78,7 +78,7 @@ field is optional:
 
 A declared field narrows the picker: aspect ratios come from `aspect_ratios`,
 or from the ratios of `sizes`, and video resolutions from `resolutions`, or
-from the short side of each size (`1280x720` is `720p`). NodeTool refuses a
+from the short side of each size (`1280x720` is `720p`). Wisa refuses a
 request outside the declared values before it calls the endpoint, and the
 error lists what the model accepts. It never sends a different size or
 duration in its place. For video, the requested aspect ratio and resolution
@@ -106,7 +106,7 @@ declares.
 Write a provider file instead when the endpoint needs more than the OpenAI
 routes over a base URL: its own media API, non-standard request fields,
 per-model tool support, size limits the listing cannot declare, or a curated model list that ships
-with NodeTool. That is the rest of this guide.
+with Wisa. That is the rest of this guide.
 
 ## TL;DR
 

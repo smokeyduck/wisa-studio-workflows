@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Ollama: Add Models"
-description: "How to add local Ollama models to NodeTool and how to change provider-level behavior such as tool-support detection."
+description: "How to add local Ollama models to Wisa and how to change provider-level behavior such as tool-support detection."
 ---
 
-The Ollama provider connects NodeTool to a local [Ollama](https://ollama.com) daemon. Models are discovered dynamically from the running daemon — no code change is needed to add a new model. Provider-level changes (tool detection, embedding behavior, URL configuration) require editing the provider source.
+The Ollama provider connects Wisa to a local [Ollama](https://ollama.com) daemon. Models are discovered dynamically from the running daemon — no code change is needed to add a new model. Provider-level changes (tool detection, embedding behavior, URL configuration) require editing the provider source.
 
 > **Runs:** locally. **Needs:** no API key, only a running Ollama daemon. `OLLAMA_API_URL` overrides the default `http://127.0.0.1:11434`.
 {: .callout-note}
@@ -12,11 +12,11 @@ The Ollama provider connects NodeTool to a local [Ollama](https://ollama.com) da
 ## TL;DR
 
 ```bash
-ollama pull llama3.2          # makes the model appear in NodeTool automatically
+ollama pull llama3.2          # makes the model appear in Wisa automatically
 ollama pull nomic-embed-text  # embedding models work the same way
 ```
 
-No code change. No restart required (NodeTool queries the daemon on every model-list call). If you need to change tool-support detection, the default URL, or `keep_alive` behavior, see [Provider-level changes](#provider-level-changes-dev-path) below.
+No code change. No restart required (Wisa queries the daemon on every model-list call). If you need to change tool-support detection, the default URL, or `keep_alive` behavior, see [Provider-level changes](#provider-level-changes-dev-path) below.
 
 ## Where things live
 
@@ -94,9 +94,9 @@ ollama pull llava:13b
 ollama pull minicpm-v
 ```
 
-NodeTool picks up the model on the next call to `getAvailableLanguageModels()` or `getAvailableEmbeddingModels()` — no restart needed. The model ID passed to the provider must match the tag exactly as shown by `ollama list` (e.g. `llama3.2:latest`, `gemma3:27b`).
+Wisa picks up the model on the next call to `getAvailableLanguageModels()` or `getAvailableEmbeddingModels()` — no restart needed. The model ID passed to the provider must match the tag exactly as shown by `ollama list` (e.g. `llama3.2:latest`, `gemma3:27b`).
 
-**To point NodeTool at a non-default Ollama instance** (remote host, different port):
+**To point Wisa at a non-default Ollama instance** (remote host, different port):
 
 ```bash
 npm run dev:nodetool -- secrets store OLLAMA_API_URL
@@ -151,7 +151,7 @@ Change `OLLAMA_DEFAULT_URL` in `packages/runtime/src/providers/defaults.ts`. The
 # 1. Confirm the daemon is running and a model is present
 curl http://127.0.0.1:11434/api/tags
 
-# 2. List the models NodeTool sees
+# 2. List the models Wisa sees
 npm run dev:nodetool -- models by-provider ollama --kind llm
 
 # 3. Run a single Ollama-backed node (replace model with one you have pulled)

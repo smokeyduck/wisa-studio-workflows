@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Security Hardening"
-description: "Deployment checklists for locking down NodeTool in dev, staging, and production."
+description: "Deployment checklists for locking down Wisa in dev, staging, and production."
 ---
 
-Checklists for exposing NodeTool beyond your laptop. The [Quick Security Audit](#quick-security-audit) is the pre-launch list.
+Checklists for exposing Wisa beyond your laptop. The [Quick Security Audit](#quick-security-audit) is the pre-launch list.
 
 ---
 
@@ -12,7 +12,7 @@ Checklists for exposing NodeTool beyond your laptop. The [Quick Security Audit](
 
 ### Network Security
 
-- Terminate TLS at the proxy or ingress with real certificates and redirect HTTP to HTTPS. To terminate in NodeTool itself, see [Serving the Web UI and TLS](server-configuration.md#serving-the-web-ui-and-tls).
+- Terminate TLS at the proxy or ingress with real certificates and redirect HTTP to HTTPS. To terminate in Wisa itself, see [Serving the Web UI and TLS](server-configuration.md#serving-the-web-ui-and-tls).
 - Run the proxy on a dedicated Docker network and do not expose the Docker socket beyond the host.
 - Expose only the ports you need (typically 443) and block direct access to internal service ports.
 

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # usage: try-in-nodetool.sh <state-dir>
 #
-# Starts a NodeTool dev API server and the web UI against a llama-server that
+# Starts a Wisa dev API server and the web UI against a llama-server that
 # already serves the fine-tuned GGUF (serve-local.sh), so a person can try the
 # model in the real product. Both get their own ports, and the API its own
-# SQLite database under <state-dir>, so your usual NodeTool data stays
+# SQLite database under <state-dir>, so your usual Wisa data stays
 # untouched. Logs go to <state-dir>/api.log and web.log. Ctrl-C stops both.
 # Pick the model under the llama.cpp provider in the chat's model menu.
 #
 # Env:
 #   LLAMA_URL  the llama-server (default http://127.0.0.1:8090)
-#   LLAMA_CTX  context of one server slot in tokens (default 65536). NodeTool
+#   LLAMA_CTX  context of one server slot in tokens (default 65536). Wisa
 #              compacts the chat against this, so it must not exceed CTX/NP.
 #   API_PORT   (default 7787)   WEB_PORT (default 3007)
 #   LAN_HOST   this machine's LAN address, to open the UI from another device.
@@ -53,5 +53,5 @@ for _ in $(seq 1 60); do
   sleep 3
 done
 curl -sf "http://127.0.0.1:$api_port/health" >/dev/null || { echo "the API did not start: read $state/api.log" >&2; exit 1; }
-echo "NodeTool with $llama: http://${LAN_HOST:-localhost}:$web_port  (API on $api_port, database $state/nodetool.sqlite3)"
+echo "Wisa with $llama: http://${LAN_HOST:-localhost}:$web_port  (API on $api_port, database $state/nodetool.sqlite3)"
 wait

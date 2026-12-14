@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Python Bridge Protocol"
-description: "How NodeTool talks to the Python worker over stdio using length-prefixed MessagePack frames."
+description: "How Wisa talks to the Python worker over stdio using length-prefixed MessagePack frames."
 ---
 
 Python nodes and local-compute providers run in a separate worker process. The TypeScript runtime sends MessagePack frames to it over stdio (a spawned worker) or over a WebSocket (a worker that is already running, such as a Docker container). Every frame is `{ "type", "request_id", "data" }`.
@@ -35,7 +35,7 @@ A message type the worker does not implement also returns `error`, with `Unknown
 - `stdin` / `stdout`: binary protocol traffic
 - `stderr`: worker logs and startup diagnostics
 
-The interpreter is the first match of: the `pythonPath` option or `NODETOOL_PYTHON`, the active `CONDA_PREFIX` when it looks like a NodeTool environment (named `nodetool`, `nodetool_env` or `conda_env`), then the configured NodeTool environment and the NodeTool-managed conda environments for the platform.
+The interpreter is the first match of: the `pythonPath` option or `NODETOOL_PYTHON`, the active `CONDA_PREFIX` when it looks like a Wisa environment (named `nodetool`, `nodetool_env` or `conda_env`), then the configured Wisa environment and the NodeTool-managed conda environments for the platform.
 
 In production (`NODETOOL_ENV=production`) the stdio bridge refuses to start unless `NODETOOL_ALLOW_PYTHON_BRIDGE_IN_PRODUCTION=1`. The WebSocket bridge is allowed in production.
 
@@ -360,7 +360,7 @@ Log, preview, and binary updates that a node posts while it runs, sent for `exec
 
 ## Binary data
 
-MessagePack allows binary payloads directly. NodeTool uses that for:
+MessagePack allows binary payloads directly. Wisa uses that for:
 
 - input blobs in `execute.data.blobs`
 - output blobs in `result.data.blobs`

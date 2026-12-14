@@ -7,7 +7,7 @@ description: "Render 3D models to images, passes and video, and prepare or conve
 
 The Blender nodes render and convert 3D models by running Blender in the background. Every node takes a 3D model (GLB, or glTF with embedded data) and returns an image, a video, a set of control images, or a model file.
 
-> **Requires:** Blender 5.2 or newer, installed on the machine that runs the NodeTool server. NodeTool does not bundle it. **Runs:** locally, on the desktop app, a local server, or a self-hosted install. Off on cloud deployments. **Needs:** no API key.
+> **Requires:** Blender 5.2 or newer, installed on the machine that runs the Wisa server. Wisa does not bundle it. **Runs:** locally, on the desktop app, a local server, or a self-hosted install. Off on cloud deployments. **Needs:** no API key.
 {: .callout-note}
 
 Scene cameras and lights are honored, and you can pick EEVEE or Cycles. The [3D Editor](3d-editor.md) assistant uses the same Blender install to render shots.
@@ -16,7 +16,7 @@ Scene cameras and lights are honored, and you can pick EEVEE or Cycles. The [3D 
 
 Install Blender from [blender.org](https://www.blender.org/download/) or your system package manager. An older version fails with an error that names the version found and the minimum.
 
-NodeTool tries these places in order and uses the first one that answers `--version`:
+Wisa tries these places in order and uses the first one that answers `--version`:
 
 1. A Blender path saved in your settings. It is ignored on cloud deployments.
 2. The `BLENDER_PATH` environment variable.
@@ -35,9 +35,9 @@ If Blender is installed somewhere else, set `BLENDER_PATH` to the executable its
 export BLENDER_PATH=/opt/blender-5.2/blender
 ```
 
-NodeTool remembers the result while the server runs and looks again when `BLENDER_PATH` changes. If nothing is found, the node fails before it renders with the error "blender was not found". When `BLENDER_PATH` points at a file that does not run, the error includes the reason.
+Wisa remembers the result while the server runs and looks again when `BLENDER_PATH` changes. If nothing is found, the node fails before it renders with the error "blender was not found". When `BLENDER_PATH` points at a file that does not run, the error includes the reason.
 
-A server without Blender can send the job to a NodeTool worker that has Blender enabled, when `NODETOOL_WORKER_URL` names that worker (see [Environment Variables](environment-variables.md)). A Blender found on the local machine always wins over a worker.
+A server without Blender can send the job to a Wisa worker that has Blender enabled, when `NODETOOL_WORKER_URL` names that worker (see [Environment Variables](environment-variables.md)). A Blender found on the local machine always wins over a worker.
 
 ## Common properties
 

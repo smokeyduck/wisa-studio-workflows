@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "Chrome Extension"
-description: "Chat with NodeTool from Chrome's side panel, and drive your real, logged-in browser from NodeTool workflows."
+description: "Chat with Wisa from Chrome's side panel, and drive your real, logged-in browser from Wisa workflows."
 ---
 
-The Chrome extension adds a chat side panel and a CDP proxy to your browser. The panel runs NodeTool's agent beside the current tab and shares threads with the desktop and web apps. The proxy relays the Chrome DevTools Protocol, so a workflow or agent can click, type, scroll, and screenshot inside a tab you are already signed in to. Opening the panel attaches the proxy to the current tab.
+The Chrome extension adds a chat side panel and a CDP proxy to your browser. The panel runs Wisa's agent beside the current tab and shares threads with the desktop and web apps. The proxy relays the Chrome DevTools Protocol, so a workflow or agent can click, type, scroll, and screenshot inside a tab you are already signed in to. Opening the panel attaches the proxy to the current tab.
 
-> **Runs:** in desktop Chrome 116 or newer, on the machine that runs the NodeTool server or native host (the proxy is local-only). **Needs:** the extension loaded unpacked from source (it is not in the Chrome Web Store). The chat panel needs a running NodeTool server. The proxy needs the native host (`nodetool extension install`) and no server. **Not available on nodetool.ai.**
+> **Runs:** in desktop Chrome 116 or newer, on the machine that runs the Wisa server or native host (the proxy is local-only). **Needs:** the extension loaded unpacked from source (it is not in the Chrome Web Store). The chat panel needs a running Wisa server. The proxy needs the native host (`nodetool extension install`) and no server. **Not available on nodetool.ai.**
 {: .callout-note}
 
 For headless browsing that needs no login, use the regular [Browser node](developer/node-reference.md). Use the proxy when a site requires your signed-in session.
@@ -17,7 +17,7 @@ For headless browsing that needs no login, use the regular [Browser node](develo
 
 | | Chat side panel | CDP proxy |
 |---|---|---|
-| **What it is** | NodeTool's chat, in Chrome's side panel | A relay between local NodeTool clients and `chrome.debugger` |
+| **What it is** | Wisa's chat, in Chrome's side panel | A relay between local Wisa clients and `chrome.debugger` |
 | **What you get** | Ask an agent about the current page; the same threads as the app | Workflows and agents drive your logged-in tab |
 | **Transport** | `/trpc` and the `/ws` chat socket, msgpack frames | Chrome native messaging to a local host, then a unix socket. No server involved |
 | **Scope** | One conversation at a time, any thread on the server | One tab at a time, attached explicitly — never automatic |
@@ -110,7 +110,7 @@ The gear icon holds the panel's own server setting, separate from the proxy's re
 
 | Field | Notes |
 |---|---|
-| **NodeTool server URL** | HTTP base, e.g. `http://localhost:7777`. The panel calls `/trpc` and the `/ws` chat socket on this host. |
+| **Wisa server URL** | HTTP base, e.g. `http://localhost:7777`. The panel calls `/trpc` and the `/ws` chat socket on this host. |
 | **Access token** | Only for a server that enforces authentication. Leave it empty for a local server — it maps loopback requests to the local user. |
 
 **The host has to be one Chrome lets the extension reach.** `localhost`, `127.0.0.1` and any HTTPS host are granted in the manifest. Anything else — a LAN box over plain HTTP — prompts for permission when you save it; decline, and every request to that server is blocked by CORS even though the chat socket still connects. A green connection dot with failing requests is exactly this case: WebSockets are not CORS-gated, the HTTP calls are.
@@ -126,7 +126,7 @@ Sites such as Midjourney, Sora, Runway, and ElevenLabs often block headless Chro
 1. **Install** the extension ([Installing](#installing)) and pin it to your toolbar.
 2. **Sign in** to the target site (e.g. Midjourney) in a normal Chrome tab.
 3. **Register the native host once**: click **Connect to Chrome** in the app (onboarding or **Settings → Integrations → Browser extension**), or run `nodetool extension install`. Then reload the extension in `chrome://extensions`. Check it with `nodetool extension status`. No server needs to run.
-4. **Open the extension popup** on the signed-in tab and click **Attach to this tab**. Chrome shows its standard "Nodetool is debugging this browser" banner while attached.
+4. **Open the extension popup** on the signed-in tab and click **Attach to this tab**. Chrome shows its standard "Wisa is debugging this browser" banner while attached.
 5. **Ask the agent**, run a workflow, or call a provider such as `nodetool generate dreamina …`. The `browser_*` tools drive the attached tab — `browser_status` first to confirm the extension is connected, then `browser_restart` with `transport: "extension"` if the process is still on its headless Chrome (or set `NODETOOL_BROWSER_TRANSPORT=extension` before starting it — see [Transport selection](#transport-selection)).
 6. **Run it**. The action loop drives your attached tab: it types the prompt, submits the form, waits for the result, and captures a screenshot or the generated asset into your library.
 7. **Detach** from the popup (or just close the tab) when you're done — an attachment lasts only for the current browser session.
@@ -164,7 +164,7 @@ Chrome starts the host when the extension connects and ends it when the connecti
 The extension has no CDP logic. Browser-automation semantics (element selection, waiting, the action loop) live in the client process, and the extension carries the bytes.
 
 ```
-NodeTool backend / CLI / provider
+Wisa backend / CLI / provider
         │  CDP commands/events, NDJSON on a unix socket or Windows named pipe
         ▼
    native host  (started by Chrome)
@@ -203,7 +203,7 @@ Or switch a running server from the agent side:
 
 Restarting is the only point the transport can change, because the session is a process singleton: switching tears the current one down first. On the local transport that kills Chrome and relaunches it (cookies and history gone); on the extension transport it only detaches and re-attaches the debugger, leaving your browser alone.
 
-When the extension transport is selected but no native host is running, the attach fails at once with *"The NodeTool browser bridge is not running. Install the native host with `nodetool extension install` …"*. `browser_status` is how an agent finds this out first.
+When the extension transport is selected but no native host is running, the attach fails at once with *"The Wisa browser bridge is not running. Install the native host with `nodetool extension install` …"*. `browser_status` is how an agent finds this out first.
 
 ### As an agent capability
 
@@ -217,7 +217,7 @@ The same fourteen `browser_*` capability names reach the chat agent, an `AgentNo
 | `browser_restart` | Restart the session; the one place `transport` changes |
 | `browser_click`, `browser_input_text`, `browser_press_key`, `browser_select_option`, `browser_move_mouse`, `browser_scroll` | Act on the page, addressing elements by their `browser_view` index or by coordinates |
 | `browser_console_exec`, `browser_console_view` | Evaluate an expression in the page; read recent console messages |
-| `browser_capture_media` | Save an image/video/audio the page produced as a NodeTool asset |
+| `browser_capture_media` | Save an image/video/audio the page produced as a Wisa asset |
 | `browser_upload_asset` | Inject an existing asset into a page file input |
 
 Element indexes are rebuilt on every `browser_view`, so an agent views before it acts on an index.
@@ -231,7 +231,7 @@ Element indexes are rebuilt on every `browser_view`, so an agent views before it
   "extension_connected": false,
   "url": null,
   "title": null,
-  "hint": "No NodeTool browser bridge is running. Ask the user to run `nodetool extension install`, load the NodeTool extension in Chrome and reload it; until then every browser action fails to attach."
+  "hint": "No Wisa browser bridge is running. Ask the user to run `nodetool extension install`, load the Wisa extension in Chrome and reload it; until then every browser action fails to attach."
 }
 ```
 
@@ -275,7 +275,7 @@ Check the permission grant in [Pointing the panel at a server](#pointing-the-pan
 - The extension must be **attached** to a tab before running a workflow that uses the extension transport — attaching is never automatic. Open the popup and click **Attach to this tab**.
 - Verify `NODETOOL_BROWSER_TRANSPORT=extension` is set on the process running the workflow.
 
-### Chrome shows "Nodetool is debugging this browser" and I can't open DevTools
+### Chrome shows "Wisa is debugging this browser" and I can't open DevTools
 
 - Expected while attached. Detach from the popup, or use a different tab for DevTools.
 

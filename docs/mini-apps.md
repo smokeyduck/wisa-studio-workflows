@@ -80,7 +80,7 @@ freezes a separate draft working copy, so you can test edits without changing a 
 ![Mini App — Run view](assets/screenshots/mini-app-run.png)
 
 Apps run wherever their workflows run: the desktop app, a server you host, or
-NodeTool Cloud. On mobile, a published app opens as its own screen.
+Wisa Cloud. On mobile, a published app opens as its own screen.
 
 ### Making one
 
@@ -112,7 +112,7 @@ Settings has three more sections:
   released app are checked against it before they reach a provider, and the
   section shows what has been used so far.
 - **Public link.** **Create public link** makes a hidden `/a/<token>` URL. Anyone
-  with it can open and run the released version without a NodeTool account. Runs
+  with it can open and run the released version without a Wisa account. Runs
   execute on your account and count against the budget. **Withdraw link** turns it
   off. Links are served only when the server runs with `NODETOOL_ENV=production`,
   as nodetool.ai does, so a local install shows a note instead. A link needs a
@@ -130,7 +130,7 @@ get a working app plus its workflows. Bundles move through the CLI
 `GET /api/applications/:id/export-bundle` and
 `POST /api/applications/import-bundle` routes. Inside the file the app refers to
 its workflows by a local nickname. Importing swaps those for the real ids of the
-workflows it creates. NodeTool ships example apps as bundles. Add one from **Start
+workflows it creates. Wisa ships example apps as bundles. Add one from **Start
 from an app** on the start page, or install it with
 `POST /api/applications/examples/:slug/install`.
 

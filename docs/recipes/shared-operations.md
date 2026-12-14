@@ -140,7 +140,7 @@ A failed refresh preserves the previous checkpoint. Approval is checked against
 current inputs, the Storyboard revision and any linked Script fingerprint
 before building. Refresh the Storyboard and approve again after editing it.
 
-Script-backed Recipes require NodeTool on the web or desktop. Mobile shows
+Script-backed Recipes require Wisa on the web or desktop. Mobile shows
 this limitation before collecting inputs because it cannot run those production
 steps or edit the resulting Timeline.
 

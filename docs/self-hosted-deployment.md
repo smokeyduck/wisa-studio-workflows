@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Self-Hosted Deployment Guide"
-description: "Run the NodeTool server with Docker Compose, docker or podman run, nodetool deploy, or the CLI: ports, volumes, auth modes, API users, health checks, and production MCP and Python opt-ins."
+description: "Run the Wisa server with Docker Compose, docker or podman run, nodetool deploy, or the CLI: ports, volumes, auth modes, API users, health checks, and production MCP and Python opt-ins."
 ---
 
-NodeTool self-hosts as one container, on `localhost` or on a remote host reached over SSH. This page is the single guide for running the server: with Docker Compose, with a plain `docker run` or `podman run`, with `nodetool deploy`, or straight from the CLI.
+Wisa self-hosts as one container, on `localhost` or on a remote host reached over SSH. This page is the single guide for running the server: with Docker Compose, with a plain `docker run` or `podman run`, with `nodetool deploy`, or straight from the CLI.
 
 > **Runs:** on a Docker or Podman host you control, or any host with Node.js 22 or newer. **Needs:** the `ghcr.io/nodetool-ai/nodetool` image, `DB_PATH` or `DATABASE_URL` (the Compose file sets `DB_PATH`), and provider keys for the models you use. **Ports:** container `7777`, published on `17777` by Compose and `8000` by `nodetool deploy`. **Secrets:** `SECRETS_MASTER_KEY` (generated if unset), plus `SUPABASE_*` or `OIDC_*` for login.
 {: .callout-note}
@@ -139,7 +139,7 @@ nodetool deploy init                       # creates deployment.yaml
 nodetool deploy add local --type docker
 ```
 
-`deploy init` creates `deployment.yaml` in the NodeTool config directory: `~/.config/nodetool/` on Linux, `~/Library/Application Support/nodetool/` on macOS, `%APPDATA%\nodetool` on Windows. `--type docker` is required. `deploy add` then prompts for the rest:
+`deploy init` creates `deployment.yaml` in the Wisa config directory: `~/.config/nodetool/` on Linux, `~/Library/Application Support/nodetool/` on macOS, `%APPDATA%\nodetool` on Windows. `--type docker` is required. `deploy add` then prompts for the rest:
 
 - Docker host (IP or hostname): `localhost`
 - SSH user and SSH key path: asked only for a remote host (defaults `root` and `~/.ssh/id_rsa`)

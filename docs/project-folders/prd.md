@@ -22,7 +22,7 @@ predict where an agent's output went.
 
 ## Solution
 
-**A project is a folder. NodeTool keeps an index of that folder and does not
+**A project is a folder. Wisa keeps an index of that folder and does not
 keep a second copy of it.**
 
 The creator sees one concept. The word "workspace" leaves the product. It
@@ -38,9 +38,9 @@ My Film/                          the project
   Generated/
     fox-in-snow.png               every generated output
   Imported/
-    interview.wav                 files dropped into NodeTool
+    interview.wav                 files dropped into Wisa
   footage/                        anything the creator or agent adds
-  .nodetool/                      NodeTool's own data, hidden
+  .nodetool/                      Wisa's own data, hidden
     project.json
     assets.json
     cache/
@@ -60,15 +60,15 @@ IDs D1 to D7 keep their meaning from the design discussion.
 | D1 | One project, one folder | Every project has exactly one folder. A new project creates one. "Open folder as project" adopts an existing one. Personal has a folder too. |
 | D2 | Asset bytes live in the folder | An asset is a file in the project folder plus an index row. The row keeps a stable ID and a project-relative path. Generated outputs go to `Generated/` under readable names. |
 | D3 | The agent works in the folder | Chats, agent runs, workflow runs, and jobs read and write the folder of their project. No per-user fallback folder remains. |
-| D4 | Reconcile with the disk | NodeTool scans on open and watches for changes. A moved file is rematched. A missing file shows a badge with Relink. NodeTool never drops a row because a file disappeared. |
+| D4 | Reconcile with the disk | Wisa scans on open and watches for changes. A moved file is rematched. A missing file shows a badge with Relink. Wisa never drops a row because a file disappeared. |
 | D5 | Linked media | A file outside the folder can be referenced in place. "Collect files" copies linked media into the folder. |
 | D6 | Cloud uses the same model | A cloud project folder is a key prefix in object storage with the same layout. Local behavior takes priority where the two conflict in scheduling. |
 | D7 | Sidebar | The sidebar shows the selected project as Chats, Documents, and Files. Files is the folder tree. |
 | D8 | Workflows and timelines are JSON files | Each workflow and timeline is a readable JSON file in the folder. Chats, storyboards, scripts, sketches, apps, and JS scripts stay in the database for now. |
 | D9 | Index on demand | The Files tree shows every file. A file gets an asset row when it is image, video, audio, or 3D media, or when something first uses it. |
 | D10 | Copy between projects | Using an asset from another project copies it into the current folder. Personal serves as the library. |
-| D11 | `.nodetool/` is reserved | NodeTool owns this directory. Agents and file tools cannot write to it. Deleting `cache/` loses nothing. |
-| D12 | Delete respects ownership of the folder | Deleting a project removes NodeTool's records. A folder NodeTool created goes to the OS trash. An adopted folder stays, minus `.nodetool/`. |
+| D11 | `.nodetool/` is reserved | Wisa owns this directory. Agents and file tools cannot write to it. Deleting `cache/` loses nothing. |
+| D12 | Delete respects ownership of the folder | Deleting a project removes Wisa's records. A folder Wisa created goes to the OS trash. An adopted folder stays, minus `.nodetool/`. |
 
 ## User stories
 
@@ -78,9 +78,9 @@ IDs D1 to D7 keep their meaning from the design discussion.
 | US2 | Open a folder as a project | Choosing a folder creates a project over it without moving or copying files. Media files appear in the asset browser. Other files appear only in the Files tree. A folder that is inside, or contains, another project folder is refused with a message naming that project. |
 | US3 | Generate media | An image generated in a chat, a workflow run, or an agent step exists once on disk, in `Generated/`, with a name derived from its title. The asset browser, the chat message, and the Files tree show the same file. |
 | US4 | Let an agent work on files | An agent started in project A lists, reads, and writes A's folder. After switching to project B mid-run, its writes still land in A. A write to `.nodetool/` is refused. |
-| US5 | Edit a file in another app | Saving `Generated/fox-in-snow.png` from an image editor updates its thumbnail in NodeTool within a few seconds. The asset ID and every reference to it stay valid. |
-| US6 | Move or rename a file outside NodeTool | The asset keeps its ID and shows its new path. Documents that use it still render it. |
-| US7 | Delete a file outside NodeTool | The asset shows "Missing" wherever it appears. Relink accepts a replacement file. Remove deletes the row. Nothing is removed automatically. |
+| US5 | Edit a file in another app | Saving `Generated/fox-in-snow.png` from an image editor updates its thumbnail in Wisa within a few seconds. The asset ID and every reference to it stay valid. |
+| US6 | Move or rename a file outside Wisa | The asset keeps its ID and shows its new path. Documents that use it still render it. |
+| US7 | Delete a file outside Wisa | The asset shows "Missing" wherever it appears. Relink accepts a replacement file. Remove deletes the row. Nothing is removed automatically. |
 | US8 | Edit a workflow file by hand or with git | Changing `Workflows/x.workflow.json` on disk updates the open editor. An invalid file shows an error on that document and the last valid version stays runnable. Renaming the file renames the workflow. |
 | US9 | Link large footage | Importing a file above the size threshold, or choosing "Link" in the import dialog, references it in place. "Collect files" copies every linked file into `Imported/` and repoints the rows. |
 | US10 | Use an asset from Personal | Picking a Personal asset in project A copies the file into A's folder and references the copy. Editing the copy leaves the original unchanged. |
@@ -223,7 +223,7 @@ same IDs (US12).
 ### T4. Reconciler
 
 A `ProjectIndex` module in `project-services` compares the folder with the
-index. It runs on project open, on `observeWorkspace` events for NodeTool's
+index. It runs on project open, on `observeWorkspace` events for Wisa's
 own writes, and on file-system watch events for outside changes. Watch
 events are debounced. A cloud folder has no outside writers and needs only
 the first two triggers.
@@ -275,12 +275,12 @@ runtime keeps reading.
 ```
 
 - The filename is the document name. Files hold no `name` field. Renaming in
-  NodeTool renames the file.
+  Wisa renames the file.
 - Files are pretty-printed with a fixed key order so that diffs stay small.
 - Owner, access, thumbnails, and timestamps stay in the database only.
 - Add `file_path` and `file_hash` to `nodetool_workflows` and
   `timeline_sequences`. `file_hash` is the hash of the content last synced.
-- Save in NodeTool: update the row, then write the file through a temporary
+- Save in Wisa: update the row, then write the file through a temporary
   file and a rename, then store the new `file_hash`.
 - The reconciler handles the file side:
 
@@ -321,7 +321,7 @@ global templates and are not written to any folder.
   and deletes the prefix in the cloud. `adopted` removes `.nodetool/` only.
   Rows from before T1 all read `created`, so `created` counts only when the
   folder carries `.nodetool/created.json`, which names the project and is
-  written when NodeTool creates the folder. Any other folder is handled as
+  written when Wisa creates the folder. Any other folder is handled as
   `adopted`.
 - Archive leaves the folder in place.
 - Export archives the folder plus the database documents that do not live in

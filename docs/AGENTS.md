@@ -2,7 +2,7 @@
 layout: page
 title: "Agent System"
 permalink: /agents
-description: "Architecture of the NodeTool agent system — planning, execution, tools, skills, and workflow integration."
+description: "Architecture of the Wisa agent system — planning, execution, tools, skills, and workflow integration."
 ---
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) → **Agent System**
@@ -187,7 +187,7 @@ user can open.
 Two triggers: the prompt reaching 90% of the model's input window (or
 `NODETOOL_CHAT_COMPACTION_TOKENS` when set), and the provider reporting that
 the prompt did not fit, which compacts and retries the turn once. A provider that holds the
-transcript itself skips the first — shortening what NodeTool sends does not
+transcript itself skips the first — shortening what Wisa sends does not
 shorten what that provider already has. A summarizer call that fails leaves the
 thread whole and lets the turn run, since the alternative to an imperfect
 summary is no turn at all.
@@ -308,7 +308,7 @@ answered by denying every call past read. Which host sets what is the table in
 
 ### The MCP surface is CodeAct too
 
-An external agent (Claude Code, ChatGPT, …) that connects to NodeTool's MCP
+An external agent (Claude Code, ChatGPT, …) that connects to Wisa's MCP
 server gets the same shape a chat turn gets, for the same reason: **one action
 tool**, not a flat catalog.
 
@@ -318,8 +318,8 @@ tool**, not a flat catalog.
 `view_image`, which is direct because pixels cannot ride a sandbox action's JSON
 observation envelope, and the direct set: `DIRECT_TOOL_NAMES` minus every key of
 `SDK_NATIVE_TOOL_REPLACEMENTS`, because an MCP client is the host agent that
-table describes and its own `read_file` must not sit beside NodeTool's. What
-survives is discovery, the server-side reach behind NodeTool's SSRF guard and
+table describes and its own `read_file` must not sit beside Wisa's. What
+survives is discovery, the server-side reach behind Wisa's SSRF guard and
 secrets, and `run_subtask`. A local session (stdio, or a loopback request from
 the local user `1` to a non-production Local-mode server, see
 `isLocalMcpSession` in `packages/websocket/src/lib/mcp-mount.ts`) also gets `inspect_packs` and `manage_packs`
@@ -332,7 +332,7 @@ the server `instructions` string. The machine-readable form is
 `nodetool://capabilities` (tools) plus `nodetool://sandbox` (guest surface).
 
 Registering every bridged tool flat is what this replaced: it made a scoped MCP
-session NodeTool's largest surface anywhere, tens of thousands of tokens of
+session Wisa's largest surface anywhere, tens of thousands of tokens of
 schema before the caller did anything. It is one action tool plus the direct set
 now, and it cannot drift from the chat surface because both call the same
 session builder.
@@ -413,7 +413,7 @@ A CodeAct action (`execute_code`) and the `CodeNode` workflow node both run user
 | Max `fetch` calls | 20 |
 | Max response body | 1 MB |
 
-The sandbox exposes a curated surface: vanilla JavaScript plus bridge globals (`fetch`, `workspace`, `getSecret`, `nodetool.secrets.*`, `sleep`, `crypto`, `console`, `media`, `image`/`audio`/`video`). Third-party libraries are not globals — each is a **sandbox package** the body imports (`import yaml from "@nodetool-ai/sandbox-yaml"`). NodeTool ships them in `packages/sandbox-packs/`. See [javascript-sandbox.md](javascript-sandbox.md) for the full global table and the pack list.
+The sandbox exposes a curated surface: vanilla JavaScript plus bridge globals (`fetch`, `workspace`, `getSecret`, `nodetool.secrets.*`, `sleep`, `crypto`, `console`, `media`, `image`/`audio`/`video`). Third-party libraries are not globals — each is a **sandbox package** the body imports (`import yaml from "@nodetool-ai/sandbox-yaml"`). Wisa ships them in `packages/sandbox-packs/`. See [javascript-sandbox.md](javascript-sandbox.md) for the full global table and the pack list.
 
 ### Builtin Tools in Tool-Agent Nodes (`runAgentLoop`)
 
@@ -507,7 +507,7 @@ The `description` is what the model chooses from in the catalog, so it says
 `list_skills` and `load_skill` serve both tiers, so a system skill reaches the
 model exactly the way a user skill does. The difference is that it is read-only:
 `create_skill`, `update_skill`, and `delete_skill` refuse a shipped name, naming
-the verb they refused — `"<name>" is a system skill that ships with NodeTool and
+the verb they refused — `"<name>" is a system skill that ships with Wisa and
 cannot be overwritten. Pick another name; load_skill still reads it.`, and
 likewise `edited`, `renamed over`, and `deleted`. A user row that already held
 the name predates the reservation and wins — reserving names only stops new ones.
@@ -674,7 +674,7 @@ stream (`system/init`, `stream_event` deltas, `assistant`, `user` tool results,
 `result`) into `ProviderStreamItem`s. Stdin closes after the first `result`,
 which ends the process.
 
-NodeTool's tools reach the CLI's agent loop as a host-served MCP server named
+Wisa's tools reach the CLI's agent loop as a host-served MCP server named
 `nodetool_tools`. The CLI sends `mcp_message` control requests (`initialize`,
 `tools/list`, `tools/call`) over the same pipes, and the provider answers them
 from its tool handlers. Nothing listens on a port, and each tool's JSON Schema
@@ -683,7 +683,7 @@ goes to the CLI unchanged.
 - `generateMessages` is the tool-free primitive: one turn, every built-in
   disabled (`--tools ""` plus `--disallowedTools`), structured output through
   `--json-schema`.
-- `generateLoop` lets the CLI run its own loop over the offered tools. NodeTool
+- `generateLoop` lets the CLI run its own loop over the offered tools. Wisa
   file and search tools that a built-in covers (`read_file` → `Read`, and the
   others in `SDK_NATIVE_TOOL_REPLACEMENTS`) are replaced when a workspace is
   given. User skills are written to a throwaway local plugin loaded with
@@ -716,7 +716,7 @@ without these directories, which is why the locations are probed.
 
 `nodetool auth claude login` runs the same OAuth flow the `claude` CLI does
 (public client, PKCE, JSON token endpoint) and writes the tokens to
-`$CLAUDE_CONFIG_DIR/.credentials.json` — the file the CLI reads — so a NodeTool
+`$CLAUDE_CONFIG_DIR/.credentials.json` — the file the CLI reads — so a Wisa
 login and a `claude login` are interchangeable. On a headless or remote host,
 `--manual` skips the loopback listener and takes the `code#state` shown in the
 browser instead. The same flow is served at
@@ -736,7 +736,7 @@ given. See `sessionDefaultProvider` in `packages/cli-providers`.
 
 ### Nested sessions
 
-When NodeTool itself runs **under** Claude Code (e.g. Claude Code on the web),
+When Wisa itself runs **under** Claude Code (e.g. Claude Code on the web),
 the inherited `CLAUDECODE` / `CLAUDE_CODE_*` / `CLAUDE_SESSION_*` /
 `CLAUDE_ENABLE_*` / `CLAUDE_AFTER_*` / `CLAUDE_AUTO_*` env vars are stripped from
 the spawned child so the nested CLI starts clean. `ANTHROPIC_BASE_URL` and

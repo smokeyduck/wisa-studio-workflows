@@ -15,7 +15,7 @@
 >   "<id>"}`, is the host-JS analog of M4's WASM path: a generated ESM facade
 >   over a per-run dispatcher, with the implementation in
 >   `packages/agents/src/host-modules/` — the moved bridge code, limits
->   included. A pack declares an **id**; NodeTool owns the code.
+>   included. A pack declares an **id**; Wisa owns the code.
 > - **Eight packs**, two guest and six host (table below).
 > - **Limits moved, not dropped.** `MAX_UNZIP_TOTAL_BYTES` (50 MB),
 >   `DEFAULT_SELECT_HTML_LIMIT`/`MAX_SELECT_HTML_LIMIT`, and the shared
@@ -49,7 +49,7 @@ bridge that just went away.
 
 ### Trust
 
-`kind: "host"` is the one manifest kind that names NodeTool's own code, so it
+`kind: "host"` is the one manifest kind that names Wisa's own code, so it
 is the one that had to be closed. Two checks, both by identity and both
 repeated:
 

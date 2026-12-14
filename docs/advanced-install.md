@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Advanced and Self-Hosted Installs"
-description: "Install NodeTool without the desktop app: the npm CLI, Docker, a source checkout, Python nodes in your own environment, GPU and driver requirements for PyTorch, and stored secrets from the terminal."
+description: "Install Wisa without the desktop app: the npm CLI, Docker, a source checkout, Python nodes in your own environment, GPU and driver requirements for PyTorch, and stored secrets from the terminal."
 ---
 
-The desktop app sets up everything on this page by itself. Read on if you run NodeTool from the command line, in Docker, or from source, or if Python nodes do not use your graphics card. The desktop install is in [Installation](installation.md).
+The desktop app sets up everything on this page by itself. Read on if you run Wisa from the command line, in Docker, or from source, or if Python nodes do not use your graphics card. The desktop install is in [Installation](installation.md).
 
 > **Runs:** locally or on a server you control. **Needs:** Node.js 22 or newer for the CLI, the version in `.nvmrc` for a source checkout, Docker for the container, Python 3.11 or newer for Python nodes.
 {: .callout-note}
@@ -145,7 +145,7 @@ the GPU host needs NVIDIA driver 580 or newer. See
 llama.cpp and Ollama do not use PyTorch, so these limits do not apply to them.
 On a card PyTorch cannot use, they still run on the GPU.
 
-To check what NodeTool sees on NVIDIA, run `nvidia-smi`, the same check behind
+To check what Wisa sees on NVIDIA, run `nvidia-smi`, the same check behind
 **Help → System Information**, and compare the driver version with the table.
 
 ### Choose the device

@@ -10,7 +10,7 @@
 
 ## Summary
 
-NodeTool's workflow editor is single-writer. Two people who open the same workflow silently overwrite each other; the only concurrency mechanism we have is a coarse "this resource changed, refetch it" push that discards the loser's work. This doc proposes making the workflow canvas multiplayer: shared live editing with presence (cursors, selections), per-user undo, and convergent conflict resolution, built on a CRDT (Yjs) synchronized over our existing WebSocket server and persisted in our existing database.
+Wisa's workflow editor is single-writer. Two people who open the same workflow silently overwrite each other; the only concurrency mechanism we have is a coarse "this resource changed, refetch it" push that discards the loser's work. This doc proposes making the workflow canvas multiplayer: shared live editing with presence (cursors, selections), per-user undo, and convergent conflict resolution, built on a CRDT (Yjs) synchronized over our existing WebSocket server and persisted in our existing database.
 
 The central architectural decision is that **the CRDT is an implementation detail of the editor, not a new source of truth for the platform**. The workflow's materialized `graph` JSON remains the interface for the runner, the REST/tRPC API, the CLI, version history, export, and validation. Everything outside the editor keeps working unchanged. That constraint is what makes this project a bounded, reversible investment rather than a rewrite.
 
@@ -20,7 +20,7 @@ Estimated cost: ~2 engineer-weeks for Phase 0 (presence + write-conflict safety)
 
 ## 1. Context
 
-NodeTool is a visual AI workflow platform: a React/ReactFlow editor over an actor-model execution kernel, deployed both as a desktop app (Electron, local single-user server) and as a hosted service (Fly.io, `api.nodetool.ai`). Over the last several quarters the platform grew the full perimeter of a collaborative product:
+Wisa is a visual AI workflow platform: a React/ReactFlow editor over an actor-model execution kernel, deployed both as a desktop app (Electron, local single-user server) and as a hosted service (Fly.io, `api.nodetool.ai`). Over the last several quarters the platform grew the full perimeter of a collaborative product:
 
 - **Hosted multi-user deployment** with auth and public/private workflow access (`packages/websocket/src/trpc/routers/workflows.ts`).
 - **Version history** with manual and autosave snapshots (`packages/models/src/schema/workflow-versions.ts`, `web/src/components/version/`).
@@ -251,7 +251,7 @@ The binding constraint is **rooms are process-local**, so multiplayer requires a
 
 **D. Automerge instead of Yjs.** Credible; better history ergonomics. Rejected on update-size/throughput (order-of-magnitude in public benchmarks), smaller production footprint for canvas apps, and because its git-like history duplicates what our version system already provides.
 
-**E. Hosted sync service (Liveblocks, PartyKit, etc.).** Fastest path on the hosted product. Rejected on a product invariant: NodeTool is self-hostable (desktop, docker-compose, `packages/deploy`), and a collaboration feature that only works on our cloud — or that ships customer workflow content to a third party — breaks that promise. Yjs costs us the room manager (§5.3), which at our scale is small.
+**E. Hosted sync service (Liveblocks, PartyKit, etc.).** Fastest path on the hosted product. Rejected on a product invariant: Wisa is self-hostable (desktop, docker-compose, `packages/deploy`), and a collaboration feature that only works on our cloud — or that ships customer workflow content to a third party — breaks that promise. Yjs costs us the room manager (§5.3), which at our scale is small.
 
 **F. CRDT as the sole source of truth (drop the JSON graph).** Architecturally purer; rejected emphatically. It couples the kernel, API, CLI, exports, and versioning to the CRDT library, makes rollback a migration instead of a flag flip, and turns a 9-week project into a rewrite. The materialized-view pattern (§5.3) is the load-bearing decision of this doc.
 

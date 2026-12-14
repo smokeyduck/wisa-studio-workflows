@@ -36,13 +36,13 @@ The page header shows the total size, folder count, and file count of the curren
 ### Uploading Files
 
 - Drag files into the Asset Explorer, or use **Upload files**.
-- Drop files onto the workflow canvas. NodeTool uploads them and adds a matching constant node.
+- Drop files onto the workflow canvas. Wisa uploads them and adds a matching constant node.
 
 One upload can be up to 1 GB. A larger file is rejected with `Upload for key "<key>" exceeds maximum size`. A server operator can raise the limit, see [Storage](storage.md).
 
 ### Working with Assets in Workflows
 
-Drag any asset from the Asset Explorer onto the workflow canvas. NodeTool adds a constant node of its type: Image, Video, Audio, Document, or 3D Model. Dragging several selected assets adds one node each. An unsupported type shows an "Unsupported file type" error.
+Drag any asset from the Asset Explorer onto the workflow canvas. Wisa adds a constant node of its type: Image, Video, Audio, Document, or 3D Model. Dragging several selected assets adds one node each. An unsupported type shows an "Unsupported file type" error.
 
 ---
 
@@ -83,7 +83,7 @@ A collection holds the text of your documents for search by meaning. It does not
 
 An asset is a file in its project's folder: generated media in `Generated/`, uploads in `Imported/`, and other files where they were saved. See [assets are files in the folder](workspaces.md#assets-are-files-in-the-folder).
 
-Thumbnails, video previews, and assets created before project folders, until they [move into the folder](workspaces.md#upgrading-from-before-project-folders), stay in NodeTool's asset directory: `~/.local/share/nodetool/assets` on macOS and Linux, `%APPDATA%\nodetool\assets` on Windows. A server can keep them in S3 or Supabase Storage instead. See [Storage](storage.md).
+Thumbnails, video previews, and assets created before project folders, until they [move into the folder](workspaces.md#upgrading-from-before-project-folders), stay in Wisa's asset directory: `~/.local/share/nodetool/assets` on macOS and Linux, `%APPDATA%\nodetool\assets` on Windows. A server can keep them in S3 or Supabase Storage instead. See [Storage](storage.md).
 
 ---
 

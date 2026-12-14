@@ -6,7 +6,7 @@ description: "Use `nodetool chat`, the interactive terminal for conversing with 
 
 
 
-`nodetool chat` starts an interactive terminal chat with the NodeTool agent and its tools. `nodetool-chat` starts the same interface.
+`nodetool chat` starts an interactive terminal chat with the Wisa agent and its tools. `nodetool-chat` starts the same interface.
 
 Chat ships in the `cli-chat` command feature. Install it once:
 
@@ -78,7 +78,7 @@ picks up where it stopped. `/sessions` and `--resume` list only sessions that ma
 
 ## Tools
 
-Tools (file operations, web search, browser, NodeTool MCP tools) are enabled from the API keys in your environment or the secret store. Use `--tools` to override the set and `/tools` to list it. Local interactive chat also enables `bash` for host commands in the chat workspace. It is not available in piped stdin chat or server-connected chat (`--url`). Bash commands are not sandboxed: default permission mode asks before running one, plan mode blocks it, and auto mode permits it without a prompt.
+Tools (file operations, web search, browser, Wisa MCP tools) are enabled from the API keys in your environment or the secret store. Use `--tools` to override the set and `/tools` to list it. Local interactive chat also enables `bash` for host commands in the chat workspace. It is not available in piped stdin chat or server-connected chat (`--url`). Bash commands are not sandboxed: default permission mode asks before running one, plan mode blocks it, and auto mode permits it without a prompt.
 
 ```bash
 nodetool chat --tools read_file,write_file,grep,web_search

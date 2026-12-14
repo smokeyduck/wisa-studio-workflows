@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "Local Inference (LM Studio, llama.cpp, vLLM): Add Models"
-description: "How to run local OpenAI-compatible inference servers with NodeTool — URL config, model discovery, and provider code paths."
+description: "How to run local OpenAI-compatible inference servers with Wisa — URL config, model discovery, and provider code paths."
 ---
 
-NodeTool ships three providers that talk to a local OpenAI-compatible HTTP server (a fourth, `node_llama_cpp`, runs in-process and is covered below): **LM Studio**, **llama.cpp** (`llama_cpp`), and **vLLM**.
+Wisa ships three providers that talk to a local OpenAI-compatible HTTP server (a fourth, `node_llama_cpp`, runs in-process and is covered below): **LM Studio**, **llama.cpp** (`llama_cpp`), and **vLLM**.
 
 For local speech recognition, `whisper_cpp` runs GGML models in the backend
 and `whisper_cpp_server` calls a user-run whisper-server. See
@@ -17,7 +17,7 @@ and `whisper_cpp_server` calls a user-run whisper-server. See
 
 1. Start the local server and load a model.
 2. Set the server's base URL (env var or Settings → Integrations → Local Model Servers).
-3. Models appear in NodeTool through a `/v1/models` fetch. No code change is needed.
+3. Models appear in Wisa through a `/v1/models` fetch. No code change is needed.
 
 Edit code only to change provider behavior (URL resolution, message normalization, tool-call handling). See [Provider-level changes](#provider-level-changes-dev-path).
 
@@ -96,7 +96,7 @@ The third argument is the required kwargs. An empty value for a required key (`L
 **Default URL:** `http://127.0.0.1:1234`  
 **API key:** `lm-studio` (hard-coded default; override with `LMSTUDIO_API_KEY`)
 
-Enable the server in LM Studio → Local Server. NodeTool then connects with no URL config.
+Enable the server in LM Studio → Local Server. Wisa then connects with no URL config.
 
 To use a different port:
 
@@ -117,7 +117,7 @@ Tool calls are always reported as supported (`hasToolSupport` returns `true`); w
 
 **Env var / settings key:** `LLAMA_CPP_URL` (required, no default)  
 **API key:** optional `LLAMA_API_KEY` for a server started with `--api-key` (otherwise `sk-no-key-required` is sent)  
-**Context length:** optional `LLAMA_CPP_CONTEXT_LENGTH`. `llama-server` fixes its context size at launch and its API does not report it, so set this to the `--ctx-size` value for NodeTool to know the window.
+**Context length:** optional `LLAMA_CPP_CONTEXT_LENGTH`. `llama-server` fixes its context size at launch and its API does not report it, so set this to the `--ctx-size` value for Wisa to know the window.
 
 Start the llama.cpp HTTP server:
 
@@ -137,7 +137,7 @@ export LLAMA_CPP_URL=http://127.0.0.1:8080
 
 ### llama.cpp in-process (`node_llama_cpp`)
 
-`NodeLlamaCppProvider` (`node-llama-cpp-provider.ts`) runs GGUF models inside the NodeTool process through the optional `node-llama-cpp` native binding. It needs no server and no secret. It lists GGUF files from the models directory, and from the Hugging Face hub cache. The directory comes from `NODE_LLAMA_CPP_MODELS_DIR` and defaults to the shared llama.cpp cache (`~/.cache/llama.cpp`, `~/Library/Caches/llama.cpp` on macOS, `%LOCALAPPDATA%\llama.cpp` on Windows). `NODE_LLAMA_CPP_GPU_BACKEND` accepts `auto`, `metal`, `cuda`, `vulkan`, or `cpu`. It also serves embeddings and reports tool support as `true`.
+`NodeLlamaCppProvider` (`node-llama-cpp-provider.ts`) runs GGUF models inside the Wisa process through the optional `node-llama-cpp` native binding. It needs no server and no secret. It lists GGUF files from the models directory, and from the Hugging Face hub cache. The directory comes from `NODE_LLAMA_CPP_MODELS_DIR` and defaults to the shared llama.cpp cache (`~/.cache/llama.cpp`, `~/Library/Caches/llama.cpp` on macOS, `%LOCALAPPDATA%\llama.cpp` on Windows). `NODE_LLAMA_CPP_GPU_BACKEND` accepts `auto`, `metal`, `cuda`, `vulkan`, or `cpu`. It also serves embeddings and reports tool support as `true`.
 
 ### vLLM
 

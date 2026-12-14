@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "AI Timeline Editing"
-description: "Compare generated takes, track a subject, adapt framing, repair a shot, and hand a NodeTool sequence to another editor."
+description: "Compare generated takes, track a subject, adapt framing, repair a shot, and hand a Wisa sequence to another editor."
 ---
 
 Takes, subject tracks, reframing, and generative edits all change media or framing on a clip. They never change the clip's start, duration, or track.
@@ -56,7 +56,7 @@ Available operations include:
 The clip must be a video clip with a current asset and a positive duration.
 
 Object operations need a finished subject track on the clip. Before
-running an edit, NodeTool checks the requested operation against the selected
+running an edit, Wisa checks the requested operation against the selected
 model. If the model cannot perform the edit, choose another model or change the operation.
 
 ## Hand off a sequence
@@ -71,7 +71,7 @@ The native editor's **File > Export to Premiere Pro** writes an editable project
 The export report names missing media and effects that must be rendered into the video before export, including
 effects, masks, 3D transforms, speed ramps and freezes, presets and keyframes
 on other properties, captions, and unsupported clip types. FCPXML also lists
-transforms, opacity, speed, volume, and fades. Resolve or render those items into the video before delivery. NodeTool never reports an
+transforms, opacity, speed, volume, and fades. Resolve or render those items into the video before delivery. Wisa never reports an
 incomplete editable export as lossless.
 
 ## Ask the assistant

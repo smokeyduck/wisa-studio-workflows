@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "HuggingFace: Add Models & Nodes"
-description: "How to add new HuggingFace Inference Providers models and hand-written nodes to NodeTool."
+description: "How to add new HuggingFace Inference Providers models and hand-written nodes to Wisa."
 ---
 
 For user-facing docs (setup, authentication, example workflows) see [docs/huggingface.md](../../huggingface.md).
@@ -34,13 +34,13 @@ For user-facing docs (setup, authentication, example workflows) see [docs/huggin
 
 ### Two separate concerns
 
-NodeTool has two different HuggingFace integration points that serve different purposes.
+Wisa has two different HuggingFace integration points that serve different purposes.
 
 **`HuggingFaceProvider`** (in `packages/runtime/`) is the AI-provider abstraction used by agent nodes, chat, and workflow LLM nodes. It wraps the `@huggingface/inference` SDK, which is an optional dependency loaded on first use, and implements the standard `BaseProvider` interface — `generateMessage`, `textToImage`, `textToSpeech`, etc.
 
 **`packages/huggingface-nodes/`** is a separate node package that talks to the HuggingFace Inference Providers API directly over `fetch` (no SDK dependency). These nodes cover the full set of HF Inference pipeline tasks, including NLP tasks the provider abstraction does not expose.
 
-Both use `HF_TOKEN` from the NodeTool secrets store.
+Both use `HF_TOKEN` from the Wisa secrets store.
 
 ### Model discovery (provider side)
 

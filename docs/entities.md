@@ -5,7 +5,7 @@ permalink: /entities
 description: "Save a character, location, style, or prop once so it stays consistent across shots, storyboards, prompts, and workflows."
 ---
 
-Save a character, location, style, or prop once so it stays consistent across shots. A reference is an image with a kind, a name, and a descriptor. When a prompt uses the reference, NodeTool adds the descriptor to the prompt and passes the image to models that accept reference images.
+Save a character, location, style, or prop once so it stays consistent across shots. A reference is an image with a kind, a name, and a descriptor. When a prompt uses the reference, Wisa adds the descriptor to the prompt and passes the image to models that accept reference images.
 
 ```
 Consistency references:

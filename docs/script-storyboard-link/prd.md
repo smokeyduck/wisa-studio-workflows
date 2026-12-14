@@ -7,7 +7,7 @@
 
 ## Problem
 
-NodeTool has two pre-production documents that both feed the timeline, and no
+Wisa has two pre-production documents that both feed the timeline, and no
 connection between them:
 
 - The **script** owns words and voice: lines, cast, takes, word timings

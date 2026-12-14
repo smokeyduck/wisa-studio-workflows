@@ -19,7 +19,7 @@ bounded to 60s. Every OpenAI-compatible provider inherits it, and no subclass
 overrides the budget.
 
 The vendor SDKs supply their own: `openai` and `@anthropic-ai/sdk` default to
-`maxRetries = 2`, `replicate` to 5. NodeTool overrides this in exactly one
+`maxRetries = 2`, `replicate` to 5. Wisa overrides this in exactly one
 place — `anthropic-provider.ts:470` disables SDK retry for `models.list` and
 hand-rolls a better loop for it. Inference paths keep the defaults.
 

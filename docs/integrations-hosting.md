@@ -2,10 +2,10 @@
 layout: page
 title: "Integrations on Your Server"
 permalink: /integrations-hosting
-description: "Server settings for Google Workspace, the Telegram bridge, and Apify on a self-hosted NodeTool server."
+description: "Server settings for Google Workspace, the Telegram bridge, and Apify on a self-hosted Wisa server."
 ---
 
-Settings an admin sets on a self-hosted NodeTool server so its users can use Google Workspace, the Telegram bot and Apify. Users connect their own accounts and keys afterwards, as described on each integration's page. All variables go in the server's environment. See [Configuration](configuration.md) for the full list and [Self-Hosted](self-hosted-deployment.md) for running the server.
+Settings an admin sets on a self-hosted Wisa server so its users can use Google Workspace, the Telegram bot and Apify. Users connect their own accounts and keys afterwards, as described on each integration's page. All variables go in the server's environment. See [Configuration](configuration.md) for the full list and [Self-Hosted](self-hosted-deployment.md) for running the server.
 
 ## Google Workspace
 
@@ -53,4 +53,4 @@ User guide: [Apify](apify-integration.md). Each user adds their own Apify token.
 
 The shipped list is in the user guide under [Actors that run without asking](apify-integration.md#actors-that-run-without-asking). Requests for an actor outside the allowlist in `allowlist` mode are refused with the list of allowed actors.
 
-Before a run starts, NodeTool refuses actor inputs that point at private or internal addresses (loopback, private ranges, cloud metadata). The check does not cover DNS rebinding, since Apify resolves the names. A server reachable from the internet should still not expose internal services by public hostname.
+Before a run starts, Wisa refuses actor inputs that point at private or internal addresses (loopback, private ranges, cloud metadata). The check does not cover DNS rebinding, since Apify resolves the names. A server reachable from the internet should still not expose internal services by public hostname.

@@ -1,4 +1,4 @@
-# NodeTool — Agent Rules
+# Wisa — Agent Rules
 
 Visual AI workflow platform. TypeScript monorepo with a React frontend,
 Electron desktop app, and Node.js backend.
@@ -82,7 +82,7 @@ Claim an issue only when the user asks you to work on it or to pick one.
 ## Quick Navigation
 
 - **[Development Standards](docs/DEVELOPMENT_STANDARDS.md)** — Required for all work.
-- **[Repository Skills](#repository-skills)** — Task-specific engineering and NodeTool authoring workflows.
+- **[Repository Skills](#repository-skills)** — Task-specific engineering and Wisa authoring workflows.
 - **[Design System](docs/DESIGN.md)** — Required for React UI work.
 - **[Native C++ and Qt](native/AGENTS.md)** — Memory, thread ownership and sanitizer rules for every project under `native/`.
 - **[Native UI primitives](native/ui_primitives/AGENTS.md)** — Qt Quick presentation rules and the independent [native design specification](native/ui_primitives/DESIGN.md).
@@ -143,7 +143,7 @@ the supporting references needed for the current operation. User instructions
 take precedence over skill guidelines.
 
 Two kinds sit in that directory. An **engineering skill** is a real directory
-and directs work on this repository. A **NodeTool skill** teaches a product
+and directs work on this repository. A **Wisa skill** teaches a product
 surface, so it ships to every install as a system skill: the document lives in
 [`packages/system-skills/<name>/`](packages/system-skills/README.md) and
 `.agents/skills/<name>` is a symlink to it. Edit the shipped copy, never a
@@ -167,10 +167,10 @@ document and nothing else in the directory reaches the product.
 | Write or modernize C++, such as `native/timeline/` | [modern-cpp](.claude/skills/modern-cpp/SKILL.md) |
 | Design module interfaces and test boundaries | [codebase-design](.claude/skills/codebase-design/SKILL.md) |
 | Turn an agreed discussion into a spec or dependent tickets | [to-spec](.claude/skills/to-spec/SKILL.md), [to-tickets](.claude/skills/to-tickets/SKILL.md) |
-| Create or edit a NodeTool workflow graph | [nodetool-workflow-builder](.claude/skills/nodetool-workflow-builder/SKILL.md) |
-| Create or update a NodeTool node implementation | [nodetool-custom-node-developer](.claude/skills/nodetool-custom-node-developer/SKILL.md) |
+| Create or edit a Wisa workflow graph | [nodetool-workflow-builder](.claude/skills/nodetool-workflow-builder/SKILL.md) |
+| Create or update a Wisa node implementation | [nodetool-custom-node-developer](.claude/skills/nodetool-custom-node-developer/SKILL.md) |
 | Higgsfield provider nodes | [higgsfield-nodes](packages/higgsfield-nodes/AGENTS.md) |
-| Diagnose a failed run on any NodeTool surface | [nodetool-troubleshooter](.claude/skills/nodetool-troubleshooter/SKILL.md) |
+| Diagnose a failed run on any Wisa surface | [nodetool-troubleshooter](.claude/skills/nodetool-troubleshooter/SKILL.md) |
 | Direct storyboards, render shots, and assemble timelines | [storyboard-core](.claude/skills/storyboard-core/SKILL.md) |
 | Build or repair a mini app | [nodetool-app-builder](.claude/skills/nodetool-app-builder/SKILL.md) |
 | Repair delivered footage: cutout, upscale, outpaint, lip sync | [nodetool-video-post](.claude/skills/nodetool-video-post/SKILL.md) |
@@ -178,7 +178,7 @@ document and nothing else in the directory reaches the product.
 | Build or edit a sketch (image document) | [nodetool-sketch](.claude/skills/nodetool-sketch/SKILL.md) |
 | Build, edit or render a 3D model | [nodetool-3d-scene](.claude/skills/nodetool-3d-scene/SKILL.md) |
 | Block out a shot in 3D as a reference for video generation | [blockout-3d](.claude/skills/blockout-3d/SKILL.md) |
-| Write or revise a NodeTool skill, user or shipped | [nodetool-skill-author](.claude/skills/nodetool-skill-author/SKILL.md) |
+| Write or revise a Wisa skill, user or shipped | [nodetool-skill-author](.claude/skills/nodetool-skill-author/SKILL.md) |
 | Configure providers, credentials and model selection | [nodetool-model-provider-config](.claude/skills/nodetool-model-provider-config/SKILL.md) |
 | Build ingestion, vector indexing and retrieval | [nodetool-rag-indexing](.claude/skills/nodetool-rag-indexing/SKILL.md) |
 | Build a browser automation agent | [nodetool-browser-agent](.claude/skills/nodetool-browser-agent/SKILL.md) |
@@ -500,7 +500,7 @@ verification requirements.
   (needs provider keys) lists upstream models with no node. It runs weekly in
   `model-watch.yml` and opens a `provider-gap` issue. Skip a model on purpose in
   `scripts/provider-gaps/ignore.json`, with the reason. The same run asks Gemini
-  for the Veo ids NodeTool offers and the ids in
+  for the Veo ids Wisa offers and the ids in
   `scripts/provider-gaps/served.json`, and opens a `provider-drift` issue for
   any it no longer serves.
 - Anti-slop override blocks are generated. Do not hand-edit them. The backlog

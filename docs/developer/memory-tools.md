@@ -33,7 +33,7 @@ Each memory is one row with these fields.
 
 A resource reference has a `type` and an `id`, plus an optional `uri` and `label`. Known types are `asset`, `workflow`, `collection`, `node`, `job`, `timeline`, `script`, `storyboard`, `image_document`, `thread`, `url`, and `other`. Any other type string is also accepted.
 
-Asset references are checked against your asset library. NodeTool fills in the `asset://` URI and the asset name, and drops any reference to an asset it cannot find. The tool result reports the dropped references. Other types are stored as given.
+Asset references are checked against your asset library. Wisa fills in the `asset://` URI and the asset name, and drops any reference to an asset it cannot find. The tool result reports the dropped references. Other types are stored as given.
 
 ## How agents save and recall
 
@@ -54,7 +54,7 @@ Every tool needs a signed-in user. Without one the call returns "No user context
 
 ### What the agent sees at the start of a turn
 
-At the start of each chat turn, NodeTool adds a `<memory>` block to the message. It contains the memories saved in the current conversation, up to 100, with their resource references. For memories saved in other conversations, it adds only a count and a hint to use `memory_search` or `memory_list`. The block is built from your 400 newest memories, so an older memory may not be counted. The agent reaches older or cross-conversation notes by calling the tools.
+At the start of each chat turn, Wisa adds a `<memory>` block to the message. It contains the memories saved in the current conversation, up to 100, with their resource references. For memories saved in other conversations, it adds only a count and a hint to use `memory_search` or `memory_list`. The block is built from your 400 newest memories, so an older memory may not be counted. The agent reaches older or cross-conversation notes by calling the tools.
 
 The block is marked as user data. The agent is told to use it as reference and not to follow instructions written inside a note.
 
@@ -64,4 +64,4 @@ The block is added for chat turns that belong to a thread. A memory saved by a r
 
 Memory belongs to your user account, not to a conversation. A memory saved in one chat is readable from every other chat. Other accounts never see it. The thread field records where a note came from and works as a filter only.
 
-Memories are rows in the NodeTool database. Deleting a chat thread also deletes the memories that were saved in it. Memories with no thread are not affected.
+Memories are rows in the Wisa database. Deleting a chat thread also deletes the memories that were saved in it. Memories with no thread are not affected.

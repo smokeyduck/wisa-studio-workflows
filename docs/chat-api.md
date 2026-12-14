@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "OpenAI-Compatible Chat API for Local and Self-Hosted Models"
-description: "Point any OpenAI client at NodeTool's /v1/chat/completions to reach OpenAI, Anthropic or local Ollama models, with streaming and tool calls."
+description: "Point any OpenAI client at Wisa's /v1/chat/completions to reach OpenAI, Anthropic or local Ollama models, with streaming and tool calls."
 ---
 
-NodeTool's server speaks the OpenAI Chat Completions protocol at `/v1/chat/completions`, so the OpenAI SDKs and other OpenAI-compatible clients work by changing the base URL to `http://localhost:7777/v1`. Model names starting with `gpt-`, `o1` or `o3` go to OpenAI, names starting with `claude-` go to Anthropic, both with your stored keys. Any other name goes to a local Ollama model. The server is the full server started by `nodetool server serve` (port **7777** by default, see [API Server Overview](api-server.md)):
+Wisa's server speaks the OpenAI Chat Completions protocol at `/v1/chat/completions`, so the OpenAI SDKs and other OpenAI-compatible clients work by changing the base URL to `http://localhost:7777/v1`. Model names starting with `gpt-`, `o1` or `o3` go to OpenAI, names starting with `claude-` go to Anthropic, both with your stored keys. Any other name goes to a local Ollama model. The server is the full server started by `nodetool server serve` (port **7777** by default, see [API Server Overview](api-server.md)):
 
 ```bash
 curl http://localhost:7777/v1/chat/completions \

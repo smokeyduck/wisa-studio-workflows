@@ -31,7 +31,7 @@ Three designs were considered.
    feeds its result back into the `Loop` node. The `Loop` node either sends the
    value around again or out through its exit.
 
-NodeTool uses design 3. It reads like `If`: a condition picks one of two
+Wisa uses design 3. It reads like `If`: a condition picks one of two
 branches, and one branch (`value`) leads through the body back to the node
 itself. The back edge always lands on the node that owns the iteration limit,
 so every cycle is bounded by construction.

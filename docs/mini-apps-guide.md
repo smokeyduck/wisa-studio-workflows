@@ -6,7 +6,7 @@ description: "Eleven kinds of Mini App, each built step by step: one-shot genera
 
 Eleven app shapes, each built from the starting recipe below by placing different widgets and wiring them to different slots.
 
-> **Runs:** wherever the app's workflows run (desktop, self-hosted server, NodeTool Cloud). **Needs:** a working workflow with Input and Output nodes. Provider keys come from the workflow's nodes.
+> **Runs:** wherever the app's workflows run (desktop, self-hosted server, Wisa Cloud). **Needs:** a working workflow with Input and Output nodes. Provider keys come from the workflow's nodes.
 {: .callout-note}
 
 Prerequisites: read [Mini Apps](mini-apps.md) for the terms (widget, binding, operation). Every widget and setting is in the [Reference](mini-apps-reference.md).

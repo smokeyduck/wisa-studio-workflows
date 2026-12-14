@@ -1,6 +1,6 @@
 # Sandbox Package System — JS/WASM packages for the QuickJS sandbox
 
-Design for letting NodeTool packs ship code that runs **inside** the QuickJS
+Design for letting Wisa packs ship code that runs **inside** the QuickJS
 sandbox: JS guest modules the Code node and CodeAct steps can `import`, and
 WASM modules bridged in from the host. Distribution rides the existing
 package manager — the `nodetool` manifest in a pack's package.json, the npm
@@ -42,7 +42,7 @@ the guest surface identical across dev, packaged Electron, and the in-browser
 runner — but it had a hard ceiling:
 
 - Adding a library meant editing `js-sandbox.ts`, the sandbox manifest, and
-  the drift tests, then shipping a NodeTool release. Third parties could not
+  the drift tests, then shipping a Wisa release. Third parties could not
   extend the sandbox at all.
 - A pack that ships nodes had no way to ship helper code for Code nodes in
   its example workflows.
@@ -397,7 +397,7 @@ started with.
 ### Config-only modules from npm packages
 
 A pack does not have to author sandbox code. A manifest entry can point at
-an npm dependency, and NodeTool produces the guest module from it:
+an npm dependency, and Wisa produces the guest module from it:
 
 ```jsonc
 {
@@ -591,7 +591,7 @@ skill with a section per module.
 ## Alternatives considered
 
 - **Keep host bridges on globals as the only extension point.** Safest, but
-  every library becomes a NodeTool core change, and it leaves two surfaces
+  every library becomes a Wisa core change, and it leaves two surfaces
   where there should be one. Host *execution* remains the right answer for
   libraries the guest cannot hold — this design keeps it and changes only how
   the guest reaches it, from a `data.*` global to an `import`.
@@ -629,7 +629,7 @@ skill with a section per module.
 | HTML matches (`sandbox-html`) | 100 default, 1000 ceiling | the host implementation |
 | Workbook write (`sandbox-xlsx`) | 64 sheets, 250 000 cells | the host implementation |
 | OCR words (`sandbox-ocr`) | 20 000 per page | the host implementation |
-| Host module identity | id in NodeTool's registry, declared by the pack that registry pins to it | discovery + dispatcher |
+| Host module identity | id in Wisa's registry, declared by the pack that registry pins to it | discovery + dispatcher |
 
 ## Non-goals
 
@@ -640,7 +640,7 @@ skill with a section per module.
   pins a contract).
 - Per-workflow version pinning (recorded versions warn on mismatch;
   resolution uses the installed version).
-- Third-party host modules. `kind: "host"` names an id NodeTool implements;
+- Third-party host modules. `kind: "host"` names an id Wisa implements;
   a pack can never supply the code behind one.
 
 ## Milestones
@@ -773,7 +773,7 @@ the agent skill system. Full parsing and disclosure land in M5 (see the M5
 checkpoint).
 
 Settings → Packages shows this rather than treating install as
-authorization: each pack installed by NodeTool carries its mode, an
+authorization: each pack installed by Wisa carries its mode, an
 active/inactive chip, a sentence saying what that mode means, and — for an
 inactive register or hybrid pack — a **Trust and rebuild** action. An install
 that lands inactive reports as a warning with the mode named, not as a
@@ -1070,7 +1070,7 @@ an `import`.
 
 `host` is an **id**, never an implementation. The pack ships no code for it.
 The id resolves through `SANDBOX_HOST_MODULES`
-(`packages/protocol/src/sandbox-host.ts`) — NodeTool's own table, which also
+(`packages/protocol/src/sandbox-host.ts`) — Wisa's own table, which also
 pins the one package name allowed to declare each id. The specifier resolves to
 a generated ESM facade (`generateSandboxHostFacade`) with one async export per
 registry export plus a default namespace, calling a **per-run dispatcher**
@@ -1086,7 +1086,7 @@ repeats both checks when it is built, because a resolution can reach it from a
 catalog this process did not build (the browser fetches one over HTTP), and
 then validates the module key, the export name and the argument list on every
 call. A third-party pack cannot reach host execution through this path;
-adding a host module is a NodeTool change — a row in the protocol table and a
+adding a host module is a Wisa change — a row in the protocol table and a
 loader in `packages/agents/src/host-modules/registry.ts`.
 
 **Limits moved into the implementations.** They are not sandbox limits any
@@ -1170,7 +1170,7 @@ onward — WASM invariants from M4, browser parity from M2.
 - Empty WASI/network/filesystem surface for WASM.
 - One import surface: every library is an importable module, and a library
   safety limit lives in the implementation the guest cannot bypass.
-- A host module's implementation is NodeTool's; a pack declares an id and
+- A host module's implementation is Wisa's; a pack declares an id and
   nothing else.
 - The same fixtures and contract tests on Node and browser (once
   browser delivery exists).

@@ -9,9 +9,9 @@
 "/workflow-editor": { title: "Node-based workflows", url: "https://nodetool.ai/node-based-workflows" }
 "/nodes/": { title: "Node-based workflows", url: "https://nodetool.ai/node-based-workflows" }
 "/templates-gallery": { title: "Templates", url: "https://nodetool.ai/templates" }
-"/installation": { title: "Download NodeTool", url: "https://nodetool.ai/download" }
-"/desktop-app": { title: "Download NodeTool", url: "https://nodetool.ai/download" }
-"/comparisons": { title: "NodeTool alternatives compared", url: "https://nodetool.ai/alternatives" }
+"/installation": { title: "Download Wisa", url: "https://nodetool.ai/download" }
+"/desktop-app": { title: "Download Wisa", url: "https://nodetool.ai/download" }
+"/comparisons": { title: "Wisa alternatives compared", url: "https://nodetool.ai/alternatives" }
 "/creative-agent": { title: "Agents", url: "https://nodetool.ai/agents" }
 "/global-chat-agents": { title: "Agents", url: "https://nodetool.ai/agents" }
 "/storyboard-editor": { title: "Storyboards", url: "https://nodetool.ai/storyboards" }
@@ -34,9 +34,9 @@
 "/use-cases/documentary-teaser": { title: "Documentary teaser use case", url: "https://nodetool.ai/use-cases/documentary-teaser" }
 "/use-cases/product-video": { title: "Product video use case", url: "https://nodetool.ai/use-cases/product-video" }
 "/cookbook": { title: "Recipes", url: "https://nodetool.ai/recipes" }
-"/developer/": { title: "NodeTool for developers", url: "https://nodetool.ai/developers" }
-"/api-reference": { title: "NodeTool for developers", url: "https://nodetool.ai/developers" }
-"/developer/sdk": { title: "NodeTool for developers", url: "https://nodetool.ai/developers" }
-"/self-hosted-deployment": { title: "NodeTool for developers", url: "https://nodetool.ai/developers" }
+"/developer/": { title: "Wisa for developers", url: "https://nodetool.ai/developers" }
+"/api-reference": { title: "Wisa for developers", url: "https://nodetool.ai/developers" }
+"/developer/sdk": { title: "Wisa for developers", url: "https://nodetool.ai/developers" }
+"/self-hosted-deployment": { title: "Wisa for developers", url: "https://nodetool.ai/developers" }
 "/chrome-extension": { title: "@nodetool-ai/browser", url: "https://nodetool.ai/libraries/browser" }
 "/javascript-sandbox": { title: "@nodetool-ai/sandbox-compiler", url: "https://nodetool.ai/libraries/sandbox-compiler" }

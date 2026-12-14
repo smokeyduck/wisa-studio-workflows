@@ -2,18 +2,18 @@
 layout: page
 title: "UGC Strategy"
 permalink: /ugc-strategy
-description: "Creator-driven distribution strategy for NodeTool, adapted for an open BYOK tool with a 90-day plan."
+description: "Creator-driven distribution strategy for Wisa, adapted for an open BYOK tool with a 90-day plan."
 ---
 
 Research basis: external reporting on closed creative platforms, plus first-party material from
-PixVerse, OpenArt, Freepik/Magnific, and Krea where linked below. The plan also audits NodeTool's
+PixVerse, OpenArt, Freepik/Magnific, and Krea where linked below. The plan also audits Wisa's
 own distribution surfaces — the example
 workflow gallery, the example mini apps and their generated `/apps/*` landing pages, the `demo/`
 Remotion cast harness, and [SEO_STRATEGY.md](SEO_STRATEGY.md). Written 2026-08-18. Numbers about
 competitors decay fast; re-verify before quoting them externally.
 
 **The one-line thesis:** A closed creative platform replaced much of its performance marketing
-with paid creators posting template-made videos. NodeTool cannot copy the mechanism (we have no
+with paid creators posting template-made videos. Wisa cannot copy the mechanism (we have no
 credit currency and no engagement budget), but it can copy the structure:
 a high-cadence template engine, a distinctive shareable artifact, and a creator program that pays
 in things an open-source BYOK tool actually has.
@@ -60,7 +60,7 @@ that paying creators late destroys the channel.
   collaboration, plus a separate [affiliate program](https://openart.ai/programs/affiliate) for
   commission-motivated referrers.
 - **Freepik/Magnific** competes on model aggregation (Kling, Veo, Runway, Seedance, PixVerse,
-  Wan, LTX in one subscription) — the closest positioning overlap with NodeTool, but
+  Wan, LTX in one subscription) — the closest positioning overlap with Wisa, but
   credit-metered.
 - **Krea**'s real-time brush-driven canvas is inherently screen-recordable: the product demo is
   the content. No preset engine needed when watching the tool *is* the hook.
@@ -69,9 +69,9 @@ Pattern across all of them: the shareable unit is small and named (a preset, an 
 real-time session), creators get enablement (templates + format playbooks) rather than just a
 link, and the partner tier pays in access and featuring, not only cash.
 
-## 3. What transfers to NodeTool — and what does not
+## 3. What transfers to Wisa — and what does not
 
-| Closed-platform mechanism | NodeTool equivalent | Status |
+| Closed-platform mechanism | Wisa equivalent | Status |
 |---|---|---|
 | Preset (click-to-video) | Example workflow / example mini app, installable in one click | Exists — 61 example workflows, curated app bundles, `/apps/*` landing pages |
 | Preset engine (10/day, cull losers) | Trend-reactive template cadence with kill criteria | Missing — examples ship with releases, not with trends |
@@ -84,13 +84,13 @@ link, and the partner tier pays in access and featuring, not only cash.
 Two structural differences do the work:
 
 **BYOK cuts both ways.** We cannot hand out credits, but every credit-based tool meters
-credits — and creator comment sections fill with "how many credits does this cost?" NodeTool's
+credits — and creator comment sections fill with "how many credits does this cost?" Wisa's
 answer ("your keys, provider prices, no markup") is a hook in itself, and it means a creator's
 audience can reproduce the result without a paywall between them and the first output.
 
 **The canvas is the format.** A closed-platform video looks like every other AI video. A screen
 recording that ends by zooming out from the output to the node graph that made it is instantly
-attributable to NodeTool — the watermark is the product. The `demo/` Remotion harness already
+attributable to Wisa — the watermark is the product. The `demo/` Remotion harness already
 replays recorded graph-UI casts into polished video; pointing it at user-submitted casts turns
 "share your workflow" into "we render your workflow into a post-ready clip."
 
@@ -158,7 +158,7 @@ Per template: installs (example install endpoint already exists —
 Search Console per SEO_STRATEGY §0.10), and tracked social pickups. Per program: accepted
 wanted-list submissions, partner-attributed templates shipped, and share of new-user sessions
 that start from a template versus a blank canvas. North star: **weekly count of publicly posted
-"made with NodeTool" clips we did not make ourselves.**
+"made with Wisa" clips we did not make ourselves.**
 
 ## 6. First 90 days
 

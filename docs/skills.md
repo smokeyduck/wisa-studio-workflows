@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Skills"
-description: "Use, write, and manage skills: saved instructions the NodeTool agent loads for one kind of work, plus the built-in skills that ship with the app."
+description: "Use, write, and manage skills: saved instructions the Wisa agent loads for one kind of work, plus the built-in skills that ship with the app."
 ---
 
 A skill is saved instructions the agent loads for one kind of work, such as writing release notes or building a commercial.
@@ -46,7 +46,7 @@ You can also ask the agent: "Save these steps as a skill called weekly-report."
 
 | | Your skill | Built-in skill |
 |---|---|---|
-| Who wrote it | You, or the agent for you | NodeTool ships it |
+| Who wrote it | You, or the agent for you | Wisa ships it |
 | Editable | Yes | No. It opens read-only |
 | Shown in the panel as | A skill with a sparkle icon | A skill with a lock icon and the label **Built in** |
 | Available to the agent | Yes | Yes, on every install |
@@ -57,7 +57,7 @@ Built-in skills cannot be renamed, edited, or deleted from the app or by the age
 
 ## Shipped skills
 
-These skills ship with NodeTool. Open any of them read-only from the Skills panel, or type `/` and the name in chat.
+These skills ship with Wisa. Open any of them read-only from the Skills panel, or type `/` and the name in chat.
 
 ### Video production
 
@@ -104,7 +104,7 @@ These skills ship with NodeTool. Open any of them read-only from the Skills pane
 |---|---|
 | `nodetool-sketch` | Building and editing sketches: layers, blend modes, placed images, version history. |
 | `nodetool-3d-scene` | Building, editing, validating, and rendering 3D models. |
-| `native-game` | Building or revising a playable game in NodeTool's built-in engine and preparing a web build. |
+| `native-game` | Building or revising a playable game in Wisa's built-in engine and preparing a web build. |
 | `game-direction` | Setting game feel, level pacing, and art direction before building. |
 | `native-game-performance` | Frame and tick targets, budgets per game type, and the `nodetool game bench`, `capture`, and `perf` loop. |
 | `native-game-reference` | Field reference for native game documents. Load after `native-game`. |
@@ -113,7 +113,7 @@ These skills ship with NodeTool. Open any of them read-only from the Skills pane
 
 | Skill | Use it for |
 |---|---|
-| `nodetool-concepts` | Explaining how NodeTool works: projects, threads, memory, assets, workflows, documents, and skills. |
+| `nodetool-concepts` | Explaining how Wisa works: projects, threads, memory, assets, workflows, documents, and skills. |
 | `nodetool-workflow-builder` | Creating and editing workflow graphs, connections, and properties. |
 | `nodetool-app-builder` | Building or repairing a mini app. |
 | `nodetool-js-scripting` | JavaScript for the QuickJS sandbox: Code node bodies and saved JS scripts. |
