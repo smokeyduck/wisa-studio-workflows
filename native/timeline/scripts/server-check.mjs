@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Server read and asset cache check (PLAN.md M5a). It starts its own scratch
-// NodeTool servers from this checkout, seeds them, and opens every seeded
+// Wisa servers from this checkout, seeds them, and opens every seeded
 // timeline with `nodetool-timeline --server URL --timeline ID`.
 //
 // Isolation: each run makes a fresh folder (mkdtemp) under build-m5, after it

@@ -1,4 +1,4 @@
-// A migrated NodeTool database for the daemon suites: two users, each with a
+// A migrated Wisa database for the daemon suites: two users, each with a
 // workspace folder, a project and timelines.
 //   node make-daemon-fixture.mjs <database> <root> [count]
 // Prints {database, users: {"1": {...}, "2": {...}}}, each with

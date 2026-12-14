@@ -14,7 +14,7 @@ namespace nodetool::mcp {
 // list_models, generate_text, transcribe_audio.
 bool isSidecarProviderTool(std::string_view name) noexcept;
 
-// Default NodeTool data folder: NODETOOL_DATA_DIR, else $XDG_DATA_HOME/nodetool
+// Default Wisa data folder: NODETOOL_DATA_DIR, else $XDG_DATA_HOME/nodetool
 // (when absolute) or ~/.local/share/nodetool on POSIX, %APPDATA%\nodetool on Windows.
 std::filesystem::path defaultDataDir();
 

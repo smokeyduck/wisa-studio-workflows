@@ -24,7 +24,7 @@ struct Root {
   std::string dir;
   bool writable = false;
   std::string given;
-  // The run's workspace, which can be a project folder. NodeTool keeps its
+  // The run's workspace, which can be a project folder. Wisa keeps its
   // own files in `.nodetool/` there, so confine() refuses every path below
   // this root with a segment named `.nodetool` in any case, whichever root
   // grants it (packages/runtime-core/src/workspace.ts isReservedWorkspaceKey).

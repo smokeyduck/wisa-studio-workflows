@@ -1,4 +1,4 @@
-# NodeTool Media Player (`native/media-player`)
+# Wisa Media Player (`native/media-player`)
 
 `native/media-player` provides the shared Qt Quick audio and video player module (`NodeTool.MediaPlayer`), backed by `QtMultimedia` and `NodeTool.UiPrimitives`. `native/chat` loads it dynamically for inline audio and video attachments (`MessageDelegate.qml`), `native/node-editor` injects it into the project files preview (`ProjectFilesDock.qml`), and `native/game` wraps it for audio previews (`AudioPreviewEmbed.qml`).
 

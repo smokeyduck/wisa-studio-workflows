@@ -351,18 +351,18 @@ private slots:
         auto reply = call(closed, "list_providers", Json::object());
         QVERIFY(std::get<Json>(reply).value("isError", false));
         QCOMPARE(textOf(std::get<Json>(reply)),
-                 std::string("list_providers did not reach NodeTool's provider tools: No project is open in NodeTool Timeline. Open one, then retry."));
+                 std::string("list_providers did not reach Wisa's provider tools: No project is open in Wisa Timeline. Open one, then retry."));
 
         m_providers->failNext("mcp", nodetool::Error{nodetool::Errc::SidecarFailed, "The provider sidecar did not start.", "/tmp/sidecar.log"});
         auto proxy = makeProxy();
         reply = call(*proxy, "find_model", Json::object());
-        QCOMPARE(textOf(std::get<Json>(reply)), std::string("find_model did not reach NodeTool's provider tools: The provider sidecar did not "
+        QCOMPARE(textOf(std::get<Json>(reply)), std::string("find_model did not reach Wisa's provider tools: The provider sidecar did not "
                                                              "start. The sidecar log is at /tmp/sidecar.log."));
 
         m_endpoint->failStatus = 500;
         reply = call(*proxy, "find_model", Json::object());
         QCOMPARE(textOf(std::get<Json>(reply)),
-                 std::string("find_model did not reach NodeTool's provider tools: the endpoint answered HTTP 500: Internal failure"));
+                 std::string("find_model did not reach Wisa's provider tools: the endpoint answered HTTP 500: Internal failure"));
     }
 
     // A remote project: the proxy reaches the server's own MCP endpoint
@@ -394,7 +394,7 @@ private slots:
 
         http.refuse = true;
         reply = call(proxy, "find_model", Json{{"capability", "text_to_image"}});
-        QCOMPARE(textOf(std::get<Json>(reply)), std::string("find_model did not reach NodeTool's provider tools: The endpoint refused the token."));
+        QCOMPARE(textOf(std::get<Json>(reply)), std::string("find_model did not reach Wisa's provider tools: The endpoint refused the token."));
         QCOMPARE(http.heads.size(), 6);
     }
 

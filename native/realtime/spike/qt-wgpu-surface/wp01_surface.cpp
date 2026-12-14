@@ -1156,7 +1156,7 @@ int main(int argc, char** argv) {
 
         QApplication app(argc, argv);
 
-        // Qt Widgets host window simulating the NodeTool node editor (RT-F10, RT-R1).
+        // Qt Widgets host window simulating the Wisa node editor (RT-F10, RT-R1).
         QWidget host;
         host.setWindowTitle(QString::fromStdString("WP01 Qt+wgpu Metal Spike (" + opt.mode + ")"));
         host.resize(static_cast<int>(opt.windowWidth), static_cast<int>(opt.windowHeight));

@@ -116,7 +116,7 @@ Ui.Dialog {
             Layout.fillHeight: true
             visible: sheet.controller.groups.length === 0 && !sheet.controller.busy
             title: "No providers to show"
-            message: "Connect to a NodeTool server to set up providers and API keys."
+            message: "Connect to a Wisa server to set up providers and API keys."
         }
         RowLayout {
             Layout.fillWidth: true

@@ -131,7 +131,7 @@ Error goodbyeError(const wire::Goodbye& goodbye) {
     if (error.code == wire::ErrorCode::WrongDatabase) {
         // The folder serves another database: other_database of D2.
         std::string served = error.data.is_object() ? text(error.data, "database") : std::string();
-        return Error{Errc::Busy, "The NodeTool daemon of this folder serves another database: " + served, std::move(served)};
+        return Error{Errc::Busy, "The Wisa daemon of this folder serves another database: " + served, std::move(served)};
     }
     return wire::toCoreError(error);
 }
@@ -327,7 +327,7 @@ Result<Connected> discover(const DiscoveryInput& input) {
     int launches = 0;
     int retireAttempts = 0;
     std::string lastWinner;
-    Error last{Errc::Offline, "no NodeTool daemon serves " + wire::pathUtf8(input.endpoint.database), "no_daemon", true};
+    Error last{Errc::Offline, "no Wisa daemon serves " + wire::pathUtf8(input.endpoint.database), "no_daemon", true};
     const bool allowStart = input.options.startOnDemand && !input.connectOnly;
     const std::string& shippedVersion = input.hello.client.daemonVersion;
     std::optional<HandshakeOutcome> pendingOutcome;
@@ -374,7 +374,7 @@ Result<Connected> discover(const DiscoveryInput& input) {
         if (failure.code != Errc::NotFound && !(failure.code == Errc::Offline && failure.retryable)) return failure;
         if (!allowStart) return last;
         if (launches >= input.options.maxLaunches || Clock::now() >= deadline) {
-            return Error{Errc::Offline, "the NodeTool daemon did not start: " + last.message, "start_failed", true};
+            return Error{Errc::Offline, "the Wisa daemon did not start: " + last.message, "start_failed", true};
         }
 
         const fs::path binary = daemonBinary(input.options);
@@ -447,14 +447,14 @@ Result<Connected> discover(const DiscoveryInput& input) {
         }
         if (kind == "other_database") {
             std::string served = text(result, "database");
-            return Error{Errc::Busy, "The NodeTool daemon of this folder serves another database: " + served, std::move(served)};
+            return Error{Errc::Busy, "The Wisa daemon of this folder serves another database: " + served, std::move(served)};
         }
         if (kind == "server_owns") {
             std::string baseUrl = text(result, "baseUrl");
             if (baseUrl.empty()) {
-                return Error{Errc::ServerOwnsFolder, "A NodeTool server owns this folder and does not publish its address", {}};
+                return Error{Errc::ServerOwnsFolder, "A Wisa server owns this folder and does not publish its address", {}};
             }
-            return Error{Errc::ServerOwnsFolder, "A NodeTool server owns this folder: " + baseUrl, std::move(baseUrl)};
+            return Error{Errc::ServerOwnsFolder, "A Wisa server owns this folder: " + baseUrl, std::move(baseUrl)};
         }
         if (kind == "busy") {
             const std::string holder = text(result, "holder");

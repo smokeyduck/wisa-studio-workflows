@@ -1,7 +1,7 @@
 # Native workflow editor
 
 The standalone C++20 workflow editor uses a Qt Quick canvas inside a Qt Widgets
-window. `WorkflowDocument` owns editing, canonical NodeTool JSON and undo history.
+window. `WorkflowDocument` owns editing, canonical Wisa JSON and undo history.
 
 [CanvasSurface](src/ui/CanvasSurface.h) supplies coordinate mapping, selection,
 viewport navigation, hit testing and capture. [QuickCanvas](src/ui/QuickCanvas.h)
@@ -96,7 +96,7 @@ Add `--rebuild-guest` before them to rebuild a stale guest bundle. When no
 server answers on `http://localhost:7777`, the script starts the development
 server (`npm run dev:server`) there and stops it when the editor quits. The
 server log is `server.log` in the build directory. The server uses the
-database in the NodeTool data folder, `nodetool/nodetool.sqlite3`, which holds
+database in the Wisa data folder, `nodetool/nodetool.sqlite3`, which holds
 the assets and workspaces that local runs read. A `DB_PATH` or `DATABASE_URL`
 in the shell selects another database. `--no-server`, and the
 editor options `--offline`, `--server`, `--screenshot`, `--dump`, `--save` and
@@ -188,7 +188,7 @@ such as a synthesis node, uses the value from its next block. Inspector
 edits, card edits, slider drags, undo and redo all go to the run.
 
 The File menu's Open Example lists the workflows in [`examples/`](examples). The files are canonical
-NodeTool JSON, compiled into the editor as Qt resources. The menu groups them
+Wisa JSON, compiled into the editor as Qt resources. The menu groups them
 by their first tag. An example opens in a tab of its own with no file, so Save
 asks for a path.
 

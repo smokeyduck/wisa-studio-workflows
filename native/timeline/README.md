@@ -1,6 +1,6 @@
 # nodetool-timeline
 
-A native desktop prototype of the NodeTool timeline editor: C++20, Qt 6
+A native desktop prototype of the Wisa timeline editor: C++20, Qt 6
 Quick (QML), QRhi for the GPU preview, and FFmpeg. The design and the
 milestones are in [docs/DESIGN.md](docs/DESIGN.md) and [docs/PLAN.md](docs/PLAN.md).
 
@@ -1359,18 +1359,18 @@ scripts/build-ffmpeg-lgpl.sh      # FFmpeg 8.0 as LGPL shared libraries
 
 ### Releases
 
-[NodeTool release workflow](../../.github/workflows/release.yaml), on a `v*`
+[Wisa release workflow](../../.github/workflows/release.yaml), on a `v*`
 tag or a nightly, calls the
 [timeline release workflow](../../.github/workflows/native-timeline-release.yml).
 The desktop release publishes as soon as its own checks pass. The Timeline
 downloads join it once every Timeline package has passed its checks. A desktop
 recovery run with `source_tag` builds another commit than its own and skips the
-timeline. The NodeTool release
+timeline. The Wisa release
 version names the downloads. `--version` reports `PROJECT_VERSION` from
 `CMakeLists.txt`.
 
 Each platform has one download, `nodetool-timeline-<version>-<platform>`,
-with its own NodeTool server inside. The platforms are `macos-arm64` and
+with its own Wisa server inside. The platforms are `macos-arm64` and
 `windows-x64` (ZIP) and `linux-x64` (AppImage). With `NODETOOL_SERVER_URL`
 set, the app uses that server and does not start its own.
 
@@ -1549,11 +1549,11 @@ node native/timeline/scripts/golden-import.mjs      # fixtures/media-tracks.json
 `nodetool timeline render` reads clip media only from the local asset store.
 The script imports each clip's `mediaPath` file into a scratch store under
 `build/golden/store/` (its own SQLite file and asset folder, never the user's
-NodeTool data), writes a copy of the fixture with the asset ids as
+Wisa data), writes a copy of the fixture with the asset ids as
 `currentAssetId`, and renders frames 0, 255 and 390 as PNG stills into
 `build/golden/media-tracks/stills/`. It deletes only folders it created
 (each holds a `.golden-import-owned` marker). It refuses an `--out` that
-overlaps the NodeTool data, asset or database folder, the fixture folder, the
+overlaps the Wisa data, asset or database folder, the fixture folder, the
 sources outside `build/`, or the repository. It exits 1 when the fixture fails the
 Zod check, a media file is missing, a clip was skipped, or a still is missing.
 `--frames` and `--out` change the selection and the output folder.

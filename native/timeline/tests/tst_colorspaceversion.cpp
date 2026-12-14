@@ -171,7 +171,7 @@ private slots:
                         }
                     }
                     QVERIFY(textPixels > 100);
-                    const auto message = QStringLiteral("This timeline uses color version %1. This version of NodeTool supports up to version 1. Update NodeTool to edit or export it.")
+                    const auto message = QStringLiteral("This timeline uses color version %1. This version of Wisa supports up to version 1. Update Wisa to edit or export it.")
                                              .arg(parsed.unsupportedColorSpaceVersionText);
                     QVERIFY2(report.contains(message.toUtf8()), report.constData());
                     // Without a capture request the launcher window stays open.
@@ -210,7 +210,7 @@ private slots:
             QTRY_VERIFY_WITH_TIMEOUT(process.state() == QProcess::NotRunning, 15000);
             QCOMPARE(process.exitCode(), 0);
             const auto diagnostics = process.readAllStandardError();
-            QVERIFY2(diagnostics.contains("Update NodeTool to edit or export it."), diagnostics.constData());
+            QVERIFY2(diagnostics.contains("Update Wisa to edit or export it."), diagnostics.constData());
             QVERIFY(QFileInfo::exists(dir.filePath("server-report.png")));
             // Opening the report may fetch the document, but cannot fetch media or save it.
             QVERIFY(http.countRequests("GET", "/trpc/timeline.get") > 0);

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the AppDir of package-linux.sh, stages the NodeTool server into
+# Copies the AppDir of package-linux.sh, stages the Wisa server into
 # usr/share/nodetool-timeline/backend (scripts/stage-server.sh) and writes
 # nodetool-timeline-with-server-linux-x64.AppImage to the current folder.
 # Opened without a file, the app starts that server

@@ -58,17 +58,17 @@ using WeakHost = std::weak_ptr<nt::server::TimelineHost>;
 using nodetool::rows::Kind;
 using DocKind = nodetool::documents::DocumentKind;
 
-constexpr const char* kNeedsLocal = "This command needs a local project. Open a local project in NodeTool Timeline, then retry.";
+constexpr const char* kNeedsLocal = "This command needs a local project. Open a local project in Wisa Timeline, then retry.";
 constexpr const char* kNeedsDaemon =
-    "This command needs the NodeTool document daemon, which this app does not run now. "
-    "Start NodeTool Timeline with NODETOOL_DAEMON=1, then retry.";
+    "This command needs the Wisa document daemon, which this app does not run now. "
+    "Start Wisa Timeline with NODETOOL_DAEMON=1, then retry.";
 constexpr const char* kHostClosed = "The project closed before the command finished.";
-constexpr const char* kNeedsServer = "This needs a NodeTool server.";
-constexpr const char* kOpNeedsServer = "This op needs a NodeTool server";
-constexpr const char* kLoraNeedsServer = "lora and palette need a NodeTool server: this app's store cannot write them.";
+constexpr const char* kNeedsServer = "This needs a Wisa server.";
+constexpr const char* kOpNeedsServer = "This op needs a Wisa server";
+constexpr const char* kLoraNeedsServer = "lora and palette need a Wisa server: this app's store cannot write them.";
 // The schema text of the two arguments, which the Node tools of the same name take.
-constexpr const char* kLoraArgument = "A trained LoRA ref. It needs a NodeTool server: this app refuses it.";
-constexpr const char* kPaletteArgument = "A style palette. It needs a NodeTool server: this app refuses it.";
+constexpr const char* kLoraArgument = "A trained LoRA ref. It needs a Wisa server: this app refuses it.";
+constexpr const char* kPaletteArgument = "A style palette. It needs a Wisa server: this app refuses it.";
 
 // The long side of an image that view_image answers.
 constexpr int kMaxImageSide = 1568;
@@ -505,7 +505,7 @@ QString applyShotFields(QJsonObject& board, const QString& shotId, const Json& o
         } else if (kPatch.contains(key)) {
             patches.emplace_back(qs(key), toQt(value));
         } else {
-            return QStringLiteral("The shot field %1 needs a NodeTool server.").arg(qs(key));
+            return QStringLiteral("The shot field %1 needs a Wisa server.").arg(qs(key));
         }
     }
     if (!draft.isEmpty()) {
@@ -596,7 +596,7 @@ Json applyEditOp(QJsonObject& board, const Json& op) {
             } else if (key == "entity_ids") {
                 error = takeDraft(nt::storyworkspace::patchDocument(next, QStringLiteral("entityIds"), toQt(value)));
             } else {
-                error = QStringLiteral("The board field %1 needs a NodeTool server.").arg(qs(key));
+                error = QStringLiteral("The board field %1 needs a Wisa server.").arg(qs(key));
             }
             if (!error.isEmpty()) break;
         }
@@ -848,7 +848,7 @@ std::vector<Spec> specs() {
                 {"text"}),
          kRead, {}},
         {"entities", "create",
-         "Make an image asset an entity. The asset must be an image and not an entity yet. A LoRA or a palette needs a NodeTool server.",
+         "Make an image asset an entity. The asset must be an image and not an entity yet. A LoRA or a palette needs a Wisa server.",
          schema({{"asset_id", prop("string", "The image asset to tag.")},
                  {"kind", kind},
                  {"name", prop("string", "Display name. Shot text that names it pulls the descriptor in.")},
@@ -900,7 +900,7 @@ std::vector<Spec> specs() {
          "render_mode?, entity_ids?, location_id?, notes?, end_state?, sound?, graphics?, scene_id?, index? | after_shot_id?}, "
          "update_shot {target, ...same fields}, remove_shot {target}, duplicate_shot {target}, move_shot {target, scene_id?, "
          "position}, set_board {name?, brief?, style?, aspect_ratio?, entity_ids?}, delete_version {target, kind: keyframe|clip, "
-         "version}. Every other op answers ok:false: it needs a NodeTool server. `target` is a shot id, its 0-based index or its "
+         "version}. Every other op answers ok:false: it needs a Wisa server. `target` is a shot id, its 0-based index or its "
          "slug. A storyboard open in a panel shows the change after it reloads.",
          schema({{"storyboard_id", prop("string", "Storyboard id.")},
                  {"name", prop("string", "Rename the storyboard.")},
@@ -919,7 +919,7 @@ std::vector<Spec> specs() {
              {"assemble_timeline", "Lay the rendered clips into a timeline"},
              {"direct", "Run the Director over the brief to write the shot list"},
              {"finish", "Turn the storyboard graphics into timeline layers"}}) {
-        out.push_back({"storyboards", name, what + ". This needs a NodeTool server: in this app the command throws.", storyboardId, kCreate, {}});
+        out.push_back({"storyboards", name, what + ". This needs a Wisa server: in this app the command throws.", storyboardId, kCreate, {}});
     }
     return out;
 }

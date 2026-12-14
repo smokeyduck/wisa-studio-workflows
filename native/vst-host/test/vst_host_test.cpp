@@ -1,5 +1,5 @@
 // NodeToolVstHost core against a real VST3: the test instrument this build produces.
-//   vst_host_test <path to NodeTool Test Tone.vst3>
+//   vst_host_test <path to Wisa Test Tone.vst3>
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <algorithm>
 #include <atomic>
@@ -359,7 +359,7 @@ int main(int argc, char** argv) {
     const PluginInfo* tone = nullptr;
     for (auto& p : found) if (p.path == path) tone = &p;
     check(tone != nullptr, "finds the test instrument in an extra folder", juce::String((int)found.size()) + " found");
-    check(tone && tone->isInstrument && tone->name == "NodeTool Test Tone", "reports it as an instrument by name",
+    check(tone && tone->isInstrument && tone->name == "Wisa Test Tone", "reports it as an instrument by name",
           tone ? tone->name : juce::String());
 
 #if JUCE_PLUGINHOST_AU
@@ -612,7 +612,7 @@ int main(int argc, char** argv) {
         const auto fxScan = scan({ juce::File(fxPath).getParentDirectory().getFullPathName() }, false);
         const PluginInfo* gainFx = nullptr;
         for (auto& p : fxScan) if (p.path == fxPath) gainFx = &p;
-        check(gainFx != nullptr && !gainFx->isInstrument && gainFx->name == "NodeTool Test Gain",
+        check(gainFx != nullptr && !gainFx->isInstrument && gainFx->name == "Wisa Test Gain",
               "scans audio effect plug-in when includeEffects is enabled", gainFx ? gainFx->name : juce::String());
 
         Instance fx;

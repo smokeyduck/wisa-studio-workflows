@@ -1,6 +1,6 @@
 # nodetool_documents
 
-Document persistence, optimistic-concurrency saves, and change subscriptions for native NodeTool apps (`native/documents`). It defines the abstract `Documents` interface and domain types, plus three backends: a scripted in-memory fake (`nodetool_documents_fake`), a local SQLite + QuickJS guest backend over `nodetool_datastore` (`nodetool_documents_local`), and a remote tRPC + WebSocket backend over `nodetool_server_session` (`nodetool_documents_server`).
+Document persistence, optimistic-concurrency saves, and change subscriptions for native Wisa apps (`native/documents`). It defines the abstract `Documents` interface and domain types, plus three backends: a scripted in-memory fake (`nodetool_documents_fake`), a local SQLite + QuickJS guest backend over `nodetool_datastore` (`nodetool_documents_local`), and a remote tRPC + WebSocket backend over `nodetool_server_session` (`nodetool_documents_server`).
 
 Consumers are `native/timeline` (local, server, and fake), `native/timeline-player` (server), `native/chat` (local and compiled `documents.bin` module path), and `native/rows` tests (local and server). Every library target is Qt-free (`CMAKE_AUTOMOC/AUTOUIC/AUTORCC OFF`). `nodetool_documents` and `nodetool_documents_fake` are also QuickJS-free, JSON-free, and network-free; `nodetool_documents_local` is network-free; `nodetool_documents_server` is QuickJS-free.
 

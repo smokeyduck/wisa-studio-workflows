@@ -187,7 +187,7 @@ void ProviderSettings::failError(const nodetool::Error& error, const QString& pr
     } else if (error.code == nodetool::Errc::Unauthorized || error.code == nodetool::Errc::NotGranted) {
         m_message = QStringLiteral("This account cannot update provider settings. Check your sign-in and permissions, then retry.");
     } else if (error.code == nodetool::Errc::NotFound && procedure == u"settings.providerCatalog") {
-        m_message = QStringLiteral("This server does not support provider setup. Update NodeTool on the server and retry.");
+        m_message = QStringLiteral("This server does not support provider setup. Update Wisa on the server and retry.");
     } else if (error.code == nodetool::Errc::Unsupported && error.subject == "keychain") {
         m_message = QStringLiteral(
             "The OS keychain is unavailable. Provider credentials cannot be saved durably on this computer.");

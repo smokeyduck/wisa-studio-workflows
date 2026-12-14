@@ -38,7 +38,7 @@
 // animation window edge, keyframe (curves of at most 16) and loop seam.
 //
 // Each fixture must first parse with the protocol's `timelineSequenceResponse`
-// Zod schema, so a fixture is always a valid NodeTool sequence.
+// Zod schema, so a fixture is always a valid Wisa sequence.
 //
 // Usage (needs `npm run build:packages` for the timeline dist):
 //   node native/timeline/scripts/plan-conformance.mjs [--json] [--bin PATH] [fixture.json ...]

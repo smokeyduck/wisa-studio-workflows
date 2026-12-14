@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packages NodeTool Node Editor with the NodeTool server inside, for a test
+# Packages Wisa Node Editor with the Wisa server inside, for a test
 # build that runs on its own. It runs package-macos.sh, then copies the
 # bundled backend (scripts/bundle-backend.mjs) and the Node runtime that
 # Electron ships into Contents/Resources/backend. With no arguments the app

@@ -1,6 +1,6 @@
 #pragma once
 
-// Starts the NodeTool server that a test package ships inside the app
+// Starts the Wisa server that a test package ships inside the app
 // (scripts/package-macos-with-server.sh). The package holds the bundled
 // backend in Contents/Resources/backend: server.mjs, node_modules and the
 // Node binary in runtime/node. NT_BUNDLED_BACKEND_DIR names another backend

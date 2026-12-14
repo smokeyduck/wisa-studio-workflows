@@ -2,7 +2,7 @@
 // juce/source/ui/Format.h. The per-pid dispatch becomes a per-unit dispatch,
 // because the native instruments use their own parameter ids.
 // FableSynth is published under PolyForm Noncommercial 1.0.0. Its author, who
-// also maintains NodeTool, contributes this code to NodeTool under NodeTool's
+// also maintains Wisa, contributes this code to Wisa under Wisa's
 // licence (AGPL-3.0).
 #pragma once
 #include "Parameter.h"

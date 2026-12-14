@@ -2,7 +2,7 @@
 
 **CHOIRX** is a 100% pure-DSP, zero-sample, physically and acoustically modeled **Symphonic Choir & Solo Vocal Synthesizer** written in C++20 and JUCE 8 (`AU`, `VST3`, `Standalone`).
 
-Designed for modern film scoring (including automated MIDI scoring via NodeTool agents) across **Fantasy**, **Sci-Fi**, **Horror**, **Sacred Drama**, and **Intimate Cinema**, CHOIRX synthesizes organic, velvety choral ensembles and expressive solo vocalists completely from first-principles acoustic modeling—without a single recorded audio sample.
+Designed for modern film scoring (including automated MIDI scoring via Wisa agents) across **Fantasy**, **Sci-Fi**, **Horror**, **Sacred Drama**, and **Intimate Cinema**, CHOIRX synthesizes organic, velvety choral ensembles and expressive solo vocalists completely from first-principles acoustic modeling—without a single recorded audio sample.
 
 ---
 

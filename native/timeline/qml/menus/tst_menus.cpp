@@ -1577,7 +1577,7 @@ private slots:
         QTest::newRow("file") << "File" << QStringList{"Open Recent", "Open Timeline…", "New Timeline", "---",
             "Save", "---", "New Music Project…", "---", "Export…", "Quick Export…", "Export Frame…", "---", "Import Premiere XML…", "Export to Premiere Pro…", "---",
             "Project Settings…", "---", "Publish to Cloud…", "Synchronize…", "---",
-            "Sign In to NodeTool Cloud…", "Sign In to Another Server…", "Switch Cloud Server…", "Share…", "---", "Settings…", "Quit"};
+            "Sign In to Wisa Cloud…", "Sign In to Another Server…", "Switch Cloud Server…", "Share…", "---", "Settings…", "Quit"};
         QTest::newRow("edit") << "Edit" << QStringList{"Undo", "Redo", "---", "Cut", "Copy", "Paste", "Paste Insert", "Paste Attributes…", "---",
             "Delete", "Ripple Delete", "Duplicate", "Duplicate with Gap", "---",
             "Select All", "Deselect All", "Select Clips at Playhead", "Select Next Clip", "Select Previous Clip", "---", "Label", "---", "Clean Up Unused Music Takes…"};

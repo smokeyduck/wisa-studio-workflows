@@ -1,4 +1,4 @@
-// Server Rows against a loopback server answering in the NodeTool tRPC wire format.
+// Server Rows against a loopback server answering in the Wisa tRPC wire format.
 #include <nodetool/documents/server.h>
 #include <nodetool/rows/server.h>
 #include <nodetool/rows/typed.h>

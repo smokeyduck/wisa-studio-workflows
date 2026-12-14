@@ -1,4 +1,4 @@
-// Scratch NodeTool servers for the native checks (server-check.mjs,
+// Scratch Wisa servers for the native checks (server-check.mjs,
 // web-baseline.mjs): started from this checkout with their own HOME, data,
 // database, assets and SECRETS_MASTER_KEY, never on port 7777, written to
 // only after the ownership checks of scratch-safety.mjs: the child is alive

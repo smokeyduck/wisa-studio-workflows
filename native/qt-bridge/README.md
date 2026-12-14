@@ -1,4 +1,4 @@
-# NodeTool Qt Bridge (`native/qt-bridge`)
+# Wisa Qt Bridge (`native/qt-bridge`)
 
 `nodetool_qt_bridge` bridges Qt-free C++20 async operations from `nodetool_core` onto Qt event loops and provides an incremental, key-based diff helper for `QAbstractListModel`. `native/chat` links it directly (`nodetool_chat` and `nodetool_chat_host_backend`) to marshal `ChatClient` and `HostProviderChatBackend` completions onto Qt threads, and `native/timeline` consumes it through `native/chat`. It depends only on `nodetool_core` and `Qt6::Core` (plus `Qt6::Test` for tests) — no `Qt6::Gui`, `Qt6::Qml`, `Qt6::Quick`, network stack, or domain modules.
 

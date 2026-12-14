@@ -17,7 +17,7 @@ ApplicationWindow {
     minimumHeight: 560
     visible: true
     color: Ui.Theme.surfaceCanvas
-    title: (editor.documentTitle.length > 0 ? editor.documentTitle : qsTr("NodeTool Game"))
+    title: (editor.documentTitle.length > 0 ? editor.documentTitle : qsTr("Wisa Game"))
         + " — " + editor.saveState
 
     onClosing: closeEvent => {

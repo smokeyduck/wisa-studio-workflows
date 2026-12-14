@@ -158,7 +158,7 @@ private slots:
         QVERIFY(!secondOpened.has_value());
         QCOMPARE(secondOpened.error().code, nodetool::Errc::Busy);
         const QString msg = QString::fromStdString(secondOpened.error().message);
-        QVERIFY2(msg.contains(QStringLiteral("Close the other NodeTool app")), qPrintable(msg));
+        QVERIFY2(msg.contains(QStringLiteral("Close the other Wisa app")), qPrintable(msg));
 
         // readOnly opens beside the lock holder and leaves it the writer.
         LocalOptions viewer;

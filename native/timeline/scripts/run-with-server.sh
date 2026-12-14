@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs a development build of NodeTool Timeline with the timeline server, as
+# Runs a development build of Wisa Timeline with the timeline server, as
 # the packaged app does (scripts/package-macos-with-server.sh). It builds the
 # app, bundles the backend with the timeline profile into
 # $BUILD_DIR/server-backend, and starts the app with NT_BUNDLED_BACKEND_DIR set.

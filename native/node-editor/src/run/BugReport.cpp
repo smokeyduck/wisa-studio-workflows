@@ -62,7 +62,7 @@ QString bugReportBody(const BugReportContext &context, const QString &systemInfo
   const auto body = QStringLiteral(
                         "### Describe the bug\n\n%1\n\n### Steps to reproduce\n\n%1\n\n### Expected behavior\n\n%1\n\n"
                         "### Context\n\n%2\n%3\n### Attached files\n\nNo report bundle was attached.\n\n"
-                        "### System information\n\n```\n%4\n```\n\n---\n*Created by the Report control in the NodeTool native editor.*\n")
+                        "### System information\n\n```\n%4\n```\n\n---\n*Created by the Report control in the Wisa native editor.*\n")
                         .arg(orNotProvided({}), lines.join(QLatin1Char('\n')), error, systemInfo);
   return body.size() <= maxBodyChars ? body : body.left(maxBodyChars) + QStringLiteral("\n… (truncated)");
 }

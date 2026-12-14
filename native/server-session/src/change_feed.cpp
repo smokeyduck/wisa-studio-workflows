@@ -880,7 +880,7 @@ struct ResourceChangeFeed::State : std::enable_shared_from_this<State> {
             attemptOpened = true;
             openSlot = slot;
         }
-        // Switch NodeTool server WebSocket session to JSON text mode.
+        // Switch Wisa server WebSocket session to JSON text mode.
         // Initial / reconnect Resync is emitted only once the server acknowledges set_mode.
         slot->sendTextWhenReady(R"({"command":"set_mode","data":{"mode":"text"}})");
         // Read the scope after set_mode, so a concurrent setOpenProject is sent by one side or both.

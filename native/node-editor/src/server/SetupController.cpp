@@ -479,7 +479,7 @@ void SetupController::startInstalls(const QStringList &ids) {
         }
         guidanceIds_ = ids;
         if (guidance_.isEmpty()) {
-            guidance_ = tr("Run on the machine running the NodeTool server:\n")
+            guidance_ = tr("Run on the machine running the Wisa server:\n")
                 + "nodetool runtime add " + ids.join(' ');
         }
         state_ = "remote";

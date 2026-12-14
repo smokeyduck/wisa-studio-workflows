@@ -774,16 +774,16 @@ QString formatWriterLockError(const nodetool::Error& error, const std::filesyste
                                               static_cast<qsizetype>(dirUtf8.size()));
         if (!dir.isEmpty()) {
             return QStringLiteral(
-                       "Another NodeTool app is currently using this local data folder (%1). "
-                       "Close the other NodeTool app and try again.")
+                       "Another Wisa app is currently using this local data folder (%1). "
+                       "Close the other Wisa app and try again.")
                 .arg(dir);
         }
         return QStringLiteral(
-            "Another NodeTool app is currently using this local data folder. "
-            "Close the other NodeTool app and try again.");
+            "Another Wisa app is currently using this local data folder. "
+            "Close the other Wisa app and try again.");
     }
     return error.message.empty()
-               ? QStringLiteral("Could not open the local NodeTool datastore.")
+               ? QStringLiteral("Could not open the local Wisa datastore.")
                : QString::fromStdString(error.message);
 }
 
@@ -1068,7 +1068,7 @@ std::shared_ptr<const Services> localServices(const AppHost& host) {
                          ? sidecarResolver(dataDir.toStdString())
                          : noResolver(nodetool::Error{
                                nodetool::Errc::Unsupported,
-                               "This feature needs the NodeTool daemon in a local project. Unset NODETOOL_DAEMON=0 "
+                               "This feature needs the Wisa daemon in a local project. Unset NODETOOL_DAEMON=0 "
                                "and open the project again.",
                                "NODETOOL_DAEMON"});
     return std::make_shared<const Services>(
@@ -1159,7 +1159,7 @@ nodetool::Result<std::shared_ptr<AppHost>> AppHost::openLocal(LocalOptions optio
             nodetool::daemon::openDocuments(host->m_daemon, std::move(documentGrants), host->m_daemon->workLane());
         host->m_rows = nodetool::daemon::openRows(host->m_daemon, std::move(rowGrants));
 #else
-        return nodetool::Error{nodetool::Errc::Unsupported, "This build has no NodeTool daemon client", "NODETOOL_DAEMON"};
+        return nodetool::Error{nodetool::Errc::Unsupported, "This build has no Wisa daemon client", "NODETOOL_DAEMON"};
 #endif
     }
 
@@ -1631,7 +1631,7 @@ nodetool::Result<std::shared_ptr<AppHost>> AppHost::openLocal(LocalOptions optio
         // Q24 / T13: settings are served from generic `setting` rows (`store.generic.v1`).
         if (!host->m_daemon->supports(nodetool::daemon::wire::capability::kStoreGeneric)) {
             (void)host->shutdown();
-            return nodetool::Error{nodetool::Errc::Unsupported, "The NodeTool daemon has no settings store",
+            return nodetool::Error{nodetool::Errc::Unsupported, "The Wisa daemon has no settings store",
                                    std::string(nodetool::daemon::wire::capability::kStoreGeneric)};
         }
         // The pass-through of daemon.md 7.3: the daemon runs the settings procedures.

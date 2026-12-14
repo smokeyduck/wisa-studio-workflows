@@ -4,7 +4,7 @@
 // folder. Paths are workspace-relative (`notes.md`, `/workspace/notes.md`
 // and `workspace/notes.md` are one file), and the host refuses any real
 // location outside the workspace, so a symlink cannot lead out of it.
-// The workspace can be a project folder, whose `.nodetool/` holds NodeTool's
+// The workspace can be a project folder, whose `.nodetool/` holds Wisa's
 // own files: a path with a segment of that name, in any case, is refused
 // here with a readable error, and by the host (src/host/paths.cpp) for every
 // other caller. Listings leave it out. The rule and the error are

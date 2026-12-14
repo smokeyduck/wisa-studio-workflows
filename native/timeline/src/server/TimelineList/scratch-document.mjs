@@ -68,7 +68,7 @@ try {
           assert.equal(created.fps, 30);
           for (const key of ["tracks", "clips", "markers"]) assert.deepEqual(created[key], []);
           assert.equal(created.projectId, projectId);
-          assert.equal(loaded.windowTitle, "NodeTool Timeline — Untitled video");
+          assert.equal(loaded.windowTitle, "Wisa Timeline — Untitled video");
         }
         assert.equal(loaded.recent[0].timelineId, id);
         assert.ok(loaded.recentMenuEntries > 1, "Open Recent menu must contain the opened document");

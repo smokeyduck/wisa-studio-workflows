@@ -1,4 +1,4 @@
-// Builds and starts NodeTool Timeline in the native setup: the daemon owns
+// Builds and starts Wisa Timeline in the native setup: the daemon owns
 // the local data (NODETOOL_DAEMON=1), the provider sidecar runs generations
 // (NT_SIDECAR_SCRIPT, packages/sidecar/dist/sidecar.mjs, on this Node), and
 // nodetool-mcp-relay beside the app serves the app's MCP tools.

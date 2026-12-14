@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stages the NodeTool server for a "with server" package into DEST: the
+# Stages the Wisa server for a "with server" package into DEST: the
 # bundled backend (scripts/bundle-backend.mjs --profile timeline) with its
 # external packages in node_modules, and the Node runtime that Electron
 # ships in runtime/node (runtime/node.exe on Windows). The app starts it

@@ -18,10 +18,10 @@ int main(int argc, char *argv[]) {
   QGuiApplication app(argc, argv);
   QCoreApplication::setApplicationName(QStringLiteral("nodetool-chat"));
   QCommandLineParser parser;
-  parser.setApplicationDescription(QStringLiteral("Native NodeTool chat"));
+  parser.setApplicationDescription(QStringLiteral("Native Wisa chat"));
   parser.addHelpOption();
   parser.addOption({QStringLiteral("server"),
-                    QStringLiteral("NodeTool server URL"),
+                    QStringLiteral("Wisa server URL"),
                     QStringLiteral("url")});
   parser.addOption(
       {QStringLiteral("replay"),

@@ -4,7 +4,7 @@
 // records, each with its method.
 //
 // Everything runs from this worktree and touches nothing of the user's:
-//   - a scratch NodeTool server (scratch-server.mjs: own HOME, database,
+//   - a scratch Wisa server (scratch-server.mjs: own HOME, database,
 //     assets, SECRETS_MASTER_KEY; never port 7777) with the fixtures imported;
 //   - the web app's Vite dev server on its own port, proxying the API to the
 //     scratch server only (PROXY_API_TARGET);

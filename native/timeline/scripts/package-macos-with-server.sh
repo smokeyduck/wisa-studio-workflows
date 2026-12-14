@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packages NodeTool Timeline with the NodeTool server inside, for a test
+# Packages Wisa Timeline with the Wisa server inside, for a test
 # build that runs on its own. It runs package-macos.sh, then stages the
 # server into Contents/Resources/backend with scripts/stage-server.sh. With
 # no arguments the app starts that server (src/server/BundledServer.h) and

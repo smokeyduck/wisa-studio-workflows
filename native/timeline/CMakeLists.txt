@@ -467,7 +467,7 @@ target_link_libraries(timeline-ops PRIVATE timeline_core)
 # run the plain executable.
 option(NT_MACOS_BUNDLE "macOS: build nodetool-timeline as an .app bundle" OFF)
 set_target_properties(nodetool-timeline PROPERTIES MACOSX_BUNDLE ${NT_MACOS_BUNDLE}
-    MACOSX_BUNDLE_GUI_IDENTIFIER ai.nodetool.timeline MACOSX_BUNDLE_BUNDLE_NAME "NodeTool Timeline"
+    MACOSX_BUNDLE_GUI_IDENTIFIER ai.nodetool.timeline MACOSX_BUNDLE_BUNDLE_NAME "Wisa Timeline"
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION} MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION})
 include(../account/cmake/MacCodeSign.cmake)
 nodetool_macos_dev_sign(nodetool-timeline "ai.nodetool.timeline")

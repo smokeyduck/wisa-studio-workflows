@@ -1,6 +1,6 @@
 // Guest half of the `node:sqlite` builtin on top of `__host.sqlite`
 // (via guest/host/sqlite.mjs). Exposes `DatabaseSync` and `StatementSync`
-// with the subset of Node's `node:sqlite` API that NodeTool uses.
+// with the subset of Node's `node:sqlite` API that Wisa uses.
 import BetterDatabase, { SqliteError } from "./sqlite.mjs";
 
 const SQLITE_ERRCODES = {

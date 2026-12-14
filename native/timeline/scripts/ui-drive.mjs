@@ -1,4 +1,4 @@
-// Drives NodeTool Timeline headless through the UI remote control of its MCP
+// Drives Wisa Timeline headless through the UI remote control of its MCP
 // server (src/mcp/TimelineMcpUi.h). The app runs in the local setup of
 // run.mjs on the offscreen platform with NT_UI_CONTROL=1, and each call goes
 // through nodetool-mcp-relay, as an MCP client's call does.
@@ -35,7 +35,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { build, nativeEnv, relayBinary, root, sidecarScript, timelineBinary } from "./local-setup.mjs";
 
 const app = "timelineui";
-const title = "NodeTool Timeline (UI control)";
+const title = "Wisa Timeline (UI control)";
 const stateDir = resolve(process.env.NT_UI_DRIVE_DIR || join(build, "ui-drive"));
 const statePath = join(stateDir, "state.json");
 const readOnlyTools = new Set(["ui_tree", "ui_screenshot", "ui_get", "ui_wait"]);

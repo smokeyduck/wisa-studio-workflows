@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC OFF)
 set(CMAKE_AUTOUIC OFF)
 set(CMAKE_AUTORCC OFF)
 
-# The NodeTool daemon (docs/plans/native-apps/daemon.md, section 12).
+# The Wisa daemon (docs/plans/native-apps/daemon.md, section 12).
 # wire/ is the frame codec and message vocabulary, client/ the client library,
 # server/ the nodetool-daemon executable.
 

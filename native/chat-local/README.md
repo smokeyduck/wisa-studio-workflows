@@ -1,6 +1,6 @@
 # Native local chat
 
-`nodetool_chat_local` is the chat of a NodeTool app with no server. It
+`nodetool_chat_local` is the chat of a Wisa app with no server. It
 builds on the [native chat](../chat/README.md) UI module and the host stack.
 The timeline links it in local mode. See [AGENTS.md](AGENTS.md) for the rules.
 

@@ -1,6 +1,6 @@
 # nodetool-graph-runner
 
-C++ workflow and service-module runner for NodeTool. The execution kernel
+C++ workflow and service-module runner for Wisa. The execution kernel
 (graph analysis, inboxes, actors, routing, messages, durable state) is C++.
 Node bodies and service modules are the repository's TypeScript classes,
 bundled from `packages/*/dist` and executed inside an embedded QuickJS-ng
@@ -110,7 +110,7 @@ and the next load evaluates every module until `compile` runs again.
 By default `run` uses the same local defaults as the desktop app:
 
 - **Bundle**: `--bundle`, `NODETOOL_GUEST_BUNDLE`, or `guest.bin` / `guest.js` beside `nodetool-graph-runner`.
-- **Data dir and daemon**: `--data-dir`, `NODETOOL_DATA_DIR`, or the OS default NodeTool data folder. When built with `NODETOOL_GRAPH_RUNNER_DAEMON` (on by default), `run` connects to the [daemon](../../docs/plans/native-apps/daemon.md) of `<data-dir>/nodetool.sqlite3` as `--user` (`"1"` by default), starts `nodetool-daemon` when none runs, sends every model method through `HostOptions::modelCall` (`guest/host/models-daemon.mjs`), and resolves asset files through `assets.localPath`. Pass `--no-daemon`, set `NODETOOL_DAEMON=0`, or pass `--models-db` to run without the daemon.
+- **Data dir and daemon**: `--data-dir`, `NODETOOL_DATA_DIR`, or the OS default Wisa data folder. When built with `NODETOOL_GRAPH_RUNNER_DAEMON` (on by default), `run` connects to the [daemon](../../docs/plans/native-apps/daemon.md) of `<data-dir>/nodetool.sqlite3` as `--user` (`"1"` by default), starts `nodetool-daemon` when none runs, sends every model method through `HostOptions::modelCall` (`guest/host/models-daemon.mjs`), and resolves asset files through `assets.localPath`. Pass `--no-daemon`, set `NODETOOL_DAEMON=0`, or pass `--models-db` to run without the daemon.
 - **Workspace and assets**: `--workspace` (defaults to `NODETOOL_WORKSPACES_DIR/<user>` or `<data-dir>/workspaces/<user>`) and `--asset-dir` (defaults to `ASSET_FOLDER`, `STORAGE_PATH`, or `<data-dir>/assets`), created when missing.
 - **GPU and media**: GPU is on (`--no-gpu` disables it), and media is on (`--no-media` disables it) with the app's encoder allowlist (`libx264`, `aac`, `libmp3lame`, `libopus`). Pass repeatable `--media-encoder <name>` to replace that list.
 
@@ -250,7 +250,7 @@ that leaves it through `..` or a symbolic link is refused. A sandbox VFS checks
 every file SQLite opens, deletes or probes, so `ATTACH` and `VACUUM INTO`
 cannot leave the directory either. Without the option, only in-memory and
 anonymous temporary databases open. The guest's `@nodetool-ai/config` shim
-places the default NodeTool and vector store databases in that directory, or in
+places the default Wisa and vector store databases in that directory, or in
 memory when there is none. Loading any extension other than sqlite-vec is
 refused, and SQLite's `load_extension()` is compiled out.
 
@@ -979,7 +979,7 @@ minutes, and a context callback blocks the runner's only thread, so these run
 as jobs instead. The embedder creates a
 [`ProviderJobs`](include/nodetool/provider_jobs.h) with one worker function
 that performs `callEndpoint`, `uploadMedia` or `downloadMedia` for a
-provider, for example by forwarding it to a NodeTool server, and reports
+provider, for example by forwarding it to a Wisa server, and reports
 progress. It passes the object as `HostOptions::providerJobs` with the
 provider ids in `providerJobProviders`. With `fakeProviders`, nothing is
 granted.
@@ -1040,7 +1040,7 @@ authentication, database configuration or environment variables.
 
 Code uses an isolated native QuickJS runtime with its own heap, stack, deadline,
 cancellation and output limits. Its declared JavaScript, host, scalar-WASM and
-NodeTool capability modules run through closed module maps. Dynamic and undeclared
+Wisa capability modules run through closed module maps. Dynamic and undeclared
 imports are rejected. Host facades reuse the existing implementations for document,
 archive, parsing, request-building and tensor operations. The focused fixtures run
 unchanged Code, Agent, Summarizer and provider nodes, including document round trips,

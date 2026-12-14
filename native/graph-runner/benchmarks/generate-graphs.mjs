@@ -485,7 +485,7 @@ function buildC6() {
 // 1. TextEncoder / TextDecoder (UTF-8 + CJK/emoji + encodeInto)
 const enc = new TextEncoder();
 const dec = new TextDecoder("utf-8");
-const sample = "NodeTool native sandbox — 日本語 & 🚀 ".repeat(64);
+const sample = "Wisa native sandbox — 日本語 & 🚀 ".repeat(64);
 let encBytes = 0;
 const scratch = new Uint8Array(4096);
 for (let i = 0; i < 200; i++) {

@@ -1,5 +1,5 @@
 // The servers one app can sign in to, one account each, and the one it
-// uses now (PRD "Sign in" step 2, FR3, FR29). NodeTool Cloud is always
+// uses now (PRD "Sign in" step 2, FR3, FR29). Wisa Cloud is always
 // listed. Another server is added by its address, and a server an account
 // on this computer signed in to before is listed again from
 // `accounts.json`.
@@ -42,7 +42,7 @@ public:
   // origin is already canonical.
   using ServicesFactory = std::function<AccountServices(const std::string& origin)>;
 
-  // `defaultOrigin` is NodeTool Cloud, or NODETOOL_CLOUD_SERVER. An empty
+  // `defaultOrigin` is Wisa Cloud, or NODETOOL_CLOUD_SERVER. An empty
   // one stands for an invalid address, and its controller refuses sign-in.
   // `initialOrigin` is the server the app used last, when it is listed;
   // otherwise the app starts on the default.

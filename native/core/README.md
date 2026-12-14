@@ -1,4 +1,4 @@
-# NodeTool Core (`native/core`)
+# Wisa Core (`native/core`)
 
 `nodetool_core` provides the C++20 async operation, error, byte-buffer, thread-role, and worker-lane primitives shared by the native host libraries. Ten sibling packages link it directly (`net`, `datastore`, `server-session`, `media-store`, `documents`, `rows`, `providers`, `qt-bridge`, `secrets`, and `settings`), and desktop apps consume it through those modules. It depends only on C++20 and `Threads::Threads` — no Qt, QuickJS, JSON, network stack, or domain modules.
 

@@ -95,7 +95,7 @@ const handleText = (socket, text) => {
   } else if (message.command === "attach_generation") {
     sendJson(socket, { type: "rpc_response", request_id: message.request_id, command: message.command, result: { attachments: [] } });
   } else if (!["generate_media", "lookup_generations", "cancel_generation", "attach_generation", "generate_text", "transcribe_audio"].includes(message.command)) {
-    sendJson(socket, { type: "error", request_id: message.request_id, error: "This needs a NodeTool server." });
+    sendJson(socket, { type: "error", request_id: message.request_id, error: "This needs a Wisa server." });
   }
 };
 
@@ -195,7 +195,7 @@ const server = createServer((request, response) => {
     const routes = process.env.NT_SIDECAR_STUB_TRPC ? JSON.parse(readFileSync(process.env.NT_SIDECAR_STUB_TRPC, "utf8")) : {};
     if (!Object.hasOwn(routes, name)) {
       return reply(404, {
-        error: { message: "This needs a NodeTool server.", code: -32004, data: { code: "NOT_FOUND", httpStatus: 404, path: name } },
+        error: { message: "This needs a Wisa server.", code: -32004, data: { code: "NOT_FOUND", httpStatus: 404, path: name } },
       });
     }
     return reply(200, { result: { data: routes[name] } });

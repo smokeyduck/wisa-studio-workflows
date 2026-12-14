@@ -2,7 +2,7 @@
 // commit af55d51 / ae9fca7 (juce/source/dsp/Presets.cpp and
 // packages/timeline/src/midi/fablesynthPresets.gen.ts).
 // FableSynth is published under PolyForm Noncommercial 1.0.0. Its author, who
-// also maintains NodeTool, contributes this code to NodeTool under NodeTool's
+// also maintains Wisa, contributes this code to Wisa under Wisa's
 // licence (AGPL-3.0).
 
 #include "model/generated/TimelineSchema.h"

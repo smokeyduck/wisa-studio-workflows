@@ -1,7 +1,7 @@
 // KeychainStore on macOS: a generic password item with service and account
 // attributes. When the running binary carries a validated
 // `keychain-access-groups` entitlement for `*.ai.nodetool.native`, items use
-// the Data Protection keychain so signed NodeTool apps share credentials
+// the Data Protection keychain so signed Wisa apps share credentials
 // without legacy ACL prompts. Unsigned or unentitled builds fall back to the
 // legacy login keychain in keytar's format.
 #include "nodetool/account/keychain_store.h"
@@ -50,7 +50,7 @@ std::string fromCfString(CFStringRef s) {
   return out;
 }
 
-// Inspects the process's validated entitlements for a shared NodeTool keychain
+// Inspects the process's validated entitlements for a shared Wisa keychain
 // access group (`<TEAM_ID>.ai.nodetool.native` or `ai.nodetool.native`).
 // Returns empty string when no matching group is entitled.
 std::string detectEntitledAccessGroup() {

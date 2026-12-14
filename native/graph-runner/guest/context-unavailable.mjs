@@ -7,7 +7,7 @@
 // one of them.
 //
 // Reasons, the same set as REASONS in guest/module-contract.mjs:
-//   server-only     needs state or services only a NodeTool server has
+//   server-only     needs state or services only a Wisa server has
 //   python          runs in the Python bridge
 //   host-binary     runs an executable on the host
 //   native-addon    needs a Node native addon

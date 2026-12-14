@@ -316,7 +316,7 @@ private slots:
     }
 
     // File holds the account entries. A fresh state is local: signed out,
-    // with only Sign In to NodeTool Cloud… and the server submenu. The
+    // with only Sign In to Wisa Cloud… and the server submenu. The
     // entries sign in, show the name, sign out and add a server.
     void fileMenuSignsInAndOut() {
         Computer computer;
@@ -331,7 +331,7 @@ private slots:
         QVERIFY(action("account-menu-sign-in"));
         QCOMPARE(servers.current()->state(), AccountController::State::SignedOut);
         QVERIFY(action("account-menu-sign-in")->isVisible());
-        QCOMPARE(action("account-menu-sign-in")->text(), QString("Sign In to NodeTool Cloud…"));
+        QCOMPARE(action("account-menu-sign-in")->text(), QString("Sign In to Wisa Cloud…"));
         QVERIFY(!action("account-menu-cancel")->isVisible());
         QVERIFY(!action("account-menu-name")->isVisible());
         QVERIFY(!action("account-menu-sign-out")->isVisible());

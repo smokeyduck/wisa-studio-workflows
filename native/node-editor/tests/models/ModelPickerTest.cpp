@@ -417,7 +417,7 @@ private slots:
         QFETCH(QString, expected);
         Host host;
         host.server.routes["models.providers"] = [](const FakeServer::Request&) {
-            return QJsonArray{provider("cloud", {"generate_message"}, "remote_api", "Cloud"), provider("nodetool", {"generate_message"}, "remote_api", "NodeTool"), provider("ollama", {"generate_message"}, "local_service", "Ollama")};
+            return QJsonArray{provider("cloud", {"generate_message"}, "remote_api", "Cloud"), provider("nodetool", {"generate_message"}, "remote_api", "Wisa"), provider("ollama", {"generate_message"}, "local_service", "Ollama")};
         };
         host.server.routes["models.llmByProvider"] = [curatedAvailable, cloudAvailable](const FakeServer::Request& request) {
             const auto source = request.input.toObject().value("provider").toString();

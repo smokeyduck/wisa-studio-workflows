@@ -1,4 +1,4 @@
-# NodeTool Legacy Server Client (`nodetool_legacy_server_client`)
+# Wisa Legacy Server Client (`nodetool_legacy_server_client`)
 
 Quarantined Qt 6 Network compatibility library extracted from `native/host/server/` during refactor task T3 ([architecture-review.md](../../docs/plans/native-apps/architecture-review.md)). It provides the blocking `Qt6::Network` tRPC and asset-upload client (`nt::server::ServerClient`), the Range-resuming disk cache (`nt::server::AssetCache` and `nt::server::AssetCacheRoot`), and the same-connection HMAC-SHA256 write-proof transport (`nt::server::identity::write`).
 

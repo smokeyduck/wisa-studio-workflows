@@ -113,7 +113,7 @@ private slots:
         auto host = std::move(second).value();
         QVERIFY(host->readOnly());
         QVERIFY(!host->app().holdsWriterLock());
-        QVERIFY(host->writerLockError().startsWith(QStringLiteral("Another NodeTool app is currently using")));
+        QVERIFY(host->writerLockError().startsWith(QStringLiteral("Another Wisa app is currently using")));
         // Reads work, and the lock holder keeps the writer role.
         QCOMPARE(workflowIds(*host), QStringList{id});
         auto loaded = std::move(host->rows()->loadDocument(rows::DocumentKind::Workflow, id.toStdString())).wait();

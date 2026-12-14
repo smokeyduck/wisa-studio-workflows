@@ -22,7 +22,7 @@ bool hasLocalWriteSchema(const std::filesystem::path& database);
 // Immutable after open. Standalone convenience options for opening LocalDocuments
 // with its own internally-owned Datastore.
 struct LocalOptions {
-    std::filesystem::path database;           // the NodeTool SQLite database of the data folder
+    std::filesystem::path database;           // the Wisa SQLite database of the data folder
     std::vector<std::uint8_t> writeBytecode;  // the write instance of documents. Empty: local writes are off.
     std::string writeManifest;
     std::size_t writeHeapBytes = std::size_t(512) << 20U;

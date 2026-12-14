@@ -8,7 +8,7 @@ Run the component check from the repository root:
 node native/chat/scripts/check.mjs
 ```
 
-For a separately started, isolated NodeTool server, also run the real-server
+For a separately started, isolated Wisa server, also run the real-server
 round trip. This creates a synthetic thread, sends a deliberately invalid
 provider/model selection to exercise the error path without a provider call,
 and deletes the synthetic thread.
@@ -29,7 +29,7 @@ A Release build with GCC, Qt 6.12.0, and the offscreen software renderer on
 Omarchy x86_64 with an AMD Ryzen 5 3600 passed all four CTest targets. The final
 run passed 39 Qt test cases, including the structured-parts model and paging
 controls. The real-server case ran against
-an isolated NodeTool process and database. The TypeScript conformance suite
+an isolated Wisa process and database. The TypeScript conformance suite
 passed against the production web reducer.
 
 The conformance negative check changed the repeated-space event in

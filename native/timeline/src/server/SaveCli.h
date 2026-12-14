@@ -32,7 +32,7 @@ namespace nt::server {
 class TimelineHost;
 
 // What the startup factory gives the local form. `host` null and `retargeted`
-// false: the open failed with `error` and `code`. `retargeted`: a NodeTool
+// false: the open failed with `error` and `code`. `retargeted`: a Wisa
 // server owns the folder, and argv now names that server (D2).
 struct LocalSaveHost {
     std::shared_ptr<TimelineHost> host;

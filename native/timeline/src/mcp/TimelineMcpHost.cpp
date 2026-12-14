@@ -39,7 +39,7 @@ constexpr std::string_view kTimelinePrefix = "ui_timeline_";
 // tools, the provider sidecar's start included. After it, the list goes
 // without them, and notifications/tools/list_changed follows their list.
 constexpr std::chrono::seconds kFirstListWait{10};
-constexpr const char* kAppTitle = "NodeTool Timeline";
+constexpr const char* kAppTitle = "Wisa Timeline";
 // The arguments of a direct tool that bind() reads: every tool but the ui_* ones takes them.
 constexpr std::array<std::string_view, 2> kBinding{"project", "timeline_id"};
 
@@ -199,13 +199,13 @@ TimelineMcpHost::TimelineMcpHost(const QString& app, TimelineModel& model, Dispa
     m_tools = std::make_unique<core::CodeTools>(
         m_catalog, m_surface, m_limits, m_runner.get(), std::move(direct),
         [this](const std::string& name, Json arguments, core::ToolProvider::CallDone done) { callDirect(name, std::move(arguments), std::move(done)); },
-        "NodeTool Timeline could not start its code runner. Restart the app, then retry.", std::move(hooks));
+        "Wisa Timeline could not start its code runner. Restart the app, then retry.", std::move(hooks));
     m_served = std::make_unique<ServedTools>(*this);
     connect(m_proxy.get(), &TimelineMcpProxy::toolsChanged, this, &TimelineMcpHost::forwardedToolsChanged);
 
     connect(&m_model, &TimelineModel::documentReplaced, this, [this] {
         // The new document cleared the undo stack, the call's macro with it.
-        if (m_call && m_runner) m_runner->cancel("The open timeline changed in NodeTool Timeline");
+        if (m_call && m_runner) m_runner->cancel("The open timeline changed in Wisa Timeline");
         refreshPresence();
     });
     connect(&m_model, &TimelineModel::projectIdChanged, this, &TimelineMcpHost::refreshPresence);
@@ -315,14 +315,14 @@ void TimelineMcpHost::refreshPresence() {
 }
 
 std::variant<Json, std::string> TimelineMcpHost::bind(const Json& arguments) const {
-    if (!m_model.hasDocument()) return std::string("No timeline is open in NodeTool Timeline. Open one, then retry.");
+    if (!m_model.hasDocument()) return std::string("No timeline is open in Wisa Timeline. Open one, then retry.");
     const QString open = openTimelineId();
     const ProjectInfo info = project();
     const std::string openText = open.toStdString() + (m_model.name().isEmpty() ? std::string() : " (" + m_model.name().toStdString() + ")");
     if (const auto given = arguments.find("timeline_id"); given != arguments.end() && !given->is_null()) {
         const std::string wanted = given->is_string() ? given->get<std::string>() : core::dumpJson(*given);
         if (!given->is_string() || !nt::aiassist::resolveId(QString::fromStdString(wanted), {open})) {
-            return "Timeline " + wanted + " is not open in NodeTool Timeline. The open timeline is " + openText + ".";
+            return "Timeline " + wanted + " is not open in Wisa Timeline. The open timeline is " + openText + ".";
         }
     }
     if (const std::string wanted = textField(arguments, "project"); !wanted.empty()) {
@@ -331,7 +331,7 @@ std::variant<Json, std::string> TimelineMcpHost::bind(const Json& arguments) con
         if (!matches) {
             const std::string openProject = info.name.isEmpty() && info.id.isEmpty() ? std::string("no project")
                                             : "project " + (info.name.isEmpty() ? info.id : info.name).toStdString();
-            return "Project " + wanted + " is not open in this NodeTool Timeline window. It has " + openProject + " open.";
+            return "Project " + wanted + " is not open in this Wisa Timeline window. It has " + openProject + " open.";
         }
     }
     return Json{{"project", info.id.toStdString()}, {"project_name", info.name.toStdString()}, {"timeline_id", open.toStdString()}};
@@ -340,7 +340,7 @@ std::variant<Json, std::string> TimelineMcpHost::bind(const Json& arguments) con
 std::variant<Json, std::string> TimelineMcpHost::beginCall(const Json& arguments) {
     // CodeTools refuses a second call before it binds one, so this guards
     // only the macro of the running call.
-    if (m_call) return std::string("Another agent call is running in NodeTool Timeline; retry in a few seconds.");
+    if (m_call) return std::string("Another agent call is running in Wisa Timeline; retry in a few seconds.");
     auto bound = bind(arguments);
     if (std::holds_alternative<std::string>(bound)) return bound;
     auto* stack = m_model.undoStack();
@@ -391,14 +391,14 @@ void TimelineMcpHost::closeMacro(int undoIndex) {
 }
 
 void TimelineMcpHost::stop() {
-    if (m_runner && m_call) m_runner->cancel("The user pressed Stop in NodeTool Timeline");
+    if (m_runner && m_call) m_runner->cancel("The user pressed Stop in Wisa Timeline");
 }
 
 void TimelineMcpHost::dispatchCommand(const core::Command& command, Json arguments, const Json& target,
                                       const core::CodeRunner::Reply& reply) {
     if (command.object != "timeline") {
         if (!m_store.dispatch(command, std::move(arguments), target, reply)) {
-            reply(refusal("NodeTool Timeline has no command " + command.object + "." + command.name + "."));
+            reply(refusal("Wisa Timeline has no command " + command.object + "." + command.name + "."));
         }
         return;
     }
@@ -420,12 +420,12 @@ void TimelineMcpHost::runTimelineTool(const QString& tool, QVariantMap args, std
     QString wanted = args.value(QStringLiteral("timeline_id")).toString();
     if (wanted.isEmpty()) wanted = open;
     if (!m_model.hasDocument() || !nt::aiassist::resolveId(wanted, {open})) {
-        reply(variantMap(refusal("The timeline this call bound is no longer open in NodeTool Timeline. Retry to use the open one.")));
+        reply(variantMap(refusal("The timeline this call bound is no longer open in Wisa Timeline. Retry to use the open one.")));
         return;
     }
     args.insert(QStringLiteral("timeline_id"), open);
     if (!m_dispatch) {
-        reply(variantMap(refusal("NodeTool Timeline cannot run its commands yet.")));
+        reply(variantMap(refusal("Wisa Timeline cannot run its commands yet.")));
         return;
     }
     m_dispatch(tool, args, std::move(reply));
@@ -434,14 +434,14 @@ void TimelineMcpHost::runTimelineTool(const QString& tool, QVariantMap args, std
 void TimelineMcpHost::readGeneration(const std::string& generationId, std::function<void(Json)> done) {
     const core::Command* command = m_catalog.find("generations", "get");
     if (command == nullptr) {
-        done(refusal("NodeTool Timeline cannot read generation records."));
+        done(refusal("Wisa Timeline cannot read generation records."));
         return;
     }
     auto bound = bind(Json::object());
     const Json target = std::holds_alternative<Json>(bound) ? std::get<Json>(bound) : Json::object();
     const std::string key = command->positional.empty() ? std::string("generation_id") : command->positional;
     if (!m_store.dispatch(*command, Json{{key, generationId}}, target, done)) {
-        done(refusal("NodeTool Timeline cannot read generation records."));
+        done(refusal("Wisa Timeline cannot read generation records."));
     }
 }
 

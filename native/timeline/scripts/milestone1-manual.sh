@@ -36,7 +36,7 @@ cat <<'EOF'
    a. Open a local project (not a server). Set the fal key in Settings if needed.
    b. Select a short video clip and run an AI clip edit on the whole clip.
       An edit of part of a clip answers "Editing part of a clip needs a
-      NodeTool server" in this version.
+      Wisa server" in this version.
    c. Expected: one new take on the clip, linked to the generated asset.
    d. Recovery: start a second edit, then quit the app at once (Cmd-Q) while
       the edit runs. Open the app and the same project again. Expected:

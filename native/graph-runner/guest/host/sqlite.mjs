@@ -1,5 +1,5 @@
 // Guest half of the `sqlite` capability (src/host/sqlite.cpp): the subset of
-// the better-sqlite3 12 API that NodeTool code uses, on the runner's built-in
+// the better-sqlite3 12 API that Wisa code uses, on the runner's built-in
 // SQLite. guest/build.mjs maps "better-sqlite3" onto this module.
 //
 // Database: constructor(filename, {readonly, fileMustExist, timeout,

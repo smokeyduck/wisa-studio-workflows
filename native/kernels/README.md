@@ -1,6 +1,6 @@
 # Native kernel library
 
-Pure C++20 buffer kernels with a C ABI for NodeTool's per-sample and per-pixel loops (decision D17 of the [realtime plan](../../docs/plans/graph-runner-realtime.md)). Node classes stay in TypeScript for types, properties, and validation, and call these functions for the inner loop.
+Pure C++20 buffer kernels with a C ABI for Wisa's per-sample and per-pixel loops (decision D17 of the [realtime plan](../../docs/plans/graph-runner-realtime.md)). Node classes stay in TypeScript for types, properties, and validation, and call these functions for the inner loop.
 
 [`include/nodetool/kernels.h`](include/nodetool/kernels.h) declares all 54 `NT_KERNEL_API` functions and their conventions. The library depends on the C++20 standard library only.
 

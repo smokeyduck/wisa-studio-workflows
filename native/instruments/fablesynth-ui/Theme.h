@@ -3,7 +3,7 @@
 // the navigation accent and the icon paths are dropped: they are static
 // mutable state or serve removed panels.
 // FableSynth is published under PolyForm Noncommercial 1.0.0. Its author, who
-// also maintains NodeTool, contributes this code to NodeTool under NodeTool's
+// also maintains Wisa, contributes this code to Wisa under Wisa's
 // licence (AGPL-3.0).
 #pragma once
 #include <juce_gui_basics/juce_gui_basics.h>

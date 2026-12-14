@@ -1,4 +1,4 @@
-// nodetool-timeline: native prototype of the NodeTool timeline editor.
+// nodetool-timeline: native prototype of the Wisa timeline editor.
 //
 //   nodetool-timeline <fixture.json> [--size WxH] [--seek MS] [--play]
 //                     [--bench [--frames N] [--warmup N] [--budget FILE|SPEC] [--no-vsync]]
@@ -701,8 +701,8 @@ int runOffscreen(TimelineModel& model, PlaybackClock& clock, const nt::server::A
 static int showUnsupportedColorVersion(QGuiApplication& app, const QString& version,
                                        const QSize& size, const QString& screenshot) {
     QQuickView view;
-    const auto message = QStringLiteral("This timeline uses color version %1. This version of NodeTool supports up to version 1. Update NodeTool to edit or export it.").arg(version);
-    view.setTitle(QStringLiteral("NodeTool Timeline"));
+    const auto message = QStringLiteral("This timeline uses color version %1. This version of Wisa supports up to version 1. Update Wisa to edit or export it.").arg(version);
+    view.setTitle(QStringLiteral("Wisa Timeline"));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     view.rootContext()->setContextProperty(QStringLiteral("unsupportedColorVersionMessage"), message);
     view.loadFromModule("NodeTool.Timeline", "UnsupportedColorVersion");
@@ -827,7 +827,7 @@ int main(int argc, char** argv) {
     const nt::server::AssetCacheRoot assetCache(nt::server::timelineCacheDirectory());
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("NodeTool timeline editor, native prototype"));
+    parser.setApplicationDescription(QStringLiteral("Wisa timeline editor, native prototype"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("fixture"), QStringLiteral("Timeline JSON file"));
@@ -972,7 +972,7 @@ int main(int argc, char** argv) {
                 sources[0] = QString::fromStdString(localDatastoreConfig.timelineLabel);
             }
         } else {
-            // A NodeTool server that owns the folder serves the timeline (D2),
+            // A Wisa server that owns the folder serves the timeline (D2),
             // pinned to the lock holder's instance. Every other failure ends the start.
             std::fprintf(stderr, "error: %s: %s\n", qPrintable(nt::app::localOpenErrorCode(openedLocal.failure)),
                          qPrintable(openedLocal.error));

@@ -21,7 +21,7 @@ namespace {
 // A timeline larger than this shows no summary rather than parse on the UI thread.
 constexpr qint64 TimelineLimit = 2 * 1024 * 1024;
 constexpr auto Root = ".";
-// NodeTool's own data at the folder root (isReservedProjectEntry in
+// Wisa's own data at the folder root (isReservedProjectEntry in
 // the web projectFolderPaths.ts).
 constexpr auto Reserved = ".nodetool";
 

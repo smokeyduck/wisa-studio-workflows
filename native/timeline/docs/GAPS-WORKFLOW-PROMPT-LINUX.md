@@ -62,7 +62,7 @@ Steps:
 
 Rules for all agents:
 - Never open a window on the user's display and never play sound. Run every GUI process under xvfb-run or with QT_QPA_PLATFORM=offscreen. Unset DISPLAY and WAYLAND_DISPLAY in every agent shell before a test. For audio, use the dry-run and file-output modes of the app only.
-- Never send a request to a NodeTool server that the user runs (port 7777). For a server, use scripts/scratch-server.mjs with a fresh SECRETS_MASTER_KEY on another port.
+- Never send a request to a Wisa server that the user runs (port 7777). For a server, use scripts/scratch-server.mjs with a fresh SECRETS_MASTER_KEY on another port.
 - Edit only the worktrees of this run. Never edit web/ or packages/. They are the reference.
 - Commit in each package worktree. Do not add a co-author line to a commit. Do not push. Do not start CI.
 - Remove a package worktree and its build directory after its merge. Keep at least 20 GB of free disk space.

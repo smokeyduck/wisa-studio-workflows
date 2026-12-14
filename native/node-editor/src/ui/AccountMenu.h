@@ -21,7 +21,7 @@ using AskServerAddress = std::function<QString()>;
 
 // Appends the account entries to `menu`. With null `servers` it adds nothing.
 // The entries follow the current account each time `menu` opens:
-//   signed out  Sign In to NodeTool Cloud…
+//   signed out  Sign In to Wisa Cloud…
 //   signing in  Cancel Sign-In
 //   signed in   Signed in as <name> (disabled), Sign Out
 // and a Cloud Server submenu that switches servers and offers Sign In to

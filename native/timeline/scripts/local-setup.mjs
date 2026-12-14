@@ -1,4 +1,4 @@
-// The local setup of NodeTool Timeline, shared by run.mjs and ui-drive.mjs:
+// The local setup of Wisa Timeline, shared by run.mjs and ui-drive.mjs:
 // the build folder, the built binaries, and the environment in which the
 // daemon owns the local data (NODETOOL_DAEMON=1) and the provider sidecar
 // (packages/sidecar/dist/sidecar.mjs, on this Node) runs generations.

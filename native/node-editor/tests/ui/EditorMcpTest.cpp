@@ -39,7 +39,7 @@ public:
     explicit RelayClient(const QString &app) {
         m_process.setProgram(QStringLiteral(NT_MCP_RELAY));
         m_process.setArguments({QStringLiteral("--app"), app, QStringLiteral("--title"),
-                                QStringLiteral("NodeTool Node Editor"), QStringLiteral("--no-sidecar")});
+                                QStringLiteral("Wisa Node Editor"), QStringLiteral("--no-sidecar")});
         m_process.setProcessChannelMode(QProcess::ForwardedErrorChannel);
         m_process.start();
     }

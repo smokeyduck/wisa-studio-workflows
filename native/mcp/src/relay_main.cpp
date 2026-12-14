@@ -4,7 +4,7 @@
 // no app runs. Ships beside the app, in Contents/Helpers on macOS, so a
 // client config names a stable path.
 //
-//   nodetool-mcp-relay [--app timeline] [--title "NodeTool Timeline"] [--data-dir DIR] [--no-sidecar]
+//   nodetool-mcp-relay [--app timeline] [--title "Wisa Timeline"] [--data-dir DIR] [--no-sidecar]
 #include "nodetool/mcp/relay.h"
 #if defined(NODETOOL_MCP_HAS_SIDECAR)
 #include "nodetool/mcp/sidecar.h"
@@ -23,7 +23,7 @@ int main(int argc, char** argv) try {
     transport::useUtf8Paths();
     const std::vector<std::string> args = transport::utf8Arguments(argc, argv);
     std::string app = "timeline";
-    std::string title = "NodeTool Timeline";
+    std::string title = "Wisa Timeline";
     std::filesystem::path dataDir;
     bool useSidecar = true;
     for (std::size_t i = 1; i < args.size(); ++i) {
@@ -36,7 +36,7 @@ int main(int argc, char** argv) try {
         } else if (args[i] == "--no-sidecar") {
             useSidecar = false;
         } else if (args[i] == "--help") {
-            std::fputs("nodetool-mcp-relay [--app timeline] [--title \"NodeTool Timeline\"] [--data-dir DIR] [--no-sidecar]\n", stdout);
+            std::fputs("nodetool-mcp-relay [--app timeline] [--title \"Wisa Timeline\"] [--data-dir DIR] [--no-sidecar]\n", stdout);
             return 0;
         } else {
             std::fprintf(stderr, "nodetool-mcp-relay: unknown argument %s\n", args[i].c_str());

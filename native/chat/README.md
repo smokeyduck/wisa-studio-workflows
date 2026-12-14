@@ -19,7 +19,7 @@ Measured results and remaining acceptance work are in
 | Target | Kind | Purpose |
 | --- | --- | --- |
 | `nodetool_chat` | Static library + QML module (`NodeTool.Chat`) | Models (`ThreadModel`, `MessageModel`, `Markdown`, `RichContent`, `PlanDocument`), runtime (`ChatSession`, `ComposerRules`, `CodeHighlighter`), `ChatClient`, `ChatBackend`, and `ScriptedChatBackend`. |
-| `nodetool-chat` | App executable (`.app` bundle on macOS, `WIN32_EXECUTABLE` on Windows) | Standalone chat client connecting to a NodeTool server, plus `--replay` and `--screenshot` CLI modes. |
+| `nodetool-chat` | App executable (`.app` bundle on macOS, `WIN32_EXECUTABLE` on Windows) | Standalone chat client connecting to a Wisa server, plus `--replay` and `--screenshot` CLI modes. |
 | `nodetool_chat_cli_backends` | Static library (QtCore only) | Backends that run each turn through an installed agent CLI: `CliChatBackend` and its `ClaudeAgentChatBackend`, `CodexChatBackend`, and `AntigravityChatBackend` subclasses. |
 | `nodetool_chat_appearance` | Static library | `AppearanceSettings`, shared with the test app. |
 | `tests/` (`BUILD_TESTING=ON`) | CTest targets + Jest suite | Model, QuickTest, transport, client, UI benchmark, appearance, scripted and CLI backend tests, and TypeScript fixture conformance. |

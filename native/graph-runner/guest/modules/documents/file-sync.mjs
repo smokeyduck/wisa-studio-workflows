@@ -183,7 +183,7 @@ const workflowFileAdapter = {
       user_id: row.user_id,
       name: replaced ? "File edit replaced by a save" : "Before file edit",
       description: replaced
-        ? "The graph of the workflow file that a save in NodeTool replaced"
+        ? "The graph of the workflow file that a save in Wisa replaced"
         : "The workflow as it was before its file was edited",
       graph: row.graph,
       version: await WorkflowVersion.nextVersion(row.id),

@@ -2,7 +2,7 @@
 // juce/source/ui/ParameterSource.h. The live modulation and automation feeds
 // are dropped: the native instruments have no mod matrix.
 // FableSynth is published under PolyForm Noncommercial 1.0.0. Its author, who
-// also maintains NodeTool, contributes this code to NodeTool under NodeTool's
+// also maintains Wisa, contributes this code to Wisa under Wisa's
 // licence (AGPL-3.0).
 #pragma once
 

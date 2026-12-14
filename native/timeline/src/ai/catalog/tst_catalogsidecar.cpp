@@ -1,4 +1,4 @@
-// The model picker of a local project, with no NodeTool server: its list comes
+// The model picker of a local project, with no Wisa server: its list comes
 // from the Providers group of the host's Services, which reaches the provider
 // sidecar (nodetool/app_host/endpoint.h). The sidecar serves the full server's
 // model procedures. The sidecar is tests/sidecar_stub.mjs with the

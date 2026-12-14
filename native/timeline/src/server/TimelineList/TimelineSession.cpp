@@ -76,8 +76,8 @@ void TimelineSession::updateWindowTitle() {
         return;
     }
     const QString name = m_model.name();
-    m_window->setTitle(name.isEmpty() ? QStringLiteral("NodeTool Timeline")
-                                      : QStringLiteral("NodeTool Timeline — %1").arg(name));
+    m_window->setTitle(name.isEmpty() ? QStringLiteral("Wisa Timeline")
+                                      : QStringLiteral("Wisa Timeline — %1").arg(name));
 }
 
 void TimelineSession::installAutosave(const SaveTarget& target, const QString& baseUpdatedAt) {
@@ -299,8 +299,8 @@ bool TimelineSession::switchToLocalFile(const QString& filePath, nt::app::Prefer
     const auto loaded = nt::loadTimelineFile(canonical);
     if (!loaded.timeline) {
         if (loaded.unsupportedColorSpaceVersion) {
-            fail(QStringLiteral("This timeline uses color version %1. This version of NodeTool supports up to version "
-                                "1. Update NodeTool to edit or export it.")
+            fail(QStringLiteral("This timeline uses color version %1. This version of Wisa supports up to version "
+                                "1. Update Wisa to edit or export it.")
                      .arg(loaded.unsupportedColorSpaceVersionText));
         } else {
             fail(loaded.error.isEmpty() ? QStringLiteral("Could not open the timeline file.") : loaded.error);
@@ -338,8 +338,8 @@ void TimelineSession::finishSwitch(const QUrl& server, const QString& timelineId
                                    ServerOpenResult opened, std::shared_ptr<TimelineHost> host) {
     if (!opened.timeline) {
         if (opened.unsupportedColorSpaceVersion) {
-            fail(QStringLiteral("This timeline uses color version %1. This version of NodeTool supports up to version "
-                                "1. Update NodeTool to edit or export it.")
+            fail(QStringLiteral("This timeline uses color version %1. This version of Wisa supports up to version "
+                                "1. Update Wisa to edit or export it.")
                      .arg(opened.unsupportedColorSpaceVersionText));
         } else {
             fail(opened.error.isEmpty() ? QStringLiteral("Could not open the timeline.") : opened.error);

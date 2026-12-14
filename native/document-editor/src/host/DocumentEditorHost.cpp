@@ -163,7 +163,7 @@ Result<DocumentHostServices> openLocalDocumentServices(LocalDocumentHostOptions 
     }
 #else
     if (useDaemon) {
-        return Error{Errc::Unsupported, "This build has no NodeTool daemon client", "NODETOOL_DAEMON"};
+        return Error{Errc::Unsupported, "This build has no Wisa daemon client", "NODETOOL_DAEMON"};
     }
 #endif
     if (!datastore && !useDaemon) {

@@ -24,7 +24,7 @@ Rectangle {
             Layout.fillWidth: true
         }
         Ui.Text {
-            text: "Install missing runtimes on the machine running the NodeTool server. Local servers use the nodetool CLI. For remote servers, run the command on the server host."
+            text: "Install missing runtimes on the machine running the Wisa server. Local servers use the nodetool CLI. For remote servers, run the command on the server host."
             role: Ui.Typography.SansBody
             wrapMode: Text.Wrap
             Layout.fillWidth: true

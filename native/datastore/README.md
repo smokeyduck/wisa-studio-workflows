@@ -1,6 +1,6 @@
 # nodetool_datastore
 
-Shared local SQLite datastore foundation for native NodeTool apps (`native/datastore`). It owns cross-process single-writer locking (`WriterLock`), local write schema verification, dedicated serial QuickJS guest lanes for writes and reads (`WriteLane`, `ReadLane`), and an in-process mutation notification bus (`ChangeBus`), combined under `Datastore`.
+Shared local SQLite datastore foundation for native Wisa apps (`native/datastore`). It owns cross-process single-writer locking (`WriterLock`), local write schema verification, dedicated serial QuickJS guest lanes for writes and reads (`WriteLane`, `ReadLane`), and an in-process mutation notification bus (`ChangeBus`), combined under `Datastore`.
 
 Consumers are `nodetool_documents_local` (`LocalDocuments`), `nodetool_rows_local` (`LocalRows`), `settings::module` (via `Datastore::writeCaller()`), and native app hosts (`native/timeline`, `native/chat`). The library is Qt-free (`CMAKE_AUTOMOC/AUTOUIC/AUTORCC OFF`), network-free (`NODETOOL_GRAPH_RUNNER_ENABLE_HTTP OFF` in standalone builds), and keeps QuickJS and SQLite strictly `PRIVATE` so callers depend only on `nodetool_core`.
 

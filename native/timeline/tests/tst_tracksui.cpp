@@ -4312,7 +4312,7 @@ private slots:
                 if (e.action == action) return e;
             return nt::app::ShellMenuEntry{};
         };
-        QCOMPARE(nt::app::shellEntryLabel(entry("accountSignIn"), context), QStringLiteral("Sign In to NodeTool Cloud…"));
+        QCOMPARE(nt::app::shellEntryLabel(entry("accountSignIn"), context), QStringLiteral("Sign In to Wisa Cloud…"));
         QVERIFY(entry("accountOtherServer").enabled(context));
         QVERIFY(!entry("accountSwitchServer").enabled(context));
         QVERIFY(!entry("shareTimeline").enabled(context));

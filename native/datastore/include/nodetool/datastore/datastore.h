@@ -169,7 +169,7 @@ struct DatastoreOptions {
     // Data folder holding the database and `writer.lock`.
     // When `database` is empty and `dataDir` is set, defaults to `dataDir / "nodetool.sqlite3"`.
     std::filesystem::path dataDir;
-    // Explicit path to the NodeTool SQLite database file.
+    // Explicit path to the Wisa SQLite database file.
     std::filesystem::path database;
     // Optional directory containing `documents.bin` and `documents.manifest.json`.
     std::filesystem::path writeModuleDir;

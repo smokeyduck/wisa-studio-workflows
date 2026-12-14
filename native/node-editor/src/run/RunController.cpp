@@ -35,7 +35,7 @@ QString &dataDirOption() {
   static QString path;
   return path;
 }
-// The NodeTool data directory, as getNodetoolDataDir in packages/config.
+// The Wisa data directory, as getNodetoolDataDir in packages/config.
 QString nodetoolDataDir() {
   if (!dataDirOption().trimmed().isEmpty()) { return dataDirOption().trimmed(); }
   if (const auto env = qEnvironmentVariable("NODETOOL_DATA_DIR").trimmed(); !env.isEmpty()) { return env; }
@@ -49,7 +49,7 @@ QString nodetoolDataDir() {
   return QDir(base).filePath("nodetool");
 }
 // The local user's managed workspace, where the TypeScript server keeps it:
-// NODETOOL_WORKSPACES_DIR, or `workspaces` in the NodeTool data directory,
+// NODETOOL_WORKSPACES_DIR, or `workspaces` in the Wisa data directory,
 // then the local user id.
 QString localWorkspaceDir() {
   auto root = qEnvironmentVariable("NODETOOL_WORKSPACES_DIR").trimmed();
@@ -57,7 +57,7 @@ QString localWorkspaceDir() {
   return QDir(root).filePath("1");
 }
 // The local server's asset store, as getDefaultAssetsPath in packages/config:
-// ASSET_FOLDER, STORAGE_PATH, or `assets` in the NodeTool data directory.
+// ASSET_FOLDER, STORAGE_PATH, or `assets` in the Wisa data directory.
 QString localAssetDir() {
   for (const auto *name : {"ASSET_FOLDER", "STORAGE_PATH"}) {
     const auto value = qEnvironmentVariable(name).trimmed();

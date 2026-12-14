@@ -49,7 +49,7 @@ Ui.Dialog {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             tone: Ui.Text.Secondary
-            text: qsTr("Paste a key from your account with an AI provider. It is kept on your NodeTool server, and the provider's models then appear in the model menu.")
+            text: qsTr("Paste a key from your account with an AI provider. It is kept on your Wisa server, and the provider's models then appear in the model menu.")
         }
         Ui.Text { text: qsTr("Provider"); role: Ui.Typography.SansLabel }
         Ui.Select {

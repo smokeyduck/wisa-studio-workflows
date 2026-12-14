@@ -110,7 +110,7 @@ validation. Revisions increase on edits, undo, and redo. Undo/redo retain at mos
 64 document states within an 8 MiB history budget. Normalized documents are
 limited to 4 MiB. Inverse operations currently use a validated document
 replacement, preserving the document identity and assigning the next revision.
-The worker edits drafts. NodeTool's host owns durable save and authorization.
+The worker edits drafts. Wisa's host owns durable save and authorization.
 A save supplies the durable base revision and a newer draft revision. Edits,
 undo, and redo may advance the draft several times before a save. Persistence
 compares the durable base and preserves the accepted draft revision. Retrying a
@@ -314,7 +314,7 @@ Serve the complete exported directory over HTTPS or localhost HTTP. Asset hash
 verification needs the browser's secure-context Web Crypto API. `file:` URLs cannot
 load module workers. Browsers need WebAssembly, module workers, and WebGL2.
 Audio requires a gesture. Playing uses local files only and needs no
-NodeTool process, SDK, provider key, or external CDN. The page's Content Security
+Wisa process, SDK, provider key, or external CDN. The page's Content Security
 Policy allows same-origin workers, fetches and scripts with `wasm-unsafe-eval`,
 and blob URLs for decoded media. A stricter hosting policy must preserve those
 capabilities. Startup failures appear in the status element with serving and

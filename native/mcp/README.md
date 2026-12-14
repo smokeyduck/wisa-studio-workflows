@@ -1,7 +1,7 @@
 # native/mcp
 
 Qt-free C++ Model Context Protocol (MCP) server, QuickJS `execute_code` runner,
-and stdio relay (`nodetool-mcp-relay`) for native NodeTool applications.
+and stdio relay (`nodetool-mcp-relay`) for native Wisa applications.
 
 ## Targets
 

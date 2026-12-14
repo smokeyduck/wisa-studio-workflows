@@ -8,10 +8,10 @@
 //   1. validates the fixture with the protocol's Zod schema,
 //   2. imports each clip's `mediaPath` file as an asset into a scratch store
 //      (a folder of its own under build/golden/store: its own SQLite file and
-//      asset folder, so the user's NodeTool data and other runs are never
+//      asset folder, so the user's Wisa data and other runs are never
 //      touched),
 //   It deletes only folders it created (they hold a marker file), and it
-//   refuses an --out that overlaps the NodeTool data, asset or database
+//   refuses an --out that overlaps the Wisa data, asset or database
 //   folder, the fixture folder, the sources (outside build/), or the repo.
 //   3. writes a copy of the fixture with those asset ids as `currentAssetId`,
 //   4. renders the chosen frames as PNG stills with that store,
@@ -77,12 +77,12 @@ function claimRunDir(dir) {
 const args = parseArgs(process.argv.slice(2));
 const store = path.join(root, "build", "golden", "store");
 
-// The real NodeTool paths, read before this process points them at the store.
+// The real Wisa paths, read before this process points them at the store.
 const { getNodetoolDataDir, getDefaultAssetsPath, getDefaultDbPath } = await import("@nodetool-ai/config");
 const protectedPaths = [
-  ["the NodeTool data folder", getNodetoolDataDir()],
-  ["the NodeTool asset folder", getDefaultAssetsPath()],
-  ["the NodeTool database folder", path.dirname(getDefaultDbPath())],
+  ["the Wisa data folder", getNodetoolDataDir()],
+  ["the Wisa asset folder", getDefaultAssetsPath()],
+  ["the Wisa database folder", path.dirname(getDefaultDbPath())],
   ["the fixture folder", path.dirname(args.fixture)],
   ["the native/timeline sources", root],
   ["the repository", repoRoot]
@@ -110,7 +110,7 @@ process.on("exit", () => {
   }
 });
 claimRunDir(args.out);
-// Set before any NodeTool package reads its paths.
+// Set before any Wisa package reads its paths.
 const storeEnv = { DB_PATH: path.join(runStore, "nodetool.sqlite3"), ASSET_FOLDER: path.join(runStore, "assets") };
 Object.assign(process.env, storeEnv);
 

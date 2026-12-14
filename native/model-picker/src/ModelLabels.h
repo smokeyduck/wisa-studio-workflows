@@ -45,7 +45,7 @@ inline QString genericProviderName(const QString& provider) {
         {"trellis-2", "Trellis 2"}, {"trellis_2", "Trellis 2"}, {"trellis2", "Trellis 2"},
         {"triposr", "TripoSR"}, {"tripo_sr", "TripoSR"}, {"shap_e", "Shap-E"}, {"shap-e", "Shap-E"},
         {"point_e", "Point-E"}, {"point-e", "Point-E"}, {"meshy", "Meshy AI"}, {"meshy-ai", "Meshy AI"},
-        {"nodetool", "NodeTool"}, {"rodin", "Rodin AI"}, {"rodin-ai", "Rodin AI"}, {"mlx", "MLX"},
+        {"nodetool", "Wisa"}, {"rodin", "Rodin AI"}, {"rodin-ai", "Rodin AI"}, {"mlx", "MLX"},
         {"wangp", "Wan2GP"}, {"whisper_cpp", "whisper.cpp"}, {"whisper_cpp_server", "whisper.cpp server"},
         {"stable_diffusion_cpp", "sd.cpp"}, {"node_llama_cpp", "llama.cpp"}, {"node-llama-cpp", "llama.cpp"},
         {"llama_cpp", "llama-server"}, {"llama-cpp", "llama-server"}, {"llamacpp", "llama-server"},

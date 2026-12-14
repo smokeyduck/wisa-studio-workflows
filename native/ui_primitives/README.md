@@ -1,6 +1,6 @@
 # Native UI primitives
 
-`NodeTool.UiPrimitives` is a static Qt Quick presentation module (Qt 6.12, C++20) providing themed controls, surfaces, overlays, feedback elements, and typography for native NodeTool panels. It has no dependency on feature modules, backend services, web assets, or npm.
+`NodeTool.UiPrimitives` is a static Qt Quick presentation module (Qt 6.12, C++20) providing themed controls, surfaces, overlays, feedback elements, and typography for native Wisa panels. It has no dependency on feature modules, backend services, web assets, or npm.
 
 ## Targets and integration
 

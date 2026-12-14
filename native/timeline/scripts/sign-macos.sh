@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Signs a packaged NodeTool Timeline bundle with a Developer ID identity,
+# Signs a packaged Wisa Timeline bundle with a Developer ID identity,
 # notarizes it and staples the ticket. The release workflow runs it after
 # check-package-macos.sh, which refuses an identity signature.
 #

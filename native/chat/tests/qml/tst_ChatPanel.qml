@@ -474,7 +474,7 @@ TestCase {
     function test_linkColours() {
         testDriver.replay("link-colours")
         // Pages split by layout, which differs between platforms, so match the Markdown page by its start.
-        const source = "## Markdown colours\n\n[NodeTool](https://nodetool.ai) with"
+        const source = "## Markdown colours\n\n[Wisa](https://nodetool.ai) with"
         tryVerify(() => findTextStarting(panel, source) !== null)
         const area = findTextStarting(panel, source)
         const original = Ui.Theme.preference
@@ -614,7 +614,7 @@ TestCase {
         tryVerify(() => findVisible(panel, "toolDetails_dddddddddddddddddddddddddddddddd") !== null)
         clickSettled("toolDetails_dddddddddddddddddddddddddddddddd")
         tryVerify(() => findVisible(panel, "searchResult_1") !== null)
-        tryVerify(() => findText(findVisible(panel, "searchResult_0"), "NodeTool") !== null)
+        tryVerify(() => findText(findVisible(panel, "searchResult_0"), "Wisa") !== null)
         tryVerify(() => findText(findVisible(panel, "searchResult_0"), "nodetool.ai") !== null)
         verify(findText(findVisible(panel, "searchResult_1"), "Getting started") !== null)
         verify(findVisible(panel, "toolResult_dddddddddddddddddddddddddddddddd") === null)

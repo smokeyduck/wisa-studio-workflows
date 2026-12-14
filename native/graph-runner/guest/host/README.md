@@ -44,7 +44,7 @@ bundled code imports from it:
 | `host` | Forwards to C++ host operations through `media-native.mjs`. | each `__host.<ns>.<op>` it calls |
 | `unavailable` | Not provided. | a reason and a note |
 
-The reasons are `server-only` (a NodeTool server service, process or
+The reasons are `server-only` (a Wisa server service, process or
 account), `python` (the Python bridge), `host-binary` (a host program),
 `native-addon` (a native addon or WebAssembly module), `kernel` (the
 TypeScript workflow kernel, which the C++ kernel replaces) and

@@ -52,7 +52,7 @@ public:
         // Who owns the local database. Auto follows NODETOOL_DAEMON=1.
         nodetool::app::LocalOwner owner = nodetool::app::LocalOwner::Auto;
         // Holds nodetool.sqlite3 and writer.lock. Empty uses NODETOOL_DATA_DIR
-        // or the shared NodeTool data folder (~/.local/share/nodetool).
+        // or the shared Wisa data folder (~/.local/share/nodetool).
         QString dataDir;
         // Holds documents.bin, reads.bin and their manifests. Empty finds them
         // beside the executable, as the build stages them.

@@ -207,7 +207,7 @@ private:
 constexpr uint64_t kRemoveWorkspaceBytes = kMaxRemoveDepth * sizeof(RemoveLevel) + sizeof(DirBatch) +
                                            DirBatch::kStreamBytes + 2 * (PATH_MAX + 1);
 
-const char* kHoldsReserved = "it holds a .nodetool/ directory: NodeTool's own files or the folder of another project";
+const char* kHoldsReserved = "it holds a .nodetool/ directory: Wisa's own files or the folder of another project";
 
 // Whether `name` is `.nodetool`, compared without case as host/paths.cpp
 // compares a path segment.
@@ -635,7 +635,7 @@ struct FileGrants {
   }
 
   // Throws EACCES when the directory `real` in a guarded root holds a
-  // `.nodetool` directory at any depth: NodeTool's own files, or the folder
+  // `.nodetool` directory at any depth: Wisa's own files, or the folder
   // of another project, which a Personal workspace can hold. Moving or
   // removing the tree would take it along, so the whole operation is refused
   // before anything changes, as StorageWorkspace.move refuses it.

@@ -1,4 +1,4 @@
-# NodeTool Dock (`native/dock`)
+# Wisa Dock (`native/dock`)
 
 Four-region panel docking layout engine and Qt Quick UI module (`NodeTool.Dock`). It provides a pure C++20 layout state machine, a stateful Qt Quick store with workspace presets and persistence hooks, drag-and-drop tab/split docking, and geometry-tracked panel hosting (`StablePanelHost`) that keeps hosted QML panel instances alive across layout changes.
 
@@ -140,6 +140,6 @@ python3 native/ui_primitives/tools/check_design.py --strict
 ## Related
 
 - [Native C++ and Qt rules](../AGENTS.md)
-- [NodeTool UI Primitives](../ui_primitives/README.md) ([AGENTS.md](../ui_primitives/AGENTS.md), [DESIGN.md](../ui_primitives/DESIGN.md), [PERFORMANCE.md](../ui_primitives/PERFORMANCE.md))
+- [Wisa UI Primitives](../ui_primitives/README.md) ([AGENTS.md](../ui_primitives/AGENTS.md), [DESIGN.md](../ui_primitives/DESIGN.md), [PERFORMANCE.md](../ui_primitives/PERFORMANCE.md))
 - [Native Game Editor](../game/README.md)
 - [Native Architecture Overview](../../docs/native-architecture.md)

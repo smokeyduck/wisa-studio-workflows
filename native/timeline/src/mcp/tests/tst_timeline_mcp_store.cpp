@@ -249,7 +249,7 @@ private slots:
         QVERIFY(store.dispatch(*m_catalog.find("storyboards", "render_stills"), Json{{"storyboard_id", "x"}}, m_target,
                                [&server](Json r) { server = std::move(r); }));
         QVERIFY(waitFor([&server] { return server.has_value(); }));
-        QCOMPARE(errorOf(*server), std::string("This needs a NodeTool server."));
+        QCOMPARE(errorOf(*server), std::string("This needs a Wisa server."));
     }
 
     void uploadsFilesAndBase64() {
@@ -515,7 +515,7 @@ private slots:
                                                           Json{{"op", "render_shot"}, {"target", 0}}})}});
         QVERIFY2(edited.value("ok", false), edited.dump().c_str());
         QCOMPARE(edited.value("failed", -1), 1);
-        QCOMPARE(edited.at("results").at(1).value("error", std::string()), std::string("This op needs a NodeTool server"));
+        QCOMPARE(edited.at("results").at(1).value("error", std::string()), std::string("This op needs a Wisa server"));
         const Json after = run("storyboards", "get", Json{{"storyboard_id", boardId}});
         QCOMPARE(after.at("shots").at(0).value("action", std::string()), std::string("A fox sleeps"));
         QCOMPARE(after.at("shots").at(0).at("camera").value("framing", std::string()), std::string("wide"));

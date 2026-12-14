@@ -33,7 +33,7 @@ function(nt_server_tests)
         NT_COLOR_VERSION_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/../../packages/timeline/tests/fixtures/working-color-space-versions.json")
     add_dependencies(tst_colorspaceversion nodetool-timeline)
 
-    # Autosave test against an in-process HTTP server (no NodeTool server).
+    # Autosave test against an in-process HTTP server (no Wisa server).
     foreach(test_name tst_autosave)
         nt_qt_test(${test_name} LIBS timeline_server Qt6::Test)
         set_tests_properties(${test_name} PROPERTIES LABELS loopback ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

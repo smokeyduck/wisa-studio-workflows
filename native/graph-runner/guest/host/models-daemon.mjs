@@ -1,4 +1,4 @@
-// The model service of a run whose database a NodeTool daemon owns
+// The model service of a run whose database a Wisa daemon owns
 // (docs/plans/native-apps/daemon.md, section 10, and sidecar.md 3.3). No
 // repository and no SQLite handle exist here. The mapping of each method onto
 // daemon calls is the store of @nodetool-ai/daemon-store, which a Node host

@@ -1,6 +1,6 @@
 # native/daemon
 
-`nodetool-daemon` is the local data owner for native NodeTool applications and
+`nodetool-daemon` is the local data owner for native Wisa applications and
 the provider sidecar. It holds the single writer lock on the local SQLite
 database, serves documents, rows, assets, projects, settings, and encrypted
 secrets over a same-user Unix domain socket (or named pipe), and coordinates

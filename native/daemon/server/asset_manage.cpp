@@ -216,7 +216,7 @@ Refusal keyRefusal(const std::string& path) {
         std::replace(unified.begin(), unified.end(), '\\', '/');
         return gapnames::lower("/" + unified + "/").find("/.nodetool/") != std::string::npos;
     });
-    return refuse(ErrorCode::Validation, reserved ? "Path '" + path + "' is inside .nodetool/, which NodeTool reserves for its own files. Choose another folder."
+    return refuse(ErrorCode::Validation, reserved ? "Path '" + path + "' is inside .nodetool/, which Wisa reserves for its own files. Choose another folder."
                                                   : "Path '" + path + "' is outside the workspace");
 }
 

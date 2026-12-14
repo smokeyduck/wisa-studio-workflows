@@ -42,11 +42,11 @@ RowLayout {
         return true
     }
 
-    // The name a server shows in the menu: NodeTool Cloud for the default,
+    // The name a server shows in the menu: Wisa Cloud for the default,
     // otherwise its host.
     function serverLabel(origin) {
         if (root.servers && origin === root.servers.defaultServer)
-            return "NodeTool Cloud"
+            return "Wisa Cloud"
         return origin.replace(/^https:\/\//, "")
     }
 
@@ -120,7 +120,7 @@ RowLayout {
         iconName: "personOutline"
         variant: Ui.EditorButton.Flat
         density: Ui.EditorButton.Compact
-        accessibleName: root.servers ? "Sign in to " + root.serverLabel(root.servers.currentServer) : "Sign in to NodeTool Cloud"
+        accessibleName: root.servers ? "Sign in to " + root.serverLabel(root.servers.currentServer) : "Sign in to Wisa Cloud"
         onClicked: root.account.signIn()
     }
     Ui.EditorButton {

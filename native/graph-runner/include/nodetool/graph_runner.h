@@ -1,4 +1,4 @@
-// In-process NodeTool graph runner. One worker thread owns the JavaScript
+// In-process Wisa graph runner. One worker thread owns the JavaScript
 // engine and the loaded guest bundle, and runs submitted graphs one at a time
 // in that context. Every method is thread-safe.
 #pragma once
@@ -188,7 +188,7 @@ struct HostOptions {
   // runners, and the runner holds it until it is destroyed.
   std::shared_ptr<host::ProviderJobs> providerJobs;
   std::vector<std::string> providerJobProviders;
-  // The model service of a NodeTool daemon (docs/plans/native-apps/daemon.md,
+  // The model service of a Wisa daemon (docs/plans/native-apps/daemon.md,
   // section 10). When set, the guest opens no model database: every model
   // method of the context is a daemon request through this function, as the
   // host function `models.call` on the asynchronous context transport, so it

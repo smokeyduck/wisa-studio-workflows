@@ -1157,7 +1157,7 @@ void manageOracle() {
     const std::string rowsMine = mapped(sqlText(f.database, query));
     const std::string rowsTheirs = mappedCopy(sqlText(copyDb, query));
     require(!rowsMine.empty() && rowsMine == rowsTheirs, "the rows:\ndaemon\n" + rowsMine + "\nserver\n" + rowsTheirs);
-    // The files and directories of the project folder, NodeTool's own directory aside.
+    // The files and directories of the project folder, Wisa's own directory aside.
     const auto tree = [](const fs::path& root) {
         std::vector<std::string> out;
         for (auto it = fs::recursive_directory_iterator(root); it != fs::recursive_directory_iterator(); ++it) {

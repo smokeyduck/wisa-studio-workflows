@@ -102,7 +102,7 @@ private slots:
         catalog.setMode("huggingface_model");
         catalog.setServices(app::fake::services(providers));
         QTRY_VERIFY_WITH_TIMEOUT(!catalog.loading() && !catalog.error().isEmpty(), 5000);
-        QVERIFY2(catalog.error().contains("NodeTool server"), qPrintable(catalog.error()));
+        QVERIFY2(catalog.error().contains("Wisa server"), qPrintable(catalog.error()));
     }
 
     // Favorites and the selection follow the account key, not the endpoint.

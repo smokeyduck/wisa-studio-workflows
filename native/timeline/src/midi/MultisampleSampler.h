@@ -1,6 +1,6 @@
 #pragma once
 
-// Real-time multisample sampler instrument for the NodeTool timeline.
+// Real-time multisample sampler instrument for the Wisa timeline.
 // Reuses the voice/stealing/declick architecture of DrumSampler with full
 // key+velocity zone mapping, pre-bandlimited octave mipmaps + continuous
 // Kaiser-windowed sinc pitch tracking, one-shot and crossfaded sustain loops,
@@ -48,7 +48,7 @@ struct SamplerZoneSpec {
     std::string name;
     std::string assetId;            // 32-hex asset id, or empty when using mediaPath
     std::string mediaPath;          // project-relative or local audio file path
-    int rootNote = 60;              // 0..127 (C3 = 60 per NodeTool octave convention)
+    int rootNote = 60;              // 0..127 (C3 = 60 per Wisa octave convention)
     int lowNote = 0;                // 0..127
     int highNote = 127;             // 0..127
     int lowVelocity = 0;            // 0..127

@@ -922,7 +922,7 @@ Item {
         show(window, editor.get(), 1400, 800);
         session.setWindow(&window);
 
-        QCOMPARE(window.title(), QStringLiteral("NodeTool Timeline — First Cut"));
+        QCOMPARE(window.title(), QStringLiteral("Wisa Timeline — First Cut"));
         QCOMPARE(editor->property("saver").value<QObject*>(), session.autosave());
         auto* projectButton = item(editor.get(), "documentProjectButton");
         QVERIFY(projectButton);
@@ -969,7 +969,7 @@ Item {
         QVERIFY(!session.autosaveController()->dirty());
         QVERIFY(autosaveSpy.count() >= 2);
         QCOMPARE(editor->property("saver").value<QObject*>(), session.autosave());
-        QCOMPARE(window.title(), QStringLiteral("NodeTool Timeline — Second Cut"));
+        QCOMPARE(window.title(), QStringLiteral("Wisa Timeline — Second Cut"));
         QTRY_COMPARE(projectButton->property("text").toString(), QStringLiteral("Beta"));
         auto* folder = editor->property("projectFolder").value<ProjectFolderState*>();
         QVERIFY(folder);
@@ -992,7 +992,7 @@ Item {
         QVERIFY(session.switchError().contains(QStringLiteral("color version 2")));
         QCOMPARE(model.timelineId(), QStringLiteral("t2"));
         QCOMPARE(session.autosaveController(), keptAutosave);
-        QCOMPARE(window.title(), QStringLiteral("NodeTool Timeline — Second Cut"));
+        QCOMPARE(window.title(), QStringLiteral("Wisa Timeline — Second Cut"));
     }
     // WP2.13: another app holds the project. Opening another timeline of the
     // same project in place keeps the timeline read-only, because the lock's

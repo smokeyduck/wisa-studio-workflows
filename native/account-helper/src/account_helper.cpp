@@ -835,7 +835,7 @@ struct AccountHelper::Core : std::enable_shared_from_this<Core> {
       serverEndAgain = serverEndRunning;
       if (!saved) {
         message = "The sign-out could not be saved on this computer. This app no longer uses the sign-in. "
-                  "Restart the other NodeTool apps so they stop using it too.";
+                  "Restart the other Wisa apps so they stop using it too.";
       }
       emitStateLocked(lock);
     }

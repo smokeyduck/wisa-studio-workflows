@@ -36,7 +36,7 @@ nodetool::files::DaemonCall daemonCall(std::weak_ptr<nodetool::daemon::Client> w
         const auto client = weak.lock();
         auto json = nlohmann::json::parse(params, nullptr, false);
         if (!client || !json.is_object()) {
-            out.complete(nodetool::Error{nodetool::Errc::Offline, "the NodeTool daemon is not connected", {}});
+            out.complete(nodetool::Error{nodetool::Errc::Offline, "the Wisa daemon is not connected", {}});
             return result;
         }
         using Callback = std::stop_callback<std::function<void()>>;

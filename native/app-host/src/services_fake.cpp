@@ -81,7 +81,7 @@ std::optional<Error> FakeProviders::take(const std::string& procedure) {
     // The fake answers, so it now counts as running.
     m_ready = true;
     if (m_unsupported.contains(procedure)) {
-        return Error{Errc::Unsupported, "This needs a NodeTool server.", procedure};
+        return Error{Errc::Unsupported, "This needs a Wisa server.", procedure};
     }
     const auto found = m_failures.find(procedure);
     if (found == m_failures.end()) return std::nullopt;

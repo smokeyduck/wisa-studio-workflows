@@ -1,6 +1,6 @@
 #pragma once
 // Hosts third-party VST3/AU instruments and audio effects for another application
-// (NodeTool's timeline). The host renders note events or processes stereo audio
+// (Wisa's timeline). The host renders note events or processes stereo audio
 // offline into PCM and opens a plug-in's own editor window, so the caller never
 // loads native plug-in code into its own process: a crashing plug-in takes down
 // only this helper.

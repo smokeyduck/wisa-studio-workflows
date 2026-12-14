@@ -37,14 +37,14 @@ using namespace std::chrono_literals;
 
 namespace {
 
-const QString kBusy = QStringLiteral("Another agent call is running in NodeTool Timeline; retry in a few seconds.");
+const QString kBusy = QStringLiteral("Another agent call is running in Wisa Timeline; retry in a few seconds.");
 
 // An MCP client over the relay's stdio. Test thread only.
 class RelayClient {
 public:
     explicit RelayClient(const QString& app) {
         m_process.setProgram(QStringLiteral(NT_MCP_RELAY));
-        m_process.setArguments({QStringLiteral("--app"), app, QStringLiteral("--title"), QStringLiteral("NodeTool Timeline")});
+        m_process.setArguments({QStringLiteral("--app"), app, QStringLiteral("--title"), QStringLiteral("Wisa Timeline")});
         m_process.setProcessChannelMode(QProcess::ForwardedErrorChannel);
         m_process.start();
     }
@@ -346,7 +346,7 @@ private slots:
         window.host->stop();
         const auto answer = client.await(2);
         QVERIFY(isError(answer));
-        QVERIFY2(text(answer).contains("The user pressed Stop in NodeTool Timeline") && text(answer).contains("1 edit landed"),
+        QVERIFY2(text(answer).contains("The user pressed Stop in Wisa Timeline") && text(answer).contains("1 edit landed"),
                  qPrintable(text(answer)));
         QVERIFY(!window.host->callRunning());
         stack->undo();
@@ -414,7 +414,7 @@ private slots:
         // A forwarded provider tool takes the endpoint's own check. With no project open, it says so.
         answer = direct(6, "find_model", {{"capability", "text_to_image"}, {"provider", "fal_ai"}});
         QVERIFY(isError(answer));
-        QVERIFY2(text(answer).contains("No project is open in NodeTool Timeline"), qPrintable(text(answer)));
+        QVERIFY2(text(answer).contains("No project is open in Wisa Timeline"), qPrintable(text(answer)));
     }
 
     // `nodetool mcp install --timeline` clients list the tools through the

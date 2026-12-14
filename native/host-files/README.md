@@ -7,7 +7,7 @@ across local and remote projects:
 - **Local** (`src/local_files.cpp`, `src/local_folder.cpp`) — accesses project
   folders on local disk and checks project root boundaries.
 - **Remote** (`src/server_files.cpp`) — forwards file operations over
-  `nodetool_server_session` to a NodeTool server.
+  `nodetool_server_session` to a Wisa server.
 - **Fake** (`src/fake_files.cpp`) — scripted in-memory implementation for unit
   tests (`include/nodetool/host_files/files_fake.h`).
 

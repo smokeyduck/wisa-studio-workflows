@@ -33,7 +33,7 @@ constexpr std::array<const char*, 2> kRouting{"project", "timeline_id"};
 constexpr const char* kProtocolVersion = "2025-06-18";
 constexpr int kMaxListPages = 20;
 constexpr std::size_t kMaxQuotedBody = 300;
-constexpr const char* kNoProject = "No project is open in NodeTool Timeline. Open one, then retry.";
+constexpr const char* kNoProject = "No project is open in Wisa Timeline. Open one, then retry.";
 constexpr const char* kProjectChanged = "The open project changed. Retry.";
 
 std::string errorText(const nodetool::Error& error) {
@@ -419,7 +419,7 @@ void TimelineMcpProxy::callTool(const std::string& name, Json arguments, core::T
               // NOLINTNEXTLINE(bugprone-exception-escape): the closure's implicit move moves a string and a std::function, which do not throw
               [name, done = std::move(done)](State& s, State::Response response) {
                   if (const auto* why = std::get_if<std::string>(&response)) {
-                      done(core::errorResult(name + " did not reach NodeTool's provider tools: " + *why));
+                      done(core::errorResult(name + " did not reach Wisa's provider tools: " + *why));
                       return;
                   }
                   // The endpoint answered, so it runs: a list that failed before can be read now.

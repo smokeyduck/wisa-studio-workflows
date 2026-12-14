@@ -34,7 +34,7 @@ namespace core = nodetool::mcp;
 using nodetool::mcp::Json;
 
 constexpr std::string_view kToolPrefix = "ui_";
-constexpr const char *kAppTitle = "NodeTool Node Editor";
+constexpr const char *kAppTitle = "Wisa Node Editor";
 constexpr const char *kRunWorkflowTool = "run_workflow";
 constexpr std::chrono::seconds kFirstListWait{10};
 constexpr std::array<std::string_view, 2> kBinding{"project", "workflow_id"};
@@ -84,7 +84,7 @@ Json directRunWorkflowTool() {
           {"wait", {{"type", "boolean"}, {"description", "Wait for the run to complete before returning."}}},
           {"timeout_seconds", {{"type", "integer"}, {"description", "Max wait seconds when wait is true (1-1800)."}}}}},
         {"additionalProperties", false}};
-    std::string description = "Run the open workflow in NodeTool Node Editor.";
+    std::string description = "Run the open workflow in Wisa Node Editor.";
     for (const auto &entryVal : EditorWindow::agentToolManifest()) {
         const auto entry = entryVal.toObject();
         if (entry[QStringLiteral("name")].toString() != QLatin1String("ui_run_workflow")) {
@@ -231,7 +231,7 @@ EditorMcpHost::EditorMcpHost(const QString &app, EditorWindow &window, core::Cod
         [this](const std::string &name, Json arguments, core::ToolProvider::CallDone done) {
             callDirect(name, std::move(arguments), std::move(done));
         },
-        "NodeTool Node Editor could not start its code runner. Restart the app, then retry.", std::move(hooks));
+        "Wisa Node Editor could not start its code runner. Restart the app, then retry.", std::move(hooks));
     m_served = std::make_unique<ServedTools>(*this);
 
     connect(m_proxy.get(), &EditorMcpProxy::toolsChanged, this, &EditorMcpHost::forwardedToolsChanged);
@@ -280,7 +280,7 @@ void EditorMcpHost::listen() {
     const core::ServerInfo info{
         "nodetool-node-editor",
         QCoreApplication::applicationVersion().isEmpty() ? std::string("0.1.0") : QCoreApplication::applicationVersion().toStdString(),
-        "Controls the running NodeTool Node Editor through execute_code (workflow.*), run_workflow, and provider tools.",
+        "Controls the running Wisa Node Editor through execute_code (workflow.*), run_workflow, and provider tools.",
         true};
     auto sessions = std::make_unique<core::LocalSessions>(
         info, *m_served, [this](std::function<void()> task) { post(std::move(task)); });
@@ -360,7 +360,7 @@ void EditorMcpHost::refreshPresence() {
 std::variant<Json, std::string> EditorMcpHost::bind(const Json &arguments) const {
     auto *active = m_window.activeEditor();
     if (!active) {
-        return std::string("No workflow tab is open in NodeTool Node Editor.");
+        return std::string("No workflow tab is open in Wisa Node Editor.");
     }
     const ProjectInfo info = project();
     if (const std::string wantedProject = textField(arguments, "project"); !wantedProject.empty()) {
@@ -372,7 +372,7 @@ std::variant<Json, std::string> EditorMcpHost::bind(const Json &arguments) const
             const std::string openProject = info.name.isEmpty() && info.id.isEmpty()
                                                 ? std::string("no project")
                                                 : "project " + (info.name.isEmpty() ? info.id : info.name).toStdString();
-            return "Project " + wantedProject + " is not open in this NodeTool Node Editor window. It has " + openProject + " open.";
+            return "Project " + wantedProject + " is not open in this Wisa Node Editor window. It has " + openProject + " open.";
         }
     }
     QString boundWorkflowId = active->workflowId();
@@ -380,7 +380,7 @@ std::variant<Json, std::string> EditorMcpHost::bind(const Json &arguments) const
         const std::string wanted = given->is_string() ? given->get<std::string>() : core::dumpJson(*given);
         auto *tab = given->is_string() ? m_window.tabForWorkflow(QString::fromStdString(wanted)) : nullptr;
         if (!tab) {
-            return "Workflow " + wanted + " is not open in NodeTool Node Editor. The active workflow is " +
+            return "Workflow " + wanted + " is not open in Wisa Node Editor. The active workflow is " +
                    boundWorkflowId.toStdString() + ".";
         }
         boundWorkflowId = tab->workflowId();
@@ -392,7 +392,7 @@ std::variant<Json, std::string> EditorMcpHost::bind(const Json &arguments) const
 
 std::variant<Json, std::string> EditorMcpHost::beginCall(const Json &arguments) {
     if (m_call) {
-        return std::string("Another agent call is running in NodeTool Node Editor; retry in a few seconds.");
+        return std::string("Another agent call is running in Wisa Node Editor; retry in a few seconds.");
     }
     auto bound = bind(arguments);
     if (std::holds_alternative<std::string>(bound)) {
@@ -401,7 +401,7 @@ std::variant<Json, std::string> EditorMcpHost::beginCall(const Json &arguments) 
     const QString wfId = QString::fromStdString(textField(std::get<Json>(bound), "workflow_id"));
     auto *tab = m_window.tabForWorkflow(wfId);
     if (!tab || !tab->document()) {
-        return std::string("No workflow document is open in NodeTool Node Editor.");
+        return std::string("No workflow document is open in Wisa Node Editor.");
     }
     auto *stack = tab->document()->undoStack();
     m_call = Call{QPointer<EditorWindow>(tab), wfId, stack->index(), true};
@@ -450,14 +450,14 @@ void EditorMcpHost::closeMacro(EditorWindow &tab, int undoIndex) {
 
 void EditorMcpHost::stop() {
     if (m_runner && m_call) {
-        m_runner->cancel("The user pressed Stop in NodeTool Node Editor");
+        m_runner->cancel("The user pressed Stop in Wisa Node Editor");
     }
 }
 
 void EditorMcpHost::dispatchCommand(const core::Command &command, Json arguments, const Json &target,
                                     const core::CodeRunner::Reply &reply) {
     if (command.object != "workflow") {
-        reply(refusal("NodeTool Node Editor has no command " + command.object + "." + command.name + "."));
+        reply(refusal("Wisa Node Editor has no command " + command.object + "." + command.name + "."));
         return;
     }
     if (command.tool == "ui_undo") {

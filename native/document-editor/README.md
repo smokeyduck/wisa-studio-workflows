@@ -1,6 +1,6 @@
-# NodeTool Document Editor (`native/document-editor`)
+# Wisa Document Editor (`native/document-editor`)
 
-Block-based Markdown document editor for native NodeTool apps, exported as the Qt Quick module `NodeTool.DocumentEditor`. It splits the pure `Qt6::Core` block model (`nodetool_markdown_blocks`), the Qt Quick editor and controllers (`nodetool_document_editor`), and the optional native host persistence/chat adapter (`nodetool_document_editor_host`) so headless tests and the cross-runtime TypeScript parity oracle build without Qt Quick or networking.
+Block-based Markdown document editor for native Wisa apps, exported as the Qt Quick module `NodeTool.DocumentEditor`. It splits the pure `Qt6::Core` block model (`nodetool_markdown_blocks`), the Qt Quick editor and controllers (`nodetool_document_editor`), and the optional native host persistence/chat adapter (`nodetool_document_editor_host`) so headless tests and the cross-runtime TypeScript parity oracle build without Qt Quick or networking.
 
 ## Targets & Dependencies
 

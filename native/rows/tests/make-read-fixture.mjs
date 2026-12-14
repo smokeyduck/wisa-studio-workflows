@@ -1,4 +1,4 @@
-// A migrated NodeTool database with loose rows: rows of a user whose
+// A migrated Wisa database with loose rows: rows of a user whose
 // project_id is "default" or empty, and no Personal project row.
 //   node make-read-fixture.mjs <database> <userId>
 import { closeDb, getRawDb, initDb, migrateSqliteDb } from "@nodetool-ai/models";

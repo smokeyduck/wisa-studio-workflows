@@ -19,7 +19,7 @@
 #include <string_view>
 #include <vector>
 
-// The client side of the NodeTool daemon (docs/plans/native-apps/daemon.md,
+// The client side of the Wisa daemon (docs/plans/native-apps/daemon.md,
 // sections 3, 4.10, 6.2 and 11.2). An app composes these in place of the
 // in-process Datastore and its local backends. Qt-free.
 namespace nodetool::daemon {

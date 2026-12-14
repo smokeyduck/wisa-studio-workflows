@@ -45,7 +45,7 @@ cp native/ui_primitives/resources/icons/providers/README.md "$dir/usr/share/lice
 # beside backend/runtime/node.
 cmake --build "$build" --target nodetool_sidecar_bundle
 NT_SIDECAR_LOG_DIR="$build" native/timeline/scripts/stage-sidecar.sh "$dir/usr/share/nodetool-timeline/backend"
-printf '[Desktop Entry]\nType=Application\nName=NodeTool Timeline\nExec=nodetool-timeline\nIcon=nodetool-timeline\nCategories=AudioVideo;\n' > "$dir/nodetool-timeline.desktop"
+printf '[Desktop Entry]\nType=Application\nName=Wisa Timeline\nExec=nodetool-timeline\nIcon=nodetool-timeline\nCategories=AudioVideo;\n' > "$dir/nodetool-timeline.desktop"
 # Write the existing solid-color icon without depending on ImageMagick or a distro logo.
 python3 - "$dir/nodetool-timeline.png" <<'PYTHON'
 import struct, sys, zlib

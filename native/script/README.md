@@ -1,4 +1,4 @@
-# NodeTool Script (`native/script`)
+# Wisa Script (`native/script`)
 
 Shared C++ script document mutations, panel row projections, and the `NodeTool.Script` Qt Quick document editor. [`native/timeline`](../timeline/README.md) links the QtCore-only `nodetool_script_authoring` library for linked script authoring, voicing status, and undoable line/section/cast edits ([`AssistController.cpp`](../timeline/src/aiassist/AssistController.cpp), [`ScriptLineEditor.cpp`](../timeline/src/storyworkspace/ScriptLineEditor.cpp)). [`native/node-editor`](../node-editor/README.md) embeds `ScriptDocumentEditor.qml` in document tabs via [`EditorTabs.cpp`](../node-editor/src/ui/EditorTabs.cpp) and [`StoryDocumentSource`](../node-editor/src/server/StoryDocumentSource.h).
 
@@ -61,7 +61,7 @@ Defined in [`src/ScriptAuthoring.h`](src/ScriptAuthoring.h) and implemented in [
 
 - **Pure value transforms (`nodetool_script_authoring`)**: All `nt::script` functions hold no mutable global or static state (only `static const QRegularExpression` patterns) and operate on value-passed `QJsonObject` instances, so callers may invoke them from any thread.
 - **UI thread & draft ownership (`nodetool_script`)**: `ScriptLines` and `ScriptDocumentEditor` run on the Qt Quick GUI thread. The host owns the `controller` `QObject` (e.g., `StoryDocumentSource` parented to an editor tab) and passes a non-owning reference to `ScriptDocumentEditor`. Unsubmitted edits live in the editor's child `StoryWorkspace` (`drafts`) and are replaced via `drafts.replaceResource(...)` on line commit or line addition.
-- **Dependency and design checks**: [`check_dependencies.py`](../ui_primitives/tools/check_dependencies.py) restricts `native/script` to `../storyboard` as its only `add_subdirectory`, `NodeTool.{UiPrimitives,Storyboard,Script}` QML imports, and standard Qt6 Quick targets; references to `NodeTool.{Timeline,Chat,ModelPicker}`, FFmpeg, `GuiPrivate`, `QRhi`, `web/`, or `packages/` fail the audit. [`check_design.py`](../ui_primitives/tools/check_design.py) validates `ScriptDocumentEditor.qml` against `NodeTool.UiPrimitives` token and control rules.
+- **Dependency and design checks**: [`check_dependencies.py`](../ui_primitives/tools/check_dependencies.py) restricts `native/script` to `../storyboard` as its only `add_subdirectory`, `Wisa.{UiPrimitives,Storyboard,Script}` QML imports, and standard Qt6 Quick targets; references to `Wisa.{Timeline,Chat,ModelPicker}`, FFmpeg, `GuiPrivate`, `QRhi`, `web/`, or `packages/` fail the audit. [`check_design.py`](../ui_primitives/tools/check_design.py) validates `ScriptDocumentEditor.qml` against `NodeTool.UiPrimitives` token and control rules.
 
 ## Usage
 
@@ -126,7 +126,7 @@ python3 native/ui_primitives/tools/check_design.py --strict
 ## Related
 
 - [Native C++ and Qt rules](../AGENTS.md)
-- [NodeTool Storyboard](../storyboard/README.md) (`StoryWorkspace` draft controller in [`StoryWorkspace.h`](../storyboard/src/StoryWorkspace.h))
-- [NodeTool UI Primitives](../ui_primitives/README.md) ([design rules](../ui_primitives/DESIGN.md), [dependency audit](../ui_primitives/tools/check_dependencies.py))
-- [NodeTool Node Editor](../node-editor/README.md) (embeds `ScriptDocumentEditor.qml` in [`EditorTabs.cpp`](../node-editor/src/ui/EditorTabs.cpp))
-- [NodeTool Timeline](../timeline/README.md) (consumes `nodetool_script_authoring` in [`AssistController.cpp`](../timeline/src/aiassist/AssistController.cpp) and [`ScriptLineEditor.cpp`](../timeline/src/storyworkspace/ScriptLineEditor.cpp); see [AI workflows status](../timeline/docs/AI-WORKFLOWS.md))
+- [Wisa Storyboard](../storyboard/README.md) (`StoryWorkspace` draft controller in [`StoryWorkspace.h`](../storyboard/src/StoryWorkspace.h))
+- [Wisa UI Primitives](../ui_primitives/README.md) ([design rules](../ui_primitives/DESIGN.md), [dependency audit](../ui_primitives/tools/check_dependencies.py))
+- [Wisa Node Editor](../node-editor/README.md) (embeds `ScriptDocumentEditor.qml` in [`EditorTabs.cpp`](../node-editor/src/ui/EditorTabs.cpp))
+- [Wisa Timeline](../timeline/README.md) (consumes `nodetool_script_authoring` in [`AssistController.cpp`](../timeline/src/aiassist/AssistController.cpp) and [`ScriptLineEditor.cpp`](../timeline/src/storyworkspace/ScriptLineEditor.cpp); see [AI workflows status](../timeline/docs/AI-WORKFLOWS.md))

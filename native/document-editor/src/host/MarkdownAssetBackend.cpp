@@ -429,10 +429,10 @@ private:
     // Empty when the daemon serves the writes and the versions.
     QString writeRefusal() const {
         if (!m_options.daemon) {
-            return QStringLiteral("Markdown documents need the NodeTool daemon in this build.");
+            return QStringLiteral("Markdown documents need the Wisa daemon in this build.");
         }
         if (!m_options.daemon->supports(nodetool::daemon::kTextDocumentsCapability)) {
-            return QStringLiteral("The NodeTool daemon of this install has no Markdown documents (store.generic.v1).");
+            return QStringLiteral("The Wisa daemon of this install has no Markdown documents (store.generic.v1).");
         }
         return {};
     }
@@ -669,7 +669,7 @@ public:
     void restoreVersion(int /*version*/, Done done) override { done(false, refusal()); }
 
 private:
-    static QString refusal() { return QStringLiteral("Markdown documents need the NodeTool daemon in this build."); }
+    static QString refusal() { return QStringLiteral("Markdown documents need the Wisa daemon in this build."); }
 };
 
 #endif  // NODETOOL_DOCUMENT_EDITOR_DAEMON

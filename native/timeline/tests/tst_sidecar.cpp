@@ -583,7 +583,7 @@ private slots:
         controller.setTimeline(&timeline);
         controller.open();
         QTRY_VERIFY(!controller.error().isEmpty());
-        QVERIFY2(controller.error().contains(QStringLiteral("needs the NodeTool daemon")), qPrintable(controller.error()));
+        QVERIFY2(controller.error().contains(QStringLiteral("needs the Wisa daemon")), qPrintable(controller.error()));
         QVERIFY(!controller.ready());
         QVERIFY(!nt::server::sidecarRunning());
         QVERIFY(!QFile::exists(m_record));

@@ -1,6 +1,6 @@
 #pragma once
 
-// Starts the NodeTool server that a "with server" package ships inside the
+// Starts the Wisa server that a "with server" package ships inside the
 // app (scripts/stage-server.sh). The backend directory holds server.mjs,
 // node_modules and the Node binary in runtime/node (runtime/node.exe on
 // Windows). It is Contents/Resources/backend on macOS, backend next to the

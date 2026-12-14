@@ -26,7 +26,7 @@ TimelineMcpRoutes::~TimelineMcpRoutes() = default;
 TimelineMcpHost::Dispatch TimelineMcpRoutes::dispatch() {
     return [self = QPointer(this)](const QString& tool, const QVariantMap& args, std::function<void(QVariantMap)> reply) {
         if (!self) {
-            reply({{QStringLiteral("ok"), false}, {QStringLiteral("error"), QStringLiteral("NodeTool Timeline is closing.")}});
+            reply({{QStringLiteral("ok"), false}, {QStringLiteral("error"), QStringLiteral("Wisa Timeline is closing.")}});
             return;
         }
         self->run(tool, args, std::move(reply));

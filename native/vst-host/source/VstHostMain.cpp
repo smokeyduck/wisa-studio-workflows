@@ -1,4 +1,4 @@
-// NodeToolVstHost — hosts VST3/AU instruments and effects for NodeTool's timeline in a separate
+// NodeToolVstHost — hosts VST3/AU instruments and effects for Wisa's timeline in a separate
 // process, so a plug-in crash never takes down the editor.
 //
 // Requests arrive on stdin and replies leave on stdout, one JSON object per

@@ -4,7 +4,7 @@ Question: which small interactions are missing or incomplete in the native C++/Q
 
 Source audit: `feat/native-timeline` at `3df7fc227bba42a325f15b2668d62d87a20ba0b5`. Compared production QML/controllers with official Resolve guides and open and closed Filmcraft/EffectCraft issues. This is source research plus the user's Windows observations, not a new interactive reproduction run.
 
-**Code** means a gap or incomplete behavior in the inspected implementation. **Reported** means the user observed it, but its runtime cause still needs reproduction. **Check** means existing behavior needs validation, not a new feature. Implementation details below are NodeTool recommendations, not claims that another editor implements them identically.
+**Code** means a gap or incomplete behavior in the inspected implementation. **Reported** means the user observed it, but its runtime cause still needs reproduction. **Check** means existing behavior needs validation, not a new feature. Implementation details below are Wisa recommendations, not claims that another editor implements them identically.
 
 ## First: pointer feedback, tooltips and safe input
 
@@ -49,7 +49,7 @@ Source audit: `feat/native-timeline` at `3df7fc227bba42a325f15b2668d62d87a20ba0b
 
 ## Reproduce before adding more work
 
-These are regression checks inspired by the issue history. They are **not established NodeTool defects**. Add an implementation task only when the mounted editor fails the check.
+These are regression checks inspired by the issue history. They are **not established Wisa defects**. Add an implementation task only when the mounted editor fails the check.
 
 | ID | Check and acceptance | Evidence / starting point |
 | --- | --- | --- |

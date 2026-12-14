@@ -56,7 +56,7 @@ def _write_file(path, data=b'ok'):
 def _populate_package(root, platform):
     lgpl_text = 'GNU LESSER GENERAL PUBLIC LICENSE\n' + ('x' * 4100)
     if platform == 'darwin':
-        app = root / 'NodeTool Timeline.app'
+        app = root / 'Wisa Timeline.app'
         exe = app / 'Contents/MacOS/nodetool-timeline'
         helpers = app / 'Contents/Helpers'
         modules = app / 'Contents/Resources/modules'

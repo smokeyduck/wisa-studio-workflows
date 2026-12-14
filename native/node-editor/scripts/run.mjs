@@ -113,7 +113,7 @@ async function main() {
   const relay = relayBinary(build, configuration);
   if (native && relay) {
     console.log(`MCP server for agents: ${relay}`);
-    console.log(`  claude mcp add -s user nodetool-node-editor -- "${relay}" --app node-editor --title "NodeTool Node Editor"`);
+    console.log(`  claude mcp add -s user nodetool-node-editor -- "${relay}" --app node-editor --title "Wisa Node Editor"`);
   }
   const baseEnv = { ...process.env };
   if (windows) {

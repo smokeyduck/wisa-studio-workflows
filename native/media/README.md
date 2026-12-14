@@ -1,4 +1,4 @@
-# NodeTool Media (`native/media`)
+# Wisa Media (`native/media`)
 
 `native/media` provides the shared Qt Quick asset browsing and media viewing module (`NodeTool.Media`) and the diffing list model `AssetListModel`. It backs the Library grid and lightbox in `native/timeline` (`AssetExplorer.qml`, `AssetBrowser`), the Library side panel in `native/node-editor` (`LibraryPanel.qml` over `AssetLibrary`, hosted by `LibraryDock.qml`), and image/grid views in `native/entities` and `native/storyboard`. The timeline's `AssetBrowser` is still its own model over `TimelineModel`. It can wrap `AssetLibrary` later and keep only track drop and import.
 

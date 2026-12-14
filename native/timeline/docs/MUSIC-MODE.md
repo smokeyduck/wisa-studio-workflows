@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | A native timeline feature served by the NodeTool server, with no web editor UI. Implemented. Exit checks that need the reference Apple Silicon Mac or a real `ace-server` with models are listed per milestone and have not been run by the automated tests. Open review findings are in [music-mode-backlog.md](music-mode-backlog.md). |
-| Target | `native/timeline/` (C++20, Qt 6.12), the NodeTool server, acestep.cpp `ace-server` |
+| Status | A native timeline feature served by the Wisa server, with no web editor UI. Implemented. Exit checks that need the reference Apple Silicon Mac or a real `ace-server` with models are listed per milestone and have not been run by the automated tests. Open review findings are in [music-mode-backlog.md](music-mode-backlog.md). |
+| Target | `native/timeline/` (C++20, Qt 6.12), the Wisa server, acestep.cpp `ace-server` |
 | Read at | `nodetool-ai/nodetool` `4ca80f25`, `ServeurpersoCom/acestep.cpp` `07abf07` |
 
 Paths that start with `src/`, `qml/`, `scripts/` or `docs/` are relative to `native/timeline/`. Paths that start with `packages/`, and paths with a leading slash, are relative to the repository root. Paths that start with `acestep.cpp:` are in that repository, and `ARCHITECTURE.md` without a prefix is `acestep.cpp:docs/ARCHITECTURE.md`.
@@ -18,7 +18,7 @@ Music mode makes the native timeline editor an arranging tool for generated audi
 2. **Regenerate** replaces selected bars inside a clip and leaves the rest of the clip unchanged (`repaint`).
 3. **Add instrument** creates a clip on one track that follows what the other tracks play (`lego`).
 
-The work is split across three processes. The native app selects the target, plans the request, renders context audio with its own mixer, and places the results. The NodeTool server owns the generation backend, measures alignment, and cuts and splices the audio, so the web editor can use the same path later. Generation runs in ACE-Step 1.5 through `ace-server` from acestep.cpp, which the server starts and supervises.
+The work is split across three processes. The native app selects the target, plans the request, renders context audio with its own mixer, and places the results. The Wisa server owns the generation backend, measures alignment, and cuts and splices the audio, so the web editor can use the same path later. Generation runs in ACE-Step 1.5 through `ace-server` from acestep.cpp, which the server starts and supervises.
 
 The plan in section 17 has eight milestones and takes about 11 weeks for one engineer.
 
@@ -57,7 +57,7 @@ Three decisions are open. This design assumes an answer for each.
 
 ## 3. Findings that shape the design
 
-MF1. **The native app cannot generate by itself.** It sends `generate_media` to the NodeTool server over a WebSocket and records takes from the assets that come back (`src/ai/GenerationController.cpp:515-524`). [AI-WORKFLOWS.md](AI-WORKFLOWS.md) tells contributors to reuse that contract. The backend therefore belongs in the server.
+MF1. **The native app cannot generate by itself.** It sends `generate_media` to the Wisa server over a WebSocket and records takes from the assets that come back (`src/ai/GenerationController.cpp:515-524`). [AI-WORKFLOWS.md](AI-WORKFLOWS.md) tells contributors to reuse that contract. The backend therefore belongs in the server.
 
 MF2. **The native generation controller runs one generation per timeline.** A second submission is refused with "A generation is already in progress for this timeline" (`src/ai/GenerationController.cpp:120-132`, `481`). Music mode needs several queued jobs, so it gets its own job module (MD18).
 
@@ -83,12 +83,12 @@ MF12. **Lego is the least certain operation.** acestep.cpp's documentation says 
 
 MF13. **Text-to-music is two backend jobs.** `POST /lm` writes the audio codes and `POST /synth` renders them (`ARCHITECTURE.md:271-301`, `907-913`). The language model draws its own random seed, so a seed alone does not reproduce a take. The audio codes do.
 
-MF14. **acestep.cpp publishes no tagged release and no macOS binary.** NodeTool has to build, sign and host `ace-server` at a pinned commit.
+MF14. **acestep.cpp publishes no tagged release and no macOS binary.** Wisa has to build, sign and host `ace-server` at a pinned commit.
 
 ## 4. Architecture
 
 ```
- native app (Qt, C++)                 NodeTool server (Node.js)              ace-server (C++, GGML)
+ native app (Qt, C++)                 Wisa server (Node.js)              ace-server (C++, GGML)
  ---------------------------------    -----------------------------------    ----------------------
  MusicSelection   track + bar range
  MusicPlan        operation, windows
@@ -392,7 +392,7 @@ If the process exits during a job, or `GET /job` no longer knows the id, the pro
 
 ### 12.4 Install and models
 
-`AceStepRuntimePackage` follows `SdCppRuntimePackage`. It differs in the source of the binary: a NodeTool workflow builds `ace-server` at the pinned commit with Metal for macOS arm64, signs and notarises it, and attaches the archive to a NodeTool release (MF14). `packages/config/src/acestep-runtime.ts` pins the commit, the archive name and its SHA-256, and the installer checks the digest before unpacking. The digest is unset until the workflow has built the first archive, and the installer refuses to install while it is unset. After the first build, the digest the workflow prints goes into `ACESTEP_SHA256`.
+`AceStepRuntimePackage` follows `SdCppRuntimePackage`. It differs in the source of the binary: a Wisa workflow builds `ace-server` at the pinned commit with Metal for macOS arm64, signs and notarises it, and attaches the archive to a Wisa release (MF14). `packages/config/src/acestep-runtime.ts` pins the commit, the archive name and its SHA-256, and the installer checks the digest before unpacking. The digest is unset until the workflow has built the first archive, and the installer refuses to install while it is unset. After the first build, the digest the workflow prints goes into `ACESTEP_SHA256`.
 
 Models come from `Serveurperso/ACE-Step-1.5-GGUF` through the existing Hugging Face downloader, with progress in the music panel. The first-run set is the text encoder, the language model, the turbo DiT and the VAE, about 7.7 GB at Q8 with the 4B language model (`ARCHITECTURE.md:61-82`). The panel offers the base DiT download when the selected model or Add instrument requires it. MM0 picks the language model size (MQ6).
 
@@ -840,7 +840,7 @@ The IDs come from the product brief for music mode. P0 is needed for the three o
 
 | ID | Requirement | Priority |
 |---|---|---|
-| BE-1 | ACE-Step 1.5 runs locally on Apple Silicon and is reachable through NodeTool's model or provider layer | P0 |
+| BE-1 | ACE-Step 1.5 runs locally on Apple Silicon and is reachable through Wisa's model or provider layer | P0 |
 | BE-2 | The provider receives the model, prompt, source audio and window for edits, musical conditioning, seed and provider options. Each call returns one candidate | P0 |
 | BE-3 | A turbo model (Generate, Regenerate) and a base model (Add instrument) are both available, swapped on demand if they do not fit in memory together | P0 |
 | BE-4 | The backend is swappable between the upstream Python API server and acestep.cpp's `ace-server` without changes above the interface | P1 |

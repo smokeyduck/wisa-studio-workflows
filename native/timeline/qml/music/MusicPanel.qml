@@ -153,7 +153,7 @@ Rectangle {
         if (operation === "") return qsTr("Choose an operation for this range.")
         if (musicCatalog.loading) return qsTr("Loading music models…")
         if (!model) return qsTr("No music model supports this operation.")
-        if (provider === "acestep" && (!setup || setup.state === "offline")) return qsTr("Open a timeline from a NodeTool server to generate music.")
+        if (provider === "acestep" && (!setup || setup.state === "offline")) return qsTr("Open a timeline from a Wisa server to generate music.")
         if (aceSelected && setup.state === "checking") return qsTr("Checking the music engine on the server…")
         if (aceSelected && setup.state === "error") return setup.message || qsTr("The server did not answer. Check that it is running.")
         if (!setupSatisfied) return qsTr("Set up music generation first.")

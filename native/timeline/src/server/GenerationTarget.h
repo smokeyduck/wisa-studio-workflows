@@ -39,7 +39,7 @@ QString localGenerationRefusal(const SaveTarget& target);
 // for a server target, or the local host for a local target. A local target
 // serves assets.get, scripts.get, storyboards.get, scripts.update and
 // storyboards.update through the daemon. Any other procedure answers
-// "This needs a NodeTool server." with the code UNSUPPORTED.
+// "This needs a Wisa server." with the code UNSUPPORTED.
 //
 // Thread affinity: one worker thread. Blocking: never call it on the UI
 // thread. Construct one per worker call. It shares the local host with the

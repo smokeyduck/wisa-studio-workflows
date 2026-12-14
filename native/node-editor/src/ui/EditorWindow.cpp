@@ -252,7 +252,7 @@ EditorWindow::EditorWindow(QWidget *parent, EditorWindow *tabOwner, EditorWindow
     installComfy();
     return;
   }
-  setWindowTitle(tr("NodeTool Workflow[*]"));
+  setWindowTitle(tr("Wisa Workflow[*]"));
   resize(1440, 900);
   connect(&document_, &node_editor::WorkflowDocument::replaced, this, [this] {
     // A loaded workflow has other nodes than the run in progress.
@@ -2854,7 +2854,7 @@ void EditorWindow::refresh() {
     }
   }
   if (!document_.typedNode(selected_)) { selected_.clear(); }
-  setWindowTitle((snap.name.isEmpty() ? tr("NodeTool Workflow") : snap.name) + "[*]");
+  setWindowTitle((snap.name.isEmpty() ? tr("Wisa Workflow") : snap.name) + "[*]");
   setWindowModified(!document_.undoStack()->isClean());
   syncRuntimePreviews();
   syncLineage();

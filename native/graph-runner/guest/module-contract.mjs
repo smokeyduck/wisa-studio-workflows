@@ -35,7 +35,7 @@
 // Node builtins are keyed `node:<name>` and match with or without the prefix.
 
 export const REASONS = {
-  "server-only": "needs a NodeTool server service, process or account",
+  "server-only": "needs a Wisa server service, process or account",
   python: "needs the Python bridge",
   "host-binary": "starts a host program",
   "native-addon": "loads a native addon or WebAssembly module QuickJS cannot run",

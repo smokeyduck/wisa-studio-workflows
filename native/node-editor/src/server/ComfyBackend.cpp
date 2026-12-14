@@ -352,7 +352,7 @@ QString comfyOutputHandle(const QString &classType, int outputIndex) {
     return QStringLiteral("output_%1").arg(outputIndex);
 }
 
-// Converts a ComfyUI API prompt object into a NodeTool {nodes, edges} graph locally
+// Converts a ComfyUI API prompt object into a Wisa {nodes, edges} graph locally
 // when running on the daemon without a Node HTTP server.
 QJsonObject importComfyPromptLocal(const QJsonObject &prompt) { // json-boundary: ComfyUI prompt to graph
     QHash<QString, QString> classById;

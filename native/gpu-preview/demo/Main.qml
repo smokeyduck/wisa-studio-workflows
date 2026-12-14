@@ -22,7 +22,7 @@ Window {
     height: 540
     visible: true
     color: "#101418"
-    title: "NodeTool GPU preview: " + source.device
+    title: "Wisa GPU preview: " + source.device
 
     ShaderFrameSource {
         id: source

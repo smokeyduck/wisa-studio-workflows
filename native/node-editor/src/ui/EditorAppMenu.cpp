@@ -235,9 +235,9 @@ void EditorWindow::installApplicationMenu() {
     command(help, tr("Keyboard Shortcuts"), QStringLiteral("Keyboard shortcuts"), {QKeySequence(QStringLiteral("Ctrl+/"))});
     help->addSeparator();
     entry(help, tr("System Information"), [this] { showSystemInformation(); });
-    auto *about = entry(help, tr("About NodeTool"), [this] {
-        QMessageBox::about(this, tr("About NodeTool"),
-                           tr("NodeTool workflow editor %1\nQt %2").arg(QCoreApplication::applicationVersion(), QString::fromLatin1(qVersion())));
+    auto *about = entry(help, tr("About Wisa"), [this] {
+        QMessageBox::about(this, tr("About Wisa"),
+                           tr("Wisa workflow editor %1\nQt %2").arg(QCoreApplication::applicationVersion(), QString::fromLatin1(qVersion())));
     });
     about->setMenuRole(QAction::AboutRole);
     track(help);
@@ -259,7 +259,7 @@ void EditorWindow::showSystemInformation() {
     const QString backendLabel = !server.isEmpty() ? server
                                                    : (liveHost && liveHost->isLocal() ? tr("local daemon") : tr("not connected"));
     const auto version = QCoreApplication::applicationVersion();
-    const auto text = tr("NodeTool workflow editor %1\n\n"
+    const auto text = tr("Wisa workflow editor %1\n\n"
                          "Application\n  Qt: %2\n\n"
                          "Operating System\n  OS: %3\n  Kernel: %4 %5\n  Architecture: %6\n\n"
                          "Runs\n  Server: %7\n  Local runner: %8")

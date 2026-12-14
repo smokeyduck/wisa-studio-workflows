@@ -49,7 +49,7 @@ Source audit: `feat/native-timeline` at `3df7fc227bba42a325f15b2668d62d87a20ba0b
 
 ## Reproduce before adding more work
 
-These regression checks are **not established NodeTool defects**. Add an implementation task only when the mounted editor fails the check.
+These regression checks are **not established Wisa defects**. Add an implementation task only when the mounted editor fails the check.
 
 | ID | Check and acceptance | Starting point |
 | --- | --- | --- |

@@ -2859,7 +2859,7 @@
   "Directed Film to Timeline.json": {
    "group": "run",
    "status": "failed",
-   "error": "Node \"render\" failed: NodeTool's media build has no \"libx264\" encoder, which the \"mp4\" format needs. Render to another format, or pick another video codec.",
+   "error": "Node \"render\" failed: Wisa's media build has no \"libx264\" encoder, which the \"mp4\" format needs. Render to another format, or pick another video codec.",
    "providers": true,
    "ts": "completes",
    "nodes": [

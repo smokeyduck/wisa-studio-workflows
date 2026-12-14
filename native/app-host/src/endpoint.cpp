@@ -25,7 +25,7 @@ namespace {
 
 // The answer of the provider sidecar to a procedure it does not serve
 // (packages/sidecar/src/routes/trpc.ts).
-constexpr std::string_view kSidecarUnsupported = "This needs a NodeTool server.";
+constexpr std::string_view kSidecarUnsupported = "This needs a Wisa server.";
 constexpr auto kCallTimeout = std::chrono::seconds(60);
 constexpr std::string_view kMcpPath = "/mcp";
 // A provider tool answers when the model has: as long as a text answer can take.

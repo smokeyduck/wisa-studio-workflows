@@ -1,6 +1,6 @@
 # Native C++ and Qt Packages (`native/`)
 
-C++20 and Qt 6 libraries, QML presentation modules, runtimes, desktop applications, and build helpers for NodeTool's native stack. All code under `native/` follows the ownership, threading, lifetime, and sanitizer rules in [AGENTS.md](AGENTS.md).
+C++20 and Qt 6 libraries, QML presentation modules, runtimes, desktop applications, and build helpers for Wisa's native stack. All code under `native/` follows the ownership, threading, lifetime, and sanitizer rules in [AGENTS.md](AGENTS.md).
 
 ## Architecture Layers
 

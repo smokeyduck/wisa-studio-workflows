@@ -1,4 +1,4 @@
-// A migrated NodeTool database with one project, its folder, an empty
+// A migrated Wisa database with one project, its folder, an empty
 // timeline and an empty workflow in it, for the local Documents tests.
 //   node make-write-fixture.mjs <database> <projectFolder> <userId>
 // Prints {database, folder, userId, projectId, timelineId, updatedAt, timelines,

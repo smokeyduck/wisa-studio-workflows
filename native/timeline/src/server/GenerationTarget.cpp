@@ -28,7 +28,7 @@ QJsonObject parseObject(const nodetool::Bytes& bytes) {
 }
 
 RpcResult unsupported() {
-    return detail::rpcFailure(QStringLiteral("UNSUPPORTED"), QStringLiteral("This needs a NodeTool server."));
+    return detail::rpcFailure(QStringLiteral("UNSUPPORTED"), QStringLiteral("This needs a Wisa server."));
 }
 
 std::optional<nodetool::documents::DocumentKind> documentKindOf(const QString& procedure) {
@@ -53,7 +53,7 @@ bool isLocalTarget(const SaveTarget& target) { return target.host && target.host
 
 QString localGenerationRefusal(const SaveTarget& target) {
     if (!isLocalTarget(target) || target.host->appHost()->usesDaemon()) return {};
-    return QStringLiteral("This feature needs the NodeTool daemon in a local project. Unset NODETOOL_DAEMON=0 "
+    return QStringLiteral("This feature needs the Wisa daemon in a local project. Unset NODETOOL_DAEMON=0 "
                           "and open the project again.");
 }
 

@@ -23,7 +23,7 @@
 
 namespace gr {
 
-// The NodeTool database. queryOnly turns on PRAGMA query_only on every
+// The Wisa database. queryOnly turns on PRAGMA query_only on every
 // connection the guest opens, and the guest cannot turn it off.
 struct SqliteGrant {
   std::filesystem::path database;

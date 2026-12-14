@@ -57,7 +57,7 @@ function withWorkspace(body) {
   });
 }
 
-const reserved = /Path '.*' is inside \.nodetool\/, which NodeTool reserves for its own files/;
+const reserved = /Path '.*' is inside \.nodetool\/, which Wisa reserves for its own files/;
 
 test("the workspace refuses every path in .nodetool/, in any case", () =>
   withWorkspace(async (workspace, dir, write) => {

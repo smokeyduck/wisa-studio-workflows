@@ -18,7 +18,7 @@ public:
         addParameter(latency_ = new juce::AudioParameterInt(juce::ParameterID { "latency", 1 }, "Latency", 0, 2048, 0));
     }
 
-    const juce::String getName() const override { return "NodeTool Test Tone"; }
+    const juce::String getName() const override { return "Wisa Test Tone"; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0; }

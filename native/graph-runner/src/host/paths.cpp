@@ -113,7 +113,7 @@ const Root* rootOf(const std::vector<Root>& roots, const std::string& real) {
 }
 
 const char* kOutside = "outside the directories the native runner grants";
-const char* kReserved = "NodeTool reserves .nodetool/ for its own files";
+const char* kReserved = "Wisa reserves .nodetool/ for its own files";
 const char* kGrantedRoot = "a granted directory itself";
 
 // Whether a segment of `path` below the root `dir` is `.nodetool`, compared

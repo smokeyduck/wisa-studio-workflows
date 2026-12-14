@@ -55,7 +55,7 @@ QString sampleMarkdown() {
         "---\n\n"
         "# Product Launch Brief\n\n"
         "This document demonstrates **bold**, *italic*, ~~strikethrough~~, `inline code`, "
-        "and a [NodeTool link](https://nodetool.ai).\n\n"
+        "and a [Wisa link](https://nodetool.ai).\n\n"
         "## Milestones\n\n"
         "- [x] Finalize native Markdown block engine\n"
         "- [x] Wire live outline and proposal reconciliation\n"

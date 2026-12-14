@@ -23,4 +23,4 @@ THE SOFTWARE.
 Source algorithms: three@0.185.1 examples/jsm/objects/Sky.js,
 src/extras/PMREMGenerator.js, and src/renderers/shaders/ShaderChunk/
 cube_uv_reflection_fragment.glsl.js and envmap_physical_pars_fragment.glsl.js.
-Clouds and the solar disc are disabled, matching the NodeTool procedural sky.
+Clouds and the solar disc are disabled, matching the Wisa procedural sky.

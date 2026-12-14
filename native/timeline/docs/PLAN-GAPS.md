@@ -37,7 +37,7 @@ differ.
   once on bad input.
 - Load the modern-cpp skill
   ([.agents/skills/modern-cpp/SKILL.md](../../../.agents/skills/modern-cpp/SKILL.md))
-  before writing C++. Its NodeTool Project Rules section says where this
+  before writing C++. Its Wisa Project Rules section says where this
   plan overrides it.
 - Follow the memory-safety rules in new and changed code. Each FFmpeg
   object, VA surface, Vulkan handle and file descriptor has one owner: a

@@ -1137,7 +1137,7 @@ for line in sys.stdin:
             QSKIP("NodeToolVstHost or GainEffect.vst3 not built in native/vst-host/build");
         }
         QSignalSpy completed(commands.get(), &AssistantCommands::toolCompleted);
-        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "NodeTool Test Gain"}};
+        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "Wisa Test Gain"}};
         const auto pending = commands->execute("ui_timeline_load_plugin", args, "plugin-load");
         QVERIFY(pending.value("deferred").toBool());
         QTRY_COMPARE_WITH_TIMEOUT(completed.size(), 1, 180000);
@@ -1175,7 +1175,7 @@ for line in sys.stdin:
             QSKIP("NodeToolVstHost or GainEffect.vst3 not built in native/vst-host/build");
         }
         QSignalSpy completed(commands.get(), &AssistantCommands::toolCompleted);
-        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "NodeTool Test Gain"}};
+        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "Wisa Test Gain"}};
         QVERIFY(commands->execute("ui_timeline_load_plugin", args, "edit-race").value("deferred").toBool());
         // The reply is queued to this thread, so this edit lands between the capture and the reply.
         QVERIFY(run("setTrackName", {{"track_id", TRACK_A}, {"name", "Changed during plugin RPC"}}).value("ok").toBool());
@@ -1194,7 +1194,7 @@ for line in sys.stdin:
             QSKIP("NodeToolVstHost or GainEffect.vst3 not built in native/vst-host/build");
         }
         QSignalSpy completed(commands.get(), &AssistantCommands::toolCompleted);
-        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "NodeTool Test Gain"}};
+        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "Wisa Test Gain"}};
         const auto root = model.documentSnapshot();
         QVERIFY(commands->execute("ui_timeline_load_plugin", args, "gesture-race").value("deferred").toBool());
         QVERIFY(gestures()->pressClip(CLIP_C, "body", 100, 100, Qt::NoModifier));
@@ -1213,7 +1213,7 @@ for line in sys.stdin:
             QSKIP("NodeToolVstHost or GainEffect.vst3 not built in native/vst-host/build");
         }
         QSignalSpy completed(commands.get(), &AssistantCommands::toolCompleted);
-        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "NodeTool Test Gain"}};
+        const QVariantMap args{{"timeline_id", TIMELINE}, {"track", TRACK_A}, {"plugin", "Wisa Test Gain"}};
         QVERIFY(run("setTrackName", {{"track_id", TRACK_A}, {"name", "Before the plugin"}}).value("ok").toBool());
         const auto root = model.documentSnapshot();
         QVERIFY(commands->execute("ui_timeline_load_plugin", args, "undo-race").value("deferred").toBool());

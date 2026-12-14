@@ -1,4 +1,4 @@
-// The one place the native apps attach their NodeTool server's token to a
+// The one place the native apps attach their Wisa server's token to a
 // request (technical design RF13, WP1.10). A cloud document's requests go
 // through CloudClient, which attaches the account's credential. Every other
 // request to the app's own server, local or self-hosted, calls

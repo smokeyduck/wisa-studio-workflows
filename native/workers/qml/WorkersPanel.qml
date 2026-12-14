@@ -174,9 +174,9 @@ Rectangle {
                     maxTextWidth: Math.min(scroll.availableWidth, Ui.Metrics.dialogCompactWidth)
                     title: !root.fleet.available ? "No server connected"
                          : root.hasProfiles ? "No workers running" : "Run graphs on a rented GPU"
-                    message: !root.fleet.available ? "Workers need a NodeTool server. Connect to a server, then open Workers again."
+                    message: !root.fleet.available ? "Workers need a Wisa server. Connect to a server, then open Workers again."
                            : root.hasProfiles ? "Start one to rent a GPU for your graphs."
-                           : "Connect RunPod once and pick a GPU. NodeTool then runs your Python nodes on it, and idle workers pause on their own."
+                           : "Connect RunPod once and pick a GPU. Wisa then runs your Python nodes on it, and idle workers pause on their own."
                     actionText: !root.fleet.available ? "" : root.hasProfiles ? "Start a worker" : "Set up a worker"
                     onActionTriggered: root.openStart()
                 }
@@ -330,8 +330,8 @@ Rectangle {
                 wrapMode: Text.WordWrap
                 visible: provisionDialog.profile !== undefined
                 readonly property int idle: provisionDialog.profile ? (provisionDialog.profile.idle_timeout_minutes ?? 0) : 0
-                text: idle > 0 ? "It attaches to NodeTool when it is ready and pauses after " + idle + (idle === 1 ? " idle minute." : " idle minutes.")
-                               : "It attaches to NodeTool when it is ready. This profile has no idle timeout, so stop the worker when you are done."
+                text: idle > 0 ? "It attaches to Wisa when it is ready and pauses after " + idle + (idle === 1 ? " idle minute." : " idle minutes.")
+                               : "It attaches to Wisa when it is ready. This profile has no idle timeout, so stop the worker when you are done."
                 role: Ui.Typography.SansCaption
                 tone: Ui.Text.Secondary
             }

@@ -274,7 +274,7 @@ python3 scripts/macho-deps.py notices "$app" --brew-prefix "$(brew --prefix)" ${
     --default-licence "qt=Qt-LGPL-3.0.txt,Qt-GPL-3.0.txt" \
     --default-licence "cfitsio=cfitsio-licence.txt" --default-licence "leptonica=leptonica-licence.txt" > "$build/package-notices.txt"
 {
-    echo "NodeTool Timeline $(git rev-parse --short HEAD 2> /dev/null || echo unknown): corresponding source and build information"
+    echo "Wisa Timeline $(git rev-parse --short HEAD 2> /dev/null || echo unknown): corresponding source and build information"
     echo
     echo "This application links the following libraries dynamically. You may replace them with"
     echo "modified versions built from the sources below; the application loads them from"

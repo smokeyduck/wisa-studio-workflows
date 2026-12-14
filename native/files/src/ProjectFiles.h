@@ -181,7 +181,7 @@ public:
   // Drag and drop (the web WorkspaceTree.tsx).
   // The mime data of a row's drag: { mime: text }. Empty for a placeholder.
   // A file that is on this machine also carries UriListMime, so a drop
-  // target outside NodeTool (a file manager, another app) can take it.
+  // target outside Wisa (a file manager, another app) can take it.
   Q_INVOKABLE QVariantMap dragData(int row) const;
   // The directory a drop on a row lands in: a folder row is that folder, a
   // file row is the folder it is in, and no row (-1) is the root ".".

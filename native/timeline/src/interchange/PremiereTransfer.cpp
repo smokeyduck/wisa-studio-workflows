@@ -107,7 +107,7 @@ void PremiereTransfer::setTarget(std::optional<nt::server::SaveTarget> target) {
 QString PremiereTransfer::unavailableReason() const {
     if (m_target) return {};
     return QStringLiteral(
-        "Premiere Pro export and import work on a timeline from a NodeTool server, because the server stores the media. "
+        "Premiere Pro export and import work on a timeline from a Wisa server, because the server stores the media. "
         "This timeline was opened from a file. Open it from a server to use them.");
 }
 

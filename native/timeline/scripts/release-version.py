@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the NodeTool release version that names the timeline downloads, and
+"""Print the Wisa release version that names the timeline downloads, and
 CMake's numeric application version, which --version reports."""
 from pathlib import Path
 import re

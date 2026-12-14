@@ -248,7 +248,7 @@ void filesRefuseEscapes() {
   CHECK(startsWith(run(*e, "__host.files.readFile('hard.txt')"), "error: EACCES"));
 }
 
-// A project folder keeps NodeTool's own files in .nodetool/ (docs/workspaces.md).
+// A project folder keeps Wisa's own files in .nodetool/ (docs/workspaces.md).
 // Any path segment with that exact name, in any case, is refused, as
 // packages/runtime-core/src/workspace.ts isReservedWorkspaceKey refuses it.
 void filesRefuseTheReservedFolder() {
@@ -265,7 +265,7 @@ void filesRefuseTheReservedFolder() {
   const std::string ws = fs::canonical(t.path("ws")).string();
   const auto refused = [](const std::string& result) {
     return startsWith(result, "error: EACCES") &&
-           result.find("NodeTool reserves .nodetool/ for its own files") != std::string::npos;
+           result.find("Wisa reserves .nodetool/ for its own files") != std::string::npos;
   };
 
   CHECK(refused(run(*e, "__host.files.readFile('.nodetool/state.json')")));

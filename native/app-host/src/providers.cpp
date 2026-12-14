@@ -213,7 +213,7 @@ public:
 
 private:
     static Error unsupported(std::string_view procedure) {
-        return Error{Errc::Unsupported, "This needs a NodeTool server.", std::string(procedure)};
+        return Error{Errc::Unsupported, "This needs a Wisa server.", std::string(procedure)};
     }
 
     // A host with no endpoint answers every call with the resolver's error,

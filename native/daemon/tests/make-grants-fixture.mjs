@@ -1,4 +1,4 @@
-// A migrated NodeTool database for tst_daemon_grants: one user with two
+// A migrated Wisa database for tst_daemon_grants: one user with two
 // projects, A and B. Each project has a timeline, a workflow, a thread with one
 // message, and assets. B has more and newer assets than A, so an unscoped page
 // fills with rows of B.

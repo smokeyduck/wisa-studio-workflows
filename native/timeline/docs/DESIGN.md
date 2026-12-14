@@ -1,7 +1,7 @@
 # Native Timeline Prototype: Design
 
-A C++20 and Qt 6 desktop client for the NodeTool timeline editor. It edits
-video and audio clips and shows a GPU-composited preview. The NodeTool server
+A C++20 and Qt 6 desktop client for the Wisa timeline editor. It edits
+video and audio clips and shows a GPU-composited preview. The Wisa server
 (TypeScript, port 7777) stays the backend for documents and assets. The order
 of work is in [PLAN.md](PLAN.md).
 

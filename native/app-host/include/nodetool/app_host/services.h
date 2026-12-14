@@ -62,7 +62,7 @@ struct CreditStatus {
 // Immutable value.
 struct ProviderCredit {
     std::string id;
-    bool supported = false;              // NodeTool can read the provider's balance
+    bool supported = false;              // Wisa can read the provider's balance
     std::optional<CreditStatus> credit;  // nullopt: nothing is known
 };
 

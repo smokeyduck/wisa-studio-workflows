@@ -512,8 +512,8 @@ private slots:
             QCOMPARE(links, 2);
             QCOMPARE(document.toPlainText(), plain);
         }
-        QVERIFY(sections.first().toMap()["text"].toString().contains("[NodeTool](https://nodetool.ai)"));
-        QVERIFY(sections.last().toMap()["text"].toString().contains("[NodeTool](https://nodetool.ai)"));
+        QVERIFY(sections.first().toMap()["text"].toString().contains("[Wisa](https://nodetool.ai)"));
+        QVERIFY(sections.last().toMap()["text"].toString().contains("[Wisa](https://nodetool.ai)"));
     }
     // A reply reads at 1.6 times the font size with space
     // between blocks, a small gap between list items and room above a heading.
@@ -626,7 +626,7 @@ private slots:
     // parseSearchResults.ts
     void searchResultsAreRecognized() {
         const auto items = normalizeSearchResults(QJsonValue(QJsonObject{{"organic_results", QJsonArray{
-            QJsonObject{{"title", "NodeTool"}, {"link", "https://www.nodetool.ai/docs"}, {"snippet", "Visual AI"}},
+            QJsonObject{{"title", "Wisa"}, {"link", "https://www.nodetool.ai/docs"}, {"snippet", "Visual AI"}},
             QJsonObject{{"name", "No link"}}, QJsonObject{{"other", 1}}}}}));
         QCOMPARE(items.size(), 2);
         QCOMPARE(items[0].toObject()["source"].toString(), QStringLiteral("nodetool.ai"));

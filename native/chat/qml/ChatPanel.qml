@@ -43,7 +43,7 @@ Item {
                 Layout.margins: Ui.Metrics.md
                 visible: error.length > 0 || canReconnect
                 status: error.length > 0 ? Ui.Status.Error : Ui.Status.Warning
-                message: error.length > 0 ? error : qsTr("The connection to NodeTool was lost.")
+                message: error.length > 0 ? error : qsTr("The connection to Wisa was lost.")
                 actionText: canReconnect ? qsTr("Reconnect") : ""
                 onActionTriggered: root.session.resumeConnection()
                 Accessible.role: Accessible.AlertMessage

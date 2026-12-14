@@ -11,7 +11,7 @@ Window {
     visible: true
     width: 1440
     height: 860
-    title: controller.fileName !== "" ? controller.fileName + " — NodeTool Document Editor" : "NodeTool Document Editor"
+    title: controller.fileName !== "" ? controller.fileName + " — Wisa Document Editor" : "Wisa Document Editor"
     color: Ui.Theme.surfaceCanvas
 
     required property DocumentController controller

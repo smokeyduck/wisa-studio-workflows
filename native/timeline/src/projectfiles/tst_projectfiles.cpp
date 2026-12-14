@@ -530,7 +530,7 @@ private slots:
         QCOMPARE(model->timelineId(), QStringLiteral("t-second"));
     }
     // A Local host folder without a remote server opens clicked timeline files instead of
-    // rejecting them as requiring a NodeTool server.
+    // rejecting them as requiring a Wisa server.
     void clickingLocalHostTimelineFileOpensItInPlace() {
         QTemporaryDir personal;
         QVERIFY(personal.isValid());

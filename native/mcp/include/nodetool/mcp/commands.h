@@ -106,7 +106,7 @@ struct CodeLimits {
 struct CodeSurface {
     // The guest object the description names first, such as "timeline" or "workflow".
     std::string primary;
-    // The app in the tool description, such as "NodeTool Timeline".
+    // The app in the tool description, such as "Wisa Timeline".
     std::string appTitle;
     // The scheme of the commands resource, such as "nodetool-timeline".
     std::string resourceScheme;

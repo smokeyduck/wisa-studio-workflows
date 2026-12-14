@@ -1,6 +1,6 @@
 # native/providers (`nodetool_providers`)
 
-The provider host of native NodeTool apps with no server. It runs the
+The provider host of native Wisa apps with no server. It runs the
 TypeScript provider classes (`OpenAIProvider`, `AnthropicProvider`,
 `GeminiProvider`, `GroqProvider`) and agent turns with `web_fetch` and host
 tools in the provider sidecar: one Node child process per host, started at the

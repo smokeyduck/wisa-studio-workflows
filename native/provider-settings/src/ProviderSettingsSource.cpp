@@ -9,5 +9,5 @@ QString ProviderSettingsSource::unavailableMessage() const {
 }
 
 QString ProviderSettingsSource::defaultUnavailableMessage() {
-    return QStringLiteral("Connect to a NodeTool server or open a local datastore to edit providers.");
+    return QStringLiteral("Connect to a Wisa server or open a local datastore to edit providers.");
 }

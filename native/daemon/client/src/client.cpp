@@ -695,8 +695,8 @@ void Client::State::dropConnection(const Error& reason, bool violation) {
         }
     }
     const Error outcome = violation
-        ? Error{Errc::Internal, "the NodeTool daemon broke the wire protocol: " + reason.message, "protocol", false}
-        : Error{Errc::Offline, "the connection to the NodeTool daemon was lost: " + reason.message, "outcome_unknown", false};
+        ? Error{Errc::Internal, "the Wisa daemon broke the wire protocol: " + reason.message, "protocol", false}
+        : Error{Errc::Offline, "the connection to the Wisa daemon was lost: " + reason.message, "outcome_unknown", false};
     for (auto& entry : ended) {
         if (entry.finished || entry.repeat == Repeat::Internal) continue;
         entry.done.complete(outcome);
@@ -896,7 +896,7 @@ void Client::State::run(std::shared_ptr<State> self, detail::Connected first) {
                     : Result<Reply>(Reply{std::move(parsed.result), Bytes(std::move(frame.payload))});
                 // `not_found` for the handle of a repeated import: the first delivery did not publish (4.8, 4.10).
                 if (entry->resent && !result && result.error().code == Errc::NotFound) {
-                    result = Error{Errc::Offline, "the connection to the NodeTool daemon was lost before the import was applied",
+                    result = Error{Errc::Offline, "the connection to the Wisa daemon was lost before the import was applied",
                                    "not_applied", false};
                 }
                 if (entry->internal) entry->internal(*self, std::move(result));

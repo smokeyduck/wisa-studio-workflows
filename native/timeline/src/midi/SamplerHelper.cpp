@@ -99,7 +99,7 @@ QString SamplerHelper::noteName(int midiNote) const {
     };
     const int clamped = std::clamp(midiNote, 0, 127);
     const int pitchClass = clamped % 12;
-    const int octave = (clamped / 12) - 2;  // NodeTool convention: C3 = 60
+    const int octave = (clamped / 12) - 2;  // Wisa convention: C3 = 60
     return QString::fromLatin1(kNames[static_cast<std::size_t>(pitchClass)]) + QString::number(octave);
 }
 

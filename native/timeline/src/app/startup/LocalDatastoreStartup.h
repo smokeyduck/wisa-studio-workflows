@@ -72,7 +72,7 @@ int takeLocalDatastoreArgs(int& argc, char** argv, LocalDatastoreConfig& out);
 // daemon's start in daemon mode (up to 10 s).
 LocalDatastoreOpenResult openLocalDatastoreHost(const LocalDatastoreConfig& config);
 
-// A NodeTool server owns the folder and publishes its address (D2): turns a
+// A Wisa server owns the folder and publishes its address (D2): turns a
 // local timeline source into that server's label in place in argv, or configures
 // NODETOOL_SERVER_URL for the interactive Timelines list when no timeline ID
 // was given, and pins saves to the lock holder's instance

@@ -201,7 +201,7 @@ Ui.Dialog {
                 Ui.Select {
                     Layout.fillWidth: true
                     accessibleName: "Worker image preset"
-                    options: [{value: root.defaultImage, label: "NodeTool Worker"}, {value: root.comfyImage, label: "NodeTool Worker + ComfyUI"}, {value: root.custom, label: "Custom…"}]
+                    options: [{value: root.defaultImage, label: "Wisa Worker"}, {value: root.comfyImage, label: "Wisa Worker + ComfyUI"}, {value: root.custom, label: "Custom…"}]
                     value: root.imageChoice
                     onValueCommitted: value => root.imageChoice = value
                 }

@@ -26,7 +26,7 @@ const QString signInReason = QStringLiteral("Cloud sign-in is not available in t
 
 const bool signIn = nt::app::registerShellMenuItem([] {
     nt::app::ShellMenuEntry entry{QStringLiteral("File"), QStringLiteral("accountSignIn"),
-        QStringLiteral("Sign In to NodeTool Cloud…"), {}, {}, QStringLiteral("account"), 45,
+        QStringLiteral("Sign In to Wisa Cloud…"), {}, {}, QStringLiteral("account"), 45,
         [](const QVariantMap& c) {
             return flag(c, "signedIn") || flag(c, "signingIn") || flag(c, "cloudAvailable");
         },

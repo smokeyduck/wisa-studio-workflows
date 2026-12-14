@@ -47,9 +47,9 @@ constexpr qint64 kCancelWaitMs = 10'000;
 constexpr int kRecordFailures = 3;          // failed record reads before the call stops reading
 
 constexpr const char* kConnecting = "Generation is connecting";
-constexpr const char* kRecordNeedsLocal = "NodeTool Timeline reads generation records only in a local project.";
+constexpr const char* kRecordNeedsLocal = "Wisa Timeline reads generation records only in a local project.";
 constexpr const char* kRecordNeedsDaemon =
-    "NodeTool Timeline reads generation records only through the NodeTool document daemon (NODETOOL_DAEMON=1).";
+    "Wisa Timeline reads generation records only through the Wisa document daemon (NODETOOL_DAEMON=1).";
 
 // Media tools place a clip and wait for its take. Cancel stops a generation.
 enum class Kind : std::uint8_t { Image, Video, Speech, VideoEdit, Music, Animate, References, ImageEdit, Cancel };
@@ -415,8 +415,8 @@ struct TimelineMcpGenerate::State {
         if (Call* call = findCall(id)) target = &call->target;
         if (!target) return;
         if (!owner.m_services.runTimelineTool) {
-            if (find(id)) fail(id, "NodeTool Timeline cannot run its commands yet.");
-            else failCall(id, "NodeTool Timeline cannot run its commands yet.");
+            if (find(id)) fail(id, "Wisa Timeline cannot run its commands yet.");
+            else failCall(id, "Wisa Timeline cannot run its commands yet.");
             return;
         }
         args.insert(QStringLiteral("timeline_id"), qtext(*target, "timeline_id"));
@@ -722,7 +722,7 @@ struct TimelineMcpGenerate::State {
         }
         const auto saveTarget = nt::server::generationTarget(timeline);
         if (!saveTarget) {
-            error = "NodeTool Timeline has no generation service for this timeline. Open a project timeline.";
+            error = "Wisa Timeline has no generation service for this timeline. Open a project timeline.";
             return nullptr;
         }
         if (!saveTarget->expectedInstance.isEmpty()) {
@@ -779,7 +779,7 @@ struct TimelineMcpGenerate::State {
         call->waiting = false;
         const QString requestId = newRequestId();
         if (!connection->send(call->command, call->data, requestId)) {
-            failCall(id, "NodeTool Timeline could not send " + call->command.toStdString() + " to the generation service.");
+            failCall(id, "Wisa Timeline could not send " + call->command.toStdString() + " to the generation service.");
             return;
         }
         call->requestId = requestId;

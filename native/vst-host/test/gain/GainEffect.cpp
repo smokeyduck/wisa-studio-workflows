@@ -35,7 +35,7 @@ public:
 
     juce::AudioProcessorParameter* getBypassParameter() const override { return bypass_; }
 
-    const juce::String getName() const override { return "NodeTool Test Gain"; }
+    const juce::String getName() const override { return "Wisa Test Gain"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0; }

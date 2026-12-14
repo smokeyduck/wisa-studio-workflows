@@ -54,7 +54,7 @@ Rectangle {
         anchors.bottomMargin: Ui.Metrics.lg
         anchors.rightMargin: Ui.Metrics.border
         spacing: Ui.Metrics.md
-        Image { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: Ui.Metrics.iconLg; Layout.preferredHeight: Ui.Metrics.iconLg; source: "qrc:/editor/resources/nodetool_48px.png"; sourceSize: Qt.size(48, 48); fillMode: Image.PreserveAspectFit; Accessible.name: "NodeTool" }
+        Image { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: Ui.Metrics.iconLg; Layout.preferredHeight: Ui.Metrics.iconLg; source: "qrc:/editor/resources/nodetool_48px.png"; sourceSize: Qt.size(48, 48); fillMode: Image.PreserveAspectFit; Accessible.name: "Wisa" }
         Item { Layout.preferredHeight: Ui.Metrics.xs }
         RailEntry {
             objectName: "rail-documents"

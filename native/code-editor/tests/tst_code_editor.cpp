@@ -364,7 +364,7 @@ private slots:
         QTextDocument doc;
         doc.setPlainText(QStringLiteral(
             "---\n"                                                            // 0: frontmatter open
-            "title: NodeTool Guide\n"                                          // 1: yaml key: value
+            "title: Wisa Guide\n"                                          // 1: yaml key: value
             "\n"                                                               // 2: blank inside frontmatter
             "# yaml comment\n"                                                 // 3: yaml comment
             "  - native\n"                                                     // 4: yaml list item
@@ -385,7 +385,7 @@ private slots:
             "- [x] done\n"                                                     // 19: checked task (x)
             "- [X] DONE\n"                                                     // 20: checked task (X)
             "Inline `**raw**` and ``has ` tick``\n"                            // 21: inline code spans
-            "See [NodeTool](https://nodetool.ai/a_b) and ![Logo](img_(1).png)\n" // 22: link + image embed
+            "See [Wisa](https://nodetool.ai/a_b) and ![Logo](img_(1).png)\n" // 22: link + image embed
             "**bold** __bold2__ *em* _em2_ ***both*** ~~strike~~\n"            // 23: emphasis & strikethrough
             "snake_case_name \\*escaped\\* ```inline```\n"                     // 24: non-emphasis & single-line ticks
             "```cpp\n"                                                         // 25: backtick fence open
@@ -414,7 +414,7 @@ private slots:
         QCOMPARE(formatColorAt(doc, 0, 0), darkPal.comment);
         QCOMPARE(formatColorAt(doc, 1, 0), darkPal.key);     // title
         QCOMPARE(formatColorAt(doc, 1, 5), darkPal.comment); // :
-        QCOMPARE(formatColorAt(doc, 1, 7), darkPal.string);  // NodeTool Guide
+        QCOMPARE(formatColorAt(doc, 1, 7), darkPal.string);  // Wisa Guide
         QCOMPARE(formatColorAt(doc, 3, 0), darkPal.comment); // # yaml comment
         QCOMPARE(formatColorAt(doc, 4, 2), darkPal.number);  // -
         QCOMPARE(formatColorAt(doc, 4, 4), darkPal.string);  // native
@@ -461,7 +461,7 @@ private slots:
         QCOMPARE(formatColorAt(doc, 21, 28), darkPal.string);
 
         // Links and image embeds (line 22): underscores in URL must not trigger italic.
-        QCOMPARE(formatColorAt(doc, 22, 4), darkPal.function);  // [NodeTool]
+        QCOMPARE(formatColorAt(doc, 22, 4), darkPal.function);  // [Wisa]
         QCOMPARE(formatColorAt(doc, 22, 14), darkPal.builtin);  // (https://nodetool.ai/a_b)
         QCOMPARE(formatColorAt(doc, 22, 36), darkPal.builtin);  // _ inside URL
         QVERIFY(!formatAt(doc, 22, 36).fontItalic());

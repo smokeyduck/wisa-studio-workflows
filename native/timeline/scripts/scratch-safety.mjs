@@ -1,4 +1,4 @@
-// Safety rules for scripts that start scratch NodeTool servers
+// Safety rules for scripts that start scratch Wisa servers
 // (server-check.mjs). Tested by scratch-safety.test.mjs.
 //
 //  - The scratch folder is fresh per run (mkdtemp) under a build folder whose

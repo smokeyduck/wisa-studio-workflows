@@ -137,7 +137,7 @@ Item {
             anchors.centerIn: parent
             width: parent.width - Ui.Metrics.xl * 2
             visible: threads.count === 0
-            text: root.session && root.session.connectionStatus === "connected" ? qsTr("Start a new chat to work with an agent.") : qsTr("Connect to NodeTool to start a chat.")
+            text: root.session && root.session.connectionStatus === "connected" ? qsTr("Start a new chat to work with an agent.") : qsTr("Connect to Wisa to start a chat.")
             wrapMode: Text.WordWrap
             tone: Ui.Text.Secondary
             horizontalAlignment: Text.AlignHCenter

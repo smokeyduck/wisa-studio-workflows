@@ -911,7 +911,7 @@ private slots:
                         done = true;
                       });
     QVERIFY(done);
-    QCOMPARE(err, QStringLiteral("Media needs a NodeTool server"));
+    QCOMPARE(err, QStringLiteral("Media needs a Wisa server"));
     QCOMPARE(server.httpRequests.size(), requestsBefore);
   }
 };

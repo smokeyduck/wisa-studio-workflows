@@ -4,7 +4,7 @@
 #include <QJsonObject>
 #include <QVariantMap>
 
-// Activity rows (ActivitySource) for the NodeTool server records: a workflow
+// Activity rows (ActivitySource) for the Wisa server records: a workflow
 // job, a media generation and a video proxy. Pure functions, any thread.
 namespace nodetool::activity {
 // "running" and "scheduled": the job states the server can cancel.

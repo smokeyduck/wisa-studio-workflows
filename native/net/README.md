@@ -1,4 +1,4 @@
-# NodeTool Native Net (`native/net`)
+# Wisa Native Net (`native/net`)
 
 `native/net` provides the shared HTTP/1.1, HTTP/2, and RFC 6455 WebSocket client library (`nodetool_net`) along with URL/socket egress enforcement and per-origin secret injection. It backs `native/server-session`, `native/providers`, `native/account`, `native/graph-runner` (HTTP capability), `native/chat`, `native/media-store`, `native/documents`, `native/rows`, and `native/timeline`. The library is C++20 on `libcurl` and `nodetool_core` only, with no Qt, QuickJS, or JSON dependencies.
 

@@ -958,7 +958,7 @@ void MusicJobs::startBounce(Job& job, const nt::Timeline& snapshot) {
     if (nt::server::isLocalTarget(*m_target)) {
         if (host && host->isLocal()) { assets = host->assets(); }
         if (!assets || !assets->supports(nodetool::app::AssetWrite::Import)) {
-            fail(job, QStringLiteral("This operation imports the timeline audio, which needs a local daemon or a NodeTool server."));
+            fail(job, QStringLiteral("This operation imports the timeline audio, which needs a local daemon or a Wisa server."));
             return;
         }
     } else if (host && !host->isLocal() && nt::server::matchesTarget(*host, *m_target)) {

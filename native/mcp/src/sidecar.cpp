@@ -165,7 +165,7 @@ ResolvedProgram resolveProgram(const SidecarConfig& config) {
 
     out.dataDir = config.dataDir.empty() ? defaultDataDir() : config.dataDir;
     if (out.dataDir.empty() || !out.dataDir.is_absolute()) {
-        out.error = "Could not resolve an absolute NodeTool data folder for the provider sidecar.";
+        out.error = "Could not resolve an absolute Wisa data folder for the provider sidecar.";
         return out;
     }
     out.logPath = config.logPath.empty() ? (out.dataDir / "logs" / "mcp-relay-sidecar.log") : config.logPath;

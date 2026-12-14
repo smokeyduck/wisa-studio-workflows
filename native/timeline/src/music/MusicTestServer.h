@@ -1,6 +1,6 @@
 #pragma once
 
-// The scripted NodeTool server of the music tests (tst_musicjobs, tst_musicwire).
+// The scripted Wisa server of the music tests (tst_musicjobs, tst_musicwire).
 // It answers with the wire shapes of packages/websocket: `rpc_response` frames
 // from CommandRouter.runRpc (session/commands.ts), `lookup_generations` rows
 // with `music_status` while a row runs and `music_takes`/`timing` once it is
@@ -50,7 +50,7 @@ inline QJsonObject takeRecord(const QString& task, qint64 start, qint64 end, int
                                       {"lastBeatErrorMs", 0.5}}}};
 }
 
-// The scripted NodeTool server: a WebSocket that acknowledges text mode and
+// The scripted Wisa server: a WebSocket that acknowledges text mode and
 // records every command, and an HTTP asset store that serves float WAVs and
 // takes uploads.
 class Server : public QObject {

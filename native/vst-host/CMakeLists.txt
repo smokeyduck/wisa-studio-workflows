@@ -41,8 +41,8 @@ if(VSTHOST_BUILD_TESTS)
     if(VSTHOST_BUILD_TEST_PLUGINS)
         # A sine instrument the test loads, so CI needs no third-party plug-in.
         juce_add_plugin(ToneInstrument
-            PRODUCT_NAME "NodeTool Test Tone"
-            COMPANY_NAME "NodeTool"
+            PRODUCT_NAME "Wisa Test Tone"
+            COMPANY_NAME "Wisa"
             PLUGIN_MANUFACTURER_CODE Ndtl
             PLUGIN_CODE Tone
             FORMATS VST3
@@ -60,8 +60,8 @@ if(VSTHOST_BUILD_TESTS)
 
         # A stereo gain audio effect the test loads, so CI needs no third-party plug-in.
         juce_add_plugin(GainEffect
-            PRODUCT_NAME "NodeTool Test Gain"
-            COMPANY_NAME "NodeTool"
+            PRODUCT_NAME "Wisa Test Gain"
+            COMPANY_NAME "Wisa"
             PLUGIN_MANUFACTURER_CODE Ndtl
             PLUGIN_CODE Gain
             FORMATS VST3

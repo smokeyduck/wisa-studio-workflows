@@ -45,7 +45,7 @@ Ui.Surface {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: root.singleKey
-                  ? "Workers run on your " + root.provider + " account and bill there. NodeTool checks the key, then stores it encrypted."
+                  ? "Workers run on your " + root.provider + " account and bill there. Wisa checks the key, then stores it encrypted."
                   : root.provider + " signs in with a client id and a secret. Add both in Settings → Models & Providers."
             role: Ui.Typography.SansCaption
             tone: Ui.Text.Secondary

@@ -40,9 +40,9 @@ constexpr size_t kMaxRequestBytes = 16 * 1024;
 constexpr int kRequestTimeoutMs = 5000;
 
 constexpr std::string_view kDonePage =
-    "<!doctype html><meta charset=\"utf-8\"><title>NodeTool</title>"
+    "<!doctype html><meta charset=\"utf-8\"><title>Wisa</title>"
     "<body style=\"font-family:sans-serif;padding:2em\">"
-    "<p>You can close this tab and return to NodeTool.</p></body>";
+    "<p>You can close this tab and return to Wisa.</p></body>";
 
 int pollOne(PollFd* fds, size_t count, int timeoutMs) {
 #ifdef _WIN32

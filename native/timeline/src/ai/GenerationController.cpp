@@ -252,7 +252,7 @@ QVariantList GenerationController::workflowInputs() const {
 }
 void GenerationController::loadWorkflowInputs(const QString& clipId) {
     if (!m_timeline || !m_target) { m_workflowInputClipId = clipId; m_workflowInputsError = "Open a server timeline to load workflow inputs."; emit workflowInputsChanged(); return; }
-    if (nt::server::isLocalTarget(*m_target)) { m_workflowInputClipId = clipId; m_workflowInputsError = "Workflow clips need a NodeTool server."; emit workflowInputsChanged(); return; }
+    if (nt::server::isLocalTarget(*m_target)) { m_workflowInputClipId = clipId; m_workflowInputsError = "Workflow clips need a Wisa server."; emit workflowInputsChanged(); return; }
     if (!canonicalizeTarget()) { m_workflowInputClipId = clipId; m_workflowInputsError = m_error; emit workflowInputsChanged(); return; }
     const nt::Clip* found = m_timeline->findClip(clipId);
     const auto workflowId = found ? found->node.get().workflowIdOr() : QString();
@@ -583,7 +583,7 @@ void GenerationController::restoreClip(const QString& clipId) {
 void GenerationController::submitWorkflow(const QString& clipId) {
     if (!m_timeline || !m_target || !ready() || busy() || m_resolving || m_worker) { setError("Wait for the current request."); return; }
     if (!m_target->expectedInstance.isEmpty()) { setError("Generation is unavailable for a server that requires instance verification."); return; }
-    if (nt::server::isLocalTarget(*m_target)) { setError("Workflow clips need a NodeTool server."); return; }
+    if (nt::server::isLocalTarget(*m_target)) { setError("Workflow clips need a Wisa server."); return; }
     QJsonObject clip = clipJson(*m_timeline, clipId);
     const auto workflowId = clip.value("workflowId").toString();
     if (clip.isEmpty() || clipLocked(*m_timeline, clip) || workflowId.isEmpty()) { setError("Choose an unlocked workflow-bound clip."); return; }

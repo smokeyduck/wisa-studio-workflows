@@ -122,7 +122,7 @@ nodetool::Op<QByteArray> EditorRpc::fetchExternalWith(const QUrl &parsed, qsizet
         if (!client) { return failed<QByteArray>(Error{Errc::Cancelled, "session closed", {}}); }
     } else {
         // Local/daemon mode has no ServerSession; use a shared public-HTTPS client
-        // so external preview/text URLs work without a NodeTool HTTP server.
+        // so external preview/text URLs work without a Wisa HTTP server.
         static std::shared_ptr<nodetool::net::Client> publicClient = [] {
             nodetool::net::ClientOptions opts;
             opts.egress = nodetool::net::EgressPolicy::publicHttps();

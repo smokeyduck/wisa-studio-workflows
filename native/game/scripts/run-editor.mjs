@@ -1,4 +1,4 @@
-// Builds and starts the NodeTool native game editor.
+// Builds and starts the Wisa native game editor.
 //
 //   npm run game-editor [-- path/to/game.json] [--theme dark|light] [--size WxH]
 //

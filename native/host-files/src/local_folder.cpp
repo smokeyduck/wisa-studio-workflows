@@ -50,7 +50,7 @@ Error traversal() { return Error{Errc::NotGranted, "Path traversal not allowed",
 
 Error reservedPath(const std::string& path) {
     return Error{Errc::NotGranted,
-                 "Path '" + path + "' is inside .nodetool/, which NodeTool reserves for its own files. Choose another folder.", path};
+                 "Path '" + path + "' is inside .nodetool/, which Wisa reserves for its own files. Choose another folder.", path};
 }
 
 Error nestedPath(const std::string& path) {

@@ -1,4 +1,4 @@
-# NodeTool Entities (`native/entities`)
+# Wisa Entities (`native/entities`)
 
 The entity panel for project entities (characters, locations, styles, and props), exported under the `NodeTool.Entities` QML module: the panel (`EntityPanel`), its editor (`EntityEditorDialog`), the cards, the image picker, and the source interface that a host implements (`EntitySource`). [`native/timeline`](../timeline/README.md) hosts the panel in its left dock through [qml/entities/EntityPanel.qml](../timeline/qml/entities/EntityPanel.qml), with its `EntityLibrary` as the source.
 
@@ -102,7 +102,7 @@ Focusable `Rectangle` tile displaying an entity's square reference image, name, 
 - **Upload abandonment on close**: `EntityImagePickerDialog` refreshes via `library.loadImages()` in `onAboutToShow` and resets `uploadPending = false` in `onAboutToHide`. Closing the dialog mid-upload lets the host finish the upload and refresh `images` without firing a late `picked` signal.
 - **Keyboard focus safety**: Picker tiles act on `Space` press and on non-auto-repeat `Return`/`Enter` release (consuming the press), preventing key release from re-triggering the button that regains focus when the dialog closes.
 - **Reduced motion**: `EntityCard` sets the action-bar opacity transition duration to `0` when `Ui.Theme.reducedMotion` is true; picker grid reflow uses `GridReflow` and `GridGlide`, which also skip animation under reduced motion.
-- **Dependency and design audits**: [`check_dependencies.py`](../ui_primitives/tools/check_dependencies.py) restricts `native/entities` to `../ui_primitives` and `../media` subdirectories, `NodeTool.{UiPrimitives,Media,Entities}` QML imports, and core Qt6 Quick targets. Imports of `NodeTool.Timeline`, `NodeTool.Chat`, `NodeTool.ModelPicker`, `FFmpeg`, `GuiPrivate`, `QRhi`, `web/`, or `packages/` fail the check. [`check_design.py`](../ui_primitives/tools/check_design.py) validates design tokens and control usage under `native/entities/qml`.
+- **Dependency and design audits**: [`check_dependencies.py`](../ui_primitives/tools/check_dependencies.py) restricts `native/entities` to `../ui_primitives` and `../media` subdirectories, `Wisa.{UiPrimitives,Media,Entities}` QML imports, and core Qt6 Quick targets. Imports of `NodeTool.Timeline`, `NodeTool.Chat`, `NodeTool.ModelPicker`, `FFmpeg`, `GuiPrivate`, `QRhi`, `web/`, or `packages/` fail the check. [`check_design.py`](../ui_primitives/tools/check_design.py) validates design tokens and control usage under `native/entities/qml`.
 
 ## Usage
 
@@ -176,8 +176,8 @@ python3 native/ui_primitives/tools/check_design.py --strict
 ## Related
 
 - [Native C++ and Qt rules](../AGENTS.md)
-- [NodeTool UI Primitives](../ui_primitives/README.md) ([design rules](../ui_primitives/DESIGN.md), [Qt Quick performance](../ui_primitives/PERFORMANCE.md))
-- [NodeTool Media](../media/README.md) (`StableImage`, `GridReflow`, `GridGlide`)
-- [NodeTool Timeline](../timeline/README.md) (host providing `EntityLibrary`, `EntityAssist`, `EntityReferenceDialog` and `EntityAssistPopover`)
-- [NodeTool Storyboard](../storyboard/README.md)
+- [Wisa UI Primitives](../ui_primitives/README.md) ([design rules](../ui_primitives/DESIGN.md), [Qt Quick performance](../ui_primitives/PERFORMANCE.md))
+- [Wisa Media](../media/README.md) (`StableImage`, `GridReflow`, `GridGlide`)
+- [Wisa Timeline](../timeline/README.md) (host providing `EntityLibrary`, `EntityAssist`, `EntityReferenceDialog` and `EntityAssistPopover`)
+- [Wisa Storyboard](../storyboard/README.md)
 - [Entities user guide](../../docs/entities.md)

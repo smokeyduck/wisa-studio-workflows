@@ -69,7 +69,7 @@
         "id": "text",
         "type": "lib.image.draw.RenderText",
         "data": {
-          "text": "NodeTool",
+          "text": "Wisa",
           "x": 384,
           "y": 190,
           "size": 120,

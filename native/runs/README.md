@@ -1,6 +1,6 @@
 # nodetool_runs
 
-Workflow runs for native NodeTool apps (`native/runs`). One abstract C++20 `Runs` interface starts, cancels and updates runs and delivers their messages as JSON. Three backends implement it: scripted in-memory (`nodetool_runs_fake`), in-process on the graph runner (`nodetool_runs_local`), and the server's `/ws` run socket (`nodetool_runs_server`).
+Workflow runs for native Wisa apps (`native/runs`). One abstract C++20 `Runs` interface starts, cancels and updates runs and delivers their messages as JSON. Three backends implement it: scripted in-memory (`nodetool_runs_fake`), in-process on the graph runner (`nodetool_runs_local`), and the server's `/ws` run socket (`nodetool_runs_server`).
 
 The design is section 6 of the [node editor migration plan](../../docs/plans/native-apps/node-editor-migration.md#6-nativeruns). The node editor's `RunController` is the first consumer (steps A5a to A5c). Every target is Qt-free (`CMAKE_AUTOMOC/AUTOUIC/AUTORCC OFF`).
 

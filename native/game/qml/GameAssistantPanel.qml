@@ -45,7 +45,7 @@ Item {
         maxTextWidth: Math.max(Ui.Metrics.xxxl * 6, parent.width - Ui.Metrics.xl)
         title: qsTr("Assistant unavailable offline")
         message: root.editor.hasChat
-            ? qsTr("Launch game-editor with --server and --game-id, or open this game inside the NodeTool desktop host, to connect the assistant.")
-            : qsTr("This build was compiled without chat support (GAME_EDITOR_CHAT=OFF). Connect through the NodeTool host or rebuild with GAME_EDITOR_CHAT=ON.")
+            ? qsTr("Launch game-editor with --server and --game-id, or open this game inside the Wisa desktop host, to connect the assistant.")
+            : qsTr("This build was compiled without chat support (GAME_EDITOR_CHAT=OFF). Connect through the Wisa host or rebuild with GAME_EDITOR_CHAT=ON.")
     }
 }

@@ -1,6 +1,6 @@
 # Server Session (`nodetool_server_session`)
 
-`native/server-session` is a Qt-free, QuickJS-free C++20 static library providing NodeTool's shared HTTP transport, pinned instance identity proof, WebSocket `resource_change` feed, single-flight authorization coordinator, and tRPC call helpers over `nodetool_core` and `nodetool_net`.
+`native/server-session` is a Qt-free, QuickJS-free C++20 static library providing Wisa's shared HTTP transport, pinned instance identity proof, WebSocket `resource_change` feed, single-flight authorization coordinator, and tRPC call helpers over `nodetool_core` and `nodetool_net`.
 
 Domain clients (`native/documents`, `native/rows`, `native/media-store`, `native/settings`, and `native/timeline`) share one `ServerSession` via `std::shared_ptr` so HTTP connections, token refreshes, sign-out revocation, and the `/ws` change feed are multiplexed across modules.
 

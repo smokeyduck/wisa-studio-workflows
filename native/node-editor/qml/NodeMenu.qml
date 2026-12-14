@@ -161,7 +161,7 @@ Rectangle {
     function formatNamespaceName(raw) {
         const key = (raw || "").toLowerCase()
         const known = {
-            "nodetool": "NodeTool",
+            "nodetool": "Wisa",
             "openai": "OpenAI",
             "anthropic": "Anthropic",
             "claude": "Claude",

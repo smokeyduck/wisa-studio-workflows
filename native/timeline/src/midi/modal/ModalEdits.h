@@ -1,6 +1,6 @@
 // Ported from RipplerX (https://github.com/tiagolr/ripplerx) at commit 11683a6.
 // Copyright (C) 2025 tiagolr (tilr) — GNU General Public License v3.0 (GPL-3.0).
-// Compatible with NodeTool's AGPL-3.0; see native/timeline/licenses/GPL-3.0.txt.
+// Compatible with Wisa's AGPL-3.0; see native/timeline/licenses/GPL-3.0.txt.
 #pragma once
 
 #include <QJsonObject>

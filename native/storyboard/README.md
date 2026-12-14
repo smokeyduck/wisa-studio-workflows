@@ -1,6 +1,6 @@
-# NodeTool Storyboard (`NodeTool.Storyboard`)
+# Wisa Storyboard (`NodeTool.Storyboard`)
 
-Shared storyboard UI, draft state management, and bidirectional storyboard Markdown codec for NodeTool's native Qt 6 apps. `native/timeline` embeds the full board, shot editor, media viewer, and document picker; `native/node-editor` opens standalone storyboard tabs through `StoryboardDocumentEditor`; `native/script` reuses `StoryWorkspace` for script draft state.
+Shared storyboard UI, draft state management, and bidirectional storyboard Markdown codec for Wisa's native Qt 6 apps. `native/timeline` embeds the full board, shot editor, media viewer, and document picker; `native/node-editor` opens standalone storyboard tabs through `StoryboardDocumentEditor`; `native/script` reuses `StoryWorkspace` for script draft state.
 
 The package depends only on `nodetool_ui_primitives`, `nodetool_media`, `nodetool_model_picker`, and Qt 6 (`Core`, `Qml`, `Quick`, `QuickControls2`). It never imports `NodeTool.Timeline`, `NodeTool.Chat`, `FFmpeg`, `Qt6::GuiPrivate`, `QRhi`, or web sources—hosts inject persistence (`controller`), rendering (`renders`), thumbnails (`mediaBrowser`), and video playback (`clipPlayer`).
 

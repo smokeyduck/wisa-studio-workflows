@@ -1,4 +1,4 @@
-# NodeTool Model Picker (`native/model-picker`)
+# Wisa Model Picker (`native/model-picker`)
 
 Reusable Qt Quick model selection UI (`NodeTool.ModelPicker`) and transport-agnostic C++ catalog library (`nt::modelpicker`). Host apps (`native/chat`, `native/node-editor`, `native/storyboard`, `native/timeline`, and `native/game` via chat) use it to browse, filter, favorite, pin, and download models across cloud and local providers.
 
@@ -161,10 +161,10 @@ python3 native/ui_primitives/tools/check_isolated_build.py --qt-prefix $(brew --
 ## Related
 
 - [Native C++ and Qt rules](../AGENTS.md)
-- [NodeTool UI Primitives](../ui_primitives/README.md) ([design rules](../ui_primitives/DESIGN.md), [Qt Quick performance](../ui_primitives/PERFORMANCE.md))
-- [NodeTool Chat](../chat/README.md) (`ChatComposer.qml`)
-- [NodeTool Node Editor](../node-editor/README.md) (`ModelPropertyEditor.qml`, `ModelPickerController`, which uses `Host` and keeps workflow model defaults)
-- [NodeTool Storyboard](../storyboard/README.md) (`ShotRenderDialog.qml`)
-- [NodeTool Timeline](../timeline/README.md) (AI generation pickers and `ModelCatalog.cpp`)
+- [Wisa UI Primitives](../ui_primitives/README.md) ([design rules](../ui_primitives/DESIGN.md), [Qt Quick performance](../ui_primitives/PERFORMANCE.md))
+- [Wisa Chat](../chat/README.md) (`ChatComposer.qml`)
+- [Wisa Node Editor](../node-editor/README.md) (`ModelPropertyEditor.qml`, `ModelPickerController`, which uses `Host` and keeps workflow model defaults)
+- [Wisa Storyboard](../storyboard/README.md) (`ShotRenderDialog.qml`)
+- [Wisa Timeline](../timeline/README.md) (AI generation pickers and `ModelCatalog.cpp`)
 - [Shared Panels Plan](../SHARED_PANELS_PLAN.md)
 - [Native Architecture](../../docs/native-architecture.md)

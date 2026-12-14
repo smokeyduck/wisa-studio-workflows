@@ -1,4 +1,4 @@
-// The NodeTool kernel library: pure buffer kernels for batch and streaming
+// The Wisa kernel library: pure buffer kernels for batch and streaming
 // nodes (decision D17 of docs/plans/graph-runner-realtime.md).
 //
 // The same source builds as native code (the graph runner, the timeline) and

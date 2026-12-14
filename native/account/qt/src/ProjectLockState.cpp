@@ -25,7 +25,7 @@ QString ProjectLockState::appLabel(const QString& app) {
     return tr("The timeline app");
   }
   if (app == QLatin1String("desktop")) {
-    return tr("The NodeTool desktop app");
+    return tr("The Wisa desktop app");
   }
   return app.isEmpty() ? tr("Another app") : app;
 }

@@ -471,7 +471,7 @@ void ChatClient::cancelUpload(const QString &id) {
 void ChatClient::upload(const QString &id, const QUrl &local, Callback callback,
                         std::function<void(qint64, qint64)> progress) {
   if (m_backend) {
-    callback({}, "Uploads need a NodeTool server");
+    callback({}, "Uploads need a Wisa server");
     return;
   }
   if (!local.isLocalFile()) {
@@ -654,7 +654,7 @@ void ChatClient::openMedia(const QUrl &input, Callback callback) {
 
 void ChatClient::downloadMedia(const QUrl &input, Callback callback) {
   if (m_backend) {
-    callback({}, "Media needs a NodeTool server");
+    callback({}, "Media needs a Wisa server");
     return;
   }
   const auto url = m_base.resolved(input);
@@ -768,7 +768,7 @@ void ChatClient::fetchMedia(const QUrl &input, Callback callback) {
     return;
   }
   if (m_backend) {
-    callback({}, "Media needs a NodeTool server");
+    callback({}, "Media needs a Wisa server");
     return;
   }
   if (m_mediaRequests >= 4) {

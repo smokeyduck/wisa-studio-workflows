@@ -1157,7 +1157,7 @@ Result<std::shared_ptr<Datastore>> Datastore::open(DatastoreOptions options, std
 
     std::error_code fsError;
     if (!std::filesystem::is_regular_file(dbPath, fsError)) {
-        return Error{Errc::NotFound, "no NodeTool database at " + pathToUtf8(dbPath), "database"};
+        return Error{Errc::NotFound, "no Wisa database at " + pathToUtf8(dbPath), "database"};
     }
 
     const std::string instanceId = options.instanceId.empty() ? newInstanceId() : std::move(options.instanceId);

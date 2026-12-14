@@ -694,14 +694,14 @@ for line in sys.stdin:
                                        {"master", QJsonObject{{"effects", effects}}}};
             PluginToolResult outcome;
             std::jthread worker([&] {
-                outcome = runPluginTool("load_plugin", {{"track", target}, {"plugin", "NodeTool Test Gain"}}, document, client);
+                outcome = runPluginTool("load_plugin", {{"track", target}, {"plugin", "Wisa Test Gain"}}, document, client);
             });
             worker.join();
             QVERIFY2(!outcome.result.value("ok").toBool(), "33rd effect must be rejected");
             QVERIFY(outcome.result.value("error").toString().contains("32"));
             QCOMPARE(outcome.document, document);
             std::jthread replacement([&] {
-                outcome = runPluginTool("load_plugin", {{"track", target}, {"plugin", "NodeTool Test Gain"}, {"effectId", "0"}}, document, client);
+                outcome = runPluginTool("load_plugin", {{"track", target}, {"plugin", "Wisa Test Gain"}, {"effectId", "0"}}, document, client);
             });
             replacement.join();
             QVERIFY2(outcome.result.value("ok").toBool(), qPrintable(outcome.result.value("error").toString()));
@@ -729,10 +729,10 @@ for line in sys.stdin:
             worker.join();
             return outcome;
         };
-        const auto listed = run("list_plugins", {{"query", "NodeTool Test"}});
+        const auto listed = run("list_plugins", {{"query", "Wisa Test"}});
         QVERIFY2(listed.result.value("ok").toBool(), qPrintable(listed.result.value("error").toString()));
         QVERIFY(listed.result.value("plugins").toArray().size() >= 2);
-        const auto loaded = run("load_plugin", {{"track", "aaaaaaaaaaaa"}, {"plugin", "NodeTool Test Tone"}});
+        const auto loaded = run("load_plugin", {{"track", "aaaaaaaaaaaa"}, {"plugin", "Wisa Test Tone"}});
         QVERIFY2(loaded.result.value("ok").toBool(), qPrintable(loaded.result.value("error").toString()));
         document = loaded.document;
         QCOMPARE(loaded.result.value("plugin").toObject().value("format").toString(), QStringLiteral("vst3"));
@@ -754,7 +754,7 @@ for line in sys.stdin:
         const auto bad = run("set_plugin_parameters", {{"track", "Keys"}, {"parameter", "Level"}, {"value", 2}});
         QVERIFY(!bad.result.value("ok").toBool());
         QCOMPARE(bad.document, document);
-        const auto effect = run("load_plugin", {{"track", "master"}, {"plugin", "NodeTool Test Gain"}});
+        const auto effect = run("load_plugin", {{"track", "master"}, {"plugin", "Wisa Test Gain"}});
         QVERIFY2(effect.result.value("ok").toBool(), qPrintable(effect.result.value("error").toString()));
         document = effect.document;
         QCOMPARE(document.value("master").toObject().value("volumeDb").toDouble(-1), 0.0);
@@ -971,7 +971,7 @@ for line in sys.stdin:
 
         const QJsonObject vstInst{
             {"type", "vst"},
-            {"plugin", QJsonObject{{"uid", "u1"}, {"name", "Tone"}, {"vendor", "NodeTool"}, {"path", "/tmp/tone.vst3"}}},
+            {"plugin", QJsonObject{{"uid", "u1"}, {"name", "Tone"}, {"vendor", "Wisa"}, {"path", "/tmp/tone.vst3"}}},
             {"state", QJsonValue::Null},
             {"gainDb", -3.0},
         };

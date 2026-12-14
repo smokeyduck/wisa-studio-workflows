@@ -11,7 +11,7 @@ ApplicationWindow {
     width: 1000
     height: 760
     visible: true
-    title: qsTr("NodeTool Chat")
+    title: qsTr("Wisa Chat")
     color: Ui.Theme.surfaceCanvas
     Binding { target: Ui.Theme; property: "preference"; value: chatAppearance.themePreference === "Dark" ? Ui.Theme.Dark : chatAppearance.themePreference === "Light" ? Ui.Theme.Light : Ui.Theme.System }
     Binding { target: Ui.Theme; property: "systemScheme"; value: chatAppearance.systemScheme === "Dark" ? Ui.Theme.Dark : chatAppearance.systemScheme === "Light" ? Ui.Theme.Light : Ui.Theme.Unknown }

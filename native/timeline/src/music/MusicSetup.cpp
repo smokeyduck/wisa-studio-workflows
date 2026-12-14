@@ -40,7 +40,7 @@ MusicSetupModel::MusicSetupModel(QObject* parent)
         // Nothing queued survives a failed connection: "Check again" asks anew.
         m_pending.clear();
         if (m_state == u"checking") setState(QStringLiteral("error"));
-        setMessage(QStringLiteral("Could not reach the NodeTool server: ") + error);
+        setMessage(QStringLiteral("Could not reach the Wisa server: ") + error);
     });
     connect(&m_transport, &nt::ai::GenerationTransport::disconnected, this, [this] {
         m_opening = false;

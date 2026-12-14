@@ -1,6 +1,6 @@
 #pragma once
 
-// A subset of the NodeTool timeline sequence (`timelineSequenceResponse`,
+// A subset of the Wisa timeline sequence (`timelineSequenceResponse`,
 // `timelineTrack`, `timelineClip`, `clipTransform` in
 // packages/protocol/src/api-schemas/timeline.ts). Field names match the schema.
 //

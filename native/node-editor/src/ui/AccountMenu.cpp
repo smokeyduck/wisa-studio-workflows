@@ -17,7 +17,7 @@ using nodetool::account::qt::AccountServers;
 QAction *child(QMenu *menu, const char *name) { return menu->findChild<QAction *>(QLatin1String(name)); }
 
 QString serverLabel(const AccountServers *servers, const QString &origin) {
-    if (origin == servers->defaultServer()) { return QObject::tr("NodeTool Cloud"); }
+    if (origin == servers->defaultServer()) { return QObject::tr("Wisa Cloud"); }
     QString host = origin;
     return host.remove(QStringLiteral("https://"));
 }
@@ -52,7 +52,7 @@ void addAccountEntries(QMenu *menu, AccountServers *servers, QWidget *parent, As
     QPointer<AccountServers> guard(servers);
     const auto current = [guard]() -> AccountController * { return guard ? guard->current() : nullptr; };
 
-    auto *signIn = menu->addAction(QObject::tr("Sign In to NodeTool Cloud…"));
+    auto *signIn = menu->addAction(QObject::tr("Sign In to Wisa Cloud…"));
     signIn->setObjectName(QStringLiteral("account-menu-sign-in"));
     QObject::connect(signIn, &QAction::triggered, servers, [current] { if (auto *a = current()) { a->signIn(); } });
 

@@ -597,7 +597,7 @@ bool TimelineFileDrop::place(QObject* object, const QString& dragText, const QLi
     }
     const bool hasAssets = assets && assets->supports(nodetool::app::AssetWrite::Import);
     if (!hasAssets && (job.server.isEmpty() || !job.server.isValid())) {
-        setError(QStringLiteral("Cannot add \"%1\": open a project or connect to a NodeTool server.").arg(name));
+        setError(QStringLiteral("Cannot add \"%1\": open a project or connect to a Wisa server.").arg(name));
         return false;
     }
     job.expectedInstance = expectedInstanceFor(job.server);
@@ -711,7 +711,7 @@ bool TimelineFileDrop::resolveFile(const QString& targetId, const QString& dragT
     }
     const bool hasAssets = assets && assets->supports(nodetool::app::AssetWrite::Import);
     if (!hasAssets && (job.server.isEmpty() || !job.server.isValid())) {
-        setError(QStringLiteral("Cannot assign \"%1\": open a project or connect to a NodeTool server to drop files onto shots.").arg(name));
+        setError(QStringLiteral("Cannot assign \"%1\": open a project or connect to a Wisa server to drop files onto shots.").arg(name));
         return false;
     }
     job.expectedInstance = expectedInstanceFor(job.server);

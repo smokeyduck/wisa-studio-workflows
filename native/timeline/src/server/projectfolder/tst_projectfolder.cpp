@@ -208,9 +208,9 @@ private slots:
         QVERIFY(!folder.busy());
         QCOMPARE(files->calls().size(), std::size_t{1});
         // A failed folder call names the error and keeps the last state.
-        files->failNext("folder", {nodetool::Errc::Offline, "the NodeTool daemon is not connected", {}});
+        files->failNext("folder", {nodetool::Errc::Offline, "the Wisa daemon is not connected", {}});
         model->setProjectId("p9");
-        QTRY_COMPARE(folder.error(), QString("the NodeTool daemon is not connected"));
+        QTRY_COMPARE(folder.error(), QString("the Wisa daemon is not connected"));
         QCOMPARE(folder.projectId(), QString("personal:1"));
     }
     // File > Publish to Cloud and Synchronize need a project folder on this

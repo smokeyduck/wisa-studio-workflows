@@ -1,7 +1,7 @@
 #pragma once
 
 // First-use setup of the music backend (docs/MUSIC-MODE.md section 12.4,
-// section 15, BE-5): whether the NodeTool server has ace-server installed and
+// section 15, BE-5): whether the Wisa server has ace-server installed and
 // the ACE-Step models downloaded, and the commands that install and download
 // them. The music panel shows this in place of the Generate button until the
 // backend can run the chosen operation.

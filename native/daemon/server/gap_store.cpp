@@ -1551,7 +1551,7 @@ bool entryExists(const fs::path& path) {
     return fs::symlink_status(path, ec).type() != fs::file_type::not_found && !ec;
 }
 
-// The folder has the record that NodeTool made it for this project (isFolderMarkedCreated).
+// The folder has the record that Wisa made it for this project (isFolderMarkedCreated).
 bool markedCreated(const fs::path& folder, const std::string& projectId) {
     std::error_code ec;
     const fs::path markDir = folder / ".nodetool";
@@ -1785,7 +1785,7 @@ GapOutcome GapStore::Shared::disposeProjectFolder(const GapRequest& request) {
 
     const bool made = wsOrigin == "created" && wsIsDefault == 0 && !isManagedRoot && markedCreated(folder, projectId);
     if (!made) {
-        // A folder the user brought stays. Only the folder NodeTool keeps in it goes (O_NOFOLLOW walk).
+        // A folder the user brought stays. Only the folder Wisa keeps in it goes (O_NOFOLLOW walk).
         // T13P2-7: retain nodetool_workspaces row if .nodetool cleanup failed so a retry can still dispose it.
         const bool cleaned = gapfiles::removeChildDirNoFollow(folder, ".nodetool");
         return replyWith("kept", folder, cleaned);

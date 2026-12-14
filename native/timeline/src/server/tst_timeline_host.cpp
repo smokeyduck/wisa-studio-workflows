@@ -200,7 +200,7 @@ private slots:
         QVERIFY(firstHost->holdsWriterLock());
 
         // Second TimelineHost::openLocal on the same folder must fail fast with Errc::Busy
-        // and a clear user-facing error telling the user to close the other NodeTool app.
+        // and a clear user-facing error telling the user to close the other Wisa app.
         LocalHostOptions secondOpts;
         secondOpts.owner = nodetool::app::LocalOwner::InProcess;
         secondOpts.dataDir = toFsPath(dir.path());
@@ -209,8 +209,8 @@ private slots:
         QVERIFY(!secondOpened.has_value());
         QCOMPARE(secondOpened.error().code, nodetool::Errc::Busy);
         const QString msg = QString::fromStdString(secondOpened.error().message);
-        QVERIFY2(msg.contains(QStringLiteral("Another NodeTool app")), qPrintable(msg));
-        QVERIFY2(msg.contains(QStringLiteral("Close the other NodeTool app")), qPrintable(msg));
+        QVERIFY2(msg.contains(QStringLiteral("Another Wisa app")), qPrintable(msg));
+        QVERIFY2(msg.contains(QStringLiteral("Close the other Wisa app")), qPrintable(msg));
 
         // Startup helper also surfaces writerLocked == true and the same clear error.
         nt::app::LocalDatastoreConfig cfg;
@@ -219,7 +219,7 @@ private slots:
         const auto startupFail = nt::app::openLocalDatastoreHost(cfg);
         QVERIFY(!startupFail.host);
         QVERIFY(startupFail.writerLocked);
-        QVERIFY2(startupFail.error.contains(QStringLiteral("Close the other NodeTool app")),
+        QVERIFY2(startupFail.error.contains(QStringLiteral("Close the other Wisa app")),
                  qPrintable(startupFail.error));
 
         // Releasing the first host releases writer.lock so a new open succeeds.

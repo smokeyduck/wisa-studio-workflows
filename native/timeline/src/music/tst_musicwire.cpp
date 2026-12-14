@@ -72,7 +72,7 @@ QJsonObject setupStatus(bool remote, bool installed, const QString& blocked, boo
                                    {"version", installed ? QJsonValue("07abf07") : QJsonValue::Null},
                                    {"blocked", blocked.isEmpty() ? QJsonValue::Null : QJsonValue(blocked)},
                                    {"message", blocked.isEmpty() ? QJsonValue::Null
-                                                                 : QJsonValue("This NodeTool build has no ace-server release to install yet.")}}},
+                                                                 : QJsonValue("This Wisa build has no ace-server release to install yet.")}}},
             {"models", QJsonObject{{"first_run", modelSet(firstRun, {"textEncoder", "languageModel", "ditTurbo", "vae"}, 7.7e9)},
                                    {"add_instrument", modelSet(base, {"ditBase"}, 4.8e9)},
                                    {"present_files", files}, {"available", true}}},

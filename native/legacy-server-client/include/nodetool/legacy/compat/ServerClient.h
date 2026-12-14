@@ -1,6 +1,6 @@
 #pragma once
 
-// A tRPC and asset upload client for the NodeTool server (DESIGN.md D31, D32).
+// A tRPC and asset upload client for the Wisa server (DESIGN.md D31, D32).
 //
 // tRPC over HTTP with plain JSON: `GET /trpc/<procedure>?input=<json>`
 // answers `{"result":{"data":...}}` or `{"error":{"message","data":{"code",

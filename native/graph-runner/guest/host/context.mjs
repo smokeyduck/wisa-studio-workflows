@@ -887,7 +887,7 @@ export class GuestContext extends ContextServices {
    * Asset bytes from the asset and temp stores, by the keys the TypeScript
    * context tries. `package://<pkg>/<path>` reads <pkg>/<path> from the
    * package assets directory (HostOptions::packageAssetsDir), and fails when
-   * none is granted or the file is missing. The HTTP fallbacks to a NodeTool
+   * none is granted or the file is missing. The HTTP fallbacks to a Wisa
    * server are not available.
    */
   async resolveAssetBytes(assetId) {

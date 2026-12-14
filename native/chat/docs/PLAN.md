@@ -2,7 +2,7 @@
 
 Build a reusable C++20 and Qt Quick chat component under `native/chat`, with
 a standalone application for development and a later integration into the
-native timeline. Keep the NodeTool TypeScript server responsible for agent
+native timeline. Keep the Wisa TypeScript server responsible for agent
 execution, providers, permissions, and persisted conversations.
 
 This sequence defines the implementation and its acceptance evidence. See
@@ -21,8 +21,8 @@ or private QRhi dependencies.
 
 Use the [Qt Quick Controls chat tutorial](https://doc.qt.io/qt-6/qtquickcontrols-chattutorial-example.html)
 for its Page, ListView, delegate, composer, and C++ model structure. Replace
-its contacts with NodeTool threads. Use StackView for narrow-window
-navigation. Persist conversations through NodeTool's server rather than
+its contacts with Wisa threads. Use StackView for narrow-window
+navigation. Persist conversations through Wisa's server rather than
 adopting the tutorial's local SQL conversation database.
 
 The existing behavior to inspect and capture in fixtures lives in
@@ -58,7 +58,7 @@ than content. An incomplete replay requires server-history reconciliation.
   changing threads. Reconcile server history after reconnect. Never blindly
   resend an unacknowledged prompt or append replayed text to an uncertain
   partial response. Show an interrupted state when safe resume is unavailable.
-- **D6.** Match NodeTool typography, spacing, colors, and interaction rules.
+- **D6.** Match Wisa typography, spacing, colors, and interaction rules.
   Start from the timeline's QML theme conventions and the
   [design system](../../../docs/DESIGN.md) and
   [UX guidelines](../../../docs/UX_GUIDELINES.md). Extract shared theme code

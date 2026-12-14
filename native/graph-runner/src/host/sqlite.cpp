@@ -45,7 +45,7 @@ using Args = const std::vector<js::Value>&;
 
 // --- managed databases --------------------------------------------------------
 //
-// One process owns a NodeTool database: the holder of the `writer.lock` beside
+// One process owns a Wisa database: the holder of the `writer.lock` beside
 // it, whose record names the database it serves
 // (docs/plans/native-apps/daemon.md, D2 and section 10). No guest opens that
 // database, its `-wal`, its `-shm` or its `-journal` while another process is

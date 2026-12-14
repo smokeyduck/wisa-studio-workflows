@@ -1,4 +1,4 @@
-# NodeTool Secrets (`native/secrets`)
+# Wisa Secrets (`native/secrets`)
 
 `nodetool_secrets` stores, lists, deletes, and validates provider API keys by name (such as `OPENAI_API_KEY`) for native host applications. Secret values enter through `set()` and never return to UI code: `list()` reports names and `configured` flags only, while `source()` exposes a read-only `SecretSource` to the provider host (`ProviderOptions::secrets`). `native/chat-local` (`nodetool_chat_local`) and `native/timeline` (`timeline_server`) link it directly.
 

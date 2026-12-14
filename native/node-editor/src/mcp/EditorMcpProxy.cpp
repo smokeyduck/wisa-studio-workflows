@@ -34,7 +34,7 @@ constexpr std::array<const char *, 2> kRouting{"project", "workflow_id"};
 constexpr const char *kProtocolVersion = "2025-06-18";
 constexpr int kMaxListPages = 20;
 constexpr std::size_t kMaxQuotedBody = 300;
-constexpr const char *kNoHost = "No server or local host is connected in NodeTool Node Editor. Connect, then retry.";
+constexpr const char *kNoHost = "No server or local host is connected in Wisa Node Editor. Connect, then retry.";
 constexpr const char *kHostChanged = "The connected host changed. Retry.";
 
 std::string errorText(const nodetool::Error &error) {
@@ -439,7 +439,7 @@ void EditorMcpProxy::callTool(const std::string &name, Json arguments, core::Too
     s.request("tools/call", Json{{"name", name}, {"arguments", std::move(arguments)}},
               [name, done = std::move(done)](State &s, State::Response response) {
                   if (const auto *why = std::get_if<std::string>(&response)) {
-                      done(core::errorResult(name + " did not reach NodeTool's provider tools: " + *why));
+                      done(core::errorResult(name + " did not reach Wisa's provider tools: " + *why));
                       return;
                   }
                   if (s.listFailed) {

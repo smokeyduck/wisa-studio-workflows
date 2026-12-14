@@ -55,7 +55,7 @@ struct ChangeFeedOptions {
     std::shared_ptr<const nodetool::net::EgressPolicy> egress;
 };
 
-// Thread-safe lazy WebSocket client for NodeTool's /ws resource_change feed.
+// Thread-safe lazy WebSocket client for Wisa's /ws resource_change feed.
 // Connects lazily on the first subscribe() call; never opens a socket when unused or pinned.
 // Callbacks are always delivered via each subscriber's Receiver::post() through a bounded
 // coalescing queue without holding any internal mutex. Dropping the returned Subscription

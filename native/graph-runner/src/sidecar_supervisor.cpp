@@ -138,7 +138,7 @@ ResolvedProgram resolveProgram(const SidecarSupervisorOptions& options) {
 
   out.dataDir = options.dataDir;
   if (out.dataDir.empty() || !out.dataDir.is_absolute()) {
-    out.error = "Could not resolve an absolute NodeTool data folder for the provider sidecar.";
+    out.error = "Could not resolve an absolute Wisa data folder for the provider sidecar.";
     return out;
   }
   out.logPath = out.dataDir / "logs" / "graph-runner-sidecar.log";

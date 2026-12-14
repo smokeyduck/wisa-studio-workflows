@@ -1,6 +1,6 @@
 # Realtime engine
 
-C++20 realtime audio, control, and render engine for NodeTool, built with no Qt
+C++20 realtime audio, control, and render engine for Wisa, built with no Qt
 or QuickJS dependency in core targets. It implements the [plan IR and
 loader](schema/README.md), [control](control.md) and [audio](audio.md)
 executors, [render scheduler and offline GPU backend](render.md),

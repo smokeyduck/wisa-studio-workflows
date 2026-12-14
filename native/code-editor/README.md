@@ -1,4 +1,4 @@
-# NodeTool Code Editor
+# Wisa Code Editor
 
 `native/code-editor` provides the `NodeTool.CodeEditor` Qt Quick module: a syntax-highlighted, line-numbered code editor (`CodeEditor`) backed by a C++ `QTextDocument` helper (`CodeDocumentHelper`). It is a shared UI component under `native/`, consumed by the native game editor (`native/game`, via `ScriptsPanel.qml` and `cmake/Editor.cmake`), the document editor (`native/document-editor`) and the node editor (`native/node-editor`: the code property editor, the code dialog, JSON output highlighting and the painted code field on cards). The module depends only on `nodetool_ui_primitives` and Qt 6 (`Core`, `Gui`, `Qml`, `Quick`); it has no Host, datastore, or network dependencies.
 
@@ -80,7 +80,7 @@ Global-namespace `QObject` registered with `QML_ELEMENT` in `NodeTool.CodeEditor
 | `isOvertypeChar`, `canAutoPair`, `insertAutoPair`, `canDeleteEmptyPair`, `deleteEmptyPair` | `Q_INVOKABLE` | Bracket and quote auto-pairing, overtype checks, and empty-pair deletion. |
 
 **Language families and aliases**:
-- `javascript`: `js`, `javascript`, `jsx`, `ts`, `typescript`, `tsx`, `mjs`, `cjs`, `qml` (`//`, `/* ... */`, multiline backtick templates, NodeTool globals `nodetool`, `ctx`, `entity`, `world`, `physics`, `audio`, `input`).
+- `javascript`: `js`, `javascript`, `jsx`, `ts`, `typescript`, `tsx`, `mjs`, `cjs`, `qml` (`//`, `/* ... */`, multiline backtick templates, Wisa globals `nodetool`, `ctx`, `entity`, `world`, `physics`, `audio`, `input`).
 - `json`: `json`, `jsonc` (distinguishes object keys from string values).
 - `python`: `py`, `python` (`#` comments).
 - `cpp`: `c`, `h`, `cc`, `cpp`, `c++`, `hpp` (includes `#directive` highlighting).

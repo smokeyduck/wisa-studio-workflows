@@ -1,6 +1,6 @@
 # nodetool_rows
 
-Read-only row queries, document reads, and change-watch subscriptions for native NodeTool apps (`native/rows`). One abstract C++20 `Rows` interface backs three interchangeable implementations: scripted in-memory (`nodetool_rows_fake`), local QuickJS/SQLite over `nodetool_datastore` (`nodetool_rows_local`), and remote tRPC/WebSocket over `nodetool_server_session` (`nodetool_rows_server`).
+Read-only row queries, document reads, and change-watch subscriptions for native Wisa apps (`native/rows`). One abstract C++20 `Rows` interface backs three interchangeable implementations: scripted in-memory (`nodetool_rows_fake`), local QuickJS/SQLite over `nodetool_datastore` (`nodetool_rows_local`), and remote tRPC/WebSocket over `nodetool_server_session` (`nodetool_rows_server`).
 
 Current consumers are `native/timeline` (`TimelineHost`, `AssetBrowser`, `EntityLibrary`, `SourceMonitor`, `TimelineListController`) and native test harnesses. Every library target is Qt-free (`CMAKE_AUTOMOC/AUTOUIC/AUTORCC OFF`). `nodetool_rows` and `nodetool_rows_fake` are also QuickJS-free, JSON-free, and network-free (linking only `nodetool_core`); `nodetool_rows_local` is network-free with QuickJS, SQLite, and `nlohmann_json` kept private; `nodetool_rows_server` is QuickJS-free and SQLite-free with `nlohmann_json` kept private.
 

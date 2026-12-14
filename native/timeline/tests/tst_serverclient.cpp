@@ -1,5 +1,5 @@
 // The tRPC client, the field audit, the proxy-or-original choice, and a whole
-// server open against an in-process HTTP server that answers like NodeTool.
+// server open against an in-process HTTP server that answers like Wisa.
 
 #include "server/AssetCache.h"
 #include "model/StaticTimelineSource.h"

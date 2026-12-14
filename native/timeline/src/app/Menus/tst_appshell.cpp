@@ -1530,7 +1530,7 @@ Ui.TextField { property string draft: "Clip"; width: 200; value: draft; onValueC
             file << (item.separator ? QString("---") : item.label);
         }
         QCOMPARE(file.mid(3), QStringList({"---", "Save", "---", "Export Thing…", "---", "Project Settings…", "---", "Publish to Cloud…", "Synchronize…", "---",
-            "Sign In to NodeTool Cloud…", "Sign In to Another Server…", "Switch Cloud Server…", "Share…", "---", "Settings…", "Quit"}));
+            "Sign In to Wisa Cloud…", "Sign In to Another Server…", "Switch Cloud Server…", "Share…", "---", "Settings…", "Quit"}));
         const auto inClip = [](const Menu& clipMenu) -> const ShellMenuItem& {
             return *std::find_if(clipMenu.items.begin(), clipMenu.items.end(), [](const ShellMenuItem& item) { return item.action == "nudgeLeft"; });
         };

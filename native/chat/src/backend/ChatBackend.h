@@ -4,7 +4,7 @@
 #include <QString>
 #include <functional>
 namespace nt::chat {
-// An in-process replacement for the NodeTool server behind ChatClient. The
+// An in-process replacement for the Wisa server behind ChatClient. The
 // session keeps speaking the server's shapes: tRPC-style calls (threads.*,
 // messages.*) and WebSocket commands (chat_message, stop) go in, wire events
 // (chunk, message, tool_call_update, error, generation_stopped) come out.

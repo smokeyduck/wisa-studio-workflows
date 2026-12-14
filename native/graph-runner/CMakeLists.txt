@@ -171,11 +171,11 @@ if(PROJECT_IS_TOP_LEVEL)
   nodetool_stage_graph_runner_runtime(nodetool-graph-runner)
   target_link_libraries(nodetool-graph-runner PRIVATE nodetool_graph_runner
                         nlohmann_json::nlohmann_json)
-  # --data-dir (and the default data folder): the runner reaches a NodeTool
+  # --data-dir (and the default data folder): the runner reaches a Wisa
   # daemon through the client library (docs/plans/native-apps/daemon.md,
   # section 10). The client needs the service interfaces only, so their local
   # and server backends stay off.
-  option(NODETOOL_GRAPH_RUNNER_DAEMON "Let nodetool-graph-runner use a NodeTool daemon" ON)
+  option(NODETOOL_GRAPH_RUNNER_DAEMON "Let nodetool-graph-runner use a Wisa daemon" ON)
   if(NODETOOL_GRAPH_RUNNER_DAEMON)
     set(_gr_saved_build_testing "${BUILD_TESTING}")
     set(BUILD_TESTING OFF)

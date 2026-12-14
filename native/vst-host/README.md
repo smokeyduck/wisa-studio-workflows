@@ -1,6 +1,6 @@
 # NodeToolVstHost
 
-`NodeToolVstHost` is an out-of-process JUCE helper that hosts third-party VST3 instruments and audio effects, plus AudioUnits on macOS, for NodeTool's timeline. Both the Electron desktop app ([`electron/src/vstHost.ts`](../../electron/src/vstHost.ts)) and the native Qt timeline ([`native/timeline`](../timeline/README.md)) start it as a child process, so a plug-in crash terminates only the helper and never the editor. The client restarts the helper on the next request.
+`NodeToolVstHost` is an out-of-process JUCE helper that hosts third-party VST3 instruments and audio effects, plus AudioUnits on macOS, for Wisa's timeline. Both the Electron desktop app ([`electron/src/vstHost.ts`](../../electron/src/vstHost.ts)) and the native Qt timeline ([`native/timeline`](../timeline/README.md)) start it as a child process, so a plug-in crash terminates only the helper and never the editor. The client restarts the helper on the next request.
 
 - **Offline rendering and effect processing.** Plays MIDI note events through an instrument (`render`) or processes stereo audio through an effect (`process`), writing planar stereo float32 little-endian PCM to caller-named files. Each call resets the plug-in, applies the track's saved state first, and compensates plug-in latency.
 - **Real-time shared-memory streaming.** Streams live stereo audio and MIDI blocks over a file-backed `MAP_SHARED` buffer paired with a Unix domain wakeup socket (`openLive`, `prepareLive`, `closeLive`) on macOS and Linux.
@@ -15,8 +15,8 @@ The project requires CMake 3.22+, a C++17 compiler, and fetches JUCE `8.0.17-sec
 | Target | Type | Condition | Purpose |
 | --- | --- | --- | --- |
 | `NodeToolVstHost` | Console app | Always | Production out-of-process VST3/AU host binary |
-| `ToneInstrument` (`ToneInstrument_VST3`) | VST3 plug-in | `VSTHOST_BUILD_TESTS` & `VSTHOST_BUILD_TEST_PLUGINS` | Bundled sine synth (`NodeTool Test Tone.vst3`) with `level`, `latency` (0..2048), and `Default`/`Bright` presets |
-| `GainEffect` (`GainEffect_VST3`) | VST3 plug-in | `VSTHOST_BUILD_TESTS` & `VSTHOST_BUILD_TEST_PLUGINS` | Bundled stereo effect (`NodeTool Test Gain.vst3`) with `gain` (0..2x, default 0.5x), `latency` (0..2048), and `bypass` |
+| `ToneInstrument` (`ToneInstrument_VST3`) | VST3 plug-in | `VSTHOST_BUILD_TESTS` & `VSTHOST_BUILD_TEST_PLUGINS` | Bundled sine synth (`Wisa Test Tone.vst3`) with `level`, `latency` (0..2048), and `Default`/`Bright` presets |
+| `GainEffect` (`GainEffect_VST3`) | VST3 plug-in | `VSTHOST_BUILD_TESTS` & `VSTHOST_BUILD_TEST_PLUGINS` | Bundled stereo effect (`Wisa Test Gain.vst3`) with `gain` (0..2x, default 0.5x), `latency` (0..2048), and `bypass` |
 | `tst_vsthostprotocol` | Console app | `VSTHOST_BUILD_TESTS` | Host binary built for Node.js protocol and scanner tests |
 | `vst_host_test` | Console app | `VSTHOST_BUILD_TESTS` | C++ core test executable covering scan, render, state, latency, live audio, and contention |
 

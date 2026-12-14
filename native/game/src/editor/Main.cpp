@@ -26,13 +26,13 @@ using namespace nodetool::game;
 int main(int argc, char **argv) {
   QGuiApplication app(argc, argv);
   QCommandLineParser parser;
-  parser.setApplicationDescription("NodeTool native game editor");
+  parser.setApplicationDescription("Wisa native game editor");
   parser.addHelpOption();
   parser.addPositionalArgument("document", "Native game document");
   parser.addOption({"socket", "User-local agent command socket", "name"});
   parser.addOption(
       {"quit-after", "Close after a bounded test interval in milliseconds", "milliseconds"});
-  parser.addOption({"server", "Optional NodeTool server URL for assistant integration", "url"});
+  parser.addOption({"server", "Optional Wisa server URL for assistant integration", "url"});
   parser.addOption({"game-id", "Optional cloud game identifier", "id"});
   parser.addOption({"theme", "Initial UI color scheme (dark, light, or system)", "mode"});
   parser.addOption({"size", "Initial editor window size in WxH pixels", "WxH"});

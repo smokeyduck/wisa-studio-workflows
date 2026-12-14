@@ -230,7 +230,7 @@ class QtPackagingSelectionTest(unittest.TestCase):
     def test_rewrite_preserves_spaces_in_library_paths(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            app = root / "NodeTool Timeline.app"
+            app = root / "Wisa Timeline.app"
             dependency = app / "Contents/Frameworks/QtCore.framework/Versions/A/QtCore"
             dependency.parent.mkdir(parents=True)
             dependency.write_text("Mach-O fixture")

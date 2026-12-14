@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the package of package-windows.sh and stages the NodeTool server
+# Copies the package of package-windows.sh and stages the Wisa server
 # into its backend folder (scripts/stage-server.sh). Opened without a file,
 # the app starts that server (src/server/BundledServer.h).
 # Run from the repository root after package-windows.sh.

@@ -273,7 +273,7 @@ void catalogNamesAndMarks() {
     require(read->defaulted == "timeline_id" && catalog.find("assets", "get_asset")->defaulted.empty(), "a command keeps its defaulted argument");
 
     const Json workflowTool = mcp::executeCodeTool(
-        {"workflow", "NodeTool Node Editor", "nodetool-node-editor", "workflow_id", "workflow"}, catalog, {});
+        {"workflow", "Wisa Node Editor", "nodetool-node-editor", "workflow_id", "workflow"}, catalog, {});
     require(workflowTool["inputSchema"]["properties"].contains("workflow_id") &&
                 !workflowTool["inputSchema"]["properties"].contains("timeline_id"),
             "executeCodeTool uses the surface target argument");

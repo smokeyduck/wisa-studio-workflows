@@ -3,7 +3,7 @@
 The credential and account library that the node editor and the timeline app
 both link (component K4 in
 [the native cloud technical design](../../docs/plans/native-cloud-sync/technical-design.md#credential-storage-and-the-second-app)).
-It signs in to a NodeTool server through the browser, keeps one session per
+It signs in to a Wisa server through the browser, keeps one session per
 server and user that both apps share, renews the access token, and signs out.
 
 **Sections:** [Targets and dependencies](#targets-and-dependencies) · [Public headers](#public-headers) · [What is on the computer](#what-is-on-the-computer) · [How the two apps coordinate](#how-the-two-apps-coordinate) · [Choices this library made](#choices-this-library-made) · [The request layer and the saved state](#the-request-layer-and-the-saved-state) · [Sharing](#sharing) · [Not in this library yet](#not-in-this-library-yet) · [The managed policy](#the-managed-policy) · [The Qt layer](#the-qt-layer) · [Build and test](#build-and-test)

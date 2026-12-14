@@ -163,7 +163,7 @@ Item {
                     visible: root.exporting && transferController.notes.length > 0
                     width: parent.width
                     wrapMode: Text.Wrap
-                    text: "Render these clips to video in NodeTool, or rebuild them in Premiere Pro."
+                    text: "Render these clips to video in Wisa, or rebuild them in Premiere Pro."
                     role: Ui.Typography.SansCaption
                     tone: Ui.Text.Secondary
                 }

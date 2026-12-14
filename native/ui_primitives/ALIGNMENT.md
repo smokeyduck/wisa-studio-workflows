@@ -1,7 +1,7 @@
 # Product alignment
 
 The web reference reviewed at repository revision `21e295e5ae` supplies the
-comparison for NodeTool's compact working hierarchy, semantic text and color
+comparison for Wisa's compact working hierarchy, semantic text and color
 roles, familiar input patterns, and focus on the active work. This native specification is authored
 independently of other clients. Its module has no web build or token input.
 

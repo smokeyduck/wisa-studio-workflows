@@ -1,4 +1,4 @@
-// nodetool-graph-runner: runs a NodeTool graph with the C++ kernel and the
+// nodetool-graph-runner: runs a Wisa graph with the C++ kernel and the
 // TypeScript node bodies in an embedded JavaScript engine.
 //
 //   nodetool-graph-runner run [--bundle <guest.js|guest.bin>] --graph <graph.json> [--params '<json>'] [--trigger-event '<json>']
@@ -13,7 +13,7 @@
 //
 // By default `run` matches the desktop app's local defaults:
 // - bundle: --bundle, NODETOOL_GUEST_BUNDLE, or guest.bin / guest.js beside this executable
-// - data dir: --data-dir, NODETOOL_DATA_DIR, or the OS default NodeTool data folder
+// - data dir: --data-dir, NODETOOL_DATA_DIR, or the OS default Wisa data folder
 // - daemon: connects to the daemon of <data-dir>/nodetool.sqlite3 as --user ("1" by default),
 //   starting nodetool-daemon when none runs (NODETOOL_DAEMON_PATH, beside this executable, or
 //   ../Helpers/nodetool-daemon). Pass --no-daemon, set NODETOOL_DAEMON=0, or pass --models-db

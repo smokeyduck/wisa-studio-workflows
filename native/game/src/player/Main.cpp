@@ -194,7 +194,7 @@ int main(int argc, char **argv) {
   QGuiApplication app(argc, argv);
   app.setApplicationName("game-player");
   QCommandLineParser parser;
-  parser.setApplicationDescription("Play or capture a native NodeTool game");
+  parser.setApplicationDescription("Play or capture a native Wisa game");
   parser.addHelpOption();
   parser.addPositionalArgument("document", "Native game document JSON");
   parser.addOptions(
@@ -252,7 +252,7 @@ int main(int argc, char **argv) {
     const auto *doc2d = std::get_if<schema::NativeGame2dDocument>(&typedDoc);
     const bool is2D = doc2d != nullptr;
     const std::string gameId = doc3d ? doc3d->id : (doc2d ? doc2d->id : "");
-    const std::string gameTitle = doc3d ? doc3d->title : (doc2d ? doc2d->title : "NodeTool game");
+    const std::string gameTitle = doc3d ? doc3d->title : (doc2d ? doc2d->title : "Wisa game");
     const std::vector<schema::NativeGameInputAction> emptyInputActions;
     const auto &inputActions =
         doc3d ? doc3d->inputActions : (doc2d ? doc2d->inputActions : emptyInputActions);
@@ -505,7 +505,7 @@ int main(int argc, char **argv) {
     }
 #endif
     window.setTitle(
-        QString::fromStdString(gameTitle.empty() ? std::string("NodeTool game") : gameTitle));
+        QString::fromStdString(gameTitle.empty() ? std::string("Wisa game") : gameTitle));
     window.resize(width, height);
     GameViewport item;
     item.setParentItem(window.contentItem());
