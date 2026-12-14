@@ -4,7 +4,7 @@ import JsonLd from "../../../components/JsonLd";
 const URL_PATH = "/libraries/sandbox-compiler";
 
 export const metadata: Metadata = {
-  title: "@nodetool-ai/sandbox-compiler | Will This npm Package Run in QuickJS? | NodeTool",
+  title: "@nodetool-ai/sandbox-compiler | Will This npm Package Run in QuickJS? | Wisa",
   description:
     "An MIT-licensed TypeScript library that bundles an npm package with esbuild, scans it for globals a QuickJS guest lacks, and imports it in an empty QuickJS context. Named results and a content-addressed cache.",
   metadataBase: new URL("https://nodetool.ai"),
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Bundle, scan, and probe an npm package for a QuickJS guest. MIT licensed.",
     url: `https://nodetool.ai${URL_PATH}`,
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },

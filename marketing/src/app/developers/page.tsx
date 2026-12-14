@@ -72,7 +72,7 @@ const asks = [
     kind: "Workflows",
     prompt:
       "Build a workflow that turns any product photo into three lifestyle shots.",
-    result: "A saved graph you can open in Studio, change, and run again.",
+    result: "A saved graph you can open in Wisa, change, and run again.",
   },
   {
     icon: Cpu,
@@ -103,11 +103,11 @@ const workflowFacts: MarketingFact[] = [
 const setupSteps = [
   {
     title: "Run the install command",
-    body: "It finds Claude Code, Codex, and OpenCode, starts NodeTool once to check it, and writes each config. It needs Node.js 22.",
+    body: "It finds Claude Code, Codex, and OpenCode, starts Wisa once to check it, and writes each config. It needs Node.js 22.",
   },
   {
     title: "Restart your agent",
-    body: "Then ask it: \"Use NodeTool to list my workflows.\"",
+    body: "Then ask it: \"Use Wisa to list my workflows.\"",
   },
   {
     title: "Add your provider keys",
@@ -230,7 +230,7 @@ export default function DevelopersPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
               <p className={eyebrowClass}>
-                NodeTool for developers · MCP server
+                Wisa for developers · MCP server
               </p>
               <h1
                 id="developers-hero-title"
@@ -239,7 +239,7 @@ export default function DevelopersPage() {
                 Your coding agent writes the app. Now it makes the media too.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-                Connect NodeTool to the agent you already use. Ask for images,
+                Connect Wisa to the agent you already use. Ask for images,
                 video, speech, or a whole media workflow in plain words. The
                 files land in your repo, and the steps stay saved for the next
                 run.
@@ -261,7 +261,7 @@ export default function DevelopersPage() {
                 ))}
               </ul>
               <p className="mt-5 text-sm leading-relaxed text-slate-400">
-                Open source · Your provider keys at list price · Studio is
+                Open source · Your provider keys at list price · Wisa is
                 optional
               </p>
             </div>
@@ -365,7 +365,7 @@ export default function DevelopersPage() {
             <div className="lg:col-span-7">
               <ProductImage
                 src="/screen_workflow.webp"
-                alt="A NodeTool workflow: text inputs and a product photo feed a prompt and an agent node, which drive an image-to-video node"
+                alt="A Wisa workflow: text inputs and a product photo feed a prompt and an agent node, which drive an image-to-video node"
                 width={1600}
                 height={1019}
                 caption="A product-video workflow in the canvas. The brief, the prompt template, and the model call are nodes you can change and run again."
@@ -387,7 +387,7 @@ export default function DevelopersPage() {
               Connected in about a minute.
             </h2>
             <p className={leadClass}>
-              NodeTool runs on your computer as an MCP server, the standard way
+              Wisa runs on your computer as an MCP server, the standard way
               coding agents connect to outside tools. You do not need the
               desktop app, a GPU, or an account with us.
             </p>
@@ -505,7 +505,7 @@ export default function DevelopersPage() {
       <MarketingClosingAction
         headingId="developers-closing-title"
         title="Give your agent a studio."
-        body="One command connects NodeTool to Claude Code, Codex, and OpenCode. Everything it makes stays editable."
+        body="One command connects Wisa to Claude Code, Codex, and OpenCode. Everything it makes stays editable."
         primaryAction={
           <a href="#connect-agent" className={primaryLinkClass}>
             Get the install command

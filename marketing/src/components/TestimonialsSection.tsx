@@ -48,11 +48,11 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 }
 
 /**
- * Quotes from people and teams who use NodeTool, in `TESTIMONIALS` order.
+ * Quotes from people and teams who use Wisa, in `TESTIMONIALS` order.
  * Place it after a page's product proof and before its FAQ or closing action.
  */
 export default function TestimonialsSection({
-  heading = "From people making things with NodeTool.",
+  heading = "From people making things with Wisa.",
   id = "testimonials",
   className = "",
 }: TestimonialsSectionProps) {

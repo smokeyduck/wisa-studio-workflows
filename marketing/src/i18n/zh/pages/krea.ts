@@ -12,9 +12,9 @@ import { CN_PROVIDERS } from "../shared";
 export const krea: LocalizedPageContent = {
   route: "/alternatives/krea",
   name: "对比 Krea",
-  title: "Krea 替代方案：开源、实时与在线工具 | NodeTool",
+  title: "Krea 替代方案：开源、实时与在线工具 | Wisa",
   description:
-    "Krea 是主打实时生成的闭源托管工作室。NodeTool 是使用你自己密钥的开源画布，覆盖图像、视频、音频和文本的完整流程。",
+    "Krea 是主打实时生成的闭源托管工作室。Wisa 是使用你自己密钥的开源画布，覆盖图像、视频、音频和文本的完整流程。",
   hero: {
     kicker: "Krea 替代方案",
     h1: "保留提示词、图层和工作流。",
@@ -24,7 +24,7 @@ export const krea: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "连接一个 NodeTool 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
+      alt: "连接一个 Wisa 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
       caption: "手动连线，或让智能体搭建这张图。不匹配的连接会在运行前被拦下，任何模型都可以原地替换。",
     },
   },
@@ -55,10 +55,10 @@ export const krea: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 Krea",
+      title: "Wisa 与 Krea",
       intro:
-        "Krea 是以实时生成为核心的托管闭源工作室。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "Krea", "NodeTool"],
+        "Krea 是以实时生成为核心的托管闭源工作室。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "Krea", "Wisa"],
       rows: [
         ["实时 / 即时生成", "内置，实时", "批量和工作流，非实时"],
         ["媒体类型", "图像、视频", "图像、视频、音频、文本"],
@@ -75,7 +75,7 @@ export const krea: LocalizedPageContent = {
       title: "什么时候 Krea 更合适",
       body: [
         "Krea 的实时画布确实出色：输入文字或勾勒草图，图像立刻成形，然后可以直接增强和放大。全部托管，无需安装。如果任务是快速、可交互的单次渲染，Krea 很难被超越。",
-        "NodeTool 优化的是另一端：组合横跨图像、视频、音乐和文本的多步骤流程，在同一块画布上用蒙版和图层编辑，用你自己的密钥按公开价格调用每个服务商，并运行本地模型。它以智能体为先，所以智能体可以根据一段描述搭建这些流程、运行它们，并修复出错的部分。它同样开源并且可以自行托管，整条流程都归你所有。",
+        "Wisa 优化的是另一端：组合横跨图像、视频、音乐和文本的多步骤流程，在同一块画布上用蒙版和图层编辑，用你自己的密钥按公开价格调用每个服务商，并运行本地模型。它以智能体为先，所以智能体可以根据一段描述搭建这些流程、运行它们，并修复出错的部分。它同样开源并且可以自行托管，整条流程都归你所有。",
       ],
     },
     {
@@ -83,7 +83,7 @@ export const krea: LocalizedPageContent = {
       id: "others",
       title: "其他 Krea 替代方案",
       body: [
-        "如果要在自己的电脑上做实时生成，最接近 Krea 的开源替代是 Krita AI Diffusion。同样开源的 NodeTool 可以用本地或托管模型运行多步骤的图像和视频工作流。Leonardo AI、Midjourney、Adobe Firefly、Flora、Figma Weave 和 Magnific Spaces 是按套餐或积分销售的托管服务。",
+        "如果要在自己的电脑上做实时生成，最接近 Krea 的开源替代是 Krita AI Diffusion。同样开源的 Wisa 可以用本地或托管模型运行多步骤的图像和视频工作流。Leonardo AI、Midjourney、Adobe Firefly、Flora、Figma Weave 和 Magnific Spaces 是按套餐或积分销售的托管服务。",
       ],
     },
     {
@@ -112,8 +112,8 @@ export const krea: LocalizedPageContent = {
       head: ["需求", "工具"],
       rows: [
         ["实时绘画转图像", "Krita AI Diffusion（Live Painting）、Leonardo AI（Realtime Canvas）"],
-        ["开源，在你自己的电脑上运行", "NodeTool、Krita AI Diffusion"],
-        ["画布上的多步骤工作流", "NodeTool、Flora、Figma Weave、Magnific Spaces"],
+        ["开源，在你自己的电脑上运行", "Wisa、Krita AI Diffusion"],
+        ["画布上的多步骤工作流", "Wisa、Flora、Figma Weave、Magnific Spaces"],
         ["托管的图像和视频生成", "Leonardo AI、Midjourney、Adobe Firefly"],
       ],
     },
@@ -122,24 +122,24 @@ export const krea: LocalizedPageContent = {
     heading: "常见问题",
     items: [
       {
-        question: "NodeTool 和 Krea 有什么区别？",
+        question: "Wisa 和 Krea 有什么区别？",
         answer:
-          "Krea 是托管的闭源工作室，围绕实时图像生成和增强构建，按订阅加积分销售。NodeTool 是开源（AGPL-3.0）的可视化画布，使用你自己的密钥，运行横跨图像、视频、音频和文本的多步骤流程，内置编辑工具，按公开价格连接所有主流服务商，并支持自行托管和本地模型。",
+          "Krea 是托管的闭源工作室，围绕实时图像生成和增强构建，按订阅加积分销售。Wisa 是开源（AGPL-3.0）的可视化画布，使用你自己的密钥，运行横跨图像、视频、音频和文本的多步骤流程，内置编辑工具，按公开价格连接所有主流服务商，并支持自行托管和本地模型。",
       },
       {
-        question: "NodeTool 能像 Krea 一样做实时生成吗？",
+        question: "Wisa 能像 Krea 一样做实时生成吗？",
         answer:
-          "不能以同样的即时、交互方式实现。Krea 是专为实时渲染打造的。NodeTool 面向工作流的搭建和编辑：你把横跨不同媒体的多步骤流程连起来并运行，而不是看着单张图像实时成形。",
+          "不能以同样的即时、交互方式实现。Krea 是专为实时渲染打造的。Wisa 面向工作流的搭建和编辑：你把横跨不同媒体的多步骤流程连起来并运行，而不是看着单张图像实时成形。",
       },
       {
-        question: "NodeTool 比 Krea 便宜吗？",
+        question: "Wisa 比 Krea 便宜吗？",
         answer:
-          "NodeTool 使用你自己的密钥：你按公开价格直接向每个服务商付费，没有订阅，也没有积分加价，Studio 本身免费且开源。是否更便宜取决于你的用量，但模型成本之上没有平台利润。",
+          "Wisa 使用你自己的密钥：你按公开价格直接向每个服务商付费，没有订阅，也没有积分加价，Studio 本身免费且开源。是否更便宜取决于你的用量，但模型成本之上没有平台利润。",
       },
       {
         question: "Krea 有哪些免费替代方案？",
         answer:
-          "Krita AI Diffusion 是 Krita 的免费开源插件。它的 Live Painting 模式会实时解读画布，可以连接本地 ComfyUI 或在云端运行。NodeTool 同样免费开源，可以用本地模型，或用你自己的服务商密钥调用托管模型，运行图像和视频工作流。",
+          "Krita AI Diffusion 是 Krita 的免费开源插件。它的 Live Painting 模式会实时解读画布，可以连接本地 ComfyUI 或在云端运行。Wisa 同样免费开源，可以用本地模型，或用你自己的服务商密钥调用托管模型，运行图像和视频工作流。",
       },
     ],
   },
@@ -153,6 +153,6 @@ export const krea: LocalizedPageContent = {
   },
   closing: {
     title: "掌控整条流程。",
-    body: "下载 Studio，在一块开放的画布上组合图像、视频、音频和文本。",
+    body: "下载 Wisa，在一块开放的画布上组合图像、视频、音频和文本。",
   },
 };

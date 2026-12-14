@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ShowcaseEntry } from "@/data/showcase";
 import { humanize } from "@/data/showcase";
 
-/** Deep link that opens the source workflow in the NodeTool app to remix a shot.
+/** Deep link that opens the source workflow in the Wisa app to remix a shot.
  *
  * The app can't pre-fill the generating prompt from a URL yet (product gap,
  * tracked with PR-3), so we link the workflow and pass the prompt as a hint

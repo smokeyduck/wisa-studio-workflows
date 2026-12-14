@@ -10,9 +10,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const dreamina: LocalizedPageContent = {
   route: "/alternatives/dreamina",
   name: "对比 Dreamina",
-  title: "Dreamina 替代方案：开源、本地和在线的 8 个选择 | NodeTool",
+  title: "Dreamina 替代方案：开源、本地和在线的 8 个选择 | Wisa",
   description:
-    "按需求列出 Dreamina 替代方案。在线：Kling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse、OpenArt。开源和本地：NodeTool、LTX Desktop。",
+    "按需求列出 Dreamina 替代方案。在线：Kling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse、OpenArt。开源和本地：Wisa、LTX Desktop。",
   hero: {
     kicker: "Dreamina 替代方案",
     h1: "每个镜头都保持可编辑。",
@@ -22,7 +22,7 @@ export const dreamina: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及一个完成的剪辑",
+      alt: "Wisa：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及一个完成的剪辑",
       caption: "一份简报变成节拍表、可复用的角色参考、由静帧和片段组成的故事板，以及多轨剪辑。",
     },
   },
@@ -32,13 +32,13 @@ export const dreamina: LocalizedPageContent = {
       id: "by-need",
       title: "按需求看 Dreamina 替代方案",
       intro:
-        "要托管的视频生成，和 Dreamina 最接近的替代方案是 Kling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse 和 OpenArt。要在自己电脑上运行的开源软件，则是 NodeTool 和 LTX Desktop。下面每一项都说明了该工具在哪里运行，以及采用什么许可证或计费方式。",
+        "要托管的视频生成，和 Dreamina 最接近的替代方案是 Kling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse 和 OpenArt。要在自己电脑上运行的开源软件，则是 Wisa 和 LTX Desktop。下面每一项都说明了该工具在哪里运行，以及采用什么许可证或计费方式。",
       head: ["需求", "工具"],
       rows: [
         ["托管的视频生成", "Kling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse"],
         ["在一个托管应用里处理图像、视频和音频", "OpenArt、Pika"],
         ["通过 API 生成", "PixVerse、Pika"],
-        ["开源，在自己的电脑上运行", "NodeTool、LTX Desktop"],
+        ["开源，在自己的电脑上运行", "Wisa、LTX Desktop"],
       ],
     },
     {
@@ -67,10 +67,10 @@ export const dreamina: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 Dreamina",
+      title: "Wisa 与 Dreamina",
       intro:
-        "Dreamina 是面向图像、视频和虚拟形象的托管创作平台。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "Dreamina", "NodeTool"],
+        "Dreamina 是面向图像、视频和虚拟形象的托管创作平台。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "Dreamina", "Wisa"],
       rows: [
         ["起点", "创意模板和按任务划分的工作室", "智能体、已保存的节点图和随附的工作流"],
         ["视频导演", "以图像、草图和参考为主的工具", "故事板，加上各模型专属的服务商设置"],
@@ -84,7 +84,7 @@ export const dreamina: LocalizedPageContent = {
       id: "when-dreamina",
       title: "什么时候 Dreamina 更合适",
       body: [
-        "如果你想使用它的模板，以及专门的营销或虚拟形象工具，Dreamina 更适合你。如果是重复性的工作，需要修改简报、切换某个生成步骤并检查结果，NodeTool 更适合。模板带来的便利和工作流的控制力，满足的是不同的制作需求。",
+        "如果你想使用它的模板，以及专门的营销或虚拟形象工具，Dreamina 更适合你。如果是重复性的工作，需要修改简报、切换某个生成步骤并检查结果，Wisa 更适合。模板带来的便利和工作流的控制力，满足的是不同的制作需求。",
       ],
     },
     {
@@ -123,14 +123,14 @@ export const dreamina: LocalizedPageContent = {
           "随附的预告片入门模板使用 Gemini 和 KIE，包括 Veo 视频。其他模型需要兼容的服务商节点和账号。",
       },
       {
-        question: "NodeTool 可以在本地运行工作区吗？",
+        question: "Wisa 可以在本地运行工作区吗？",
         answer:
           "可以。Studio 在你的桌面上运行。托管模型的调用仍然通过各自的服务商进行，并产生它们的费用。",
       },
       {
         question: "Dreamina 有哪些免费的替代方案？",
         answer:
-          "NodeTool 和 LTX Desktop 免费且开源。LTX Desktop 用你自己的 GPU 通过 LTX 模型生成视频，目前是测试版。NodeTool Studio 免费，可以运行本地模型，也可以用你自己的服务商账号运行托管模型，后者按服务商自己的价格计费。",
+          "Wisa 和 LTX Desktop 免费且开源。LTX Desktop 用你自己的 GPU 通过 LTX 模型生成视频，目前是测试版。Wisa 免费，可以运行本地模型，也可以用你自己的服务商账号运行托管模型，后者按服务商自己的价格计费。",
       },
     ],
   },

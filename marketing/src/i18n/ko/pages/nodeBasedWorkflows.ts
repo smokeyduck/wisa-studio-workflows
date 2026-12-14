@@ -5,20 +5,20 @@ import { LOCAL_RUNTIMES, OPEN_SOURCE_LINE } from "../shared";
 export const nodeBasedWorkflows: LocalizedPageContent = {
   route: "/node-based-workflows",
   name: "노드 워크플로",
-  title: "노드 워크플로 | 검사하고, 실행하고, 다시 실행하는 AI 워크플로 · NodeTool",
+  title: "노드 워크플로 | 검사하고, 실행하고, 다시 실행하는 AI 워크플로 · Wisa",
   description:
-    "NodeTool은 오픈소스 노드 기반 AI 워크플로 캔버스입니다. 이미지, 동영상, 오디오, 텍스트 모델을 하나의 그래프로 연결하고, 각 단계가 실행되는 모습을 보고, 같은 그래프를 새 입력으로 다시 실행하세요.",
+    "Wisa은 오픈소스 노드 기반 AI 워크플로 캔버스입니다. 이미지, 동영상, 오디오, 텍스트 모델을 하나의 그래프로 연결하고, 각 단계가 실행되는 모습을 보고, 같은 그래프를 새 입력으로 다시 실행하세요.",
   hero: {
     kicker: "노드 워크플로",
     h1: "검사하고, 실행하고, 다시 실행하는 노드 워크플로.",
-    lead: "NodeTool은 오픈소스 노드 기반 AI 워크플로 캔버스입니다. 이미지, 동영상, 오디오, 텍스트 모델을 하나의 그래프로 연결하고, 각 단계가 실행되는 모습을 보고, 같은 그래프를 새 입력으로 다시 실행하세요.",
+    lead: "Wisa은 오픈소스 노드 기반 AI 워크플로 캔버스입니다. 이미지, 동영상, 오디오, 텍스트 모델을 하나의 그래프로 연결하고, 각 단계가 실행되는 모습을 보고, 같은 그래프를 새 입력으로 다시 실행하세요.",
     note: OPEN_SOURCE_LINE,
     secondary: { label: "워크플로 템플릿 둘러보기", href: "/templates" },
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "NodeTool 워크플로를 연결하는 모습. 타입이 맞지 않는 연결은 거부되고, 다섯 샷이 For Each, Text To Image, Image To Video, Collect, Concatenate Video를 거쳐 하나의 컷이 된 다음 이미지 모델이 교체됩니다.",
-      caption: "하나의 워크플로로 연결부터 완성된 컷까지. 샷은 NodeTool에 포함된 Under the Bed 예제에서 가져왔습니다.",
+      alt: "Wisa 워크플로를 연결하는 모습. 타입이 맞지 않는 연결은 거부되고, 다섯 샷이 For Each, Text To Image, Image To Video, Collect, Concatenate Video를 거쳐 하나의 컷이 된 다음 이미지 모델이 교체됩니다.",
+      caption: "하나의 워크플로로 연결부터 완성된 컷까지. 샷은 Wisa에 포함된 Under the Bed 예제에서 가져왔습니다.",
     },
   },
   sections: [
@@ -26,7 +26,7 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
       kind: "cards",
       id: "fail-early",
       title: "유료 실행 전에 끊어진 연결을 찾아냅니다.",
-      intro: "Kie.ai에서 5초짜리 {clipModel} 클립 다섯 개는 {fiveClipPrice}입니다. 그만한 비용이 드는 워크플로는 아홉 번째 단계가 아니라 첫 호출 전에 실패해야 합니다. 아래 설계가 NodeTool이 오류를 일찍, 그리고 분명하게 알리도록 합니다.",
+      intro: "Kie.ai에서 5초짜리 {clipModel} 클립 다섯 개는 {fiveClipPrice}입니다. 그만한 비용이 드는 워크플로는 아홉 번째 단계가 아니라 첫 호출 전에 실패해야 합니다. 아래 설계가 Wisa이 오류를 일찍, 그리고 분명하게 알리도록 합니다.",
       cards: [
         { title: "타입이 있는 포트", body: "모든 입력과 출력에는 텍스트, 이미지, 동영상, 오디오, 리스트 같은 타입이 선언되어 있습니다. 편집기는 연결을 받아들이기 전에 타입을 확인하므로 동영상이 텍스트 프롬프트에 연결되는 일이 없습니다." },
         { title: "결제 전 검증", body: "nodetool validate는 그래프를 실행하지 않고 읽기만 합니다. 알 수 없는 노드, 빠진 필수 필드, 타입이 맞지 않는 연결, 존재하지 않는 모델 ID를 알려 줍니다. 에이전트는 validate_workflow 도구로 같은 검사를 받습니다." },
@@ -82,10 +82,10 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
       {
         question: "노드 워크플로는 자동화 단계 목록과 무엇이 다른가요?",
         answer:
-          "단계 목록은 위에서 아래로 실행됩니다. 노드 그래프는 하나의 출력을 여러 갈래로 나누고, 리스트의 항목마다 한 단계를 실행하고, 결과를 다시 합칠 수 있으며, 이 모든 것을 하나의 캔버스에서 볼 수 있습니다. NodeTool은 각 연결의 양쪽 타입이 맞는지도 확인합니다.",
+          "단계 목록은 위에서 아래로 실행됩니다. 노드 그래프는 하나의 출력을 여러 갈래로 나누고, 리스트의 항목마다 한 단계를 실행하고, 결과를 다시 합칠 수 있으며, 이 모든 것을 하나의 캔버스에서 볼 수 있습니다. Wisa은 각 연결의 양쪽 타입이 맞는지도 확인합니다.",
       },
       {
-        question: "NodeTool에서 노드 워크플로를 만들려면 코딩이 필요한가요?",
+        question: "Wisa에서 노드 워크플로를 만들려면 코딩이 필요한가요?",
         answer:
           "아니요. 메뉴에서 노드를 추가하고 연결선을 끌어 연결하거나, 내장 에이전트에게 만들어 달라고 하세요. 코드가 필요하면 Code 노드가 샌드박스 안에서 JavaScript를 실행하고, 워크플로를 TypeScript 파일로 작성할 수도 있습니다.",
       },
@@ -108,6 +108,6 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
   },
   closing: {
     title: "첫 워크플로를 연결해 보세요.",
-    body: "NodeTool Studio는 무료 오픈소스입니다. 템플릿이나 빈 캔버스에서 시작해 내 키나 로컬 모델로 실행하세요.",
+    body: "Wisa는 무료 오픈소스입니다. 템플릿이나 빈 캔버스에서 시작해 내 키나 로컬 모델로 실행하세요.",
   },
 };

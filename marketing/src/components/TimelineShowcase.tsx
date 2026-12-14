@@ -49,7 +49,7 @@ export default function TimelineShowcase() {
             Every film is a timeline you can open.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-            These short films were made in NodeTool. Each one is a project, not a flat video file: open it in Studio, the desktop app, and change the scenes, text, and motion.
+            These short films were made in Wisa. Each one is a project, not a flat video file: open it in Wisa, the desktop app, and change the scenes, text, and motion.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export default function TimelineShowcase() {
               <a href={`${mediaRoot}/timeline.webp`} target="_blank" rel="noreferrer" aria-label={`Enlarge ${selected.name}'s editable timeline`} className="focus-ring block overflow-hidden rounded-lg border border-slate-700">
                 <Image
                   src={`${mediaRoot}/timeline.webp`}
-                  alt={`${selected.name} open in NodeTool's timeline editor, showing the preview and editable tracks`}
+                  alt={`${selected.name} open in Wisa's timeline editor, showing the preview and editable tracks`}
                   width={1600}
                   height={1000}
                   sizes="(min-width: 1024px) 400px, 100vw"
@@ -143,7 +143,7 @@ export default function TimelineShowcase() {
             <div className="mt-6">
               <SmartDownloadButton icon={<Download className="h-4 w-4" />} classNameOverride="focus-ring inline-flex items-center rounded-full bg-slate-100 px-5 py-3 text-sm font-medium text-slate-950 hover:bg-slate-200" />
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                In Studio, open Examples from the logo menu, select Timelines, find {selected.name}, then choose “Open editable timeline”.
+                In Wisa, open Examples from the logo menu, select Timelines, find {selected.name}, then choose “Open editable timeline”.
               </p>
             </div>
           </div>

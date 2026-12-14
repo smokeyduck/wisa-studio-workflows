@@ -32,7 +32,7 @@ Tasks are ordered by dependency. Each task should leave a verifiable result that
 ### A3. Reconcile proof provenance
 
 **Blocked by:** A2
-**Output:** A proof ledger that distinguishes NodeTool runs, imported examples, interface previews, and supplied media.
+**Output:** A proof ledger that distinguishes Wisa runs, imported examples, interface previews, and supplied media.
 
 - [ ] Trace each flagship result to its source input and workflow run where available.
 - [ ] Resolve the provenance of the UGC Product Video supplied MP4 before presenting it as an end-to-end run.

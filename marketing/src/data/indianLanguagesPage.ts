@@ -21,7 +21,7 @@ import type { QaPair } from "@/lib/jsonld";
  * Change this file when those change.
  */
 
-export const INDIAN_TITLE = "AI Voiceover in Hindi, Tamil & Indian Languages | NodeTool";
+export const INDIAN_TITLE = "AI Voiceover in Hindi, Tamil & Indian Languages | Wisa";
 export const INDIAN_DESCRIPTION =
   "Voice scripts in Hindi, Tamil, Telugu, Bengali and six more Indian languages with Sarvam Bulbul voices, transcribe 22 Indian languages, export SRT captions, and cut 9:16 for Shorts and Reels.";
 
@@ -29,7 +29,7 @@ export const INDIAN_EYEBROW = "Indian languages";
 export const INDIAN_H1 = "Voice your videos in Hindi, Tamil and eight more Indian languages.";
 
 export const INDIAN_LEAD =
-  "NodeTool connects to Sarvam AI with your own key. Write a script in Hindi, Tamil, Telugu or another Indian language, pick a Bulbul voice for each speaker, and NodeTool voices every line and lays the takes on a timeline. Saaras transcribes 22 Indian languages and English, and the voiced script exports as SRT captions. Studio is free and open source.";
+  "Wisa connects to Sarvam AI with your own key. Write a script in Hindi, Tamil, Telugu or another Indian language, pick a Bulbul voice for each speaker, and Wisa voices every line and lays the takes on a timeline. Saaras transcribes 22 Indian languages and English, and the voiced script exports as SRT captions. Wisa is free and open source.";
 
 /** Display names for SARVAM_TTS_LANGUAGES, in that list's order. */
 export const VOICE_LANGUAGES: string[] = [
@@ -135,7 +135,7 @@ export const MORE_JOBS: { title: string; body: string; href: string; linkLabel: 
 ];
 
 export const COST_POINTS: string[] = [
-  "Sarvam bills your own Sarvam account at its published prices. NodeTool adds nothing on top.",
+  "Sarvam bills your own Sarvam account at its published prices. Wisa adds nothing on top.",
   "A multilingual Whisper model can transcribe on your own computer with whisper.cpp, with no per-call charge.",
 ];
 
@@ -150,10 +150,10 @@ export const INDIAN_FAQ: QaPair[] = [
   {
     question: "Can I make AI voiceovers in Hindi?",
     answer:
-      "Yes. Connect a Sarvam key, write the script in Hindi, and choose a Bulbul voice. NodeTool voices each line and places the takes on a timeline. Kokoro Hindi on fal is another option for a Hindi voice.",
+      "Yes. Connect a Sarvam key, write the script in Hindi, and choose a Bulbul voice. Wisa voices each line and places the takes on a timeline. Kokoro Hindi on fal is another option for a Hindi voice.",
   },
   {
-    question: "Which Indian languages can NodeTool voice?",
+    question: "Which Indian languages can Wisa voice?",
     answer:
       "Sarvam Bulbul voices Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Indian English.",
   },
@@ -175,7 +175,7 @@ export const INDIAN_FAQ: QaPair[] = [
   {
     question: "What does it cost?",
     answer:
-      "Studio is free. You pay Sarvam, or any other provider you use, directly at its published prices. Local models have no per-call charge.",
+      "Wisa is free. You pay Sarvam, or any other provider you use, directly at its published prices. Local models have no per-call charge.",
   },
   {
     question: "Is the app available in Hindi?",
@@ -185,7 +185,7 @@ export const INDIAN_FAQ: QaPair[] = [
 ];
 
 export const INDIAN_LINKS: { label: string; href: string }[] = [
-  { label: "NodeTool in Hindi (हिन्दी)", href: "/hi" },
+  { label: "Wisa in Hindi (हिन्दी)", href: "/hi" },
   { label: "AI video editor", href: "/ai-video-editor" },
   { label: "Multilingual video dubber recipe", href: "/recipes/multilingual-video-dubber" },
   { label: "Pricing and your own keys", href: "/pricing" },

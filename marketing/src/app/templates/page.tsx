@@ -16,21 +16,21 @@ import { DEFAULT_OG_IMAGES } from "@/lib/defaultOgImage";
 const BASE_URL = "https://nodetool.ai";
 
 export const metadata: Metadata = {
-  title: "AI Workflow Templates and Mini Apps | NodeTool",
+  title: "AI Workflow Templates and Mini Apps | Wisa",
   description:
-    "Editable AI workflow templates and AI mini apps for image, video, audio, agents, and marketing. Open one in NodeTool Studio and run it on your own keys.",
+    "Editable AI workflow templates and AI mini apps for image, video, audio, agents, and marketing. Open one in Wisa and run it on your own keys.",
   alternates: { canonical: `${BASE_URL}/templates` },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "AI Workflow Templates and Mini Apps | NodeTool",
+    title: "AI Workflow Templates and Mini Apps | Wisa",
     description:
-      "Editable AI workflow templates and AI mini apps for image, video, audio, agents, and marketing. Open one in NodeTool Studio and run it on your own keys.",
+      "Editable AI workflow templates and AI mini apps for image, video, audio, agents, and marketing. Open one in Wisa and run it on your own keys.",
     url: `${BASE_URL}/templates`,
     type: "website",
   },
 };
 
-// Mini apps that ship with Studio: names and summaries from
+// Mini apps that ship with Wisa: names and summaries from
 // packages/base-nodes/nodetool/examples/apps/*.app.json.
 const MINI_APPS = [
   {
@@ -108,7 +108,7 @@ export default function TemplatesHub() {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "NodeTool AI workflow templates",
+    name: "Wisa AI workflow templates",
     itemListElement: templateEntries
       .filter((t) => t.indexable)
       .map((t, i) => ({
@@ -135,8 +135,8 @@ export default function TemplatesHub() {
               AI workflow templates
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
-              Ready-to-run NodeTool workflows for image, video, audio, agents,
-              and marketing. Open one in Studio, connect your keys, and run it,
+              Ready-to-run Wisa workflows for image, video, audio, agents,
+              and marketing. Open one in Wisa, connect your keys, and run it,
               then rearrange it to suit your own work.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-500">
@@ -201,7 +201,7 @@ export default function TemplatesHub() {
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
                 A mini app is a screen over one or more workflows. The person
                 running it sees fields, a Run button, and a result instead of
-                the graph. These ship with Studio, and you can build your own
+                the graph. These ship with Wisa, and you can build your own
                 from any workflow. Read the{" "}
                 <a
                   href="https://docs.nodetool.ai/mini-apps"

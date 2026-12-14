@@ -53,7 +53,7 @@ function mediaJsonLd(entry: ShowcaseEntry) {
     name: entry.prompt.slice(0, 100),
     description: entry.description,
     contentUrl: entry.src.startsWith("http") ? entry.src : `${BASE_URL}${entry.src}`,
-    creditText: `Generated with ${entry.modelSlug} on NodeTool`,
+    creditText: `Generated with ${entry.modelSlug} on Wisa`,
     isBasedOn: `${BASE_URL}${entry.canonicalOf ?? entry.route}`,
   };
   if (entry.mediaType === "video") {
@@ -158,7 +158,7 @@ export default async function ShowcaseDetailPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/40 transition-all hover:bg-blue-500 focus-ring"
             >
-              Remix this in NodeTool
+              Remix this in Wisa
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <span className="text-sm text-slate-400">

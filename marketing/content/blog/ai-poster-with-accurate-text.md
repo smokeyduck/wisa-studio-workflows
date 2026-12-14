@@ -5,7 +5,7 @@ headline: "How to make an AI poster with accurate text"
 excerpt: "Write the prompt as a copy deck, draft on a cheap text-capable model, fix wrong letters with a masked edit instead of a re-roll, and size for print last. Per image, the drafts cost between one and fifteen cents."
 tag: Tutorial
 date: 2026-10-08
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: amber
 ogImage: poster-singularity-1.png
 priority: 0.7
@@ -16,7 +16,7 @@ To make an AI poster with accurate text, use an image model built for typography
 
 A single generation is rarely the deliverable. The headline is right but the date is misspelled. The client changes one line after approval. The printer wants 300 dpi at an exact size. Each of those is a separate step with its own node, and this guide builds them as one graph you can rerun for the next poster.
 
-Prices below come from the provider catalogs NodeTool bills against, read in July and August 2026. You pay them on your own key, at [provider rates](/pricing).
+Prices below come from the provider catalogs Wisa bills against, read in July and August 2026. You pay them on your own key, at [provider rates](/pricing).
 
 ## Quick answer
 
@@ -68,7 +68,7 @@ Treat the prompt as a brief for a typesetter, not a description of a mood.
 - **Fewer strings per pass.** If the poster needs a dense credit block, generate the art and the title first and add the block in Step 5.
 - **Turn off prompt expansion.** Ideogram's `expand_prompt` (MagicPrompt) is on by default, and it rewrites your prompt before generation. It improves art and changes copy. Turn it off for posters.
 
-The prompting guides NodeTool's agent ships with for GPT Image 2, Nano Banana Pro, Qwen Image and Seedream give the same advice: quote the exact copy so the model does not invent it.
+The prompting guides Wisa's agent ships with for GPT Image 2, Nano Banana Pro, Qwen Image and Seedream give the same advice: quote the exact copy so the model does not invent it.
 
 ## Step 2: draft cheap, check every character
 

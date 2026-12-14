@@ -195,7 +195,7 @@ export default function AgentIntegrationsSection({
             Your favorite model isn&apos;t in the list yet?
           </h3>
           <p className="text-slate-400 mb-6 max-w-2xl mx-auto">
-            NodeTool is open source. Wrap any provider as a node, plug in a private
+            Wisa is open source. Wrap any provider as a node, plug in a private
             checkpoint, or drive the canvas from the TypeScript SDK — agents pick it up
             like a first-class tool the moment it lands on the canvas. And because the
             whole toolbelt speaks MCP, outside agents get it too.

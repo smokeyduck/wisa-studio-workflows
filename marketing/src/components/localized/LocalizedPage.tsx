@@ -43,7 +43,7 @@ export function localizedMetadata(locale: Locale, route: string): Metadata {
       title: page.title,
       description: page.description,
       url: `https://nodetool.ai${path}`,
-      siteName: "NodeTool",
+      siteName: "Wisa",
       locale: LOCALES[locale].ogLocale,
       alternateLocale: ["en_US"],
       type: "website",

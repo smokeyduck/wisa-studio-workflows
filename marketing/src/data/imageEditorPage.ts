@@ -14,12 +14,12 @@ import type { QaPair } from "@/lib/jsonld";
  * those change.
  */
 
-export const IMAGE_TITLE = "Open-Source AI Image Editor with Layers | NodeTool";
+export const IMAGE_TITLE = "Open-Source AI Image Editor with Layers | Wisa";
 export const IMAGE_DESCRIPTION =
   "A layered AI image editor: generate one layer with Flux, GPT Image, or your own workflow, inpaint a selection, keep versions, and let an agent edit the stack.";
 
 export const IMAGE_LEAD =
-  "NodeTool's sketch editor is an open-source AI image editor with layers. Each layer can be painted by hand or generated from a prompt or a workflow, so you regenerate one layer and leave the rest of the image alone. Select a region to inpaint it, cut objects out with the Segment tool, and keep every generation as a version on its layer. The built-in agent and coding agents over MCP edit the same document.";
+  "Wisa's sketch editor is an open-source AI image editor with layers. Each layer can be painted by hand or generated from a prompt or a workflow, so you regenerate one layer and leave the rest of the image alone. Select a region to inpaint it, cut objects out with the Segment tool, and keep every generation as a version on its layer. The built-in agent and coding agents over MCP edit the same document.";
 
 export type Feature = { title: string; body: string };
 
@@ -30,7 +30,7 @@ export const LAYER_FEATURES: Feature[] = [
   },
   {
     title: "Regenerate one layer",
-    body: "Each generation is a version on its layer. When you change a prompt or source layer, NodeTool marks the affected layers for regeneration. Use “Re-generate Stale” to update them in order. Locked layers are skipped.",
+    body: "Each generation is a version on its layer. When you change a prompt or source layer, Wisa marks the affected layers for regeneration. Use “Re-generate Stale” to update them in order. Locked layers are skipped.",
   },
   {
     title: "Inpaint a selection",
@@ -73,7 +73,7 @@ export const IMAGE_FAQ: QaPair[] = [
   {
     question: "Is there an open-source AI image editor with layers?",
     answer:
-      "Yes. NodeTool's sketch editor is open source under AGPL-3.0. It has a layer stack with blend modes and masks, and any layer can be generated from a prompt or a workflow and regenerated on its own.",
+      "Yes. Wisa's sketch editor is open source under AGPL-3.0. It has a layer stack with blend modes and masks, and any layer can be generated from a prompt or a workflow and regenerated on its own.",
   },
   {
     question: "Can I regenerate one part of an image without changing the rest?",
@@ -88,7 +88,7 @@ export const IMAGE_FAQ: QaPair[] = [
   {
     question: "Can an AI agent edit a layered image?",
     answer:
-      "Yes. The built-in agent, or Claude Code or Codex over the NodeTool MCP server, creates the sketch, adds and orders layers, generates images onto them, and restores versions. You open the same document in the editor and keep working.",
+      "Yes. The built-in agent, or Claude Code or Codex over the Wisa MCP server, creates the sketch, adds and orders layers, generates images onto them, and restores versions. You open the same document in the editor and keep working.",
   },
   {
     question: "How do I keep a product the same across images?",
@@ -100,7 +100,7 @@ export const IMAGE_FAQ: QaPair[] = [
 export const IMAGE_LINKS: { label: string; href: string }[] = [
   { label: "Sketch Editor guide", href: "https://docs.nodetool.ai/sketch-editor" },
   { label: "AI video editor", href: "/ai-video-editor" },
-  { label: "Storyboards made in NodeTool", href: "/storyboards" },
+  { label: "Storyboards made in Wisa", href: "/storyboards" },
   { label: "AI for advertising", href: "/marketing" },
   { label: "MCP server for coding agents", href: "/mcp" },
   { label: "Every supported model", href: "/models" },

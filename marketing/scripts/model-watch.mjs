@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Model watcher — flag provider models that NodeTool has no /models page for.
+ * Model watcher — flag provider models that Wisa has no /models page for.
  *
  * For each provider that ships a model manifest, run
  * `nodetool generate <provider> --list-models --json` and diff the returned

@@ -19,9 +19,9 @@ export const showcaseFixtures: ShowcaseEntry[] = [
   {
     route: MOVIE_1_ROUTE,
     title:
-      "Movie Posters · A lone astronaut adrift before a dying star — flux-schnell | NodeTool",
+      "Movie Posters · A lone astronaut adrift before a dying star — flux-schnell | Wisa",
     description:
-      "AI-generated image (movie posters) made with flux-schnell on NodeTool: A lone astronaut adrift before a dying star, cinematic sci-fi key art, deep shadows and cold blue rim light.",
+      "AI-generated image (movie posters) made with flux-schnell on Wisa: A lone astronaut adrift before a dying star, cinematic sci-fi key art, deep shadows and cold blue rim light.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -42,9 +42,9 @@ export const showcaseFixtures: ShowcaseEntry[] = [
   {
     route: "/showcase/movie-posters/b2c3d4e5f6071829",
     title:
-      "Movie Posters · Neon-drenched cyberpunk detective in the rain — flux-dev | NodeTool",
+      "Movie Posters · Neon-drenched cyberpunk detective in the rain — flux-dev | Wisa",
     description:
-      "AI-generated image (movie posters) made with flux-dev on NodeTool: Neon-drenched cyberpunk detective in the rain, noir key art, magenta and cyan reflections on wet asphalt.",
+      "AI-generated image (movie posters) made with flux-dev on Wisa: Neon-drenched cyberpunk detective in the rain, noir key art, magenta and cyan reflections on wet asphalt.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -65,9 +65,9 @@ export const showcaseFixtures: ShowcaseEntry[] = [
   {
     route: "/showcase/product-shots/c3d4e5f607182930",
     title:
-      "Product Shots · Matte-black wireless earbuds on a seamless backdrop — flux-schnell | NodeTool",
+      "Product Shots · Matte-black wireless earbuds on a seamless backdrop — flux-schnell | Wisa",
     description:
-      "AI-generated image (product shots) made with flux-schnell on NodeTool: Matte-black wireless earbuds floating above a seamless studio backdrop, soft key light, subtle cyan glow.",
+      "AI-generated image (product shots) made with flux-schnell on Wisa: Matte-black wireless earbuds floating above a seamless studio backdrop, soft key light, subtle cyan glow.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -88,9 +88,9 @@ export const showcaseFixtures: ShowcaseEntry[] = [
   {
     route: "/showcase/album-covers/d4e5f60718293041",
     title:
-      "Album Covers · Dreamy synthwave sunset over a chrome grid — flux-schnell | NodeTool",
+      "Album Covers · Dreamy synthwave sunset over a chrome grid — flux-schnell | Wisa",
     description:
-      "AI-generated image (album covers) made with flux-schnell on NodeTool: Dreamy synthwave sunset over a chrome grid, square record cover, gradient sky from cyan to magenta.",
+      "AI-generated image (album covers) made with flux-schnell on Wisa: Dreamy synthwave sunset over a chrome grid, square record cover, gradient sky from cyan to magenta.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -114,9 +114,9 @@ export const showcaseFixtures: ShowcaseEntry[] = [
   {
     route: "/showcase/movie-posters/e5f6071829304152",
     title:
-      "Movie Posters · A lone astronaut adrift before a dying star — flux-schnell | NodeTool",
+      "Movie Posters · A lone astronaut adrift before a dying star — flux-schnell | Wisa",
     description:
-      "AI-generated image (movie posters) made with flux-schnell on NodeTool: A lone astronaut adrift before a dying star, cinematic sci-fi key art.",
+      "AI-generated image (movie posters) made with flux-schnell on Wisa: A lone astronaut adrift before a dying star, cinematic sci-fi key art.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: false,

@@ -88,8 +88,8 @@ Claude, and Perplexity retrieval.
 | GitHub READMEs feeding MCP directories (glama.ai, mcpservers.org, archestra.ai), which then rank for MCP queries | Observed in this research | [serp-competitors.md, F3](serp-competitors.md#patterns-across-the-39-queries) |
 
 Conclusion: mentions on Reddit, YouTube, Wikipedia, G2, listicles, and MCP
-directories matter more than links. For NodeTool the gap is concrete:
-category listicles and MCP directories returned no NodeTool mention, and
+directories matter more than links. For Wisa the gap is concrete:
+category listicles and MCP directories returned no Wisa mention, and
 directory descriptions are outdated.
 
 ## 6. Content shape: answer-first, headings, freshness
@@ -106,7 +106,7 @@ directory descriptions are outdated.
 AirOps did not test answer-first layout directly. Its evidence for that layout
 is indirect.
 
-## 7. Implications for NodeTool (inference from the above)
+## 7. Implications for Wisa (inference from the above)
 
 1. D1. Make every comparison and category page server-rendered HTML, with H1
    and H2 text that matches corpus queries: "Open-source AI game engine",
@@ -116,7 +116,7 @@ is indirect.
    open source, agent and MCP support, editable output, and platforms. Vendor
    listicles win with this format (serp-competitors F2), and a balanced table
    is more citable than a self-ranked one.
-3. D3. Publish one integration landing page per agent client: "NodeTool in
+3. D3. Publish one integration landing page per agent client: "Wisa in
    Claude Code", "in Codex", "in Cursor", "in Claude Desktop". Higgsfield,
    Ludo.ai, and Summer Engine win integration queries this way.
 4. D4. Submit the MCP server to glama.ai, mcpservers.org, mcp.directory, and

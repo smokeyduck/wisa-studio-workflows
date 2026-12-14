@@ -33,9 +33,9 @@ export function getIdeaCategory(slug: string): IdeaCategory | undefined {
 export const ideasPageEntries: PageEntry[] = [
   {
     route: IDEAS_BASE,
-    title: "AI workflow ideas — NodeTool",
+    title: "AI workflow ideas — Wisa",
     description:
-      "Ideas for what to build in NodeTool, grouped by category: image, video, audio, agents, marketing, and data workflows.",
+      "Ideas for what to build in Wisa, grouped by category: image, video, audio, agents, marketing, and data workflows.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -43,7 +43,7 @@ export const ideasPageEntries: PageEntry[] = [
   ...ideaCategories.map(
     (cat): PageEntry => ({
       route: cat.route,
-      title: `${cat.label} workflow ideas — NodeTool`,
+      title: `${cat.label} workflow ideas — Wisa`,
       description: cat.description.slice(0, 155),
       priority: 0.5,
       changeFrequency: "monthly",

@@ -11,9 +11,9 @@ import { CN_PROVIDERS, HF_NOTE } from "../shared";
 export const jan: LocalizedPageContent = {
   route: "/alternatives/jan",
   name: "对比 Jan",
-  title: "Jan 替代方案：本地模型加媒体生成工作流 | NodeTool",
+  title: "Jan 替代方案：本地模型加媒体生成工作流 | Wisa",
   description:
-    "在找 Jan 替代？Jan 是本地聊天应用，NodeTool 同样能运行本地模型，并增加智能体、文档检索，以及图像、视频和音频生成。",
+    "在找 Jan 替代？Jan 是本地聊天应用，Wisa 同样能运行本地模型，并增加智能体、文档检索，以及图像、视频和音频生成。",
   hero: {
     kicker: "Jan 替代方案",
     h1: "本地模型，不止于聊天。",
@@ -23,7 +23,7 @@ export const jan: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "连接一个 NodeTool 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
+      alt: "连接一个 Wisa 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
       caption: "手动连线，或让智能体搭建这张图。不匹配的连接会在运行前被拦下，任何模型都可以原地替换。",
     },
   },
@@ -55,10 +55,10 @@ export const jan: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 Jan",
+      title: "Wisa 与 Jan",
       intro:
-        "Jan 是开源的本地聊天应用。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "Jan", "NodeTool"],
+        "Jan 是开源的本地聊天应用。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "Jan", "Wisa"],
       rows: [
         ["本地语言模型聊天", "专为此打造，离线优先", "支持，并可扩展为工作流"],
         ["离线与隐私", "设计上离线优先", "支持本地模型"],
@@ -75,7 +75,7 @@ export const jan: LocalizedPageContent = {
       title: "什么时候 Jan 更合适",
       body: [
         "Jan 把一件事做得专注而开放：与本地模型进行私密、离线优先的聊天，界面像一个本地的 ChatGPT。如果这正是你想要的，Jan 是一个出色而专注的选择，并且完全开源。",
-        "NodeTool 的范围更广。它同样通过 Ollama、MLX 和 llama.cpp 运行这些本地模型，但把它们放在可视化画布上，与原生的图像、视频和音乐生成、智能体和文档检索放在一起，所以本地模型可以驱动整个工作流，而不只是一个聊天窗口。它也是智能体优先的：描述工作流，智能体就会搭建、运行并修复出错的部分。两者都是开源的，区别在于范围。",
+        "Wisa 的范围更广。它同样通过 Ollama、MLX 和 llama.cpp 运行这些本地模型，但把它们放在可视化画布上，与原生的图像、视频和音乐生成、智能体和文档检索放在一起，所以本地模型可以驱动整个工作流，而不只是一个聊天窗口。它也是智能体优先的：描述工作流，智能体就会搭建、运行并修复出错的部分。两者都是开源的，区别在于范围。",
       ],
     },
   ],
@@ -83,19 +83,19 @@ export const jan: LocalizedPageContent = {
     heading: "常见问题",
     items: [
       {
-        question: "NodeTool 和 Jan 有什么区别？",
+        question: "Wisa 和 Jan 有什么区别？",
         answer:
-          "Jan 是开源、离线优先的桌面应用，专注于与本地语言模型聊天。NodeTool 是开源（AGPL-3.0）的可视化画布，同样能运行本地模型，此外还能生成图像、视频和音乐，并围绕这些模型搭建智能体和文档检索工作流。",
+          "Jan 是开源、离线优先的桌面应用，专注于与本地语言模型聊天。Wisa 是开源（AGPL-3.0）的可视化画布，同样能运行本地模型，此外还能生成图像、视频和音乐，并围绕这些模型搭建智能体和文档检索工作流。",
       },
       {
-        question: "NodeTool 和 Jan 都是开源的吗？",
+        question: "Wisa 和 Jan 都是开源的吗？",
         answer:
-          "是。Jan 开源且离线优先。NodeTool 以 AGPL-3.0 开源，作为桌面应用运行在 macOS、Windows 和 Linux 上，支持本地模型，也可以使用你自己的密钥连接云端服务商。",
+          "是。Jan 开源且离线优先。Wisa 以 AGPL-3.0 开源，作为桌面应用运行在 macOS、Windows 和 Linux 上，支持本地模型，也可以使用你自己的密钥连接云端服务商。",
       },
       {
-        question: "NodeTool 能像 Jan 一样完全离线运行吗？",
+        question: "Wisa 能像 Jan 一样完全离线运行吗？",
         answer:
-          "NodeTool 可以通过 Ollama、MLX 和 llama.cpp 运行本地模型，完成离线的语言模型和媒体工作。云端服务商节点需要联网，但哪些模型在本地、哪些在云端，由你选择。",
+          "Wisa 可以通过 Ollama、MLX 和 llama.cpp 运行本地模型，完成离线的语言模型和媒体工作。云端服务商节点需要联网，但哪些模型在本地、哪些在云端，由你选择。",
       },
     ],
   },
@@ -109,6 +109,6 @@ export const jan: LocalizedPageContent = {
   },
   closing: {
     title: "让本地模型走出聊天窗口。",
-    body: "下载 Studio，围绕你的本地和云端模型搭建工作流。",
+    body: "下载 Wisa，围绕你的本地和云端模型搭建工作流。",
   },
 };

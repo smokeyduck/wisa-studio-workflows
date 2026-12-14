@@ -5,12 +5,12 @@ import { CN_PROVIDERS, HF_NOTE } from "../shared";
 export const download: LocalizedPageContent = {
   route: "/download",
   name: "下载",
-  title: "下载 NodeTool Studio | macOS、Windows、Linux 免费开源",
+  title: "下载 Wisa | macOS、Windows、Linux 免费开源",
   description:
-    "下载 NodeTool Studio 桌面应用，免费开源（AGPL-3.0），支持 macOS、Windows 和 Linux。项目、密钥和文件都留在你的电脑上。",
+    "下载 Wisa 桌面应用，免费开源（AGPL-3.0），支持 macOS、Windows 和 Linux。项目、密钥和文件都留在你的电脑上。",
   hero: {
     kicker: "下载",
-    h1: "下载 NodeTool Studio。",
+    h1: "下载 Wisa。",
     lead: "桌面工作室，免费开源，AGPL-3.0 许可证。你的项目、密钥和文件都留在你的电脑上。",
     primary: { label: "选择安装包", href: "#installers" },
   },
@@ -19,7 +19,7 @@ export const download: LocalizedPageContent = {
       kind: "installers",
       id: "installers",
       title: "选择适合你电脑的版本。",
-      intro: "不想安装？NodeTool Cloud 在浏览器标签页中运行同样的工作区。它处于 alpha 阶段，所以正式工作请使用 Studio。",
+      intro: "不想安装？Wisa Cloud 在浏览器标签页中运行同样的工作区。它处于 alpha 阶段，所以正式工作请使用 Studio。",
     },
     {
       kind: "cards",
@@ -46,7 +46,7 @@ export const download: LocalizedPageContent = {
       title: "第一次打开。",
       head: ["系统", "步骤"],
       rows: [
-        ["macOS", "打开 .dmg，把 NodeTool 拖到“应用程序”。从“应用程序”打开 NodeTool，确认首次启动提示。"],
+        ["macOS", "打开 .dmg，把 Wisa 拖到“应用程序”。从“应用程序”打开 Wisa，确认首次启动提示。"],
         ["Windows", "运行 .exe 安装程序并选择安装位置。新版本可能触发 SmartScreen 警告，选择“更多信息”，然后选择“仍要运行”。"],
         ["Linux", "给 AppImage 加上可执行权限：chmod +x Nodetool-*.AppImage。直接运行它，或者从同一个版本安装 Flatpak。"],
       ],
@@ -68,7 +68,7 @@ export const download: LocalizedPageContent = {
   ],
   closing: {
     title: "免费开源，装上就能用。",
-    body: "Studio 是 NodeTool 的完整版本。Cloud 是免安装的预览版，处于 alpha 阶段。",
+    body: "Studio 是 Wisa 的完整版本。Cloud 是免安装的预览版，处于 alpha 阶段。",
     primary: { label: "选择安装包", href: "#installers" },
     secondary: { label: "在浏览器中试用（alpha）", href: "https://app.nodetool.ai" },
   },

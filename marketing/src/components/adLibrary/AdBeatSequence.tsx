@@ -22,7 +22,7 @@ import type { AdSequenceLabels } from "@/i18n/detailLabels";
 import { BeatProgress } from "./BeatProgress";
 import { useVideoBeatClock } from "./useVideoBeatClock";
 
-/** The concept rendered as a NodeTool timeline, at the recipe's beat times. */
+/** The concept rendered as a Wisa timeline, at the recipe's beat times. */
 export interface AdVideo {
   readonly src: string;
   readonly poster: string;

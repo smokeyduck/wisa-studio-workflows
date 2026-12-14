@@ -77,9 +77,9 @@ export default async function TaskPage({
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `NodeTool — ${entry.task}`,
+    name: `Wisa — ${entry.task}`,
     description: entry.description,
-    brand: { "@type": "Brand", name: "NodeTool" },
+    brand: { "@type": "Brand", name: "Wisa" },
     category: `AI ${entry.task}`,
     url: taskCanonical(entry),
     offers: {
@@ -300,7 +300,7 @@ export default async function TaskPage({
               Do {entry.task.toLowerCase()} on your own machine
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-400">
-              Free, open source, and yours to run. Download Studio, pick a model, and wire it into
+              Free, open source, and yours to run. Download Wisa, pick a model, and wire it into
               a workflow with your own keys.
             </p>
             <div className="mt-8 flex justify-center">

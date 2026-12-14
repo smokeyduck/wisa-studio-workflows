@@ -4,7 +4,7 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const gamedev: LocalizedPageContent = {
   route: "/gamedev",
   name: "ゲーム開発",
-  title: "オープンソースのAIゲームエンジン（2D・3D） | NodeTool",
+  title: "オープンソースのAIゲームエンジン（2D・3D） | Wisa",
   description:
     "AIエージェントのための2D・3Dゲームエンジン。Claude Codeや内蔵エージェントがゲームを作ってテストプレイし、あなたが編集してWeb向けに書き出せます。",
   hero: {
@@ -17,7 +17,7 @@ export const gamedev: LocalizedPageContent = {
       src: "/games/kindle/poster.jpg",
       width: 1280,
       height: 720,
-      alt: "Kindle：NodeToolで作ったプラットフォームアドベンチャー",
+      alt: "Kindle：Wisaで作ったプラットフォームアドベンチャー",
     },
   },
   sections: [
@@ -48,7 +48,7 @@ export const gamedev: LocalizedPageContent = {
         { title: "フォント", body: "HUDとテキスト用に、TTFまたはOTFファイルをインポートします。" },
         { title: "3Dモデルとコライダー", body: "プロバイダーのノードでモデルを生成するか、自分のglTFやGLBをインポートします。3Dの結果はそれぞれ候補として扱われ、あなたかエージェントが意図して組み込みます。" },
       ],
-      note: "どのアセットも名前付きのスロットに結び付くため、エージェントは残りに触れずに一つのスロットだけを再生成できます。2Dの候補を一時的に置いて、比較してから組み込むこともできます。単体のゲームアセット生成ツールはアセット作りに特化しています。NodeToolもアセットを作り、さらにそれぞれを、遊べて、テストできて、編集できるゲームの中に配置します。トレーラー用には、エージェントがゲームから最大8枚の静止フレームを取り込み、生成したクリップと一緒にタイムラインで編集できます。ゲームプレイ動画の録画はしません。",
+      note: "どのアセットも名前付きのスロットに結び付くため、エージェントは残りに触れずに一つのスロットだけを再生成できます。2Dの候補を一時的に置いて、比較してから組み込むこともできます。単体のゲームアセット生成ツールはアセット作りに特化しています。Wisaもアセットを作り、さらにそれぞれを、遊べて、テストできて、編集できるゲームの中に配置します。トレーラー用には、エージェントがゲームから最大8枚の静止フレームを取り込み、生成したクリップと一緒にタイムラインで編集できます。ゲームプレイ動画の録画はしません。",
     },
     {
       kind: "text",
@@ -69,7 +69,7 @@ export const gamedev: LocalizedPageContent = {
         src: "/surface-game-poster.webp",
         width: 1920,
         height: 1080,
-        alt: "Kindleを開いたNodeToolのGame Editor：シーンツリー、レベル、インスペクター",
+        alt: "Kindleを開いたWisaのGame Editor：シーンツリー、レベル、インスペクター",
       },
     },
     {
@@ -77,8 +77,8 @@ export const gamedev: LocalizedPageContent = {
       id: "mcp",
       title: "Claude CodeやCodexから作る",
       body: [
-        "コマンド一つで、NodeToolがClaude Code、Codex、OpenCodeにMCPサーバーとして登録されます。CursorやほかのMCPクライアントでは、nodetool-mcp configが貼り付ける設定ブロックを表示します。デスクトップアプリは必須ではありません。",
-        "エージェントは、NodeToolのサンドボックス化されたアクションツールであるexecute_codeの中でゲームツールを呼び出し、view_imageで取り込んだフレームを確認します。native-gameやgame-directionなどのエンジンのスキルは、Claude Codeでスラッシュコマンドとして表示されるので、エージェントは最初の編集の前にエンジンのルールを読み込めます。作られたゲームは、ほかのゲームと同じようにGame Editorで開きます。",
+        "コマンド一つで、WisaがClaude Code、Codex、OpenCodeにMCPサーバーとして登録されます。CursorやほかのMCPクライアントでは、nodetool-mcp configが貼り付ける設定ブロックを表示します。デスクトップアプリは必須ではありません。",
+        "エージェントは、Wisaのサンドボックス化されたアクションツールであるexecute_codeの中でゲームツールを呼び出し、view_imageで取り込んだフレームを確認します。native-gameやgame-directionなどのエンジンのスキルは、Claude Codeでスラッシュコマンドとして表示されるので、エージェントは最初の編集の前にエンジンのルールを読み込めます。作られたゲームは、ほかのゲームと同じようにGame Editorで開きます。",
         "同じ接続での画像、動画、ワークフローは開発者向けページを、すべてのオプションはMCPサーバーのガイドをご覧ください。",
       ],
       code: "npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install",
@@ -109,7 +109,7 @@ export const gamedev: LocalizedPageContent = {
       id: "limits",
       title: "まだできないこと",
       body: [
-        "商用のコンソールやモバイル向けのリリース、大規模なオープンワールド、オンラインゲームには、Unity、Unreal、Godot、Roblox Studioを使ってください。NodeToolは、エージェントに小さなWebやデスクトップのゲームを作ってテストさせ、あなたがそれを編集し続けたいときに向いています。",
+        "商用のコンソールやモバイル向けのリリース、大規模なオープンワールド、オンラインゲームには、Unity、Unreal、Godot、Roblox Studioを使ってください。Wisaは、エージェントに小さなWebやデスクトップのゲームを作ってテストさせ、あなたがそれを編集し続けたいときに向いています。",
       ],
       bullets: [
         "iOS、Android、コンソール向けの書き出しはありません。ゲームは、Web向けと、Windows、macOS、Linux向けのデスクトップアプリに書き出せます。",
@@ -127,32 +127,32 @@ export const gamedev: LocalizedPageContent = {
     heading: "AIでゲームを作ることについての質問",
     items: [
       {
-        question: "AIエージェントは、NodeToolで遊べるゲームを作れますか？",
+        question: "AIエージェントは、Wisaで遊べるゲームを作れますか？",
         answer: "作れます。エージェントはゲームを作成し、チェックを通した操作で編集し、アートとサウンドを生成して組み込み、あなたが遊ぶ前にヘッドレスでテストプレイします。",
       },
       {
-        question: "Claude Codeは、NodeToolでゲームを作れますか？",
-        answer: "作れます。上のコマンドで、NodeToolをMCPサーバーとして登録します。Claude Code、Codex、OpenCodeは、内蔵エージェントと同じ、検証済みのゲームツール、フレームの取り込み、エンジンのスキルを使えます。ゲームはGame Editorで開きます。",
+        question: "Claude Codeは、Wisaでゲームを作れますか？",
+        answer: "作れます。上のコマンドで、WisaをMCPサーバーとして登録します。Claude Code、Codex、OpenCodeは、内蔵エージェントと同じ、検証済みのゲームツール、フレームの取り込み、エンジンのスキルを使えます。ゲームはGame Editorで開きます。",
       },
       {
         question: "エージェントが作った後で、ゲームを編集できますか？",
         answer: "できます。エージェントとGame Editorは、同じゲーム文書を変更します。開いて、オブジェクトを選び、設定を変えて、スクリプトを編集し、再生を押してください。「変更」パネルには、エージェントの編集が一覧で表示され、メッセージごとに元に戻せます。",
       },
       {
-        question: "NodeToolは、Unity、Godot、Unrealの代わりになりますか？",
-        answer: "なりません。それらのエンジンは、モバイルやコンソールに書き出せ、マルチプレイに対応し、ツールもコミュニティもはるかに大きいです。NodeToolは、エージェントによる制作のために作られた小さなエンジンです。エージェントが検証済みのゲーム文書を編集し、ヘッドレスでテストして、Webやデスクトップ向けの編集できるプロジェクトを残します。",
+        question: "Wisaは、Unity、Godot、Unrealの代わりになりますか？",
+        answer: "なりません。それらのエンジンは、モバイルやコンソールに書き出せ、マルチプレイに対応し、ツールもコミュニティもはるかに大きいです。Wisaは、エージェントによる制作のために作られた小さなエンジンです。エージェントが検証済みのゲーム文書を編集し、ヘッドレスでテストして、Webやデスクトップ向けの編集できるプロジェクトを残します。",
       },
       {
         question: "どのプラットフォームに書き出せますか？",
         answer: "HTTPSまたはlocalhostで配信する単体のWebプレーヤーと、Windows、macOS、LinuxでRustを使ってコンパイルするTauriデスクトップアプリのプロジェクトです。エディターは、最後に公開したリビジョンを書き出します。iOS、Android、コンソール向けの書き出しはありません。",
       },
       {
-        question: "NodeToolで3Dゲームを作れますか？",
+        question: "Wisaで3Dゲームを作れますか？",
         answer: "作れます。3Dゲームは、WebGL2上のThree.jsとRapier物理を使い、キャラクターコントローラー、アニメーショングラフ、ライト、シャドウ、フォグに対応します。対象はデスクトップのブラウザとデスクトップアプリです。ゲームは2Dか3Dのどちらかで、両方にはできません。",
       },
       {
         question: "料金はいくらですか？",
-        answer: "NodeTool Studioは無料のオープンソースです。ゲームを遊ぶことも編集することも、APIキーは要りません。新しいアート、音楽、サウンドの生成では、接続したプロバイダーを呼び出し、プロバイダー自身の料金で請求されます。",
+        answer: "Wisaは無料のオープンソースです。ゲームを遊ぶことも編集することも、APIキーは要りません。新しいアート、音楽、サウンドの生成では、接続したプロバイダーを呼び出し、プロバイダー自身の料金で請求されます。",
       },
       {
         question: "ゲームのスクリプトは何の言語で書きますか？",

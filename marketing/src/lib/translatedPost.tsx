@@ -17,7 +17,7 @@ export function translatedPostRoute(locale: Locale) {
     generateMetadata: async ({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> => {
       const post = getTranslatedPost(locale, (await params).slug);
       if (!post) return {};
-      const title = `${post.title} | NodeTool`;
+      const title = `${post.title} | Wisa`;
       return {
         title: { absolute: title },
         description: post.description,
@@ -27,7 +27,7 @@ export function translatedPostRoute(locale: Locale) {
           title: post.headline,
           description: post.description,
           url: `https://nodetool.ai${post.route}`,
-          siteName: "NodeTool",
+          siteName: "Wisa",
           locale: LOCALES[locale].ogLocale,
           alternateLocale: ["en_US"],
           type: "article",

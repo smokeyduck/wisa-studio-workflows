@@ -42,7 +42,7 @@ const NAV: NavEntry[] = [
   {
     name: "Product",
     links: [
-      { name: "Studio", href: "/studio" },
+      { name: "Wisa", href: "/studio" },
       { name: EDITIONS.cloud.navLabel, href: "/cloud" },
       { name: "Agents", href: "/agents" },
       { name: "Node-based workflows", href: "/node-based-workflows" },
@@ -90,13 +90,13 @@ const isGroup = (entry: NavEntry): entry is NavGroup => "links" in entry;
 const ENGLISH_HEADER = {
   skip: "Skip to content",
   star: "Star on GitHub",
-  starLabel: "Star NodeTool on GitHub",
+  starLabel: "Star Wisa on GitHub",
   discord: "Join the Discord",
-  discordLabel: "Join the NodeTool Discord",
+  discordLabel: "Join the Wisa Discord",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   menu: "Site menu",
-  home: "NodeTool home",
+  home: "Wisa home",
 };
 
 const HEADER_COPY: Record<Locale, typeof ENGLISH_HEADER> = { zh: ZH_HEADER, ja: JA_HEADER, ko: KO_HEADER };

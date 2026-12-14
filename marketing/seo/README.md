@@ -18,7 +18,7 @@ paste in; it drafts the page in Markdown — YAML `title`/`description`, a blurb
 capability facts, FAQ candidates, and reviewer notes — and writes it to
 `drafts/models/<slug>.md`.
 
-- `model-page-copy-writer.json` — the graph. Import it in the NodeTool editor to
+- `model-page-copy-writer.json` — the graph. Import it in the Wisa editor to
   run and tweak it visually.
 - `model-page-copy-writer.ts` — the same graph exported as a runnable DSL.
 
@@ -48,7 +48,7 @@ The draft is written to `marketing/seo/drafts/models/<slug>.md` and previewed in
 the run output. Then work it per the [gate](drafts/README.md).
 
 > The path is relative to the current directory, so run from the repo root. In
-> the editor, the file lands in your NodeTool workspace instead — use the CLI
+> the editor, the file lands in your Wisa workspace instead — use the CLI
 > when you want it in the repo.
 
 ### Competitor pages

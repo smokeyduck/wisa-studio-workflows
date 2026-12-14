@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: MCP_TITLE,
   description: MCP_DESCRIPTION,
   alternates: { canonical: "/mcp", languages: languageAlternates("/mcp") },
-  openGraph: { title: MCP_TITLE, description: MCP_DESCRIPTION, url: "https://nodetool.ai/mcp", siteName: "NodeTool", type: "website", images: DEFAULT_OG_IMAGES },
+  openGraph: { title: MCP_TITLE, description: MCP_DESCRIPTION, url: "https://nodetool.ai/mcp", siteName: "Wisa", type: "website", images: DEFAULT_OG_IMAGES },
   twitter: { card: "summary_large_image", title: MCP_TITLE, description: MCP_DESCRIPTION },
 };
 
@@ -66,7 +66,7 @@ export default function McpPage() {
               <div className="mt-8 max-w-xl">
                 <McpInstallCommand placement="mcp-hero" />
               </div>
-              <p className="mt-3 text-sm text-slate-400">Needs Node.js 22 or later. Restart your client, then ask it to use NodeTool.</p>
+              <p className="mt-3 text-sm text-slate-400">Needs Node.js 22 or later. Restart your client, then ask it to use Wisa.</p>
             </div>
             <div className="min-w-0">
               <McpSessionMock />
@@ -88,7 +88,7 @@ export default function McpPage() {
           <section aria-labelledby="can-title" className="mt-24 border-t border-slate-700 pt-12">
             <div className="mb-10 max-w-2xl">
               <h2 id="can-title" className="text-3xl font-semibold tracking-tight md:text-4xl">What your agent can do</h2>
-              <p className={`mt-4 ${bodyText}`}>Everything lands in your NodeTool project, so you open the agent&apos;s work in Studio and keep editing it.</p>
+              <p className={`mt-4 ${bodyText}`}>Everything lands in your Wisa project, so you open the agent&apos;s work in Wisa and keep editing it.</p>
             </div>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CAPABILITY_CARDS.map((card) => (

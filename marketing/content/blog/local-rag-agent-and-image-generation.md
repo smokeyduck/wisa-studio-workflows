@@ -1,11 +1,11 @@
 ---
 title: "Local RAG agent plus image generation, end to end"
-description: "Index documents into a vector collection, answer questions from them with citations, and render an image from the answer — one NodeTool graph, with the retrieval side running locally."
+description: "Index documents into a vector collection, answer questions from them with citations, and render an image from the answer — one Wisa graph, with the retrieval side running locally."
 headline: "Local RAG agent + image generation, end to end"
 excerpt: "A vector collection, a retrieval query, an agent that cites its sources — and then the part most RAG tutorials stop before: turning the answer into an image, on the same canvas."
 tag: Tutorial
 date: 2026-07-28
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: emerald
 ogImage: screen_workflow.png
 priority: 0.7
@@ -18,7 +18,7 @@ The retrieval half ships as the [Chat With Your Documents template](/templates/c
 
 ## What you need
 
-- **NodeTool Studio** on macOS, Windows, or Linux.
+- **Wisa** on macOS, Windows, or Linux.
 - **An embedding model.** `nomic-embed-text` through [Ollama](/models) is a good local default. Nothing leaves the machine.
 - **An answer model.** Local through Ollama, MLX, or llama.cpp, or a provider key if you want a bigger model.
 - **An image-model key** for the last section. Skip it if you only want the retrieval half.
@@ -29,7 +29,7 @@ Add a **Collection** node (`vector.Collection`). A collection is a named vector 
 
 That choice is sticky. Embeddings from different models are not comparable, so the model that indexes a collection is the model that has to query it. Changing it means re-indexing.
 
-Under the hood the store is a local SQLite database with the sqlite-vec extension. There is no external vector service, no API key for the store itself, and the file sits with the rest of NodeTool's data on your disk.
+Under the hood the store is a local SQLite database with the sqlite-vec extension. There is no external vector service, no API key for the store itself, and the file sits with the rest of Wisa's data on your disk.
 
 ## Step 2 — index the documents
 
@@ -117,7 +117,7 @@ The retrieval half can. Embeddings through Ollama and a local answer model throu
 
 ### Where is the vector store kept?
 
-In a local SQLite database with the sqlite-vec extension, inside NodeTool's own data directory. There is no external vector service to run or pay for.
+In a local SQLite database with the sqlite-vec extension, inside Wisa's own data directory. There is no external vector service to run or pay for.
 
 ### Can I index a folder of PDFs instead of pasting text?
 
@@ -130,6 +130,6 @@ Two levers. In the prompt, tell it to answer only from the supplied passages and
 ## Read next
 
 - [Chat With Your Documents template](/templates/chat-with-your-documents) — The RAG half, ready to run.
-- [Local-first solutions](/solutions/local-first) — Running NodeTool without the cloud.
+- [Local-first solutions](/solutions/local-first) — Running Wisa without the cloud.
 - [Models & providers](/models) — What you can point the nodes at.
-- [Download Studio](/studio) — Local models included.
+- [Download Wisa](/studio) — Local models included.

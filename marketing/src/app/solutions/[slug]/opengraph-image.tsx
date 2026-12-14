@@ -1,7 +1,7 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
 import { landingEntries, getLanding, featuredTemplateFor } from "@/data/landingEntries";
 
-export const alt = "NodeTool AI workflow solution";
+export const alt = "Wisa AI workflow solution";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -23,7 +23,7 @@ export default async function Image({
   const image = template?.thumbnail
     ? template.thumbnail.replace(/^\//, "")
     : "screen_canvas.png";
-  return ogImage(entry?.headline ?? "NodeTool", entry?.description ?? "The agent-first creative workspace.", {
+  return ogImage(entry?.headline ?? "Wisa", entry?.description ?? "The agent-first creative workspace.", {
     image,
     accent: entry?.accent ?? "blue",
     eyebrow: entry?.eyebrow ?? "Solution",

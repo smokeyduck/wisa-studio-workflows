@@ -1,9 +1,9 @@
 # Legal Review — Open Items
 
-Adversarial review of `marketing/src/app/{privacy,terms,imprint}/` from a German IT-lawyer perspective. Items below are still open or only partially addressed after the NodeTool B.V. + Hetzner/Supabase update.
+Adversarial review of `marketing/src/app/{privacy,terms,imprint}/` from a German IT-lawyer perspective. Items below are still open or only partially addressed after the Wisa B.V. + Hetzner/Supabase update.
 
 Last reviewed: 2026-05-02
-Entity assumed: **NodeTool B.V.** (Netherlands), lead DPA = Autoriteit Persoonsgegevens.
+Entity assumed: **Wisa B.V.** (Netherlands), lead DPA = Autoriteit Persoonsgegevens.
 
 ---
 
@@ -17,7 +17,7 @@ Section 8 is one short paragraph. If Cloud invokes OpenAI / Anthropic / Replicat
 
 **Fix:** rewrite §8 as a list, one row per non-EU recipient, with country + mechanism + "copy available on request to dpo@nodetool.ai".
 
-### 2. DSA obligations for NodeTool Cloud
+### 2. DSA obligations for Wisa Cloud
 Imprint has the Art. 11/12 contact point. Still missing in Terms:
 - **Art. 17 DSA** — statement of reasons on every restriction (account suspension, content removal, rate-limit lockout)
 - **Art. 20 DSA** — internal complaint-handling system, free of charge, decision within reasonable time
@@ -39,7 +39,7 @@ Hetzner + Supabase are now named. Still vague:
 ### 4. AI providers — controller/processor handwave
 Privacy §5.3 still says "independent controller (or processor, where applicable)". Pick one per provider.
 
-For Cloud, the realistic position is: **NodeTool B.V. = controller, AI provider = processor** (you decide purpose and means; provider executes inference for you). That means:
+For Cloud, the realistic position is: **Wisa B.V. = controller, AI provider = processor** (you decide purpose and means; provider executes inference for you). That means:
 - you need an **AVV / DPA** with each provider you ship in Cloud (OpenAI, Anthropic, Google, Replicate, Hugging Face)
 - Privacy §5.3 should reference those AVVs and link to each provider's processor terms
 

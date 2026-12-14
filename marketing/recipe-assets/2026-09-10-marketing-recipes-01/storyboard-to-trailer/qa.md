@@ -29,6 +29,6 @@ Status: partial. The package is not ready for review or page use.
 
 ## Recovery evidence
 
-The CLI recovery copied the exact selected-still bytes into new NodeTool assets and selected them: TR-S1 84964523369a46129d4f03519b53300c; TR-S2 f616fa0ddd3542c38c48c5caf91c5bc0; TR-S3 c77d52a608b144db969d26f5fc29a8bb; TR-S4 9255e1466ad1428e82e9e180c44e3cd2; TR-S5 ec85bd3ec03a468391da2d70637b2886; TR-S6 e5cd97d4c44f487f81bc5c74557933d5.
+The CLI recovery copied the exact selected-still bytes into new Wisa assets and selected them: TR-S1 84964523369a46129d4f03519b53300c; TR-S2 f616fa0ddd3542c38c48c5caf91c5bc0; TR-S3 c77d52a608b144db969d26f5fc29a8bb; TR-S4 9255e1466ad1428e82e9e180c44e3cd2; TR-S5 ec85bd3ec03a468391da2d70637b2886; TR-S6 e5cd97d4c44f487f81bc5c74557933d5.
 
 Direct asset readback succeeded. The renderer still rejected each repaired asset before FAL submission. No clip generation/job ID or spend record was created. The CLI later terminated with a Node heap out-of-memory error while testing another storage alias. No node graph or marketing page was created.

@@ -50,6 +50,6 @@ test("the ComfyUI page answers with the ComfyUI node, not generic positioning", 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Keep the ComfyUI graph."
   );
-  await expect(page.getByText("Can NodeTool run my existing ComfyUI workflows?")).toBeVisible();
-  await expect(page.getByText("Is NodeTool open source like ComfyUI?")).toHaveCount(0);
+  await expect(page.getByText("Can Wisa run my existing ComfyUI workflows?")).toBeVisible();
+  await expect(page.getByText("Is Wisa open source like ComfyUI?")).toHaveCount(0);
 });

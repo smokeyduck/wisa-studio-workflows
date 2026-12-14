@@ -5,7 +5,7 @@ import { usePrefersReducedMotion } from "../../lib/useGridParallax";
 
 /**
  * The hero proof: a terminal session in which a coding agent builds a
- * workflow through the NodeTool MCP server, hits a failing node, reads the
+ * workflow through the Wisa MCP server, hits a failing node, reads the
  * log, and repairs it as a new version. The tool names are the ones the MCP
  * server exposes. The session itself is illustrative.
  *
@@ -42,7 +42,7 @@ const LINES: Line[] = [
   { kind: "output" },
   {
     kind: "done",
-    text: "Saved aurora-launch v2. Open it in Studio to change any node.",
+    text: "Saved aurora-launch v2. Open it in Wisa to change any node.",
   },
 ];
 
@@ -254,7 +254,7 @@ export default function AgentRunHero() {
         </div>
       </div>
       <figcaption className="px-2 pt-4 text-sm leading-relaxed text-slate-400">
-        An illustrative session. The tool names are the ones the NodeTool MCP
+        An illustrative session. The tool names are the ones the Wisa MCP
         server gives your agent.
       </figcaption>
     </figure>

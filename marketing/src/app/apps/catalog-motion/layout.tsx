@@ -6,7 +6,7 @@ import {
 } from "../../../data/catalogMotionPage";
 import type { Metadata, Viewport } from "next";
 
-const TITLE = "Product Catalog to Video | Catalog Motion for NodeTool";
+const TITLE = "Product Catalog to Video | Catalog Motion for Wisa";
 const DESCRIPTION =
   "Upload a product catalog CSV and animate every product's own photo into a short clip with one look for the whole range. Test one row, then render the batch on your own video model keys.";
 
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     "Shopify product video",
     "image to video batch",
     "e-commerce product video",
-    "NodeTool mini app",
+    "Wisa mini app",
   ],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: `https://nodetool.ai${CATALOG_MOTION_ROUTE}`,
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "article",
   },
@@ -57,7 +57,7 @@ export default function CatalogMotionLayout({
     name: "Turn a product catalog CSV into product videos",
     description: DESCRIPTION,
     url: CATALOG_MOTION_ROUTE,
-    tools: ["NodeTool Studio", "An image-to-video model"],
+    tools: ["Wisa", "An image-to-video model"],
     steps: CATALOG_MOTION_STEPS.map((step) => ({
       name: step.title,
       text: step.body,

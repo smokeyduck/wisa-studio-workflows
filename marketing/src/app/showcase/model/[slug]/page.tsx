@@ -26,13 +26,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const label = humanize(slug);
   return {
-    title: `${label} showcase — AI generations on NodeTool`,
-    description: `Every showcase image and video generated with ${label} on NodeTool.`,
+    title: `${label} showcase — AI generations on Wisa`,
+    description: `Every showcase image and video generated with ${label} on Wisa.`,
     alternates: { canonical: `/showcase/model/${slug}` },
     openGraph: {
       images: DEFAULT_OG_IMAGES,
-      title: `${label} showcase — AI generations on NodeTool`,
-      description: `Every showcase image and video generated with ${label} on NodeTool.`,
+      title: `${label} showcase — AI generations on Wisa`,
+      description: `Every showcase image and video generated with ${label} on Wisa.`,
       url: `${BASE_URL}/showcase/model/${slug}`,
       type: "website",
     },
@@ -77,7 +77,7 @@ export default async function ShowcaseModelPage({
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-300">
             {entries.length} generation{entries.length === 1 ? "" : "s"} made with{" "}
-            {label} on NodeTool.
+            {label} on Wisa.
           </p>
         </section>
 

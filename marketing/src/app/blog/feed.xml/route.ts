@@ -39,10 +39,10 @@ export function GET(): Response {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>NodeTool blog</title>
+    <title>Wisa blog</title>
     <link>${BASE_URL}${BLOG_BASE}</link>
     <atom:link href="${BASE_URL}${BLOG_BASE}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Guides, cost breakdowns, model roundups, tutorials, and comparisons on building AI workflows in NodeTool.</description>
+    <description>Guides, cost breakdowns, model roundups, tutorials, and comparisons on building AI workflows in Wisa.</description>
     <language>en</language>
     <lastBuildDate>${lastBuild}</lastBuildDate>
 ${items}

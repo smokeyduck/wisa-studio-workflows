@@ -1,4 +1,4 @@
-Targeted D1 retry only. Use NodeTool headless tools and `fal_ai` only. No browser/UI/CUA. Do not touch any shot except AD-S4 and AD-S1C. Reconcile storyboard `af795795297f43bf9e66d0318f422c83` first.
+Targeted D1 retry only. Use Wisa headless tools and `fal_ai` only. No browser/UI/CUA. Do not touch any shot except AD-S4 and AD-S1C. Reconcile storyboard `af795795297f43bf9e66d0318f422c83` first.
 
 Immutable reference entity/asset: `382922e1ca1543468d59f0af5575350e`. Use direct `edit_image` with FAL Seedream v4.5 Edit because the storyboard route returned 422. This is the first quality retry after the provider-route failures, within the two-retry ceiling.
 

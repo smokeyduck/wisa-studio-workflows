@@ -1,11 +1,11 @@
 ---
-title: "Build a movie trailer workflow in NodeTool — step by step"
+title: "Build a movie trailer workflow in Wisa — step by step"
 description: "Turn one logline into a cut teaser. Director writes the shot list, Screenplay Shots turns it into prompts, Text To Image renders keyframes, Image To Video animates them, Concat cuts it."
-headline: "Build a movie trailer workflow in NodeTool"
+headline: "Build a movie trailer workflow in Wisa"
 excerpt: "One logline in, a cut teaser out. We build the graph node by node — Director, Screenplay Shots, Text To Image, Image To Video, Collect, Concat — and explain what each one costs."
 tag: Tutorial
 date: 2026-07-21
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: rose
 ogImage: screen_workflow.png
 priority: 0.7
@@ -14,15 +14,15 @@ changeFrequency: monthly
 
 A trailer is a structure problem before it is a rendering problem. Shots have to escalate, the look has to hold across every frame, and the cut has to land. This workflow encodes that structure once and then runs it on any logline.
 
-The finished graph ships as the [Movie Trailer Generator template](/templates/movie-trailer-generator) — open it in Studio and you can run it immediately. Building it by hand is worth an hour anyway, because every node here is one you will reuse.
+The finished graph ships as the [Movie Trailer Generator template](/templates/movie-trailer-generator) — open it in Wisa and you can run it immediately. Building it by hand is worth an hour anyway, because every node here is one you will reuse.
 
 ## What you need
 
-- **NodeTool Studio** for macOS, Windows, or Linux. Nothing here needs a GPU.
+- **Wisa** for macOS, Windows, or Linux. Nothing here needs a GPU.
 - **A language-model key** for the Director step (Anthropic, OpenAI, Google, or a local model through Ollama).
 - **An image-model key** and **a video-model key**. In the shipped template these are an OpenAI image model and Veo through Google, but the pickers accept anything your keys reach.
 
-Paste keys under Settings → Models & Providers. NodeTool stores them locally and calls each provider directly.
+Paste keys under Settings → Models & Providers. Wisa stores them locally and calls each provider directly.
 
 ## Step 1 — the inputs
 
@@ -46,7 +46,7 @@ Pick a strong reasoning model here. It is one call, it is cheap relative to the 
 
 Add **Screenplay Shots** (`nodetool.creative.ScreenplayShots`) and wire Director's output into it.
 
-This node takes the screenplay and emits one image prompt per shot, merging each shot's action and camera direction with the style bible. Structurally it is the fan-out point: downstream nodes now run once per shot rather than once per workflow. NodeTool's runtime is a message-passing actor model, so a node that receives a stream of items processes each one as it arrives — you do not build a loop.
+This node takes the screenplay and emits one image prompt per shot, merging each shot's action and camera direction with the style bible. Structurally it is the fan-out point: downstream nodes now run once per shot rather than once per workflow. Wisa's runtime is a message-passing actor model, so a node that receives a stream of items processes each one as it arrives — you do not build a loop.
 
 That is also why previews start appearing while the run is still going. Shot 1 renders while shot 4 is still being written.
 
@@ -86,7 +86,7 @@ Where to spend your iteration time, in order:
 
 ## Taking it further
 
-**Cut it properly.** Open the result in NodeTool's multi-track timeline, drop a music bed under it, and retime the shots. Clips on the timeline can stay bound to the workflow that made them, so changing a parameter regenerates the clip in place.
+**Cut it properly.** Open the result in Wisa's multi-track timeline, drop a music bed under it, and retime the shots. Clips on the timeline can stay bound to the workflow that made them, so changing a parameter regenerates the clip in place.
 
 **Wrap it in a mini app.** Bind `logline`, `style`, and `shot_count` to three widgets and a Run button, and hand a teammate a focused tool instead of a canvas. The graph stays underneath, editable.
 
@@ -100,7 +100,7 @@ Every model call above ran on your own key at the provider's price. Swap any nod
 
 ### How much does one trailer cost to run?
 
-The image-to-video step dominates. Video models are metered per second of generated video, and a six-shot trailer makes six of those calls, so the shot count is the cost dial. The text and image steps are cents by comparison. Every call is billed by the provider on your own key, and NodeTool's cost view shows the per-call spend after a run.
+The image-to-video step dominates. Video models are metered per second of generated video, and a six-shot trailer makes six of those calls, so the shot count is the cost dial. The text and image steps are cents by comparison. Every call is billed by the provider on your own key, and Wisa's cost view shows the per-call spend after a run.
 
 ### Can I swap the models?
 
@@ -119,4 +119,4 @@ Yes. Describe the pipeline in chat and the agent authors the graph — picks the
 - [Movie Trailer Generator template](/templates/movie-trailer-generator) — The finished graph, ready to run.
 - [Movie trailer use case](/use-cases/movie-trailer) — What the output looks like.
 - [Video templates](/templates) — More video workflows to start from.
-- [Download Studio](/studio) — macOS, Windows, Linux.
+- [Download Wisa](/studio) — macOS, Windows, Linux.

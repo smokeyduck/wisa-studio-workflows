@@ -87,9 +87,9 @@ export function modelCounts(): ModelCount[] {
 export const presetEntryPages: PageEntry[] = [
   {
     route: "/presets",
-    title: "Camera Move, Look and Effect Presets with Preview Renders | NodeTool",
+    title: "Camera Move, Look and Effect Presets with Preview Renders | Wisa",
     description:
-      "Browse NodeTool's camera move, film look and effect presets, each with a short preview render, the model that made it, and how it was rendered.",
+      "Browse Wisa's camera move, film look and effect presets, each with a short preview render, the model that made it, and how it was rendered.",
     priority: 0.7,
     changeFrequency: "monthly",
     indexable: true

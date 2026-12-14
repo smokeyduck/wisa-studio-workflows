@@ -9,13 +9,13 @@ import { LOCAL_RUNTIMES } from "../shared";
 export const comfyui: LocalizedPageContent = {
   route: "/alternatives/comfyui",
   name: "对比 ComfyUI",
-  title: "ComfyUI 替代方案 | 保留 ComfyUI 节点图，加上周边编辑器 · NodeTool",
+  title: "ComfyUI 替代方案 | 保留 ComfyUI 节点图，加上周边编辑器 · Wisa",
   description:
-    "NodeTool 用一个开源桌面应用取代 Python 环境和容易出错的自定义节点，支持云端和本地模型，内置智能体、故事板和时间线。已有的 ComfyUI 节点图可以用 API 格式导入，作为一个节点运行。",
+    "Wisa 用一个开源桌面应用取代 Python 环境和容易出错的自定义节点，支持云端和本地模型，内置智能体、故事板和时间线。已有的 ComfyUI 节点图可以用 API 格式导入，作为一个节点运行。",
   hero: {
     kicker: "ComfyUI 替代方案",
     h1: "保留 ComfyUI 节点图。加上它周围的编辑器。",
-    lead: "NodeTool 用一个开源桌面应用取代 Python 环境和容易出错的自定义节点。它支持云端和本地模型，内置智能体、故事板和时间线。已有的 ComfyUI 节点图？以 API 格式导入，作为一个节点运行。",
+    lead: "Wisa 用一个开源桌面应用取代 Python 环境和容易出错的自定义节点。它支持云端和本地模型，内置智能体、故事板和时间线。已有的 ComfyUI 节点图？以 API 格式导入，作为一个节点运行。",
     note: "一个桌面安装包 · 内置智能体 · 运行 ComfyUI API 节点图",
     secondary: { label: "与 ComfyUI 逐项对比", href: "#compare" },
     media: {
@@ -39,9 +39,9 @@ export const comfyui: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 ComfyUI",
-      intro: "ComfyUI 是用于图像和视频生成节点图的节点编辑器，可以精细控制每个采样器和模型设置。NodeTool 是一个创作工作区，生成节点图是其中一个编辑器，旁边还有故事板、分层草图、剧本和视频时间线。它可以把 ComfyUI 服务器、NodeTool GPU worker 或 Comfy Cloud 作为节点图中的一个节点来调用。",
-      head: ["功能", "ComfyUI", "NodeTool"],
+      title: "Wisa 与 ComfyUI",
+      intro: "ComfyUI 是用于图像和视频生成节点图的节点编辑器，可以精细控制每个采样器和模型设置。Wisa 是一个创作工作区，生成节点图是其中一个编辑器，旁边还有故事板、分层草图、剧本和视频时间线。它可以把 ComfyUI 服务器、Wisa GPU worker 或 Comfy Cloud 作为节点图中的一个节点来调用。",
+      head: ["功能", "ComfyUI", "Wisa"],
       rows: [
         ["安装", "Python 环境和自定义节点管理器", "一个桌面安装包或 Docker"],
         ["内置智能体", "社区节点", "搭建、检查并修复节点图"],
@@ -53,7 +53,7 @@ export const comfyui: LocalizedPageContent = {
         ["开源", "是", "是"],
         ["自定义节点稳定性", "第三方节点，版本可能冲突", "内置节点，一套维护中的代码"],
         ["跨机器迁移工作流", "可能需要安装自定义节点", "需要相同的模型和服务商访问权限"],
-        ["运行 ComfyUI 工作流", "是", "作为一个节点，在你的 ComfyUI 服务器、NodeTool GPU worker 或 Comfy Cloud 上运行"],
+        ["运行 ComfyUI 工作流", "是", "作为一个节点，在你的 ComfyUI 服务器、Wisa GPU worker 或 Comfy Cloud 上运行"],
       ],
     },
     {
@@ -61,7 +61,7 @@ export const comfyui: LocalizedPageContent = {
       id: "when-comfyui",
       title: "什么时候 ComfyUI 更合适。",
       body: [
-        "当节点图本身就是工作内容，你要手动调采样器、调度器和自定义节点时，选择 ComfyUI。它既能跑扩散图像，也能跑文生视频和图生视频。使用自定义节点的共享节点图，在另一台机器上需要同样的扩展和模型，调用它们的 NodeTool 工作流也一样。",
+        "当节点图本身就是工作内容，你要手动调采样器、调度器和自定义节点时，选择 ComfyUI。它既能跑扩散图像，也能跑文生视频和图生视频。使用自定义节点的共享节点图，在另一台机器上需要同样的扩展和模型，调用它们的 Wisa 工作流也一样。",
       ],
     },
   ],
@@ -71,26 +71,26 @@ export const comfyui: LocalizedPageContent = {
       {
         question: "为什么 ComfyUI 工作流在分享或更新后会出错？",
         answer:
-          "共享的 ComfyUI 节点图可能引用了另一台机器上没有的自定义节点或模型。ComfyUI Manager 可以帮忙安装缺失的节点。分享前请检查扩展和模型要求。NodeTool 工作流同样需要相同的模型和服务商访问权限，不过它的核心编辑功能随应用一起提供。",
+          "共享的 ComfyUI 节点图可能引用了另一台机器上没有的自定义节点或模型。ComfyUI Manager 可以帮忙安装缺失的节点。分享前请检查扩展和模型要求。Wisa 工作流同样需要相同的模型和服务商访问权限，不过它的核心编辑功能随应用一起提供。",
       },
       {
-        question: "NodeTool 能运行我现有的 ComfyUI 工作流吗？",
+        question: "Wisa 能运行我现有的 ComfyUI 工作流吗？",
         answer:
-          "能，前提是工作流以 API（prompt）格式导出。Run ComfyUI Workflow 节点会把它发送到你运行的 ComfyUI 服务器、前置 ComfyUI 的 NodeTool GPU worker，或使用 COMFY_API_KEY 发送到 Comfy Cloud。服务器上需要有该工作流用到的自定义节点和模型。",
+          "能，前提是工作流以 API（prompt）格式导出。Run ComfyUI Workflow 节点会把它发送到你运行的 ComfyUI 服务器、前置 ComfyUI 的 Wisa GPU worker，或使用 COMFY_API_KEY 发送到 Comfy Cloud。服务器上需要有该工作流用到的自定义节点和模型。",
       },
       {
         question: "Mac 或 Linux 上有 ComfyUI 的替代方案吗？",
         answer:
-          "有。NodeTool Studio 提供适用于 Apple 芯片和 Intel Mac 的 .dmg、Windows 安装程序和 Linux AppImage。在 macOS 14 或更新版本的 Apple 芯片上，本地模型可以通过 Apple 的 MLX 框架运行。",
+          "有。Wisa 提供适用于 Apple 芯片和 Intel Mac 的 .dmg、Windows 安装程序和 Linux AppImage。在 macOS 14 或更新版本的 Apple 芯片上，本地模型可以通过 Apple 的 MLX 框架运行。",
       },
       {
         question: "有比 ComfyUI 更容易上手的替代方案吗？",
         answer:
-          "取决于哪一部分难。在 NodeTool 中，你描述想要的结果，智能体搭建并检查工作流，或者你从模板开始。托管模型不需要显卡，也不需要下载模型。",
+          "取决于哪一部分难。在 Wisa 中，你描述想要的结果，智能体搭建并检查工作流，或者你从模板开始。托管模型不需要显卡，也不需要下载模型。",
       },
       {
         question: "有免费开源的 ComfyUI 替代方案吗？",
-        answer: `有。NodeTool 以 AGPL-3.0 许可证免费开源，可以通过 ${LOCAL_RUNTIMES} 在你自己的电脑上运行本地模型，也可以用你自己的服务商密钥调用托管模型，例如 DeepSeek、通义千问和智谱 GLM，按服务商官方价格计费。`,
+        answer: `有。Wisa 以 AGPL-3.0 许可证免费开源，可以通过 ${LOCAL_RUNTIMES} 在你自己的电脑上运行本地模型，也可以用你自己的服务商密钥调用托管模型，例如 DeepSeek、通义千问和智谱 GLM，按服务商官方价格计费。`,
       },
     ],
   },

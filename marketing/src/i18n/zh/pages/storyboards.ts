@@ -4,13 +4,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const storyboards: LocalizedPageContent = {
   route: "/storyboards",
   name: "故事板",
-  title: "AI 故事板生成器 | 先看成片，再看每个镜头 · NodeTool",
+  title: "AI 故事板生成器 | 先看成片，再看每个镜头 · Wisa",
   description:
-    "NodeTool 是开源的 AI 故事板生成器。它把简报拆成场景和镜头，为每个镜头渲染静帧和片段，并组装成可编辑的时间线。这里的每部短片都附带它背后的故事板。",
+    "Wisa 是开源的 AI 故事板生成器。它把简报拆成场景和镜头，为每个镜头渲染静帧和片段，并组装成可编辑的时间线。这里的每部短片都附带它背后的故事板。",
   hero: {
     kicker: "AI 故事板生成器",
     h1: "先看成片，再看每一个镜头。",
-    lead: "NodeTool 是开源的 AI 故事板生成器。它把一份简报拆成场景和镜头，为每个镜头渲染一张静帧和一段片段，再组装成你可以编辑的时间线。这里有 {storyboardCount} 部短片，每一部都附带它背后的故事板，列出每个镜头的机位、时长和导演说明。在 NodeTool 中打开任何一部，就能修改其中的镜头。",
+    lead: "Wisa 是开源的 AI 故事板生成器。它把一份简报拆成场景和镜头，为每个镜头渲染一张静帧和一段片段，再组装成你可以编辑的时间线。这里有 {storyboardCount} 部短片，每一部都附带它背后的故事板，列出每个镜头的机位、时长和导演说明。在 Wisa 中打开任何一部，就能修改其中的镜头。",
     note: "{storyboardCount} 部影片 · 10 到 15 秒 · 16:9、9:16、21:9",
     secondary: { label: "浏览影片", href: "#films" },
   },
@@ -51,9 +51,9 @@ export const storyboards: LocalizedPageContent = {
     heading: "AI 故事板生成器：常见问题",
     items: [
       {
-        question: "NodeTool 的故事板生成器免费吗？",
+        question: "Wisa 的故事板生成器免费吗？",
         answer:
-          "NodeTool 开源（AGPL-3.0），可以免费下载，支持 macOS、Windows 和 Linux。渲染使用你自己的服务商密钥，每张静帧和每段片段由你向模型服务商付费。确认前，渲染对话框会显示预估价格。",
+          "Wisa 开源（AGPL-3.0），可以免费下载，支持 macOS、Windows 和 Linux。渲染使用你自己的服务商密钥，每张静帧和每段片段由你向模型服务商付费。确认前，渲染对话框会显示预估价格。",
       },
       {
         question: "怎样让同一个角色在多个镜头中保持一致？",

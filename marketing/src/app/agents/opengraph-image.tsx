@@ -1,6 +1,6 @@
 import { ogImage, ogSize, ogContentType } from "../../lib/og";
 
-export const alt = "NodeTool, the open-source creative harness";
+export const alt = "Wisa, the open-source creative harness";
 export const size = ogSize;
 export const contentType = ogContentType;
 

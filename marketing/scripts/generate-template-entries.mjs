@@ -280,10 +280,10 @@ function main() {
 
     entries.push({
       route: `/templates/${slug}`,
-      title: `${name} — NodeTool AI Workflow Template`,
+      title: `${name} — Wisa AI Workflow Template`,
       description:
         description ||
-        `${name}: a ready-to-run NodeTool AI workflow you can open, edit, and run with your own keys.`,
+        `${name}: a ready-to-run Wisa AI workflow you can open, edit, and run with your own keys.`,
       priority: indexable ? 0.6 : 0.3,
       changeFrequency: "monthly",
       indexable,

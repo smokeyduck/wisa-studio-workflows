@@ -1,4 +1,4 @@
-// Exact visual tokens lifted from the live NodeTool ReactFlow node UI
+// Exact visual tokens lifted from the live Wisa ReactFlow node UI
 // (verified against getComputedStyle on a running editor). These reproduce the
 // node chrome 1:1 for static, non-interactive marketing demos. Do not "tidy"
 // the values, they are matched to the real renderer.

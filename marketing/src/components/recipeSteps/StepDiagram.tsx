@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, Check, CircleDashed } from "lucide-react";
 
 /*
  * Building blocks for the recipe step diagrams. Each diagram reads left to
- * right: what goes into the step, where in NodeTool the step happens and what
+ * right: what goes into the step, where in Wisa the step happens and what
  * it does, and what comes out. Every picture is a frame or resize of the
  * recipe's accepted run (scripts/build-recipe-step-media.sh), and every quoted
  * value comes from that run's records.
@@ -13,7 +13,7 @@ import { ArrowDown, ArrowRight, Check, CircleDashed } from "lucide-react";
 export const STEP_MEDIA = "/recipes/step-media";
 
 export interface Operation {
-  /** The surface and stage, as NodeTool labels them. */
+  /** The surface and stage, as Wisa labels them. */
   readonly where: string;
   /** What the step does, as a short verb phrase. */
   readonly title: string;
@@ -26,7 +26,7 @@ interface StepDiagramProps {
   readonly get: ReactNode;
   readonly giveLabel?: string;
   readonly getLabel?: string;
-  /** Heading over the operation, for steps that happen outside NodeTool. */
+  /** Heading over the operation, for steps that happen outside Wisa. */
   readonly doesLabel?: string;
   /** Put the result on its own full-width row, for timelines and grids. */
   readonly wideResult?: boolean;
@@ -73,7 +73,7 @@ export function StepDiagram({
   get,
   giveLabel = "Goes in",
   getLabel = "Comes out",
-  doesLabel = "In NodeTool",
+  doesLabel = "In Wisa",
   wideResult = false
 }: StepDiagramProps) {
   return (
@@ -189,7 +189,7 @@ export function Row({
   );
 }
 
-/** A panel that stands in for a NodeTool document, form, or text result. */
+/** A panel that stands in for a Wisa document, form, or text result. */
 export function Panel({
   title,
   children

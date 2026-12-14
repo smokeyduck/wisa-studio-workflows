@@ -39,7 +39,7 @@ const browsers = [
     userAgent: "Unknown browser",
     platform: "",
     maxTouchPoints: 0,
-    label: "Download Studio",
+    label: "Download Wisa",
     detected: "unknown",
   },
   {
@@ -47,7 +47,7 @@ const browsers = [
     userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
     platform: "Win32",
     maxTouchPoints: 5,
-    label: "Download Studio for Windows",
+    label: "Download Wisa for Windows",
     detected: "Windows",
   },
   {
@@ -55,7 +55,7 @@ const browsers = [
     userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15",
     platform: "MacIntel",
     maxTouchPoints: 0,
-    label: "Download Studio for macOS",
+    label: "Download Wisa for macOS",
     detected: "macOS",
   },
   {
@@ -63,7 +63,7 @@ const browsers = [
     userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
     platform: "Linux x86_64",
     maxTouchPoints: 0,
-    label: "Download Studio for Linux",
+    label: "Download Wisa for Linux",
     detected: "Linux",
   },
 ];
@@ -95,10 +95,10 @@ for (const browser of browsers) {
     await expect(action).toBeVisible();
     await action.click();
     await expect(page).toHaveURL(/\/download$/);
-    await expect(page.getByRole("heading", { name: "Download NodeTool Studio" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Download Wisa" })).toBeVisible();
 
     if (browser.label === "Get the desktop app") {
-      await expect(page.getByText("Open this page on your desktop to install NodeTool Studio. Choose a build for macOS, Windows, or Linux below.")).toBeVisible();
+      await expect(page.getByText("Open this page on your desktop to install Wisa. Choose a build for macOS, Windows, or Linux below.")).toBeVisible();
       await expect(page.getByRole("link", { name: /^Download for/ })).toHaveCount(0);
       for (const name of ["macOS · Apple silicon", "macOS · Intel", "Windows", "Linux"]) {
         await expect(page.getByRole("link", { name, exact: false }).first()).toBeVisible();

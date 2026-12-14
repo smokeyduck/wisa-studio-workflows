@@ -6,7 +6,7 @@ import type { AdLabels, RecipeLabels, StoryboardLabels } from "@/i18n/detailLabe
 import { ZH_STORYBOARD_CATEGORIES } from "./catalog";
 
 export const ZH_STORYBOARD_LABELS: StoryboardLabels = {
-  metaTitle: "{title}：AI 故事板示例 | NodeTool",
+  metaTitle: "{title}：AI 故事板示例 | Wisa",
   back: "全部故事板",
   kind: "故事板",
   length: "时长",
@@ -21,13 +21,13 @@ export const ZH_STORYBOARD_LABELS: StoryboardLabels = {
   brief: "简报",
   style: "视觉风格",
   openTitle: "改一个镜头，再渲染一次",
-  openBody: "这个故事板作为示例随 NodeTool 提供。在 Studio 中打开它，修改任意镜头的指示，然后渲染一个新版本。",
+  openBody: "这个故事板作为示例随 Wisa 提供。在 Studio 中打开它，修改任意镜头的指示，然后渲染一个新版本。",
   openLinks: "看看 {editor} 如何把这些镜头变成时间线，或阅读 {guide}。",
   editor: "AI 视频编辑器",
   guide: "故事板编辑器指南",
   productLinks: "产品广告请看 {marketing}。",
   marketing: "AI 广告营销",
-  download: "下载 NodeTool",
+  download: "下载 Wisa",
   more: "更多故事板",
   seeAll: "查看全部 {count} 个",
   viewer: {
@@ -46,7 +46,7 @@ export const ZH_STORYBOARD_LABELS: StoryboardLabels = {
 };
 
 export const ZH_AD_LABELS: AdLabels = {
-  metaTitle: "{title}：视频广告模板 | NodeTool",
+  metaTitle: "{title}：视频广告模板 | Wisa",
   back: "视频广告模板",
   concept: "模板 {n}",
   length: "时长",
@@ -66,9 +66,9 @@ export const ZH_AD_LABELS: AdLabels = {
   layerStack: "图层顺序",
   layerStackNote: "从最上层开始。",
   formats: "适配其他画幅",
-  buildTitle: "在 NodeTool 中制作这支广告",
+  buildTitle: "在 Wisa 中制作这支广告",
   buildBody:
-    "这个模板作为小应用随 NodeTool 提供。它用你的图片、标志和文案生成一支可编辑的 {seconds} 秒竖版广告。AI 可以从一个网站提取文案和图片，给出填写建议。整个过程不使用生成视频。",
+    "这个模板作为小应用随 Wisa 提供。它用你的图片、标志和文案生成一支可编辑的 {seconds} 秒竖版广告。AI 可以从一个网站提取文案和图片，给出填写建议。整个过程不使用生成视频。",
   buildLinks: "了解{miniApps}如何工作，需要生成镜头的广告请看 {marketing}，或在 {editor} 中继续剪辑这支广告。",
   miniApps: "小应用",
   marketing: "AI 广告营销",
@@ -185,8 +185,8 @@ export const ZH_AD_LABELS: AdLabels = {
   sequence: {
     beatsTitle: "节拍表",
     beatsSummary: "{count} 个节拍 · {duration}",
-    film: "{title}，由 NodeTool 时间线渲染",
-    note: "按这些节拍时间由 NodeTool 时间线渲染。品牌、文案和数字都是虚构的。",
+    film: "{title}，由 Wisa 时间线渲染",
+    note: "按这些节拍时间由 Wisa 时间线渲染。品牌、文案和数字都是虚构的。",
     beat: "节拍 {n} · ",
     motion: "动态",
     sound: "声音",
@@ -202,12 +202,12 @@ export const ZH_AD_LABELS: AdLabels = {
 
 export const ZH_RECIPE_LABELS: RecipeLabels = {
   back: "全部教程",
-  kicker: "NodeTool 示例项目",
-  download: "下载 NodeTool Studio",
+  kicker: "Wisa 示例项目",
+  download: "下载 Wisa",
   seeSteps: "查看每一步",
   startScript: "从你自己的脚本开始",
   startIdea: "从你自己的想法开始",
-  startBody: "安装 NodeTool Studio，新建项目并选择 {entry}。加入你的简报和参考素材，生成媒体之前先连接服务商密钥。",
+  startBody: "安装 Wisa，新建项目并选择 {entry}。加入你的简报和参考素材，生成媒体之前先连接服务商密钥。",
   footnote: "Studio 免费开源。媒体生成费用由你直接付给服务商。按上面的指南搭建你自己的项目。",
   related: "相关页面",
   relatedLinks: [

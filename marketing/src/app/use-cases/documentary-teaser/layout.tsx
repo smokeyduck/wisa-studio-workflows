@@ -3,9 +3,9 @@ import { breadcrumbSchema, howToSchema } from "../../../lib/jsonld";
 import { documentaryTeaserUseCase } from "../../../data/useCaseEntries";
 import type { Metadata, Viewport } from "next";
 
-const TITLE = "AI Documentary Teaser Generator | NodeTool use case";
+const TITLE = "AI Documentary Teaser Generator | Wisa use case";
 const DESCRIPTION =
-  "Describe the film in a sentence and get a storyboard back: a card per shot with a still on it. Approve the stills, animate them into clips, and cut the teaser on the built-in timeline — all in NodeTool, on your own provider keys.";
+  "Describe the film in a sentence and get a storyboard back: a card per shot with a still on it. Approve the stills, animate them into clips, and cut the teaser on the built-in timeline — all in Wisa, on your own provider keys.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     "AI nature documentary",
     "AI film teaser",
     "AI video editing timeline",
-    "NodeTool use case",
+    "Wisa use case",
   ],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/use-cases/documentary-teaser",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "article",
   },

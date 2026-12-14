@@ -81,7 +81,7 @@ export default function MarketingSegmentPage() {
                 >
                   ad library
                 </a>
-                , each rendered from an editable NodeTool timeline.
+                , each rendered from an editable Wisa timeline.
               </figcaption>
             </figure>
 

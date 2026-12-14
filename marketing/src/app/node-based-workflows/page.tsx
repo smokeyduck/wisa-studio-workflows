@@ -18,7 +18,7 @@ import { languageAlternates } from "@/i18n/routes";
  * `/node-based-workflows` — the landing page for people searching for
  * "node based workflow", "node based workflow editor" and the tools that
  * offer one. `/node-based-ai` answers what node-based AI is. This page
- * answers why NodeTool's node graph can be trusted with real work, so every
+ * answers why Wisa's node graph can be trusted with real work, so every
  * section names a mechanism a reader can check.
  *
  * The hero reel (`/hero-nodes`) is rendered from `demo/src/nodeshero/`: one
@@ -29,7 +29,7 @@ import { languageAlternates } from "@/i18n/routes";
  * `NodeEditorDemo` below the reel is the app's own editor, opened on click.
  */
 
-const TITLE = "Node-based workflows for image, video, audio, and text — NodeTool";
+const TITLE = "Node-based workflows for image, video, audio, and text — Wisa";
 const DESCRIPTION =
   "Build node-based AI workflows on a visual canvas. Typed ports, a check before every run, batches and control flow, any model on your own keys, and the same graph from the CLI, an HTTP call, or MCP. Open source.";
 
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/node-based-workflows", languages: languageAlternates("/node-based-workflows") },
   openGraph: {
-    title: "Node-based workflows — NodeTool",
+    title: "Node-based workflows — Wisa",
     description: DESCRIPTION,
     url: "https://nodetool.ai/node-based-workflows",
     type: "website",
@@ -160,7 +160,7 @@ const library: { group: string; dot: string; nodes: string[] }[] = [
   },
 ];
 
-/** Node editors people compare NodeTool with, each linked to its comparison page. */
+/** Node editors people compare Wisa with, each linked to its comparison page. */
 const EDITOR_SLUGS = ["comfyui", "n8n", "langflow", "flowise", "dify", "weavy", "figma-weave", "flora"];
 
 const faq = [
@@ -172,10 +172,10 @@ const faq = [
   {
     question: "How is a node-based workflow different from a list of automation steps?",
     answer:
-      "A list runs top to bottom. A graph can split one output into several branches, run a step once per item in a list, and merge results back together, and you can see all of that on one canvas. NodeTool also checks that each wire connects matching types.",
+      "A list runs top to bottom. A graph can split one output into several branches, run a step once per item in a list, and merge results back together, and you can see all of that on one canvas. Wisa also checks that each wire connects matching types.",
   },
   {
-    question: "Do I need to code to build node-based workflows in NodeTool?",
+    question: "Do I need to code to build node-based workflows in Wisa?",
     answer:
       "No. You add nodes from the menu and drag wires between them, or ask the built-in agent to build the graph for you. When you want code, the Code node runs sandboxed JavaScript, and workflows can also be written as TypeScript files.",
   },
@@ -236,7 +236,7 @@ export default function NodeBasedWorkflowsPage() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-slate-300">
-            NodeTool is an open-source canvas for node-based AI workflows. Wire
+            Wisa is an open-source canvas for node-based AI workflows. Wire
             image, video, audio, and text models into one graph, watch each
             step run, and run the same graph again on new inputs.
           </p>
@@ -268,7 +268,7 @@ export default function NodeBasedWorkflowsPage() {
           <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-2 shadow-2xl shadow-black/70">
             <HeroDemoPlayer
               mediaBase="/hero-nodes"
-              alt="A NodeTool workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped"
+              alt="A Wisa workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped"
             />
           </div>
           <p className="mt-4 text-center text-sm text-slate-400">
@@ -276,7 +276,7 @@ export default function NodeBasedWorkflowsPage() {
             <a href="/storyboards/under-the-bed" className={linkClass}>
               Under the Bed
             </a>{" "}
-            example that ships with NodeTool.
+            example that ships with Wisa.
           </p>
         </div>
 
@@ -297,7 +297,7 @@ export default function NodeBasedWorkflowsPage() {
               Five {STAGE_COSTS.clipModel} clips of five seconds cost{" "}
               {STAGE_COSTS.fiveClipPrice} on Kie.ai. A workflow that spends that
               has to fail before the first call, not at step nine. These are the
-              parts of NodeTool that make it fail early and in plain view.
+              parts of Wisa that make it fail early and in plain view.
             </p>
             <p className="mt-2 text-xs text-slate-500">{STAGE_COSTS.attribution}</p>
           </div>
@@ -435,7 +435,7 @@ export default function NodeBasedWorkflowsPage() {
             </h2>
             <p className="mt-3 leading-relaxed text-slate-400">
               Node editors are built either around media models or around text
-              and automation. NodeTool covers both on one canvas. Each
+              and automation. Wisa covers both on one canvas. Each
               comparison says where the other tool is the better fit. New to
               graphs? Start with{" "}
               <a href="/node-based-ai" className={linkClass}>
@@ -450,7 +450,7 @@ export default function NodeBasedWorkflowsPage() {
                     href={`/alternatives/${c.slug}`}
                     className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/70 bg-slate-900/40 px-4 py-3 text-sm text-slate-300 transition-colors hover:border-slate-700 hover:text-white focus-ring"
                   >
-                    <span>NodeTool vs {c.name}</span>
+                    <span>Wisa vs {c.name}</span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" />
                   </a>
                 </li>
@@ -468,7 +468,7 @@ export default function NodeBasedWorkflowsPage() {
             Wire your first workflow.
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            NodeTool Studio is free and open source. Start from a template or
+            Wisa is free and open source. Start from a template or
             an empty canvas, and bring your own keys or local models.
           </p>
           <div className="mt-8 flex justify-center">

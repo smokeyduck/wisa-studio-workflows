@@ -7,7 +7,7 @@ import JsonLd from "../../components/JsonLd";
 import { SmartDownloadButton } from "../SmartDownloadButton";
 import { breadcrumbSchema } from "@/lib/jsonld";
 
-const TITLE = "3D Blockout for AI Video: Direct the Camera First | NodeTool";
+const TITLE = "3D Blockout for AI Video: Direct the Camera First | Wisa";
 const DESCRIPTION =
   "Stage a shot as a grey 3D set, film it with a free camera on the timeline, and send the render to a video model as the camera reference.";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/3d-blockout",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     type: "website",
     images: [{ url: "/blockout-chase-render-poster.webp", alt: "A white coupe on a wet street at night, a frame of the rendered car chase" }],
   },
@@ -158,7 +158,7 @@ export default function BlockoutPage() {
           <section aria-labelledby="agent-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div>
               <h2 id="agent-title" className={sectionTitle}>The agent can block out the shot</h2>
-              <p className={`mt-4 max-w-sm ${bodyText}`}>The built-in agent and external agents use the same tools, with no editor open. Connect yours with the <a href="/mcp" className="focus-ring rounded font-medium text-cyan-200 underline underline-offset-2 hover:text-cyan-100">NodeTool MCP server</a>.</p>
+              <p className={`mt-4 max-w-sm ${bodyText}`}>The built-in agent and external agents use the same tools, with no editor open. Connect yours with the <a href="/mcp" className="focus-ring rounded font-medium text-cyan-200 underline underline-offset-2 hover:text-cyan-100">Wisa MCP server</a>.</p>
             </div>
             <dl className="min-w-0 max-w-2xl space-y-5 break-words">
               {AGENT_TOOLS.map((tool) => (
@@ -183,12 +183,12 @@ export default function BlockoutPage() {
             <h2 id="blockout-links-title" className="text-xl font-semibold">Read more</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               <li><a href="/ai-video-editor" className="focus-ring inline-flex items-center gap-1 rounded text-cyan-200 hover:text-cyan-100">AI video editor<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></li>
-              <li><a href="/storyboards" className="focus-ring inline-flex items-center gap-1 rounded text-cyan-200 hover:text-cyan-100">Films made in NodeTool<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></li>
+              <li><a href="/storyboards" className="focus-ring inline-flex items-center gap-1 rounded text-cyan-200 hover:text-cyan-100">Films made in Wisa<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></li>
             </ul>
           </nav>
 
           <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-slate-700 pt-10">
-            <p className="max-w-xl text-lg leading-relaxed text-slate-300">Studio is free and open source. Block out your next shot and send it to the video model you already use.</p>
+            <p className="max-w-xl text-lg leading-relaxed text-slate-300">Wisa is free and open source. Block out your next shot and send it to the video model you already use.</p>
             <SmartDownloadButton classNameOverride="focus-ring inline-flex items-center rounded-full bg-slate-100 px-6 py-3 font-medium text-slate-950 hover:bg-slate-200" />
           </div>
         </div>

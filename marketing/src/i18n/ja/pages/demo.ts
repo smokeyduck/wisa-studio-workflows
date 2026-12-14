@@ -4,12 +4,12 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const demo: LocalizedPageContent = {
   route: "/demo",
   name: "ライブデモ",
-  title: "NodeToolをブラウザで試す：エディターのデモ（登録不要）",
+  title: "Wisaをブラウザで試す：エディターのデモ（登録不要）",
   description:
-    "NodeToolのタイムラインエディターとノードエディターを、ダウンロードもサインインもなしでブラウザで操作できます。ノードエディターはサンプル結果で動き、何も保存されません。",
+    "Wisaのタイムラインエディターとノードエディターを、ダウンロードもサインインもなしでブラウザで操作できます。ノードエディターはサンプル結果で動き、何も保存されません。",
   hero: {
     kicker: "ライブデモ",
-    h1: "ブラウザでNodeToolを試す。",
+    h1: "ブラウザでWisaを試す。",
     lead: "下の二つのエディターは、アプリに入っているものをこのページで動くようにしたものです。ダウンロードもサインインも不要です。変更した内容は保存されません。",
     note: "エディターの画面は英語です。",
     secondary: { label: "ブラウザ版を開く", href: "https://app.nodetool.ai" },
@@ -39,9 +39,9 @@ export const demo: LocalizedPageContent = {
       copy: {
         title: "タイムラインエディターを試す。",
         intro:
-          "Studioのエディターが、NodeToolのサンプル作品の一つを読み込んでブラウザで動きます。再生、再生ヘッドのドラッグ、トラックのズーム、レイヤーの選択ができます。ここでの変更は残りません。",
+          "Studioのエディターが、Wisaのサンプル作品の一つを読み込んでブラウザで動きます。再生、再生ヘッドのドラッグ、トラックのズーム、レイヤーの選択ができます。ここでの変更は残りません。",
         open: "{film}をエディターで開く",
-        frameTitle: "NodeToolのタイムラインエディターで開いた{film}（読み取り専用のデモ）",
+        frameTitle: "Wisaのタイムラインエディターで開いた{film}（読み取り専用のデモ）",
         note: "エディターを開くと約3 MBを読み込みます。WebGPUに対応したブラウザで最もなめらかに再生されます。",
         filmPicker: "開くタイムライン",
       },
@@ -53,10 +53,10 @@ export const demo: LocalizedPageContent = {
       copy: {
         title: "ノードエディターを試す。",
         intro:
-          "NodeToolのエディターがブラウザで動きます。プロンプト、Text To Imageノード、Image To Videoノードが入っています。プロンプトを編集し、ノードをドラッグしてつなぎ直し、ノードメニューからEnhance PromptやText To Videoを追加して、Runを押してください。",
+          "Wisaのエディターがブラウザで動きます。プロンプト、Text To Imageノード、Image To Videoノードが入っています。プロンプトを編集し、ノードをドラッグしてつなぎ直し、ノードメニューからEnhance PromptやText To Videoを追加して、Runを押してください。",
         open: "ノードエディターを開く",
-        frameTitle: "NodeToolのノードエディター（サンプル結果のデモ）",
-        note: "Runを押すと、プロンプトの単語に合わせて、以前NodeToolで作ったサンプルの静止画とクリップが返ります。ここではモデルは動かず、何も保存されません。エディターを開くと約3 MBを読み込みます。",
+        frameTitle: "Wisaのノードエディター（サンプル結果のデモ）",
+        note: "Runを押すと、プロンプトの単語に合わせて、以前Wisaで作ったサンプルの静止画とクリップが返ります。ここではモデルは動かず、何も保存されません。エディターを開くと約3 MBを読み込みます。",
       },
     },
   ],

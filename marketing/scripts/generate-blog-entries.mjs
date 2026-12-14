@@ -64,7 +64,7 @@ function fail(file, message) {
 
 /** Flat `key: value` front matter. Values may be double-quoted JSON strings. */
 function parseFrontMatter(file, src) {
-  const m = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const m = src.replaceAll("\r\n", "\n").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) fail(file, "missing front matter block");
   const data = {};
   for (const line of m[1].split("\n")) {
@@ -270,7 +270,7 @@ export const TRANSLATED_BLOG_SLUGS: Record<string, readonly string[]> = ${JSON.s
 
 if (CHECK) {
   for (const [file, expected] of [[OUT_FILE, out], [SLUGS_FILE, slugsOut]]) {
-    const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+    const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n") : "";
     if (current !== expected) {
       console.error(`generate-blog-entries: ${path.relative(MARKETING, file)} is stale — run npm run gen:blog`);
       process.exit(1);

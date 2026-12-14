@@ -1,10 +1,10 @@
-# NodeTool
+# Wisa
 
-> NodeTool is an open-source, agent-first creative workspace. Agents and people work in the same editors (node workflows, storyboards, a multi-track video timeline, sketches, scripts, 3D models, and a built-in 2D and 3D game engine), and the result stays an editable project. Studio is the free desktop edition for production work. Cloud is a hosted browser edition in alpha. Licensed AGPL-3.0.
+> Wisa is an open-source, agent-first creative workspace. Agents and people work in the same editors (node workflows, storyboards, a multi-track video timeline, sketches, scripts, 3D models, and a built-in 2D and 3D game engine), and the result stays an editable project. Wisa is the free desktop edition for production work. Cloud is a hosted browser edition in alpha. Licensed AGPL-3.0.
 
-## What NodeTool is
+## What Wisa is
 
-- Agents operate the editors through tools, and every tool call, result, and error is recorded for inspection. External agents (Claude Code, Codex, OpenCode, Cursor) use the same tools through the NodeTool MCP server: `npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install`.
+- Agents operate the editors through tools, and every tool call, result, and error is recorded for inspection. External agents (Claude Code, Codex, OpenCode, Cursor) use the same tools through the Wisa MCP server: `npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install`.
 - Video: an agent writes a storyboard, renders stills and clips, and assembles a multi-track timeline that a person keeps editing (trims, transitions, captions, takes, aspect-ratio versions). Export MP4, WebM, or a PNG sequence.
 - Games: a built-in 2D and 3D game engine. Agents create and edit game documents, generate and install art and audio, playtest headlessly, and export a standalone web build or a desktop app project. People edit the same game in the Game Editor.
 - A visual, node-based editor for building AI workflows: connect models and tools as nodes on a canvas instead of writing glue code.
@@ -16,17 +16,17 @@
 ## License and pricing
 
 - Source license: AGPL-3.0. Self-hostable. Repository: https://github.com/nodetool-ai/nodetool
-- Studio is free. Current Cloud alpha access is free; future Cloud pricing has not been announced.
-- Provider charges are separate: calls on your own provider accounts are billed by the provider at its price, with no NodeTool markup.
+- Wisa is free. Current Cloud alpha access is free; future Cloud pricing has not been announced.
+- Provider charges are separate: calls on your own provider accounts are billed by the provider at its price, with no Wisa markup.
 
 ## Key pages
 
-- [Home](https://nodetool.ai/index.md): what NodeTool is, the agent-first model, Studio vs Cloud.
-- [Studio](https://nodetool.ai/studio.md): the recommended desktop edition for production work and editable projects.
+- [Home](https://nodetool.ai/index.md): what Wisa is, the agent-first model, Studio vs Cloud.
+- [Wisa](https://nodetool.ai/studio.md): the recommended desktop edition for production work and editable projects.
 - [Cloud](https://nodetool.ai/cloud.md): the hosted browser edition for evaluation while in alpha.
 - [Pricing](https://nodetool.ai/pricing.md): edition comparison and how BYOK pricing works.
 - [Agents](https://nodetool.ai/agents.md): build and inspect automation that produces editable workflows and projects.
-- [For developers](https://nodetool.ai/developers.md): connect NodeTool to your coding agent over MCP for images, video, speech, and workflows.
+- [For developers](https://nodetool.ai/developers.md): connect Wisa to your coding agent over MCP for images, video, speech, and workflows.
 - [For marketing teams](https://nodetool.ai/marketing.md): hand a brief to an agent; campaign assets at volume.
 - [Game development](https://nodetool.ai/gamedev.md): the open-source 2D and 3D game engine agents build in: tools, editor, export, and limits.
 - [AI image editor](https://nodetool.ai/ai-image-editor.md): layered image editing where one generated layer is regenerated without touching the rest.
@@ -44,7 +44,7 @@
 ## Editors and capabilities
 
 - [Game development](https://nodetool.ai/gamedev): the built-in 2D and 3D game engine: playable examples, what agents author, the Game Editor, and web export.
-- [AI game engines compared](https://nodetool.ai/gamedev/ai-game-engines.md): NodeTool, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud for agent-built games, with sources.
+- [AI game engines compared](https://nodetool.ai/gamedev/ai-game-engines.md): Wisa, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud for agent-built games, with sources.
 - [Game Editor guide](https://docs.nodetool.ai/game-editor): scene tree, inspector, scripts, play mode, publishing, and export.
 - [Native Game Engine reference](https://docs.nodetool.ai/game-engine/): game documents, scripts, physics, assets, agent authoring, and current coverage.
 - [AI storyboard generator](https://nodetool.ai/storyboards): turn a brief into scenes and shots, render each shot, and assemble a timeline. Example films with every shot shown.
@@ -53,8 +53,8 @@
 - [Video Editor guide](https://docs.nodetool.ai/video-editor): multi-track timeline editing and export.
 - [Video ad templates](https://nodetool.ai/ad-library): editable vertical video ad templates, each with beats, timing, and formats, and each shipped as a mini app.
 - [Sketch Editor guide](https://docs.nodetool.ai/sketch-editor): layers, masks, AI layers, and inline image generation.
-- [MCP server guide](https://docs.nodetool.ai/mcp-server): use NodeTool from Claude Code, Codex, OpenCode, or any MCP client.
-- [All comparisons](https://nodetool.ai/alternatives.md): every NodeTool comparison page, grouped by category.
+- [MCP server guide](https://docs.nodetool.ai/mcp-server): use Wisa from Claude Code, Codex, OpenCode, or any MCP client.
+- [All comparisons](https://nodetool.ai/alternatives.md): every Wisa comparison page, grouped by category.
 - [Blog](https://nodetool.ai/blog): guides, comparisons, and cost breakdowns for AI image, video, and audio work.
 
 ## Comparisons
@@ -104,40 +104,40 @@
 
 ## Solutions
 
-- [AI Workflow Solutions](https://nodetool.ai/solutions): Outcome and audience landing pages for NodeTool: music video, social content, photo restoration, local-first, researchers, and more — each with a runnable workflow.
-- [AI Music Video Generator](https://nodetool.ai/solutions/music-video): Turn a track into a music video of AI stills. NodeTool transcribes the lyrics, writes a prompt per frame, renders the stills, and sets them to the song on your own keys.
-- [AI Social Media Content Generator](https://nodetool.ai/solutions/social-content): Fill a content calendar in one run. NodeTool plans posts, writes copy, and renders matching visuals for every slot — batched on one canvas with your own keys.
-- [AI YouTube Thumbnail Generator](https://nodetool.ai/solutions/youtube-thumbnails): Generate YouTube thumbnail images and hook lines from a video topic. NodeTool writes the hooks, renders one color-graded image per hook, and runs on your own keys.
-- [AI Photo Enhancement and Restoration](https://nodetool.ai/solutions/photo-restoration): Batch-enhance photos with AI. NodeTool runs auto-contrast, color, sharpening, and an AI grading pass on every image. For old photos, swap in a restoration model.
-- [Local-First AI Workflows](https://nodetool.ai/solutions/local-first): Run an AI workflow on your own computer with the network off. NodeTool Studio sends the prompt to a local Ollama model, keeps the project on disk, and needs no account.
-- [AI Research Workflows for Researchers](https://nodetool.ai/solutions/researchers): Turn a research question into a cited briefing. NodeTool's Research Agent workflow searches the web, opens the sources, and writes a Markdown brief you can rerun on the next topic.
-- [Privacy-First AI Workflow Builder](https://nodetool.ai/solutions/privacy-first): Keep your data on your own machine. NodeTool Studio runs image, video, audio, and text workflows on local models with no account and nothing sent to a third-party server unless you choose to.
-- [Self-Hosted AI Workflows](https://nodetool.ai/solutions/self-hosted): Run NodeTool on your own server with Docker. Full control over data, uptime, and cost — no vendor lock-in and no per-seat SaaS bill.
+- [AI Workflow Solutions](https://nodetool.ai/solutions): Outcome and audience landing pages for Wisa: music video, social content, photo restoration, local-first, researchers, and more — each with a runnable workflow.
+- [AI Music Video Generator](https://nodetool.ai/solutions/music-video): Turn a track into a music video of AI stills. Wisa transcribes the lyrics, writes a prompt per frame, renders the stills, and sets them to the song on your own keys.
+- [AI Social Media Content Generator](https://nodetool.ai/solutions/social-content): Fill a content calendar in one run. Wisa plans posts, writes copy, and renders matching visuals for every slot — batched on one canvas with your own keys.
+- [AI YouTube Thumbnail Generator](https://nodetool.ai/solutions/youtube-thumbnails): Generate YouTube thumbnail images and hook lines from a video topic. Wisa writes the hooks, renders one color-graded image per hook, and runs on your own keys.
+- [AI Photo Enhancement and Restoration](https://nodetool.ai/solutions/photo-restoration): Batch-enhance photos with AI. Wisa runs auto-contrast, color, sharpening, and an AI grading pass on every image. For old photos, swap in a restoration model.
+- [Local-First AI Workflows](https://nodetool.ai/solutions/local-first): Run an AI workflow on your own computer with the network off. Wisa sends the prompt to a local Ollama model, keeps the project on disk, and needs no account.
+- [AI Research Workflows for Researchers](https://nodetool.ai/solutions/researchers): Turn a research question into a cited briefing. Wisa's Research Agent workflow searches the web, opens the sources, and writes a Markdown brief you can rerun on the next topic.
+- [Privacy-First AI Workflow Builder](https://nodetool.ai/solutions/privacy-first): Keep your data on your own machine. Wisa runs image, video, audio, and text workflows on local models with no account and nothing sent to a third-party server unless you choose to.
+- [Self-Hosted AI Workflows](https://nodetool.ai/solutions/self-hosted): Run Wisa on your own server with Docker. Full control over data, uptime, and cost — no vendor lock-in and no per-seat SaaS bill.
 
 ## FAQ
 
 - [FAQ hub](https://nodetool.ai/faq): all questions, grouped by category.
-- [What is NodeTool?](https://nodetool.ai/faq/what-is-nodetool)
-- [Is NodeTool open source?](https://nodetool.ai/faq/is-nodetool-open-source)
-- [Is NodeTool local-first and private?](https://nodetool.ai/faq/is-nodetool-local-first)
-- [What does it mean that NodeTool is agent-first?](https://nodetool.ai/faq/what-does-agent-first-mean)
-- [Can I use NodeTool from Claude Code, Codex, or Cursor?](https://nodetool.ai/faq/use-nodetool-from-claude-code)
+- [What is Wisa?](https://nodetool.ai/faq/what-is-nodetool)
+- [Is Wisa open source?](https://nodetool.ai/faq/is-nodetool-open-source)
+- [Is Wisa local-first and private?](https://nodetool.ai/faq/is-nodetool-local-first)
+- [What does it mean that Wisa is agent-first?](https://nodetool.ai/faq/what-does-agent-first-mean)
+- [Can I use Wisa from Claude Code, Codex, or Cursor?](https://nodetool.ai/faq/use-nodetool-from-claude-code)
 - [What is a creative harness?](https://nodetool.ai/faq/what-is-a-creative-harness)
 - [What can't the agent do?](https://nodetool.ai/faq/what-the-agent-cannot-do)
 - [What does "bring your own keys" mean for me?](https://nodetool.ai/faq/what-is-byok)
 - [Can I use my ChatGPT, Claude, or Gemini subscription?](https://nodetool.ai/faq/use-chatgpt-claude-gemini-subscription)
-- [How much does NodeTool cost?](https://nodetool.ai/faq/how-much-does-nodetool-cost)
-- [Does NodeTool mark up model pricing?](https://nodetool.ai/faq/does-nodetool-mark-up-model-pricing)
+- [How much does Wisa cost?](https://nodetool.ai/faq/how-much-does-nodetool-cost)
+- [Does Wisa mark up model pricing?](https://nodetool.ai/faq/does-nodetool-mark-up-model-pricing)
 - [Studio or Cloud — which should I use?](https://nodetool.ai/faq/studio-or-cloud)
 - [What should I expect from the Cloud alpha?](https://nodetool.ai/faq/what-should-i-expect-from-cloud-alpha)
 - [Where does Cloud store my projects?](https://nodetool.ai/faq/where-does-cloud-store-projects)
 - [Does Studio work without an internet connection?](https://nodetool.ai/faq/does-studio-work-offline)
 - [Which models are supported?](https://nodetool.ai/faq/which-models-are-supported)
 - [Can I run models locally?](https://nodetool.ai/faq/can-i-run-models-locally)
-- [Do I need a GPU to run NodeTool?](https://nodetool.ai/faq/do-i-need-a-gpu)
-- [How is NodeTool different from ComfyUI?](https://nodetool.ai/faq/how-is-nodetool-different-from-comfyui)
-- [How is NodeTool different from Weavy (now Figma Weave) and other closed canvases?](https://nodetool.ai/faq/how-is-nodetool-different-from-closed-canvases)
-- [How is NodeTool different from n8n or Flowise?](https://nodetool.ai/faq/how-is-nodetool-different-from-n8n-and-flowise)
+- [Do I need a GPU to run Wisa?](https://nodetool.ai/faq/do-i-need-a-gpu)
+- [How is Wisa different from ComfyUI?](https://nodetool.ai/faq/how-is-nodetool-different-from-comfyui)
+- [How is Wisa different from Weavy (now Figma Weave) and other closed canvases?](https://nodetool.ai/faq/how-is-nodetool-different-from-closed-canvases)
+- [How is Wisa different from n8n or Flowise?](https://nodetool.ai/faq/how-is-nodetool-different-from-n8n-and-flowise)
 - [Is there an open source alternative to Figma Weave?](https://nodetool.ai/faq/open-source-figma-weave-alternative)
 - [What is a node-based workflow?](https://nodetool.ai/faq/what-is-a-node-based-workflow)
 - [What is a diffusion model?](https://nodetool.ai/faq/what-is-a-diffusion-model)
@@ -178,5 +178,5 @@
 - [Best AI video models in December 2026, ranked by job](https://nodetool.ai/blog/best-ai-video-models): Wan 3.0 and Gemini Omni Flash lead the leaderboard, Veo 3.1 owns native audio, and Kling 4.0 and Seedance 2.5 make the longest reference-driven shots. Sora 2 is gone. Eight models, six jobs, and the price of each at provider rates.
 - [What an agent-first, privacy-first AI workspace actually means](https://nodetool.ai/blog/agent-first-privacy-first-ai-workspace): Two claims that are easy to print on a landing page and hard to build. What each one costs to do properly, and how to check whether a tool has done it.
 - [Local RAG agent + image generation, end to end](https://nodetool.ai/blog/local-rag-agent-and-image-generation): A vector collection, a retrieval query, an agent that cites its sources — and then the part most RAG tutorials stop before: turning the answer into an image, on the same canvas.
-- [Build a movie trailer workflow in NodeTool](https://nodetool.ai/blog/build-a-movie-trailer-workflow): One logline in, a cut teaser out. We build the graph node by node — Director, Screenplay Shots, Text To Image, Image To Video, Collect, Concat — and explain what each one costs.
-- [NodeTool vs ComfyUI vs n8n vs Flowise](https://nodetool.ai/blog/nodetool-vs-comfyui-vs-n8n-vs-flowise): They all draw boxes and arrows, and that is where the similarity ends. A straight read on what each tool is built for, where it runs out, and how to pick.
+- [Build a movie trailer workflow in Wisa](https://nodetool.ai/blog/build-a-movie-trailer-workflow): One logline in, a cut teaser out. We build the graph node by node — Director, Screenplay Shots, Text To Image, Image To Video, Collect, Concat — and explain what each one costs.
+- [Wisa vs ComfyUI vs n8n vs Flowise](https://nodetool.ai/blog/nodetool-vs-comfyui-vs-n8n-vs-flowise): They all draw boxes and arrows, and that is where the similarity ends. A straight read on what each tool is built for, where it runs out, and how to pick.

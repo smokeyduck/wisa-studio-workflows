@@ -11,7 +11,7 @@ import type { QaPair } from "@/lib/jsonld";
  * docs/game-engine/publishing.md. Change this file when those change.
  */
 
-export const GAMEDEV_TITLE = "Open-Source AI Game Engine for Agent-Built Games | NodeTool";
+export const GAMEDEV_TITLE = "Open-Source AI Game Engine for Agent-Built Games | Wisa";
 export const GAMEDEV_DESCRIPTION =
   "An open-source 2D and 3D game engine for AI agents. Claude Code or the built-in agent builds and playtests the game. You edit it and export it for the web.";
 
@@ -73,7 +73,7 @@ export const ASSET_KINDS: { title: string; body: string }[] = [
 
 export const ASSET_NOTES: string[] = [
   "Every asset is bound to a named slot, so the agent can regenerate one slot without touching the rest. It can also stage a 2D candidate and compare it before installing it.",
-  "Standalone game-asset generators focus on making the asset. NodeTool also makes assets, then places each one into a game you can play, test, and edit.",
+  "Standalone game-asset generators focus on making the asset. Wisa also makes assets, then places each one into a game you can play, test, and edit.",
   "For a trailer, the agent captures up to eight still frames from the game and can cut them on a timeline with generated clips. It does not record gameplay video.",
 ];
 
@@ -113,18 +113,18 @@ export const LIMITS: string[] = [
 ];
 
 export const LIMITS_SUMMARY =
-  "For a commercial console or mobile release, a large open world, or an online game, use Unity, Unreal, Godot, or Roblox Studio. NodeTool fits when you want an agent to build and test a small web or desktop game that you keep editing.";
+  "For a commercial console or mobile release, a large open world, or an online game, use Unity, Unreal, Godot, or Roblox Studio. Wisa fits when you want an agent to build and test a small web or desktop game that you keep editing.";
 
 export const GAMEDEV_FAQ: QaPair[] = [
   {
-    question: "Can an AI agent build a playable game in NodeTool?",
+    question: "Can an AI agent build a playable game in Wisa?",
     answer:
-      "Yes. The agent creates the game, edits it through checked operations, generates and installs the art and sound, and playtests it headlessly before you play it. The games on this page are web builds of example games that ship with NodeTool.",
+      "Yes. The agent creates the game, edits it through checked operations, generates and installs the art and sound, and playtests it headlessly before you play it. The games on this page are web builds of example games that ship with Wisa.",
   },
   {
-    question: "Can Claude Code build a game in NodeTool?",
+    question: "Can Claude Code build a game in Wisa?",
     answer:
-      "Yes. Register NodeTool as an MCP server with the command above. Claude Code, Codex, and OpenCode get the same validated game tools, frame capture, and engine skills as the built-in agent, and the game opens in the Game Editor.",
+      "Yes. Register Wisa as an MCP server with the command above. Claude Code, Codex, and OpenCode get the same validated game tools, frame capture, and engine skills as the built-in agent, and the game opens in the Game Editor.",
   },
   {
     question: "Can I edit the game after the agent makes it?",
@@ -132,9 +132,9 @@ export const GAMEDEV_FAQ: QaPair[] = [
       "Yes. The agent and the Game Editor change the same game document. Open it, select any object, change its settings, edit its scripts, and press Play. The Changes panel lists the agent's edits with undo for each message.",
   },
   {
-    question: "Is NodeTool a replacement for Unity, Godot, or Unreal?",
+    question: "Is Wisa a replacement for Unity, Godot, or Unreal?",
     answer:
-      "No. Those engines export to mobile and consoles, support multiplayer, and have far larger toolsets and communities. NodeTool is a smaller engine built for agent authoring: the agent edits a validated game document, tests it headlessly, and leaves you an editable project for the web or desktop.",
+      "No. Those engines export to mobile and consoles, support multiplayer, and have far larger toolsets and communities. Wisa is a smaller engine built for agent authoring: the agent edits a validated game document, tests it headlessly, and leaves you an editable project for the web or desktop.",
   },
   {
     question: "Which platforms can I export to?",
@@ -142,14 +142,14 @@ export const GAMEDEV_FAQ: QaPair[] = [
       "A standalone web player, served over HTTPS or from localhost, and a Tauri desktop app project that you compile on Windows, macOS, or Linux with Rust. The editor exports the last published revision. There is no iOS, Android, or console export.",
   },
   {
-    question: "Does NodeTool make 3D games?",
+    question: "Does Wisa make 3D games?",
     answer:
       "Yes. 3D games use Three.js on WebGL2 and Rapier physics, with a character controller, animation graphs, lights, shadows, and fog. They target desktop browsers and the desktop app. A game is either 2D or 3D, not both.",
   },
   {
     question: "What does it cost?",
     answer:
-      "NodeTool Studio is free and open source. Playing and editing games needs no API key. Generating new art, music, or sound calls the providers you connect, and they bill you at their own prices.",
+      "Wisa is free and open source. Playing and editing games needs no API key. Generating new art, music, or sound calls the providers you connect, and they bill you at their own prices.",
   },
   {
     question: "What language are game scripts written in?",

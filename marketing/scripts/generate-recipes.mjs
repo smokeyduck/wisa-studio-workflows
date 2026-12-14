@@ -49,7 +49,7 @@ const NODETOOL_VERSION = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, "packages/cli/package.json"), "utf8")
 ).version;
 
-/** Runtime provider id to the env var NodeTool reads for BYOK. */
+/** Runtime provider id to the env var Wisa reads for BYOK. */
 const PROVIDER_ENV = {
   openai: "OPENAI_API_KEY",
   anthropic: "ANTHROPIC_API_KEY",
@@ -312,7 +312,7 @@ function buildRecipe(spec, byExampleName) {
       productionRun: buildProductionRun(spec),
       guide: buildGuide(spec),
       route: `/recipes/${spec.slug}`,
-      title: `${spec.seoTitle ?? spec.name} | NodeTool`,
+      title: `${spec.seoTitle ?? spec.name} | Wisa`,
       description: spec.outcome,
       priority: 0.8,
       changeFrequency: "monthly",

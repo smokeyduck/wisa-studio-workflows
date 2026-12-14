@@ -60,7 +60,7 @@ export const recipeGuides = {
       inputs: [
         "One clear product image",
         "Optional campaign steer or reference image",
-        "Language and image models configured in NodeTool"
+        "Language and image models configured in Wisa"
       ],
       brief:
         "Create a premium launch campaign for the fictional olive travel cup in the supplied image. Audience: design-conscious commuters who want everyday objects to feel energizing. Message: carry momentum into the day. Visual direction: an olive cup on a cobalt circular platform above mirrored water, framed by monumental curved architecture and an amber mountain sunrise. Freeze fine droplets and use one diagonal streak of light for motion. Keep the exact cup recognizable. Leave clean dark-blue space for editable copy. No generated text, logos, extra cups, handles, or performance claims. Deliver a 16:9 hero, 1:1 social card, 9:16 story frame, and one controlled hero revision with reduced splash and wider copy space.",
@@ -398,7 +398,7 @@ export const recipeGuides = {
         "Look"
       ],
       introduction:
-        "Plan three shots, lock the cast and product, render the clips, then finish the ad in NodeTool.",
+        "Plan three shots, lock the cast and product, render the clips, then finish the ad in Wisa.",
       inputs: [
         "A clear product photograph",
         "A person and location reference",
@@ -407,7 +407,7 @@ export const recipeGuides = {
       brief:
         "Make a 13-second photographic commercial for the Olive Travel Cup: pour coffee, pause, then leave home. Keep the same woman, cup, clothes, and room. Use soft window light, restrained camera movement, and natural location sound. Widescreen 16:9. No generated lettering or product claims.",
       note:
-        "Dreamina supplied the opening and exit. Seedance 2.0 supplied the middle shot. The edit and sound were finished in NodeTool.",
+        "Dreamina supplied the opening and exit. Seedance 2.0 supplied the middle shot. The edit and sound were finished in Wisa.",
       steps: [
         {
           id: "idea",

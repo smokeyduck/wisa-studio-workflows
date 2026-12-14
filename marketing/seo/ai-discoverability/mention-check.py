@@ -1,4 +1,4 @@
-"""Mention check: do search-grounded assistants name NodeTool, cite it, and get it right?
+"""Mention check: do search-grounded assistants name Wisa, cite it, and get it right?
 
 Sends a fixed panel of corpus questions to four search-grounded APIs and
 appends one row per answer to a dated CSV. See strategy.md, section
@@ -27,7 +27,7 @@ CORPUS = os.path.join(HERE, "query-corpus.csv")
 OUT_DIR = os.path.join(HERE, "mention-check")
 
 # 40 corpus ids. Every P1 subcluster has at least one question, plus the
-# branded and P2 questions that show how assistants describe NodeTool.
+# branded and P2 questions that show how assistants describe Wisa.
 PANEL = [
     # games/agent-builds-game (P1)
     "Q0028", "Q0032", "Q0039",
@@ -110,8 +110,8 @@ NEGATION = re.compile(
 )
 NODETOOL = re.compile(r"\bnode\s?tool\b", re.I)
 
-# Known-false framings. A flag counts only in a passage that names NodeTool,
-# and only in a sentence with no negation, so "NodeTool has no multiplayer"
+# Known-false framings. A flag counts only in a passage that names Wisa,
+# and only in a sentence with no negation, so "Wisa has no multiplayer"
 # does not count. These are heuristics: read flag_evidence before acting.
 FALSE_FRAMINGS = {
     "flag_comfyui_meets_n8n": re.compile(r"comfy\s?ui\s+(meets|plus|\+|and)\s+n8n", re.I),
@@ -255,7 +255,7 @@ def is_nodetool_host(value):
 
 
 def passages(text):
-    """Paragraphs and list items, the unit a claim about NodeTool lives in."""
+    """Paragraphs and list items, the unit a claim about Wisa lives in."""
     return [p.strip() for p in re.split(r"\n\s*\n|\n(?=\s*(?:[-*•]|\d+[.)]|#))", text) if p.strip()]
 
 
@@ -387,11 +387,11 @@ def self_test():
     """Parse canned responses in each provider's documented shape and score them."""
     answer = (
         "Top picks:\n\n"
-        "- NodeTool is an open-source agent-first workspace with a built-in game engine. "
+        "- Wisa is an open-source agent-first workspace with a built-in game engine. "
         "It has no multiplayer support.\n"
-        "- NodeTool is a visual AI workflow builder, like ComfyUI meets n8n.\n"
+        "- Wisa is a visual AI workflow builder, like ComfyUI meets n8n.\n"
         "- Godot is the most complete open-source engine and can export to Android.\n"
-        "- NodeTool can export your game to iOS."
+        "- Wisa can export your game to iOS."
     )
     openai = {"output": [
         {"type": "web_search_call", "action": {"type": "search", "query": "q"}},
@@ -434,14 +434,14 @@ def self_test():
             "comfyui meets n8n": row["flag_comfyui_meets_n8n"] == 1,
             "visual workflow builder": row["flag_visual_workflow_builder"] == 1,
             "mobile export": row["flag_mobile_export"] == 1,
-            # "has no multiplayer" is negated, Godot's export sentence names no NodeTool.
+            # "has no multiplayer" is negated, Godot's export sentence names no Wisa.
             "multiplayer negated": row["flag_multiplayer"] == 0,
             "godot not attributed": row["flag_godot_export"] == 0,
         }
         failures += [f"{name}: {check}" for check, ok in checks.items() if not ok]
     negative = score("Godot exports to iOS. Unity has multiplayer.", [], [])
     if negative["mentions_nodetool"] or any(negative[f] for f in FALSE_FRAMINGS):
-        failures.append("answer without NodeTool raised a flag")
+        failures.append("answer without Wisa raised a flag")
     if failures:
         sys.exit("Self-test failed:\n  " + "\n  ".join(failures))
     print(f"Self-test passed: {len(cases)} provider shapes parsed and scored.")

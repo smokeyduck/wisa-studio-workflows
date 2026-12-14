@@ -5,7 +5,7 @@ headline: "How much does AI video generation cost in 2026?"
 excerpt: "Between $0.02 and $0.40 per second of output, depending on the model and the provider you call it through. Here are the rates, side by side, and what a 30-second ad or a 10-shot storyboard comes to."
 tag: Cost
 date: 2026-09-02
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: amber
 ogImage: screen_canvas.png
 priority: 0.8
@@ -14,7 +14,7 @@ changeFrequency: monthly
 
 A second of AI-generated video costs between two cents and forty cents at provider rates in 2026. The spread is the whole story: the same model can cost twice as much through one provider as through another, and the top model costs twenty times the cheapest usable one.
 
-Every number below is a provider's own list price per second of output video, read from the [GenSpend](https://genspend.io) catalog NodeTool bills a run against, as of 23 August 2026. Prices via genspend.io. Nothing here includes a markup, because [NodeTool adds none](/pricing): you bring the provider key and pay the provider.
+Every number below is a provider's own list price per second of output video, read from the [GenSpend](https://genspend.io) catalog Wisa bills a run against, as of 23 August 2026. Prices via genspend.io. Nothing here includes a markup, because [Wisa adds none](/pricing): you bring the provider key and pay the provider.
 
 ## Price per second, by model and provider
 
@@ -63,7 +63,7 @@ The storyboard row is the one that changes how people work. Three takes per shot
 
 Most hosted AI video tools sell credits rather than seconds. A credit pack hides two numbers: the provider rate underneath, and the markup on top. The markup is usually between two and five times the provider's price, and the pack expires.
 
-With your own key there is no pack. The $0.40 for an 8-second Lite clip is what leaves your account, itemized on the provider's own invoice. NodeTool's [cost tracking](/pricing) records every call so you can see per run where the money went, and the [BYOK calculator](/pricing) on the pricing page runs these same rates against your own volume.
+With your own key there is no pack. The $0.40 for an 8-second Lite clip is what leaves your account, itemized on the provider's own invoice. Wisa's [cost tracking](/pricing) records every call so you can see per run where the money went, and the [BYOK calculator](/pricing) on the pricing page runs these same rates against your own volume.
 
 ## Which price to design for
 
@@ -79,7 +79,7 @@ For the model side of this decision, the [best AI video models in 2026](/blog/be
 
 Prices move. Providers cut rates when a new model ships and raise them when demand spikes. Two habits keep a budget accurate:
 
-1. Read the rate before the run. Every video node in NodeTool shows the unit price of the selected model, and a run's estimated cost before it starts.
+1. Read the rate before the run. Every video node in Wisa shows the unit price of the selected model, and a run's estimated cost before it starts.
 2. Read the ledger after. Per-call cost records are kept for every provider call, so a month of work adds up to a number you can put next to the provider's invoice.
 
 The table above is regenerated from the same catalog when a price moves. The date at the top is when it was last read.
@@ -100,7 +100,7 @@ Sora 2 through Together AI is $0.10 per second of output, so a 10-second clip is
 
 ### Is it cheaper to use my own API key than a credit pack?
 
-Almost always. A credit pack bundles the provider's rate with a markup and often an expiry. With your own key you pay the provider's list price and nothing else. NodeTool takes no per-generation fee.
+Almost always. A credit pack bundles the provider's rate with a markup and often an expiry. With your own key you pay the provider's list price and nothing else. Wisa takes no per-generation fee.
 
 ### Do these prices include upscaling or audio?
 

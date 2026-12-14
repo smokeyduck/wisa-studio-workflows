@@ -15,7 +15,7 @@ export const AGGREGATORS = "fal.ai, Kie.ai, Replicate, Together AI";
 export const PLAN_LINE =
   "Studio에서 ChatGPT 또는 Claude로 로그인하면 에이전트가 API 키 대신 그 구독으로 실행됩니다. ChatGPT와 Gemini 플랜은 이미지도 생성하고, Gemini는 동영상도 생성합니다. 이 실행은 플랜의 사용 한도에 포함됩니다.";
 
-export const COST_LINE = "Studio는 무료입니다. 프로바이더가 공개한 가격으로 프로바이더에 직접 결제하며, 내 키를 쓰면 NodeTool은 추가 요금을 붙이지 않습니다.";
+export const COST_LINE = "Studio는 무료입니다. 프로바이더가 공개한 가격으로 프로바이더에 직접 결제하며, 내 키를 쓰면 Wisa은 추가 요금을 붙이지 않습니다.";
 
 export const OPEN_SOURCE_LINE = "무료 오픈소스(AGPL-3.0)입니다. macOS, Windows, Linux에서 실행됩니다.";
 

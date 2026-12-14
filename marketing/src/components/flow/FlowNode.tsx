@@ -2,7 +2,7 @@ import React, { CSSProperties, ReactNode } from "react";
 import { NODE, HANDLE, CONTROL_HANDLE, typeColor } from "./tokens";
 
 /**
- * Static, non-interactive replica of the NodeTool ReactFlow node UI.
+ * Static, non-interactive replica of the Wisa ReactFlow node UI.
  * Pixel-matched to the live editor for marketing demos and example graphs.
  * No drag, no connect, no state — purely visual.
  */

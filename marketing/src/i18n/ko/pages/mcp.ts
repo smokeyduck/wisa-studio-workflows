@@ -6,15 +6,15 @@ const INSTALL = "npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install";
 export const mcp: LocalizedPageContent = {
   route: "/mcp",
   name: "MCP 서버",
-  title: "크리에이티브 MCP 서버 | Claude Code, Codex, Cursor에 창작 스튜디오를 · NodeTool",
+  title: "크리에이티브 MCP 서버 | Claude Code, Codex, Cursor에 창작 스튜디오를 · Wisa",
   description:
-    "NodeTool은 오픈소스 MCP 서버로 실행됩니다. Claude Code, Codex, OpenCode, Cursor, Claude Desktop에 추가하면 에이전트가 이미지, 동영상, 음성, 음악을 생성해 편집 가능한 스토리보드, 타임라인, 워크플로에 담을 수 있습니다.",
+    "Wisa은 오픈소스 MCP 서버로 실행됩니다. Claude Code, Codex, OpenCode, Cursor, Claude Desktop에 추가하면 에이전트가 이미지, 동영상, 음성, 음악을 생성해 편집 가능한 스토리보드, 타임라인, 워크플로에 담을 수 있습니다.",
   hero: {
     kicker: "크리에이티브 MCP 서버",
     h1: "코딩 에이전트에게 창작 스튜디오를 주세요.",
-    lead: "NodeTool은 오픈소스 MCP 서버로 실행됩니다. Claude Code, Codex, OpenCode, Cursor, Claude Desktop에 추가하면 에이전트가 이미지, 동영상, 음성, 음악을 생성한 다음 열어서 편집할 수 있는 문서에 담습니다. 스토리보드, 타임라인, 대본, 스케치, 게임, 워크플로가 그 대상입니다. 내 프로바이더 키로 실행되고, 데스크톱 앱은 선택 사항입니다.",
+    lead: "Wisa은 오픈소스 MCP 서버로 실행됩니다. Claude Code, Codex, OpenCode, Cursor, Claude Desktop에 추가하면 에이전트가 이미지, 동영상, 음성, 음악을 생성한 다음 열어서 편집할 수 있는 문서에 담습니다. 스토리보드, 타임라인, 대본, 스케치, 게임, 워크플로가 그 대상입니다. 내 프로바이더 키로 실행되고, 데스크톱 앱은 선택 사항입니다.",
     code: `$ ${INSTALL}`,
-    note: "Node.js 22 이상이 필요합니다. 클라이언트를 다시 시작한 다음 NodeTool을 쓰라고 하세요.",
+    note: "Node.js 22 이상이 필요합니다. 클라이언트를 다시 시작한 다음 Wisa을 쓰라고 하세요.",
     primary: { label: "설정 방법 보기", href: "#clients" },
     secondary: { label: "Studio 다운로드(선택)", href: "/download" },
   },
@@ -35,7 +35,7 @@ export const mcp: LocalizedPageContent = {
       kind: "cards",
       id: "capabilities",
       title: "에이전트가 할 수 있는 일.",
-      intro: "모든 결과는 내 NodeTool 프로젝트로 들어가므로, 에이전트의 작업을 Studio에서 열어 계속 편집할 수 있습니다.",
+      intro: "모든 결과는 내 Wisa 프로젝트로 들어가므로, 에이전트의 작업을 Studio에서 열어 계속 편집할 수 있습니다.",
       cards: [
         { title: "미디어 생성", body: "이미지, 이미지 편집, 텍스트·이미지·레퍼런스로 만드는 동영상, 음성, 음악, 전사를 지정한 프로바이더와 모델로 실행합니다. find_model이 실제 모델 ID를 돌려주므로 에이전트가 추측하지 않아도 됩니다." },
         { title: "동영상 제작", body: "스토리보드를 만들고, 스틸과 클립을 렌더링하고, 대본에 목소리를 입히고, 타임라인을 조립하고, 편집하고, 프레임을 미리 보고, 컷을 렌더링합니다." },
@@ -57,8 +57,8 @@ export const mcp: LocalizedPageContent = {
         ["upload_asset, download_asset", "에셋 라이브러리로 파일을 옮기거나 꺼냅니다."],
         ["find_model, list_models, list_provider_models", "기능에 맞는 실제 프로바이더와 모델 ID를 찾습니다."],
         ["search_nodes, get_node_info, list_nodes", "워크플로에 쓸 노드 타입을 찾습니다."],
-        ["browser, http_request, download_file, list_directory", "NodeTool의 URL 검사를 거쳐 페이지와 파일을 가져옵니다."],
-        ["run_subtask", "NodeTool 도구를 가진 하위 에이전트에게 작업을 넘깁니다."],
+        ["browser, http_request, download_file, list_directory", "Wisa의 URL 검사를 거쳐 페이지와 파일을 가져옵니다."],
+        ["run_subtask", "Wisa 도구를 가진 하위 에이전트에게 작업을 넘깁니다."],
       ],
     },
     {
@@ -82,7 +82,7 @@ export const mcp: LocalizedPageContent = {
       code: "nodetool secrets store FAL_API_KEY\nnodetool secrets store OPENAI_API_KEY",
       bullets: [
         "대부분의 기능은 별도의 MCP 도구가 아니라 execute_code 안에서 실행됩니다. execute_code 호출마다 확인할지는 클라이언트의 승인 설정이 정하며, 서버에는 자체 승인 프롬프트가 없습니다.",
-        "서버의 파일 도구는 내 파일 시스템이 아니라 NodeTool 워크스페이스에서 작동합니다. 결과를 프로젝트 안의 경로에 쓰려면 로컬 연결이 필요합니다.",
+        "서버의 파일 도구는 내 파일 시스템이 아니라 Wisa 워크스페이스에서 작동합니다. 결과를 프로젝트 안의 경로에 쓰려면 로컬 연결이 필요합니다.",
         "서버에는 Node.js 22 이상이 필요합니다.",
       ],
     },
@@ -92,22 +92,22 @@ export const mcp: LocalizedPageContent = {
     items: [
       {
         question: "Claude Code에 이미지와 동영상 생성을 제공하는 MCP 서버는 무엇인가요?",
-        answer: `NodeTool입니다. ${INSTALL}을 실행하고 Claude Code를 다시 시작한 다음, 이미지나 동영상을 생성해 달라고 요청하세요. fal, Replicate, OpenAI, Gemini 등의 프로바이더를 내 키로 호출하고, 결과를 다시 쓸 수 있는 에셋으로 저장합니다.`,
+        answer: `Wisa입니다. ${INSTALL}을 실행하고 Claude Code를 다시 시작한 다음, 이미지나 동영상을 생성해 달라고 요청하세요. fal, Replicate, OpenAI, Gemini 등의 프로바이더를 내 키로 호출하고, 결과를 다시 쓸 수 있는 에셋으로 저장합니다.`,
       },
       {
         question: "MCP 서버가 클립을 생성하는 데서 그치지 않고 동영상 타임라인도 편집할 수 있나요?",
         answer:
-          "네. NodeTool의 MCP 서버를 통해 에이전트는 스토리보드와 타임라인을 만들고 편집하며, 컷을 확인하려고 프레임을 렌더링하고, 최종 동영상을 렌더링합니다. 타임라인은 NodeTool Studio에서 열어 계속 편집할 수 있습니다.",
+          "네. Wisa의 MCP 서버를 통해 에이전트는 스토리보드와 타임라인을 만들고 편집하며, 컷을 확인하려고 프레임을 렌더링하고, 최종 동영상을 렌더링합니다. 타임라인은 Wisa에서 열어 계속 편집할 수 있습니다.",
       },
       {
-        question: "Claude Code로 NodeTool에서 게임을 만들 수 있나요?",
+        question: "Claude Code로 Wisa에서 게임을 만들 수 있나요?",
         answer:
           "네. 게임 도구는 execute_code를 통해 실행됩니다. 게임을 만들고, 장면과 스크립트를 편집하고, 스프라이트, 타일셋, 음악, 효과음을 생성하고, 헤드리스로 플레이 테스트하고, 웹 플레이어를 빌드합니다. 엔진의 스킬은 Claude Code에서 슬래시 명령으로 나타납니다.",
       },
       {
         question: "ComfyUI MCP 서버와는 무엇이 다른가요?",
         answer:
-          "ComfyUI MCP 서버는 ComfyUI 워크플로를 실행합니다. NodeTool의 서버는 에이전트가 작업할 편집 가능한 문서, 예를 들어 스토리보드, 타임라인, 스케치, 게임도 제공하고, 호스팅 프로바이더와 로컬 모델을 모두 호출합니다.",
+          "ComfyUI MCP 서버는 ComfyUI 워크플로를 실행합니다. Wisa의 서버는 에이전트가 작업할 편집 가능한 문서, 예를 들어 스토리보드, 타임라인, 스케치, 게임도 제공하고, 호스팅 프로바이더와 로컬 모델을 모두 호출합니다.",
       },
       {
         question: "데스크톱 앱이 필요한가요?",
@@ -135,6 +135,6 @@ export const mcp: LocalizedPageContent = {
   },
   closing: {
     title: "명령어 하나로 연결됩니다.",
-    body: `${INSTALL}을 실행하고, 클라이언트를 다시 시작한 다음 NodeTool을 쓰라고 하세요. 에이전트의 편집을 편집기에서 보고 싶다면 Studio도 함께 여세요.`,
+    body: `${INSTALL}을 실행하고, 클라이언트를 다시 시작한 다음 Wisa을 쓰라고 하세요. 에이전트의 편집을 편집기에서 보고 싶다면 Studio도 함께 여세요.`,
   },
 };

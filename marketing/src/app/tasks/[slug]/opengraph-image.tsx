@@ -1,7 +1,7 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
 import { taskEntries, getTask, templatesForTask } from "@/data/taskEntries";
 
-export const alt = "NodeTool AI task";
+export const alt = "Wisa AI task";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -22,7 +22,7 @@ export default async function Image({
   const image = template?.thumbnail
     ? template.thumbnail.replace(/^\//, "")
     : "screen_canvas.png";
-  return ogImage(entry?.headline ?? "NodeTool", entry?.description ?? "The agent-first creative workspace.", {
+  return ogImage(entry?.headline ?? "Wisa", entry?.description ?? "The agent-first creative workspace.", {
     image,
     accent: entry?.accent ?? "blue",
     eyebrow: "AI Task",

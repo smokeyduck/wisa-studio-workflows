@@ -71,7 +71,7 @@ export default function BlogPostView({ post, locale = null }: { post: BlogPost; 
     datePublished: post.date,
     dateModified: post.updated,
     author: post.author,
-    keywords: [post.tag, "NodeTool", "AI workflows"],
+    keywords: [post.tag, "Wisa", "AI workflows"],
     wordCount: post.bodyMd.trim().split(/\s+/).length,
   });
 

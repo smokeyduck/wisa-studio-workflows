@@ -25,9 +25,9 @@ type DemoSlug = (typeof DEMO_FILMS)[number]["slug"];
 const ENGLISH_COPY: EditorDemoCopy = {
   title: "Try the timeline editor.",
   intro:
-    "This is the editor from Studio, running in your browser with one of NodeTool's example films. Play it, drag the playhead, zoom the tracks, and select a layer. Changes don't stick here.",
+    "This is the editor from Wisa, running in your browser with one of Wisa's example films. Play it, drag the playhead, zoom the tracks, and select a layer. Changes don't stick here.",
   open: "Open {film} in the editor",
-  frameTitle: "{film} open in NodeTool's timeline editor (read-only demo)",
+  frameTitle: "{film} open in Wisa's timeline editor (read-only demo)",
   note: "The editor loads about 3 MB when you open it. It plays smoothest in a browser with WebGPU.",
   filmPicker: "Timeline to open",
 };

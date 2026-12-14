@@ -4,20 +4,20 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const gamedev: LocalizedPageContent = {
   route: "/gamedev",
   name: "游戏开发",
-  title: "开源 AI 游戏引擎 | 智能体做游戏，你继续编辑 · NodeTool",
+  title: "开源 AI 游戏引擎 | 智能体做游戏，你继续编辑 · Wisa",
   description:
     "面向 AI 智能体的开源 2D 和 3D 游戏引擎。Claude Code 或内置智能体搭建并试玩游戏，你来编辑，并导出为网页版。",
   hero: {
     kicker: "开源 AI 游戏引擎",
     h1: "让智能体做游戏。你继续编辑。",
     lead: "智能体通过经过检查的编辑搭建 2D 和 3D 关卡、脚本、美术和音效，然后以无界面方式试玩。你在游戏编辑器中打开同一个游戏，修改任何内容，并导出独立的网页版或桌面版。",
-    primary: { label: "下载 Studio", href: "/download" },
+    primary: { label: "下载 Wisa", href: "/download" },
     media: {
       kind: "image",
       src: "/games/kindle/poster.jpg",
       width: 1280,
       height: 720,
-      alt: "Kindle，一款用 NodeTool 制作的平台冒险游戏",
+      alt: "Kindle，一款用 Wisa 制作的平台冒险游戏",
     },
   },
   sections: [
@@ -48,7 +48,7 @@ export const gamedev: LocalizedPageContent = {
         { title: "字体", body: "导入 TTF 或 OTF 文件，用于 HUD 和文字。" },
         { title: "3D 模型和碰撞体", body: "用服务商节点生成模型，或导入你自己的 glTF 或 GLB。每个 3D 结果都是一个候选项，由你或智能体有意识地安装。" },
       ],
-      note: "每个资源都绑定到一个命名的槽位，所以智能体可以只重新生成一个槽位而不影响其余部分。它也可以先暂存一个 2D 候选项，比较之后再安装。独立的游戏资源生成器专注于制作资源，而 NodeTool 也制作资源，并把每一项放进你可以试玩、测试和编辑的游戏里。制作预告片时，智能体最多从游戏中截取八张静帧，并可以和生成的片段一起放到时间线上剪辑。它不录制游戏玩法视频。",
+      note: "每个资源都绑定到一个命名的槽位，所以智能体可以只重新生成一个槽位而不影响其余部分。它也可以先暂存一个 2D 候选项，比较之后再安装。独立的游戏资源生成器专注于制作资源，而 Wisa 也制作资源，并把每一项放进你可以试玩、测试和编辑的游戏里。制作预告片时，智能体最多从游戏中截取八张静帧，并可以和生成的片段一起放到时间线上剪辑。它不录制游戏玩法视频。",
     },
     {
       kind: "text",
@@ -69,7 +69,7 @@ export const gamedev: LocalizedPageContent = {
         src: "/surface-game-poster.webp",
         width: 1920,
         height: 1080,
-        alt: "打开了 Kindle 的 NodeTool 游戏编辑器：场景树、关卡和检查器",
+        alt: "打开了 Kindle 的 Wisa 游戏编辑器：场景树、关卡和检查器",
       },
     },
     {
@@ -77,8 +77,8 @@ export const gamedev: LocalizedPageContent = {
       id: "mcp",
       title: "用 Claude Code 或 Codex 来做",
       body: [
-        "一条命令就能把 NodeTool 注册为 Claude Code、Codex 和 OpenCode 中的 MCP 服务器。使用 Cursor 或其他 MCP 客户端时，nodetool-mcp config 会打印要粘贴的配置块。桌面应用不是必需的。",
-        "你的智能体在 execute_code 中调用游戏工具，execute_code 是 NodeTool 的沙盒动作工具，并用 view_image 查看截取的画面。引擎的技能，例如 native-game 和 game-direction，会在 Claude Code 中显示为斜杠命令，智能体因此可以在第一次编辑之前加载引擎的规则。它做出的游戏和其他游戏一样，在游戏编辑器中打开。",
+        "一条命令就能把 Wisa 注册为 Claude Code、Codex 和 OpenCode 中的 MCP 服务器。使用 Cursor 或其他 MCP 客户端时，nodetool-mcp config 会打印要粘贴的配置块。桌面应用不是必需的。",
+        "你的智能体在 execute_code 中调用游戏工具，execute_code 是 Wisa 的沙盒动作工具，并用 view_image 查看截取的画面。引擎的技能，例如 native-game 和 game-direction，会在 Claude Code 中显示为斜杠命令，智能体因此可以在第一次编辑之前加载引擎的规则。它做出的游戏和其他游戏一样，在游戏编辑器中打开。",
         "同一连接下的图像、视频和工作流见开发者页面，所有选项见 MCP 服务器指南。",
       ],
       code: "npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install",
@@ -109,7 +109,7 @@ export const gamedev: LocalizedPageContent = {
       id: "limits",
       title: "目前还做不到的",
       body: [
-        "如果你要做商业主机或移动端发行、大型开放世界或联网游戏，请使用 Unity、Unreal、Godot 或 Roblox Studio。NodeTool 适合这样的场景：你希望智能体搭建并测试一个小型网页或桌面游戏，而你继续编辑它。",
+        "如果你要做商业主机或移动端发行、大型开放世界或联网游戏，请使用 Unity、Unreal、Godot 或 Roblox Studio。Wisa 适合这样的场景：你希望智能体搭建并测试一个小型网页或桌面游戏，而你继续编辑它。",
       ],
       bullets: [
         "不支持 iOS、Android 或主机导出。游戏可导出为网页版，以及适用于 Windows、macOS 和 Linux 的桌面应用。",
@@ -127,32 +127,32 @@ export const gamedev: LocalizedPageContent = {
     heading: "关于用 AI 做游戏的问题",
     items: [
       {
-        question: "AI 智能体能在 NodeTool 中做出可玩的游戏吗？",
+        question: "AI 智能体能在 Wisa 中做出可玩的游戏吗？",
         answer: "能。智能体创建游戏，通过经过检查的操作编辑，生成并安装美术和音效，并在你试玩之前以无界面方式试玩。",
       },
       {
-        question: "Claude Code 能在 NodeTool 中做游戏吗？",
-        answer: "能。用上面的命令把 NodeTool 注册为 MCP 服务器。Claude Code、Codex 和 OpenCode 会得到与内置智能体相同的经过验证的游戏工具、画面截取和引擎技能，做出的游戏在游戏编辑器中打开。",
+        question: "Claude Code 能在 Wisa 中做游戏吗？",
+        answer: "能。用上面的命令把 Wisa 注册为 MCP 服务器。Claude Code、Codex 和 OpenCode 会得到与内置智能体相同的经过验证的游戏工具、画面截取和引擎技能，做出的游戏在游戏编辑器中打开。",
       },
       {
         question: "智能体做完之后，我还能编辑游戏吗？",
         answer: "能。智能体和游戏编辑器修改的是同一份游戏文档。打开它，选中任何对象，修改设置、编辑脚本，然后点击播放。“更改”面板列出智能体的编辑，每条消息都可以撤销。",
       },
       {
-        question: "NodeTool 能取代 Unity、Godot 或 Unreal 吗？",
-        answer: "不能。那些引擎可以导出到移动端和主机，支持多人联机，工具集和社区也大得多。NodeTool 是一个为智能体创作而做的小型引擎：智能体编辑经过验证的游戏文档，以无界面方式测试，并留给你一个可编辑的网页或桌面项目。",
+        question: "Wisa 能取代 Unity、Godot 或 Unreal 吗？",
+        answer: "不能。那些引擎可以导出到移动端和主机，支持多人联机，工具集和社区也大得多。Wisa 是一个为智能体创作而做的小型引擎：智能体编辑经过验证的游戏文档，以无界面方式测试，并留给你一个可编辑的网页或桌面项目。",
       },
       {
         question: "可以导出到哪些平台？",
         answer: "一个通过 HTTPS 或 localhost 提供的独立网页播放器，以及一个 Tauri 桌面应用工程，你可以在 Windows、macOS 或 Linux 上用 Rust 编译。编辑器导出最近一次发布的修订版本。不支持 iOS、Android 或主机导出。",
       },
       {
-        question: "NodeTool 能做 3D 游戏吗？",
+        question: "Wisa 能做 3D 游戏吗？",
         answer: "能。3D 游戏使用 WebGL2 上的 Three.js 和 Rapier 物理，带角色控制器、动画图、灯光、阴影和雾。它们面向桌面浏览器和桌面应用。一个游戏要么是 2D，要么是 3D，不能两者兼有。",
       },
       {
         question: "要花多少钱？",
-        answer: "NodeTool Studio 免费开源。玩游戏和编辑游戏不需要 API 密钥。生成新的美术、音乐或音效会调用你接入的服务商，由服务商按自己的价格向你收费。",
+        answer: "Wisa 免费开源。玩游戏和编辑游戏不需要 API 密钥。生成新的美术、音乐或音效会调用你接入的服务商，由服务商按自己的价格向你收费。",
       },
       {
         question: "游戏脚本用什么语言写？",
@@ -174,6 +174,6 @@ export const gamedev: LocalizedPageContent = {
   closing: {
     title: "游戏始终可编辑。",
     body: "Studio 免费开源。你的游戏始终可以编辑。想生成新的资源时，接入你自己的模型服务商即可。",
-    primary: { label: "下载 Studio", href: "/download" },
+    primary: { label: "下载 Wisa", href: "/download" },
   },
 };

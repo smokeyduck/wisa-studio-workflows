@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { languageAlternates } from "@/i18n/routes";
 
 export const metadata: Metadata = {
-  title: "AI for Advertising | NodeTool",
+  title: "AI for Advertising | Wisa",
   description:
     "Turn product photos into editable video ads. An agent storyboards the spot, renders the shots, and cuts a timeline you can adapt to 9:16, 4:5, and 1:1.",
   metadataBase: new URL("https://nodetool.ai"),
@@ -24,17 +24,17 @@ export const metadata: Metadata = {
     "BYOK AI for marketing teams",
   ],
   openGraph: {
-    title: "AI for Advertising | NodeTool",
+    title: "AI for Advertising | Wisa",
     description:
       "From the first idea through to delivery: product videos, ad creative, thumbnails, and brand assets, from every major model, on your own keys.",
     url: "https://nodetool.ai/marketing",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI for Advertising | NodeTool",
+    title: "AI for Advertising | Wisa",
     description:
       "Every model. Your keys. Your agent. Advertising production end to end.",
   },
@@ -56,14 +56,14 @@ export default function MarketingLayout({
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "NodeTool for Marketing Teams",
+          name: "Wisa for Marketing Teams",
           description:
             "The agent-first workspace for marketing teams: hand the brief to an agent and it builds the workflow that turns out product videos, ad creative, thumbnails, and brand assets from every major model, with your own keys. No marked-up credits, no lock-in, output at campaign volume.",
           applicationCategory: "MultimediaApplication",
           operatingSystem: "macOS, Windows, Linux, Web browser",
           url: "https://nodetool.ai/marketing",
           license: "https://github.com/nodetool-ai/nodetool/blob/main/LICENSE.txt",
-          author: { "@type": "Organization", name: "NodeTool", url: "https://nodetool.ai" },
+          author: { "@type": "Organization", name: "Wisa", url: "https://nodetool.ai" },
         }}
       />
       <JsonLd

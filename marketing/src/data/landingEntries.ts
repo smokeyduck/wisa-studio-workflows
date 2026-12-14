@@ -46,7 +46,7 @@ interface LandingEntry extends PageEntry {
 }
 
 const BASE = "https://nodetool.ai";
-const title = (headline: string) => `${headline} — NodeTool`;
+const title = (headline: string) => `${headline} — Wisa`;
 
 export const landingEntries: LandingEntry[] = [
   // ---- Use cases (first wave — the former "coming soon" set) ----
@@ -54,7 +54,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/music-video",
     title: title("AI Music Video Generator"),
     description:
-      "Turn a track into a music video of AI stills. NodeTool transcribes the lyrics, writes a prompt per frame, renders the stills, and sets them to the song on your own keys.",
+      "Turn a track into a music video of AI stills. Wisa transcribes the lyrics, writes a prompt per frame, renders the stills, and sets them to the song on your own keys.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -86,7 +86,7 @@ export const landingEntries: LandingEntry[] = [
       },
       {
         q: "Do I need to code?",
-        a: "No. Open the template in NodeTool Studio, connect your keys, and run it. Rewire nodes on the canvas to change the look.",
+        a: "No. Open the template in Wisa, connect your keys, and run it. Rewire nodes on the canvas to change the look.",
       },
     ],
     accent: "violet",
@@ -95,7 +95,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/social-content",
     title: title("AI Social Media Content Generator"),
     description:
-      "Fill a content calendar in one run. NodeTool plans posts, writes copy, and renders matching visuals for every slot — batched on one canvas with your own keys.",
+      "Fill a content calendar in one run. Wisa plans posts, writes copy, and renders matching visuals for every slot — batched on one canvas with your own keys.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -132,7 +132,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/youtube-thumbnails",
     title: title("AI YouTube Thumbnail Generator"),
     description:
-      "Generate YouTube thumbnail images and hook lines from a video topic. NodeTool writes the hooks, renders one color-graded image per hook, and runs on your own keys.",
+      "Generate YouTube thumbnail images and hook lines from a video topic. Wisa writes the hooks, renders one color-graded image per hook, and runs on your own keys.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -164,7 +164,7 @@ export const landingEntries: LandingEntry[] = [
       },
       {
         q: "Is it free?",
-        a: "NodeTool Studio is free and open source. You bring your own image-model key and pay that provider directly.",
+        a: "Wisa is free and open source. You bring your own image-model key and pay that provider directly.",
       },
     ],
     accent: "rose",
@@ -173,7 +173,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/photo-restoration",
     title: title("AI Photo Enhancement and Restoration"),
     description:
-      "Batch-enhance photos with AI. NodeTool runs auto-contrast, color, sharpening, and an AI grading pass on every image. For old photos, swap in a restoration model.",
+      "Batch-enhance photos with AI. Wisa runs auto-contrast, color, sharpening, and an AI grading pass on every image. For old photos, swap in a restoration model.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,
@@ -216,7 +216,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/local-first",
     title: title("Local-First AI Workflows"),
     description:
-      "Run an AI workflow on your own computer with the network off. NodeTool Studio sends the prompt to a local Ollama model, keeps the project on disk, and needs no account.",
+      "Run an AI workflow on your own computer with the network off. Wisa sends the prompt to a local Ollama model, keeps the project on disk, and needs no account.",
     priority: 0.7,
     changeFrequency: "monthly",
     indexable: true,
@@ -254,7 +254,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/researchers",
     title: title("AI Research Workflows for Researchers"),
     description:
-      "Turn a research question into a cited briefing. NodeTool's Research Agent workflow searches the web, opens the sources, and writes a Markdown brief you can rerun on the next topic.",
+      "Turn a research question into a cited briefing. Wisa's Research Agent workflow searches the web, opens the sources, and writes a Markdown brief you can rerun on the next topic.",
     priority: 0.7,
     changeFrequency: "monthly",
     indexable: true,
@@ -292,7 +292,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/privacy-first",
     title: title("Privacy-First AI Workflow Builder"),
     description:
-      "Keep your data on your own machine. NodeTool Studio runs image, video, audio, and text workflows on local models with no account and nothing sent to a third-party server unless you choose to.",
+      "Keep your data on your own machine. Wisa runs image, video, audio, and text workflows on local models with no account and nothing sent to a third-party server unless you choose to.",
     priority: 0.7,
     changeFrequency: "monthly",
     indexable: true,
@@ -301,22 +301,22 @@ export const landingEntries: LandingEntry[] = [
     eyebrow: "For privacy-first teams",
     headline: "Privacy-First AI Workflow Builder",
     subhead:
-      "Cloud AI tools send your prompts, files, and outputs through someone else's server by default. NodeTool Studio runs entirely on your own hardware with open-weight models — nothing leaves your machine unless you explicitly wire in a cloud provider.",
+      "Cloud AI tools send your prompts, files, and outputs through someone else's server by default. Wisa runs entirely on your own hardware with open-weight models — nothing leaves your machine unless you explicitly wire in a cloud provider.",
     featuredTemplate: "image-enhance",
     highlights: [
       "Local models by default — no data ever leaves your machine",
-      "No account, no telemetry, no server NodeTool controls",
+      "No account, no telemetry, no server Wisa controls",
       "Cloud providers are opt-in per node, on your own keys",
     ],
     sections: ["features", "use-cases"],
     faqs: [
       {
         q: "Does any of my data leave my machine?",
-        a: "Not with local models. NodeTool Studio runs open-weight models on your own hardware, and assets, workflows, and keys stay on disk. Data only leaves when you deliberately wire a node to a cloud provider.",
+        a: "Not with local models. Wisa runs open-weight models on your own hardware, and assets, workflows, and keys stay on disk. Data only leaves when you deliberately wire a node to a cloud provider.",
       },
       {
         q: "How is this different from cloud-only AI tools?",
-        a: "Most AI canvases route every prompt and file through their own servers before you see a result. NodeTool has no server in that path by default — the graph executes locally, and a cloud call happens only where you add one.",
+        a: "Most AI canvases route every prompt and file through their own servers before you see a result. Wisa has no server in that path by default — the graph executes locally, and a cloud call happens only where you add one.",
       },
       {
         q: "Can I mix local and cloud models in one workflow?",
@@ -329,7 +329,7 @@ export const landingEntries: LandingEntry[] = [
     route: "/solutions/self-hosted",
     title: title("Self-Hosted AI Workflows"),
     description:
-      "Run NodeTool on your own server with Docker. Full control over data, uptime, and cost — no vendor lock-in and no per-seat SaaS bill.",
+      "Run Wisa on your own server with Docker. Full control over data, uptime, and cost — no vendor lock-in and no per-seat SaaS bill.",
     priority: 0.7,
     changeFrequency: "monthly",
     indexable: true,
@@ -338,7 +338,7 @@ export const landingEntries: LandingEntry[] = [
     eyebrow: "For self-hosters",
     headline: "Self-Hosted AI Workflows",
     subhead:
-      "Deploy NodeTool on infrastructure you own. The same open-source app that runs on your laptop starts from one `docker-compose.yml`, so a team can run workflows, models, and data behind its own firewall instead of a SaaS vendor's.",
+      "Deploy Wisa on infrastructure you own. The same open-source app that runs on your laptop starts from one `docker-compose.yml`, so a team can run workflows, models, and data behind its own firewall instead of a SaaS vendor's.",
     featuredTemplate: "chat-with-your-documents",
     highlights: [
       "One Docker Compose file to stand up your own server",
@@ -348,12 +348,12 @@ export const landingEntries: LandingEntry[] = [
     sections: ["features", "use-cases"],
     faqs: [
       {
-        q: "How do I self-host NodeTool?",
+        q: "How do I self-host Wisa?",
         a: "Run it with the reference `docker-compose.yml` in the repository, or the `packages/deploy` tooling for more control. It's the same open-source app you'd run on the desktop, pointed at your own storage and database.",
       },
       {
         q: "Do I still bring my own model keys when self-hosting?",
-        a: "Yes. Self-hosting NodeTool controls where the app and your data live; you still connect your own provider keys, or run local/open-weight models on the host's own hardware.",
+        a: "Yes. Self-hosting Wisa controls where the app and your data live; you still connect your own provider keys, or run local/open-weight models on the host's own hardware.",
       },
       {
         q: "Why self-host instead of using a SaaS workflow tool?",
@@ -367,9 +367,9 @@ export const landingEntries: LandingEntry[] = [
 /** Hub entry for the `/solutions` index — kept in the registry too. */
 export const solutionsHubEntry: PageEntry = {
   route: "/solutions",
-  title: "AI Workflow Solutions — NodeTool",
+  title: "AI Workflow Solutions — Wisa",
   description:
-    "Outcome and audience landing pages for NodeTool: music video, social content, photo restoration, local-first, researchers, and more — each with a runnable workflow.",
+    "Outcome and audience landing pages for Wisa: music video, social content, photo restoration, local-first, researchers, and more — each with a runnable workflow.",
   priority: 0.7,
   changeFrequency: "weekly",
   indexable: true,

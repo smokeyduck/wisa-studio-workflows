@@ -14,7 +14,7 @@ export const recipeEntries: RecipeEntry[] = [
       "statusLabel": "Four-format directed campaign",
       "proofTitle": "Carry the momentum.",
       "summary": "One clean cup reference becomes a kinetic launch world, two social formats, and a bounded revision.",
-      "provider": "GPT Image 2.5 Sunburst generated and revised the campaign through AtlasCloud in NodeTool.",
+      "provider": "GPT Image 2.5 Sunburst generated and revised the campaign through AtlasCloud in Wisa.",
       "hero": {
         "src": "/recipes/runs/2026-09-14-directed-campaign-kit-gpt25/hero-1280.webp",
         "alt": "Olive travel cup on a cobalt platform above mirrored water at an amber mountain sunrise.",
@@ -61,7 +61,7 @@ export const recipeEntries: RecipeEntry[] = [
       "inputs": [
         "One clear product image",
         "Optional campaign steer or reference image",
-        "Language and image models configured in NodeTool"
+        "Language and image models configured in Wisa"
       ],
       "brief": "Create a premium launch campaign for the fictional olive travel cup in the supplied image. Audience: design-conscious commuters who want everyday objects to feel energizing. Message: carry momentum into the day. Visual direction: an olive cup on a cobalt circular platform above mirrored water, framed by monumental curved architecture and an amber mountain sunrise. Freeze fine droplets and use one diagonal streak of light for motion. Keep the exact cup recognizable. Leave clean dark-blue space for editable copy. No generated text, logos, extra cups, handles, or performance claims. Deliver a 16:9 hero, 1:1 social card, 9:16 story frame, and one controlled hero revision with reduced splash and wider copy space.",
       "note": "GPT Image 2.5 Sunburst generated the hero through AtlasCloud. The square, story, revision, and clean product-reference frames were derived with the matching GPT Image 2.5 edit model. The cup is a fictional demonstration product and all copy remains editable outside the generated artwork.",
@@ -159,7 +159,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/directed-campaign-kit",
-    "title": "AI Campaign Kit from One Product Image | NodeTool",
+    "title": "AI Campaign Kit from One Product Image | Wisa",
     "description": "Turn one product image into a kinetic campaign hero, coordinated social formats, and one controlled revision.",
     "priority": 0.8,
     "changeFrequency": "monthly",
@@ -368,7 +368,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/ugc-product-video",
-    "title": "AI UGC Product Video from a Creator and a Product Image | NodeTool",
+    "title": "AI UGC Product Video from a Creator and a Product Image | Wisa",
     "description": "Turn creator and product references into a 15-second day-in-the-life story where a cup becomes a reassuring companion.",
     "priority": 0.8,
     "changeFrequency": "monthly",
@@ -425,7 +425,7 @@ export const recipeEntries: RecipeEntry[] = [
       "statusLabel": "13-second photographic commercial",
       "proofTitle": "A moment before the day.",
       "summary": "Fresh coffee pours, she takes a quiet moment, then heads out with her cup. Three shots follow one morning ritual.",
-      "provider": "Opening and exit supplied from Dreamina. Middle shot generated with Seedance 2.0 via Fal. Edited in NodeTool, then enhanced to 2K with AtlasCloud.",
+      "provider": "Opening and exit supplied from Dreamina. Middle shot generated with Seedance 2.0 via Fal. Edited in Wisa, then enhanced to 2K with AtlasCloud.",
       "hero": {
         "src": "/recipes/runs/2026-09-14-photographic-commercial/card-1280.webp",
         "alt": "Woman holding an olive travel cup in a softly lit kitchen.",
@@ -449,7 +449,7 @@ export const recipeEntries: RecipeEntry[] = [
       },
       "supportedClaims": [
         "The opening shows coffee filling the cup. The closing shot follows the woman out through her front door.",
-        "The approved four-second middle shot is preserved between the two new shots in an editable NodeTool timeline.",
+        "The approved four-second middle shot is preserved between the two new shots in an editable Wisa timeline.",
         "The final MP4 was enhanced to 2560×1440 with AtlasCloud, runs for 13 seconds at 24 fps, and includes balanced stereo location sound."
       ],
       "essentialLimitation": "Generated product geometry and human motion need review before use in a brand campaign.",
@@ -467,14 +467,14 @@ export const recipeEntries: RecipeEntry[] = [
         "Entities",
         "Look"
       ],
-      "introduction": "Plan three shots, lock the cast and product, render the clips, then finish the ad in NodeTool.",
+      "introduction": "Plan three shots, lock the cast and product, render the clips, then finish the ad in Wisa.",
       "inputs": [
         "A clear product photograph",
         "A person and location reference",
         "Image and video models"
       ],
       "brief": "Make a 13-second photographic commercial for the Olive Travel Cup: pour coffee, pause, then leave home. Keep the same woman, cup, clothes, and room. Use soft window light, restrained camera movement, and natural location sound. Widescreen 16:9. No generated lettering or product claims.",
-      "note": "Dreamina supplied the opening and exit. Seedance 2.0 supplied the middle shot. The edit and sound were finished in NodeTool.",
+      "note": "Dreamina supplied the opening and exit. Seedance 2.0 supplied the middle shot. The edit and sound were finished in Wisa.",
       "steps": [
         {
           "id": "idea",
@@ -543,7 +543,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/viral-video-ad-engine",
-    "title": "AI Product Commercial You Edit on a Timeline | NodeTool",
+    "title": "AI Product Commercial You Edit on a Timeline | Wisa",
     "description": "Give your product a story. Direct the shots, shape the sound, and finish your ad in the timeline.",
     "priority": 0.8,
     "changeFrequency": "monthly",
@@ -611,7 +611,7 @@ export const recipeEntries: RecipeEntry[] = [
       "statusLabel": "English and Spanish example",
       "proofTitle": "Review the words. Revise one voice line.",
       "summary": "An English presenter, revoiced in Spanish. Edit the translation and revise individual voice lines.",
-      "provider": "Media generated with FAL, Replicate, and AtlasCloud through NodeTool",
+      "provider": "Media generated with FAL, Replicate, and AtlasCloud through Wisa",
       "hero": {
         "src": "/recipes/runs/2026-09-10-marketing-recipes-01/multilingual-video-dubber/recipe-card.webp",
         "alt": "Synthetic presenter with English and Spanish versions of the same short script."
@@ -779,7 +779,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/multilingual-video-dubber",
-    "title": "AI Video Dubbing with Line-by-Line Voice Review | NodeTool",
+    "title": "AI Video Dubbing with Line-by-Line Voice Review | Wisa",
     "description": "Review a translation, choose a voice, and edit the delivery line by line. Finish with a new-language voiceover or a separate lip-sync pass.",
     "priority": 0.8,
     "changeFrequency": "monthly",
@@ -858,7 +858,7 @@ export const recipeEntries: RecipeEntry[] = [
       "statusLabel": "Three views and a motion clip",
       "proofTitle": "Build a catalogue set from one product reference.",
       "summary": "Turn one product photo into a cutout, studio shots, and seasonal scenes.",
-      "provider": "Media generated with FAL through NodeTool",
+      "provider": "Media generated with FAL through Wisa",
       "hero": {
         "src": "/recipes/runs/2026-09-10-marketing-recipes-01/ecommerce-sku-visual-factory/recipe-card.webp",
         "alt": "Olive Travel Cup shown as a cutout, studio product image, winter scene, and motion frame."
@@ -1034,7 +1034,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/ecommerce-sku-visual-factory",
-    "title": "AI Product Photography from One Product Photo | NodeTool",
+    "title": "AI Product Photography from One Product Photo | Wisa",
     "description": "Turn one product reference into a coordinated set of studio images, seasonal scenes, and a short motion clip.",
     "priority": 0.8,
     "changeFrequency": "monthly",
@@ -1124,10 +1124,10 @@ export const recipeEntries: RecipeEntry[] = [
       "statusLabel": "Storyboard example",
       "proofTitle": "A mystery told in six frames.",
       "summary": "The Next Tide: a six-shot storyboard with a shared cast, locations, and props.",
-      "provider": "Reference images and voice takes generated with FAL through NodeTool",
+      "provider": "Reference images and voice takes generated with FAL through Wisa",
       "hero": {
         "src": "/recipes/runs/2026-09-10-marketing-recipes-01/storyboard-to-trailer/recipe-card.webp",
-        "alt": "NodeTool Storyboard view showing the six-shot board for The Next Tide."
+        "alt": "Wisa Storyboard view showing the six-shot board for The Next Tide."
       },
       "card": {
         "src": "/recipes/runs/2026-09-10-marketing-recipes-01/storyboard-to-trailer/storyboard-board.jpg",
@@ -1285,7 +1285,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/storyboard-to-trailer",
-    "title": "AI Trailer from a Storyboard | NodeTool",
+    "title": "AI Trailer from a Storyboard | Wisa",
     "description": "Turn a story idea into a six-shot storyboard, then develop its voice, motion, and edit in the same workspace.",
     "priority": 0.8,
     "changeFrequency": "monthly",
@@ -1524,7 +1524,7 @@ export const recipeEntries: RecipeEntry[] = [
       ]
     },
     "route": "/recipes/impossible-product-worlds",
-    "title": "Surreal AI Product Video with a Hero Product | NodeTool",
+    "title": "Surreal AI Product Video with a Hero Product | Wisa",
     "description": "Chase a swimmer into a pool hidden in a giant cup, then return to human scale as she drinks from it.",
     "priority": 0.8,
     "changeFrequency": "monthly",

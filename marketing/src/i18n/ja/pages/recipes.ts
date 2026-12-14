@@ -4,7 +4,7 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const recipes: LocalizedPageContent = {
   route: "/recipes",
   name: "レシピ",
-  title: "レシピ：AI動画を一歩ずつ作るガイド | NodeTool",
+  title: "レシピ：AI動画を一歩ずつ作るガイド | Wisa",
   description:
     "キャンペーンキット、UGC動画、商品コマーシャル、多言語動画、商品カタログ、トレーラー。作りたいものを選び、絵コンテや台本のガイドに沿って一歩ずつ仕上げます。",
   hero: {

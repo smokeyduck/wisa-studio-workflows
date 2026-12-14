@@ -1,18 +1,18 @@
 ---
-title: "NodeTool AI Image Editor"
+title: "Wisa AI Image Editor"
 description: "A layered AI image editor: generate one layer with Flux, GPT Image, or your own workflow, inpaint a selection, keep versions, and let an agent edit the stack."
 canonical: https://nodetool.ai/ai-image-editor
 markdown: https://nodetool.ai/ai-image-editor.md
 product: NodeTool
 ---
-# NodeTool AI Image Editor
+# Wisa AI Image Editor
 
-NodeTool's sketch editor is an open-source AI image editor with layers. Each layer can be painted by hand or generated from a prompt or a workflow, so you regenerate one layer and leave the rest of the image alone. Select a region to inpaint it, cut objects out with the Segment tool, and keep every generation as a version on its layer. The built-in agent and coding agents over MCP edit the same document.
+Wisa's sketch editor is an open-source AI image editor with layers. Each layer can be painted by hand or generated from a prompt or a workflow, so you regenerate one layer and leave the rest of the image alone. Select a region to inpaint it, cut objects out with the Segment tool, and keep every generation as a version on its layer. The built-in agent and coding agents over MCP edit the same document.
 
 ## Layers that know where they came from
 
 - **Generated layers**: Generate a layer from a prompt, a reference image or a workflow with an image output. See the estimated cost before generating.
-- **Regenerate one layer**: Each generation is a version on its layer. When you change a prompt or source layer, NodeTool marks the affected layers for regeneration. Use “Re-generate Stale” to update them in order. Locked layers are skipped.
+- **Regenerate one layer**: Each generation is a version on its layer. When you change a prompt or source layer, Wisa marks the affected layers for regeneration. Use “Re-generate Stale” to update them in order. Locked layers are skipped.
 - **Inpaint a selection**: Select a region and regenerate only that region from a prompt, with the selection as the mask.
 - **Segment and cut out**: The Segment tool finds objects from a point or a box and turns them into mask layers or cutout layers.
 - **Layers, masks and drawing tools**: Blend modes, opacity, lock, visibility, groups, a mask layer, and vector layers imported from SVG. Paint with brush, pencil, eraser, fill, gradient, blur, and clone stamp.
@@ -41,7 +41,7 @@ NodeTool's sketch editor is an open-source AI image editor with layers. Each lay
 
 ### Is there an open-source AI image editor with layers?
 
-Yes. NodeTool's sketch editor is open source under AGPL-3.0. It has a layer stack with blend modes and masks, and any layer can be generated from a prompt or a workflow and regenerated on its own.
+Yes. Wisa's sketch editor is open source under AGPL-3.0. It has a layer stack with blend modes and masks, and any layer can be generated from a prompt or a workflow and regenerated on its own.
 
 ### Can I regenerate one part of an image without changing the rest?
 
@@ -53,7 +53,7 @@ The models your providers offer, such as Flux on fal or Replicate, GPT Image on 
 
 ### Can an AI agent edit a layered image?
 
-Yes. The built-in agent, or Claude Code or Codex over the NodeTool MCP server, creates the sketch, adds and orders layers, generates images onto them, and restores versions. You open the same document in the editor and keep working.
+Yes. The built-in agent, or Claude Code or Codex over the Wisa MCP server, creates the sketch, adds and orders layers, generates images onto them, and restores versions. You open the same document in the editor and keep working.
 
 ### How do I keep a product the same across images?
 
@@ -63,7 +63,7 @@ Save the product as a prop entity with a reference image. The agent passes that 
 
 - [Sketch Editor guide](https://docs.nodetool.ai/sketch-editor)
 - [AI video editor](https://nodetool.ai/ai-video-editor)
-- [Storyboards made in NodeTool](https://nodetool.ai/storyboards)
+- [Storyboards made in Wisa](https://nodetool.ai/storyboards)
 - [AI for advertising](https://nodetool.ai/marketing)
 - [MCP server for coding agents](https://nodetool.ai/mcp)
 - [Every supported model](https://nodetool.ai/models)

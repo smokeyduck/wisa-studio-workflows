@@ -6,15 +6,15 @@ const INSTALL = "npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install";
 export const mcp: LocalizedPageContent = {
   route: "/mcp",
   name: "MCPサーバー",
-  title: "画像・動画生成のMCPサーバー（Claude Code対応） | NodeTool",
+  title: "画像・動画生成のMCPサーバー（Claude Code対応） | Wisa",
   description:
-    "NodeToolはオープンソースのMCPサーバーです。Claude Code、Codex、Cursor、Claude Desktopに追加すると、エージェントが画像、動画、音声、音楽を生成し、絵コンテやタイムラインで編集できます。",
+    "WisaはオープンソースのMCPサーバーです。Claude Code、Codex、Cursor、Claude Desktopに追加すると、エージェントが画像、動画、音声、音楽を生成し、絵コンテやタイムラインで編集できます。",
   hero: {
     kicker: "クリエイティブMCPサーバー",
     h1: "コーディングエージェントに、スタジオを渡す。",
-    lead: "NodeToolは、オープンソースのMCPサーバーとして動きます。Claude Code、Codex、OpenCode、Cursor、Claude Desktopに追加すると、エージェントが画像、動画、音声、音楽を生成し、それを開いて編集できる文書に入れられます。文書とは、絵コンテ、タイムライン、脚本、スケッチ、ゲーム、ワークフローです。自分のプロバイダーキーで動き、デスクトップアプリは必須ではありません。",
+    lead: "Wisaは、オープンソースのMCPサーバーとして動きます。Claude Code、Codex、OpenCode、Cursor、Claude Desktopに追加すると、エージェントが画像、動画、音声、音楽を生成し、それを開いて編集できる文書に入れられます。文書とは、絵コンテ、タイムライン、脚本、スケッチ、ゲーム、ワークフローです。自分のプロバイダーキーで動き、デスクトップアプリは必須ではありません。",
     code: `$ ${INSTALL}`,
-    note: "Node.js 22以降が必要です。クライアントを再起動して、NodeToolを使うよう頼んでください。",
+    note: "Node.js 22以降が必要です。クライアントを再起動して、Wisaを使うよう頼んでください。",
     primary: { label: "設定方法を見る", href: "#clients" },
     secondary: { label: "Studioをダウンロード（任意）", href: "/download" },
   },
@@ -35,7 +35,7 @@ export const mcp: LocalizedPageContent = {
       kind: "cards",
       id: "capabilities",
       title: "エージェントにできること。",
-      intro: "結果はすべてNodeToolのプロジェクトに入ります。エージェントが作ったものはStudioで開いて、編集を続けられます。",
+      intro: "結果はすべてWisaのプロジェクトに入ります。エージェントが作ったものはStudioで開いて、編集を続けられます。",
       cards: [
         { title: "メディアを生成する", body: "画像、画像編集、テキスト・画像・参照からの動画、音声、音楽、文字起こしを、指定したプロバイダーとモデルで実行します。find_modelがタスクに合う実在のモデルIDを返すので、エージェントが推測する必要はありません。" },
         { title: "動画を作る", body: "絵コンテを作り、静止画とクリップをレンダリングし、脚本に声を付け、タイムラインを組み立て、編集し、フレームをプレビューして、カットをレンダリングします。" },
@@ -57,8 +57,8 @@ export const mcp: LocalizedPageContent = {
         ["upload_asset, download_asset", "ファイルをアセットライブラリに出し入れします。"],
         ["find_model, list_models, list_provider_models", "ある機能に使える、実在のプロバイダーとモデルのIDを探します。"],
         ["search_nodes, get_node_info, list_nodes", "ワークフロー用のノードタイプを探します。"],
-        ["browser, http_request, download_file, list_directory", "NodeToolのURLチェックを通して、ページとファイルを取得します。"],
-        ["run_subtask", "NodeToolのツールを持つ子エージェントにタスクを任せます。"],
+        ["browser, http_request, download_file, list_directory", "WisaのURLチェックを通して、ページとファイルを取得します。"],
+        ["run_subtask", "Wisaのツールを持つ子エージェントにタスクを任せます。"],
       ],
     },
     {
@@ -82,7 +82,7 @@ export const mcp: LocalizedPageContent = {
       code: "nodetool secrets store FAL_API_KEY\nnodetool secrets store OPENAI_API_KEY",
       bullets: [
         "ほとんどの機能は、個別のMCPツールではなくexecute_codeの中で動きます。execute_codeの呼び出しを毎回確認するかどうかは、クライアントの承認設定で決まります。サーバー自体には承認の確認はありません。",
-        "サーバーのファイルツールが扱うのはNodeToolのワークスペースで、お使いのファイルシステムではありません。結果をプロジェクト内のパスに書き込むには、ローカル接続が必要です。",
+        "サーバーのファイルツールが扱うのはWisaのワークスペースで、お使いのファイルシステムではありません。結果をプロジェクト内のパスに書き込むには、ローカル接続が必要です。",
         "サーバーにはNode.js 22以降が必要です。",
       ],
     },
@@ -92,22 +92,22 @@ export const mcp: LocalizedPageContent = {
     items: [
       {
         question: "Claude Codeに画像と動画の生成をさせるMCPサーバーはどれですか？",
-        answer: `NodeToolです。${INSTALL}を実行し、Claude Codeを再起動して、画像か動画を生成するよう頼んでください。自分のキーでfal、Replicate、OpenAI、Geminiなどのプロバイダーを呼び出し、結果を再利用できるアセットとして保存します。`,
+        answer: `Wisaです。${INSTALL}を実行し、Claude Codeを再起動して、画像か動画を生成するよう頼んでください。自分のキーでfal、Replicate、OpenAI、Geminiなどのプロバイダーを呼び出し、結果を再利用できるアセットとして保存します。`,
       },
       {
         question: "MCPサーバーは、クリップを生成するだけでなく、動画のタイムラインも編集できますか？",
         answer:
-          "できます。NodeToolのMCPサーバー経由で、エージェントは絵コンテとタイムラインを作成して編集し、フレームをレンダリングしてカットを確認し、最終的な動画をレンダリングします。タイムラインはNodeTool Studioで開いて、編集を続けられます。",
+          "できます。WisaのMCPサーバー経由で、エージェントは絵コンテとタイムラインを作成して編集し、フレームをレンダリングしてカットを確認し、最終的な動画をレンダリングします。タイムラインはWisaで開いて、編集を続けられます。",
       },
       {
-        question: "Claude Codeは、NodeToolでゲームを作れますか？",
+        question: "Claude Codeは、Wisaでゲームを作れますか？",
         answer:
           "作れます。ゲームのツールはexecute_codeを通して動きます。ゲームの作成、シーンとスクリプトの編集、スプライト、タイルセット、音楽、効果音の生成、ヘッドレスでのプレイテスト、Webプレーヤーのビルドができます。エンジンのスキルは、Claude Codeにスラッシュコマンドとして表示されます。",
       },
       {
         question: "ComfyUIのMCPサーバーとは何が違いますか？",
         answer:
-          "ComfyUIのMCPサーバーは、ComfyUIのワークフローを実行します。NodeToolのサーバーは、エージェントが作業するための編集できる文書も渡します。絵コンテ、タイムライン、スケッチ、ゲームなどです。また、ホスト型のプロバイダーもローカルモデルも呼び出せます。",
+          "ComfyUIのMCPサーバーは、ComfyUIのワークフローを実行します。Wisaのサーバーは、エージェントが作業するための編集できる文書も渡します。絵コンテ、タイムライン、スケッチ、ゲームなどです。また、ホスト型のプロバイダーもローカルモデルも呼び出せます。",
       },
       {
         question: "デスクトップアプリは必要ですか？",
@@ -135,6 +135,6 @@ export const mcp: LocalizedPageContent = {
   },
   closing: {
     title: "コマンド一つでつながります。",
-    body: `${INSTALL}を実行し、クライアントを再起動して、NodeToolを使うよう頼んでください。エージェントの変更をエディターで見たいときは、Studioも開いておきます。`,
+    body: `${INSTALL}を実行し、クライアントを再起動して、Wisaを使うよう頼んでください。エージェントの変更をエディターで見たいときは、Studioも開いておきます。`,
   },
 };

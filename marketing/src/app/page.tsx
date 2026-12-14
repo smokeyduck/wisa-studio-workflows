@@ -153,7 +153,7 @@ export default function Home() {
               <HeroDemoPlayer
                 mediaBase="/hero-nodes"
                 priority={false}
-                alt="A NodeTool workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped"
+                alt="A Wisa workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped"
               />
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function Home() {
             open the storyboard page, which leads with the film. */}
         <StoryboardTeaser
           slugs={HOME_FILMS}
-          kicker="Made in NodeTool"
+          kicker="Made in Wisa"
           heading="Three 15-second films, with the brief behind each."
           body="Each film started as a short brief. Open one to watch it and see every shot with its camera and direction."
           showBrief
@@ -204,7 +204,7 @@ export default function Home() {
               Direct your first film.
             </h2>
             <p className="mt-4 text-lg text-slate-300">
-              Download Studio, free for macOS, Windows, and Linux. Or try
+              Download Wisa, free for macOS, Windows, and Linux. Or try
               Cloud in your browser, where it is still in alpha.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -223,7 +223,7 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-8 text-sm leading-relaxed text-slate-400">
-              NodeTool is open source.{" "}
+              Wisa is open source.{" "}
               <a
                 href="https://github.com/nodetool-ai/nodetool"
                 target="_blank"

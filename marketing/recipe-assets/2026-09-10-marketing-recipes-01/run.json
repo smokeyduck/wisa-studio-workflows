@@ -45,7 +45,7 @@
   ],
   "browserLease": {
     "owner": "/root coordinator",
-    "purpose": "Exclusive native NodeTool guided-flow capture; sub-agents were denied browser/CUA access",
+    "purpose": "Exclusive native Wisa guided-flow capture; sub-agents were denied browser/CUA access",
     "handoffOrder": ["D4", "D3", "D2", "D1"]
   },
   "sharedProductRevision": {

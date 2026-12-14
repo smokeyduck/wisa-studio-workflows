@@ -12,9 +12,9 @@ import { CN_PROVIDERS, HF_NOTE } from "../shared";
 export const lmStudio: LocalizedPageContent = {
   route: "/alternatives/lm-studio",
   name: "对比 LM Studio",
-  title: "LM Studio 替代方案：开源，本地模型工作流 | NodeTool",
+  title: "LM Studio 替代方案：开源，本地模型工作流 | Wisa",
   description:
-    "在找 LM Studio 替代？对比本地和开源方案。NodeTool 开源，用 Ollama、MLX、llama.cpp 运行本地模型，并接入智能体、文档检索和图像、视频、音频生成工作流。",
+    "在找 LM Studio 替代？对比本地和开源方案。Wisa 开源，用 Ollama、MLX、llama.cpp 运行本地模型，并接入智能体、文档检索和图像、视频、音频生成工作流。",
   hero: {
     kicker: "LM Studio 替代方案",
     h1: "本地模型，不止于聊天。",
@@ -24,7 +24,7 @@ export const lmStudio: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "连接一个 NodeTool 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
+      alt: "连接一个 Wisa 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
       caption: "手动连线，或让智能体搭建这张图。不匹配的连接会在运行前被拦下，任何模型都可以原地替换。",
     },
   },
@@ -56,10 +56,10 @@ export const lmStudio: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 LM Studio",
+      title: "Wisa 与 LM Studio",
       intro:
-        "LM Studio 是桌面端的本地语言模型运行环境。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "LM Studio", "NodeTool"],
+        "LM Studio 是桌面端的本地语言模型运行环境。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "LM Studio", "Wisa"],
       rows: [
         ["本地语言模型聊天与模型浏览器", "专为此打造，体验精良", "通过 Ollama、MLX、llama.cpp 支持"],
         ["兼容 OpenAI 的本地服务器", "是", "通过服务商集成"],
@@ -76,8 +76,8 @@ export const lmStudio: LocalizedPageContent = {
       title: "什么时候 LM Studio 更合适",
       body: [
         "如果你想下载本地模型、与文档对话、连接 MCP 工具，并提供兼容 OpenAI 的接口，LM Studio 是更专注的选择。",
-        "NodeTool 可以在可视化工作流里使用本地模型，与检索、图像、视频和音频步骤放在一起。它的智能体能搭建并修改这个工作流，编辑器会把生成的媒体保存在可编辑的项目里。",
-        "LM Studio 也支持文档检索和 MCP 工具，但它的桌面界面以本地模型聊天和对外提供服务为中心。NodeTool 以可编辑的创作工作流和媒体制作为中心。",
+        "Wisa 可以在可视化工作流里使用本地模型，与检索、图像、视频和音频步骤放在一起。它的智能体能搭建并修改这个工作流，编辑器会把生成的媒体保存在可编辑的项目里。",
+        "LM Studio 也支持文档检索和 MCP 工具，但它的桌面界面以本地模型聊天和对外提供服务为中心。Wisa 以可编辑的创作工作流和媒体制作为中心。",
       ],
       links: [
         { label: "LM Studio 文档对话", href: "https://lmstudio.ai/docs/app/basics/rag" },
@@ -89,19 +89,19 @@ export const lmStudio: LocalizedPageContent = {
     heading: "常见问题",
     items: [
       {
-        question: "NodeTool 和 LM Studio 有什么区别？",
+        question: "Wisa 和 LM Studio 有什么区别？",
         answer:
-          "LM Studio 是专门运行本地 GGUF 语言模型的桌面应用，包含模型浏览器、聊天界面和兼容 OpenAI 的本地服务器。NodeTool 是开源的可视化画布，同样能运行本地模型（通过 Ollama、MLX 和 llama.cpp），此外还能生成图像、视频和音乐，并围绕这些模型搭建智能体和文档检索工作流。",
+          "LM Studio 是专门运行本地 GGUF 语言模型的桌面应用，包含模型浏览器、聊天界面和兼容 OpenAI 的本地服务器。Wisa 是开源的可视化画布，同样能运行本地模型（通过 Ollama、MLX 和 llama.cpp），此外还能生成图像、视频和音乐，并围绕这些模型搭建智能体和文档检索工作流。",
       },
       {
-        question: "本地模型应该用 LM Studio 还是 NodeTool？",
+        question: "本地模型应该用 LM Studio 还是 Wisa？",
         answer:
-          "如果你主要是想下载一个本地语言模型来聊天，或通过兼容 OpenAI 的接口对外提供服务，LM Studio 是更专门的工具。如果你想围绕本地（和云端）模型搭建工作流，例如检索、智能体和媒体生成，NodeTool 是做这件事的画布。",
+          "如果你主要是想下载一个本地语言模型来聊天，或通过兼容 OpenAI 的接口对外提供服务，LM Studio 是更专门的工具。如果你想围绕本地（和云端）模型搭建工作流，例如检索、智能体和媒体生成，Wisa 是做这件事的画布。",
       },
       {
-        question: "NodeTool 是开源的吗？",
+        question: "Wisa 是开源的吗？",
         answer:
-          "是。NodeTool 以 AGPL-3.0 开源，作为桌面应用运行在 macOS、Windows 和 Linux 上。LM Studio 免费，但不开源。",
+          "是。Wisa 以 AGPL-3.0 开源，作为桌面应用运行在 macOS、Windows 和 Linux 上。LM Studio 免费，但不开源。",
       },
     ],
   },
@@ -115,6 +115,6 @@ export const lmStudio: LocalizedPageContent = {
   },
   closing: {
     title: "从本地聊天到完整工作流。",
-    body: "下载 Studio，把你的本地模型放到画布上，与生成、智能体和文档检索一起使用。",
+    body: "下载 Wisa，把你的本地模型放到画布上，与生成、智能体和文档检索一起使用。",
   },
 };

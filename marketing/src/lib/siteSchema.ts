@@ -12,9 +12,9 @@ import type { JsonLdObject } from "./jsonld";
 export const softwareApplicationSchema: JsonLdObject = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "NodeTool",
+  name: "Wisa",
   description:
-    "NodeTool is an open-source agent-first creative workspace. Create and edit images, video, audio, and text with agents that work alongside you. Describe what you want, let the agent build it, then take over whenever you like. You get an editable project, not just a finished file: your workflows, assets, and edits stay together. Studio runs on macOS, Windows, and Linux. Cloud is the hosted browser edition, in alpha.",
+    "Wisa is an open-source agent-first creative workspace. Create and edit images, video, audio, and text with agents that work alongside you. Describe what you want, let the agent build it, then take over whenever you like. You get an editable project, not just a finished file: your workflows, assets, and edits stay together. Wisa runs on macOS, Windows, and Linux. Cloud is the hosted browser edition, in alpha.",
   applicationCategory: "MultimediaApplication",
   applicationSubCategory: "Agent-First Creative Workspace",
   operatingSystem: "macOS, Windows, Linux",
@@ -27,7 +27,7 @@ export const softwareApplicationSchema: JsonLdObject = {
   downloadUrl: "https://github.com/nodetool-ai/nodetool/releases",
   author: {
     "@type": "Organization",
-    name: "NodeTool",
+    name: "Wisa",
     url: "https://nodetool.ai",
   },
   screenshot: "https://nodetool.ai/preview-v2.png",
@@ -66,7 +66,7 @@ export const softwareApplicationSchema: JsonLdObject = {
 export const organizationSchema: JsonLdObject = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "NodeTool",
+  name: "Wisa",
   url: "https://nodetool.ai",
   logo: "https://nodetool.ai/logo.png",
   sameAs: [
@@ -74,33 +74,33 @@ export const organizationSchema: JsonLdObject = {
     "https://discord.gg/WmQTWZRcYE",
   ],
   description:
-    "NodeTool is an open-source agent-first creative workspace. Create and edit images, video, audio, and text with agents that work alongside you. Describe what you want, let the agent build it, then take over whenever you like. You get an editable project, not just a finished file: your workflows, assets, and edits stay together. Studio runs on macOS, Windows, and Linux. Cloud is the hosted browser edition, in alpha.",
+    "Wisa is an open-source agent-first creative workspace. Create and edit images, video, audio, and text with agents that work alongside you. Describe what you want, let the agent build it, then take over whenever you like. You get an editable project, not just a finished file: your workflows, assets, and edits stay together. Wisa runs on macOS, Windows, and Linux. Cloud is the hosted browser edition, in alpha.",
 };
 
 /** Names the site itself, so the publisher and the product resolve to one entity. */
 export const webSiteSchema: JsonLdObject = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "NodeTool",
+  name: "Wisa",
   url: "https://nodetool.ai",
   description:
-    "Website of NodeTool, the open-source agent-first creative workspace for images, video, storyboards, timelines, and games.",
-  publisher: { "@type": "Organization", name: "NodeTool", url: "https://nodetool.ai" },
+    "Website of Wisa, the open-source agent-first creative workspace for images, video, storyboards, timelines, and games.",
+  publisher: { "@type": "Organization", name: "Wisa", url: "https://nodetool.ai" },
 };
 
 /** The demo video on the home page. Emitted by the page that shows it. */
 export const demoVideoSchema: JsonLdObject = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: "NodeTool | Open-source agent-first creative workspace (demo)",
+  name: "Wisa | Open-source agent-first creative workspace (demo)",
   description:
-    "A trailer built end to end in NodeTool: the agent drafts the script, boards the shots, generates the footage, and cuts the timeline — on one canvas, with your own keys.",
+    "A trailer built end to end in Wisa: the agent drafts the script, boards the shots, generates the footage, and cuts the timeline — on one canvas, with your own keys.",
   thumbnailUrl: "https://nodetool.ai/preview-v2.png",
   contentUrl: "https://nodetool.ai/demo.mp4",
   uploadDate: "2026-01-01T00:00:00+00:00",
   publisher: {
     "@type": "Organization",
-    name: "NodeTool",
+    name: "Wisa",
     logo: {
       "@type": "ImageObject",
       url: "https://nodetool.ai/logo.png",

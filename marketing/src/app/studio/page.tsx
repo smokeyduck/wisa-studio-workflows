@@ -48,7 +48,7 @@ export default function StudioPage() {
           slot there. */}
       <ProjectSection />
 
-      {/* Finished films whose editable timelines open in Studio */}
+      {/* Finished films whose editable timelines open in Wisa */}
       <TimelineShowcase />
 
       {/* The real timeline editor, read-only, loaded when the reader asks */}
@@ -63,7 +63,7 @@ export default function StudioPage() {
           <div className="lg:col-span-7">
             <ProductImage
               src="/screen_model_manager.webp"
-              alt="NodeTool model manager showing locally available models"
+              alt="Wisa model manager showing locally available models"
               width={1600}
               height={1089}
               caption="Use the model manager to download local models, or connect your provider accounts."

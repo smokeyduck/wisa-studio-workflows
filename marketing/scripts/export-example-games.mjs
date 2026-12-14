@@ -50,8 +50,8 @@ try {
     const html = await readFile(htmlPath, "utf8");
     const title = example.name.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     // The 2D and 3D builds ship different players with different default titles.
-    const player3d = /<title>NodeTool 3D Game<\/title>/.test(html);
-    await writeFile(htmlPath, html.replace(/<title>NodeTool (?:3D )?Game<\/title>/, `<meta name="robots" content="noindex"><title>${title} | NodeTool Game</title>`));
+    const player3d = /<title>Wisa 3D Game<\/title>/.test(html);
+    await writeFile(htmlPath, html.replace(/<title>Wisa (?:3D )?Game<\/title>/, `<meta name="robots" content="noindex"><title>${title} | Wisa Game</title>`));
     const playerPath = join(output, player3d ? "game3d-player.js" : "player-v1.js");
     const player = await readFile(playerPath, "utf8");
     await writeFile(playerPath, player.replace(/[ \t]+$/gm, "").replace(/^ +(?=\t)/gm, ""));

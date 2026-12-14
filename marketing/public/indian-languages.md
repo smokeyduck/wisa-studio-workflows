@@ -7,7 +7,7 @@ product: NodeTool
 ---
 # AI Voiceover and Captions in Indian Languages
 
-NodeTool connects to Sarvam AI with your own key. Write a script in Hindi, Tamil, Telugu or another Indian language, pick a Bulbul voice for each speaker, and NodeTool voices every line and lays the takes on a timeline. Saaras transcribes 22 Indian languages and English, and the voiced script exports as SRT captions. Studio is free and open source.
+Wisa connects to Sarvam AI with your own key. Write a script in Hindi, Tamil, Telugu or another Indian language, pick a Bulbul voice for each speaker, and Wisa voices every line and lays the takes on a timeline. Saaras transcribes 22 Indian languages and English, and the voiced script exports as SRT captions. Wisa is free and open source.
 
 ## Voice languages
 
@@ -39,7 +39,7 @@ Hindi, Bengali, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Engli
 
 ## What it costs
 
-- Sarvam bills your own Sarvam account at its published prices. NodeTool adds nothing on top.
+- Sarvam bills your own Sarvam account at its published prices. Wisa adds nothing on top.
 - A multilingual Whisper model can transcribe on your own computer with whisper.cpp, with no per-call charge.
 
 ## Good to know
@@ -53,9 +53,9 @@ Hindi, Bengali, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Engli
 
 ### Can I make AI voiceovers in Hindi?
 
-Yes. Connect a Sarvam key, write the script in Hindi, and choose a Bulbul voice. NodeTool voices each line and places the takes on a timeline. Kokoro Hindi on fal is another option for a Hindi voice.
+Yes. Connect a Sarvam key, write the script in Hindi, and choose a Bulbul voice. Wisa voices each line and places the takes on a timeline. Kokoro Hindi on fal is another option for a Hindi voice.
 
-### Which Indian languages can NodeTool voice?
+### Which Indian languages can Wisa voice?
 
 Sarvam Bulbul voices Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Indian English.
 
@@ -73,7 +73,7 @@ No. Sarvam runs on Sarvam's servers, so any computer that runs Studio can use it
 
 ### What does it cost?
 
-Studio is free. You pay Sarvam, or any other provider you use, directly at its published prices. Local models have no per-call charge.
+Wisa is free. You pay Sarvam, or any other provider you use, directly at its published prices. Local models have no per-call charge.
 
 ### Is the app available in Hindi?
 
@@ -81,7 +81,7 @@ Yes. Choose हिन्दी under Settings → General → Appearance. The tr
 
 ## Read more
 
-- [NodeTool in Hindi (हिन्दी)](https://nodetool.ai/hi)
+- [Wisa in Hindi (हिन्दी)](https://nodetool.ai/hi)
 - [AI video editor](https://nodetool.ai/ai-video-editor)
 - [Multilingual video dubber recipe](https://nodetool.ai/recipes/multilingual-video-dubber)
 - [Pricing and your own keys](https://nodetool.ai/pricing)

@@ -1,11 +1,11 @@
 ---
-title: "NodeTool Game Development"
+title: "Wisa Game Development"
 description: "An open-source 2D and 3D game engine for AI agents. Claude Code or the built-in agent builds and playtests the game. You edit it and export it for the web."
 canonical: https://nodetool.ai/gamedev
 markdown: https://nodetool.ai/gamedev.md
 product: NodeTool
 ---
-# NodeTool Game Development
+# Wisa Game Development
 
 The agent builds 2D and 3D levels, scripts, art, and sound through checked edits, then playtests the game headlessly. You open the same game in the Game Editor, change anything, and export a standalone web or desktop build.
 
@@ -26,7 +26,7 @@ Play the example games at https://nodetool.ai/gamedev.
 npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 ```
 
-This registers NodeTool as an MCP server in Claude Code, Codex, and OpenCode. For Cursor or another client, `nodetool-mcp config` prints the block to paste. The agent calls the game tools inside `execute_code` and looks at captured frames with `view_image`. The game skills appear in Claude Code as slash commands.
+This registers Wisa as an MCP server in Claude Code, Codex, and OpenCode. For Cursor or another client, `nodetool-mcp config` prints the block to paste. The agent calls the game tools inside `execute_code` and looks at captured frames with `view_image`. The game skills appear in Claude Code as slash commands.
 
 ## Game assets, installed in the game
 
@@ -40,7 +40,7 @@ The agent makes the art and sound for the game and installs each piece where the
 - **3D models and colliders**: Generate a model on a provider node, or import your own glTF or GLB. Each 3D result is a candidate that you or the agent install on purpose.
 
 - Every asset is bound to a named slot, so the agent can regenerate one slot without touching the rest. It can also stage a 2D candidate and compare it before installing it.
-- Standalone game-asset generators focus on making the asset. NodeTool also makes assets, then places each one into a game you can play, test, and edit.
+- Standalone game-asset generators focus on making the asset. Wisa also makes assets, then places each one into a game you can play, test, and edit.
 - For a trailer, the agent captures up to eight still frames from the game and can cut them on a timeline with generated clips. It does not record gameplay video.
 
 ## The Game Editor
@@ -77,37 +77,37 @@ A game is one JSON document with an editable draft and published revisions. It i
 - A script is capped at 16,384 characters and a per-tick budget of up to 64 commands and 50 ms.
 - The 3D editor lacks some 2D tools, such as copy and paste, scene tree search, and drag nesting. Autoplay works in 2D only.
 
-For a commercial console or mobile release, a large open world, or an online game, use Unity, Unreal, Godot, or Roblox Studio. NodeTool fits when you want an agent to build and test a small web or desktop game that you keep editing. Compare engines: https://nodetool.ai/gamedev/ai-game-engines
+For a commercial console or mobile release, a large open world, or an online game, use Unity, Unreal, Godot, or Roblox Studio. Wisa fits when you want an agent to build and test a small web or desktop game that you keep editing. Compare engines: https://nodetool.ai/gamedev/ai-game-engines
 
 ## Questions
 
-### Can an AI agent build a playable game in NodeTool?
+### Can an AI agent build a playable game in Wisa?
 
-Yes. The agent creates the game, edits it through checked operations, generates and installs the art and sound, and playtests it headlessly before you play it. The games on this page are web builds of example games that ship with NodeTool.
+Yes. The agent creates the game, edits it through checked operations, generates and installs the art and sound, and playtests it headlessly before you play it. The games on this page are web builds of example games that ship with Wisa.
 
-### Can Claude Code build a game in NodeTool?
+### Can Claude Code build a game in Wisa?
 
-Yes. Register NodeTool as an MCP server with the command above. Claude Code, Codex, and OpenCode get the same validated game tools, frame capture, and engine skills as the built-in agent, and the game opens in the Game Editor.
+Yes. Register Wisa as an MCP server with the command above. Claude Code, Codex, and OpenCode get the same validated game tools, frame capture, and engine skills as the built-in agent, and the game opens in the Game Editor.
 
 ### Can I edit the game after the agent makes it?
 
 Yes. The agent and the Game Editor change the same game document. Open it, select any object, change its settings, edit its scripts, and press Play. The Changes panel lists the agent's edits with undo for each message.
 
-### Is NodeTool a replacement for Unity, Godot, or Unreal?
+### Is Wisa a replacement for Unity, Godot, or Unreal?
 
-No. Those engines export to mobile and consoles, support multiplayer, and have far larger toolsets and communities. NodeTool is a smaller engine built for agent authoring: the agent edits a validated game document, tests it headlessly, and leaves you an editable project for the web or desktop.
+No. Those engines export to mobile and consoles, support multiplayer, and have far larger toolsets and communities. Wisa is a smaller engine built for agent authoring: the agent edits a validated game document, tests it headlessly, and leaves you an editable project for the web or desktop.
 
 ### Which platforms can I export to?
 
 A standalone web player, served over HTTPS or from localhost, and a Tauri desktop app project that you compile on Windows, macOS, or Linux with Rust. The editor exports the last published revision. There is no iOS, Android, or console export.
 
-### Does NodeTool make 3D games?
+### Does Wisa make 3D games?
 
 Yes. 3D games use Three.js on WebGL2 and Rapier physics, with a character controller, animation graphs, lights, shadows, and fog. They target desktop browsers and the desktop app. A game is either 2D or 3D, not both.
 
 ### What does it cost?
 
-NodeTool Studio is free and open source. Playing and editing games needs no API key. Generating new art, music, or sound calls the providers you connect, and they bill you at their own prices.
+Wisa is free and open source. Playing and editing games needs no API key. Generating new art, music, or sound calls the providers you connect, and they bill you at their own prices.
 
 ### What language are game scripts written in?
 

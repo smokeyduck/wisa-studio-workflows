@@ -151,7 +151,7 @@ export type RecipeLabels = {
 };
 
 export const EN_STORYBOARD_LABELS: StoryboardLabels = {
-  metaTitle: "{title} storyboard | NodeTool",
+  metaTitle: "{title} storyboard | Wisa",
   back: "All storyboards",
   kind: "Storyboard",
   length: "Length",
@@ -162,13 +162,13 @@ export const EN_STORYBOARD_LABELS: StoryboardLabels = {
   style: "Visual style",
   openTitle: "Change a shot, render again",
   openBody:
-    "This storyboard ships as an example in NodeTool. Open it in the Studio, edit the direction for any shot, and render a new take.",
+    "This storyboard ships as an example in Wisa. Open it in the Studio, edit the direction for any shot, and render a new take.",
   openLinks: "See how the {editor} turns the shots into a timeline, or read the {guide}.",
   editor: "AI video editor",
   guide: "Storyboard Editor guide",
   productLinks: "For product spots, see {marketing}.",
   marketing: "AI for advertising",
-  download: "Download NodeTool",
+  download: "Download Wisa",
   more: "More storyboards",
   seeAll: "See all {count}",
   viewer: {
@@ -188,7 +188,7 @@ export const EN_STORYBOARD_LABELS: StoryboardLabels = {
 };
 
 export const EN_AD_LABELS: AdLabels = {
-  metaTitle: "{title} video ad template | NodeTool",
+  metaTitle: "{title} video ad template | Wisa",
   back: "Video ad templates",
   concept: "Concept {n}",
   length: "Length",
@@ -208,9 +208,9 @@ export const EN_AD_LABELS: AdLabels = {
   layerStack: "Layer stack",
   layerStackNote: "Top of the frame first.",
   formats: "Adapt the format",
-  buildTitle: "Build this ad in NodeTool",
+  buildTitle: "Build this ad in Wisa",
   buildBody:
-    "This concept ships with NodeTool as a mini app. It builds an editable {seconds}-second vertical ad from your images, logo, and copy. AI can suggest options from a website to fill the fields with its copy and images. It uses no generated video.",
+    "This concept ships with Wisa as a mini app. It builds an editable {seconds}-second vertical ad from your images, logo, and copy. AI can suggest options from a website to fill the fields with its copy and images. It uses no generated video.",
   buildLinks:
     "Read how {miniApps} work, see {marketing} for spots with generated shots, or cut the ad further in the {editor}.",
   miniApps: "mini apps",
@@ -229,8 +229,8 @@ export const EN_AD_LABELS: AdLabels = {
   sequence: {
     beatsTitle: "Beat sheet",
     beatsSummary: "{count} beats · {duration}",
-    film: "{title}, rendered from a NodeTool timeline",
-    note: "Rendered from a NodeTool timeline at these beat times. The brand, copy and numbers are fictional.",
+    film: "{title}, rendered from a Wisa timeline",
+    note: "Rendered from a Wisa timeline at these beat times. The brand, copy and numbers are fictional.",
     beat: "Beat {n} · ",
     motion: "Motion",
     sound: "Sound",
@@ -246,15 +246,15 @@ export const EN_AD_LABELS: AdLabels = {
 
 export const EN_RECIPE_LABELS: RecipeLabels = {
   back: "All recipes",
-  kicker: "NodeTool example project",
-  download: "Download NodeTool Studio",
+  kicker: "Wisa example project",
+  download: "Download Wisa",
   seeSteps: "See every step",
   startScript: "Start with your own script",
   startIdea: "Start with your own idea",
   startBody:
-    "Install NodeTool Studio, create a project, and choose {entry}. Add your brief and references, then connect your provider keys before generating media.",
+    "Install Wisa, create a project, and choose {entry}. Add your brief and references, then connect your provider keys before generating media.",
   footnote:
-    "Studio is free and open source. You pay providers directly for media generation. Set up your own project using the guide above.",
+    "Wisa is free and open source. You pay providers directly for media generation. Set up your own project using the guide above.",
   related: "Related pages",
   relatedLinks: [
     { href: "/storyboards", label: "AI storyboard generator" },

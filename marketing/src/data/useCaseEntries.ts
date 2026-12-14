@@ -32,10 +32,10 @@ export type UseCaseEntry = {
 export const moviePosterUseCase: UseCaseEntry = {
   slug: "movie-poster",
   route: "/use-cases/movie-poster",
-  howToName: "How to generate movie posters with AI in NodeTool",
+  howToName: "How to generate movie posters with AI in Wisa",
   howToDescription:
     "Turn a title, a genre, and an audience into a creative strategy, a batch of plot concepts, and a set of cinematic movie posters on one canvas.",
-  tools: ["NodeTool", "Gemini 3.1 Pro Preview", "GPT Image-2"],
+  tools: ["Wisa", "Gemini 3.1 Pro Preview", "GPT Image-2"],
   steps: [
     {
       title: "Set the brief",
@@ -62,12 +62,12 @@ export const moviePosterUseCase: UseCaseEntry = {
     {
       question: "How do you generate a movie poster with AI?",
       answer:
-        "In NodeTool it takes four nodes: enter the title, genre, and audience; an agent writes the creative strategy; a list generator turns it into distinct plot concepts; an image model renders each concept as a full theatrical poster, title, tagline, and billing block included.",
+        "In Wisa it takes four nodes: enter the title, genre, and audience; an agent writes the creative strategy; a list generator turns it into distinct plot concepts; an image model renders each concept as a full theatrical poster, title, tagline, and billing block included.",
     },
     {
       question: "Is there a free AI movie poster generator?",
       answer:
-        "NodeTool is open source and free to download for macOS, Windows, and Linux, and the Movie Posters workflow ships with it. Each run calls a text model and an image model with your own provider keys, so the provider bills you for the renders and NodeTool adds nothing on top.",
+        "Wisa is open source and free to download for macOS, Windows, and Linux, and the Movie Posters workflow ships with it. Each run calls a text model and an image model with your own provider keys, so the provider bills you for the renders and Wisa adds nothing on top.",
     },
     {
       question: "What is a billing block, and does the AI poster include one?",
@@ -95,11 +95,11 @@ export const moviePosterUseCase: UseCaseEntry = {
 export const movieTrailerUseCase: UseCaseEntry = {
   slug: "movie-trailer",
   route: "/use-cases/movie-trailer",
-  howToName: "How to generate a movie trailer with AI in NodeTool",
+  howToName: "How to generate a movie trailer with AI in Wisa",
   howToDescription:
     "Turn one logline into a storyboard, a still on every card, animated clips, and a finished cut on the timeline.",
   tools: [
-    "NodeTool",
+    "Wisa",
     "Gemini 3.1 Pro Preview",
     "GPT Image-2",
     "Veo 3.1 Preview",
@@ -131,7 +131,7 @@ export const movieTrailerUseCase: UseCaseEntry = {
     {
       question: "How do you make a movie trailer with AI?",
       answer:
-        "Write a logline, a visual style, and a shot count. NodeTool's storyboard turns that into a card per shot with action and camera notes, renders a still on each card, animates the ones you approve into clips, and sends the board to the timeline where you trim, score, and export the cut.",
+        "Write a logline, a visual style, and a shot count. Wisa's storyboard turns that into a card per shot with action and camera notes, renders a still on each card, animates the ones you approve into clips, and sends the board to the timeline where you trim, score, and export the cut.",
     },
     {
       question: "Which models does this use?",
@@ -146,7 +146,7 @@ export const movieTrailerUseCase: UseCaseEntry = {
     {
       question: "Do I need a video editor to cut the trailer?",
       answer:
-        "No. The timeline is built in. The approved clips land on a track in shot order, and you trim, reorder, lay music and voice underneath, and export a finished video without leaving NodeTool.",
+        "No. The timeline is built in. The approved clips land on a track in shot order, and you trim, reorder, lay music and voice underneath, and export a finished video without leaving Wisa.",
     },
   ],
 };
@@ -154,11 +154,11 @@ export const movieTrailerUseCase: UseCaseEntry = {
 export const documentaryTeaserUseCase: UseCaseEntry = {
   slug: "documentary-teaser",
   route: "/use-cases/documentary-teaser",
-  howToName: "How to generate a documentary teaser with AI in NodeTool",
+  howToName: "How to generate a documentary teaser with AI in Wisa",
   howToDescription:
     "Turn one sentence about the film into a storyboard, a still on every card, animated clips, and a finished cut on the timeline.",
   tools: [
-    "NodeTool",
+    "Wisa",
     "A reasoning model",
     "An image model",
     "A video model",
@@ -190,7 +190,7 @@ export const documentaryTeaserUseCase: UseCaseEntry = {
     {
       question: "How do you make a documentary teaser with AI?",
       answer:
-        "Write the premise, the visual style, and a shot count. NodeTool's storyboard turns that into a card per shot with action and camera notes, renders a still on each card, animates the ones you approve into clips, and sends the board to the timeline where you trim, narrate, score, and export the cut.",
+        "Write the premise, the visual style, and a shot count. Wisa's storyboard turns that into a card per shot with action and camera notes, renders a still on each card, animates the ones you approve into clips, and sends the board to the timeline where you trim, narrate, score, and export the cut.",
     },
     {
       question: "Which models does this use?",
@@ -205,7 +205,7 @@ export const documentaryTeaserUseCase: UseCaseEntry = {
     {
       question: "Do I need a video editor to cut the teaser?",
       answer:
-        "No. The timeline is built in. The approved clips land on a track in shot order, and you trim, reorder, lay narration and music underneath, and export a finished video without leaving NodeTool.",
+        "No. The timeline is built in. The approved clips land on a track in shot order, and you trim, reorder, lay narration and music underneath, and export a finished video without leaving Wisa.",
     },
   ],
 };
@@ -213,10 +213,10 @@ export const documentaryTeaserUseCase: UseCaseEntry = {
 export const productVideoUseCase: UseCaseEntry = {
   slug: "product-video",
   route: "/use-cases/product-video",
-  howToName: "How to generate a product video from one photo in NodeTool",
+  howToName: "How to generate a product video from one photo in Wisa",
   howToDescription:
     "Turn a campaign brief and a single product photo into a cinematic 16:9 product video on one canvas.",
-  tools: ["NodeTool", "Gemini 3.1 Pro Preview", "Veo 3.1 Preview"],
+  tools: ["Wisa", "Gemini 3.1 Pro Preview", "Veo 3.1 Preview"],
   steps: [
     {
       title: "Feed in the campaign",

@@ -68,7 +68,7 @@ function runSteps(entry: TemplateEntry) {
     .map((t) => t.label);
   return [
     {
-      title: "Download NodeTool Studio",
+      title: "Download Wisa",
       body: "Install the free desktop app for macOS, Windows, or Linux. It runs on your own machine, no account required to start.",
     },
     {
@@ -104,12 +104,12 @@ export default async function TemplatePage({
   const recipes = recipesUsingTemplate(entry.slug, recipeEntries);
   const summary =
     entry.summary ||
-    `${entry.name} is a ready-to-run NodeTool workflow. Open it in Studio, connect your keys, and run it — then edit any node to make it yours.`;
+    `${entry.name} is a ready-to-run Wisa workflow. Open it in Wisa, connect your keys, and run it — then edit any node to make it yours.`;
 
   const howToLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: `How to run the ${entry.name} workflow in NodeTool`,
+    name: `How to run the ${entry.name} workflow in Wisa`,
     description: summary,
     step: steps.map((s, i) => ({
       "@type": "HowToStep",
@@ -121,7 +121,7 @@ export default async function TemplatePage({
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Related NodeTool templates",
+    name: "Related Wisa templates",
     itemListElement: related.map((r, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -339,7 +339,7 @@ export default async function TemplatePage({
               Run {entry.name} on your machine
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-400">
-              Free, open source, and yours to run. Download Studio, open the
+              Free, open source, and yours to run. Download Wisa, open the
               template, and run it with your own keys.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

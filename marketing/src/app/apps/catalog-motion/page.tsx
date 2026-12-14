@@ -287,7 +287,7 @@ export default function CatalogMotionPage() {
                 </a>
               </div>
               <p className="mt-5 text-sm text-slate-500">
-                Ships in Studio as two example apps: Catalog Motion and Catalog
+                Ships in Wisa as two example apps: Catalog Motion and Catalog
                 Motion with References. Runs on your own provider keys.
               </p>
             </motion.div>
@@ -574,7 +574,7 @@ export default function CatalogMotionPage() {
               Animate your catalog
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-400">
-              Download Studio for macOS, Windows or Linux, open Catalog Motion
+              Download Wisa for macOS, Windows or Linux, open Catalog Motion
               from the example apps, and test one row of your own CSV.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

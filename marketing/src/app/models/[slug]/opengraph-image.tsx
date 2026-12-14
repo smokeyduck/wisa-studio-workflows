@@ -5,7 +5,7 @@ import {
   modelComparisonEntries,
 } from "@/data/modelComparisonEntries";
 
-export const alt = "NodeTool model";
+export const alt = "Wisa model";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -27,7 +27,7 @@ export default async function Image({
     return ogImage(`${model.name}`, model.tagline, {
       image: "screen_canvas.png",
       accent: model.accent as OgAccent,
-      eyebrow: `${model.vendor} · in NodeTool`,
+      eyebrow: `${model.vendor} · in Wisa`,
     });
   }
   const comparison = comparisonBySlug(slug);
@@ -42,7 +42,7 @@ export default async function Image({
       }
     );
   }
-  return ogImage("NodeTool models", "Run any model in a visual AI workflow.", {
+  return ogImage("Wisa models", "Run any model in a visual AI workflow.", {
     image: "screen_canvas.png",
     accent: "blue",
   });

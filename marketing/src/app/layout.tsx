@@ -50,7 +50,7 @@ const jetBrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "NodeTool | Open-source AI film studio, agents, node workflows",
+  title: "Wisa | Open-source AI film studio, agents, node workflows",
   description:
     "Open-source AI film studio with agents and node workflows. Write a brief, approve stills before paying for video, edit on a multi-track timeline, and run on your own keys.",
   metadataBase: new URL("https://nodetool.ai"),
@@ -91,11 +91,11 @@ export const metadata: Metadata = {
     other: [{ rel: "manifest", url: "/site.webmanifest" }],
   },
   openGraph: {
-    title: "NodeTool | Open-source AI film studio, agents, node workflows",
+    title: "Wisa | Open-source AI film studio, agents, node workflows",
     description:
       "Open-source AI film studio with agents and node workflows. Write a brief, approve stills before paying for video, edit on a multi-track timeline, and run on your own keys.",
     url: "https://nodetool.ai",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     images: DEFAULT_OG_IMAGES,
     locale: "en_US",
     type: "website",

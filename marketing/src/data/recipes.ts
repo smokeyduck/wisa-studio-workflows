@@ -57,7 +57,7 @@ export interface RecipeStep {
   alternative: RecipeStepAlternative | null;
 }
 
-/** A provider key the chain needs, with the env var NodeTool reads. */
+/** A provider key the chain needs, with the env var Wisa reads. */
 export interface RecipeKey {
   provider: string;
   env: string;

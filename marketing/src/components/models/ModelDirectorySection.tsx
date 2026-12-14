@@ -14,7 +14,7 @@ const LIST_ID = "all-models-list";
 const CANONICAL_KINDS: CanonicalModel["kind"][] = ["video", "image", "audio"];
 
 /**
- * Every model id NodeTool ships a definition for. Models Artificial Analysis
+ * Every model id Wisa ships a definition for. Models Artificial Analysis
  * ranks come first, one card per canonical model id with the provider routes
  * that serve it. The remaining ids follow, grouped by kind and provider.
  */
@@ -31,7 +31,7 @@ export default function ModelDirectorySection() {
       </h2>
       <p className="mt-3 max-w-2xl text-slate-400">
         {counts.models.toLocaleString()} model ids across {counts.providers}{" "}
-        providers, from the model catalogs that ship with NodeTool.{" "}
+        providers, from the model catalogs that ship with Wisa.{" "}
         {counts.canonical} models are listed under their{" "}
         <a
           href="https://artificialanalysis.ai"

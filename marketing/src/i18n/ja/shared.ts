@@ -12,6 +12,6 @@ export const HOSTED_PROVIDERS = "fal、Replicate、Kie.ai、Together AI、OpenAI
 
 export const PLAN_LINE = "StudioでChatGPT、Claude、Geminiのプランにサインインして、エージェントをそのプランで動かせます。";
 
-export const COST_LINE = "Studioは無料です。プロバイダーの公開価格で、プロバイダーに直接支払います。自分のキーを使う場合、NodeToolは何も上乗せしません。";
+export const COST_LINE = "Studioは無料です。プロバイダーの公開価格で、プロバイダーに直接支払います。自分のキーを使う場合、Wisaは何も上乗せしません。";
 
 export const OPEN_SOURCE_LINE = "無料のオープンソース（AGPL-3.0）。macOS、Windows、Linuxに対応しています。";

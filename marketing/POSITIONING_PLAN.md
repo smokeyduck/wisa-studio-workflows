@@ -1,7 +1,7 @@
-# NodeTool Positioning Strategy & Execution Plan
+# Wisa Positioning Strategy & Execution Plan
 
 Consolidated from the positioning, use-case, landing-page, asset, and rollout
-work sessions (August 2026). This is the single reference for how NodeTool is
+work sessions (August 2026). This is the single reference for how Wisa is
 positioned, who it is for, what the website says, and what ships in the next
 two weeks. Companion docs: [docs/BRAND.md](../docs/BRAND.md) (brand and verbal
 guidelines — voice, messaging pillars, lexicon), [NARRATIVE.md](NARRATIVE.md)
@@ -39,13 +39,13 @@ Competing products cover one corner each:
 - **ComfyUI** — deep diffusion control, but image-centric, no timeline, no
   voice casting, no app builder, hard to run headless or share.
 
-NodeTool's position is the gap between them: **deep generative media
+Wisa's position is the gap between them: **deep generative media
 production combined with programmable, deterministic workflow automation**.
 
 ### Category anchor and pitch
 
 - **Category:** the open-source agent-first creative workspace.
-- **Elevator pitch:** NodeTool is the open-source platform where creative
+- **Elevator pitch:** Wisa is the open-source platform where creative
   teams, developers, and marketers orchestrate generative AI models,
   deterministic media editors (timelines, sketches, scripts, 3D), and web
   automations into reproducible workflows and standalone mini-apps.
@@ -81,10 +81,10 @@ Audience-specific taglines:
 ### The moat, in three claims
 
 1. **Agents drive real editors, not chat.** A chatbot leaves a transcript;
-   a NodeTool agent places timeline clips, masks sketch layers, casts voices —
+   a Wisa agent places timeline clips, masks sketch layers, casts voices —
    and the user can take the wheel at any moment.
 2. **Deterministic control is built in.** Production needs exact trims,
-   exact colors, exact timing; NodeTool pairs every generative step with
+   exact colors, exact timing; Wisa pairs every generative step with
    programmatic post-processing.
 3. **BYOK economics.** No credit markup: users pay FAL, Replicate, KIE,
    OpenAI, and the rest at list price. When a provider drops its price, the
@@ -159,7 +159,7 @@ The homepage compares against one competitor set: the **closed AI studios**
 (Runway, LTX Studio, Figma Weave, Flora). That is who a production
 team is choosing between. The other columns feed `/alternatives/*` pages.
 
-| Dimension | NodeTool | Closed AI studios (Runway, LTX Studio, Figma Weave) | ComfyUI | Zapier / Make / n8n | Langflow / Flowise / Dify |
+| Dimension | Wisa | Closed AI studios (Runway, LTX Studio, Figma Weave) | ComfyUI | Zapier / Make / n8n | Langflow / Flowise / Dify |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Media depth | Full suite: video, audio, image, text, 3D, with editors | Image and video, one vendor's editors | Diffusion images; little native editing | Text/JSON payloads | Media as URL attachments |
 | Models | Every major provider, switch in one click | The list they picked | Diffusion models | None | LLMs |
@@ -173,12 +173,12 @@ team is choosing between. The other columns feed `/alternatives/*` pages.
 
 Comparison-page punchlines:
 
-- **vs ComfyUI:** "ComfyUI is an image generator. NodeTool is the whole
+- **vs ComfyUI:** "ComfyUI is an image generator. Wisa is the whole
   studio." (No timeline, no voice casting, no app builder, Python environment
   wrangling.)
 - **vs Zapier/Make/n8n:** "Built for pixels and waveforms, not just JSON."
 - **vs the closed studios (Runway, LTX Studio, Figma Weave):** "They make the
-  film. Then they keep it. NodeTool hands the project back, on your keys."
+  film. Then they keep it. Wisa hands the project back, on your keys."
 - **vs Langflow/Flowise/Dify:** "True multimodal execution, not text chains
   with attachments."
 
@@ -224,7 +224,7 @@ pins; that file wins when the two drift.
   work alongside you. Let them build and revise workflows, then inspect and
   edit the results yourself. Your project keeps the brief, assets, and edits
   together.
-- **CTAs:** `Download NodeTool Studio (Free)` / `Try Instant Cloud Alpha`
+- **CTAs:** `Download Wisa (Free)` / `Try Instant Cloud Alpha`
 - **Visual:** interactive or looping 3-state demo — brief prompt → agent
   builds storyboard, casts voices, places clips on the timeline → finished
   video playback with captions.
@@ -250,7 +250,7 @@ category in titles, metadata, and schema, per NARRATIVE.md.
    split view; note the agent QA pass (validated bindings, simulated clicks)
    and single-file bundle distribution.
 2. **MCP support** — currently an FAQ item. Give it a badge and a section:
-   "Drive NodeTool from Claude, Cursor, or your terminal — 120+ creative
+   "Drive Wisa from Claude, Cursor, or your terminal — 120+ creative
    tools over MCP."
 
 ### Use cases as recipe cards
@@ -268,7 +268,7 @@ carrying a real cost estimate (verify numbers before publishing):
 
 Replace the static cost-dashboard screenshot with an interactive calculator:
 sliders for monthly image/video/voice volume, side-by-side totals for a
-typical multi-SaaS stack vs. wholesale API cost through NodeTool, and an
+typical multi-SaaS stack vs. wholesale API cost through Wisa, and an
 animated savings readout. Callout: *"When a provider drops their API price,
 your cost drops immediately."* All stack prices must be sourced and dated.
 
@@ -307,7 +307,7 @@ bundle, and a tutorial card:
 ### Developer and brand assets
 
 - MCP architecture diagram (SVG, dark theme): Claude Desktop / Cursor /
-  terminal → NodeTool MCP server → studio tools and execution engine.
+  terminal → Wisa MCP server → studio tools and execution engine.
 - Headless flow code card: `@nodetool-ai/sandbox-flow` pipeline in ~5 lines.
 - GitHub README banner (1280×640) with badges: AGPL-3.0, Local-First, BYOK,
   MCP-Ready.
@@ -381,7 +381,7 @@ repo changes the artwork in the same diff.
 - [x] BYOK ROI calculator — `ByokCalculator`, client-side, per-line model
       breakdown. Unit prices come from `calculatorPricing.generated.ts`, which
       `scripts/generate-calculator-pricing.mjs` reads out of the GenSpend
-      catalog NodeTool bills a run against, so the page cannot quote a price
+      catalog Wisa bills a run against, so the page cannot quote a price
       the product does not charge. The credit side is Figma Weave's own
       published plans and per-model generation counts (`weavePricing.ts`, with
       the URL and the date they were read), and the workload is priced through
@@ -555,7 +555,7 @@ a bundle was shown to fail it.
       `calculator_interaction`, `recipe_clone_click`, `github_star_click`
 - [ ] README rewrite with new badges and feature GIFs
 - [ ] Product Hunt launch, X/LinkedIn teardown thread ("the five-tool creative
-      AI stack is broken"), Discord workshop on driving NodeTool over MCP
+      AI stack is broken"), Discord workshop on driving Wisa over MCP
 
 ### Launch-day priority (if only four things ship)
 
@@ -573,12 +573,12 @@ a bundle was shown to fail it.
    clones in one click.
 2. **Replace-your-stack narrative.** Side-by-side cost and time comparisons
    against the multi-subscription stack, backed by the calculator.
-3. **Developer flywheel.** Position NodeTool as the creative execution backend
+3. **Developer flywheel.** Position Wisa as the creative execution backend
    for the agent ecosystem: "give your coding agent the ability to generate
    and edit video," promoted through the MCP server and GitHub.
 4. **Benchmark authority.** An un-gated live leaderboard
    (`nodetool.ai/leaderboard`) comparing cost, latency, and adherence across
-   video and image models establishes NodeTool as the neutral routing layer.
+   video and image models establishes Wisa as the neutral routing layer.
 
 ---
 

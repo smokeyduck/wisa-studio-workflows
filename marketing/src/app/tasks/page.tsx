@@ -26,7 +26,7 @@ export default function TasksHub() {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "NodeTool AI tasks",
+    name: "Wisa AI tasks",
     itemListElement: taskEntries.map((t, i) => ({
       "@type": "ListItem",
       position: i + 1,

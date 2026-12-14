@@ -4,16 +4,16 @@ import type { LocalizedPageContent } from "@/i18n/content";
  * Translates /alternatives/higgsfield (competitorEntries.ts, the comparison
  * template with the AI filmmaking visuals and the preset map). Left out, as
  * on the Figma Weave page, because they carry prices: the credit-cost table,
- * the plan prices in the table and the "Is NodeTool cheaper" answer. Also
+ * the plan prices in the table and the "Is Wisa cheaper" answer. Also
  * left out: the stage screenshots, the Camera Move starter card, the links
  * of the preset map (template pages are English) and the related list.
  */
 export const higgsfield: LocalizedPageContent = {
   route: "/alternatives/higgsfield",
   name: "Higgsfieldとの比較",
-  title: "Higgsfieldの代替：編集できるAI動画ワークフロー | NodeTool",
+  title: "Higgsfieldの代替：編集できるAI動画ワークフロー | Wisa",
   description:
-    "AI動画制作でHiggsfieldとNodeToolを比較します。Cinema Studioとホスト型のクレジットか、自分のプロバイダーアカウントで動く、編集できるワークフローか。",
+    "AI動画制作でHiggsfieldとWisaを比較します。Cinema Studioとホスト型のクレジットか、自分のプロバイダーアカウントで動く、編集できるワークフローか。",
   hero: {
     kicker: "Higgsfieldの代替",
     h1: "自分のキーで動かす、オープンソースのHiggsfield代替。",
@@ -23,7 +23,7 @@ export const higgsfield: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
+      alt: "Wisa：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
       caption: "一つの企画が、ビートシート、再利用できるキャストの参照、静止画とクリップの絵コンテ、マルチトラックの編集になります。",
     },
   },
@@ -54,10 +54,10 @@ export const higgsfield: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとHiggsfield",
+      title: "WisaとHiggsfield",
       intro:
-        "Higgsfieldは、AI動画、キャラクター、広告のためのホスト型プリセットスタジオです。NodeToolは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
-      head: ["機能", "Higgsfield", "NodeTool"],
+        "Higgsfieldは、AI動画、キャラクター、広告のためのホスト型プリセットスタジオです。Wisaは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
+      head: ["機能", "Higgsfield", "Wisa"],
       rows: [
         ["ライセンスとソース", "プロプライエタリなSaaS", "GitHubで公開、AGPL-3.0のオープンソース"],
         ["動く場所", "ブラウザのみ（Higgsfieldのクラウド）", "macOS、Windows、Linuxのデスクトップ、Dockerでのセルフホスト、またはCloudアルファ"],
@@ -71,14 +71,14 @@ export const higgsfield: LocalizedPageContent = {
         ["タイムラインエディター", "単一クリップのトリム", "動画、音声、テキスト、効果音のマルチトラックのタイムライン、キーフレームのカーブ付き"],
         ["バッチと自動化", "利用規約で自動利用を禁止。MCPとCLIはクレジットを消費", "ForEachのバッチノード、CLIランナー、REST/WebSocket API、コマンド一つで入るMCP"],
       ],
-      note: "Higgsfieldの料金はhiggsfield.ai/pricingで確認してください。NodeToolの費用は料金のページにあります。",
+      note: "Higgsfieldの料金はhiggsfield.ai/pricingで確認してください。Wisaの費用は料金のページにあります。",
     },
     {
       kind: "table",
       id: "presets",
-      title: "HiggsfieldのプリセットとNodeToolのテンプレート",
-      intro: "Higgsfieldでよく使うプリセットに対応する、NodeToolのテンプレートです。どのテンプレートも、編集できるグラフとして開きます。",
-      head: ["Higgsfieldのプリセット", "NodeToolのテンプレート"],
+      title: "HiggsfieldのプリセットとWisaのテンプレート",
+      intro: "Higgsfieldでよく使うプリセットに対応する、Wisaのテンプレートです。どのテンプレートも、編集できるグラフとして開きます。",
+      head: ["Higgsfieldのプリセット", "Wisaのテンプレート"],
       rows: [
         ["Cinema Studioのカメラワーク", "Camera Move"],
         ["Cinema Studioのマルチアングルテスト", "Camera Move Contact Sheet"],
@@ -100,7 +100,7 @@ export const higgsfield: LocalizedPageContent = {
       title: "Higgsfieldが向いているとき",
       body: [
         "Higgsfieldは、一つのクリップを速く作るためのツールです。Cinema Studioのプリセットを選び、サブスクリプションのクレジットを使って、MP4をダウンロードします。ProプランではNano Banana ProとKling 3.0を割安に提供しています。",
-        "NodeToolは、パイプラインを自分で持ちたいクリエイターと制作チームのためのツールです。カメラワーク、キャラクターシート、リップシンク、URLから広告へのテンプレートは、どれも編集できるグラフとして開き、50のSKUにまとめて実行したり、マルチトラックのタイムラインで編集したり、ローカルで費用ゼロで動かしたりできます。HiggsfieldのモデルとNodeToolのワークフローのどちらかを選ぶ必要もありません。NodeToolには、Higgsfieldの80のAPIエンドポイント（Soul 2とCinema Studioを含む）を扱うプロバイダーパックがあり、fal、Replicate、OpenAI、ローカルモデルと並べて、NodeToolのグラフの中でHiggsfieldを呼び出せます。",
+        "Wisaは、パイプラインを自分で持ちたいクリエイターと制作チームのためのツールです。カメラワーク、キャラクターシート、リップシンク、URLから広告へのテンプレートは、どれも編集できるグラフとして開き、50のSKUにまとめて実行したり、マルチトラックのタイムラインで編集したり、ローカルで費用ゼロで動かしたりできます。HiggsfieldのモデルとWisaのワークフローのどちらかを選ぶ必要もありません。Wisaには、Higgsfieldの80のAPIエンドポイント（Soul 2とCinema Studioを含む）を扱うプロバイダーパックがあり、fal、Replicate、OpenAI、ローカルモデルと並べて、Wisaのグラフの中でHiggsfieldを呼び出せます。",
       ],
       links: [{ label: "料金を見る", href: "/pricing" }],
     },
@@ -109,19 +109,19 @@ export const higgsfield: LocalizedPageContent = {
     heading: "よくある質問",
     items: [
       {
-        question: "HiggsfieldのSoulやCinema StudioのモデルをNodeToolの中で使えますか？",
+        question: "HiggsfieldのSoulやCinema StudioのモデルをWisaの中で使えますか？",
         answer:
-          "はい。NodeToolには、Higgsfieldの80のAPIエンドポイントを扱う公式のプロバイダーパック（@nodetool-ai/higgsfield-nodes）があり、Soul 2、Cinema Studio、モーショントランスファー、Marketing Studio Imageを含みます。StudioでHiggsfieldのAPIキーをつなぎ、それらのノードを絵コンテ、バッチのループ、タイムラインに直接組み込めます。",
+          "はい。Wisaには、Higgsfieldの80のAPIエンドポイントを扱う公式のプロバイダーパック（@nodetool-ai/higgsfield-nodes）があり、Soul 2、Cinema Studio、モーショントランスファー、Marketing Studio Imageを含みます。StudioでHiggsfieldのAPIキーをつなぎ、それらのノードを絵コンテ、バッチのループ、タイムラインに直接組み込めます。",
       },
       {
-        question: "HiggsfieldとNodeToolでは、自動化はどう違いますか？",
+        question: "HiggsfieldとWisaでは、自動化はどう違いますか？",
         answer:
-          "HiggsfieldにはREST API、MCP、CLIがあり、いずれも生成ごとのクレジットで課金されます（Webサイトの「Unlimited」キャンペーンはAPI、MCP、CLIには適用されません）。また、利用規約はWebアプリでの自動ボットやスクレイピングを禁止しています。NodeToolはAGPL-3.0のライセンスで、自動化を前提に作られています。ForEachノードでバッチを実行し、nodetool CLIでワークフローを画面なしで実行し、nodetool-mcp installでClaude CodeやCodexをつなげます。",
+          "HiggsfieldにはREST API、MCP、CLIがあり、いずれも生成ごとのクレジットで課金されます（Webサイトの「Unlimited」キャンペーンはAPI、MCP、CLIには適用されません）。また、利用規約はWebアプリでの自動ボットやスクレイピングを禁止しています。WisaはAGPL-3.0のライセンスで、自動化を前提に作られています。ForEachノードでバッチを実行し、nodetool CLIでワークフローを画面なしで実行し、nodetool-mcp installでClaude CodeやCodexをつなげます。",
       },
       {
-        question: "NodeToolはHiggsfieldと提携していますか？",
+        question: "WisaはHiggsfieldと提携していますか？",
         answer:
-          "いいえ。Higgsfield、Cinema Studio、SoulはHiggsfield AI Inc.の商標です。NodeToolは独立したオープンソースのプロジェクトで、Higgsfield AI Inc.とは提携しておらず、承認も受けていません。",
+          "いいえ。Higgsfield、Cinema Studio、SoulはHiggsfield AI Inc.の商標です。Wisaは独立したオープンソースのプロジェクトで、Higgsfield AI Inc.とは提携しておらず、承認も受けていません。",
       },
     ],
   },

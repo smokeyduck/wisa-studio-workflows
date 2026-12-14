@@ -10,9 +10,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const lmStudio: LocalizedPageContent = {
   route: "/alternatives/lm-studio",
   name: "LM Studioとの比較",
-  title: "LM Studioの代替：ローカルLLMをワークフローに | NodeTool",
+  title: "LM Studioの代替：ローカルLLMをワークフローに | Wisa",
   description:
-    "LM Studioの代わりになるローカル型・オープンソースのツールを比較します。NodeToolはローカルモデルを、エージェント、ドキュメント検索、メディア生成のワークフローにつなげます。",
+    "LM Studioの代わりになるローカル型・オープンソースのツールを比較します。Wisaはローカルモデルを、エージェント、ドキュメント検索、メディア生成のワークフローにつなげます。",
   hero: {
     kicker: "LM Studioの代替",
     h1: "ローカルモデルを、チャットの先へ。",
@@ -22,7 +22,7 @@ export const lmStudio: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "NodeToolのワークフローをつなぎます。型が合わないエッジは拒否され、五つのショットがFor Each、Text To Image、Image To Video、Collect、Concatenate Videoを通って一つのカットになり、その後に画像モデルが差し替えられます",
+      alt: "Wisaのワークフローをつなぎます。型が合わないエッジは拒否され、五つのショットがFor Each、Text To Image、Image To Video、Collect、Concatenate Videoを通って一つのカットになり、その後に画像モデルが差し替えられます",
       caption: "ノードは手でつなぐことも、エージェントにグラフを作らせることもできます。型の合わない接続は実行前に検出され、モデルはその場で差し替えられます。",
     },
   },
@@ -53,10 +53,10 @@ export const lmStudio: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとLM Studio",
+      title: "WisaとLM Studio",
       intro:
-        "LM Studioは、デスクトップ向けのローカル言語モデル実行環境です。NodeToolは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
-      head: ["機能", "LM Studio", "NodeTool"],
+        "LM Studioは、デスクトップ向けのローカル言語モデル実行環境です。Wisaは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
+      head: ["機能", "LM Studio", "Wisa"],
       rows: [
         ["ローカル言語モデルのチャットとモデルブラウザ", "専用設計で完成度が高い", "Ollama、MLX、llama.cpp経由で対応"],
         ["OpenAI互換のローカルサーバー", "はい", "プロバイダー連携経由"],
@@ -73,8 +73,8 @@ export const lmStudio: LocalizedPageContent = {
       title: "LM Studioが向いているとき",
       body: [
         "ローカルモデルをダウンロードし、ドキュメントとチャットし、MCPツールをつなぎ、OpenAI互換のエンドポイントを提供したいなら、LM Studioのほうが特化した選択肢です。",
-        "NodeToolは、ローカルモデルをビジュアルなワークフローの中で、検索、画像、動画、音声のステップと並べて使えます。エージェントがそのワークフローを作成して修正でき、エディターは生成したメディアを編集できるプロジェクトとして保持します。",
-        "LM Studioもドキュメント検索とMCPツールに対応していますが、デスクトップの画面はローカルモデルのチャットと提供が中心です。NodeToolは、編集できるクリエイティブなワークフローとメディア制作が中心です。",
+        "Wisaは、ローカルモデルをビジュアルなワークフローの中で、検索、画像、動画、音声のステップと並べて使えます。エージェントがそのワークフローを作成して修正でき、エディターは生成したメディアを編集できるプロジェクトとして保持します。",
+        "LM Studioもドキュメント検索とMCPツールに対応していますが、デスクトップの画面はローカルモデルのチャットと提供が中心です。Wisaは、編集できるクリエイティブなワークフローとメディア制作が中心です。",
       ],
       links: [
         { label: "LM Studioのドキュメントチャット", href: "https://lmstudio.ai/docs/app/basics/rag" },
@@ -86,19 +86,19 @@ export const lmStudio: LocalizedPageContent = {
     heading: "よくある質問",
     items: [
       {
-        question: "NodeToolとLM Studioの違いは何ですか？",
+        question: "WisaとLM Studioの違いは何ですか？",
         answer:
-          "LM Studioは、ローカルのGGUF言語モデルを動かすことに特化したデスクトップアプリで、モデルブラウザ、チャット画面、OpenAI互換のローカルサーバーを備えています。NodeToolはオープンソースのビジュアルキャンバスで、ローカルモデルもOllama、MLX、llama.cpp経由で動かせます。さらに、画像、動画、音楽を生成し、モデルを軸にしたエージェントやドキュメント検索のワークフローを組み立てられます。",
+          "LM Studioは、ローカルのGGUF言語モデルを動かすことに特化したデスクトップアプリで、モデルブラウザ、チャット画面、OpenAI互換のローカルサーバーを備えています。Wisaはオープンソースのビジュアルキャンバスで、ローカルモデルもOllama、MLX、llama.cpp経由で動かせます。さらに、画像、動画、音楽を生成し、モデルを軸にしたエージェントやドキュメント検索のワークフローを組み立てられます。",
       },
       {
-        question: "ローカルモデルにはLM StudioとNodeToolのどちらを使うべきですか？",
+        question: "ローカルモデルにはLM StudioとWisaのどちらを使うべきですか？",
         answer:
-          "ローカル言語モデルをダウンロードしてチャットしたい、またはOpenAI互換のエンドポイントで提供したいだけなら、LM Studioのほうが特化したツールです。ローカル（とクラウド）のモデルを使って、検索、エージェント、メディア生成などのワークフローを組みたいなら、NodeToolがそのためのキャンバスです。",
+          "ローカル言語モデルをダウンロードしてチャットしたい、またはOpenAI互換のエンドポイントで提供したいだけなら、LM Studioのほうが特化したツールです。ローカル（とクラウド）のモデルを使って、検索、エージェント、メディア生成などのワークフローを組みたいなら、Wisaがそのためのキャンバスです。",
       },
       {
-        question: "NodeToolはオープンソースですか？",
+        question: "Wisaはオープンソースですか？",
         answer:
-          "はい。NodeToolはAGPL-3.0のオープンソースで、macOS、Windows、Linuxのデスクトップアプリとして動きます。LM Studioは無料ですが、プロプライエタリです。",
+          "はい。WisaはAGPL-3.0のオープンソースで、macOS、Windows、Linuxのデスクトップアプリとして動きます。LM Studioは無料ですが、プロプライエタリです。",
       },
     ],
   },

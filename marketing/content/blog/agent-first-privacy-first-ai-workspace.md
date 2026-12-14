@@ -1,11 +1,11 @@
 ---
 title: "The agent-first, privacy-first AI workspace — what it means in practice"
-description: "Agent-first means the whole app is the toolbelt, not a chat panel bolted on. Privacy-first means your keys, files, and workflows stay yours. Here is how both work in NodeTool."
+description: "Agent-first means the whole app is the toolbelt, not a chat panel bolted on. Privacy-first means your keys, files, and workflows stay yours. Here is how both work in Wisa."
 headline: "What an agent-first, privacy-first AI workspace actually means"
 excerpt: "Two claims that are easy to print on a landing page and hard to build. What each one costs to do properly, and how to check whether a tool has done it."
 tag: Deep dive
 date: 2026-08-04
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: violet
 ogImage: screen_chat.png
 priority: 0.7
@@ -18,7 +18,7 @@ Two phrases show up on a lot of AI landing pages right now: *agent-first* and *p
 
 The common pattern is a chat panel docked to the side of an editor. You describe what you want, the model writes back instructions, and you carry them out by hand. That is an assistant. It helps, and it is not what agent-first means.
 
-Agent-first means the application was built as a set of tools an agent can call, and the human UI and the agent use the same set. In NodeTool that is around 120 tools spanning the node canvas, the layered sketch pad, the storyboard, the multi-track video timeline, the script editor, the 3D scene, and the app builder. If you can click it, an agent can drive it: add a node and wire it, paint on a layer and set its blend mode, cut and retime a clip, revise a shot, voice a script line, place a widget.
+Agent-first means the application was built as a set of tools an agent can call, and the human UI and the agent use the same set. In Wisa that is around 120 tools spanning the node canvas, the layered sketch pad, the storyboard, the multi-track video timeline, the script editor, the 3D scene, and the app builder. If you can click it, an agent can drive it: add a node and wire it, paint on a layer and set its blend mode, cut and retime a clip, revise a shot, voice a script line, place a widget.
 
 The consequence is what the agent leaves behind. Ask for a pipeline and you get a workflow — nodes, edges, model selections — sitting on a canvas you can open, read, edit, and rerun. Not a hidden chain. Not a prompt someone else owns. If the agent made a choice you dislike, you change that node.
 
@@ -34,20 +34,20 @@ An agent that can build but not check its work produces confident garbage. The p
 
 ### Bring your own agent
 
-Because the toolbelt is a real interface rather than an internal shortcut, it is exposed over MCP. Point Claude Desktop, Claude Code, Codex, or any MCP-aware agent at NodeTool and it gets the same tools the built-in chat uses. That is the strongest evidence that agent-first is structural here and not a feature name: the agent is swappable, including for one built by someone else.
+Because the toolbelt is a real interface rather than an internal shortcut, it is exposed over MCP. Point Claude Desktop, Claude Code, Codex, or any MCP-aware agent at Wisa and it gets the same tools the built-in chat uses. That is the strongest evidence that agent-first is structural here and not a feature name: the agent is swappable, including for one built by someone else.
 
 ## Privacy-first means no extra hop
 
 The second phrase gets abused harder. Plenty of tools that call hosted models on their own servers describe themselves as private. Be concrete about what is actually being claimed.
 
-In NodeTool:
+In Wisa:
 
-- **Your keys are yours.** You paste provider API keys and they are stored locally by the desktop app. Calls go from your machine to the provider you chose. NodeTool does not proxy them, does not run models on its own servers, and does not sit in the billing path.
+- **Your keys are yours.** You paste provider API keys and they are stored locally by the desktop app. Calls go from your machine to the provider you chose. Wisa does not proxy them, does not run models on its own servers, and does not sit in the billing path.
 - **Your files are yours.** Workflows, assets, and the vector store live on your disk. The document search index is a local SQLite database, not a hosted service.
 - **Local inference is a first-class option.** Ollama, MLX on Apple Silicon, llama.cpp, vLLM, and LM Studio are model providers like any other. A workflow whose model nodes all point at local models runs with nothing leaving the machine.
-- **The source is AGPL-3.0.** Nothing is held back for a paid tier. NodeTool Cloud is managed hosting of the same code, and you can self-host it any time.
+- **The source is AGPL-3.0.** Nothing is held back for a paid tier. Wisa Cloud is managed hosting of the same code, and you can self-host it any time.
 
-And the honest boundary, because a privacy claim without one is a marketing claim: if you point a node at a hosted model, that call leaves your machine and the provider's terms apply. What NodeTool controls is that there is no additional hop, no additional retention, and no vendor between you and the model you chose. What runs locally is what you decide to run locally.
+And the honest boundary, because a privacy claim without one is a marketing claim: if you point a node at a hosted model, that call leaves your machine and the provider's terms apply. What Wisa controls is that there is no additional hop, no additional retention, and no vendor between you and the model you chose. What runs locally is what you decide to run locally.
 
 ### Why pricing and privacy are the same question
 
@@ -76,9 +76,9 @@ Four questions that cut through the copy:
 3. **Whose key made that call?** If you cannot see the key or the provider's own invoice, there is a middleman.
 4. **What happens if the company disappears?** If the answer is not "I keep running the same software", the workspace was never yours.
 
-NodeTool's answers are: a workflow on a canvas; yes, and it is the same CLI you use; yours; and you keep running it, because it is AGPL-3.0 and already on your machine.
+Wisa's answers are: a workflow on a canvas; yes, and it is the same CLI you use; yours; and you keep running it, because it is AGPL-3.0 and already on your machine.
 
-If you want to check that rather than take it on faith, [download Studio](/studio), open a [template](/templates), and watch which machine does what.
+If you want to check that rather than take it on faith, [download Wisa](/studio), open a [template](/templates), and watch which machine does what.
 
 ## FAQ
 
@@ -94,13 +94,13 @@ Yes. The toolbelt is exposed over MCP, so Claude Desktop, Claude Code, Codex, or
 
 No, and any tool claiming otherwise while calling hosted models is misleading you. It means the workspace does not add a hop: your keys are stored locally, your files and workflows sit on your disk, and calls go straight to the provider you chose. Choosing local models through Ollama, MLX, or llama.cpp is what makes a run fully offline.
 
-### What happens to my workflows if NodeTool disappears?
+### What happens to my workflows if Wisa disappears?
 
-They stay on your disk, and the source is AGPL-3.0. You can self-host the same code NodeTool Cloud runs, export workflows and their assets as a portable bundle, and keep working. That is the point of the license, not a footnote to it.
+They stay on your disk, and the source is AGPL-3.0. You can self-host the same code Wisa Cloud runs, export workflows and their assets as a portable bundle, and keep working. That is the point of the license, not a footnote to it.
 
 ## Read next
 
-- [Agents in NodeTool](/agents) — The toolbelt, and what it can drive.
+- [Agents in Wisa](/agents) — The toolbelt, and what it can drive.
 - [Local-first](/solutions/local-first) — Running with nothing leaving the machine.
 - [Pricing](/pricing) — Your keys, provider prices, no credits.
 - [Templates](/templates) — Runnable starting points.

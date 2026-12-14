@@ -4,12 +4,12 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const download: LocalizedPageContent = {
   route: "/download",
   name: "ダウンロード",
-  title: "NodeTool Studioをダウンロード（無料・Mac／Windows／Linux）",
+  title: "Wisaをダウンロード（無料・Mac／Windows／Linux）",
   description:
-    "NodeTool Studioは無料のオープンソース（AGPL-3.0）デスクトップアプリです。macOS、Windows、Linuxに対応し、プロジェクト、APIキー、ファイルは自分のPCに残ります。",
+    "Wisaは無料のオープンソース（AGPL-3.0）デスクトップアプリです。macOS、Windows、Linuxに対応し、プロジェクト、APIキー、ファイルは自分のPCに残ります。",
   hero: {
     kicker: "ダウンロード",
-    h1: "NodeTool Studioをダウンロード。",
+    h1: "Wisaをダウンロード。",
     lead: "デスクトップ版のスタジオです。無料のオープンソースで、ライセンスはAGPL-3.0。プロジェクト、キー、ファイルはあなたのコンピューターに残ります。",
     primary: { label: "インストーラーを選ぶ", href: "#installers" },
   },
@@ -18,7 +18,7 @@ export const download: LocalizedPageContent = {
       kind: "installers",
       id: "installers",
       title: "お使いのコンピューターに合うビルドを選んでください。",
-      intro: "インストールしたくない場合は、NodeTool Cloudが同じワークスペースをブラウザのタブで動かします。アルファ版なので、本格的な作業にはStudioを使ってください。",
+      intro: "インストールしたくない場合は、Wisa Cloudが同じワークスペースをブラウザのタブで動かします。アルファ版なので、本格的な作業にはStudioを使ってください。",
     },
     {
       kind: "cards",
@@ -45,7 +45,7 @@ export const download: LocalizedPageContent = {
       title: "初めて開くとき。",
       head: ["OS", "手順"],
       rows: [
-        ["macOS", ".dmgを開き、NodeToolを「アプリケーション」にドラッグします。「アプリケーション」からNodeToolを開き、初回起動のメッセージを確認します。"],
+        ["macOS", ".dmgを開き、Wisaを「アプリケーション」にドラッグします。「アプリケーション」からWisaを開き、初回起動のメッセージを確認します。"],
         ["Windows", ".exeのインストーラーを実行し、インストール先を選びます。新しいビルドではSmartScreenの警告が出ることがあります。「詳細情報」を選んでから「実行」を選んでください。"],
         ["Linux", "AppImageに実行権限を付けます：chmod +x Nodetool-*.AppImage。そのまま実行するか、同じリリースのFlatpakをインストールします。"],
       ],
@@ -67,7 +67,7 @@ export const download: LocalizedPageContent = {
   ],
   closing: {
     title: "無料のオープンソース。入れてすぐ使えます。",
-    body: "StudioはNodeToolの完成版です。Cloudはインストール不要のプレビュー版で、アルファ段階です。",
+    body: "StudioはWisaの完成版です。Cloudはインストール不要のプレビュー版で、アルファ段階です。",
     primary: { label: "インストーラーを選ぶ", href: "#installers" },
     secondary: { label: "ブラウザで試す（アルファ版）", href: "https://app.nodetool.ai" },
   },

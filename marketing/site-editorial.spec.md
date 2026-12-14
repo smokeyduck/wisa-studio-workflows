@@ -20,9 +20,9 @@ breaks a rule here fixes the rule or the page in the same PR.
 3. **Show the change, not the capability.** Do not write a paragraph saying
    a project is editable. Show one shot, line, or frame changed while the rest
    stays, and say what changed.
-4. **No unbacked social proof.** A claim about who uses NodeTool needs a
+4. **No unbacked social proof.** A claim about who uses Wisa needs a
    named person or team, their work, and a link. Without them, say that
-   NodeTool is open source and link to GitHub and Discord. Banned without that
+   Wisa is open source and link to GitHub and Discord. Banned without that
    evidence: "Made with working creatives", "Made with marketing teams",
    "Always on brand", and any line of the same shape.
 5. **Honest limits.** Every product and comparison page keeps one concrete
@@ -44,7 +44,7 @@ breaks a rule here fixes the rule or the page in the same PR.
 | `/developers` | Programmatic use: MCP, CLI, HTTP, and a real asset pipeline. | The sprite session with filenames and terminal output, the MCP install, the run endpoint | The harness loop and validation (`/agents`), filmmaking copy, plan explanation |
 | `/solutions/local-first` | A workflow that runs on a local model with the network off. | The Private Assistant run on Ollama, the model memory table, what stays local and what stops offline | Film production, the editor tour, plan explanation, hosted model lists |
 | `/indian-languages` | Voice, transcribe and caption in Indian languages on a Sarvam key. | The Sarvam voice and transcription language lists, the script-to-captions steps, the dub and vertical-cut templates | Plan and key explanations (one line links `/pricing`), the film pitch, model lists |
-| `/pricing` | What NodeTool costs, plans and keys. | `SubscriptionSection`, the calculator | Owner of the plan, keys, and cost facts |
+| `/pricing` | What Wisa costs, plans and keys. | `SubscriptionSection`, the calculator | Owner of the plan, keys, and cost facts |
 | `/models` | Which models run, hosted and local. | The generated model directory | Owner of the model facts |
 | `/alternatives/*` | The trade-off against one named tool. | One feature table, the three product stages | Summary paragraphs that repeat the table, the full comparison directory (the footer and `/alternatives` carry it) |
 
@@ -69,7 +69,7 @@ Six blocks, in order:
    started from, its shot count and length (`StoryboardTeaser` with
    `showBrief`). Add a cost only when the render recorded one.
 4. **Testimonials.** Right after the films, while the reader has just seen
-   what NodeTool makes. `TestimonialsSection` shows quotes from named people
+   what Wisa makes. `TestimonialsSection` shows quotes from named people
    and teams, verbatim, each with a photo or logo and a link where they gave
    one. The quotes live in `src/data/testimonials.ts`. `/studio` and
    `/agents` show the same section before their setup and spec blocks.

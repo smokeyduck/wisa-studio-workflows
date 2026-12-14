@@ -35,12 +35,12 @@ export async function generateMetadata({
   const cat = getIdeaCategory(slug);
   if (!cat) return {};
   return {
-    title: `${cat.label} workflow ideas — NodeTool`,
+    title: `${cat.label} workflow ideas — Wisa`,
     description: cat.description,
     alternates: { canonical: cat.route },
     openGraph: {
       images: DEFAULT_OG_IMAGES,
-      title: `${cat.label} workflow ideas — NodeTool`,
+      title: `${cat.label} workflow ideas — Wisa`,
       description: cat.description,
       url: `${BASE_URL}${cat.route}`,
       type: "website",
@@ -167,7 +167,7 @@ export default async function IdeaCategoryPage({
             Build any of these on the canvas
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            Every idea here ships as an example workflow. Download Studio and open
+            Every idea here ships as an example workflow. Download Wisa and open
             it in one click.
           </p>
           <div className="mt-8 flex justify-center">

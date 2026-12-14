@@ -101,7 +101,7 @@ function cli(args, stdoutFile) {
 /**
  * Sniff a media format from its leading bytes.
  *
- * Not from the extension: NodeTool's ImageRef carries no mime type, and the
+ * Not from the extension: Wisa's ImageRef carries no mime type, and the
  * Replicate path hands back WebP bytes for a node whose output is just
  * "image". Writing those to `.png` and declaring `image/png` downstream is how
  * a later provider ends up answering "File type not supported".

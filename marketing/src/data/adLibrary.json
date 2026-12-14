@@ -12,7 +12,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "3\u20135 transparent product cutouts",
@@ -271,7 +271,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "3\u20135 aligned transparent product cutouts",
@@ -527,7 +527,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "One hub icon or authorized representative image",
@@ -789,7 +789,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "Clean UI crop or approved screen recording",
@@ -1053,7 +1053,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "3\u20135 licensed footage clips with crop room",
@@ -1311,7 +1311,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "3 high-resolution images",
@@ -1570,7 +1570,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "One contextual footage shot or product still",
@@ -1829,7 +1829,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "4\u20138 original/simplified UI cards",
@@ -1952,7 +1952,7 @@
     ],
     "variants": [
       "6 s: clutter 1.5 s, collapse 0.5 s, result 2 s, CTA 2 s.",
-      "NodeTool adaptation: scattered deliverables resolve into one editable project."
+      "Wisa adaptation: scattered deliverables resolve into one editable project."
     ],
     "output_qa_times_ms": [
       0,
@@ -2095,7 +2095,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "One 4\u20136 s licensed/generated motion module or simple native scene",
@@ -2358,7 +2358,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "Licensed/original 3D animation, or 6\u20139 flat icon tiles",
@@ -2619,7 +2619,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "Original/licensed hero artwork with separable layers",
@@ -2876,7 +2876,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "An original anchor glyph/icon",
@@ -2994,7 +2994,7 @@
     ],
     "variants": [
       "6 s: two worlds only.",
-      "For NodeTool: an editable project icon stays fixed as image, video and audio outputs change around it."
+      "For Wisa: an editable project icon stays fixed as image, video and audio outputs change around it."
     ],
     "output_qa_times_ms": [
       0,
@@ -3131,7 +3131,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "Original simple shape or licensed character layers",
@@ -3391,7 +3391,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "High-resolution product macro and full-product still, or original rendered clip",
@@ -3653,7 +3653,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "Original output image/video",
@@ -3773,7 +3773,7 @@
       "For angled screens, use a verified perspective path or pre-rendered asset."
     ],
     "variants": [
-      "NodeTool: show an actual generated/editable output inside the real application frame.",
+      "Wisa: show an actual generated/editable output inside the real application frame.",
       "Square: reduce empty vertical space, preserving frame alignment."
     ],
     "output_qa_times_ms": [
@@ -3913,7 +3913,7 @@
       "4:5",
       "1:1"
     ],
-    "timing_status": "Beat timing rendered as a NodeTool timeline; recheck it with your own assets.",
+    "timing_status": "Beat timing rendered as a Wisa timeline; recheck it with your own assets.",
     "creative_status": "Reusable motion concept with generated illustrative stills. Use approved product assets and claims for production.",
     "assets_required": [
       "3\u20134 approved capability icons",

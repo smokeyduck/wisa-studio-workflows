@@ -5,7 +5,7 @@
     "productionRun": {
       "proofTitle": "勢いを、そのまま持ち歩く。",
       "summary": "すっきりしたカップの参照画像一枚が、躍動感のあるローンチの世界観、二つのソーシャル向けサイズ、範囲を決めた修正になります。",
-      "provider": "NodeTool から AtlasCloud 経由で GPT Image 2.5 Sunburst を使い、キャンペーン画像の生成と修正を行いました。",
+      "provider": "Wisa から AtlasCloud 経由で GPT Image 2.5 Sunburst を使い、キャンペーン画像の生成と修正を行いました。",
       "hero": {
         "alt": "琥珀色の山の朝焼けの下、鏡のような水面の上のコバルトの台に置かれたオリーブ色のトラベルカップ。"
       },
@@ -24,7 +24,7 @@
       "inputs": [
         "はっきり写った商品画像一枚",
         "任意のキャンペーンの方向づけ、または参照画像",
-        "NodeTool で設定した言語モデルと画像モデル"
+        "Wisa で設定した言語モデルと画像モデル"
       ],
       "note": "メインビジュアルは AtlasCloud 経由の GPT Image 2.5 Sunburst で生成しました。正方形、ストーリー、修正版、商品だけの参照フレームは、対応する GPT Image 2.5 の編集モデルで作っています。カップはデモ用の架空の商品で、コピーはすべて生成画像の外に置き、編集できるままにしています。",
       "steps": [
@@ -192,7 +192,7 @@
     "productionRun": {
       "proofTitle": "一日が始まる前のひととき。",
       "summary": "淹れたてのコーヒーを注ぎ、静かなひとときを過ごし、カップを手に出かける。三つのショットで朝の習慣を追います。",
-      "provider": "冒頭と退場のショットは Dreamina から提供。中間のショットは Fal 経由の Seedance 2.0 で生成。NodeTool で編集し、AtlasCloud で 2K に高画質化しました。",
+      "provider": "冒頭と退場のショットは Dreamina から提供。中間のショットは Fal 経由の Seedance 2.0 で生成。Wisa で編集し、AtlasCloud で 2K に高画質化しました。",
       "hero": {
         "alt": "やわらかな光のキッチンでオリーブ色のトラベルカップを持つ女性。"
       },
@@ -206,13 +206,13 @@
     },
     "guide": {
       "stages": ["アイデア", "ストーリー", "エンティティ", "ルック"],
-      "introduction": "三つのショットを計画し、人物と商品を固定してクリップをレンダリングし、NodeTool で広告を仕上げます。",
+      "introduction": "三つのショットを計画し、人物と商品を固定してクリップをレンダリングし、Wisa で広告を仕上げます。",
       "inputs": [
         "はっきり写った商品写真",
         "人物と場所の参照",
         "画像モデルと動画モデル"
       ],
-      "note": "冒頭と退場のショットは Dreamina、中間のショットは Seedance 2.0 によるものです。編集と音は NodeTool で仕上げました。",
+      "note": "冒頭と退場のショットは Dreamina、中間のショットは Seedance 2.0 によるものです。編集と音は Wisa で仕上げました。",
       "steps": [
         {
           "phase": "ガイド付き設定",
@@ -279,7 +279,7 @@
     "productionRun": {
       "proofTitle": "言葉を確認する。声を一行だけ直す。",
       "summary": "英語のプレゼンターを、スペイン語の声に差し替えました。翻訳を編集し、セリフを一行ずつ録り直せます。",
-      "provider": "NodeTool から FAL、Replicate、AtlasCloud を使ってメディアを生成",
+      "provider": "Wisa から FAL、Replicate、AtlasCloud を使ってメディアを生成",
       "hero": {
         "alt": "同じ短い台本の英語版とスペイン語版を並べた、合成のプレゼンター。"
       },
@@ -394,7 +394,7 @@
     "productionRun": {
       "proofTitle": "一枚の商品参照からカタログ一式を作る。",
       "summary": "一枚の商品写真を、切り抜き、スタジオ写真、季節のシーンに展開します。",
-      "provider": "NodeTool から FAL を使ってメディアを生成",
+      "provider": "Wisa から FAL を使ってメディアを生成",
       "hero": {
         "alt": "切り抜き、スタジオの商品画像、冬のシーン、モーションのフレームで見せる Olive Travel Cup。"
       },
@@ -512,9 +512,9 @@
     "productionRun": {
       "proofTitle": "六つのフレームで語るミステリー。",
       "summary": "The Next Tide。共通のキャスト、ロケーション、小道具を持つ六ショットの絵コンテです。",
-      "provider": "NodeTool から FAL を使って参照画像と音声テイクを生成",
+      "provider": "Wisa から FAL を使って参照画像と音声テイクを生成",
       "hero": {
-        "alt": "The Next Tide の六ショットの絵コンテを表示した NodeTool の Storyboard 画面。"
+        "alt": "The Next Tide の六ショットの絵コンテを表示した Wisa の Storyboard 画面。"
       },
       "card": {
         "alt": "The Next Tide の六ショットの絵コンテ全体。"

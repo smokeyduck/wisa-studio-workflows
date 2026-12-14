@@ -102,7 +102,7 @@ export default function CostDashboardSection() {
             See what every run actually costs
           </h3>
           <p className="mt-4 text-lg leading-relaxed text-slate-300">
-            NodeTool records what each step costs and adds it up by workflow,
+            Wisa records what each step costs and adds it up by workflow,
             provider, or model. Because you bring your own keys and pay
             providers directly, with no token markups, these are the amounts you
             are actually billed.
@@ -376,7 +376,7 @@ export default function CostDashboardSection() {
             },
             {
               title: "No markup",
-              body: "Pay OpenAI, fal.ai, and the rest directly with your own keys. NodeTool takes no cut.",
+              body: "Pay OpenAI, fal.ai, and the rest directly with your own keys. Wisa takes no cut.",
             },
             {
               title: "Export anytime",

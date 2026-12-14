@@ -25,7 +25,7 @@ const svg = String.raw`<svg width="1200" height="1200" viewBox="0 0 1200 1200" x
   </text>
   <line x1="64" y1="1050" x2="1136" y2="1050" stroke="#66734f" stroke-width="3"/>
   <text x="64" y="1116" fill="#f1f3ec" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600">Directed Campaign Kit</text>
-  <text x="1136" y="1116" text-anchor="end" fill="#dce3d4" font-family="Arial, Helvetica, sans-serif" font-size="22">NodeTool</text>
+  <text x="1136" y="1116" text-anchor="end" fill="#dce3d4" font-family="Arial, Helvetica, sans-serif" font-size="22">Wisa</text>
 </svg>`;
 
 await sharp(source)

@@ -11,13 +11,13 @@ import { faqByCategory, faqEntries } from "@/data/faqEntries";
 import { DEFAULT_OG_IMAGES } from "@/lib/defaultOgImage";
 
 export const metadata: Metadata = {
-  title: "NodeTool FAQ — the agent-first creative workspace",
+  title: "Wisa FAQ — the agent-first creative workspace",
   description:
     "Answers about getting started, costs, provider accounts, local models, and the differences between Studio and Cloud.",
   alternates: { canonical: "/faq" },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "NodeTool FAQ",
+    title: "Wisa FAQ",
     description:
       "Pricing with your own keys, Studio compared with Cloud, supported models, comparisons, and a short glossary.",
     url: "https://nodetool.ai/faq",
@@ -116,7 +116,7 @@ export default function FaqHubPage() {
             </table>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
-            Provider charges and subscription limits are separate from NodeTool’s
+            Provider charges and subscription limits are separate from Wisa’s
             price. Cloud is in alpha, and moving projects between editions may
             not preserve every feature.
           </p>

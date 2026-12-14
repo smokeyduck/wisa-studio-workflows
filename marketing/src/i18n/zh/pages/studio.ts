@@ -5,19 +5,19 @@ import { CN_PROVIDERS, HF_NOTE, LOCAL_RUNTIMES, MAINLAND_KEYS, OPEN_SOURCE_LINE 
 export const studio: LocalizedPageContent = {
   route: "/studio",
   name: "Studio 桌面版",
-  title: "NodeTool Studio | 用 AI 智能体创作，项目保存在本地",
+  title: "Wisa | 用 AI 智能体创作，项目保存在本地",
   description:
-    "NodeTool 免费开源的桌面应用，支持 macOS、Windows 和 Linux。智能体在 NodeTool 的编辑器中生成图像、视频、音频和文本，项目保存在你的电脑上。可使用 DeepSeek、通义千问、智谱 GLM 或本地模型。",
+    "Wisa 免费开源的桌面应用，支持 macOS、Windows 和 Linux。智能体在 Wisa 的编辑器中生成图像、视频、音频和文本，项目保存在你的电脑上。可使用 DeepSeek、通义千问、智谱 GLM 或本地模型。",
   hero: {
-    kicker: "NodeTool Studio · 桌面版",
+    kicker: "Wisa · 桌面版",
     h1: "和 AI 智能体一起创作。项目保存在本地。",
-    lead: "Studio 是免费的 NodeTool 桌面应用。AI 智能体在 NodeTool 的编辑器里生成图像、视频、音频和文本。你可以修改任何镜头、重写一句台词，或调整工作流。项目保存在你自己的电脑上。",
+    lead: "Studio 是免费的 Wisa 桌面应用。AI 智能体在 Wisa 的编辑器里生成图像、视频、音频和文本。你可以修改任何镜头、重写一句台词，或调整工作流。项目保存在你自己的电脑上。",
     note: `${OPEN_SOURCE_LINE}推荐用于正式项目。`,
     secondary: { label: "看看各个编辑器", href: "#editors" },
     media: {
       kind: "reel",
       base: "/hero-sizzle",
-      alt: "NodeTool Studio：一份简报在智能体对话、故事板、节点画布、草图、剧本和时间线中变成一个项目",
+      alt: "Wisa：一份简报在智能体对话、故事板、节点画布、草图、剧本和时间线中变成一个项目",
       caption: "在桌面应用中录制：智能体规划故事板，生成并比较镜头，绘画，录制配音，剪辑视频。",
     },
   },
@@ -41,10 +41,10 @@ export const studio: LocalizedPageContent = {
       id: "timelines",
       title: "每部影片都是一条可以打开的时间线。",
       body: [
-        "这些短片都是用 NodeTool 制作的。每一部都是一个项目，而不是一个压平的视频文件：在 Studio 中打开它，就能修改场景、文字和动画。",
+        "这些短片都是用 Wisa 制作的。每一部都是一个项目，而不是一个压平的视频文件：在 Studio 中打开它，就能修改场景、文字和动画。",
         "在 Studio 中，从标志菜单打开“示例”，选择“时间线”，找到一部影片，然后选择“打开可编辑时间线”。",
       ],
-      links: [{ label: "观看用 NodeTool 制作的影片", href: "/storyboards" }],
+      links: [{ label: "观看用 Wisa 制作的影片", href: "/storyboards" }],
     },
     {
       kind: "text",
@@ -65,7 +65,7 @@ export const studio: LocalizedPageContent = {
         src: "/screen_model_manager.webp",
         width: 1600,
         height: 1089,
-        alt: "NodeTool 模型管理器，显示本地可用的模型",
+        alt: "Wisa 模型管理器，显示本地可用的模型",
         caption: "用模型管理器下载本地模型，或连接你的服务商账号。",
       },
     },
@@ -89,14 +89,14 @@ export const studio: LocalizedPageContent = {
       {
         question: "Studio 和 Cloud 应该选哪个？",
         answer:
-          "长期工作请选择 Studio：它把项目保存在你的电脑上，支持在线服务商和本地模型，可在 macOS、Windows 和 Linux 上运行。想不安装就在浏览器里试用 NodeTool，可以选择 Cloud。Cloud 处于 alpha 阶段，两个版本之间的项目迁移尚未完成。",
+          "长期工作请选择 Studio：它把项目保存在你的电脑上，支持在线服务商和本地模型，可在 macOS、Windows 和 Linux 上运行。想不安装就在浏览器里试用 Wisa，可以选择 Cloud。Cloud 处于 alpha 阶段，两个版本之间的项目迁移尚未完成。",
       },
       {
-        question: "NodeTool 是本地优先、注重隐私的吗？",
-        answer: `NodeTool Studio 把工作区、工作流、文件和你配置的凭据保存在你的电脑上。受支持的开放权重模型可以通过 ${LOCAL_RUNTIMES} 在本地运行。调用托管模型时，请求会离开你的电脑，发送到相应的服务商。`,
+        question: "Wisa 是本地优先、注重隐私的吗？",
+        answer: `Wisa 把工作区、工作流、文件和你配置的凭据保存在你的电脑上。受支持的开放权重模型可以通过 ${LOCAL_RUNTIMES} 在本地运行。调用托管模型时，请求会离开你的电脑，发送到相应的服务商。`,
       },
       {
-        question: "运行 NodeTool 需要 GPU 吗？",
+        question: "运行 Wisa 需要 GPU 吗？",
         answer:
           "不需要。Studio 可以使用托管服务商，模型在服务商的硬件上运行。只有当你选择在自己的电脑上运行受支持的开放权重模型时，才需要考虑 GPU。具体要求取决于模型和运行环境，较小的模型可以在 CPU 上以较慢的速度运行。",
       },

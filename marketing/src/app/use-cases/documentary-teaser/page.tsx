@@ -287,7 +287,7 @@ export default function DocumentaryTeaserUseCase() {
                 Six cards on the board
               </h2>
               <p className="mt-4 text-lg text-slate-400 leading-relaxed">
-                This is a single run of the board, straight out of NodeTool. Each
+                This is a single run of the board, straight out of Wisa. Each
                 card holds one beat, the prompt behind it, the still that prompt
                 rendered, and the length of the clip it became. Re-roll a card
                 you don&apos;t like — stills cost cents, and the rest of the

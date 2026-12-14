@@ -37,7 +37,7 @@ export function languageMetadata(locale: LanguageCode): Metadata {
       title: page.title,
       description: page.description,
       url: `https://nodetool.ai${page.path}`,
-      siteName: "NodeTool",
+      siteName: "Wisa",
       locale: page.ogLocale,
       alternateLocale: ["en_US"],
       type: "website",

@@ -2,9 +2,9 @@ import JsonLd from "../../components/JsonLd";
 import type { Metadata } from "next";
 import { languageAlternates } from "@/i18n/routes";
 
-const TITLE = "NodeTool Studio | Make media with an AI agent. Keep every project.";
+const TITLE = "Wisa | Make media with an AI agent. Keep every project.";
 const DESCRIPTION =
-  "NodeTool Studio is the free desktop app for macOS, Windows, and Linux. An agent builds the project, you edit any shot, and the files stay on your computer.";
+  "Wisa is the free desktop app for macOS, Windows, and Linux. An agent builds the project, you edit any shot, and the files stay on your computer.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     languages: languageAlternates("/studio"),
   },
   keywords: [
-    "NodeTool Studio",
+    "Wisa",
     "agent-first desktop app",
     "local AI agent",
     "local AI workflows",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/studio",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },
@@ -54,16 +54,16 @@ export default function StudioLayout({
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "NodeTool Studio",
+          name: "Wisa",
           description:
-            "The recommended production edition of NodeTool for macOS, Windows, and Linux, with editable projects and support for local models and remote providers.",
+            "The recommended production edition of Wisa for macOS, Windows, and Linux, with editable projects and support for local models and remote providers.",
           applicationCategory: "MultimediaApplication",
           operatingSystem: "macOS, Windows, Linux",
           url: "https://nodetool.ai/studio",
           downloadUrl: "https://github.com/nodetool-ai/nodetool/releases",
           license: "https://github.com/nodetool-ai/nodetool/blob/main/LICENSE.txt",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          author: { "@type": "Organization", name: "NodeTool", url: "https://nodetool.ai" },
+          author: { "@type": "Organization", name: "Wisa", url: "https://nodetool.ai" },
         }}
       />
       <JsonLd
@@ -72,7 +72,7 @@ export default function StudioLayout({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://nodetool.ai" },
-            { "@type": "ListItem", position: 2, name: "Studio", item: "https://nodetool.ai/studio" },
+            { "@type": "ListItem", position: 2, name: "Wisa", item: "https://nodetool.ai/studio" },
           ],
         }}
       />

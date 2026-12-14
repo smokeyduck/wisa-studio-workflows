@@ -18,7 +18,7 @@ export const recipePresentation = [
       summary:
         "One clean cup reference becomes a kinetic launch world, two social formats, and a bounded revision.",
       provider:
-        "GPT Image 2.5 Sunburst generated and revised the campaign through AtlasCloud in NodeTool.",
+        "GPT Image 2.5 Sunburst generated and revised the campaign through AtlasCloud in Wisa.",
       hero: {
         src: `${campaignRoot}/hero-1280.webp`,
         alt: "Olive travel cup on a cobalt platform above mirrored water at an amber mountain sunrise.",
@@ -118,7 +118,7 @@ export const recipePresentation = [
       summary:
         "Fresh coffee pours, she takes a quiet moment, then heads out with her cup. Three shots follow one morning ritual.",
       provider:
-        "Opening and exit supplied from Dreamina. Middle shot generated with Seedance 2.0 via Fal. Edited in NodeTool, then enhanced to 2K with AtlasCloud.",
+        "Opening and exit supplied from Dreamina. Middle shot generated with Seedance 2.0 via Fal. Edited in Wisa, then enhanced to 2K with AtlasCloud.",
       hero: {
         src: `${commercialRoot}/card-1280.webp`,
         alt: "Woman holding an olive travel cup in a softly lit kitchen.",
@@ -143,7 +143,7 @@ export const recipePresentation = [
       },
       supportedClaims: [
         "The opening shows coffee filling the cup. The closing shot follows the woman out through her front door.",
-        "The approved four-second middle shot is preserved between the two new shots in an editable NodeTool timeline.",
+        "The approved four-second middle shot is preserved between the two new shots in an editable Wisa timeline.",
         "The final MP4 was enhanced to 2560×1440 with AtlasCloud, runs for 13 seconds at 24 fps, and includes balanced stereo location sound."
       ],
       essentialLimitation:
@@ -163,7 +163,7 @@ export const recipePresentation = [
       proofTitle: "Review the words. Revise one voice line.",
       summary:
         "An English presenter, revoiced in Spanish. Edit the translation and revise individual voice lines.",
-      provider: "Media generated with FAL, Replicate, and AtlasCloud through NodeTool",
+      provider: "Media generated with FAL, Replicate, and AtlasCloud through Wisa",
       hero: {
         src: `${runRoot}/multilingual-video-dubber/recipe-card.webp`,
         alt: "Synthetic presenter with English and Spanish versions of the same short script."
@@ -211,7 +211,7 @@ export const recipePresentation = [
       proofTitle: "Build a catalogue set from one product reference.",
       summary:
         "Turn one product photo into a cutout, studio shots, and seasonal scenes.",
-      provider: "Media generated with FAL through NodeTool",
+      provider: "Media generated with FAL through Wisa",
       hero: {
         src: `${runRoot}/ecommerce-sku-visual-factory/recipe-card.webp`,
         alt: "Olive Travel Cup shown as a cutout, studio product image, winter scene, and motion frame."
@@ -260,10 +260,10 @@ export const recipePresentation = [
       summary:
         "The Next Tide: a six-shot storyboard with a shared cast, locations, and props.",
       provider:
-        "Reference images and voice takes generated with FAL through NodeTool",
+        "Reference images and voice takes generated with FAL through Wisa",
       hero: {
         src: `${runRoot}/storyboard-to-trailer/recipe-card.webp`,
-        alt: "NodeTool Storyboard view showing the six-shot board for The Next Tide."
+        alt: "Wisa Storyboard view showing the six-shot board for The Next Tide."
       },
       card: {
         src: `${runRoot}/storyboard-to-trailer/storyboard-board.jpg`,

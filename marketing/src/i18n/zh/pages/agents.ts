@@ -5,13 +5,13 @@ import { CN_PROVIDERS, LOCAL_RUNTIMES } from "../shared";
 export const agents: LocalizedPageContent = {
   route: "/agents",
   name: "智能体",
-  title: "NodeTool 智能体 | 开源创作框架，给智能体创作工具",
+  title: "Wisa 智能体 | 开源创作框架，给智能体创作工具",
   description:
-    "给 AI 智能体创建和编辑图像、视频、音频和工作流的工具。使用 NodeTool 内置智能体，或通过 MCP 连接 Claude Code、Codex 或 Cursor。检查它的每一步，随时接手。",
+    "给 AI 智能体创建和编辑图像、视频、音频和工作流的工具。使用 Wisa 内置智能体，或通过 MCP 连接 Claude Code、Codex 或 Cursor。检查它的每一步，随时接手。",
   hero: {
     kicker: "开源创作框架",
     h1: "给你的智能体一套创作工具。",
-    lead: "让智能体获得创建和编辑图像、视频、音频和工作流的工具。使用 NodeTool 内置的智能体，或通过 MCP 连接 Claude Code、Codex 或 Cursor。检查它做了什么，需要时随时接手。",
+    lead: "让智能体获得创建和编辑图像、视频、音频和工作流的工具。使用 Wisa 内置的智能体，或通过 MCP 连接 Claude Code、Codex 或 Cursor。检查它做了什么，需要时随时接手。",
     note: `AGPL-3.0 开源 · 你的模型和密钥 · MCP、CLI 和 API。内置智能体可以使用 ${CN_PROVIDERS} 的 API 密钥，或本地模型运行。`,
     secondary: { label: "连接你的智能体", href: "/mcp" },
     media: {
@@ -25,7 +25,7 @@ export const agents: LocalizedPageContent = {
       kind: "steps",
       id: "loop",
       title: "搭建、检查、运行、查看、修复。",
-      intro: "下面的工具名称就是 NodeTool MCP 服务器提供给智能体的工具。",
+      intro: "下面的工具名称就是 Wisa MCP 服务器提供给智能体的工具。",
       steps: [
         { title: "搭建", meta: "create_workflow", body: "智能体添加节点、选择模型、连接节点图。保存工作流之前，它会检查所选的服务商和模型是否存在。" },
         { title: "检查", meta: "validate_workflow", body: "在调用任何模型之前，先检查工作流中的错误。" },
@@ -93,7 +93,7 @@ export const agents: LocalizedPageContent = {
       head: ["项目", "说明"],
       rows: [
         ["模型", `托管模型使用你自己的密钥，例如 ${CN_PROVIDERS}。本地模型通过 ${LOCAL_RUNTIMES} 运行。`],
-        ["费用", "服务商官方价格。使用你的密钥时 NodeTool 不加任何费用。"],
+        ["费用", "服务商官方价格。使用你的密钥时 Wisa 不加任何费用。"],
         ["源代码", "开源，AGPL-3.0。项目是你硬盘上的文件。"],
       ],
     },
@@ -102,25 +102,25 @@ export const agents: LocalizedPageContent = {
     heading: "动手之前的问题",
     items: [
       {
-        question: "NodeTool 的“智能体优先”是什么意思？",
+        question: "Wisa 的“智能体优先”是什么意思？",
         answer:
-          "智能体编辑的就是你在 NodeTool 中打开的项目，包括故事板、时间线和工作流。你可以查看它的工具调用、结果和错误，然后自己接手。外部编程智能体也可以通过 MCP 使用 NodeTool。",
+          "智能体编辑的就是你在 Wisa 中打开的项目，包括故事板、时间线和工作流。你可以查看它的工具调用、结果和错误，然后自己接手。外部编程智能体也可以通过 MCP 使用 Wisa。",
       },
       {
         question: "什么是创作框架？",
         answer:
-          "创作框架为 AI 智能体提供工具、编辑器、模型访问和操作记录。NodeTool 把这些提供给内置智能体，以及通过 MCP 连接的编程智能体。它们的工作保存为你可以编辑的项目和工作流。",
+          "创作框架为 AI 智能体提供工具、编辑器、模型访问和操作记录。Wisa 把这些提供给内置智能体，以及通过 MCP 连接的编程智能体。它们的工作保存为你可以编辑的项目和工作流。",
       },
       {
         question: "什么是规划型智能体？",
         answer:
-          "规划型智能体接收一个目标，把它拆成步骤，为每一步选择模型或工具，按顺序完成并随时调整。在 NodeTool 中，智能体也是画布上的一个节点，它的结果会传给工作流的其余部分。",
+          "规划型智能体接收一个目标，把它拆成步骤，为每一步选择模型或工具，按顺序完成并随时调整。在 Wisa 中，智能体也是画布上的一个节点，它的结果会传给工作流的其余部分。",
       },
     ],
   },
   closing: {
     title: "让智能体搭建你的第一个工作流。",
-    body: "下载 Studio，看智能体搭建一个你可以打开、修改并再次运行的工作流。",
+    body: "下载 Wisa，看智能体搭建一个你可以打开、修改并再次运行的工作流。",
     secondary: { label: "阅读智能体文档", href: "https://docs.nodetool.ai" },
   },
 };

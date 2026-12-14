@@ -144,7 +144,7 @@ export default function ByokCalculator({ compare = false }: ByokCalculatorProps)
               : "What a month costs on your own keys"}
           </h2>
           <p className="text-lg text-slate-300">
-            NodeTool bills you nothing per generation. You hold the keys and
+            Wisa bills you nothing per generation. You hold the keys and
             pay each provider its list price.{" "}
             {compare
               ? `Set a workload and compare it with the same models bought as ${WEAVE_SOURCE.name} credits.`
@@ -362,7 +362,7 @@ export default function ByokCalculator({ compare = false }: ByokCalculatorProps)
                 </span>
               </li>
               <li className="flex items-baseline justify-between gap-3 text-sm pt-2">
-                <span className="text-slate-400">NodeTool Studio</span>
+                <span className="text-slate-400">Wisa</span>
                 <span className="tabular-nums text-emerald-400">$0</span>
               </li>
             </ul>

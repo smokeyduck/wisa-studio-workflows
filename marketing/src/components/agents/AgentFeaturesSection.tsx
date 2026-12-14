@@ -60,7 +60,7 @@ export default function AgentFeaturesSection({
       icon: Sparkles,
       title: "Bring your own agent",
       description:
-        "The full toolbelt is exposed over MCP. Point Claude Desktop, Claude Code, or any MCP-aware agent at NodeTool and it gets the same tools the built-in chat uses: build workflows, run them, read the results.",
+        "The full toolbelt is exposed over MCP. Point Claude Desktop, Claude Code, or any MCP-aware agent at Wisa and it gets the same tools the built-in chat uses: build workflows, run them, read the results.",
       color: "amber",
     },
   ];
@@ -106,7 +106,7 @@ export default function AgentFeaturesSection({
             transition={{ duration: 0.25, delay: 0.05 }}
             className="text-lg text-slate-400 leading-relaxed"
           >
-            Most tools bolted a chat panel onto an editor. NodeTool went the
+            Most tools bolted a chat panel onto an editor. Wisa went the
             other way: the entire app is built as tools an agent can operate.
             Agents don&apos;t just answer questions about your work — they do
             the work, on the same surfaces you use.

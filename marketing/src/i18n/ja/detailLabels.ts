@@ -6,7 +6,7 @@ import type { AdLabels, RecipeLabels, StoryboardLabels } from "@/i18n/detailLabe
 import { JA_STORYBOARD_CATEGORIES } from "./catalog";
 
 export const JA_STORYBOARD_LABELS: StoryboardLabels = {
-  metaTitle: "{title}：AI絵コンテの作例と完成映像 | NodeTool",
+  metaTitle: "{title}：AI絵コンテの作例と完成映像 | Wisa",
   back: "絵コンテ一覧",
   kind: "絵コンテ",
   length: "長さ",
@@ -22,13 +22,13 @@ export const JA_STORYBOARD_LABELS: StoryboardLabels = {
   style: "ビジュアルスタイル",
   openTitle: "ショットを一つ変えて、もう一度レンダリング",
   openBody:
-    "この絵コンテは作例として NodeTool に同梱されています。Studio で開き、どのショットでも指示を書き換えて、新しいバージョンをレンダリングできます。",
+    "この絵コンテは作例として Wisa に同梱されています。Studio で開き、どのショットでも指示を書き換えて、新しいバージョンをレンダリングできます。",
   openLinks: "{editor}でショットがタイムラインになる流れを見るか、{guide}を読んでください。",
   editor: "AI 動画エディター",
   guide: "絵コンテエディターのガイド",
   productLinks: "商品広告については {marketing} をご覧ください。",
   marketing: "AI 広告マーケティング",
-  download: "NodeTool をダウンロード",
+  download: "Wisa をダウンロード",
   more: "ほかの絵コンテ",
   seeAll: "全 {count} 本を見る",
   viewer: {
@@ -48,7 +48,7 @@ export const JA_STORYBOARD_LABELS: StoryboardLabels = {
 };
 
 export const JA_AD_LABELS: AdLabels = {
-  metaTitle: "{title}：動画広告テンプレート | NodeTool",
+  metaTitle: "{title}：動画広告テンプレート | Wisa",
   back: "動画広告テンプレート",
   concept: "テンプレート {n}",
   length: "長さ",
@@ -68,9 +68,9 @@ export const JA_AD_LABELS: AdLabels = {
   layerStack: "レイヤーの重なり",
   layerStackNote: "いちばん上から。",
   formats: "ほかの画面比率への展開",
-  buildTitle: "この広告を NodeTool で作る",
+  buildTitle: "この広告を Wisa で作る",
   buildBody:
-    "このテンプレートはミニアプリとして NodeTool に同梱されています。あなたの画像、ロゴ、コピーから、編集できる {seconds} 秒の縦型広告を作ります。AI が Web サイトからコピーと画像を読み取り、入力内容を提案することもできます。生成動画は一切使いません。",
+    "このテンプレートはミニアプリとして Wisa に同梱されています。あなたの画像、ロゴ、コピーから、編集できる {seconds} 秒の縦型広告を作ります。AI が Web サイトからコピーと画像を読み取り、入力内容を提案することもできます。生成動画は一切使いません。",
   buildLinks: "{miniApps}の仕組みを見る、生成したショットを使う広告は {marketing} を見る、または {editor} で広告の編集を続けられます。",
   miniApps: "ミニアプリ",
   marketing: "AI 広告マーケティング",
@@ -187,8 +187,8 @@ export const JA_AD_LABELS: AdLabels = {
   sequence: {
     beatsTitle: "ビートシート",
     beatsSummary: "{count}ビート・{duration}",
-    film: "{title}、NodeTool のタイムラインでレンダリング",
-    note: "このビートのタイミングどおりに NodeTool のタイムラインでレンダリングしました。ブランド、コピー、数字はすべて架空です。",
+    film: "{title}、Wisa のタイムラインでレンダリング",
+    note: "このビートのタイミングどおりに Wisa のタイムラインでレンダリングしました。ブランド、コピー、数字はすべて架空です。",
     beat: "ビート {n}・",
     motion: "動き",
     sound: "音",
@@ -204,13 +204,13 @@ export const JA_AD_LABELS: AdLabels = {
 
 export const JA_RECIPE_LABELS: RecipeLabels = {
   back: "すべてのレシピ",
-  kicker: "NodeTool の作例プロジェクト",
-  download: "NodeTool Studio をダウンロード",
+  kicker: "Wisa の作例プロジェクト",
+  download: "Wisa をダウンロード",
   seeSteps: "各ステップを見る",
   startScript: "自分の台本から始める",
   startIdea: "自分のアイデアから始める",
   startBody:
-    "NodeTool Studio をインストールし、新しいプロジェクトを作って {entry} を選びます。ブリーフと参照素材を加え、メディアを生成する前にプロバイダーのキーを接続してください。",
+    "Wisa をインストールし、新しいプロジェクトを作って {entry} を選びます。ブリーフと参照素材を加え、メディアを生成する前にプロバイダーのキーを接続してください。",
   footnote:
     "Studio は無料のオープンソースです。メディア生成の費用はプロバイダーに直接支払います。上のガイドに沿って、自分のプロジェクトを組み立ててください。",
   related: "関連ページ",

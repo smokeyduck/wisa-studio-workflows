@@ -18,7 +18,7 @@ export const SPEC_ITEMS = {
   },
   plan: {
     term: "Agent",
-    value: "Runs on your ChatGPT, Claude, or Gemini plan in Studio",
+    value: "Runs on your ChatGPT, Claude, or Gemini plan in Wisa",
     href: "/pricing#subscription",
   },
   models: {
@@ -28,7 +28,7 @@ export const SPEC_ITEMS = {
   },
   cost: {
     term: "Cost",
-    value: "Provider list price. NodeTool adds nothing on your keys",
+    value: "Provider list price. Wisa adds nothing on your keys",
     href: "/pricing",
   },
   source: {

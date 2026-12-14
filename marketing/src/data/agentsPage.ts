@@ -5,7 +5,7 @@
  */
 
 export const AGENTS_LEAD =
-  "NodeTool gives an agent the tools and editors to make images, video, audio, and workflows, and logs every step. Use the built-in agent, or connect Claude Code, Codex, or OpenCode over MCP. Take over whenever you want.";
+  "Wisa gives an agent the tools and editors to make images, video, audio, and workflows, and logs every step. Use the built-in agent, or connect Claude Code, Codex, or OpenCode over MCP. Take over whenever you want.";
 
 export const APPROVAL_MODES_INTRO =
   "Each chat has a permission mode. Reading and searching run in every mode. The mode decides what happens to the rest.";

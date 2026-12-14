@@ -550,7 +550,7 @@ export const templateCatalog: CatalogCategory[] = [
       {
         "slug": "brand-a-ugc-product-video",
         "name": "Brand a UGC Product Video",
-        "description": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable NodeTool timeline with MORROW motion graphics, and renders the finished video.",
+        "description": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable Wisa timeline with MORROW motion graphics, and renders the finished video.",
         "tags": [
           "video",
           "marketing",
@@ -1191,7 +1191,7 @@ export const templateCatalog: CatalogCategory[] = [
       {
         "slug": "chat-with-your-documents",
         "name": "Chat With Your Documents",
-        "description": "Retrieval-augmented Q&A over your own documents. Index a small knowledge base into a vector collection, pull the passages matching a search keyword, and get a Markdown answer that cites its sources and refuses to guess when the answer isn't in the docs. NodeTool's first RAG example. The answer step uses your default language model; the collection is configured for Ollama nomic-embed-text embeddings.",
+        "description": "Retrieval-augmented Q&A over your own documents. Index a small knowledge base into a vector collection, pull the passages matching a search keyword, and get a Markdown answer that cites its sources and refuses to guess when the answer isn't in the docs. Wisa's first RAG example. The answer step uses your default language model; the collection is configured for Ollama nomic-embed-text embeddings.",
         "tags": [
           "rag",
           "vectorstore",
@@ -1285,7 +1285,7 @@ export const templateCatalog: CatalogCategory[] = [
       {
         "slug": "prompt-template",
         "name": "Prompt Template",
-        "description": "The starter pattern behind almost every NodeTool workflow: typed inputs fill a reusable prompt template, an LLM answers it, the output renders. Explains a topic for any audience — swap the prompt to reuse the pattern for anything.",
+        "description": "The starter pattern behind almost every Wisa workflow: typed inputs fill a reusable prompt template, an LLM answers it, the output renders. Explains a topic for any audience — swap the prompt to reuse the pattern for anything.",
         "tags": [
           "beginner",
           "tutorial",

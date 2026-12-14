@@ -16,13 +16,13 @@ import { languageAlternates } from "@/i18n/routes";
 const BASE_URL = "https://nodetool.ai";
 
 export const metadata: Metadata = {
-  title: "Download NodeTool Studio — free for macOS, Windows and Linux",
+  title: "Download Wisa — free for macOS, Windows and Linux",
   description:
-    "Get the NodeTool Studio installer for your machine, with what it needs to run and how to open it on each system. Free and open source under AGPL-3.0.",
+    "Get the Wisa installer for your machine, with what it needs to run and how to open it on each system. Free and open source under AGPL-3.0.",
   alternates: { canonical: `${BASE_URL}/download`, languages: languageAlternates("/download") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Download NodeTool Studio",
+    title: "Download Wisa",
     description:
       "The free, open-source agent-first creative workspace for macOS, Windows and Linux.",
     url: `${BASE_URL}/download`,
@@ -52,8 +52,8 @@ const install = [
   {
     system: "macOS",
     steps: [
-      "Open the .dmg and drag NodeTool to Applications.",
-      "Open NodeTool from Applications and confirm the first-launch prompt.",
+      "Open the .dmg and drag Wisa to Applications.",
+      "Open Wisa from Applications and confirm the first-launch prompt.",
     ],
   },
   {
@@ -89,7 +89,7 @@ export default function DownloadPage() {
         <section className="relative pt-10 pb-8">
           <div className="mx-auto max-w-5xl px-6 lg:px-8">
             <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">
-              Download NodeTool Studio
+              Download Wisa
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
               The desktop studio, free and open source under AGPL-3.0. Your
@@ -107,10 +107,10 @@ export default function DownloadPage() {
                 href="/cloud"
                 className="text-blue-300 underline underline-offset-2 hover:text-blue-200"
               >
-                NodeTool Cloud
+                Wisa Cloud
               </a>{" "}
               runs the same workspace in a browser tab. It is in alpha, so
-              Studio is the one to use for work you are being paid for.
+              Wisa is the one to use for work you are being paid for.
             </p>
           </div>
         </section>
@@ -180,7 +180,7 @@ export default function DownloadPage() {
                 eventProps={{ placement: "download" }}
                 className="text-blue-300 underline underline-offset-2 hover:text-blue-200"
               >
-                Ask in the NodeTool Discord
+                Ask in the Wisa Discord
               </TrackedLink>{" "}
               or read the{" "}
               <a

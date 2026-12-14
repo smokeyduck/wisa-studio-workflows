@@ -6,7 +6,7 @@ excerpt: "A consistent character comes from two things you fix once and reuse ev
 tag: Guide
 date: 2026-10-08
 updated: 2026-12-06
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: rose
 ogImage: screen_storyboard.png
 priority: 0.7
@@ -24,7 +24,7 @@ To keep an AI character consistent, send the same reference image and the same o
 | Video, named characters | Kling 4.0 Reference (AtlasCloud) | 10 images, 7 elements | 0.11 per second |
 | Video, most references | Seedance 2.5 Reference (AtlasCloud) | Up to 50 references | 0.134 per second |
 
-Prices are provider list prices from the catalogs NodeTool ships (GenSpend as of 30 November 2026, prices via genspend.io, plus fal's and kie's own catalogs). NodeTool stores the pair as an **entity**: a named image asset with a descriptor that is pasted verbatim into every prompt that uses it, and a reference image that goes along to every model that accepts one. The steps below build a good one and carry it through stills, a [storyboard](/storyboards) and video.
+Prices are provider list prices from the catalogs Wisa ships (GenSpend as of 30 November 2026, prices via genspend.io, plus fal's and kie's own catalogs). Wisa stores the pair as an **entity**: a named image asset with a descriptor that is pasted verbatim into every prompt that uses it, and a reference image that goes along to every model that accepts one. The steps below build a good one and carry it through stills, a [storyboard](/storyboards) and video.
 
 ## Why characters drift
 
@@ -34,7 +34,7 @@ A text-to-image model has never seen your character, and "a woman in her thirtie
 
 A reference sheet is one image with the character from several angles on a plain background. It gives a model more of the face and body than a single portrait does.
 
-In NodeTool, open the **Entities** library and choose **Add entity**. Pick **Character**, give it a name and a descriptor, then choose **Generate with AI** for the reference. A character offers three views: **Full body**, **Portrait** and **Character sheet**. Pick **Character sheet**, choose an image model, and generate a few until one has the face you want.
+In Wisa, open the **Entities** library and choose **Add entity**. Pick **Character**, give it a name and a descriptor, then choose **Generate with AI** for the reference. A character offers three views: **Full body**, **Portrait** and **Character sheet**. Pick **Character sheet**, choose an image model, and generate a few until one has the face you want.
 
 Before you accept one, check that every panel shows the same face, that the lighting and background are neutral, and that the full figure is in frame. Every later shot inherits this image.
 
@@ -42,7 +42,7 @@ For a product, the equivalent is a **Prop** entity with a **Turnaround sheet** v
 
 ## Step 2: write the descriptor
 
-The descriptor is the sentence NodeTool pastes verbatim into every prompt that uses the entity. Every generation sees it under a `Consistency references:` heading:
+The descriptor is the sentence Wisa pastes verbatim into every prompt that uses the entity. Every generation sees it under a `Consistency references:` heading:
 
 ```
 Consistency references:
@@ -53,7 +53,7 @@ Keep it to stable visual traits: face, skin, eyes, hair, build and permanent mar
 
 ## Step 3: generate stills with references
 
-Now each scene prompt only describes the scene: "Mara at a rain-streaked bus stop at night, holding a paper coffee cup, looking down the street." NodeTool adds the descriptor and sends the reference image.
+Now each scene prompt only describes the scene: "Mara at a rain-streaked bus stop at night, holding a paper coffee cup, looking down the street." Wisa adds the descriptor and sends the reference image.
 
 Models that accept reference images for stills:
 
@@ -82,7 +82,7 @@ The [Storyboard to Trailer recipe](/recipes/storyboard-to-trailer) shows the cas
 
 ## Step 5: animate with reference-to-video
 
-Animating a keyframe from Step 3 with image-to-video gives the model only the first frame, so a character who turns away and back can return with a different face. A reference-to-video model conditions the whole clip on the reference images. NodeTool's storyboard clips have a `reference` render mode that passes every applied entity's reference images to the model.
+Animating a keyframe from Step 3 with image-to-video gives the model only the first frame, so a character who turns away and back can return with a different face. A reference-to-video model conditions the whole clip on the reference images. Wisa's storyboard clips have a `reference` render mode that passes every applied entity's reference images to the model.
 
 | Model | Provider | References | USD per second |
 | :--- | :--- | :--- | ---: |
@@ -117,7 +117,7 @@ The reference sheet is the cheapest line and the one that decides whether the re
 
 ### How do I make the same AI character appear in multiple images?
 
-Give every generation the same reference image and the same descriptor. Generate a character sheet once, write one sentence of stable visual traits, and use an image model that accepts reference images, such as Seedream 5.0 Lite Edit, Seedream 4.5 Edit or Nano Banana Pro Edit. In NodeTool, saving the pair as a character entity applies both automatically.
+Give every generation the same reference image and the same descriptor. Generate a character sheet once, write one sentence of stable visual traits, and use an image model that accepts reference images, such as Seedream 5.0 Lite Edit, Seedream 4.5 Edit or Nano Banana Pro Edit. In Wisa, saving the pair as a character entity applies both automatically.
 
 ### Which Seedream tools keep a character consistent across images?
 
@@ -125,7 +125,7 @@ The Seedream edit endpoints: Seedream 4 Edit, 4.5 Edit, and 5.0 Flash, Lite and 
 
 ### What is a character reference sheet?
 
-One image of the character from several angles, usually front, side and back, on a plain background. It gives the model more of the character's face and body than a single portrait. NodeTool's entity library generates one with the Character sheet view.
+One image of the character from several angles, usually front, side and back, on a plain background. It gives the model more of the character's face and body than a single portrait. Wisa's entity library generates one with the Character sheet view.
 
 ### Which AI video model keeps characters most consistent?
 

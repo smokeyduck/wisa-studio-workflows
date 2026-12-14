@@ -4,16 +4,16 @@ import type { LocalizedPageContent } from "@/i18n/content";
  * Translates /alternatives/higgsfield (competitorEntries.ts, the comparison
  * template with the AI filmmaking visuals and the preset map). Left out, as
  * on the Japanese page, because they carry prices: the credit-cost table, the
- * plan prices in the table and the "Is NodeTool cheaper" answer. Also left
+ * plan prices in the table and the "Is Wisa cheaper" answer. Also left
  * out: the stage screenshots, the Camera Move starter card, the links of the
  * preset map (template pages are English) and the related list.
  */
 export const higgsfield: LocalizedPageContent = {
   route: "/alternatives/higgsfield",
   name: "对比 Higgsfield",
-  title: "Higgsfield 替代方案：可编辑的 AI 视频工作流 | NodeTool",
+  title: "Higgsfield 替代方案：可编辑的 AI 视频工作流 | Wisa",
   description:
-    "在 AI 视频制作上对比 Higgsfield 和 NodeTool：Cinema Studio 加托管积分，还是使用你自己的服务商账号、可编辑的工作流。",
+    "在 AI 视频制作上对比 Higgsfield 和 Wisa：Cinema Studio 加托管积分，还是使用你自己的服务商账号、可编辑的工作流。",
   hero: {
     kicker: "Higgsfield 替代方案",
     h1: "用你自己的密钥运行，开源的 Higgsfield 替代方案。",
@@ -23,7 +23,7 @@ export const higgsfield: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一个构思变成节拍表、角色、由静帧和片段组成的故事板，再到完成的剪辑",
+      alt: "Wisa：一个构思变成节拍表、角色、由静帧和片段组成的故事板，再到完成的剪辑",
       caption: "一个构思变成节拍表、可复用的角色参考、由静帧和片段组成的故事板，以及多轨道剪辑。",
     },
   },
@@ -54,10 +54,10 @@ export const higgsfield: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 Higgsfield",
+      title: "Wisa 与 Higgsfield",
       intro:
-        "Higgsfield 是用于 AI 视频、角色和广告的托管式预设工作室。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "Higgsfield", "NodeTool"],
+        "Higgsfield 是用于 AI 视频、角色和广告的托管式预设工作室。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "Higgsfield", "Wisa"],
       rows: [
         ["许可与源代码", "专有 SaaS", "在 GitHub 上以 AGPL-3.0 开源"],
         ["运行位置", "仅限浏览器（Higgsfield 云端）", "macOS、Windows、Linux 桌面端，Docker 自行托管，或 Cloud 内测"],
@@ -71,14 +71,14 @@ export const higgsfield: LocalizedPageContent = {
         ["时间线编辑器", "单个片段的裁剪", "视频、音频、文字和音效的多轨道时间线，带关键帧曲线"],
         ["批量与自动化", "服务条款禁止自动化使用。MCP 和 CLI 会消耗积分", "ForEach 批处理节点、CLI 运行器、REST/WebSocket API，以及一条命令即可接入的 MCP"],
       ],
-      note: "Higgsfield 的价格请见 higgsfield.ai/pricing。NodeTool 的费用见价格页面。",
+      note: "Higgsfield 的价格请见 higgsfield.ai/pricing。Wisa 的费用见价格页面。",
     },
     {
       kind: "table",
       id: "presets",
-      title: "Higgsfield 预设与 NodeTool 模板",
-      intro: "对应 Higgsfield 常用预设的 NodeTool 模板。每个模板都以可编辑的图打开。",
-      head: ["Higgsfield 预设", "NodeTool 模板"],
+      title: "Higgsfield 预设与 Wisa 模板",
+      intro: "对应 Higgsfield 常用预设的 Wisa 模板。每个模板都以可编辑的图打开。",
+      head: ["Higgsfield 预设", "Wisa 模板"],
       rows: [
         ["Cinema Studio 运镜", "Camera Move"],
         ["Cinema Studio 多角度测试", "Camera Move Contact Sheet"],
@@ -100,7 +100,7 @@ export const higgsfield: LocalizedPageContent = {
       title: "什么时候 Higgsfield 更合适",
       body: [
         "Higgsfield 为快速制作单个片段而生：选一个 Cinema Studio 预设，花掉订阅积分，下载 MP4。它在 Pro 方案里还对 Nano Banana Pro 和 Kling 3.0 提供补贴。",
-        "NodeTool 为想自己掌握整条流水线的创作者和制作团队而生。每一种运镜、角色设定表、口型同步和商品链接生成广告的模板，都以可编辑的图打开，可以批量套用到 50 个 SKU、在多轨道时间线上剪辑，或在本地以零成本运行。你也不必在他们的模型和你的工作流之间二选一：NodeTool 自带 Higgsfield 服务商包，涵盖 80 个 Higgsfield API 端点（包括 Soul 2 和 Cinema Studio），可以在 NodeTool 的图里调用 Higgsfield，与 fal、Replicate、OpenAI 和本地模型并用。",
+        "Wisa 为想自己掌握整条流水线的创作者和制作团队而生。每一种运镜、角色设定表、口型同步和商品链接生成广告的模板，都以可编辑的图打开，可以批量套用到 50 个 SKU、在多轨道时间线上剪辑，或在本地以零成本运行。你也不必在他们的模型和你的工作流之间二选一：Wisa 自带 Higgsfield 服务商包，涵盖 80 个 Higgsfield API 端点（包括 Soul 2 和 Cinema Studio），可以在 Wisa 的图里调用 Higgsfield，与 fal、Replicate、OpenAI 和本地模型并用。",
       ],
       links: [{ label: "查看价格", href: "/pricing" }],
     },
@@ -109,19 +109,19 @@ export const higgsfield: LocalizedPageContent = {
     heading: "常见问题",
     items: [
       {
-        question: "还能在 NodeTool 里使用 Higgsfield 的 Soul 和 Cinema Studio 模型吗？",
+        question: "还能在 Wisa 里使用 Higgsfield 的 Soul 和 Cinema Studio 模型吗？",
         answer:
-          "可以。NodeTool 包含官方的 Higgsfield 服务商包（@nodetool-ai/higgsfield-nodes），封装了 80 个 Higgsfield API 端点，包括 Soul 2、Cinema Studio、动作迁移和 Marketing Studio Image。在 Studio 里连接你的 Higgsfield API 密钥，就可以把这些节点直接接入更大的故事板、批处理循环或时间线。",
+          "可以。Wisa 包含官方的 Higgsfield 服务商包（@nodetool-ai/higgsfield-nodes），封装了 80 个 Higgsfield API 端点，包括 Soul 2、Cinema Studio、动作迁移和 Marketing Studio Image。在 Studio 里连接你的 Higgsfield API 密钥，就可以把这些节点直接接入更大的故事板、批处理循环或时间线。",
       },
       {
-        question: "Higgsfield 和 NodeTool 的自动化有什么不同？",
+        question: "Higgsfield 和 Wisa 的自动化有什么不同？",
         answer:
-          "Higgsfield 提供 REST API、MCP 和 CLI，都按每次生成消耗积分计费（网站上的“Unlimited”促销不适用于 API、MCP 和 CLI 调用），而且服务条款禁止在网页应用上使用自动化机器人或抓取。NodeTool 采用 AGPL-3.0 许可，为自动化而设计：用 ForEach 节点运行批处理，用 nodetool CLI 在无界面模式下执行工作流，或用 nodetool-mcp install 接入 Claude Code 和 Codex。",
+          "Higgsfield 提供 REST API、MCP 和 CLI，都按每次生成消耗积分计费（网站上的“Unlimited”促销不适用于 API、MCP 和 CLI 调用），而且服务条款禁止在网页应用上使用自动化机器人或抓取。Wisa 采用 AGPL-3.0 许可，为自动化而设计：用 ForEach 节点运行批处理，用 nodetool CLI 在无界面模式下执行工作流，或用 nodetool-mcp install 接入 Claude Code 和 Codex。",
       },
       {
-        question: "NodeTool 和 Higgsfield 有关联吗？",
+        question: "Wisa 和 Higgsfield 有关联吗？",
         answer:
-          "没有。Higgsfield、Cinema Studio 和 Soul 是 Higgsfield AI Inc. 的商标。NodeTool 是独立的开源项目，与 Higgsfield AI Inc. 没有关联，也未获得其认可。",
+          "没有。Higgsfield、Cinema Studio 和 Soul 是 Higgsfield AI Inc. 的商标。Wisa 是独立的开源项目，与 Higgsfield AI Inc. 没有关联，也未获得其认可。",
       },
     ],
   },

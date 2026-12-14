@@ -37,7 +37,7 @@ async function loadDuration(video: Locator): Promise<number> {
 
 test.describe("marketing smoke", () => {
   for (const path of HYDRATION_ROUTES) {
-    test(`${path} renders with a NodeTool title and exactly one h1`, async ({
+    test(`${path} renders with a Wisa title and exactly one h1`, async ({
       page
     }) => {
       const res = await page.goto(path);
@@ -116,7 +116,7 @@ test.describe("marketing smoke", () => {
     await expect(page.locator("#content h2")).toHaveText([
       "Made it once? Run it again.",
       "Three 15-second films, with the brief behind each.",
-      "From people making things with NodeTool.",
+      "From people making things with Wisa.",
       "Approve the still before you pay for the clip.",
       "Frequently asked questions",
       "Direct your first film."
@@ -124,7 +124,7 @@ test.describe("marketing smoke", () => {
     // Three cards: films, the agent, the live timeline. Node workflows have
     // their own section, and developer surfaces stay on /developers.
     const pillars = page
-      .getByRole("list", { name: "What NodeTool makes" })
+      .getByRole("list", { name: "What Wisa makes" })
       .locator("a");
     await expect(pillars).toHaveCount(3);
     for (const href of ["/studio", "/agents", "/ai-video-editor"]) {
@@ -303,7 +303,7 @@ test.describe("marketing smoke", () => {
       proof.getByText(recipe.productionRun!.essentialLimitation)
     ).toHaveCount(0);
     await expect(
-      page.getByRole("link", { name: /download nodetool studio/i }).first()
+      page.getByRole("link", { name: /download wisa/i }).first()
     ).toHaveAttribute("href", "/download");
     await expect(proof.locator("video, img").first()).toHaveJSProperty(
       "tagName",
@@ -390,12 +390,12 @@ test.describe("marketing smoke", () => {
 
     await page.goto("/alternatives/weavy");
     await expect(page).toHaveTitle(
-      "Weavy Alternative — Now Figma Weave | NodeTool"
+      "Weavy Alternative — Now Figma Weave | Wisa"
     );
 
     await page.goto("/tasks/lip-sync");
     await expect(page).toHaveTitle(
-      "Best AI Lip Sync Models & Workflows — NodeTool"
+      "Best AI Lip Sync Models & Workflows — Wisa"
     );
     await expect(
       page.getByRole("heading", {

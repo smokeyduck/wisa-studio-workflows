@@ -48,7 +48,7 @@ the poster, a hover or focus loop and the model that rendered it.
 ## Guided Step Diagrams
 
 Every recipe step shows a diagram that explains what the step does: what goes
-in, where in NodeTool it happens and what it does, and what comes out. Each
+in, where in Wisa it happens and what it does, and what comes out. Each
 recipe has its own file in `src/components/recipeSteps/`, keyed by the guide
 step ids in `scripts/recipe-guides.mjs`, and registered by slug in
 `src/components/recipeSteps/index.ts`. Build diagrams from the shared parts in
@@ -59,7 +59,7 @@ step ids in `scripts/recipe-guides.mjs`, and registered by slug in
   `scripts/build-recipe-step-media.sh` into `public/recipes/step-media/`.
   Quoted fields, shot text, lines and timings come from the run's documents.
 - Draw timelines to scale from recorded start and end times. Mark planned or
-  pending work as planned, and say when a step happened outside NodeTool.
+  pending work as planned, and say when a step happened outside Wisa.
 - Name a model or provider only when the run record names it.
 - Keep each step description to one or two short sentences and each action to
   one direct verb phrase. Move production history into the example note.
@@ -77,7 +77,7 @@ video. Do not publish contact sheets, transcripts, extracted audio, prompts, or
 temporary alignment files unless the page links to them.
 
 Upscale photographic stills and final videos only after the edit is approved.
-Do not apply generative upscalers to NodeTool UI screenshots because they can
+Do not apply generative upscalers to Wisa UI screenshots because they can
 alter labels, icons, and graph details.
 
 For AtlasCloud enhancement:
@@ -88,7 +88,7 @@ For AtlasCloud enhancement:
   accepted 1080p master.
 - AtlasCloud image jobs accept data URLs. The video upscaler may reject an
   inline video data URL, so pass a stable public HTTPS source URL when needed.
-- Prefer the registered NodeTool AtlasCloud node or node-run harness. If the
+- Prefer the registered Wisa AtlasCloud node or node-run harness. If the
   local registry does not expose the node, use the shared AtlasCloud transport
   helpers rather than implementing a second HTTP client.
 - Download to a temporary directory first. Inspect the output before replacing
@@ -114,7 +114,7 @@ file does not load before the reader presses play.
 ## Ad Library Videos
 
 Each concept in `src/data/adLibrary.json` plays a video rendered from a
-NodeTool timeline. The builders are
+Wisa timeline. The builders are
 `scripts/example-timelines/ad-library/<slug>.mjs`, and the editable masters
 are `recipe-assets/ad-library/<slug>.timeline.json`. From the repository
 root, run `node scripts/example-timelines/ad-library.mjs build`, `review`, or

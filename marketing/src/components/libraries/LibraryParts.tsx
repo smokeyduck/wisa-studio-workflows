@@ -175,7 +175,7 @@ export function LibraryQuestions({ items }: { items: LibraryQuestion[] }) {
   );
 }
 
-/** Closing line: where the code lives and how it is used inside NodeTool. */
+/** Closing line: where the code lives and how it is used inside Wisa. */
 export function LibraryFooterNote({
   sourceHref,
   packageName,

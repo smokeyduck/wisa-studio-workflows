@@ -34,7 +34,7 @@ export default function DeploySection({
 
             <p className="text-lg text-slate-400 mb-8 leading-relaxed">
               The same workflow runs on your machine or on a rented GPU, with
-              nothing to rewrite. NodeTool packages it and sends it to the host
+              nothing to rewrite. Wisa packages it and sends it to the host
               you pick: RunPod, Google Cloud Run, Fly.io, Railway, or a server
               of your own.
             </p>

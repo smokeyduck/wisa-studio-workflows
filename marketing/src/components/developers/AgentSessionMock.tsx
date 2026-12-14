@@ -16,7 +16,7 @@ const checkerboard: React.CSSProperties = {
 };
 
 /**
- * A static picture of a coding-agent session that calls the NodeTool MCP
+ * A static picture of a coding-agent session that calls the Wisa MCP
  * server. The sprites are the real ones from the Kindle game shown in the
  * video further down the page. The session itself is illustrative.
  */

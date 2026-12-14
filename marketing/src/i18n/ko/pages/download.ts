@@ -5,12 +5,12 @@ import { UI_LANGUAGE_LINE } from "../shared";
 export const download: LocalizedPageContent = {
   route: "/download",
   name: "다운로드",
-  title: "NodeTool Studio 다운로드 | macOS, Windows, Linux용 무료 오픈소스",
+  title: "Wisa 다운로드 | macOS, Windows, Linux용 무료 오픈소스",
   description:
-    "NodeTool Studio 데스크톱 앱을 내려받으세요. macOS, Windows, Linux용 무료 오픈소스(AGPL-3.0)입니다. 프로젝트, 키, 파일은 내 컴퓨터에 남습니다.",
+    "Wisa 데스크톱 앱을 내려받으세요. macOS, Windows, Linux용 무료 오픈소스(AGPL-3.0)입니다. 프로젝트, 키, 파일은 내 컴퓨터에 남습니다.",
   hero: {
     kicker: "다운로드",
-    h1: "NodeTool Studio를 내려받으세요.",
+    h1: "Wisa를 내려받으세요.",
     lead: "무료 오픈소스(AGPL-3.0) 데스크톱 스튜디오입니다. 프로젝트, 키, 파일은 내 컴퓨터에 남습니다.",
     primary: { label: "설치 파일 고르기", href: "#installers" },
   },
@@ -19,7 +19,7 @@ export const download: LocalizedPageContent = {
       kind: "installers",
       id: "installers",
       title: "내 컴퓨터에 맞는 빌드를 고르세요.",
-      intro: "설치하고 싶지 않으신가요? NodeTool Cloud는 같은 작업 공간을 브라우저 탭에서 실행합니다. 알파 단계이므로 본격적인 작업에는 Studio를 쓰세요.",
+      intro: "설치하고 싶지 않으신가요? Wisa Cloud는 같은 작업 공간을 브라우저 탭에서 실행합니다. 알파 단계이므로 본격적인 작업에는 Studio를 쓰세요.",
     },
     {
       kind: "cards",
@@ -50,7 +50,7 @@ export const download: LocalizedPageContent = {
       title: "처음 실행하기.",
       head: ["시스템", "단계"],
       rows: [
-        ["macOS", ".dmg를 열고 NodeTool을 응용 프로그램으로 끌어다 놓으세요. 응용 프로그램에서 NodeTool을 열고 처음 실행 시 나오는 확인 창에서 허용하세요."],
+        ["macOS", ".dmg를 열고 Wisa을 응용 프로그램으로 끌어다 놓으세요. 응용 프로그램에서 Wisa을 열고 처음 실행 시 나오는 확인 창에서 허용하세요."],
         ["Windows", ".exe 설치 프로그램을 실행하고 설치 위치를 고르세요. 새 릴리스에서는 SmartScreen이 경고할 수 있습니다. \"추가 정보\"를 선택한 다음 \"실행\"을 선택하세요."],
         ["Linux", "AppImage에 실행 권한을 주세요: chmod +x Nodetool-*.AppImage. 직접 실행하거나, 같은 릴리스에서 Flatpak을 설치하세요."],
       ],
@@ -72,7 +72,7 @@ export const download: LocalizedPageContent = {
   ],
   closing: {
     title: "무료 오픈소스, 설치하면 바로 쓸 수 있습니다.",
-    body: "Studio는 NodeTool의 완성된 에디션입니다. Cloud는 설치 없이 써 보는 알파 단계의 미리 보기입니다.",
+    body: "Studio는 Wisa의 완성된 에디션입니다. Cloud는 설치 없이 써 보는 알파 단계의 미리 보기입니다.",
     primary: { label: "설치 파일 고르기", href: "#installers" },
     secondary: { label: "브라우저에서 사용해 보기(알파)", href: "https://app.nodetool.ai" },
   },

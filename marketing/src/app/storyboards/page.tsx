@@ -83,12 +83,12 @@ export default function StoryboardsPage() {
             <span className="text-slate-400">Then see every shot.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-300">
-            NodeTool is an open-source AI storyboard generator. It turns a brief
+            Wisa is an open-source AI storyboard generator. It turns a brief
             into scenes and shots, renders a still and a clip for each shot, and
             assembles them into a timeline you can edit. Here are{" "}
             {storyboards.length} short films, each with the storyboard behind
             it. Every page shows the shot list with its camera, timing, and
-            direction. Open any of them in NodeTool and change a shot.
+            direction. Open any of them in Wisa and change a shot.
           </p>
           <a
             href="#films"

@@ -23,7 +23,7 @@ its organic traffic. Read the index and the pattern is plain:
 4. **Volume over polish.** Sixty-plus posts, a steady cadence, dated and
    refreshed with the year.
 
-NodeTool has the same shape available. The programmatic engines (`/models`,
+Wisa has the same shape available. The programmatic engines (`/models`,
 `/providers`, `/templates`, `/tasks`, `/apps`, `/alternatives`) are our
 listing pages. The blog is the layer above them that answers the questions
 people ask before they know a node canvas is what they want.
@@ -33,8 +33,8 @@ people ask before they know a node canvas is what they want.
 | Engine page answers | Blog post answers |
 |---|---|
 | "What is Veo 3?" (`/models/veo-3`) | "How much does 30 seconds of AI video cost?" |
-| "fal.ai on NodeTool" (`/providers/fal`) | "Which provider is cheapest for Kling?" |
-| "NodeTool vs ComfyUI" (`/vs/comfyui`) | "Can I run ComfyUI workflows without a GPU?" |
+| "fal.ai on Wisa" (`/providers/fal`) | "Which provider is cheapest for Kling?" |
+| "Wisa vs ComfyUI" (`/vs/comfyui`) | "Can I run ComfyUI workflows without a GPU?" |
 | "Text to video" (`/tasks/text-to-video`) | "Best AI video models in 2026, by job" |
 
 Engine pages are nouns. Blog posts are questions. Search demand is mostly
@@ -49,7 +49,7 @@ Six tags, each a formula. A post is one cell: formula × subject × year.
 | **Cost** | "How much does [modality] cost in [year]?" / "What does [job] cost at provider rates?" | How much does AI video generation cost in 2026? | `/pricing`, `/providers/*`, `/models/*` |
 | **Roundup** | "Best [category] models in [year]" / "[N] [things] for [job]" | Best AI video models in 2026, ranked by job | `/models/*`, `/models/a-vs-b`, `/tasks/*` |
 | **Guide** | "Can you [do X] [constraint]?" / "How to [job] with [tool]" | Can you generate AI video without a GPU? | `/studio`, `/cloud`, `/solutions/*`, `/templates/*` |
-| **Comparison** | "[A] vs [B] vs [C]" / "[A] alternative for [job]" | NodeTool vs ComfyUI vs n8n vs Flowise | `/vs/*`, `/alternatives/*` |
+| **Comparison** | "[A] vs [B] vs [C]" / "[A] alternative for [job]" | Wisa vs ComfyUI vs n8n vs Flowise | `/vs/*`, `/alternatives/*` |
 | **Tutorial** | "Build [artifact] from [input]" | Build a movie trailer workflow | `/templates/*`, `/apps/*`, `/recipes/*` |
 | **Deep dive** | "What [term] means in practice" | The agent-first, privacy-first workspace | `/agents`, `/faq/*` |
 
@@ -95,7 +95,7 @@ headline: "H1 — usually the title without the trailing qualifier"
 excerpt: "lead paragraph, also the card summary"
 tag: Cost
 date: 2026-09-02
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: amber
 ogImage: screen_canvas.png
 ---
@@ -168,7 +168,7 @@ new research.
 | B17 | How to make a video with Veo 3 without writing code | `make-a-video-with-veo-3` | `/models/veo-3`, a template |
 | B18 | How to batch-generate 100 images from a spreadsheet | `batch-generate-images-from-a-spreadsheet` | `/templates/batch-a-list` |
 | B19 | How to chat with your documents without sending them anywhere | `chat-with-your-documents-locally` | `/tasks/rag`, `/templates/chat-with-your-documents` |
-| B20 | How to migrate a ComfyUI workflow to NodeTool | `migrate-from-comfyui` | `/vs/comfyui` |
+| B20 | How to migrate a ComfyUI workflow to Wisa | `migrate-from-comfyui` | `/vs/comfyui` |
 | B21 | Which AI video model supports audio? | `ai-video-models-with-audio` | `modelEntries` |
 | B22 | How long can AI-generated video be in 2026? | `how-long-can-ai-video-be` | `modelEntries` |
 
@@ -178,8 +178,8 @@ new research.
 |---|---|---|---|
 | B23 | Veo 3 vs Sora 2 vs Kling 3: which to use for what | `veo-3-vs-sora-2-vs-kling-3` | `/models/a-vs-b` |
 | B24 | fal vs Replicate vs kie: the same models, different bills | `fal-vs-replicate-vs-kie` | `/providers/*`, data |
-| B25 | Krea vs Flora vs NodeTool: credits, keys, and ownership | `krea-vs-flora-vs-nodetool` | `/vs/*` |
-| B26 | Ollama vs LM Studio vs NodeTool for local models | `ollama-vs-lm-studio-vs-nodetool` | `/vs/lm-studio` |
+| B25 | Krea vs Flora vs Wisa: credits, keys, and ownership | `krea-vs-flora-vs-nodetool` | `/vs/*` |
+| B26 | Ollama vs LM Studio vs Wisa for local models | `ollama-vs-lm-studio-vs-nodetool` | `/vs/lm-studio` |
 
 ## Measuring it
 

@@ -1,17 +1,17 @@
 ---
-title: "NodeTool for Advertising and Marketing"
+title: "Wisa for Advertising and Marketing"
 description: "Open-source AI ad software: from a product photo and a brief to an editable storyboard and timeline."
 canonical: https://nodetool.ai/marketing
 markdown: https://nodetool.ai/marketing.md
 product: NodeTool
 ---
-# NodeTool for Advertising and Marketing
+# Wisa for Advertising and Marketing
 
-NodeTool is open-source AI ad software. Give the agent a product photo and a brief, and it storyboards the spot, renders stills and clips on your provider keys, and cuts a timeline you can edit.
+Wisa is open-source AI ad software. Give the agent a product photo and a brief, and it storyboards the spot, renders stills and clips on your provider keys, and cuts a timeline you can edit.
 
 ## Pick a video ad template.
 
-Short social ads, each with its beats, timing, and copy budget, rendered from an editable NodeTool timeline. Open one to see it beat by beat, then build it in NodeTool from your images, logo, and copy. The brands, copy, and numbers are fictional.
+Short social ads, each with its beats, timing, and copy budget, rendered from an editable Wisa timeline. Open one to see it beat by beat, then build it in Wisa from your images, logo, and copy. The brands, copy, and numbers are fictional.
 
 - [Kinetic offer wall](https://nodetool.ai/ad-library/kinetic-offer-wall): Make one legitimate offer readable while showing the product range.
 - [Product cutout shuffle](https://nodetool.ai/ad-library/product-cutout-shuffle): Turn a static catalog into a short SKU/flavor ad.
@@ -39,12 +39,12 @@ Short social ads, each with its beats, timing, and copy budget, rendered from an
 
 ## AI ad creative: common questions
 
-**Can AI turn product photos into video ads?** Yes. In NodeTool you save the product as an entity from its photo, write a brief, and the agent storyboards the spot. Each shot renders a still and then a clip on the image and video models you pick, and Create timeline assembles them into a cut you can trim and export. Compare the generated product with the real one before you publish.
+**Can AI turn product photos into video ads?** Yes. In Wisa you save the product as an entity from its photo, write a brief, and the agent storyboards the spot. Each shot renders a still and then a clip on the image and video models you pick, and Create timeline assembles them into a cut you can trim and export. Compare the generated product with the real one before you publish.
 
 **How do I make 9:16, 4:5, and 1:1 versions of one ad?** Adapt format in the timeline menu derives a new sequence for each target format (9:16, 1:1, 4:5) from the same source media and leaves the original cut unchanged. You choose a center crop or a reframe that follows a tracked subject, and set a safe margin.
 
 **Can I reuse one ad for other products in a catalogue?** Yes. The Per-SKU Ad Factory template copies an approved storyboard onto another product with the Recast Storyboard node. It keeps every frame whose prompt did not change, so only the shots that show the product render again.
 
-**What does AI ad creative cost in NodeTool?** NodeTool is free and open source. Renders run on your own provider keys at the provider's price, and the render dialog shows the estimate before you confirm.
+**What does AI ad creative cost in Wisa?** Wisa is free and open source. Renders run on your own provider keys at the provider's price, and the render dialog shows the estimate before you confirm.
 
-**What does NodeTool not do for advertisers?** It has no library of stock AI presenters, it does not predict ad performance, and it does not publish to ad platforms. It makes the creative: stills, clips, and an editable timeline that you export and upload yourself.
+**What does Wisa not do for advertisers?** It has no library of stock AI presenters, it does not predict ad performance, and it does not publish to ad platforms. It makes the creative: stills, clips, and an editable timeline that you export and upload yourself.

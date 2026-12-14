@@ -17,7 +17,7 @@
   <rect width="1600" height="900" fill="#050810" />
   <ellipse cx="820" cy="330" rx="620" ry="380" fill="url(#glowA)" />
   <ellipse cx="300" cy="700" rx="480" ry="320" fill="url(#glowB)" />
-  <text x="64" y="88" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="44" font-weight="600" fill="#f8fafc" text-anchor="start">Drive NodeTool from your agent</text>
+  <text x="64" y="88" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="44" font-weight="600" fill="#f8fafc" text-anchor="start">Drive Wisa from your agent</text>
   <text x="64" y="128" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#94a3b8" text-anchor="start">One MCP server. Every studio surface, and the engine under it.</text>
   <text x="64" y="186" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#64748b" text-anchor="start" letter-spacing="2.4">MCP CLIENT</text>
   <rect x="64" y="214" width="340" height="100" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1" />
@@ -33,7 +33,7 @@
   <path d="M 456 394 L 470 400 L 456 406 Z" fill="#334155" />
   <text x="470" y="186" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#64748b" text-anchor="start" letter-spacing="2.4">TRANSPORT</text>
   <rect x="470" y="214" width="300" height="372" rx="14" fill="#0f172a" stroke="#e879f9" stroke-width="1" />
-  <text x="496" y="258" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#f8fafc" text-anchor="start">NodeTool MCP server</text>
+  <text x="496" y="258" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#f8fafc" text-anchor="start">Wisa MCP server</text>
   <text x="496" y="292" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#94a3b8" text-anchor="start">streamable HTTP</text>
   <text x="496" y="319" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#94a3b8" text-anchor="start">http://127.0.0.1:7777/mcp</text>
   <text x="496" y="346" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#94a3b8" text-anchor="start"></text>
@@ -49,7 +49,7 @@
   <path d="M 822 394 L 836 400 L 822 406 Z" fill="#334155" />
   <rect x="64" y="620" width="340" height="182" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1" />
   <text x="90" y="664" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#f8fafc" text-anchor="start">Same belt in-product</text>
-  <text x="90" y="698" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" text-anchor="start">The chat agent inside NodeTool</text>
+  <text x="90" y="698" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" text-anchor="start">The chat agent inside Wisa</text>
   <text x="90" y="725" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" text-anchor="start">calls these tools too — an MCP</text>
   <text x="90" y="752" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" text-anchor="start">client is a second front door,</text>
   <text x="90" y="779" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" text-anchor="start">not a second implementation.</text>

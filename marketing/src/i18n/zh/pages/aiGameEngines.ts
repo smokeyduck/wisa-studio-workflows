@@ -4,13 +4,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const aiGameEngines: LocalizedPageContent = {
   route: "/gamedev/ai-game-engines",
   name: "AI 游戏引擎对比",
-  title: "AI 游戏引擎对比：NodeTool、Unity、Godot、Roblox Studio · NodeTool",
+  title: "AI 游戏引擎对比：Wisa、Unity、Godot、Roblox Studio · Wisa",
   description:
-    "AI 智能体如何在 NodeTool、Unity、Godot、Roblox Studio、Summer Engine 和 Rosebud 中做游戏，做完之后你能编辑什么，以及各自能导出到哪里。",
+    "AI 智能体如何在 Wisa、Unity、Godot、Roblox Studio、Summer Engine 和 Rosebud 中做游戏，做完之后你能编辑什么，以及各自能导出到哪里。",
   hero: {
     kicker: "游戏开发",
     h1: "AI 游戏引擎对比",
-    lead: "现在有好几个引擎可以让 AI 智能体做出可玩的游戏。它们在三点上不同，这三点决定哪个更合适：智能体如何连接，能否自己运行并检查游戏，以及智能体停下之后留给你的是什么。本页按这几点比较六个选项，包括 NodeTool 较弱的地方。",
+    lead: "现在有好几个引擎可以让 AI 智能体做出可玩的游戏。它们在三点上不同，这三点决定哪个更合适：智能体如何连接，能否自己运行并检查游戏，以及智能体停下之后留给你的是什么。本页按这几点比较六个选项，包括 Wisa 较弱的地方。",
     note: "其他产品的信息来自它们自己的页面，核对日期为 {gameSourcesChecked}。来源列在页面末尾。",
     secondary: { label: "游戏开发", href: "/gamedev" },
   },
@@ -19,7 +19,7 @@ export const aiGameEngines: LocalizedPageContent = {
       kind: "table",
       id: "table",
       title: "并排对比",
-      head: ["问题", "NodeTool", "Unity with Unity AI", "Godot with godot-mcp", "Roblox Studio", "Summer Engine", "Rosebud AI"],
+      head: ["问题", "Wisa", "Unity with Unity AI", "Godot with godot-mcp", "Roblox Studio", "Summer Engine", "Rosebud AI"],
       rows: [
         ["许可证", "开源，AGPL-3.0", "专有", "Godot 和 godot-mcp 都是 MIT", "专有", "免费的专有桌面应用，智能体工具是 MIT", "托管服务"],
         ["智能体如何连接", "内置智能体，或面向 Claude Code、Codex、OpenCode 和 Cursor 的 MCP 服务器", "Unity MCP Server，2026 年 5 月起公开测试，支持 Claude Code、Cursor、Windsurf、Claude Desktop、VS Code Copilot 等", "社区 MCP 服务器，可以启动编辑器、运行项目、创建场景和节点", "Studio 内置 MCP 服务器。Roblox 在 2026 年 4 月归档了更早的开源参考服务器", "内置 Summer Agent，或面向 Claude Code、Codex 和 Cursor 的 MCP 和 CLI", "根据文字描述直接生成"],
@@ -34,7 +34,7 @@ export const aiGameEngines: LocalizedPageContent = {
       id: "pick",
       title: "该选哪一个",
       cards: [
-        { title: "NodeTool", body: "你希望智能体为网页或桌面构建并测试一个小型 2D 或 3D 游戏，在同一个地方生成美术和音效，并留给你一个可以继续编辑的开源项目。游戏只是包含视频、图像或故事板的更大项目的一部分时，它也适合。" },
+        { title: "Wisa", body: "你希望智能体为网页或桌面构建并测试一个小型 2D 或 3D 游戏，在同一个地方生成美术和音效，并留给你一个可以继续编辑的开源项目。游戏只是包含视频、图像或故事板的更大项目的一部分时，它也适合。" },
         { title: "Unity", body: "你需要移动端或主机版本、庞大的资源生态，或者团队已经在用 Unity，并且接受专有引擎和 Unity AI 测试版的条款。" },
         { title: "Godot", body: "你想要功能完整的开源引擎，带移动端和网页导出，并且习惯通过社区 MCP 服务器来驱动它。" },
         { title: "Roblox Studio", body: "游戏要放在 Roblox 上，使用它的玩家、多人联机和经济系统。" },
@@ -45,7 +45,7 @@ export const aiGameEngines: LocalizedPageContent = {
     {
       kind: "text",
       id: "differs",
-      title: "NodeTool 的不同之处",
+      title: "Wisa 的不同之处",
       body: [],
       bullets: [
         "引擎是为智能体创作而写的。智能体通过类型化的操作修改经过验证的游戏文档，而不是编辑源文件然后指望它们能编译。",
@@ -57,14 +57,14 @@ export const aiGameEngines: LocalizedPageContent = {
     {
       kind: "text",
       id: "gaps",
-      title: "NodeTool 较弱的地方",
+      title: "Wisa 较弱的地方",
       body: [],
       bullets: [
         "不支持移动端、主机或多人联机。",
         "2D 物理没有动态刚体，3D 没有自定义着色器、导航网格或地形。",
         "生态小得多：没有资源商店、插件，也没有 Unity、Godot 或 Roblox 那样规模的社区教程。",
       ],
-      links: [{ label: "试玩用 NodeTool 做的游戏", href: "/gamedev" }],
+      links: [{ label: "试玩用 Wisa 做的游戏", href: "/gamedev" }],
     },
     {
       kind: "text",
@@ -78,7 +78,7 @@ export const aiGameEngines: LocalizedPageContent = {
         { label: "Summer Engine: best AI for game development", href: "https://www.summerengine.com/best-ai-for-game-development.md" },
         { label: "Summer Engine: how to make games in Claude Code", href: "https://www.summerengine.com/mcp/how-to-make-games-in-claude-code" },
         { label: "Rosebud AI vs Base44", href: "https://lab.rosebud.ai/blog/rosebud-ai-vs-base44-whats-the-best-way-to-build-a-video-game-with-ai" },
-        { label: "NodeTool: Native Game Engine coverage", href: "https://docs.nodetool.ai/game-engine/" },
+        { label: "Wisa: Native Game Engine coverage", href: "https://docs.nodetool.ai/game-engine/" },
       ],
     },
   ],
@@ -87,26 +87,26 @@ export const aiGameEngines: LocalizedPageContent = {
     items: [
       {
         question: "最好的开源 AI 游戏引擎是哪个？",
-        answer: "取决于你要发布什么。Godot 是最完整的开源引擎，通过社区 MCP 服务器与智能体配合。NodeTool 是开源的，从一开始就为智能体而做，带无界面试玩和资源生成，但只能导出到网页和桌面。",
+        answer: "取决于你要发布什么。Godot 是最完整的开源引擎，通过社区 MCP 服务器与智能体配合。Wisa 是开源的，从一开始就为智能体而做，带无界面试玩和资源生成，但只能导出到网页和桌面。",
       },
       {
         question: "哪些游戏引擎支持 MCP？",
-        answer: "在本页的引擎中：NodeTool 自带 MCP 服务器，Unity 有公开测试中的 MCP 服务器，Roblox Studio 内置一个，Godot 有社区 MCP 服务器，Summer Engine 提供面向 Claude Code、Codex 和 Cursor 的 MCP 设置文档。",
+        answer: "在本页的引擎中：Wisa 自带 MCP 服务器，Unity 有公开测试中的 MCP 服务器，Roblox Studio 内置一个，Godot 有社区 MCP 服务器，Summer Engine 提供面向 Claude Code、Codex 和 Cursor 的 MCP 设置文档。",
       },
       {
         question: "哪些游戏引擎有官方的 AI 智能体工具？",
-        answer: "Unity 和 Roblox Studio 由厂商提供：Unity AI 搭配 2026 年 5 月起公开测试的 MCP 服务器，以及 Roblox Studio 内置的 MCP 服务器。NodeTool 和 Summer Engine 自带智能体，以及面向 Claude Code、Codex 和 Cursor 的 MCP 服务器。Godot 的智能体工具来自 godot-mcp 这类社区 MCP 服务器。",
+        answer: "Unity 和 Roblox Studio 由厂商提供：Unity AI 搭配 2026 年 5 月起公开测试的 MCP 服务器，以及 Roblox Studio 内置的 MCP 服务器。Wisa 和 Summer Engine 自带智能体，以及面向 Claude Code、Codex 和 Cursor 的 MCP 服务器。Godot 的智能体工具来自 godot-mcp 这类社区 MCP 服务器。",
       },
       {
         question: "AI 智能体能做出我可以继续编辑的游戏吗？",
-        answer: "能。除纯浏览器生成器之外，这里的每个引擎都可以，前提是智能体在引擎自己的项目格式内工作。在 NodeTool 中，智能体和游戏编辑器修改同一份游戏文档，所以不需要导入或转换。",
+        answer: "能。除纯浏览器生成器之外，这里的每个引擎都可以，前提是智能体在引擎自己的项目格式内工作。在 Wisa 中，智能体和游戏编辑器修改同一份游戏文档，所以不需要导入或转换。",
       },
     ],
   },
   closing: {
     title: "做一个你可以继续编辑的游戏。",
     body: "Studio 免费开源。你的游戏始终可以编辑。想生成新的资源时，接入你自己的模型服务商即可。",
-    primary: { label: "下载 Studio", href: "/download" },
-    secondary: { label: "试玩用 NodeTool 做的游戏", href: "/gamedev" },
+    primary: { label: "下载 Wisa", href: "/download" },
+    secondary: { label: "试玩用 Wisa 做的游戏", href: "/gamedev" },
   },
 };

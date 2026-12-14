@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   title: GAMEDEV_TITLE,
   description: GAMEDEV_DESCRIPTION,
   alternates: { canonical: "/gamedev", languages: languageAlternates("/gamedev") },
-  openGraph: { title: GAMEDEV_TITLE, description: GAMEDEV_DESCRIPTION, url: "https://nodetool.ai/gamedev", siteName: "NodeTool", type: "website", images: [{ url: "/games/kindle/poster.jpg", width: 1280, height: 720, alt: "Kindle, a platform adventure built in NodeTool" }] },
+  openGraph: { title: GAMEDEV_TITLE, description: GAMEDEV_DESCRIPTION, url: "https://nodetool.ai/gamedev", siteName: "Wisa", type: "website", images: [{ url: "/games/kindle/poster.jpg", width: 1280, height: 720, alt: "Kindle, a platform adventure built in Wisa" }] },
   twitter: { card: "summary_large_image", title: GAMEDEV_TITLE, description: GAMEDEV_DESCRIPTION, images: ["/games/kindle/poster.jpg"] }
 };
 
@@ -108,7 +108,7 @@ export default function GameDevelopmentPage() {
             </div>
             <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/surface-game-poster.webp" alt="The NodeTool Game Editor with Kindle open: the scene tree, the level, and the inspector" width={1920} height={1080} loading="lazy" decoding="async" className="hidden h-auto w-full motion-reduce:block" />
+              <img src="/surface-game-poster.webp" alt="The Wisa Game Editor with Kindle open: the scene tree, the level, and the inspector" width={1920} height={1080} loading="lazy" decoding="async" className="hidden h-auto w-full motion-reduce:block" />
               <video autoPlay muted loop playsInline preload="metadata" poster="/surface-game-poster.webp" aria-label="The Game Editor: the hero is selected in Kindle, then the level is played in the editor" className="block h-auto w-full motion-reduce:hidden">
                 <source src="/surface-game.webm" type='video/webm; codecs="vp9"' />
                 <source src="/surface-game.mp4" type="video/mp4" />
@@ -119,9 +119,9 @@ export default function GameDevelopmentPage() {
           <section aria-labelledby="mcp-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <h2 id="mcp-title" className={sectionTitle}>Build it from Claude Code or Codex</h2>
             <div className="min-w-0 max-w-2xl break-words">
-              <p className={bodyText}>One command registers NodeTool as an MCP server in Claude Code, Codex, and OpenCode. For Cursor or another MCP client, <code className="font-mono text-cyan-200">nodetool-mcp config</code> prints the block to paste. The desktop app is optional.</p>
+              <p className={bodyText}>One command registers Wisa as an MCP server in Claude Code, Codex, and OpenCode. For Cursor or another MCP client, <code className="font-mono text-cyan-200">nodetool-mcp config</code> prints the block to paste. The desktop app is optional.</p>
               <pre className="mt-5 overflow-x-auto rounded-lg border border-slate-700 bg-slate-900 p-4 font-mono text-sm text-slate-100"><code>{MCP_INSTALL_COMMAND}</code></pre>
-              <p className={`mt-5 ${bodyText}`}>Your agent calls the game tools inside <code className="font-mono text-cyan-200">execute_code</code>, NodeTool&apos;s sandboxed action tool, and looks at captured frames with <code className="font-mono text-cyan-200">view_image</code>. The engine&apos;s skills, such as <code className="font-mono text-cyan-200">native-game</code> and <code className="font-mono text-cyan-200">game-direction</code>, appear in Claude Code as slash commands, so the agent can load the engine&apos;s rules before its first edit. The game it builds opens in the Game Editor like any other.</p>
+              <p className={`mt-5 ${bodyText}`}>Your agent calls the game tools inside <code className="font-mono text-cyan-200">execute_code</code>, Wisa&apos;s sandboxed action tool, and looks at captured frames with <code className="font-mono text-cyan-200">view_image</code>. The engine&apos;s skills, such as <code className="font-mono text-cyan-200">native-game</code> and <code className="font-mono text-cyan-200">game-direction</code>, appear in Claude Code as slash commands, so the agent can load the engine&apos;s rules before its first edit. The game it builds opens in the Game Editor like any other.</p>
               <p className={`mt-5 ${bodyText}`}>See the <a href="/developers" className={inlineLink}>developer page</a> for images, video, and workflows over the same connection, and the <a href="https://docs.nodetool.ai/mcp-server" className={inlineLink}>MCP server guide</a> for every option.</p>
             </div>
           </section>
@@ -133,7 +133,7 @@ export default function GameDevelopmentPage() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[36rem] text-left text-sm">
-                <caption className="sr-only">NodeTool game engine features for 2D and 3D games</caption>
+                <caption className="sr-only">Wisa game engine features for 2D and 3D games</caption>
                 <thead>
                   <tr className="border-b border-slate-700 text-slate-100">
                     <th scope="col" className="py-3 pr-4 font-medium">Feature</th>
@@ -176,7 +176,7 @@ export default function GameDevelopmentPage() {
           </nav>
 
           <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-slate-700 pt-10">
-            <p className="max-w-xl text-lg leading-relaxed text-slate-300">Studio is free and open source. Your game stays editable. Connect your own model providers when you want to generate new assets.</p>
+            <p className="max-w-xl text-lg leading-relaxed text-slate-300">Wisa is free and open source. Your game stays editable. Connect your own model providers when you want to generate new assets.</p>
             <SmartDownloadButton classNameOverride="focus-ring inline-flex items-center rounded-full bg-slate-100 px-6 py-3 font-medium text-slate-950 hover:bg-slate-200" />
           </div>
         </div>

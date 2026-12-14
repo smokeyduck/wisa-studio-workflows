@@ -128,9 +128,9 @@ export function siblingPosts(slug: string): BlogPost[] {
 export const blogPageEntries: PageEntry[] = [
   {
     route: BLOG_BASE,
-    title: "Blog — NodeTool",
+    title: "Blog — Wisa",
     description:
-      "Guides, cost breakdowns, model roundups, tutorials, and comparisons on building AI workflows in NodeTool, all on your own keys.",
+      "Guides, cost breakdowns, model roundups, tutorials, and comparisons on building AI workflows in Wisa, all on your own keys.",
     priority: 0.7,
     changeFrequency: "weekly",
     indexable: true,

@@ -19,9 +19,9 @@ import {
 
 const hub: PageEntry = {
   route: "/showcase",
-  title: "Showcase — AI images & video made with NodeTool",
+  title: "Showcase — AI images & video made with Wisa",
   description:
-    "A gallery of images and video generated with NodeTool workflows, browsable by model and by workflow.",
+    "A gallery of images and video generated with Wisa workflows, browsable by model and by workflow.",
   priority: 0.7,
   changeFrequency: "weekly",
   indexable: true,
@@ -29,8 +29,8 @@ const hub: PageEntry = {
 
 const modelFilters: PageEntry[] = showcaseModels().map((m) => ({
   route: `/showcase/model/${m.slug}`,
-  title: `${m.label} showcase — AI generations on NodeTool`,
-  description: `Every showcase generation made with ${m.label} on NodeTool.`,
+  title: `${m.label} showcase — AI generations on Wisa`,
+  description: `Every showcase generation made with ${m.label} on Wisa.`,
   priority: 0.6,
   changeFrequency: "weekly",
   indexable: true,
@@ -38,10 +38,10 @@ const modelFilters: PageEntry[] = showcaseModels().map((m) => ({
 
 const workflowFilters: PageEntry[] = showcaseWorkflows().map((w) => ({
   route: `/showcase/workflow/${w.slug}`,
-  title: `${humanize(w.slug)} showcase — AI generations on NodeTool`,
+  title: `${humanize(w.slug)} showcase — AI generations on Wisa`,
   description: `Every showcase generation from the ${humanize(
     w.slug
-  )} workflow on NodeTool.`,
+  )} workflow on Wisa.`,
   priority: 0.6,
   changeFrequency: "weekly",
   indexable: true,

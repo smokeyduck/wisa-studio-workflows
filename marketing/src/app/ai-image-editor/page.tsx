@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: IMAGE_TITLE,
   description: IMAGE_DESCRIPTION,
   alternates: { canonical: "/ai-image-editor", languages: languageAlternates("/ai-image-editor") },
-  openGraph: { title: IMAGE_TITLE, description: IMAGE_DESCRIPTION, url: "https://nodetool.ai/ai-image-editor", siteName: "NodeTool", type: "website", images: [{ url: "/surface-sketch-poster.webp", alt: "The NodeTool sketch editor with a layered image" }] },
+  openGraph: { title: IMAGE_TITLE, description: IMAGE_DESCRIPTION, url: "https://nodetool.ai/ai-image-editor", siteName: "Wisa", type: "website", images: [{ url: "/surface-sketch-poster.webp", alt: "The Wisa sketch editor with a layered image" }] },
   twitter: { card: "summary_large_image", title: IMAGE_TITLE, description: IMAGE_DESCRIPTION, images: ["/surface-sketch-poster.webp"] },
 };
 
@@ -86,7 +86,7 @@ export default function AiImageEditorPage() {
           <section aria-labelledby="agent-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div>
               <h2 id="agent-title" className={sectionTitle}>Let an agent edit the stack</h2>
-              <p className={`mt-4 max-w-sm ${bodyText}`}>The built-in agent and coding agents use the same tools. Connect yours with the <a href="/mcp" className={inlineLink}>NodeTool MCP server</a>.</p>
+              <p className={`mt-4 max-w-sm ${bodyText}`}>The built-in agent and coding agents use the same tools. Connect yours with the <a href="/mcp" className={inlineLink}>Wisa MCP server</a>.</p>
             </div>
             <dl className="min-w-0 max-w-2xl space-y-5 break-words">
               {AGENT_TOOLS.map((tool) => (

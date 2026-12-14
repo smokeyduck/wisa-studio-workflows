@@ -21,7 +21,7 @@ const highlights = [
   {
     icon: History,
     title: "See which lines need recording again",
-    body: "When you change the text or voice, NodeTool marks the recording as out of date. Record that line again without redoing the rest of the script.",
+    body: "When you change the text or voice, Wisa marks the recording as out of date. Record that line again without redoing the rest of the script.",
   },
 ];
 

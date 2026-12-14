@@ -121,7 +121,7 @@ test("Sunrush Kart opens from its poster and starts a coastal race", async ({ pa
   await expect(play).toHaveAttribute("href", "/games/sunrush-kart/index.html");
   const [player] = await Promise.all([page.context().waitForEvent("page"), play.click()]);
   await player.bringToFront();
-  await expect(player).toHaveTitle("Sunrush Kart | NodeTool Game");
+  await expect(player).toHaveTitle("Sunrush Kart | Wisa Game");
   await expect(player.locator("#status")).toContainText("Ready", { timeout: 60_000 });
   await expect.poll(() => player.evaluate(() => {
     const game = (window as unknown as NativeGame3DWindow).nativeGame3DPlayer;

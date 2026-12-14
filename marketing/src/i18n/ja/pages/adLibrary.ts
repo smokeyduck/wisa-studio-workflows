@@ -4,13 +4,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const adLibrary: LocalizedPageContent = {
   route: "/ad-library",
   name: "動画広告テンプレート",
-  title: "動画広告テンプレート：SNS向け縦型ショート広告 | NodeTool",
+  title: "動画広告テンプレート：SNS向け縦型ショート広告 | Wisa",
   description:
     "SNS向けの短い縦型広告を作れる、編集可能な動画広告テンプレート集。ビートごとの長さ、構図、コピーの語数、必要な素材が決まっていて、自分の画像、ロゴ、コピーで作れます。",
   hero: {
     kicker: "動画広告テンプレート",
     h1: "アイデアが明確なら、広告は作る価値がある。",
-    lead: "SNS向けの短い広告に使える、編集可能な動画広告テンプレートを{adCount}本そろえました。各テンプレートはビートごとの長さ、構図、コピーの語数の上限、必要な素材を定めていて、NodeToolではミニアプリとして使えます。あなたの画像、ロゴ、コピーから縦型の広告を作れます。",
+    lead: "SNS向けの短い広告に使える、編集可能な動画広告テンプレートを{adCount}本そろえました。各テンプレートはビートごとの長さ、構図、コピーの語数の上限、必要な素材を定めていて、Wisaではミニアプリとして使えます。あなたの画像、ロゴ、コピーから縦型の広告を作れます。",
     note: "{adCount}テンプレート · 8〜15秒 · 9:16、4:5、1:1",
     secondary: { label: "テンプレートを見る", href: "#concepts" },
   },
@@ -19,7 +19,7 @@ export const adLibrary: LocalizedPageContent = {
       kind: "catalog",
       id: "concepts",
       title: "テンプレートを選ぶ。",
-      intro: "どのテンプレートも、ビートの長さどおりにレンダリングしたNodeToolのタイムラインを再生します。ブランド、コピー、数字はすべて架空です。",
+      intro: "どのテンプレートも、ビートの長さどおりにレンダリングしたWisaのタイムラインを再生します。ブランド、コピー、数字はすべて架空です。",
       source: "adLibrary",
     },
     {

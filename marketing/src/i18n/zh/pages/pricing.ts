@@ -10,13 +10,13 @@ import { CN_PROVIDERS, LOCAL_RUNTIMES, MAINLAND_KEYS } from "../shared";
 export const pricing: LocalizedPageContent = {
   route: "/pricing",
   name: "价格",
-  title: "价格 | 免费下载，按服务商价格付费，不加价 · NodeTool",
+  title: "价格 | 免费下载，按服务商价格付费，不加价 · Wisa",
   description:
-    "NodeTool Studio 免费开源。添加 DeepSeek、通义千问、智谱 GLM 等服务商的 API 密钥，按官方价格直接付费，或在本地免费运行模型。Cloud alpha 目前免费。",
+    "Wisa 免费开源。添加 DeepSeek、通义千问、智谱 GLM 等服务商的 API 密钥，按官方价格直接付费，或在本地免费运行模型。Cloud alpha 目前免费。",
   hero: {
     kicker: "价格",
     h1: "免费下载。服务商的价格，不加一分。",
-    lead: `NodeTool Studio 免费开源。添加你自己的服务商密钥，例如 ${CN_PROVIDERS}，按各家的官方价格直接付费；或者在自己的电脑上运行本地模型，不按次计费。Cloud alpha 目前免费，未来的 Cloud 价格尚未公布。`,
+    lead: `Wisa 免费开源。添加你自己的服务商密钥，例如 ${CN_PROVIDERS}，按各家的官方价格直接付费；或者在自己的电脑上运行本地模型，不按次计费。Cloud alpha 目前免费，未来的 Cloud 价格尚未公布。`,
   },
   sections: [
     {
@@ -25,13 +25,13 @@ export const pricing: LocalizedPageContent = {
       title: "两个版本。",
       cards: [
         {
-          title: "NodeTool Studio · 永久免费",
+          title: "Wisa · 永久免费",
           meta: "桌面应用 · 在你的电脑上运行",
           body: `支持 macOS、Windows 和 Linux。本地模型通过 ${LOCAL_RUNTIMES} 运行。使用你自己的云端服务商账号。工作流和文件留在你的电脑上。AGPL-3.0。`,
-          link: { label: "下载 Studio", href: "/download" },
+          link: { label: "下载 Wisa", href: "/download" },
         },
         {
-          title: "NodeTool Cloud · alpha 期间免费",
+          title: "Wisa Cloud · alpha 期间免费",
           meta: "托管 · 无需安装",
           body: "在浏览器中运行，无需安装。使用你自己的云端服务商账号，按服务商价格直接付费。和你可以自行托管的是同一套 AGPL-3.0 代码。未来的 Cloud 价格尚未公布，使用前请查看 Cloud 页面上当前的 alpha 条款。",
           link: { label: "试用 Cloud（alpha）", href: "https://app.nodetool.ai" },
@@ -43,7 +43,7 @@ export const pricing: LocalizedPageContent = {
       id: "compare",
       title: "Studio 和 Cloud 有什么区别？",
       intro: "Studio 是免费的桌面应用，在你的电脑上运行，包括本地模型。Cloud 是浏览器标签页里的同一套开源工作区，alpha 期间免费。两者都用你自己的密钥调用服务商。正式工作请使用 Studio，它是完整版本。",
-      head: ["功能", "Studio", "Cloud（alpha）"],
+      head: ["功能", "Wisa", "Cloud（alpha）"],
       rows: [
         ["目前价格", "免费", "免费（alpha）"],
         ["未来价格", "免费", "尚未公布"],
@@ -62,7 +62,7 @@ export const pricing: LocalizedPageContent = {
       id: "byok",
       title: "自带密钥怎么用？",
       body: [
-        "你为自己使用的服务商添加 API 密钥，例如 DeepSeek、阿里云百炼、智谱 GLM、fal、Kie.ai 或 Replicate。每个请求直接发给这些服务商，你按它们公布的价格付费。使用你自己的密钥时，NodeTool 不在服务商价格上加价。",
+        "你为自己使用的服务商添加 API 密钥，例如 DeepSeek、阿里云百炼、智谱 GLM、fal、Kie.ai 或 Replicate。每个请求直接发给这些服务商，你按它们公布的价格付费。使用你自己的密钥时，Wisa 不在服务商价格上加价。",
         MAINLAND_KEYS,
         "本地模型通过 Ollama、MLX 和 llama.cpp 运行，每次调用不产生费用。",
       ],
@@ -74,16 +74,16 @@ export const pricing: LocalizedPageContent = {
       {
         question: "“自带密钥”对我意味着什么？",
         answer:
-          "自带密钥（BYOK）是指你连接自己的服务商 API 密钥。请求直接发给这些服务商，你按它们公布的价格直接付费。使用你自己的密钥时，NodeTool 不加价。",
+          "自带密钥（BYOK）是指你连接自己的服务商 API 密钥。请求直接发给这些服务商，你按它们公布的价格直接付费。使用你自己的密钥时，Wisa 不加价。",
       },
       {
-        question: "NodeTool 收费吗？",
+        question: "Wisa 收费吗？",
         answer:
           "Studio 免费且开源。Cloud 在 alpha 阶段免费，未来的 Cloud 定价尚未公布。服务商的 API 费用另计。本地模型使用你自己的硬件和电力，不产生按次计费的服务商费用。",
       },
       {
-        question: "NodeTool 会在模型价格上加价吗？",
-        answer: "不会。连接你自己的 API 密钥时，你按服务商公布的价格直接付费，NodeTool 不加任何费用。",
+        question: "Wisa 会在模型价格上加价吗？",
+        answer: "不会。连接你自己的 API 密钥时，你按服务商公布的价格直接付费，Wisa 不加任何费用。",
       },
       {
         question: "Studio 和 Cloud 应该选哪个？",
@@ -103,6 +103,6 @@ export const pricing: LocalizedPageContent = {
   },
   closing: {
     title: "免费开始，在你自己的电脑上。",
-    body: "下载 Studio，几分钟内搭好你的第一个工作流。",
+    body: "下载 Wisa，几分钟内搭好你的第一个工作流。",
   },
 };

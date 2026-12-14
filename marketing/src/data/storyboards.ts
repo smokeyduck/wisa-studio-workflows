@@ -38,9 +38,9 @@ export const STORYBOARD_CATEGORIES: readonly {
 // Render stills and clips, Assemble a timeline, the board menu).
 export const STORYBOARD_FAQ: readonly QaPair[] = [
   {
-    question: "Is the NodeTool storyboard generator free?",
+    question: "Is the Wisa storyboard generator free?",
     answer:
-      "NodeTool is open source (AGPL-3.0) and free to download for macOS, Windows, and Linux. Renders run on your own provider keys, so you pay the model provider for each still and clip. The render dialog shows the estimated price before you confirm."
+      "Wisa is open source (AGPL-3.0) and free to download for macOS, Windows, and Linux. Renders run on your own provider keys, so you pay the model provider for each still and clip. The render dialog shows the estimated price before you confirm."
   },
   {
     question: "How do I keep a character consistent across storyboard shots?",
@@ -105,7 +105,7 @@ export function formatTimecode(seconds: number): string {
 export const storyboardEntryPages: PageEntry[] = [
   {
     route: "/storyboards",
-    title: "AI Storyboard Generator with Editable Shots | NodeTool",
+    title: "AI Storyboard Generator with Editable Shots | Wisa",
     description:
       "An open-source AI storyboard generator: turn a brief into scenes and shots, render stills and clips per shot, and assemble an editable timeline. Browse finished films with their storyboards.",
     priority: 0.8,
@@ -115,7 +115,7 @@ export const storyboardEntryPages: PageEntry[] = [
   ...storyboards.map(
     (board): PageEntry => ({
       route: board.route,
-      title: `${board.title} storyboard | NodeTool`,
+      title: `${board.title} storyboard | Wisa`,
       description: board.description,
       priority: 0.6,
       changeFrequency: "monthly",

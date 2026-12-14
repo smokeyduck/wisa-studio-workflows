@@ -15,7 +15,7 @@ export default function GameShowcase() {
     <section id="example-games" aria-labelledby="example-games-title" className="scroll-mt-28">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <h2 id="example-games-title" className="text-2xl font-semibold text-slate-100">Pick a world. Press play.</h2>
-        <p className="text-sm text-slate-300">Real games made in NodeTool.</p>
+        <p className="text-sm text-slate-300">Real games made in Wisa.</p>
       </div>
       <div role="group" aria-label="Example games" className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {gameExamples.map((game) => (
@@ -46,7 +46,7 @@ export default function GameShowcase() {
           <p className="mt-6 text-sm leading-relaxed text-slate-300">{selected.deviceHint}</p>
           <div className="mt-8 border-t border-slate-700 pt-6">
             <h4 className="font-medium text-slate-100">Make this game yours</h4>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">In Studio, open Examples from the logo menu, select Games, find {selected.name}, then choose Install game to open it in the Game Editor.</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">In Wisa, open Examples from the logo menu, select Games, find {selected.name}, then choose Install game to open it in the Game Editor.</p>
           </div>
         </div>
       </div>

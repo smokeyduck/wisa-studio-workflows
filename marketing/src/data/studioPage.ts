@@ -6,7 +6,7 @@ export const OWNERSHIP_FACTS: MarketingFact[] = [
   {
     term: "Project files",
     description:
-      "Studio stores the workspace, workflows, and media on your machine. You choose where those files live and when to move them.",
+      "Wisa stores the workspace, workflows, and media on your machine. You choose where those files live and when to move them.",
   },
   {
     term: "Supported local models",

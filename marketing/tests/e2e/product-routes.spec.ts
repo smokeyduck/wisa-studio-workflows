@@ -4,17 +4,17 @@ const routes = [
   {
     path: "/studio",
     heading: "Create with an AI agent. Save your projects locally.",
-    primary: /Download Studio/,
+    primary: /Download Wisa/,
   },
   {
     path: "/cloud",
-    heading: "The NodeTool workspace. In your browser.",
+    heading: "The Wisa workspace. In your browser.",
     primary: "Try Cloud (alpha)",
   },
   {
     path: "/agents",
     heading: "Give Claude Code a creative harness.",
-    primary: /Download Studio/,
+    primary: /Download Wisa/,
   },
 ];
 
@@ -48,7 +48,7 @@ test("Cloud is labeled as alpha at shared entry points", async ({ page }) => {
   await page.goto("/cloud", { waitUntil: "load" });
 
   await expect(page.getByRole("link", { name: "Cloud (alpha)" }).first()).toBeVisible();
-  await expect(page.getByText("NodeTool Cloud · Alpha preview")).toBeVisible();
+  await expect(page.getByText("Wisa Cloud · Alpha preview")).toBeVisible();
   await expect(page.getByRole("link", { name: "Try Cloud (alpha)" }).first()).toBeVisible();
 });
 

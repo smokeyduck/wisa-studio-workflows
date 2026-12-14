@@ -27,7 +27,7 @@ const COLUMNS: Col[] = [
     links: [
       { name: "Download", href: "/download" },
       { name: "Live demo", href: "/demo" },
-      { name: "Studio", href: "/studio" },
+      { name: "Wisa", href: "/studio" },
       { name: EDITIONS.cloud.navLabel, href: "/cloud" },
       { name: "Node-based AI", href: "/node-based-ai" },
       { name: "Node-based workflows", href: "/node-based-workflows" },
@@ -124,7 +124,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8 py-12">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <a href={locale ? `/${locale}` : "/"} className="inline-flex items-center gap-2 focus-ring rounded" aria-label="NodeTool home">
+            <a href={locale ? `/${locale}` : "/"} className="inline-flex items-center gap-2 focus-ring rounded" aria-label="Wisa home">
               <Image
                 src="/logo_small.webp"
                 alt=""
@@ -182,7 +182,7 @@ export default function SiteFooter() {
               ))}
             </ul>
           </nav>
-          <p className="text-xs text-slate-300">AGPL-3.0 · NodeTool</p>
+          <p className="text-xs text-slate-300">AGPL-3.0 · Wisa</p>
         </div>
       </div>
     </footer>

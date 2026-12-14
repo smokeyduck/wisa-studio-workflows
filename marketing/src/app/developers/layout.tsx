@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import JsonLd from "../../components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "NodeTool for Developers | Images, Video, and Workflows for Your Coding Agent",
+  title: "Wisa for Developers | Images, Video, and Workflows for Your Coding Agent",
   description:
-    "Connect NodeTool to Claude Code, Codex, OpenCode, or Cursor with one command. Your coding agent makes images, video, speech, and workflows on your own keys.",
+    "Connect Wisa to Claude Code, Codex, OpenCode, or Cursor with one command. Your coding agent makes images, video, speech, and workflows on your own keys.",
   metadataBase: new URL("https://nodetool.ai"),
   alternates: {
     canonical: "/developers",
@@ -24,17 +24,17 @@ export const metadata: Metadata = {
     "bring your own keys",
   ],
   openGraph: {
-    title: "NodeTool for Developers | Your Coding Agent Makes the Media Too",
+    title: "Wisa for Developers | Your Coding Agent Makes the Media Too",
     description:
-      "One command connects NodeTool to your coding agent. Ask for images, video, speech, or a whole workflow in plain words.",
+      "One command connects Wisa to your coding agent. Ask for images, video, speech, or a whole workflow in plain words.",
     url: "https://nodetool.ai/developers",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NodeTool for Developers",
+    title: "Wisa for Developers",
     description:
       "Give Claude Code, Codex, or Cursor images, video, speech, and repeatable workflows over MCP. Open source under AGPL-3.0.",
   },
@@ -56,7 +56,7 @@ export default function DevelopersLayout({
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareSourceCode",
-          name: "NodeTool",
+          name: "Wisa",
           description:
             "Open-source creative workspace that runs as an MCP server for coding agents such as Claude Code, Codex, OpenCode, and Cursor, with image, video, speech, and workflow tools.",
           codeRepository: "https://github.com/nodetool-ai/nodetool",

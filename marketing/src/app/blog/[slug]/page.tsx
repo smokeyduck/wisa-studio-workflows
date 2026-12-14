@@ -20,7 +20,7 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return {};
   return {
-    title: `${post.title} — NodeTool`,
+    title: `${post.title} — Wisa`,
     description: post.description,
     alternates: { canonical: post.route, languages: languageAlternates(post.route) },
     openGraph: {

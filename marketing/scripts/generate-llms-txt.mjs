@@ -2,7 +2,7 @@
  * llms.txt generator — regenerate the link-index sections from the page-data
  * registry so `public/llms.txt` never drifts from the sitemap.
  *
- * The preamble prose (what NodeTool is, license/pricing) is hand-written and
+ * The preamble prose (what Wisa is, license/pricing) is hand-written and
  * kept here as a constant. Everything below "## Key pages" — key pages,
  * comparisons, use cases, FAQ, ideas, recipes — is derived from the data modules, so a
  * new page in the registry shows up here on the next run.
@@ -45,13 +45,13 @@ const PUBLIC_DIR = resolve(__dirname, "..", "public");
 const BASE_URL = "https://nodetool.ai";
 
 // --- Preamble prose (hand-written; edit here) --------------------------------
-const PREAMBLE = `# NodeTool
+const PREAMBLE = `# Wisa
 
-> NodeTool is an open-source, agent-first creative workspace. Agents and people work in the same editors (node workflows, storyboards, a multi-track video timeline, sketches, scripts, 3D models, and a built-in 2D and 3D game engine), and the result stays an editable project. Studio is the free desktop edition for production work. Cloud is a hosted browser edition in alpha. Licensed AGPL-3.0.
+> Wisa is an open-source, agent-first creative workspace. Agents and people work in the same editors (node workflows, storyboards, a multi-track video timeline, sketches, scripts, 3D models, and a built-in 2D and 3D game engine), and the result stays an editable project. Wisa is the free desktop edition for production work. Cloud is a hosted browser edition in alpha. Licensed AGPL-3.0.
 
-## What NodeTool is
+## What Wisa is
 
-- Agents operate the editors through tools, and every tool call, result, and error is recorded for inspection. External agents (Claude Code, Codex, OpenCode, Cursor) use the same tools through the NodeTool MCP server: \`npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install\`.
+- Agents operate the editors through tools, and every tool call, result, and error is recorded for inspection. External agents (Claude Code, Codex, OpenCode, Cursor) use the same tools through the Wisa MCP server: \`npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install\`.
 - Video: an agent writes a storyboard, renders stills and clips, and assembles a multi-track timeline that a person keeps editing (trims, transitions, captions, takes, aspect-ratio versions). Export MP4, WebM, or a PNG sequence.
 - Games: a built-in 2D and 3D game engine. Agents create and edit game documents, generate and install art and audio, playtest headlessly, and export a standalone web build or a desktop app project. People edit the same game in the Game Editor.
 - A visual, node-based editor for building AI workflows: connect models and tools as nodes on a canvas instead of writing glue code.
@@ -63,19 +63,19 @@ const PREAMBLE = `# NodeTool
 ## License and pricing
 
 - Source license: AGPL-3.0. Self-hostable. Repository: https://github.com/nodetool-ai/nodetool
-- Studio is free. Current Cloud alpha access is free; future Cloud pricing has not been announced.
-- Provider charges are separate: calls on your own provider accounts are billed by the provider at its price, with no NodeTool markup.`;
+- Wisa is free. Current Cloud alpha access is free; future Cloud pricing has not been announced.
+- Provider charges are separate: calls on your own provider accounts are billed by the provider at its price, with no Wisa markup.`;
 
 // --- Derived link sections ---------------------------------------------------
 
 /** A short blurb per key page, keyed by route (falls back to entry.description). */
 const KEY_PAGE_BLURBS = {
-  "/": "what NodeTool is, the agent-first model, Studio vs Cloud.",
+  "/": "what Wisa is, the agent-first model, Studio vs Cloud.",
   "/studio": "the recommended desktop edition for production work and editable projects.",
   "/cloud": "the hosted browser edition for evaluation while in alpha.",
   "/pricing": "edition comparison and how BYOK pricing works.",
   "/agents": "build and inspect automation that produces editable workflows and projects.",
-  "/developers": "connect NodeTool to your coding agent over MCP for images, video, speech, and workflows.",
+  "/developers": "connect Wisa to your coding agent over MCP for images, video, speech, and workflows.",
   "/marketing": "hand a brief to an agent; campaign assets at volume.",
   "/gamedev": "the open-source 2D and 3D game engine agents build in: tools, editor, export, and limits.",
   "/ai-image-editor": "layered image editing where one generated layer is regenerated without touching the rest.",
@@ -92,7 +92,7 @@ const KEY_PAGE_BLURBS = {
 
 const KEY_PAGE_LABELS = {
   "/": "Home",
-  "/studio": "Studio",
+  "/studio": "Wisa",
   "/cloud": "Cloud",
   "/pricing": "Pricing",
   "/agents": "Agents",
@@ -162,7 +162,7 @@ ${steps}
 ${gamedev.MCP_INSTALL_COMMAND}
 \`\`\`
 
-This registers NodeTool as an MCP server in Claude Code, Codex, and OpenCode. For Cursor or another client, \`nodetool-mcp config\` prints the block to paste. The agent calls the game tools inside \`execute_code\` and looks at captured frames with \`view_image\`. The game skills appear in Claude Code as slash commands.
+This registers Wisa as an MCP server in Claude Code, Codex, and OpenCode. For Cursor or another client, \`nodetool-mcp config\` prints the block to paste. The agent calls the game tools inside \`execute_code\` and looks at captured frames with \`view_image\`. The game skills appear in Claude Code as slash commands.
 
 ## Game assets, installed in the game
 
@@ -425,7 +425,7 @@ ${marketing.MARKETING_FAQ.map((f) => `**${f.question}** ${f.answer}`).join("\n\n
 /** The /studio page as Markdown, from its data module. */
 function studioMarkdown() {
   const facts = (items) => items.map((f) => `- **${f.term}**: ${f.description}`).join("\n");
-  return `NodeTool Studio is the free desktop edition of NodeTool for macOS, Windows, and Linux.
+  return `Wisa is the free desktop edition of Wisa for macOS, Windows, and Linux.
 
 ## Your projects stay on your computer
 
@@ -459,11 +459,11 @@ ${rows}
 
 ${engines.RECOMMENDATIONS.map((r) => `- **${r.name}**: ${r.when}`).join("\n")}
 
-## Where NodeTool differs
+## Where Wisa differs
 
 ${engines.NODETOOL_DIFFERENCES.map((d) => `- ${d}`).join("\n")}
 
-## What NodeTool does not do yet
+## What Wisa does not do yet
 
 ${engines.NODETOOL_GAPS.map((g) => `- ${g}`).join("\n")}
 
@@ -490,27 +490,27 @@ function alternativesMarkdown() {
     .sort(([a], [b]) => rank(a) - rank(b))
     .map(
       ([category, items]) =>
-        `## ${category}\n\n${items.map((c) => `- [NodeTool vs ${c.name}](${BASE_URL}/alternatives/${c.slug}): ${c.limitation}`).join("\n")}`
+        `## ${category}\n\n${items.map((c) => `- [Wisa vs ${c.name}](${BASE_URL}/alternatives/${c.slug}): ${c.limitation}`).join("\n")}`
     );
   return `${ALTERNATIVES_INTRO}
 
 ## Games
 
-- [AI game engines compared](${BASE_URL}/gamedev/ai-game-engines.md): NodeTool, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud for agent-built games.
+- [AI game engines compared](${BASE_URL}/gamedev/ai-game-engines.md): Wisa, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud for agent-built games.
 
 ${sections.join("\n\n")}`;
 }
 
 const MARKDOWN_PAGES = {
   "index.md": {
-    title: "NodeTool",
+    title: "Wisa",
     description: "Open-source agent-first creative workspace.",
-    body: `NodeTool turns one sentence into a short film you can edit. The agent writes the story, draws a still for every shot, and cuts the clips on a timeline. Approve each still before you pay for its clip, reshoot any shot on its own, and save what works as a workflow you can run again. Underneath every project is a node graph: run it on the next episode or twenty ad variants, bring a ComfyUI workflow you already have, or ask the agent to build the graph. In Studio, sign in with your ChatGPT or Claude plan and the agent runs on it, or add your own provider keys and pay list price. Studio saves projects on your computer.
+    body: `Wisa turns one sentence into a short film you can edit. The agent writes the story, draws a still for every shot, and cuts the clips on a timeline. Approve each still before you pay for its clip, reshoot any shot on its own, and save what works as a workflow you can run again. Underneath every project is a node graph: run it on the next episode or twenty ad variants, bring a ComfyUI workflow you already have, or ask the agent to build the graph. In Wisa, sign in with your ChatGPT or Claude plan and the agent runs on it, or add your own provider keys and pay list price. Studio saves projects on your computer.
 
 ## Editions
 
-- [NodeTool Studio](${BASE_URL}/studio.md) is the free, open-source desktop application for macOS, Windows, and Linux. Connect a supported provider account or run supported models locally. Provider charges may apply.
-- [NodeTool Cloud](${BASE_URL}/cloud.md) is the hosted browser application, currently in alpha.
+- [Wisa](${BASE_URL}/studio.md) is the free, open-source desktop application for macOS, Windows, and Linux. Connect a supported provider account or run supported models locally. Provider charges may apply.
+- [Wisa Cloud](${BASE_URL}/cloud.md) is the hosted browser application, currently in alpha.
 
 ## Start here
 
@@ -520,22 +520,22 @@ const MARKDOWN_PAGES = {
 - [GitHub repository](https://github.com/nodetool-ai/nodetool)`,
   },
   "studio.md": {
-    title: "NodeTool Studio",
-    description: "The local-first, agent-first NodeTool desktop application.",
+    title: "Wisa",
+    description: "The local-first, agent-first Wisa desktop application.",
     body: studioMarkdown(),
   },
   "cloud.md": {
-    title: "NodeTool Cloud",
-    description: "The hosted browser edition of NodeTool.",
-    body: `NodeTool Cloud is the hosted browser edition of NodeTool, currently in alpha. It is intended for evaluation and lightweight access without a desktop installation. Enabled models, storage behavior, and availability can change during the alpha. Use Studio for production work.
+    title: "Wisa Cloud",
+    description: "The hosted browser edition of Wisa.",
+    body: `Wisa Cloud is the hosted browser edition of Wisa, currently in alpha. It is intended for evaluation and lightweight access without a desktop installation. Enabled models, storage behavior, and availability can change during the alpha. Use Wisa for production work.
 
 Cloud uses hosted project storage and supported remote providers connected through your own accounts. Current alpha access is free; future pricing has not been announced. See [pricing](${BASE_URL}/pricing.md) and [technical documentation](https://docs.nodetool.ai/llms.txt) for current details.`,
   },
   "developers.md": {
-    title: "NodeTool for Developers",
+    title: "Wisa for Developers",
     description:
-      "Connect NodeTool to Claude Code, Codex, OpenCode, or Cursor so your coding agent can make images, video, speech, and repeatable media workflows.",
-    body: `NodeTool runs as a local MCP server. One command registers it with Claude Code, Codex, and OpenCode:
+      "Connect Wisa to Claude Code, Codex, OpenCode, or Cursor so your coding agent can make images, video, speech, and repeatable media workflows.",
+    body: `Wisa runs as a local MCP server. One command registers it with Claude Code, Codex, and OpenCode:
 
 \`\`\`bash
 npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
@@ -543,25 +543,25 @@ npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 
 For Cursor, Claude Desktop, or another MCP client, run \`nodetool-mcp config\` and paste the printed block into the client config. The desktop app is optional.
 
-After the install, ask the agent for images, video, speech, transcripts, or a whole workflow in plain words. It saves files into the project and keeps a copy in the NodeTool asset library. Generation calls your own provider accounts at their list price.
+After the install, ask the agent for images, video, speech, transcripts, or a whole workflow in plain words. It saves files into the project and keeps a copy in the Wisa asset library. Generation calls your own provider accounts at their list price.
 
-Ask the agent to save the steps as a workflow. You can open the graph in Studio, change it, and run it again from the canvas, the CLI (\`nodetool run\`), or \`POST /api/workflows/<id>/run\`.
+Ask the agent to save the steps as a workflow. You can open the graph in Wisa, change it, and run it again from the canvas, the CLI (\`nodetool run\`), or \`POST /api/workflows/<id>/run\`.
 
 Read the [MCP setup guide](https://docs.nodetool.ai/mcp-server), the [workflow API](https://docs.nodetool.ai/workflow-api), the [JavaScript sandbox reference](https://docs.nodetool.ai/javascript-sandbox), and the [developer guide](https://docs.nodetool.ai/developer/) to write custom nodes.`,
   },
   "agents.md": {
-    title: "NodeTool, the Open-Source Creative Harness",
+    title: "Wisa, the Open-Source Creative Harness",
     description:
       "The tools, editors, and limits an AI agent works inside for creative work.",
     body: agentsMarkdown(),
   },
   "pricing.md": {
-    title: "NodeTool Pricing",
-    description: "Studio is free; current Cloud alpha access is free.",
-    body: `NodeTool Studio is free and open source under AGPL-3.0. Current NodeTool Cloud alpha access is free; future Cloud pricing has not been announced. In both editions, provider charges are separate: connect supported provider accounts and pay those providers directly.`,
+    title: "Wisa Pricing",
+    description: "Wisa is free; current Cloud alpha access is free.",
+    body: `Wisa is free and open source under AGPL-3.0. Current Wisa Cloud alpha access is free; future Cloud pricing has not been announced. In both editions, provider charges are separate: connect supported provider accounts and pay those providers directly.`,
   },
   "ai-image-editor.md": {
-    title: "NodeTool AI Image Editor",
+    title: "Wisa AI Image Editor",
     description: image.IMAGE_DESCRIPTION,
     body: imageMarkdown(),
   },
@@ -571,28 +571,28 @@ Read the [MCP setup guide](https://docs.nodetool.ai/mcp-server), the [workflow A
     body: indianMarkdown(),
   },
   "ai-video-editor.md": {
-    title: "NodeTool AI Video Editor",
+    title: "Wisa AI Video Editor",
     description: video.VIDEO_DESCRIPTION,
     body: videoMarkdown(),
   },
   "mcp.md": {
-    title: "NodeTool MCP Server",
+    title: "Wisa MCP Server",
     description: mcp.MCP_DESCRIPTION,
     body: mcpMarkdown(),
   },
   "gamedev.md": {
-    title: "NodeTool Game Development",
+    title: "Wisa Game Development",
     description: gamedev.GAMEDEV_DESCRIPTION,
     body: gamedevMarkdown(),
   },
   "marketing.md": {
-    title: "NodeTool for Advertising and Marketing",
+    title: "Wisa for Advertising and Marketing",
     description: "Open-source AI ad software: from a product photo and a brief to an editable storyboard and timeline.",
     body: marketingMarkdown(),
   },
   "alternatives.md": {
-    title: "Compare NodeTool with Other AI Creative Tools",
-    description: "Every NodeTool comparison page, grouped by category.",
+    title: "Compare Wisa with Other AI Creative Tools",
+    description: "Every Wisa comparison page, grouped by category.",
     body: alternativesMarkdown(),
   },
   "gamedev/ai-game-engines.md": {
@@ -624,7 +624,7 @@ function writeMarkdownPages(check) {
 function comparisonsSection() {
   const lines = competitorEntries
     .filter((e) => e.indexable)
-    .map((e) => link(e.title.replace(/\s*\|\s*NodeTool$/, ""), e.route));
+    .map((e) => link(e.title.replace(/\s*\|\s*Wisa$/, ""), e.route));
   return `## Comparisons\n\n${lines.join("\n")}`;
 }
 
@@ -634,7 +634,7 @@ function comparisonsSection() {
  */
 const CAPABILITY_LINKS = [
   ["Game development", "/gamedev", "the built-in 2D and 3D game engine: playable examples, what agents author, the Game Editor, and web export."],
-  ["AI game engines compared", "/gamedev/ai-game-engines.md", "NodeTool, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud for agent-built games, with sources."],
+  ["AI game engines compared", "/gamedev/ai-game-engines.md", "Wisa, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud for agent-built games, with sources."],
   ["Game Editor guide", "https://docs.nodetool.ai/game-editor", "scene tree, inspector, scripts, play mode, publishing, and export."],
   ["Native Game Engine reference", "https://docs.nodetool.ai/game-engine/", "game documents, scripts, physics, assets, agent authoring, and current coverage."],
   ["AI storyboard generator", "/storyboards", "turn a brief into scenes and shots, render each shot, and assemble a timeline. Example films with every shot shown."],
@@ -643,8 +643,8 @@ const CAPABILITY_LINKS = [
   ["Video Editor guide", "https://docs.nodetool.ai/video-editor", "multi-track timeline editing and export."],
   ["Video ad templates", "/ad-library", "editable vertical video ad templates, each with beats, timing, and formats, and each shipped as a mini app."],
   ["Sketch Editor guide", "https://docs.nodetool.ai/sketch-editor", "layers, masks, AI layers, and inline image generation."],
-  ["MCP server guide", "https://docs.nodetool.ai/mcp-server", "use NodeTool from Claude Code, Codex, OpenCode, or any MCP client."],
-  ["All comparisons", "/alternatives.md", "every NodeTool comparison page, grouped by category."],
+  ["MCP server guide", "https://docs.nodetool.ai/mcp-server", "use Wisa from Claude Code, Codex, OpenCode, or any MCP client."],
+  ["All comparisons", "/alternatives.md", "every Wisa comparison page, grouped by category."],
   ["Blog", "/blog", "guides, comparisons, and cost breakdowns for AI image, video, and audio work."],
 ];
 
@@ -695,7 +695,7 @@ function recipesSection() {
 function solutionsSection() {
   const lines = solutionRegistryEntries
     .filter((e) => e.indexable)
-    .map((e) => link(e.title.replace(/\s*[|—]\s*NodeTool$/, ""), e.route, e.description));
+    .map((e) => link(e.title.replace(/\s*[|—]\s*Wisa$/, ""), e.route, e.description));
   return `## Solutions\n\n${lines.join("\n")}`;
 }
 

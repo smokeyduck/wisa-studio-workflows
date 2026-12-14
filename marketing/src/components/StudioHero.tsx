@@ -48,8 +48,8 @@ export default function StudioHero({
           </h1>
 
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-slate-300 sm:text-xl">
-            Studio is the free NodeTool desktop app. An AI agent creates images,
-            video, audio, and text inside NodeTool&apos;s editors. Edit any shot,
+            Wisa is a free desktop app. An AI agent creates images,
+            video, audio, and text in the editors. Edit any shot,
             rewrite a line, or adjust the workflow.
           </p>
 
@@ -79,7 +79,7 @@ export default function StudioHero({
           <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-2 shadow-2xl shadow-black/70">
             <HeroDemoPlayer
               mediaBase="/hero-sizzle"
-              alt="NodeTool Studio: one brief becomes a project across the agent chat, storyboard, graph canvas, sketch, script and timeline"
+              alt="Wisa: one brief becomes a project across the agent chat, storyboard, graph canvas, sketch, script and timeline"
             />
           </div>
           <p className="mt-4 text-center text-sm text-slate-400">

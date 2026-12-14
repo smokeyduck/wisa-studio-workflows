@@ -66,7 +66,7 @@ export default function AssetManagerSection() {
             >
               <Image
                 src="/screen_assets.webp"
-                alt="NodeTool Asset Manager interface preview"
+                alt="Wisa Asset Manager interface preview"
                 width={1448}
                 height={1083}
                 className="h-auto w-full"

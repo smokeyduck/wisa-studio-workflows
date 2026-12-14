@@ -10,7 +10,7 @@ export default function TermsPage() {
       <div className="mx-auto max-w-3xl px-6 py-16 lg:px-8">
         <nav className="mb-10 text-sm text-slate-400">
           <Link href="/" className="hover:text-white transition-colors">
-            ← Back to NodeTool
+            ← Back to Wisa
           </Link>
         </nav>
 
@@ -26,7 +26,7 @@ export default function TermsPage() {
         <article className="legal-article">
           <p>
             These Terms of Use govern your use of <strong>nodetool.ai</strong>,
-            the <strong>NodeTool</strong> desktop application, and related
+            the <strong>Wisa</strong> desktop application, and related
             services we make available (together, the &quot;Services&quot;). By using
             the Services you agree to these terms. If you do not agree, do not
             use the Services.
@@ -34,7 +34,7 @@ export default function TermsPage() {
 
           <h2>1. The Services</h2>
           <p>
-            NodeTool is an open-source visual programming tool for building AI
+            Wisa is an open-source visual programming tool for building AI
             workflows. The desktop application runs locally on your machine.
             The marketing website provides information about the project and
             links to downloads, documentation, and the source repository.
@@ -42,7 +42,7 @@ export default function TermsPage() {
 
           <h2>2. Open-source license</h2>
           <p>
-            The NodeTool source code is published on{" "}
+            The Wisa source code is published on{" "}
             <a
               href="https://github.com/nodetool-ai/nodetool"
               target="_blank"
@@ -86,7 +86,7 @@ export default function TermsPage() {
               including content that sexualises minors, incites violence, or
               violates applicable export-control or sanctions laws;
             </li>
-            <li>misrepresent your affiliation with NodeTool.</li>
+            <li>misrepresent your affiliation with Wisa.</li>
           </ul>
 
           <h2>5. Your content</h2>
@@ -100,7 +100,7 @@ export default function TermsPage() {
 
           <h2>6. Third-party services and models</h2>
           <p>
-            NodeTool can connect to third-party services such as OpenAI,
+            Wisa can connect to third-party services such as OpenAI,
             Anthropic, Replicate, Hugging Face, Ollama, and others. Your use
             of those services is governed by the terms and privacy policies
             of the respective providers. We are not responsible for outputs,
@@ -112,13 +112,13 @@ export default function TermsPage() {
             Outputs from AI models can be inaccurate, biased, or otherwise
             unsuitable. You are responsible for reviewing outputs before
             relying on them, particularly in regulated domains (medical,
-            legal, financial, safety-critical). NodeTool provides tools, not
+            legal, financial, safety-critical). Wisa provides tools, not
             professional advice.
           </p>
 
           <h2>8. Intellectual property</h2>
           <p>
-            The NodeTool name, logo and branding are owned by the NodeTool
+            The Wisa name, logo and branding are owned by the Wisa
             team. Beyond the rights granted by the open-source license, no
             other rights are granted. All rights not expressly granted are
             reserved.
@@ -144,7 +144,7 @@ export default function TermsPage() {
 
           <h2>11. Limitation of liability</h2>
           <p>
-            To the extent permitted by law, NodeTool, its team and
+            To the extent permitted by law, Wisa, its team and
             contributors shall not be liable for any indirect, incidental,
             special, consequential, or punitive damages, or any loss of
             profits, data, or goodwill arising from your use of the Services.
@@ -192,7 +192,7 @@ export default function TermsPage() {
       <footer className="relative border-t border-slate-800/50 bg-slate-950 py-8">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row text-sm text-slate-400">
-            <p>© {new Date().getFullYear()} NodeTool</p>
+            <p>© {new Date().getFullYear()} Wisa</p>
             <div className="flex gap-5">
               <Link href="/" className="hover:text-slate-200 transition-colors">
                 Home

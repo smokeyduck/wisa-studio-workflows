@@ -10,15 +10,15 @@ import { breadcrumbSchema, itemListSchema } from "@/lib/jsonld";
 import { DEFAULT_OG_IMAGES } from "@/lib/defaultOgImage";
 import { ALTERNATIVES_CATEGORY_ORDER, ALTERNATIVES_INTRO, competitors } from "@/data/competitorEntries";
 
-const TITLE = "Compare NodeTool with Other AI Creative Tools | NodeTool";
+const TITLE = "Compare Wisa with Other AI Creative Tools | Wisa";
 const DESCRIPTION =
-  "Side-by-side comparisons of NodeTool with ComfyUI, Runway, Higgsfield, Krea, n8n, Unity, Godot, and other AI tools for video, images, workflows, agents, and games.";
+  "Side-by-side comparisons of Wisa with ComfyUI, Runway, Higgsfield, Krea, n8n, Unity, Godot, and other AI tools for video, images, workflows, agents, and games.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/alternatives" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://nodetool.ai/alternatives", siteName: "NodeTool", type: "website", images: DEFAULT_OG_IMAGES },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://nodetool.ai/alternatives", siteName: "Wisa", type: "website", images: DEFAULT_OG_IMAGES },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
@@ -58,10 +58,10 @@ function still(media: AlternativeMedia): { src: string; alt: string } {
 }
 
 const READ_MORE = [
-  { label: "Why NodeTool, in the docs", href: "https://docs.nodetool.ai/comparisons" },
+  { label: "Why Wisa, in the docs", href: "https://docs.nodetool.ai/comparisons" },
   { label: "Node-based workflows", href: "/node-based-workflows" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Download NodeTool", href: "/download" },
+  { label: "Download Wisa", href: "/download" },
 ];
 
 export default function AlternativesIndexPage() {
@@ -72,7 +72,7 @@ export default function AlternativesIndexPage() {
       <main id="content" className="bg-slate-950 text-slate-100">
         <div className="mx-auto max-w-7xl px-6 pb-24 pt-36 lg:px-8">
           <header className="max-w-3xl">
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">Compare NodeTool with other AI tools</h1>
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">Compare Wisa with other AI tools</h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-300">
               {ALTERNATIVES_INTRO}
             </p>
@@ -116,7 +116,7 @@ export default function AlternativesIndexPage() {
                   {items.map((c) => (
                     <li key={c.slug}>
                       <a href={`/alternatives/${c.slug}`} className="focus-ring group block h-full rounded-xl border border-slate-800 bg-slate-900/40 p-4 transition-colors hover:border-slate-600">
-                        <span className="inline-flex items-center gap-1 font-medium text-cyan-200 group-hover:text-cyan-100">NodeTool vs {c.name}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>
+                        <span className="inline-flex items-center gap-1 font-medium text-cyan-200 group-hover:text-cyan-100">Wisa vs {c.name}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>
                         <span className="mt-1 block text-sm leading-relaxed text-slate-400">{c.competitorTagline.charAt(0).toUpperCase() + c.competitorTagline.slice(1)}</span>
                       </a>
                     </li>
@@ -129,12 +129,12 @@ export default function AlternativesIndexPage() {
           <section aria-labelledby="games-compare-title" className="mt-20 grid gap-8 border-t border-slate-800 pt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
             <div className="min-w-0">
               <h2 id="games-compare-title" className="text-2xl font-semibold tracking-tight">Game engines</h2>
-              <p className="mt-2 leading-relaxed text-slate-400">NodeTool, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud compared for games an AI agent builds.</p>
+              <p className="mt-2 leading-relaxed text-slate-400">Wisa, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud compared for games an AI agent builds.</p>
               <a href="/gamedev/ai-game-engines" className="focus-ring mt-4 inline-flex items-center gap-1 rounded font-medium text-cyan-200 hover:text-cyan-100">AI game engines compared<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
             <a href="/gamedev/ai-game-engines" className="focus-ring block overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/surface-game-poster.webp" alt="A game scene open in NodeTool's game editor" loading="lazy" decoding="async" className="no-desaturate aspect-video h-auto w-full object-cover" />
+              <img src="/surface-game-poster.webp" alt="A game scene open in Wisa's game editor" loading="lazy" decoding="async" className="no-desaturate aspect-video h-auto w-full object-cover" />
             </a>
           </section>
 
@@ -142,9 +142,9 @@ export default function AlternativesIndexPage() {
         </div>
         <JsonLd data={breadcrumbSchema([{ name: "Comparisons", url: "/alternatives" }])} />
         <JsonLd
-          data={itemListSchema("NodeTool comparisons", [
+          data={itemListSchema("Wisa comparisons", [
             { name: "AI game engines compared", url: "/gamedev/ai-game-engines" },
-            ...competitors.map((c) => ({ name: `NodeTool vs ${c.name}`, url: `/alternatives/${c.slug}` })),
+            ...competitors.map((c) => ({ name: `Wisa vs ${c.name}`, url: `/alternatives/${c.slug}` })),
           ])}
         />
       </main>

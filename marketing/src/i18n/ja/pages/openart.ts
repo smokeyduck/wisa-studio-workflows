@@ -9,9 +9,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const openart: LocalizedPageContent = {
   route: "/alternatives/openart",
   name: "OpenArtとの比較",
-  title: "OpenArtの代替：AI画像と動画の編集できるワークフロー | NodeTool",
+  title: "OpenArtの代替：AI画像と動画の編集できるワークフロー | Wisa",
   description:
-    "OpenArtのDirectorやキャラクターツールを、NodeToolの編集できるワークフロー、ローカルモデル、自分のプロバイダーアカウントと比較します。",
+    "OpenArtのDirectorやキャラクターツールを、Wisaの編集できるワークフロー、ローカルモデル、自分のプロバイダーアカウントと比較します。",
   hero: {
     kicker: "OpenArtの代替",
     h1: "すべてのショットを、編集できるまま。",
@@ -21,7 +21,7 @@ export const openart: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
+      alt: "Wisa：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
       caption: "一つの企画が、ビートシート、再利用できるキャストの参照、静止画とクリップの絵コンテ、マルチトラックの編集になります。",
     },
   },
@@ -52,10 +52,10 @@ export const openart: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとOpenArt",
+      title: "WisaとOpenArt",
       intro:
-        "OpenArtは、画像、動画、音声を作るホスト型のスタジオです。NodeToolは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
-      head: ["機能", "OpenArt", "NodeTool"],
+        "OpenArtは、画像、動画、音声を作るホスト型のスタジオです。Wisaは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
+      head: ["機能", "OpenArt", "Wisa"],
       rows: [
         ["動画の演出", "OpenArt Director", "エージェントと編集できる絵コンテ"],
         ["メディア", "画像、動画、音声、オーディオのツール", "画像、動画、音声、テキストのワークフロー"],
@@ -70,7 +70,7 @@ export const openart: LocalizedPageContent = {
       id: "when-openart",
       title: "OpenArtが向いているとき",
       body: [
-        "キャラクターライブラリ、編集ツール、Directorをマネージドなサービスで使いたいクリエイターには、OpenArtが合います。確認できるステップ、ローカルでの実行、クリエイター自身が管理するプロバイダーアカウントが必要なプロジェクトには、NodeToolが合います。どちらもエージェント連携を備えています。違いは、プロジェクトと生成の費用をどう管理するかです。",
+        "キャラクターライブラリ、編集ツール、Directorをマネージドなサービスで使いたいクリエイターには、OpenArtが合います。確認できるステップ、ローカルでの実行、クリエイター自身が管理するプロバイダーアカウントが必要なプロジェクトには、Wisaが合います。どちらもエージェント連携を備えています。違いは、プロジェクトと生成の費用をどう管理するかです。",
       ],
     },
   ],
@@ -85,10 +85,10 @@ export const openart: LocalizedPageContent = {
       {
         question: "OpenArtでエージェントを使えますか？",
         answer:
-          "はい。OpenArtはプランにMCPでのアクセスを挙げています。NodeToolも、ワークフローと編集の画面をMCPで公開しています。",
+          "はい。OpenArtはプランにMCPでのアクセスを挙げています。Wisaも、ワークフローと編集の画面をMCPで公開しています。",
       },
       {
-        question: "NodeToolにはプロバイダーのキーが必要ですか？",
+        question: "Wisaにはプロバイダーのキーが必要ですか？",
         answer:
           "画像のスターターはOpenAIとFALのキーを使います。ほかのワークフローは、Studioが対応するローカルモデルも使えます。OpenArtは代わりに、ホスト型のモデルへのアクセスをプランの中で提供します。",
       },

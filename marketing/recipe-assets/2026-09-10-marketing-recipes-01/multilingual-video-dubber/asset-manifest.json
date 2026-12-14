@@ -4,7 +4,7 @@
   "recipeSlug": "multilingual-video-dubber",
   "status": "partial",
   "fieldNotes": {
-    "producingDocumentId": "All asset producingDocumentId values are null because the exact persistent NodeTool project, script, and timeline IDs were not verified; this remains a blocker below.",
+    "producingDocumentId": "All asset producingDocumentId values are null because the exact persistent Wisa project, script, and timeline IDs were not verified; this remains a blocker below.",
     "generationCallIds": "Provider call/job IDs were not returned or retained, so callId and jobId are null. DU-GEN identifiers are local manifest record IDs only.",
     "generationCosts": "The Node CLI returned no cost fields, so actualCost amount and currency remain null.",
     "promptFiles": "No standalone prompt files were retained for these calls; promptFile is null and the limitation is recorded in each call's settings."
@@ -1726,7 +1726,7 @@
         "DU-L2",
         "DU-L3"
       ],
-      "transformation": "Generated the exact English script with ElevenLabs v3 through the NodeTool AtlasCloud TTS provider."
+      "transformation": "Generated the exact English script with ElevenLabs v3 through the Wisa AtlasCloud TTS provider."
     },
     {
       "id": "DU-F078",
@@ -1777,7 +1777,7 @@
         "DU-L2",
         "DU-L3"
       ],
-      "transformation": "Re-synced the presenter to the new English reading with Sync Lipsync v3 through the NodeTool AtlasCloud node."
+      "transformation": "Re-synced the presenter to the new English reading with Sync Lipsync v3 through the Wisa AtlasCloud node."
     }
   ],
   "generationCalls": [
@@ -2030,7 +2030,7 @@
       ],
       "actualCost": null,
       "currency": null,
-      "costNote": "NodeTool CLI returned no cost fields.",
+      "costNote": "Wisa CLI returned no cost fields.",
       "attempt": 1,
       "failureReason": null
     },
@@ -2054,7 +2054,7 @@
       ],
       "actualCost": null,
       "currency": null,
-      "costNote": "NodeTool CLI returned no cost fields.",
+      "costNote": "Wisa CLI returned no cost fields.",
       "attempt": 1,
       "failureReason": null
     }
@@ -2069,7 +2069,7 @@
     },
     {
       "requiredAssetId": "DU-A5/DU-A9 project name and IDs",
-      "attemptedOperation": "Verify the required named reopenable NodeTool project and persistent document IDs",
+      "attemptedOperation": "Verify the required named reopenable Wisa project and persistent document IDs",
       "observedLimitation": "The captures do not verify the exact project rename, project ID, script ID, timeline ID, or app revision",
       "availablePartialResult": "Durable editable JSON exports and captured live Script/timeline state",
       "nextAction": "Rename or confirm Marketing recipes / multilingual-video-dubber / 2026-09-10-marketing-recipes-01 and record all persistent IDs"

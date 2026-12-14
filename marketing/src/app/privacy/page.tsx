@@ -35,7 +35,7 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl px-6 py-16 lg:px-8">
         <nav className="mb-10 text-sm text-slate-400">
           <Link href="/" className="hover:text-white transition-colors">
-            ← Back to NodeTool
+            ← Back to Wisa
           </Link>
         </nav>
 
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
         <article className="legal-article">
           <p>
             This Privacy Policy explains how we process personal data when you
-            visit <strong>nodetool.ai</strong>, use the <strong>NodeTool</strong>{" "}
+            visit <strong>nodetool.ai</strong>, use the <strong>Wisa</strong>{" "}
             desktop application, use the hosted service at{" "}
             <strong>app.nodetool.ai</strong>, or contact us. We follow the EU
             General Data Protection Regulation (GDPR) and the German Federal
@@ -61,22 +61,22 @@ export default function PrivacyPage() {
           <h2>1. Controller</h2>
           <p>
             The controller responsible for processing your personal data under
-            Art. 4 (7) GDPR is the NodeTool team. You can reach us at{" "}
+            Art. 4 (7) GDPR is the Wisa team. You can reach us at{" "}
             <a href="mailto:hello@nodetool.ai">hello@nodetool.ai</a> for any
             privacy-related question, including requests to exercise your rights
             described in section 10.
           </p>
 
-          <h2>2. Two ways to run NodeTool</h2>
+          <h2>2. Two ways to run Wisa</h2>
           <p>
-            NodeTool is open-source software that you can run in two different
+            Wisa is open-source software that you can run in two different
             places. What we process depends entirely on which one you use, so
             read this section first — the rest of the policy refers back to it.
           </p>
 
           <h3>2.1 Desktop and self-hosted installs</h3>
           <p>
-            The NodeTool desktop application runs on your own machine, and the
+            The Wisa desktop application runs on your own machine, and the
             same server code can be run on infrastructure you control.
             Workflows, prompts, model files, generated outputs, API keys and
             other content you create are stored on that machine — in a local
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
             the desktop application at all.
           </p>
           <p>
-            If you host the NodeTool server yourself, you are the controller for
+            If you host the Wisa server yourself, you are the controller for
             the data it stores. This policy describes our own operation of the
             hosted service, not yours.
           </p>
@@ -471,7 +471,7 @@ export default function PrivacyPage() {
 
           <h2>13. Children</h2>
           <p>
-            NodeTool is not directed at children under 16 and we do not
+            Wisa is not directed at children under 16 and we do not
             knowingly collect personal data from them.
           </p>
 
@@ -492,7 +492,7 @@ export default function PrivacyPage() {
       <footer className="relative border-t border-slate-800/50 bg-slate-950 py-8">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row text-sm text-slate-400">
-            <p>© {new Date().getFullYear()} NodeTool</p>
+            <p>© {new Date().getFullYear()} Wisa</p>
             <div className="flex gap-5">
               <Link href="/" className="hover:text-slate-200 transition-colors">
                 Home

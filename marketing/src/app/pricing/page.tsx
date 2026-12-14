@@ -12,14 +12,14 @@ import SubscriptionSection from "../../components/SubscriptionSection";
 import { languageAlternates } from "@/i18n/routes";
 
 export const metadata: Metadata = {
-  title: "Pricing — free Studio, free Cloud alpha, pay providers directly | NodeTool",
+  title: "Pricing — free Studio, free Cloud alpha, pay providers directly | Wisa",
   description:
-    "NodeTool Studio is free and open source. Current Cloud alpha access is free, and future Cloud pricing has not been announced. Provider charges remain separate in both editions.",
+    "Wisa is free and open source. Current Cloud alpha access is free, and future Cloud pricing has not been announced. Provider charges remain separate in both editions.",
   alternates: { canonical: "/pricing", languages: languageAlternates("/pricing") },
   openGraph: {
-    title: "NodeTool Pricing — free Studio, your own supported provider accounts",
+    title: "Wisa Pricing — free Studio, your own supported provider accounts",
     description:
-      "Studio is free and open source. Current Cloud alpha access is free, and future Cloud pricing has not been announced. Provider charges remain separate.",
+      "Wisa is free and open source. Current Cloud alpha access is free, and future Cloud pricing has not been announced. Provider charges remain separate.",
     url: "https://nodetool.ai/pricing",
     type: "website",
   },
@@ -30,14 +30,14 @@ const breadcrumb = breadcrumbSchema([{ name: "Pricing", url: "/pricing" }]);
 const offers = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "NodeTool",
+  name: "Wisa",
   description:
     "The agent-first creative workspace. Studio on the desktop is free, and Cloud is free while it is in alpha. In both you bring your own API keys.",
-  brand: { "@type": "Brand", name: "NodeTool" },
+  brand: { "@type": "Brand", name: "Wisa" },
   offers: [
     {
       "@type": "Offer",
-      name: "NodeTool Studio",
+      name: "Wisa",
       price: "0",
       priceCurrency: "USD",
       description: "Free, open-source desktop app. Connect your own supported provider accounts.",
@@ -45,7 +45,7 @@ const offers = {
     },
     {
       "@type": "Offer",
-      name: "NodeTool Cloud",
+      name: "Wisa Cloud",
       price: "0",
       priceCurrency: "USD",
       description:
@@ -104,7 +104,7 @@ export default function PricingPage() {
             Free to download. Provider prices, nothing on top.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            NodeTool Studio is free and open source. Run it on the ChatGPT,
+            Wisa is free and open source. Run it on the ChatGPT,
             Claude, or Gemini plan you already pay for, add your own provider
             keys and pay each provider its list price, or run local models on
             your own machine at no cost per run. Current Cloud alpha access is
@@ -117,7 +117,7 @@ export default function PricingPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {/* Studio */}
             <div className="relative flex flex-col rounded-2xl border border-slate-800/70 bg-slate-900/60 p-8 ring-1 ring-white/5 backdrop-blur-md">
-              <h2 className="text-xl font-semibold text-white">NodeTool Studio</h2>
+              <h2 className="text-xl font-semibold text-white">Wisa</h2>
               <p className="mt-1 text-sm text-slate-400">Desktop app · runs on your machine</p>
               <div className="mt-6 flex items-baseline gap-2">
                 <span className="text-4xl font-bold text-white">Free</span>
@@ -147,7 +147,7 @@ export default function PricingPage() {
             {/* Cloud */}
             <div className="relative flex flex-col rounded-2xl border border-slate-800/70 bg-slate-900/60 p-8 ring-1 ring-white/5 backdrop-blur-md">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-white">NodeTool Cloud</h2>
+                <h2 className="text-xl font-semibold text-white">Wisa Cloud</h2>
                 <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
                   Alpha
                 </span>
@@ -204,7 +204,7 @@ export default function PricingPage() {
             What is the difference between Studio and Cloud?
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">
-            Studio is the free desktop app and runs on your machine, local
+            Wisa is the free desktop app and runs on your machine, local
             models included. Cloud is the same open-source workspace in a
             browser tab, free while it is in alpha. Both call providers with
             your own keys. For paid work, use Studio. Cloud is still in
@@ -215,7 +215,7 @@ export default function PricingPage() {
               <thead>
                 <tr className="bg-slate-900/60 text-sm">
                   <th className="px-5 py-4 font-medium text-slate-400">Feature</th>
-                  <th className="px-5 py-4 text-center font-semibold text-white">Studio</th>
+                  <th className="px-5 py-4 text-center font-semibold text-white">Wisa</th>
                   <th className="px-5 py-4 text-center font-semibold text-white">Cloud (alpha)</th>
                 </tr>
               </thead>

@@ -2,13 +2,13 @@ import React from "react";
 import { Check, Minus } from "lucide-react";
 
 /*
- * What each consumer plan runs in NodeTool, checked against the providers in
+ * What each consumer plan runs in Wisa, checked against the providers in
  * packages/runtime/src/providers: `codex` (Sign in with ChatGPT: chat and
  * GPT Image, no extension),
  * `claude_agent_sdk` (Sign in with Claude), `chatgpt` (images in the user's
  * chatgpt.com tab) and `gemini_web` (chat, images and video in the user's
  * gemini.google.com tab). The two tab providers run only on local installs,
- * through the NodeTool Chrome extension, and Sign in with Claude is local-only
+ * through the Wisa Chrome extension, and Sign in with Claude is local-only
  * too. Change this table when those change.
  */
 const plans: {
@@ -71,14 +71,14 @@ export default function SubscriptionSection({
               <p className="mt-4 leading-relaxed text-slate-400">
                 For a model your plan doesn&apos;t cover, add your own key for
                 fal.ai, Kie.ai, Replicate, or OpenAI and pay that provider its
-                list price. NodeTool adds nothing on top.
+                list price. Wisa adds nothing on top.
               </p>
             </div>
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50">
                 <table className="w-full text-left text-sm">
                   <caption className="sr-only">
-                    What each subscription runs in NodeTool
+                    What each subscription runs in Wisa
                   </caption>
                   <thead>
                     <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
@@ -129,13 +129,13 @@ export default function SubscriptionSection({
                 </table>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                Subscriptions run in Studio, the desktop app. Gemini also
+                Subscriptions run in Wisa, the desktop app. Gemini also
                 needs the{" "}
                 <a
                   href="https://docs.nodetool.ai/chrome-extension"
                   className="text-blue-300 underline underline-offset-2 hover:text-blue-200 focus-ring"
                 >
-                  NodeTool Chrome extension
+                  Wisa Chrome extension
                 </a>{" "}
                 in the browser where you are signed in.
               </p>

@@ -205,7 +205,7 @@ export type Competitor = {
 
 /** The /alternatives hub's lead, shared with its Markdown mirror. */
 export const ALTERNATIVES_INTRO =
-  "Each page puts NodeTool next to one product: what the other product does well, what NodeTool does differently, a feature table, and when to pick which. NodeTool is an open-source, agent-first creative workspace that runs on your own provider accounts, on the desktop or self-hosted.";
+  "Each page puts Wisa next to one product: what the other product does well, what Wisa does differently, a feature table, and when to pick which. Wisa is an open-source, agent-first creative workspace that runs on your own provider accounts, on the desktop or self-hosted.";
 
 /** /alternatives categories in reading order. Any category not listed sorts after these. */
 export const ALTERNATIVES_CATEGORY_ORDER = [
@@ -227,15 +227,15 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Higgsfield Alternative for Editable AI Video Workflows | NodeTool",
-      description: "Compare Higgsfield with NodeTool for AI video production. Cinema Studio and hosted credits, or editable workflows with your own provider accounts.",
+      title: "Higgsfield Alternative for Editable AI Video Workflows | Wisa",
+      description: "Compare Higgsfield with Wisa for AI video production. Cinema Studio and hosted credits, or editable workflows with your own provider accounts.",
     },
     og: { image: "screen_storyboard.png", accent: "violet", subtitle: "Every camera move, character, lipsync, and ad workflow on your own keys." },
     hero: {
       headline: "An open-source Higgsfield alternative you run on your own keys",
       subline: "Every camera move, character workflow, lipsync pass, and ad template — with a full timeline, local models, and provider-rate billing that never expires.",
     },
-    starter: { id: "camera-move", source: "higgsfield", heading: "Try the Camera Move workflow in Studio" },
+    starter: { id: "camera-move", source: "higgsfield", heading: "Try the Camera Move workflow in Wisa" },
     sources: [
       { title: "Higgsfield production and integrations", href: "https://higgsfield.ai/blog/how-studios-scale-ai-video-production" },
       { title: "Higgsfield plans", href: "https://higgsfield.ai/pricing" },
@@ -273,8 +273,8 @@ export const competitors: Competitor[] = [
     costComparison: {
       checkedDate: "October 20, 2026",
       competitorLabel: "Higgsfield Pro annual ($23/mo, 600 credits ≈ 3.8¢/credit)",
-      byokLabel: "NodeTool + your fal key (list price)",
-      localLabel: "NodeTool local (your GPU)",
+      byokLabel: "Wisa + your fal key (list price)",
+      localLabel: "Wisa local (your GPU)",
       rows: [
         {
           output: "1 Nano Banana Pro image (2K)",
@@ -309,28 +309,28 @@ export const competitors: Competitor[] = [
       ],
       footnote: "Higgsfield subsidizes some models (such as Nano Banana Pro and Kling 3.0) inside its subscription tiers, while direct provider keys cost less on Veo 3.1 Fast and Wan, never expire between shoots, and run local models at $0.",
     },
-    explainerParagraph: "Higgsfield is built for speed on a single clip: pick a Cinema Studio preset, spend subscription credits, and download an MP4. It even subsidizes Nano Banana Pro and Kling 3.0 inside its Pro plan. NodeTool is built for creators and production teams who want to own the pipeline: every camera move, character sheet, lipsync pass, and URL-to-ad template opens as a graph you can edit, batch across 50 SKUs, cut on a multi-track timeline, or run locally at $0. And you do not have to choose between their models and your workflow — NodeTool ships a Higgsfield provider pack covering 80 Higgsfield API endpoints (including Soul 2 and Cinema Studio), so you can call Higgsfield inside a NodeTool graph alongside fal, Replicate, OpenAI, and local models.",
+    explainerParagraph: "Higgsfield is built for speed on a single clip: pick a Cinema Studio preset, spend subscription credits, and download an MP4. It even subsidizes Nano Banana Pro and Kling 3.0 inside its Pro plan. Wisa is built for creators and production teams who want to own the pipeline: every camera move, character sheet, lipsync pass, and URL-to-ad template opens as a graph you can edit, batch across 50 SKUs, cut on a multi-track timeline, or run locally at $0. And you do not have to choose between their models and your workflow — Wisa ships a Higgsfield provider pack covering 80 Higgsfield API endpoints (including Soul 2 and Cinema Studio), so you can call Higgsfield inside a Wisa graph alongside fal, Replicate, OpenAI, and local models.",
     ctaHeading: "Open the Camera Move template and inspect every node.",
-    ctaParagraph: "Download Studio for macOS, Windows, or Linux, connect your provider key or local model, and run your first shot.",
+    ctaParagraph: "Download Wisa for macOS, Windows, or Linux, connect your provider key or local model, and run your first shot.",
     faq: [
       {
-        question: "Is NodeTool cheaper than Higgsfield?",
-        answer: "It depends on the model and how steadily you produce. On Higgsfield Pro annual ($23/mo for 600 credits, checked October 20, 2026), Higgsfield subsidizes Nano Banana Pro (~$0.08 vs $0.15 on fal) and 5-second Kling 3.0 clips (~$0.30 vs ~$0.84 on fal). NodeTool with your own fal key costs less on 4-second Veo 3.1 clips with audio ($0.60 on fal Veo 3.1 Fast vs 40 credits / ~$1.52 on Higgsfield) and 5-second Wan clips (~$0.25 vs ~$0.38), never expires unused balance at month-end, and runs local Flux and Wan 2.2 models at $0.",
+        question: "Is Wisa cheaper than Higgsfield?",
+        answer: "It depends on the model and how steadily you produce. On Higgsfield Pro annual ($23/mo for 600 credits, checked October 20, 2026), Higgsfield subsidizes Nano Banana Pro (~$0.08 vs $0.15 on fal) and 5-second Kling 3.0 clips (~$0.30 vs ~$0.84 on fal). Wisa with your own fal key costs less on 4-second Veo 3.1 clips with audio ($0.60 on fal Veo 3.1 Fast vs 40 credits / ~$1.52 on Higgsfield) and 5-second Wan clips (~$0.25 vs ~$0.38), never expires unused balance at month-end, and runs local Flux and Wan 2.2 models at $0.",
       },
       {
-        question: "Can I still use Higgsfield's Soul and Cinema Studio models inside NodeTool?",
-        answer: "Yes. NodeTool includes a first-party Higgsfield provider pack (@nodetool-ai/higgsfield-nodes) that wraps 80 Higgsfield API endpoints, including Soul 2, Cinema Studio, motion transfer, and Marketing Studio Image. Connect your Higgsfield API key in Studio and wire those nodes directly into a larger storyboard, batch loop, or timeline.",
+        question: "Can I still use Higgsfield's Soul and Cinema Studio models inside Wisa?",
+        answer: "Yes. Wisa includes a first-party Higgsfield provider pack (@nodetool-ai/higgsfield-nodes) that wraps 80 Higgsfield API endpoints, including Soul 2, Cinema Studio, motion transfer, and Marketing Studio Image. Connect your Higgsfield API key in Wisa and wire those nodes directly into a larger storyboard, batch loop, or timeline.",
       },
       {
-        question: "How does automation compare between Higgsfield and NodeTool?",
-        answer: "Higgsfield offers a REST API, MCP, and CLI, which always bill per-generation credits (website \"Unlimited\" promos do not apply to API, MCP, or CLI calls), and its Terms of Use prohibit automated bots or scraping on the web app. NodeTool is licensed under AGPL-3.0 and designed for automation: run batches with ForEach nodes, execute workflows headlessly via the nodetool CLI, or connect Claude Code and Codex with nodetool-mcp install.",
+        question: "How does automation compare between Higgsfield and Wisa?",
+        answer: "Higgsfield offers a REST API, MCP, and CLI, which always bill per-generation credits (website \"Unlimited\" promos do not apply to API, MCP, or CLI calls), and its Terms of Use prohibit automated bots or scraping on the web app. Wisa is licensed under AGPL-3.0 and designed for automation: run batches with ForEach nodes, execute workflows headlessly via the nodetool CLI, or connect Claude Code and Codex with nodetool-mcp install.",
       },
       {
-        question: "Is NodeTool affiliated with Higgsfield?",
-        answer: "No. Higgsfield, Cinema Studio, and Soul are trademarks of Higgsfield AI Inc. NodeTool is an independent open-source project and is not affiliated with or endorsed by Higgsfield AI Inc.",
+        question: "Is Wisa affiliated with Higgsfield?",
+        answer: "No. Higgsfield, Cinema Studio, and Soul are trademarks of Higgsfield AI Inc. Wisa is an independent open-source project and is not affiliated with or endorsed by Higgsfield AI Inc.",
       },
     ],
-    limitation: "Higgsfield bills in monthly credits that expire each cycle and locks presets to its hosted studio. NodeTool is an open-source alternative when you want editable camera, character, lipsync, and ad workflows on your own provider keys or local GPU.",
+    limitation: "Higgsfield bills in monthly credits that expire each cycle and locks presets to its hosted studio. Wisa is an open-source alternative when you want editable camera, character, lipsync, and ad workflows on your own provider keys or local GPU.",
   },
   {
     slug: "openart",
@@ -338,7 +338,7 @@ export const competitors: Competitor[] = [
     theme: "rose",
     category: "Video studio",
     isNew: true,
-    seo: { title: "OpenArt Alternative for AI Images and Video Workflows | NodeTool", description: "Compare OpenArt Director and character tools with NodeTool's editable workflows, local models, and your own provider accounts." },
+    seo: { title: "OpenArt Alternative for AI Images and Video Workflows | Wisa", description: "Compare OpenArt Director and character tools with Wisa's editable workflows, local models, and your own provider accounts." },
     og: { image: "screen_canvas.png", accent: "rose", subtitle: "A hosted creative suite or editable workflows on your own machine." },
     starter: { id: "write-the-prompt-then-make-the-image", source: "openart", heading: "Try an image workflow with inspectable outputs" },
     sources: [
@@ -354,15 +354,15 @@ export const competitors: Competitor[] = [
       { label: "Model billing", competitor: "Subscription allowances and credits", nodetool: "Your connected provider accounts" },
       { label: "Workspace deployment", competitor: "OpenArt hosted studio", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "OpenArt fits creators who want its character library, editing tools, and Director in a managed service. NodeTool fits projects that need inspectable steps, local execution, or provider accounts controlled by the creator. Both offer agent integrations. The distinction is how the project and generation costs are managed.",
+    explainerParagraph: "OpenArt fits creators who want its character library, editing tools, and Director in a managed service. Wisa fits projects that need inspectable steps, local execution, or provider accounts controlled by the creator. Both offer agent integrations. The distinction is how the project and generation costs are managed.",
     ctaHeading: "Keep the prompt beside the image.",
     ctaParagraph: "Try a starter that exposes the written prompt and generated image as separate outputs.",
     faq: [
       { question: "Does OpenArt only generate still images?", answer: "No. OpenArt offers video, voice, audio, character tools, and Director. This comparison concerns project control and deployment, not a lack of video support." },
-      { question: "Can I use agents with OpenArt?", answer: "Yes. OpenArt lists MCP access in its plans. NodeTool exposes its workflow and editing surfaces through MCP too." },
-      { question: "Do I need provider keys for NodeTool?", answer: "The image starter uses OpenAI and FAL keys. Other workflows can use local models supported by Studio. OpenArt instead provides its hosted model access through its plans." },
+      { question: "Can I use agents with OpenArt?", answer: "Yes. OpenArt lists MCP access in its plans. Wisa exposes its workflow and editing surfaces through MCP too." },
+      { question: "Do I need provider keys for Wisa?", answer: "The image starter uses OpenAI and FAL keys. Other workflows can use local models supported by Studio. OpenArt instead provides its hosted model access through its plans." },
     ],
-    limitation: "OpenArt bundles hosted creation tools and model access into its plans. NodeTool is an alternative when you want editable graphs, local models, and direct provider accounts.",
+    limitation: "OpenArt bundles hosted creation tools and model access into its plans. Wisa is an alternative when you want editable graphs, local models, and direct provider accounts.",
   },
   {
     slug: "ltx-studio",
@@ -370,7 +370,7 @@ export const competitors: Competitor[] = [
     theme: "cyan",
     category: "AI filmmaking",
     isNew: true,
-    seo: { title: "LTX Studio Alternative for Editable AI Video Projects | NodeTool", description: "Compare LTX Studio storyboards, timeline editing, and Flows with NodeTool's open-source creative workspace and your own provider accounts." },
+    seo: { title: "LTX Studio Alternative for Editable AI Video Projects | Wisa", description: "Compare LTX Studio storyboards, timeline editing, and Flows with Wisa's open-source creative workspace and your own provider accounts." },
     og: { image: "screen_storyboard.png", accent: "cyan", subtitle: "Compare the storyboard, the workflow, and where they run." },
     starter: { id: "movie-trailer-generator", source: "ltx-studio", heading: "Build a trailer from a visible workflow" },
     sources: [
@@ -382,19 +382,19 @@ export const competitors: Competitor[] = [
     rows: [
       { label: "Production planning", competitor: "Dynamic Storyboard and Elements", nodetool: "Scripts, entities, and storyboards" },
       { label: "Editing", competitor: "Timeline Editor and Sound Design", nodetool: "Timeline, audio, and sketch editors" },
-      { label: "Node-based workflows", competitor: "Flows, subject to plan", nodetool: "Workflow canvas in Studio" },
+      { label: "Node-based workflows", competitor: "Flows, subject to plan", nodetool: "Workflow canvas in Wisa" },
       { label: "Model billing", competitor: "Generation credits", nodetool: "Your connected provider accounts" },
       { label: "Workspace deployment", competitor: "Hosted LTX Studio", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "LTX Studio already offers planning, editing, and node-based automation. Choose it when that managed production environment suits the team. NodeTool fits when deployment, direct provider accounts, or mixing media and data in the same workflow matters. Model settings and generation quality remain specific to the provider you select.",
+    explainerParagraph: "LTX Studio already offers planning, editing, and node-based automation. Choose it when that managed production environment suits the team. Wisa fits when deployment, direct provider accounts, or mixing media and data in the same workflow matters. Model settings and generation quality remain specific to the provider you select.",
     ctaHeading: "Follow the brief through every step.",
     ctaParagraph: "Inspect a trailer graph and begin with one shot before increasing generation spend.",
     faq: [
       { question: "Does LTX Studio have node-based workflows?", answer: "Yes. Its plan comparison lists Flows for node-based automation. Check the current plan for access and limits." },
       { question: "How is LTX Studio different from the LTX video model?", answer: "This page compares the hosted Studio product and its production tools. Choosing a video model is a separate decision from choosing the workspace that runs it." },
-      { question: "Does NodeTool include free video generation?", answer: "Studio is free, but hosted video models charge your provider account. The trailer starter uses Gemini and KIE. Local inference depends on compatible models and your hardware." },
+      { question: "Does Wisa include free video generation?", answer: "Wisa is free, but hosted video models charge your provider account. The trailer starter uses Gemini and KIE. Local inference depends on compatible models and your hardware." },
     ],
-    limitation: "LTX Studio packages production tools and generation allowances in a hosted workspace. NodeTool is an alternative for running the workspace yourself and controlling provider accounts.",
+    limitation: "LTX Studio packages production tools and generation allowances in a hosted workspace. Wisa is an alternative for running the workspace yourself and controlling provider accounts.",
   },
   {
     slug: "google-flow",
@@ -404,7 +404,7 @@ export const competitors: Competitor[] = [
     isNew: true,
     related: ["higgsfield", "ltx-studio", "runway", "kling-ai"],
     listAnswer:
-      "For open-source software that runs video models on your own computer, the closest Google Flow alternatives are NodeTool, LTX Desktop, and Wan 2.2. For a studio in the browser, they are Higgsfield, LTX Studio, Runway, Kling AI, Artlist Studio, and Hailuo AI. Each entry below says where the tool runs and how it is licensed or billed.",
+      "For open-source software that runs video models on your own computer, the closest Google Flow alternatives are Wisa, LTX Desktop, and Wan 2.2. For a studio in the browser, they are Higgsfield, LTX Studio, Runway, Kling AI, Artlist Studio, and Hailuo AI. Each entry below says where the tool runs and how it is licensed or billed.",
     otherTools: {
       checked: "December 6, 2026",
       tools: [
@@ -429,14 +429,14 @@ export const competitors: Competitor[] = [
       ],
     },
     quickPicks: [
-      { need: "Open source, on your own computer", tools: "NodeTool, LTX Desktop, Wan 2.2" },
-      { need: "Veo on your own provider accounts", tools: "NodeTool, through Gemini or KIE" },
-      { need: "Storyboards and scene planning", tools: "NodeTool, LTX Studio, Artlist Studio" },
+      { need: "Open source, on your own computer", tools: "Wisa, LTX Desktop, Wan 2.2" },
+      { need: "Veo on your own provider accounts", tools: "Wisa, through Gemini or KIE" },
+      { need: "Storyboards and scene planning", tools: "Wisa, LTX Studio, Artlist Studio" },
       { need: "In the browser, nothing to install", tools: "Higgsfield, LTX Studio, Runway, Kling AI, Artlist Studio, Hailuo AI" },
     ],
     seo: {
       title: "9 Google Flow Alternatives: Open Source, Local & Online",
-      description: "Google Flow alternatives by need. Open source: NodeTool, LTX Desktop, Wan 2.2. Online: Higgsfield, LTX Studio, Runway, Kling AI, Hailuo AI.",
+      description: "Google Flow alternatives by need. Open source: Wisa, LTX Desktop, Wan 2.2. Online: Higgsfield, LTX Studio, Runway, Kling AI, Hailuo AI.",
     },
     og: { image: "screen_storyboard.png", accent: "blue", subtitle: "Plan the scenes and choose how the production runs." },
     starter: { id: "movie-trailer-generator", source: "google-flow", heading: "Plan a trailer with providers you choose" },
@@ -453,16 +453,16 @@ export const competitors: Competitor[] = [
       { label: "Generation billing", competitor: "Google Flow or AI credits", nodetool: "Your connected provider accounts" },
       { label: "Workspace deployment", competitor: "Google-hosted service", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Google Flow fits filmmakers who want Google's generation and scene controls together. NodeTool fits productions that need a saved graph, direct provider accounts, or self-hosting. A model accessed through NodeTool does not bring the Google Flow interface with it. Review reference support, audio, and extension controls for each model before committing to a sequence.",
+    explainerParagraph: "Google Flow fits filmmakers who want Google's generation and scene controls together. Wisa fits productions that need a saved graph, direct provider accounts, or self-hosting. A model accessed through Wisa does not bring the Google Flow interface with it. Review reference support, audio, and extension controls for each model before committing to a sequence.",
     ctaHeading: "Make the first shot a visible workflow.",
     ctaParagraph: "Inspect the trailer starter's direction, keyframe, and video stages before running a one-shot test.",
     faq: [
-      { question: "Is NodeTool a Google Flow alternative for filmmaking?", answer: "Yes, for planning and generating AI media in an editable project. Google Flow has its own scene tools. NodeTool adds an open-source workspace, a workflow canvas, and direct provider accounts." },
-      { question: "Does Google Flow have an AI agent?", answer: "Yes. Google Flow includes an agent and tools for conversational creation and editing. NodeTool agents also work on editable project surfaces." },
-      { question: "Can I use Google Flow credits in NodeTool?", answer: "No. The NodeTool trailer starter calls Gemini and KIE through your connected accounts. Google Flow credits belong to Google's service." },
-      { question: "What is the best free alternative to Google Flow?", answer: "NodeTool, LTX Desktop, and Wan 2.2 are free and open source. LTX Desktop and Wan 2.2 run video models on your own hardware. Wan 2.2's 5B model needs a 24 GB graphics card, and LTX Desktop needs a 24 GB NVIDIA card or an Apple Silicon Mac on macOS 26. NodeTool Studio is free and can also call hosted models such as Veo with your own provider accounts, billed by the provider at its list price." },
+      { question: "Is Wisa a Google Flow alternative for filmmaking?", answer: "Yes, for planning and generating AI media in an editable project. Google Flow has its own scene tools. Wisa adds an open-source workspace, a workflow canvas, and direct provider accounts." },
+      { question: "Does Google Flow have an AI agent?", answer: "Yes. Google Flow includes an agent and tools for conversational creation and editing. Wisa agents also work on editable project surfaces." },
+      { question: "Can I use Google Flow credits in Wisa?", answer: "No. The Wisa trailer starter calls Gemini and KIE through your connected accounts. Google Flow credits belong to Google's service." },
+      { question: "What is the best free alternative to Google Flow?", answer: "Wisa, LTX Desktop, and Wan 2.2 are free and open source. LTX Desktop and Wan 2.2 run video models on your own hardware. Wan 2.2's 5B model needs a 24 GB graphics card, and LTX Desktop needs a 24 GB NVIDIA card or an Apple Silicon Mac on macOS 26. Wisa is free and can also call hosted models such as Veo with your own provider accounts, billed by the provider at its list price." },
     ],
-    limitation: "Google Flow packages its models and production tools in Google's hosted service. NodeTool is an alternative when you want to inspect the graph, mix providers, or run the workspace yourself.",
+    limitation: "Google Flow packages its models and production tools in Google's hosted service. Wisa is an alternative when you want to inspect the graph, mix providers, or run the workspace yourself.",
   },
   {
     slug: "artlist",
@@ -471,8 +471,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Artlist Alternative for AI Film Production | NodeTool",
-      description: "Compare Artlist Studio's casting and shot controls with NodeTool's editable production workflows, storyboards, and direct provider accounts.",
+      title: "Artlist Alternative for AI Film Production | Wisa",
+      description: "Compare Artlist Studio's casting and shot controls with Wisa's editable production workflows, storyboards, and direct provider accounts.",
     },
     og: { image: "screen_storyboard.png", accent: "amber", subtitle: "Compare casting, shot direction, and the production workflow." },
     starter: { id: "movie-trailer-generator", source: "artlist", heading: "Inspect a trailer production graph" },
@@ -489,15 +489,15 @@ export const competitors: Competitor[] = [
       { label: "Model billing", competitor: "Artlist AI plan credits", nodetool: "Your connected provider accounts" },
       { label: "Workspace deployment", competitor: "Hosted Artlist Studio", nodetool: "Free Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Artlist Studio is a focused option when its casting and framing controls suit your film. NodeTool fits when you want to change the production graph or run the workspace yourself. The tools can also serve different stages of a project. Review outputs and licensing for the actual models and assets you use.",
+    explainerParagraph: "Artlist Studio is a focused option when its casting and framing controls suit your film. Wisa fits when you want to change the production graph or run the workspace yourself. The tools can also serve different stages of a project. Review outputs and licensing for the actual models and assets you use.",
     ctaHeading: "Keep the production graph beside the footage.",
     ctaParagraph: "Open the trailer starter and inspect each generation stage before increasing the shot count.",
     faq: [
-      { question: "What does this Artlist comparison cover?", answer: "It compares Artlist Studio's AI production tools and the connected AI Toolkit. It does not treat NodeTool as a replacement for Artlist's licensed music or stock catalog." },
-      { question: "Does Artlist offer an AI agent?", answer: "Yes. Its AI Toolkit agent generates and refines images and videos conversationally. NodeTool also offers agents, with editable workflows and self-hosted deployment." },
-      { question: "Can NodeTool reproduce Artlist's shot controls?", answer: "Model-specific controls vary. NodeTool exposes supported inputs through nodes and storyboards, but its interface does not duplicate Artlist Studio's casting and framing tools." },
+      { question: "What does this Artlist comparison cover?", answer: "It compares Artlist Studio's AI production tools and the connected AI Toolkit. It does not treat Wisa as a replacement for Artlist's licensed music or stock catalog." },
+      { question: "Does Artlist offer an AI agent?", answer: "Yes. Its AI Toolkit agent generates and refines images and videos conversationally. Wisa also offers agents, with editable workflows and self-hosted deployment." },
+      { question: "Can Wisa reproduce Artlist's shot controls?", answer: "Model-specific controls vary. Wisa exposes supported inputs through nodes and storyboards, but its interface does not duplicate Artlist Studio's casting and framing tools." },
     ],
-    limitation: "Artlist Studio provides dedicated film controls within its hosted AI plans. NodeTool is an alternative for owning the production graph and connecting your own provider accounts.",
+    limitation: "Artlist Studio provides dedicated film controls within its hosted AI plans. Wisa is an alternative for owning the production graph and connecting your own provider accounts.",
   },
   {
     slug: "invideo",
@@ -506,8 +506,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Invideo Alternative for Editable AI Filmmaking | NodeTool",
-      description: "Compare Invideo's filmmaking agents and timeline editor with NodeTool's open-source creative workspace, editable graphs, and direct provider accounts.",
+      title: "Invideo Alternative for Editable AI Filmmaking | Wisa",
+      description: "Compare Invideo's filmmaking agents and timeline editor with Wisa's open-source creative workspace, editable graphs, and direct provider accounts.",
     },
     og: { image: "screen_storyboard.png", accent: "violet", subtitle: "Compare filmmaking agents and where the project runs." },
     starter: { id: "movie-trailer-generator", source: "invideo", heading: "Follow a film brief through a saved graph" },
@@ -519,19 +519,19 @@ export const competitors: Competitor[] = [
     rows: [
       { label: "Film planning", competitor: "Production agents with persistent project context", nodetool: "Agents, scripts, entities, and storyboards" },
       { label: "Manual editing", competitor: "Browser timeline with color and audio tools", nodetool: "Timeline, audio, and sketch editors" },
-      { label: "Editing handoff", competitor: "Documents exports to Premiere, Final Cut, and Resolve", nodetool: "Review and export through NodeTool's project tools" },
+      { label: "Editing handoff", competitor: "Documents exports to Premiere, Final Cut, and Resolve", nodetool: "Review and export through Wisa's project tools" },
       { label: "Workflow visibility", competitor: "Agent tasks and editable timeline", nodetool: "Agent tools, editable node graphs, and project editors" },
       { label: "Workspace deployment", competitor: "Invideo-hosted browser workspace", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Invideo is a strong fit when you want its managed production agents and browser editing environment. NodeTool fits when the saved workflow graph, direct provider accounts, or deployment control matters. Invideo's documented editor handoff is a separate consideration from NodeTool's workflow export. Check the deliverables your finishing process needs.",
+    explainerParagraph: "Invideo is a strong fit when you want its managed production agents and browser editing environment. Wisa fits when the saved workflow graph, direct provider accounts, or deployment control matters. Invideo's documented editor handoff is a separate consideration from Wisa's workflow export. Check the deliverables your finishing process needs.",
     ctaHeading: "Make the brief and generation stages inspectable.",
     ctaParagraph: "Try a short trailer graph and review its outputs before expanding the production.",
     faq: [
       { question: "Is Invideo only a social-video generator?", answer: "No. Its current filmmaking tools include script breakdown, casting, storyboards, production agents, and timeline editing. This comparison covers those film-production capabilities." },
-      { question: "Can I edit Invideo's agent output manually?", answer: "Yes. Invideo documents an editable timeline and project export to other editors. NodeTool also keeps agent work editable, with an additional workflow canvas and open-source deployment." },
-      { question: "Is the NodeTool trailer starter a complete feature-film pipeline?", answer: "No. It demonstrates a short trailer workflow using Gemini and KIE. A larger film needs shot review, continuity work, editing, and sound decisions." },
+      { question: "Can I edit Invideo's agent output manually?", answer: "Yes. Invideo documents an editable timeline and project export to other editors. Wisa also keeps agent work editable, with an additional workflow canvas and open-source deployment." },
+      { question: "Is the Wisa trailer starter a complete feature-film pipeline?", answer: "No. It demonstrates a short trailer workflow using Gemini and KIE. A larger film needs shot review, continuity work, editing, and sound decisions." },
     ],
-    limitation: "Invideo runs its production agents and editor in a managed browser workspace. NodeTool is an alternative when you want a visible generation graph and control over workspace deployment.",
+    limitation: "Invideo runs its production agents and editor in a managed browser workspace. Wisa is an alternative when you want a visible generation graph and control over workspace deployment.",
   },
   {
     slug: "katalist",
@@ -540,8 +540,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Katalist Alternative for AI Storyboards and Film Workflows | NodeTool",
-      description: "Compare Katalist's script-to-storyboard and product-swap tools with NodeTool's entities, storyboards, editable workflows, and self-hosting.",
+      title: "Katalist Alternative for AI Storyboards and Film Workflows | Wisa",
+      description: "Compare Katalist's script-to-storyboard and product-swap tools with Wisa's entities, storyboards, editable workflows, and self-hosting.",
     },
     og: { image: "screen_storyboard.png", accent: "rose", subtitle: "From a script and cast to a production workflow." },
     starter: { id: "movie-trailer-generator", source: "katalist", heading: "Build a short trailer from an editable logline" },
@@ -557,15 +557,15 @@ export const competitors: Competitor[] = [
       { label: "Generation control", competitor: "Refine shots in Katalist's hosted canvas", nodetool: "Inspect prompts, nodes, and intermediate outputs" },
       { label: "Workspace deployment", competitor: "Katalist-hosted studio", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Katalist's dedicated product-swap tools can suit agencies producing many ad variations. Its storyboarding also serves film planning. NodeTool fits when you need to build a broader media pipeline or retain control of the graph and provider accounts. Reference assets help guide both workflows, but review generated shots for continuity.",
+    explainerParagraph: "Katalist's dedicated product-swap tools can suit agencies producing many ad variations. Its storyboarding also serves film planning. Wisa fits when you need to build a broader media pipeline or retain control of the graph and provider accounts. Reference assets help guide both workflows, but review generated shots for continuity.",
     ctaHeading: "Take a logline through the generation graph.",
     ctaParagraph: "Inspect the trailer starter's prompts and models, then start with one shot.",
     faq: [
       { question: "Can Katalist make storyboards for films?", answer: "Yes. It breaks scripts into shots and storyboards, with character references and shot refinement. Its current studio also emphasizes performance advertising and product swaps." },
-      { question: "Does NodeTool have Katalist's product-swap interface?", answer: "No. NodeTool uses editable workflows and supported model inputs for asset changes. Katalist offers a dedicated product-swap workflow." },
-      { question: "Can I keep a cast in NodeTool?", answer: "Yes. The entity library holds reusable characters, objects, locations, and reference assets. Consistency in generated footage still depends on the selected model and shot review." },
+      { question: "Does Wisa have Katalist's product-swap interface?", answer: "No. Wisa uses editable workflows and supported model inputs for asset changes. Katalist offers a dedicated product-swap workflow." },
+      { question: "Can I keep a cast in Wisa?", answer: "Yes. The entity library holds reusable characters, objects, locations, and reference assets. Consistency in generated footage still depends on the selected model and shot review." },
     ],
-    limitation: "Katalist combines storyboarding with dedicated ad-production tools in a hosted studio. NodeTool is an alternative for a customizable film pipeline and self-hosted workspace.",
+    limitation: "Katalist combines storyboarding with dedicated ad-production tools in a hosted studio. Wisa is an alternative for a customizable film pipeline and self-hosted workspace.",
   },
   {
     slug: "storyboarder-ai",
@@ -574,8 +574,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Storyboarder.ai Alternative for AI Film Pre-production | NodeTool",
-      description: "Compare Storyboarder.ai's shot lists, animatics, and pitch decks with NodeTool's editable storyboards, generation graphs, and timeline.",
+      title: "Storyboarder.ai Alternative for AI Film Pre-production | Wisa",
+      description: "Compare Storyboarder.ai's shot lists, animatics, and pitch decks with Wisa's editable storyboards, generation graphs, and timeline.",
     },
     og: { image: "screen_storyboard.png", accent: "cyan", subtitle: "Compare pre-production deliverables and the generation pipeline." },
     starter: { id: "movie-trailer-generator", source: "storyboarder-ai", heading: "Inspect the steps from shot plan to trailer" },
@@ -590,15 +590,15 @@ export const competitors: Competitor[] = [
       { label: "Generation billing", competitor: "Unlimited images on paid plans, separate video limits", nodetool: "Selected providers bill your accounts" },
       { label: "Workspace deployment", competitor: "Hosted Storyboarder.ai platform", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Storyboarder.ai is a focused choice for pitch decks, PDF boards, and animatic deliverables. NodeTool fits when you want storyboard decisions connected to a generation pipeline that you can inspect and rerun. Its trailer starter demonstrates that pipeline, rather than duplicating Storyboarder.ai's pitch-deck or camera-angle interface.",
+    explainerParagraph: "Storyboarder.ai is a focused choice for pitch decks, PDF boards, and animatic deliverables. Wisa fits when you want storyboard decisions connected to a generation pipeline that you can inspect and rerun. Its trailer starter demonstrates that pipeline, rather than duplicating Storyboarder.ai's pitch-deck or camera-angle interface.",
     ctaHeading: "Inspect the steps after the shot plan.",
     ctaParagraph: "Review how the trailer starter turns a logline into direction, keyframes, and video.",
     faq: [
       { question: "Does Storyboarder.ai generate video?", answer: "Yes. It offers image-to-video animatics, including camera motion and audio. This comparison does not treat it as a still-image-only tool." },
-      { question: "Does NodeTool replace Storyboarder.ai's pitch-deck exports?", answer: "NodeTool is useful for editable storyboards and generation workflows. If formatted pitch decks or PDF shot lists are the main deliverable, Storyboarder.ai's dedicated exports may fit better." },
-      { question: "Are Storyboarder.ai images and videos billed the same way?", answer: "Its paid plans advertise unlimited image generation, while video has separate allowances and add-ons. NodeTool's hosted image and video calls are billed by your selected providers." },
+      { question: "Does Wisa replace Storyboarder.ai's pitch-deck exports?", answer: "Wisa is useful for editable storyboards and generation workflows. If formatted pitch decks or PDF shot lists are the main deliverable, Storyboarder.ai's dedicated exports may fit better." },
+      { question: "Are Storyboarder.ai images and videos billed the same way?", answer: "Its paid plans advertise unlimited image generation, while video has separate allowances and add-ons. Wisa's hosted image and video calls are billed by your selected providers." },
     ],
-    limitation: "Storyboarder.ai specializes in pre-production deliverables within a hosted service. NodeTool is an alternative when you want planning connected to a customizable generation workflow.",
+    limitation: "Storyboarder.ai specializes in pre-production deliverables within a hosted service. Wisa is an alternative when you want planning connected to a customizable generation workflow.",
   },
   {
     slug: "story-com",
@@ -607,8 +607,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Story.com Alternative for AI Movie Workflows | NodeTool",
-      description: "Compare Story.com's script-to-movie tools and AI timeline editor with NodeTool's scripts, storyboards, editable graphs, and self-hosting.",
+      title: "Story.com Alternative for AI Movie Workflows | Wisa",
+      description: "Compare Story.com's script-to-movie tools and AI timeline editor with Wisa's scripts, storyboards, editable graphs, and self-hosting.",
     },
     og: { image: "screen_storyboard.png", accent: "emerald", subtitle: "Keep the story, shots, and workflow open to revision." },
     starter: { id: "movie-trailer-generator", source: "story-com", heading: "Try a trailer with visible intermediate outputs" },
@@ -624,15 +624,15 @@ export const competitors: Competitor[] = [
       { label: "Generation pipeline", competitor: "Hosted movie and editing tools", nodetool: "Saved node graphs with intermediate outputs" },
       { label: "Workspace deployment", competitor: "Story.com-hosted platform", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Story.com fits creators who want its movie generation and AI timeline editor together. NodeTool fits when you also want to inspect how a shot was generated, replace a stage in the workflow, or run the workspace yourself. Both support story planning and editing. Test a short sequence before trusting either workflow with a larger narrative.",
+    explainerParagraph: "Story.com fits creators who want its movie generation and AI timeline editor together. Wisa fits when you also want to inspect how a shot was generated, replace a stage in the workflow, or run the workspace yourself. Both support story planning and editing. Test a short sequence before trusting either workflow with a larger narrative.",
     ctaHeading: "Keep the intermediate outputs with the story.",
     ctaParagraph: "Try a trailer graph with visible direction and keyframe stages before video generation.",
     faq: [
-      { question: "Is Story.com only for short clips?", answer: "No. It offers script-to-movie tools, storyboards, and a timeline editor designed for longer projects. The NodeTool starter on this page is deliberately a short trailer." },
-      { question: "Does Story.com include an AI editing agent?", answer: "Yes. Its AI Movie Agent supports scene development and editing. NodeTool's agents operate its project editors and workflow tools too." },
-      { question: "Can I change individual stages in NodeTool?", answer: "Yes. Saved workflows expose prompts, model nodes, and connections. You can revise a generation stage and review its outputs before assembling the film." },
+      { question: "Is Story.com only for short clips?", answer: "No. It offers script-to-movie tools, storyboards, and a timeline editor designed for longer projects. The Wisa starter on this page is deliberately a short trailer." },
+      { question: "Does Story.com include an AI editing agent?", answer: "Yes. Its AI Movie Agent supports scene development and editing. Wisa's agents operate its project editors and workflow tools too." },
+      { question: "Can I change individual stages in Wisa?", answer: "Yes. Saved workflows expose prompts, model nodes, and connections. You can revise a generation stage and review its outputs before assembling the film." },
     ],
-    limitation: "Story.com packages movie generation and editing in a hosted storytelling platform. NodeTool is an alternative for an inspectable generation graph and open-source deployment.",
+    limitation: "Story.com packages movie generation and editing in a hosted storytelling platform. Wisa is an alternative for an inspectable generation graph and open-source deployment.",
   },
   {
     slug: "mootion",
@@ -641,8 +641,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Mootion Alternative for AI Storytelling and Film Workflows | NodeTool",
-      description: "Compare Mootion's connected story scenes and Director Mode with NodeTool's scripts, entities, storyboards, and editable production graphs.",
+      title: "Mootion Alternative for AI Storytelling and Film Workflows | Wisa",
+      description: "Compare Mootion's connected story scenes and Director Mode with Wisa's scripts, entities, storyboards, and editable production graphs.",
     },
     og: { image: "screen_storyboard.png", accent: "rose", subtitle: "Plan the characters and review how every scene is made." },
     starter: { id: "movie-trailer-generator", source: "mootion", heading: "Start a trailer with one generated shot" },
@@ -658,15 +658,15 @@ export const competitors: Competitor[] = [
       { label: "Generation control", competitor: "Guided Director and Instant modes", nodetool: "Editable graphs with model-specific inputs" },
       { label: "Workspace deployment", competitor: "Mootion-hosted creation platform", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Mootion is a useful option when its guided character and scene workflow suits your story. NodeTool fits when you want to inspect intermediate assets, combine models with other processing, or run the workspace yourself. Character references guide generation, but continuity and performance still need review across the finished sequence.",
+    explainerParagraph: "Mootion is a useful option when its guided character and scene workflow suits your story. Wisa fits when you want to inspect intermediate assets, combine models with other processing, or run the workspace yourself. Character references guide generation, but continuity and performance still need review across the finished sequence.",
     ctaHeading: "Review one shot before expanding the story.",
     ctaParagraph: "Use the trailer starter to inspect the brief, keyframe, and video steps before generating more clips.",
     faq: [
       { question: "Does Mootion support multi-scene stories?", answer: "Yes. Director Mode organizes characters, scenes, generated clips, and assembly. Instant Mode provides a shorter creation path." },
-      { question: "Can Mootion create audio as well as video?", answer: "Yes. Its creation tools include voice, music, and effects. NodeTool can also combine audio and video workflows with timeline editing." },
-      { question: "Does the NodeTool starter duplicate Mootion Director Mode?", answer: "No. It demonstrates an editable trailer graph using Gemini and KIE. NodeTool's script, entity, storyboard, and timeline editors support broader production work." },
+      { question: "Can Mootion create audio as well as video?", answer: "Yes. Its creation tools include voice, music, and effects. Wisa can also combine audio and video workflows with timeline editing." },
+      { question: "Does the Wisa starter duplicate Mootion Director Mode?", answer: "No. It demonstrates an editable trailer graph using Gemini and KIE. Wisa's script, entity, storyboard, and timeline editors support broader production work." },
     ],
-    limitation: "Mootion offers guided storytelling in its hosted production modes. NodeTool is an alternative when you want a saved, editable graph and direct control of provider accounts.",
+    limitation: "Mootion offers guided storytelling in its hosted production modes. Wisa is an alternative when you want a saved, editable graph and direct control of provider accounts.",
   },
   {
     slug: "moonvalley",
@@ -675,8 +675,8 @@ export const competitors: Competitor[] = [
     category: "AI filmmaking",
     isNew: true,
     seo: {
-      title: "Moonvalley Marey Alternative for AI Film Workflows | NodeTool",
-      description: "Compare Marey's camera, motion, and reference controls with NodeTool's film-production workspace. Learn where a video model fits in an editable workflow.",
+      title: "Moonvalley Marey Alternative for AI Film Workflows | Wisa",
+      description: "Compare Marey's camera, motion, and reference controls with Wisa's film-production workspace. Learn where a video model fits in an editable workflow.",
     },
     og: { image: "screen_storyboard.png", accent: "amber", subtitle: "Choose shot controls and the workspace that connects them." },
     starter: { id: "movie-trailer-generator", source: "moonvalley", heading: "Inspect a film workflow before selecting models" },
@@ -692,15 +692,15 @@ export const competitors: Competitor[] = [
       { label: "Automation", competitor: "API and selected FAL endpoints", nodetool: "Node graphs, agents, API, MCP, and CLI" },
       { label: "Workspace deployment", competitor: "Moonvalley or provider-hosted model access", nodetool: "Studio, self-hosting, or Cloud alpha" },
     ],
-    explainerParagraph: "Marey can suit shots that need its specific camera and motion tools. NodeTool organizes generation within a broader production project. API access means a model can also be part of a pipeline rather than a competing workspace. Check which Marey endpoints and controls your provider exposes before selecting the model for a shot.",
+    explainerParagraph: "Marey can suit shots that need its specific camera and motion tools. Wisa organizes generation within a broader production project. API access means a model can also be part of a pipeline rather than a competing workspace. Check which Marey endpoints and controls your provider exposes before selecting the model for a shot.",
     ctaHeading: "Inspect the pipeline before choosing a shot model.",
     ctaParagraph: "The trailer starter uses Gemini and KIE, so you can review the workflow without assuming Marey feature parity.",
     faq: [
-      { question: "Is NodeTool a replacement for the Marey model?", answer: "NodeTool is a workspace, not a video model. It helps plan and connect model calls, review assets, and edit a project. Marey's specific shot controls remain a model choice." },
+      { question: "Is Wisa a replacement for the Marey model?", answer: "Wisa is a workspace, not a video model. It helps plan and connect model calls, review assets, and edit a project. Marey's specific shot controls remain a model choice." },
       { question: "Does Marey have an API?", answer: "Yes. Moonvalley documents API access and selected text-to-video, image-to-video, motion-transfer, and pose-transfer endpoints on FAL." },
       { question: "Does this trailer starter use Marey?", answer: "No. It uses Gemini and KIE. Inspect its graph before adapting a stage to another supported provider or model." },
     ],
-    limitation: "Marey provides specialized shot-generation controls. NodeTool is an alternative for the surrounding production workflow, and can complement model services rather than replace their capabilities.",
+    limitation: "Marey provides specialized shot-generation controls. Wisa is an alternative for the surrounding production workflow, and can complement model services rather than replace their capabilities.",
   },
   {
     slug: "kling-ai",
@@ -709,8 +709,8 @@ export const competitors: Competitor[] = [
     category: "Video studio",
     isNew: true,
     seo: {
-      title: "Kling AI Alternative for Editable Video Workflows | NodeTool",
-      description: "Compare Kling AI's motion and shot controls with NodeTool's editable video workflows, storyboards, and direct provider accounts."
+      title: "Kling AI Alternative for Editable Video Workflows | Wisa",
+      description: "Compare Kling AI's motion and shot controls with Wisa's editable video workflows, storyboards, and direct provider accounts."
     },
     og: {
       image: "screen_storyboard.png",
@@ -756,7 +756,7 @@ export const competitors: Competitor[] = [
         nodetool: "Desktop or self-hosted workflows"
       }
     ],
-    explainerParagraph: "Choose Kling when its movement and reference controls are the main requirement. Choose NodeTool when you need the brief, model calls, and editing steps saved as a workflow. Model-specific controls still depend on the provider integration you select.",
+    explainerParagraph: "Choose Kling when its movement and reference controls are the main requirement. Choose Wisa when you need the brief, model calls, and editing steps saved as a workflow. Model-specific controls still depend on the provider integration you select.",
     ctaHeading: "Keep the brief connected to the finished clip.",
     ctaParagraph: "Inspect the trailer starter and its selected models before running a one-shot test.",
     faq: [
@@ -765,15 +765,15 @@ export const competitors: Competitor[] = [
         answer: "The shipped trailer starter uses Gemini and KIE, including Veo video. It demonstrates an editable production graph. It does not reproduce Kling Motion Control."
       },
       {
-        question: "Does NodeTool replace Kling's motion controls?",
+        question: "Does Wisa replace Kling's motion controls?",
         answer: "Provider nodes expose their own supported settings. A workflow canvas does not make different models' motion controls interchangeable."
       },
       {
         question: "Can I run the workspace myself?",
-        answer: "Yes. Studio runs on your desktop, and NodeTool supports self-hosting. Hosted generation still runs through the providers you connect."
+        answer: "Yes. Wisa runs on your desktop, and Wisa supports self-hosting. Hosted generation still runs through the providers you connect."
       }
     ],
-    limitation: "Kling's shot controls may solve the generation task. NodeTool is an alternative when you also need an editable workflow for planning, asset generation, and assembly."
+    limitation: "Kling's shot controls may solve the generation task. Wisa is an alternative when you also need an editable workflow for planning, asset generation, and assembly."
   },
   {
     slug: "pika",
@@ -782,8 +782,8 @@ export const competitors: Competitor[] = [
     category: "Video studio",
     isNew: true,
     seo: {
-      title: "Pika Alternative for Repeatable AI Media Workflows | NodeTool",
-      description: "Compare Pika's creative apps and model access with NodeTool's saved workflows, storyboard and timeline editors, and your own provider accounts."
+      title: "Pika Alternative for Repeatable AI Media Workflows | Wisa",
+      description: "Compare Pika's creative apps and model access with Wisa's saved workflows, storyboard and timeline editors, and your own provider accounts."
     },
     og: {
       image: "screen_storyboard.png",
@@ -829,7 +829,7 @@ export const competitors: Competitor[] = [
         nodetool: "Provider charges on connected accounts"
       }
     ],
-    explainerParagraph: "Pika is useful when a dedicated app gets the effect or clip you need. NodeTool fits repeated production where the brief and intermediate outputs should stay inspectable. A NodeTool workflow does not promise an equivalent for every Pika effect.",
+    explainerParagraph: "Pika is useful when a dedicated app gets the effect or clip you need. Wisa fits repeated production where the brief and intermediate outputs should stay inspectable. A Wisa workflow does not promise an equivalent for every Pika effect.",
     ctaHeading: "Save the workflow for the next brief.",
     ctaParagraph: "Start with one trailer shot, inspect the output, and retain the graph for another run.",
     faq: [
@@ -846,7 +846,7 @@ export const competitors: Competitor[] = [
         answer: "The trailer starter demonstrates planning and video assembly with Gemini and KIE. A particular effect depends on the model and integration you choose."
       }
     ],
-    limitation: "Pika packages creation into hosted apps and their usage plans. NodeTool fits when you want to save and rerun the full production workflow on your own workspace."
+    limitation: "Pika packages creation into hosted apps and their usage plans. Wisa fits when you want to save and rerun the full production workflow on your own workspace."
   },
   {
     slug: "luma-dream-machine",
@@ -855,8 +855,8 @@ export const competitors: Competitor[] = [
     category: "Video studio",
     isNew: true,
     seo: {
-      title: "Luma Dream Machine Alternative for AI Video Projects | NodeTool",
-      description: "Compare Dream Machine boards, reference controls, and video tools with NodeTool's editable production graphs and your own provider accounts."
+      title: "Luma Dream Machine Alternative for AI Video Projects | Wisa",
+      description: "Compare Dream Machine boards, reference controls, and video tools with Wisa's editable production graphs and your own provider accounts."
     },
     og: {
       image: "screen_storyboard.png",
@@ -902,7 +902,7 @@ export const competitors: Competitor[] = [
         nodetool: "Studio or self-hosted deployment"
       }
     ],
-    explainerParagraph: "Dream Machine suits visual exploration within its boards and generation tools. NodeTool suits work where you need to inspect the pipeline and revise individual steps. This comparison concerns the Dream Machine product, rather than every tool in Luma's broader platform.",
+    explainerParagraph: "Dream Machine suits visual exploration within its boards and generation tools. Wisa suits work where you need to inspect the pipeline and revise individual steps. This comparison concerns the Dream Machine product, rather than every tool in Luma's broader platform.",
     ctaHeading: "Inspect each shot before expanding the trailer.",
     ctaParagraph: "Review the trailer starter's keyframes and model calls, then begin with one shot.",
     faq: [
@@ -915,11 +915,11 @@ export const competitors: Competitor[] = [
         answer: "Luma documents separate subscription and API balances. Credits do not transfer between them."
       },
       {
-        question: "Does the NodeTool starter use Luma?",
+        question: "Does the Wisa starter use Luma?",
         answer: "The shipped trailer graph uses Gemini and KIE. It provides an inspectable production example, not a claim of identical Luma output."
       }
     ],
-    limitation: "Dream Machine combines visual organization with hosted generation. NodeTool is an alternative when you need the generation and editing pipeline saved as a workflow you can run yourself."
+    limitation: "Dream Machine combines visual organization with hosted generation. Wisa is an alternative when you need the generation and editing pipeline saved as a workflow you can run yourself."
   },
   {
     slug: "pixverse",
@@ -928,8 +928,8 @@ export const competitors: Competitor[] = [
     category: "Video studio",
     isNew: true,
     seo: {
-      title: "PixVerse Alternative for Editable AI Video Pipelines | NodeTool",
-      description: "Compare PixVerse video generation and API workflows with NodeTool's storyboard, timeline, and reusable generation graphs."
+      title: "PixVerse Alternative for Editable AI Video Pipelines | Wisa",
+      description: "Compare PixVerse video generation and API workflows with Wisa's storyboard, timeline, and reusable generation graphs."
     },
     og: {
       image: "screen_storyboard.png",
@@ -975,7 +975,7 @@ export const competitors: Competitor[] = [
         nodetool: "Script, storyboard, workflow, and timeline"
       }
     ],
-    explainerParagraph: "PixVerse is a direct choice for integrating its generation capabilities into a product. NodeTool fits when creators need to inspect and revise the pipeline themselves. The model service and the workspace have different roles, so compare both against the task.",
+    explainerParagraph: "PixVerse is a direct choice for integrating its generation capabilities into a product. Wisa fits when creators need to inspect and revise the pipeline themselves. The model service and the workspace have different roles, so compare both against the task.",
     ctaHeading: "Keep the generated shots connected to the brief.",
     ctaParagraph: "Open the trailer graph, inspect its providers, and review each output.",
     faq: [
@@ -992,7 +992,7 @@ export const competitors: Competitor[] = [
         answer: "No specific effect is promised. The starter uses Gemini and KIE to demonstrate an editable trailer pipeline."
       }
     ],
-    limitation: "PixVerse supports generation and developer integrations. NodeTool is an alternative when the priority is an editable production workspace and control of the workflow around model calls."
+    limitation: "PixVerse supports generation and developer integrations. Wisa is an alternative when the priority is an editable production workspace and control of the workflow around model calls."
   },
   {
     slug: "leonardo-ai",
@@ -1001,8 +1001,8 @@ export const competitors: Competitor[] = [
     category: "Creative canvas",
     isNew: true,
     seo: {
-      title: "Leonardo AI Alternative for Editable Creative Workflows | NodeTool",
-      description: "Compare Leonardo's image, video, Realtime Canvas, and API tools with NodeTool's open-source creative workspace and direct provider accounts."
+      title: "Leonardo AI Alternative for Editable Creative Workflows | Wisa",
+      description: "Compare Leonardo's image, video, Realtime Canvas, and API tools with Wisa's open-source creative workspace and direct provider accounts."
     },
     og: {
       image: "screen_canvas.png",
@@ -1048,7 +1048,7 @@ export const competitors: Competitor[] = [
         nodetool: "Connected providers bill model calls"
       }
     ],
-    explainerParagraph: "Leonardo fits creators who want its hosted canvas, model tools, and team offering. NodeTool fits when generation is one stage of a repeatable process with inspectable inputs and outputs. Custom-model features depend on the selected provider rather than the graph alone.",
+    explainerParagraph: "Leonardo fits creators who want its hosted canvas, model tools, and team offering. Wisa fits when generation is one stage of a repeatable process with inspectable inputs and outputs. Custom-model features depend on the selected provider rather than the graph alone.",
     ctaHeading: "Inspect the draft and the upscaled poster.",
     ctaParagraph: "Try a two-stage image workflow with the model and output of each stage visible.",
     faq: [
@@ -1057,15 +1057,15 @@ export const competitors: Competitor[] = [
         answer: "Yes. Leonardo lists video generation and editing, plus individual, team, and API offerings."
       },
       {
-        question: "Is NodeTool's canvas the same as Realtime Canvas?",
-        answer: "No. NodeTool's workflow canvas connects operations. Its sketch editor handles image layers. These serve different tasks from Leonardo's Realtime Canvas."
+        question: "Is Wisa's canvas the same as Realtime Canvas?",
+        answer: "No. Wisa's workflow canvas connects operations. Its sketch editor handles image layers. These serve different tasks from Leonardo's Realtime Canvas."
       },
       {
         question: "What does the poster starter require?",
         answer: "It uses a FAL API key for FLUX.1 Schnell and Clarity Upscaler. Review the models and their costs before running it."
       }
     ],
-    limitation: "Leonardo provides a managed creative service and its own plan structure. NodeTool fits when you want the production graph, deployment, and provider accounts under your control."
+    limitation: "Leonardo provides a managed creative service and its own plan structure. Wisa fits when you want the production graph, deployment, and provider accounts under your control."
   },
   {
     slug: "midjourney",
@@ -1074,8 +1074,8 @@ export const competitors: Competitor[] = [
     category: "Creative canvas",
     isNew: true,
     seo: {
-      title: "Midjourney Alternative for AI Image Workflows | NodeTool",
-      description: "Compare Midjourney's image editor, video generation, and subscription model with NodeTool's saved workflows and your own generation providers."
+      title: "Midjourney Alternative for AI Image Workflows | Wisa",
+      description: "Compare Midjourney's image editor, video generation, and subscription model with Wisa's saved workflows and your own generation providers."
     },
     og: {
       image: "screen_canvas.png",
@@ -1121,7 +1121,7 @@ export const competitors: Competitor[] = [
         nodetool: "Desktop or self-hosted workspace"
       }
     ],
-    explainerParagraph: "Midjourney fits creators who prefer its generation and editing experience. NodeTool fits projects where the prompt and output need to become reusable steps in a wider graph. Choosing NodeTool does not imply access to Midjourney's models or identical results.",
+    explainerParagraph: "Midjourney fits creators who prefer its generation and editing experience. Wisa fits projects where the prompt and output need to become reusable steps in a wider graph. Choosing Wisa does not imply access to Midjourney's models or identical results.",
     ctaHeading: "See the prompt that made the image.",
     ctaParagraph: "Try a starter with separate prompt and image outputs, then save it for the next idea.",
     faq: [
@@ -1130,7 +1130,7 @@ export const competitors: Competitor[] = [
         answer: "Yes. Its Editor includes image adjustments and layers, and its plans list video generation."
       },
       {
-        question: "Does this NodeTool starter call Midjourney?",
+        question: "Does this Wisa starter call Midjourney?",
         answer: "No. It uses OpenAI and FAL. Compare the workflow and providers you intend to use rather than assuming model equivalence."
       },
       {
@@ -1138,7 +1138,7 @@ export const competitors: Competitor[] = [
         answer: "Midjourney documents Stealth Mode on selected plans and different editor visibility rules. Review its current documentation for your workflow."
       }
     ],
-    limitation: "Midjourney centers on its hosted generation and editing experience. NodeTool is an alternative for keeping generation in a saved workflow with direct provider accounts and other media stages."
+    limitation: "Midjourney centers on its hosted generation and editing experience. Wisa is an alternative for keeping generation in a saved workflow with direct provider accounts and other media stages."
   },
   {
     slug: "adobe-firefly",
@@ -1147,8 +1147,8 @@ export const competitors: Competitor[] = [
     category: "Creative canvas",
     isNew: true,
     seo: {
-      title: "Adobe Firefly Alternative for Editable AI Projects | NodeTool",
-      description: "Compare Firefly's models, Boards, and Adobe editing tools with NodeTool's open-source workspace, workflow canvas, and direct provider accounts."
+      title: "Adobe Firefly Alternative for Editable AI Projects | Wisa",
+      description: "Compare Firefly's models, Boards, and Adobe editing tools with Wisa's open-source workspace, workflow canvas, and direct provider accounts."
     },
     og: {
       image: "screen_canvas.png",
@@ -1190,7 +1190,7 @@ export const competitors: Competitor[] = [
         nodetool: "Studio plus provider model charges"
       }
     ],
-    explainerParagraph: "Firefly fits teams working within Adobe's creative environment. NodeTool fits teams that want to run the workspace themselves and connect provider accounts directly. Different model licenses and commercial-use terms still apply to the assets each workflow produces.",
+    explainerParagraph: "Firefly fits teams working within Adobe's creative environment. Wisa fits teams that want to run the workspace themselves and connect provider accounts directly. Different model licenses and commercial-use terms still apply to the assets each workflow produces.",
     ctaHeading: "Keep the idea, prompt, and image in one graph.",
     ctaParagraph: "Inspect a starter's separate outputs before adding more production steps.",
     faq: [
@@ -1203,11 +1203,11 @@ export const competitors: Competitor[] = [
         answer: "Yes. Adobe lists an AI Assistant, video tools, and audio tools."
       },
       {
-        question: "Does NodeTool replace Photoshop or Illustrator?",
-        answer: "NodeTool focuses on editable AI workflows and project surfaces. It does not promise the same toolset as Adobe's specialist editors."
+        question: "Does Wisa replace Photoshop or Illustrator?",
+        answer: "Wisa focuses on editable AI workflows and project surfaces. It does not promise the same toolset as Adobe's specialist editors."
       }
     ],
-    limitation: "Firefly offers a managed creative suite with Adobe and partner models. NodeTool is an alternative when workspace deployment and direct provider accounts are requirements."
+    limitation: "Firefly offers a managed creative suite with Adobe and partner models. Wisa is an alternative when workspace deployment and direct provider accounts are requirements."
   },
   {
     slug: "ideogram",
@@ -1216,8 +1216,8 @@ export const competitors: Competitor[] = [
     category: "Creative canvas",
     isNew: true,
     seo: {
-      title: "Ideogram Alternative for Editable Image Workflows | NodeTool",
-      description: "Compare Ideogram's typography, creative apps, API, and MCP tools with NodeTool's production workflows and provider accounts."
+      title: "Ideogram Alternative for Editable Image Workflows | Wisa",
+      description: "Compare Ideogram's typography, creative apps, API, and MCP tools with Wisa's production workflows and provider accounts."
     },
     og: {
       image: "screen_canvas.png",
@@ -1262,7 +1262,7 @@ export const competitors: Competitor[] = [
         nodetool: "Open-source workspace and compatible local models"
       }
     ],
-    explainerParagraph: "Ideogram fits work that needs its typography and focused creative apps. Its open-model offering means local use is a licensing and hardware question, not a blanket limitation. NodeTool fits when the whole production process needs editable steps across media.",
+    explainerParagraph: "Ideogram fits work that needs its typography and focused creative apps. Its open-model offering means local use is a licensing and hardware question, not a blanket limitation. Wisa fits when the whole production process needs editable steps across media.",
     ctaHeading: "Keep the art direction beside the poster.",
     ctaParagraph: "Open the poster starter, review the selected models, and revise the brief.",
     faq: [
@@ -1279,7 +1279,7 @@ export const competitors: Competitor[] = [
         answer: "The starter uses OpenAI and FAL. Typography quality depends on the selected model. Review generated lettering and refine it before delivery."
       }
     ],
-    limitation: "Ideogram provides typography-focused models and creative apps. NodeTool is an alternative for managing the production graph and combining those kinds of tasks with other media and data."
+    limitation: "Ideogram provides typography-focused models and creative apps. Wisa is an alternative for managing the production graph and combining those kinds of tasks with other media and data."
   },
   {
     slug: "recraft",
@@ -1288,8 +1288,8 @@ export const competitors: Competitor[] = [
     category: "Creative canvas",
     isNew: true,
     seo: {
-      title: "Recraft Alternative for Repeatable AI Design Workflows | NodeTool",
-      description: "Compare Recraft's image and vector design tools with NodeTool's editable media workflows, sketch editor, and direct provider accounts."
+      title: "Recraft Alternative for Repeatable AI Design Workflows | Wisa",
+      description: "Compare Recraft's image and vector design tools with Wisa's editable media workflows, sketch editor, and direct provider accounts."
     },
     og: {
       image: "screen_canvas.png",
@@ -1334,13 +1334,13 @@ export const competitors: Competitor[] = [
         nodetool: "Desktop or self-hosted project workspace"
       }
     ],
-    explainerParagraph: "Recraft is a focused choice when editable vectors and visual consistency are the deliverable. NodeTool fits when an image is one output of a larger repeatable workflow. A NodeTool sketch editor is not a substitute for every vector design operation.",
+    explainerParagraph: "Recraft is a focused choice when editable vectors and visual consistency are the deliverable. Wisa fits when an image is one output of a larger repeatable workflow. A Wisa sketch editor is not a substitute for every vector design operation.",
     ctaHeading: "Keep the draft and the final asset connected.",
     ctaParagraph: "Try the image-and-upscale starter and inspect both outputs.",
     faq: [
       {
-        question: "Does NodeTool replace Recraft's vector editor?",
-        answer: "No equivalent vector toolset is promised. NodeTool's sketch surface works with image layers, while Recraft offers dedicated vector generation."
+        question: "Does Wisa replace Recraft's vector editor?",
+        answer: "No equivalent vector toolset is promised. Wisa's sketch surface works with image layers, while Recraft offers dedicated vector generation."
       },
       {
         question: "Can Recraft be automated?",
@@ -1351,7 +1351,7 @@ export const competitors: Competitor[] = [
         answer: "A generated image and an upscaled poster through FAL. It demonstrates a saved production graph rather than editable SVG output."
       }
     ],
-    limitation: "Recraft specializes in image and vector design. NodeTool is an alternative when you need a reusable workflow connecting asset creation to other production stages."
+    limitation: "Recraft specializes in image and vector design. Wisa is an alternative when you need a reusable workflow connecting asset creation to other production stages."
   },
   {
     slug: "dreamina",
@@ -1361,10 +1361,10 @@ export const competitors: Competitor[] = [
     isNew: true,
     seo: {
       title: "8 Dreamina Alternatives: Open Source, Local & Online",
-      description: "Dreamina alternatives by need. Online: Kling AI, Hailuo AI, Pika, Luma Dream Machine, PixVerse, OpenArt. Open source and local: NodeTool, LTX Desktop."
+      description: "Dreamina alternatives by need. Online: Kling AI, Hailuo AI, Pika, Luma Dream Machine, PixVerse, OpenArt. Open source and local: Wisa, LTX Desktop."
     },
     listAnswer:
-      "For hosted video generation, the closest Dreamina alternatives are Kling AI, Hailuo AI, Pika, Luma Dream Machine, PixVerse, and OpenArt. For open-source software on your own computer, they are NodeTool and LTX Desktop. Each entry below says where the tool runs and how it is licensed or billed.",
+      "For hosted video generation, the closest Dreamina alternatives are Kling AI, Hailuo AI, Pika, Luma Dream Machine, PixVerse, and OpenArt. For open-source software on your own computer, they are Wisa and LTX Desktop. Each entry below says where the tool runs and how it is licensed or billed.",
     otherTools: {
       checked: "December 6, 2026",
       tools: [
@@ -1386,7 +1386,7 @@ export const competitors: Competitor[] = [
       { need: "Hosted video generation", tools: "Kling AI, Hailuo AI, Pika, Luma Dream Machine, PixVerse" },
       { need: "Images, video, and audio in one hosted app", tools: "OpenArt, Pika" },
       { need: "Generation through an API", tools: "PixVerse, Pika" },
-      { need: "Open source, on your own computer", tools: "NodeTool, LTX Desktop" }
+      { need: "Open source, on your own computer", tools: "Wisa, LTX Desktop" }
     ],
     og: {
       image: "screen_storyboard.png",
@@ -1427,7 +1427,7 @@ export const competitors: Competitor[] = [
         nodetool: "Open-source workspace and direct provider accounts"
       }
     ],
-    explainerParagraph: "Dreamina suits creators who want its templates and dedicated marketing or avatar tools. NodeTool suits repeated work where you need to revise the brief, switch a generation step, and inspect the result. Template convenience and workflow control address different production needs.",
+    explainerParagraph: "Dreamina suits creators who want its templates and dedicated marketing or avatar tools. Wisa suits repeated work where you need to revise the brief, switch a generation step, and inspect the result. Template convenience and workflow control address different production needs.",
     ctaHeading: "Revise the brief without losing the graph.",
     ctaParagraph: "Inspect a trailer starter and begin with one paid shot.",
     faq: [
@@ -1440,22 +1440,22 @@ export const competitors: Competitor[] = [
         answer: "The shipped trailer starter uses Gemini and KIE, including Veo video. Other models require a compatible provider node and account."
       },
       {
-        question: "Can NodeTool run the workspace locally?",
-        answer: "Yes. Studio runs on your desktop. Hosted model calls still run through their providers and incur their charges."
+        question: "Can Wisa run the workspace locally?",
+        answer: "Yes. Wisa runs on your desktop. Hosted model calls still run through their providers and incur their charges."
       },
       {
         question: "What is a free alternative to Dreamina?",
-        answer: "NodeTool and LTX Desktop are free and open source. LTX Desktop generates video with LTX models on your own GPU and is in beta. NodeTool Studio is free and runs local models, or hosted models on your own provider accounts, which bill at their own rates."
+        answer: "Wisa and LTX Desktop are free and open source. LTX Desktop generates video with LTX models on your own GPU and is in beta. Wisa is free and runs local models, or hosted models on your own provider accounts, which bill at their own rates."
       }
     ],
-    limitation: "Dreamina combines hosted models, templates, and dedicated creative tools. NodeTool fits when you want to retain and run the production workflow with your own providers."
+    limitation: "Dreamina combines hosted models, templates, and dedicated creative tools. Wisa fits when you want to retain and run the production workflow with your own providers."
   },
   {
     slug: "comfyui",
     related: ["figma-weave", "flora", "krea"],
     listFacts: "Runs locally or on Comfy Cloud · Open source (GPL-3.0)",
     listAnswer:
-      "For open-source software on your own computer, the closest ComfyUI alternatives are NodeTool, InvokeAI, SwarmUI, and Stable Diffusion WebUI Forge. For a hosted canvas in the browser, they are Figma Weave, Flora, and Krea. Each entry below says where the tool runs and under which license.",
+      "For open-source software on your own computer, the closest ComfyUI alternatives are Wisa, InvokeAI, SwarmUI, and Stable Diffusion WebUI Forge. For a hosted canvas in the browser, they are Figma Weave, Flora, and Krea. Each entry below says where the tool runs and under which license.",
     otherTools: {
       checked: "November 12, 2026",
       tools: [
@@ -1485,19 +1485,19 @@ export const competitors: Competitor[] = [
         },
       ],
     },
-    starter: { id: "generate-then-upscale-a-poster", source: "comfyui", heading: "Try a generation graph in NodeTool" },
+    starter: { id: "generate-then-upscale-a-poster", source: "comfyui", heading: "Try a generation graph in Wisa" },
     name: "ComfyUI",
     seo: {
       title: "8 ComfyUI Alternatives: Open Source, Mac, Linux & Online",
       description:
-        "ComfyUI alternatives by need. Open source and local: NodeTool, InvokeAI, SwarmUI, Forge. Online: Figma Weave, Flora, Krea. Mac: Draw Things. Licenses checked.",
+        "ComfyUI alternatives by need. Open source and local: Wisa, InvokeAI, SwarmUI, Forge. Online: Figma Weave, Flora, Krea. Mac: Draw Things. Licenses checked.",
     },
     quickPicks: [
-      { need: "Open source, on your own computer", tools: "NodeTool, InvokeAI, SwarmUI, Stable Diffusion WebUI Forge" },
-      { need: "Easier than a node graph", tools: "Forge or SwarmUI for settings in forms, NodeTool for an agent that builds the graph" },
-      { need: "Mac and Linux", tools: "NodeTool, InvokeAI, SwarmUI, Draw Things (Mac only)" },
+      { need: "Open source, on your own computer", tools: "Wisa, InvokeAI, SwarmUI, Stable Diffusion WebUI Forge" },
+      { need: "Easier than a node graph", tools: "Forge or SwarmUI for settings in forms, Wisa for an agent that builds the graph" },
+      { need: "Mac and Linux", tools: "Wisa, InvokeAI, SwarmUI, Draw Things (Mac only)" },
       { need: "In the browser, nothing to install", tools: "Figma Weave, Flora, Krea, or ComfyUI's own Comfy Cloud" },
-      { need: "Keep running your ComfyUI graphs", tools: "NodeTool, through its Run ComfyUI Workflow node" },
+      { need: "Keep running your ComfyUI graphs", tools: "Wisa, through its Run ComfyUI Workflow node" },
     ],
     theme: "blue",
     category: "Node editor",
@@ -1511,11 +1511,11 @@ export const competitors: Competitor[] = [
     hero: {
       headline: "Keep the ComfyUI graph. Add the editors around it.",
       subline:
-        "NodeTool replaces Python environments and broken custom nodes with a single open-source desktop app for cloud and local models, a built-in agent, a storyboard, and a timeline. Need an existing ComfyUI graph? Import it in API format and run it as a node.",
+        "Wisa replaces Python environments and broken custom nodes with a single open-source desktop app for cloud and local models, a built-in agent, a storyboard, and a timeline. Need an existing ComfyUI graph? Import it in API format and run it as a node.",
     },
     heroChips: ["One desktop installer", "Built-in agent", "Runs ComfyUI API graphs"],
     answer:
-      "ComfyUI is a node editor for image and video generation graphs, with fine control over every sampler and model setting. NodeTool is a creative workspace in which a generation graph is one editor beside a storyboard, layered sketch, script, and video timeline. It can call a ComfyUI server, a NodeTool GPU worker, or Comfy Cloud as a node in that graph.",
+      "ComfyUI is a node editor for image and video generation graphs, with fine control over every sampler and model setting. Wisa is a creative workspace in which a generation graph is one editor beside a storyboard, layered sketch, script, and video timeline. It can call a ComfyUI server, a Wisa GPU worker, or Comfy Cloud as a node in that graph.",
     rows: [
       { label: "Setup", competitor: "Python environment & custom-node manager", nodetool: "Single desktop installer or Docker" },
       { label: "Built-in agent", competitor: "Community nodes", nodetool: "Builds, validates, and repairs graphs" },
@@ -1527,60 +1527,60 @@ export const competitors: Competitor[] = [
       { label: "Open source", competitor: true, nodetool: true },
       { label: "Custom-node stability", competitor: "Third-party, versions can conflict", nodetool: "Built-in, one maintained codebase" },
       { label: "Workflow portability across machines", competitor: "Custom nodes may need installation", nodetool: "Requires matching models and provider access" },
-      { label: "Runs ComfyUI workflows", competitor: true, nodetool: "As a node, on your ComfyUI server, a NodeTool GPU worker, or Comfy Cloud" },
+      { label: "Runs ComfyUI workflows", competitor: true, nodetool: "As a node, on your ComfyUI server, a Wisa GPU worker, or Comfy Cloud" },
     ],
     explainerParagraph:
-      "Choose ComfyUI when the graph itself is the work and you tune samplers, schedulers, and custom nodes by hand. It runs text-to-video and image-to-video as well as diffusion images. Shared graphs that use custom nodes need the same extensions and models on the next machine, and so do NodeTool workflows that call them.",
+      "Choose ComfyUI when the graph itself is the work and you tune samplers, schedulers, and custom nodes by hand. It runs text-to-video and image-to-video as well as diffusion images. Shared graphs that use custom nodes need the same extensions and models on the next machine, and so do Wisa workflows that call them.",
     ctaHeading: "Replace the setup, keep the control.",
     ctaParagraph:
-      "Download Studio for macOS, Windows, or Linux. Build new graphs with the agent, or import an existing ComfyUI API workflow as a node.",
+      "Download Wisa for macOS, Windows, or Linux. Build new graphs with the agent, or import an existing ComfyUI API workflow as a node.",
     faq: [
       {
         question: "Why do ComfyUI workflows break after sharing or updating?",
         answer:
-          "A shared ComfyUI graph may refer to custom nodes or models that are missing on another machine. ComfyUI Manager can help install missing nodes. Check extension and model requirements before sharing. NodeTool workflows also need matching models and provider access, although its core editing surfaces ship with the app.",
+          "A shared ComfyUI graph may refer to custom nodes or models that are missing on another machine. ComfyUI Manager can help install missing nodes. Check extension and model requirements before sharing. Wisa workflows also need matching models and provider access, although its core editing surfaces ship with the app.",
       },
       {
-        question: "Can NodeTool run my existing ComfyUI workflows?",
+        question: "Can Wisa run my existing ComfyUI workflows?",
         answer:
-          "Yes, when the workflow is exported in API (prompt) format. The Run ComfyUI Workflow node sends it to a ComfyUI server you run, to a NodeTool GPU worker that fronts ComfyUI, or to Comfy Cloud with a COMFY_API_KEY. The server needs the workflow's custom nodes and models.",
+          "Yes, when the workflow is exported in API (prompt) format. The Run ComfyUI Workflow node sends it to a ComfyUI server you run, to a Wisa GPU worker that fronts ComfyUI, or to Comfy Cloud with a COMFY_API_KEY. The server needs the workflow's custom nodes and models.",
       },
       {
         question: "Is there a ComfyUI alternative for Mac or Linux?",
         answer:
-          "Yes. NodeTool Studio ships a .dmg for Apple Silicon and Intel Macs, a Windows installer, and a Linux AppImage. On Apple Silicon with macOS 14 or newer, local models can run on Apple's MLX framework. InvokeAI runs on macOS and Linux too, SwarmUI runs on Linux and on Apple Silicon Macs, and Draw Things is a free app for Mac, iPhone, and iPad that runs image models offline.",
+          "Yes. Wisa ships a .dmg for Apple Silicon and Intel Macs, a Windows installer, and a Linux AppImage. On Apple Silicon with macOS 14 or newer, local models can run on Apple's MLX framework. InvokeAI runs on macOS and Linux too, SwarmUI runs on Linux and on Apple Silicon Macs, and Draw Things is a free app for Mac, iPhone, and iPad that runs image models offline.",
       },
       {
         question: "What is the best online alternative to ComfyUI?",
         answer:
-          "For a hosted canvas with nothing to install, Figma Weave, Flora, and Krea run in the browser, each on its own model list and credits. Comfy Cloud is ComfyUI's own hosted version. NodeTool Cloud also runs in the browser and is in alpha, so use NodeTool Studio on the desktop for paid work.",
+          "For a hosted canvas with nothing to install, Figma Weave, Flora, and Krea run in the browser, each on its own model list and credits. Comfy Cloud is ComfyUI's own hosted version. Wisa Cloud also runs in the browser and is in alpha, so use Wisa on the desktop for paid work.",
       },
       {
         question: "Is there an easier alternative to ComfyUI?",
         answer:
-          "It depends on which part is hard. If the graph is the obstacle, Stable Diffusion WebUI Forge puts the settings in forms, and SwarmUI shows a form first and keeps the graph in a separate tab. If setup is the obstacle, a hosted canvas such as Krea or Flora needs no install. In NodeTool you describe the result and the agent builds and validates the workflow, or you start from a template, and hosted models need no graphics card or model downloads.",
+          "It depends on which part is hard. If the graph is the obstacle, Stable Diffusion WebUI Forge puts the settings in forms, and SwarmUI shows a form first and keeps the graph in a separate tab. If setup is the obstacle, a hosted canvas such as Krea or Flora needs no install. In Wisa you describe the result and the agent builds and validates the workflow, or you start from a template, and hosted models need no graphics card or model downloads.",
       },
       {
         question: "ComfyUI vs n8n: which one do I need?",
         answer:
-          "They do different jobs. ComfyUI builds image and video generation graphs and runs the models on your own GPU or Comfy Cloud. n8n automates business apps, with 400+ integrations, and reaches AI models through API calls. To use both, an n8n HTTP Request node can send a workflow to a ComfyUI server's API. NodeTool sits on the generation side: native image, video, audio, and text nodes, plus the Run ComfyUI Workflow node for graphs you already have.",
+          "They do different jobs. ComfyUI builds image and video generation graphs and runs the models on your own GPU or Comfy Cloud. n8n automates business apps, with 400+ integrations, and reaches AI models through API calls. To use both, an n8n HTTP Request node can send a workflow to a ComfyUI server's API. Wisa sits on the generation side: native image, video, audio, and text nodes, plus the Run ComfyUI Workflow node for graphs you already have.",
       },
       {
         question: "Is there a free, open-source ComfyUI alternative?",
         answer:
-          "Yes. NodeTool is free and open source under AGPL-3.0, InvokeAI under Apache-2.0, SwarmUI under MIT, and Stable Diffusion WebUI Forge under AGPL-3.0. All four run local models on your own computer. NodeTool also calls hosted models with your own provider keys, billed by the provider at its list price.",
+          "Yes. Wisa is free and open source under AGPL-3.0, InvokeAI under Apache-2.0, SwarmUI under MIT, and Stable Diffusion WebUI Forge under AGPL-3.0. All four run local models on your own computer. Wisa also calls hosted models with your own provider keys, billed by the provider at its list price.",
       },
     ],
     limitation:
-      "ComfyUI supports image and video workflows, but shared graphs that use custom nodes may require matching extensions and models on another machine. NodeTool adds a storyboard, timeline, and other editors around the workflow canvas.",
+      "ComfyUI supports image and video workflows, but shared graphs that use custom nodes may require matching extensions and models on another machine. Wisa adds a storyboard, timeline, and other editors around the workflow canvas.",
   },
   {
     slug: "weavy",
     name: "Weavy",
     seo: {
-      title: "Weavy Alternative — Now Figma Weave | NodeTool",
+      title: "Weavy Alternative — Now Figma Weave | Wisa",
       description:
-        "Looking for a Weavy alternative? Weavy is now Figma Weave. Compare NodeTool's open-source, self-hosted canvas, your own API keys, and workflows you own.",
+        "Looking for a Weavy alternative? Weavy is now Figma Weave. Compare Wisa's open-source, self-hosted canvas, your own API keys, and workflows you own.",
     },
     footerName: "Weavy (Figma Weave)",
     theme: "blue",
@@ -1605,12 +1605,12 @@ export const competitors: Competitor[] = [
       "Figma Weave fits a team that already designs in Figma and wants a hosted canvas with nothing to install. Choose it when a curated model list billed in credits suits how you budget.",
     ctaHeading: "Own your canvas.",
     ctaParagraph:
-      "Download Studio and build with every provider, at provider prices.",
+      "Download Wisa and build with every provider, at provider prices.",
     faq: [
       {
-        question: "How is NodeTool different from Weavy?",
+        question: "How is Wisa different from Weavy?",
         answer:
-          "Weavy and similar closed SaaS canvases lock you into a credit system and a curated list of models. NodeTool is open source and runs on your own keys: every provider, your keys, provider prices, and you own your workflows and files. NodeTool Cloud is just managed hosting of the same open-source code you can self-host.",
+          "Weavy and similar closed SaaS canvases lock you into a credit system and a curated list of models. Wisa is open source and runs on your own keys: every provider, your keys, provider prices, and you own your workflows and files. Wisa Cloud is just managed hosting of the same open-source code you can self-host.",
       },
       {
         question: "What happened to Weavy?",
@@ -1618,19 +1618,19 @@ export const competitors: Competitor[] = [
           "Figma acquired Weavy in October 2025 and renamed it Figma Weave. The product runs as a standalone tool at weave.figma.com with its own AI credits and billing, separate from Figma, and is being folded into the Figma platform over time. It remains closed source and hosted-only.",
       },
       {
-        question: "Does NodeTool use credits?",
+        question: "Does Wisa use credits?",
         answer:
-          "No. NodeTool runs on your own keys — you bring your own API keys and pay each provider their list price directly. There are no credits, no markup, and no hand-picked model list.",
+          "No. Wisa runs on your own keys — you bring your own API keys and pay each provider their list price directly. There are no credits, no markup, and no hand-picked model list.",
       },
       {
-        question: "Can I self-host NodeTool?",
+        question: "Can I self-host Wisa?",
         answer:
-          "Yes. NodeTool is open source under AGPL-3.0. You can run it as a desktop app on macOS, Windows, or Linux, or self-host the same code that powers NodeTool Cloud.",
+          "Yes. Wisa is open source under AGPL-3.0. You can run it as a desktop app on macOS, Windows, or Linux, or self-host the same code that powers Wisa Cloud.",
       },
       {
-        question: "Who owns my workflows and files in NodeTool?",
+        question: "Who owns my workflows and files in Wisa?",
         answer:
-          "You do. In the desktop app your workflows and files stay on your machine. NodeTool does not lock your work behind a proprietary platform — the code is open source and self-hostable.",
+          "You do. In the desktop app your workflows and files stay on your machine. Wisa does not lock your work behind a proprietary platform — the code is open source and self-hostable.",
       },
     ],
     limitation:
@@ -1643,14 +1643,14 @@ export const competitors: Competitor[] = [
     seo: {
       title: "8 Figma Weave Alternatives: Open Source & Online Canvases",
       description:
-        "Figma Weave alternatives by need. Open source and self-hosted: NodeTool, ComfyUI, InvokeAI. Online: Flora, Krea, Magnific Spaces. Licenses checked.",
+        "Figma Weave alternatives by need. Open source and self-hosted: Wisa, ComfyUI, InvokeAI. Online: Flora, Krea, Magnific Spaces. Licenses checked.",
     },
     theme: "violet",
     category: "Creative canvas",
     related: ["flora", "krea", "comfyui"],
     listFacts: "Browser, hosted · Closed source",
     listAnswer:
-      "For open-source software you run yourself, the closest Figma Weave alternatives are NodeTool, ComfyUI, and InvokeAI, each with a node editor. For a hosted canvas in the browser, they are Flora, Krea, and Magnific Spaces (formerly Freepik Spaces). Leonardo AI and Midjourney are hosted image and video services. Each entry below says where the tool runs and under which license.",
+      "For open-source software you run yourself, the closest Figma Weave alternatives are Wisa, ComfyUI, and InvokeAI, each with a node editor. For a hosted canvas in the browser, they are Flora, Krea, and Magnific Spaces (formerly Freepik Spaces). Leonardo AI and Midjourney are hosted image and video services. Each entry below says where the tool runs and under which license.",
     otherTools: {
       checked: "December 6, 2026",
       tools: [
@@ -1669,9 +1669,9 @@ export const competitors: Competitor[] = [
       ],
     },
     quickPicks: [
-      { need: "Open source and self-hosted", tools: "NodeTool, ComfyUI, InvokeAI" },
-      { need: "Your own API keys instead of credits", tools: "NodeTool, at each provider's list price" },
-      { need: "Local models on your own computer", tools: "NodeTool, ComfyUI, InvokeAI" },
+      { need: "Open source and self-hosted", tools: "Wisa, ComfyUI, InvokeAI" },
+      { need: "Your own API keys instead of credits", tools: "Wisa, at each provider's list price" },
+      { need: "Local models on your own computer", tools: "Wisa, ComfyUI, InvokeAI" },
       { need: "Hosted canvas in the browser", tools: "Flora, Krea, Magnific Spaces" },
     ],
     og: {
@@ -1682,13 +1682,13 @@ export const competitors: Competitor[] = [
     competitorTagline: "Hosted AI canvas inside Figma's product suite",
     sources: [
       { title: "Figma Weave pricing", href: "https://weave.figma.com/pricing" },
-      { title: "NodeTool pricing calculator", href: "/pricing" },
+      { title: "Wisa pricing calculator", href: "/pricing" },
     ],
     rows: [
       { label: "Pricing model", competitor: "AI credits ($24–$60/mo plans)", nodetool: "Your keys, provider list prices" },
       { label: "Models", competitor: "Hand-picked list", nodetool: "OpenAI, Anthropic, Google, fal.ai, Replicate, Kie.ai, local" },
       { label: "Source", competitor: "Closed", nodetool: "AGPL-3.0" },
-      { label: "Free tier", competitor: "150 credits/mo (no video)", nodetool: "Studio is free" },
+      { label: "Free tier", competitor: "150 credits/mo (no video)", nodetool: "Wisa is free" },
       { label: "Self-host", competitor: false, nodetool: true },
       { label: "Desktop app / offline", competitor: false, nodetool: "Desktop app; offline with local models" },
       { label: "Local models (Ollama, MLX, llama.cpp)", competitor: false, nodetool: true },
@@ -1696,8 +1696,8 @@ export const competitors: Competitor[] = [
     costComparison: {
       checkedDate: "August 24, 2026",
       competitorLabel: "Figma Weave Starter ($24/mo, 1,500 credits)",
-      byokLabel: "NodeTool + your provider key (list price)",
-      localLabel: "NodeTool local (your GPU)",
+      byokLabel: "Wisa + your provider key (list price)",
+      localLabel: "Wisa local (your GPU)",
       rows: [
         {
           output: "1 Flux 2 Pro image",
@@ -1737,7 +1737,7 @@ export const competitors: Competitor[] = [
       "Figma Weave fits a team that already designs in Figma and wants a hosted canvas with nothing to install. Choose it when a curated model list billed in credits suits how you budget.",
     ctaHeading: "Own your canvas and your workflows.",
     ctaParagraph:
-      "Download Studio: open source, your own keys, and major cloud or local providers at list price.",
+      "Download Wisa: open source, your own keys, and major cloud or local providers at list price.",
     faq: [
       {
         question: "Is Figma Weave the same as Weavy?",
@@ -1745,24 +1745,24 @@ export const competitors: Competitor[] = [
           "Yes. Figma acquired Weavy in October 2025 and renamed it Figma Weave. It runs as a standalone product at weave.figma.com with its own AI credits and billing, separate from Figma, and is being integrated into the Figma platform over time.",
       },
       {
-        question: "Which image and video models can I run in NodeTool?",
+        question: "Which image and video models can I run in Wisa?",
         answer:
           "Flux, Seedream, GPT Image, Nano Banana, Recraft, Veo, Kling, Seedance, Sora, Hailuo, and Wan through providers such as fal.ai, Replicate, Kie.ai, AtlasCloud, OpenAI, and Google, plus local models via Ollama, MLX, and llama.cpp.",
       },
       {
-        question: "Does NodeTool use credits like Figma Weave?",
+        question: "Does Wisa use credits like Figma Weave?",
         answer:
-          "No. NodeTool sells no credits and adds nothing on your own keys. You connect your provider API keys and pay each provider its published list price directly, or run supported local models on your own hardware.",
+          "No. Wisa sells no credits and adds nothing on your own keys. You connect your provider API keys and pay each provider its published list price directly, or run supported local models on your own hardware.",
       },
       {
-        question: "Can a team self-host NodeTool and share workflows?",
+        question: "Can a team self-host Wisa and share workflows?",
         answer:
-          "Yes. NodeTool is AGPL-3.0 open source and runs on your own server with Docker or as a desktop app on macOS, Windows, and Linux. Workflows and projects are stored as files you can version, share, and rerun across machines.",
+          "Yes. Wisa is AGPL-3.0 open source and runs on your own server with Docker or as a desktop app on macOS, Windows, and Linux. Workflows and projects are stored as files you can version, share, and rerun across machines.",
       },
       {
         question: "What is the best free alternative to Figma Weave?",
         answer:
-          "NodeTool, ComfyUI, and InvokeAI are free and open source, and each has a node editor for image workflows that runs on your own computer. NodeTool also calls hosted models with your own provider keys at list price and sells no credits. Magnific Spaces has a free plan with up to 3 Spaces, and its generators use credits.",
+          "Wisa, ComfyUI, and InvokeAI are free and open source, and each has a node editor for image workflows that runs on your own computer. Wisa also calls hosted models with your own provider keys at list price and sells no credits. Magnific Spaces has a free plan with up to 3 Spaces, and its generators use credits.",
       },
     ],
     limitation:
@@ -1794,36 +1794,36 @@ export const competitors: Competitor[] = [
       { label: "Self-host + local models", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Choose Runway when you want its own video models, which only Runway serves, in a hosted studio with a built-in timeline and one subscription. NodeTool fits when the model should be a swappable part: the same workflow calls Veo, Kling, Sora, Hailuo, Wan, or Seedance on your own provider key, and you rerun it for the next piece.",
+      "Choose Runway when you want its own video models, which only Runway serves, in a hosted studio with a built-in timeline and one subscription. Wisa fits when the model should be a swappable part: the same workflow calls Veo, Kling, Sora, Hailuo, Wan, or Seedance on your own provider key, and you rerun it for the next piece.",
     ctaHeading: "Keep the edit, swap the model.",
     ctaParagraph:
-      "Download Studio and build the whole video pipeline on your own keys.",
+      "Download Wisa and build the whole video pipeline on your own keys.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Runway?",
+        question: "What is the difference between Wisa and Runway?",
         answer:
-          "Runway is a closed, hosted video studio built around its own models and billed in credits. NodeTool is an open-source (AGPL-3.0) workspace that calls every major video provider with your own keys at list price, and puts a storyboard, script, voice, and multi-track timeline around the generation step. You can self-host it or run it as a desktop app.",
+          "Runway is a closed, hosted video studio built around its own models and billed in credits. Wisa is an open-source (AGPL-3.0) workspace that calls every major video provider with your own keys at list price, and puts a storyboard, script, voice, and multi-track timeline around the generation step. You can self-host it or run it as a desktop app.",
       },
       {
-        question: "Can NodeTool use the same video models as Runway?",
+        question: "Can Wisa use the same video models as Runway?",
         answer:
-          "NodeTool calls whichever models the providers it supports serve — Veo, Kling, Sora, Hailuo, Wan, Seedance and others through fal, Replicate, Kie, and the model APIs directly. Runway's own first-party models are exclusive to Runway.",
+          "Wisa calls whichever models the providers it supports serve — Veo, Kling, Sora, Hailuo, Wan, Seedance and others through fal, Replicate, Kie, and the model APIs directly. Runway's own first-party models are exclusive to Runway.",
       },
       {
-        question: "Does NodeTool have a video editor?",
+        question: "Does Wisa have a video editor?",
         answer:
           "Yes. Clips, audio, captions, and transitions sit on a multi-track timeline in the same app that generated them, and an agent can edit that timeline through the same tools you click.",
       },
       {
-        question: "Is NodeTool cheaper than Runway?",
+        question: "Is Wisa cheaper than Runway?",
         answer:
-          "NodeTool adds nothing per generation — you pay each provider its list price with your own key, and Studio is free and open source. Whether the total is lower depends on your workload and which models you pick; there is simply no platform margin on top.",
+          "Wisa adds nothing per generation — you pay each provider its list price with your own key, and Wisa is free and open source. Whether the total is lower depends on your workload and which models you pick; there is simply no platform margin on top.",
       },
     ],
     limitation:
       "Runway is a closed, credit-billed studio built on its own model list — no self-hosting, no bringing your own keys, and no swapping in a model it does not ship.",
     seo: {
-      title: "Runway alternative — open source, your own keys | NodeTool",
+      title: "Runway alternative — open source, your own keys | Wisa",
       description:
         "An open-source alternative to Runway: every video model from every provider on your own keys, with a storyboard, script, voice, and multi-track timeline in the same workspace.",
     },
@@ -1835,8 +1835,8 @@ export const competitors: Competitor[] = [
     theme: "blue",
     category: "Chatbot & agent builder",
     seo: {
-      title: "Langflow Alternative with Image, Video, and Audio Generation | NodeTool",
-      description: "Langflow is text-first. NodeTool builds agents and generates image, video, and audio in the same open-source workflow, on your own provider keys.",
+      title: "Langflow Alternative with Image, Video, and Audio Generation | Wisa",
+      description: "Langflow is text-first. Wisa builds agents and generates image, video, and audio in the same open-source workflow, on your own provider keys.",
     },
     og: {
       image: "screen_workflow.png",
@@ -1855,30 +1855,30 @@ export const competitors: Competitor[] = [
       { label: "Desktop app", competitor: "macOS, Windows", nodetool: "macOS, Windows, Linux" },
     ],
     explainerParagraph:
-      "If your project ends at a chatbot or document question-answering, Langflow is a solid choice — visual flows, Python extensibility, a mature LangChain community. But the moment an agent needs to produce something you can look at or listen to — a storyboard, a product video, a soundtrack — Langflow hands you an API key form and a blank HTTP node. NodeTool keeps going: generation nodes for image, video, and music from every major provider sit on the same canvas as your agents and retrieval, with masks, inpaint, relight, upscale, and layers built in. And the agents don't just live in the workflow, they build it: NodeTool is agent-first, so you can describe a pipeline and an agent authors the graph, validates it, and repairs what fails. You bring your own keys and pay provider list prices — no credits, no markup — and run local models via Ollama, MLX, and llama.cpp on the desktop.",
+      "If your project ends at a chatbot or document question-answering, Langflow is a solid choice — visual flows, Python extensibility, a mature LangChain community. But the moment an agent needs to produce something you can look at or listen to — a storyboard, a product video, a soundtrack — Langflow hands you an API key form and a blank HTTP node. Wisa keeps going: generation nodes for image, video, and music from every major provider sit on the same canvas as your agents and retrieval, with masks, inpaint, relight, upscale, and layers built in. And the agents don't just live in the workflow, they build it: Wisa is agent-first, so you can describe a pipeline and an agent authors the graph, validates it, and repairs what fails. You bring your own keys and pay provider list prices — no credits, no markup — and run local models via Ollama, MLX, and llama.cpp on the desktop.",
     ctaHeading: "Build agents that make things.",
     ctaParagraph:
-      "Download Studio and put generation on the same canvas as your agents.",
+      "Download Wisa and put generation on the same canvas as your agents.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Langflow?",
+        question: "What is the difference between Wisa and Langflow?",
         answer:
-          "Langflow is a drag-and-drop visual builder for chatbot and agent apps, covering chat, document question-answering, and agents, rooted in the Python and LangChain ecosystem. NodeTool covers the same agent and document-search ground but treats media as a built-in output: image, video, and music generation run as native nodes on the same canvas, with editing tools like masks, inpaint, and layers built in. Both are open source and self-hostable.",
+          "Langflow is a drag-and-drop visual builder for chatbot and agent apps, covering chat, document question-answering, and agents, rooted in the Python and LangChain ecosystem. Wisa covers the same agent and document-search ground but treats media as a built-in output: image, video, and music generation run as native nodes on the same canvas, with editing tools like masks, inpaint, and layers built in. Both are open source and self-hostable.",
       },
       {
         question: "Can Langflow generate images and video?",
         answer:
-          "Langflow is built for text and text work; generating media means wiring up external APIs yourself. NodeTool ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools — masks, inpaint, outpaint, relight, upscale, layers, and compositing.",
+          "Langflow is built for text and text work; generating media means wiring up external APIs yourself. Wisa ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools — masks, inpaint, outpaint, relight, upscale, layers, and compositing.",
       },
       {
-        question: "Is NodeTool open source like Langflow?",
+        question: "Is Wisa open source like Langflow?",
         answer:
-          "Yes. Langflow is MIT-licensed; NodeTool is open source under AGPL-3.0. Both can be self-hosted. NodeTool also ships as a desktop app for macOS, Windows, and Linux, and NodeTool Cloud is managed hosting of the same open-source code.",
+          "Yes. Langflow is MIT-licensed; Wisa is open source under AGPL-3.0. Both can be self-hosted. Wisa also ships as a desktop app for macOS, Windows, and Linux, and Wisa Cloud is managed hosting of the same open-source code.",
       },
       {
-        question: "Can I run local models in NodeTool?",
+        question: "Can I run local models in Wisa?",
         answer:
-          "Yes. NodeTool runs local models via Ollama, MLX, and llama.cpp in the desktop app, and connects to every major cloud provider with your own keys — your keys, provider list prices, no credits or markup.",
+          "Yes. Wisa runs local models via Ollama, MLX, and llama.cpp in the desktop app, and connects to every major cloud provider with your own keys — your keys, provider list prices, no credits or markup.",
       },
     ],
     limitation:
@@ -1891,8 +1891,8 @@ export const competitors: Competitor[] = [
     theme: "blue",
     category: "Workflow automation",
     seo: {
-      title: "n8n Alternative for AI Media Workflows | NodeTool",
-      description: "n8n connects apps and sends AI calls through a generic HTTP node. NodeTool is open source and generates image, video, audio, and text with native nodes.",
+      title: "n8n Alternative for AI Media Workflows | Wisa",
+      description: "n8n connects apps and sends AI calls through a generic HTTP node. Wisa is open source and generates image, video, audio, and text with native nodes.",
     },
     og: {
       image: "screen_canvas.png",
@@ -1911,30 +1911,30 @@ export const competitors: Competitor[] = [
       { label: "Desktop app", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "If the hard part of your workflow is moving records between Salesforce, Slack, and a spreadsheet on a schedule, n8n is built for exactly that. But when the workflow's output is the thing itself — a product video, a batch of campaign images, a soundtrack, an agent's research report — the generation can't live in a generic HTTP node. NodeTool makes it native: image, video, and music models from every major provider as built-in blocks, agents and retrieval on the same canvas, and editing tools — masks, inpaint, relight, upscale, layers — built in. It is also agent-first: describe the pipeline and an agent authors the graph, runs it, and repairs what fails, so the automation can build itself. Open source under AGPL-3.0 rather than fair-code, it runs as a desktop app on macOS, Windows, and Linux and calls models with your own keys at provider list prices.",
+      "If the hard part of your workflow is moving records between Salesforce, Slack, and a spreadsheet on a schedule, n8n is built for exactly that. But when the workflow's output is the thing itself — a product video, a batch of campaign images, a soundtrack, an agent's research report — the generation can't live in a generic HTTP node. Wisa makes it native: image, video, and music models from every major provider as built-in blocks, agents and retrieval on the same canvas, and editing tools — masks, inpaint, relight, upscale, layers — built in. It is also agent-first: describe the pipeline and an agent authors the graph, runs it, and repairs what fails, so the automation can build itself. Open source under AGPL-3.0 rather than fair-code, it runs as a desktop app on macOS, Windows, and Linux and calls models with your own keys at provider list prices.",
     ctaHeading: "Make the workflow the studio.",
     ctaParagraph:
-      "Download Studio and generate image, video, and music where your agents already work.",
+      "Download Wisa and generate image, video, and music where your agents already work.",
     faq: [
       {
-        question: "What is the difference between NodeTool and n8n?",
+        question: "What is the difference between Wisa and n8n?",
         answer:
-          "n8n is a workflow automation platform: it moves data between hundreds of business apps, with AI agent nodes built on LangChain. NodeTool is built for workflows where the AI work is the point — native image, video, and music generation, agents, and media editing tools on one visual canvas. If the job is connecting Salesforce to Slack on a schedule, use n8n. If the job is producing something with AI, use NodeTool.",
+          "n8n is a workflow automation platform: it moves data between hundreds of business apps, with AI agent nodes built on LangChain. Wisa is built for workflows where the AI work is the point — native image, video, and music generation, agents, and media editing tools on one visual canvas. If the job is connecting Salesforce to Slack on a schedule, use n8n. If the job is producing something with AI, use Wisa.",
       },
       {
         question: "Is n8n open source?",
         answer:
-          "n8n is fair-code under its Sustainable Use License: the source is available, but commercial use is restricted. NodeTool is open source under AGPL-3.0, an OSI-approved license — you can self-host it, modify it, and build on it, and NodeTool Cloud is managed hosting of the same code.",
+          "n8n is fair-code under its Sustainable Use License: the source is available, but commercial use is restricted. Wisa is open source under AGPL-3.0, an OSI-approved license — you can self-host it, modify it, and build on it, and Wisa Cloud is managed hosting of the same code.",
       },
       {
         question: "Can n8n generate images or video?",
         answer:
-          "Only by calling external APIs from generic HTTP or integration nodes. NodeTool ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools — masks, inpaint, outpaint, relight, upscale, layers, and compositing.",
+          "Only by calling external APIs from generic HTTP or integration nodes. Wisa ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools — masks, inpaint, outpaint, relight, upscale, layers, and compositing.",
       },
       {
-        question: "When should I pick n8n instead of NodeTool?",
+        question: "When should I pick n8n instead of Wisa?",
         answer:
-          "When the hard part of your workflow is business-app plumbing: hundreds of connectors, schedules, retries, and branching between SaaS tools. That is what n8n is built for. NodeTool is the better fit when the workflow's output is AI-generated media or agent work, and you want local models, provider pricing on your own keys, and a desktop app.",
+          "When the hard part of your workflow is business-app plumbing: hundreds of connectors, schedules, retries, and branching between SaaS tools. That is what n8n is built for. Wisa is the better fit when the workflow's output is AI-generated media or agent work, and you want local models, provider pricing on your own keys, and a desktop app.",
       },
     ],
     limitation: "n8n is built for app-to-app plumbing. AI generation lands in a generic HTTP node, and its license is fair-code, not open source.",
@@ -1946,8 +1946,8 @@ export const competitors: Competitor[] = [
     theme: "violet",
     category: "Chatbot & agent builder",
     seo: {
-      title: "Flowise Alternative for AI Media Generation | NodeTool",
-      description: "Flowise builds LangChain chatbots. NodeTool adds native image, video, and audio generation to agent workflows, open source and on your own keys.",
+      title: "Flowise Alternative for AI Media Generation | Wisa",
+      description: "Flowise builds LangChain chatbots. Wisa adds native image, video, and audio generation to agent workflows, open source and on your own keys.",
     },
     og: {
       image: "screen_workflow.png",
@@ -1966,30 +1966,30 @@ export const competitors: Competitor[] = [
       { label: "Desktop app", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Flowise is genuinely fast at what it's built for: wire a vector store, a retriever, and a language model node into a working chatbot that answers from your documents in minutes. But the moment the workflow needs to produce something — a rendered image, a video cut, a voice line — that step lands in a generic HTTP node calling an external API by hand. In NodeTool, image, video, and music models from every major provider sit on the same canvas as the agent and retrieval nodes, with masks, inpaint, relight, upscale, and layers built in. The workspace is agent-first too: describe what the chatbot and its media pipeline should do, and an agent wires the graph, validates it, and repairs what fails. Every call runs on your own keys at list price, no credit tiers on top.",
+      "Flowise is genuinely fast at what it's built for: wire a vector store, a retriever, and a language model node into a working chatbot that answers from your documents in minutes. But the moment the workflow needs to produce something — a rendered image, a video cut, a voice line — that step lands in a generic HTTP node calling an external API by hand. In Wisa, image, video, and music models from every major provider sit on the same canvas as the agent and retrieval nodes, with masks, inpaint, relight, upscale, and layers built in. The workspace is agent-first too: describe what the chatbot and its media pipeline should do, and an agent wires the graph, validates it, and repairs what fails. Every call runs on your own keys at list price, no credit tiers on top.",
     ctaHeading: "Build the chatbot. Ship the media too.",
     ctaParagraph:
-      "Download Studio and put generation on the same canvas as your agents and retrieval.",
+      "Download Wisa and put generation on the same canvas as your agents and retrieval.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Flowise?",
+        question: "What is the difference between Wisa and Flowise?",
         answer:
-          "Flowise is a drag-and-drop builder for LangChain-based chatbot and agent apps — its fastest path is a chatbot that answers from your documents backed by a vector store. NodeTool covers the same agent and retrieval ground, then adds native image, video, and music generation nodes, plus editing tools (masks, inpaint, relight, layers), on the same canvas. If the deliverable is a chatbot, Flowise gets there fastest. If the deliverable includes generated media, NodeTool is built for the whole pipeline.",
+          "Flowise is a drag-and-drop builder for LangChain-based chatbot and agent apps — its fastest path is a chatbot that answers from your documents backed by a vector store. Wisa covers the same agent and retrieval ground, then adds native image, video, and music generation nodes, plus editing tools (masks, inpaint, relight, layers), on the same canvas. If the deliverable is a chatbot, Flowise gets there fastest. If the deliverable includes generated media, Wisa is built for the whole pipeline.",
       },
       {
         question: "Is Flowise open source?",
         answer:
-          "Flowise is source-available under the Apache 2.0 license, with a hosted Flowise Cloud sold on usage-based credit tiers. NodeTool is open source under AGPL-3.0 and your own keys: you connect your own provider keys and pay providers directly at their list prices, with no credit markup on either self-hosted or NodeTool Cloud usage.",
+          "Flowise is source-available under the Apache 2.0 license, with a hosted Flowise Cloud sold on usage-based credit tiers. Wisa is open source under AGPL-3.0 and your own keys: you connect your own provider keys and pay providers directly at their list prices, with no credit markup on either self-hosted or Wisa Cloud usage.",
       },
       {
         question: "Can Flowise generate images or video?",
         answer:
-          "Only by wiring a generic HTTP request node to an external API. NodeTool ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools, as built-in blocks on the same canvas as its agent and document search nodes.",
+          "Only by wiring a generic HTTP request node to an external API. Wisa ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools, as built-in blocks on the same canvas as its agent and document search nodes.",
       },
       {
-        question: "When should I pick Flowise instead of NodeTool?",
+        question: "When should I pick Flowise instead of Wisa?",
         answer:
-          "When the job is strictly a LangChain-flavored chatbot or assistant over a document set, and you want the fastest drag-and-drop path to that specific shape. NodeTool is the better fit once the workflow also needs to produce image, video, or audio, or you want a desktop app with local-model support and pricing on your own keys across everything, not just the language model calls.",
+          "When the job is strictly a LangChain-flavored chatbot or assistant over a document set, and you want the fastest drag-and-drop path to that specific shape. Wisa is the better fit once the workflow also needs to produce image, video, or audio, or you want a desktop app with local-model support and pricing on your own keys across everything, not just the language model calls.",
       },
     ],
     limitation:
@@ -2002,8 +2002,8 @@ export const competitors: Competitor[] = [
     theme: "amber",
     category: "Chatbot & agent builder",
     seo: {
-      title: "Dify Alternative for Agents and Media Workflows | NodeTool",
-      description: "Dify builds text-first chatbot and agent apps. NodeTool runs agents and native image, video, and audio generation in one AGPL-3.0 workspace.",
+      title: "Dify Alternative for Agents and Media Workflows | Wisa",
+      description: "Dify builds text-first chatbot and agent apps. Wisa runs agents and native image, video, and audio generation in one AGPL-3.0 workspace.",
     },
     og: {
       image: "screen_llms.png",
@@ -2022,30 +2022,30 @@ export const competitors: Competitor[] = [
       { label: "Desktop app", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Dify earns its reputation on debugging and knowledge-base tooling for text-first chatbot and agent apps — a support bot, an internal copilot, a document Q&A assistant. But when the deliverable includes a generated image, a video cut, or a synthesized voice line, that step has to leave the platform. NodeTool puts image, video, and music models from every major provider on the same canvas as its agent and retrieval nodes, with masks, inpaint, relight, upscale, and layers built in. And because the workspace is agent-first, an agent can author that canvas itself — build the workflow, run it, and repair what fails — with every call on your own keys at list price.",
+      "Dify earns its reputation on debugging and knowledge-base tooling for text-first chatbot and agent apps — a support bot, an internal copilot, a document Q&A assistant. But when the deliverable includes a generated image, a video cut, or a synthesized voice line, that step has to leave the platform. Wisa puts image, video, and music models from every major provider on the same canvas as its agent and retrieval nodes, with masks, inpaint, relight, upscale, and layers built in. And because the workspace is agent-first, an agent can author that canvas itself — build the workflow, run it, and repair what fails — with every call on your own keys at list price.",
     ctaHeading: "Build past the chatbot.",
     ctaParagraph:
-      "Download Studio and put generation on the same canvas as your agents and knowledge base.",
+      "Download Wisa and put generation on the same canvas as your agents and knowledge base.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Dify?",
+        question: "What is the difference between Wisa and Dify?",
         answer:
-          "Dify is a language model app development platform focused on prompt management, knowledge bases, and agent debugging for text-first products like chatbots and copilots. NodeTool covers the same agent and document-search ground on a visual canvas, then adds native image, video, and music generation and editing tools — masks, inpaint, relight, layers — as built-in blocks, so a workflow can produce media, not just text and structured output.",
+          "Dify is a language model app development platform focused on prompt management, knowledge bases, and agent debugging for text-first products like chatbots and copilots. Wisa covers the same agent and document-search ground on a visual canvas, then adds native image, video, and music generation and editing tools — masks, inpaint, relight, layers — as built-in blocks, so a workflow can produce media, not just text and structured output.",
       },
       {
         question: "Is Dify open source?",
         answer:
-          "Dify's source is published under a modified Apache 2.0 license that adds commercial-use conditions above certain usage thresholds — check Dify's own license file for the current terms before relying on it for a commercial deployment. NodeTool is open source under AGPL-3.0, an OSI-approved license, and is fully your own keys on both self-hosted and NodeTool Cloud deployments.",
+          "Dify's source is published under a modified Apache 2.0 license that adds commercial-use conditions above certain usage thresholds — check Dify's own license file for the current terms before relying on it for a commercial deployment. Wisa is open source under AGPL-3.0, an OSI-approved license, and is fully your own keys on both self-hosted and Wisa Cloud deployments.",
       },
       {
         question: "Can Dify generate images or video?",
         answer:
-          "Dify can call image-generation APIs through its tool/plugin system, but it is not built around media generation the way it is built around text and document search. NodeTool ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools, on the same canvas as its agent and knowledge-base nodes.",
+          "Dify can call image-generation APIs through its tool/plugin system, but it is not built around media generation the way it is built around text and document search. Wisa ships native generation nodes for image, video, and music across every major provider, plus built-in editing tools, on the same canvas as its agent and knowledge-base nodes.",
       },
       {
-        question: "When should I pick Dify instead of NodeTool?",
+        question: "When should I pick Dify instead of Wisa?",
         answer:
-          "When the product is a text-first language model app — a support chatbot, an internal copilot, a knowledge-base assistant — and you want Dify's prompt-management interface, built-in observability, and app-store-style deployment. NodeTool is the better fit when the workflow needs to produce image, video, or audio alongside the agent and document search work, or when you want a desktop app with local-model support and pricing on your own keys throughout.",
+          "When the product is a text-first language model app — a support chatbot, an internal copilot, a knowledge-base assistant — and you want Dify's prompt-management interface, built-in observability, and app-store-style deployment. Wisa is the better fit when the workflow needs to produce image, video, or audio alongside the agent and document search work, or when you want a desktop app with local-model support and pricing on your own keys throughout.",
       },
     ],
     limitation: "Dify is built around text-first chatbot and agent apps. Media generation happens through plugins, and its license adds commercial limits.",
@@ -2061,8 +2061,8 @@ export const competitors: Competitor[] = [
     listFacts: "Browser, hosted · Closed source",
     isNew: true,
     seo: {
-      title: "Flora Alternative: Open-Source AI Canvas on Your Own Keys | NodeTool",
-      description: "Flora is a closed, credit-metered hosted canvas. NodeTool is an open-source canvas for image, video, audio, and text that you can self-host on your own keys.",
+      title: "Flora Alternative: Open-Source AI Canvas on Your Own Keys | Wisa",
+      description: "Flora is a closed, credit-metered hosted canvas. Wisa is an open-source canvas for image, video, audio, and text that you can self-host on your own keys.",
     },
     og: {
       image: "screen_canvas.png",
@@ -2080,25 +2080,25 @@ export const competitors: Competitor[] = [
       { label: "Desktop app + local models", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Flora is genuinely pleasant to use — the onboarding and the canvas feel designed, and for a quick hosted image or video it's fast to reach for. But it's closed and credit-metered: the model list is curated, each render burns credits, and your work lives on their platform. NodeTool trades some of that turnkey polish for control. Image, video, music, and text share one canvas, every provider is called at list price with your own keys, and local models run via Ollama, MLX, and llama.cpp. It's agent-first too — describe what you want and an agent wires the graph and runs it — and the whole thing is open source under AGPL-3.0, so you can self-host it and keep your files.",
+      "Flora is genuinely pleasant to use — the onboarding and the canvas feel designed, and for a quick hosted image or video it's fast to reach for. But it's closed and credit-metered: the model list is curated, each render burns credits, and your work lives on their platform. Wisa trades some of that turnkey polish for control. Image, video, music, and text share one canvas, every provider is called at list price with your own keys, and local models run via Ollama, MLX, and llama.cpp. It's agent-first too — describe what you want and an agent wires the graph and runs it — and the whole thing is open source under AGPL-3.0, so you can self-host it and keep your files.",
     ctaHeading: "Create on a canvas you own.",
     ctaParagraph:
-      "Download Studio and build across image, video, audio, and text — your keys, your files.",
+      "Download Wisa and build across image, video, audio, and text — your keys, your files.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Flora?",
+        question: "What is the difference between Wisa and Flora?",
         answer:
-          "Flora is a hosted, closed-source creative canvas for AI image and video, billed in credits. NodeTool is an open-source (AGPL-3.0) visual canvas, run on your own keys, that spans image, video, audio, and text, connects to every major provider at list price, and can be self-hosted or run as a desktop app with local models.",
+          "Flora is a hosted, closed-source creative canvas for AI image and video, billed in credits. Wisa is an open-source (AGPL-3.0) visual canvas, run on your own keys, that spans image, video, audio, and text, connects to every major provider at list price, and can be self-hosted or run as a desktop app with local models.",
       },
       {
-        question: "Is NodeTool a free alternative to Flora?",
+        question: "Is Wisa a free alternative to Flora?",
         answer:
-          "NodeTool Studio is free to download and open source; you pay only the providers you call, at their list prices, using your own API keys. There are no credits or platform markup. You can also run local models for free on your own hardware.",
+          "Wisa is free to download and open source; you pay only the providers you call, at their list prices, using your own API keys. There are no credits or platform markup. You can also run local models for free on your own hardware.",
       },
       {
-        question: "Can I self-host NodeTool instead of using a hosted canvas?",
+        question: "Can I self-host Wisa instead of using a hosted canvas?",
         answer:
-          "Yes. NodeTool is open source under AGPL-3.0 and self-hostable, and NodeTool Cloud is managed hosting of the same code. Your workflows and files stay yours either way.",
+          "Yes. Wisa is open source under AGPL-3.0 and self-hostable, and Wisa Cloud is managed hosting of the same code. Your workflows and files stay yours either way.",
       },
     ],
     limitation: "Flora is a closed, credit-metered hosted canvas. You can't self-host it or bring your own keys.",
@@ -2112,7 +2112,7 @@ export const competitors: Competitor[] = [
     listFacts: "Browser, hosted · Closed source",
     isNew: true,
     listAnswer:
-      "For real-time generation on your own computer, the closest open-source Krea alternative is Krita AI Diffusion. NodeTool, also open source, runs multi-step image and video workflows with local or hosted models. Leonardo AI, Midjourney, Adobe Firefly, Flora, Figma Weave, and Magnific Spaces are hosted services sold on plans or credits.",
+      "For real-time generation on your own computer, the closest open-source Krea alternative is Krita AI Diffusion. Wisa, also open source, runs multi-step image and video workflows with local or hosted models. Leonardo AI, Midjourney, Adobe Firefly, Flora, Figma Weave, and Magnific Spaces are hosted services sold on plans or credits.",
     otherTools: {
       checked: "December 6, 2026",
       tools: [
@@ -2132,13 +2132,13 @@ export const competitors: Competitor[] = [
     },
     quickPicks: [
       { need: "Real-time drawing to image", tools: "Krita AI Diffusion (Live Painting), Leonardo AI (Realtime Canvas)" },
-      { need: "Open source, on your own computer", tools: "NodeTool, Krita AI Diffusion" },
-      { need: "Multi-step workflows on a canvas", tools: "NodeTool, Flora, Figma Weave, Magnific Spaces" },
+      { need: "Open source, on your own computer", tools: "Wisa, Krita AI Diffusion" },
+      { need: "Multi-step workflows on a canvas", tools: "Wisa, Flora, Figma Weave, Magnific Spaces" },
       { need: "Hosted image and video generation", tools: "Leonardo AI, Midjourney, Adobe Firefly" },
     ],
     seo: {
       title: "8 Krea Alternatives: Open Source, Real-Time & Online",
-      description: "Krea alternatives by need. Real-time and open source: Krita AI Diffusion. Workflows: NodeTool, Flora, Figma Weave. Hosted: Leonardo AI, Midjourney.",
+      description: "Krea alternatives by need. Real-time and open source: Krita AI Diffusion. Workflows: Wisa, Flora, Figma Weave. Hosted: Leonardo AI, Midjourney.",
     },
     og: {
       image: "screen_canvas.png",
@@ -2156,30 +2156,30 @@ export const competitors: Competitor[] = [
       { label: "Self-host + local models", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Krea's real-time canvas is legitimately great: type or sketch and watch the image resolve instantly, then enhance and upscale — all hosted, nothing to install. If a fast, interactive single render is the job, Krea is hard to beat. NodeTool optimizes for the opposite end: composing multi-step pipelines that mix image, video, music, and text, editing on the same canvas with masks and layers, calling every provider with your own keys at list price, and running local models. It's agent-first, so an agent can author those pipelines from a description, run them, and repair what fails — and it's open source and self-hostable, so the whole pipeline is yours.",
+      "Krea's real-time canvas is legitimately great: type or sketch and watch the image resolve instantly, then enhance and upscale — all hosted, nothing to install. If a fast, interactive single render is the job, Krea is hard to beat. Wisa optimizes for the opposite end: composing multi-step pipelines that mix image, video, music, and text, editing on the same canvas with masks and layers, calling every provider with your own keys at list price, and running local models. It's agent-first, so an agent can author those pipelines from a description, run them, and repair what fails — and it's open source and self-hostable, so the whole pipeline is yours.",
     ctaHeading: "Own the whole pipeline.",
     ctaParagraph:
-      "Download Studio and compose image, video, audio, and text on one open canvas.",
+      "Download Wisa and compose image, video, audio, and text on one open canvas.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Krea?",
+        question: "What is the difference between Wisa and Krea?",
         answer:
-          "Krea is a hosted, closed-source studio built around real-time image generation and enhancement, sold on subscription and credits. NodeTool is an open-source (AGPL-3.0) visual canvas that runs on your own keys for multi-step pipelines across image, video, audio, and text, with editing tools built in, every major provider at list price, and self-hosting plus local models.",
+          "Krea is a hosted, closed-source studio built around real-time image generation and enhancement, sold on subscription and credits. Wisa is an open-source (AGPL-3.0) visual canvas that runs on your own keys for multi-step pipelines across image, video, audio, and text, with editing tools built in, every major provider at list price, and self-hosting plus local models.",
       },
       {
-        question: "Does NodeTool do real-time generation like Krea?",
+        question: "Does Wisa do real-time generation like Krea?",
         answer:
-          "Not in the same instant, interactive way — Krea is purpose-built for real-time renders. NodeTool is built for composing and editing workflows: you wire up multi-step pipelines across different media and run them, rather than watching a single image resolve live.",
+          "Not in the same instant, interactive way — Krea is purpose-built for real-time renders. Wisa is built for composing and editing workflows: you wire up multi-step pipelines across different media and run them, rather than watching a single image resolve live.",
       },
       {
-        question: "Is NodeTool cheaper than Krea?",
+        question: "Is Wisa cheaper than Krea?",
         answer:
-          "NodeTool runs on your own keys — you pay each provider their list price with your own keys, with no subscription or credit markup, and Studio itself is free and open source. Whether that's cheaper depends on your usage, but there's no platform margin on top of the model cost.",
+          "Wisa runs on your own keys — you pay each provider their list price with your own keys, with no subscription or credit markup, and Studio itself is free and open source. Whether that's cheaper depends on your usage, but there's no platform margin on top of the model cost.",
       },
       {
         question: "What is a free alternative to Krea?",
         answer:
-          "Krita AI Diffusion is a free, open-source plugin for Krita. Its Live Painting mode interprets the canvas in real time, running on a local ComfyUI or in the cloud. NodeTool is free and open source too, and runs image and video workflows with local models or with hosted models on your own provider keys.",
+          "Krita AI Diffusion is a free, open-source plugin for Krita. Its Live Painting mode interprets the canvas in real time, running on a local ComfyUI or in the cloud. Wisa is free and open source too, and runs image and video workflows with local models or with hosted models on your own provider keys.",
       },
     ],
     limitation: "Krea is a closed, credit-based hosted studio built for real-time renders. It has no self-hosting, no option to bring your own keys, and covers image and video only.",
@@ -2190,13 +2190,13 @@ export const competitors: Competitor[] = [
     seo: {
       title: "6 LM Studio Alternatives: Open Source Local LLM Apps",
       description:
-        "LM Studio alternatives, all open source: Ollama and llama.cpp to run models, Jan, GPT4All, and AnythingLLM for chat, NodeTool for media workflows.",
+        "LM Studio alternatives, all open source: Ollama and llama.cpp to run models, Jan, GPT4All, and AnythingLLM for chat, Wisa for media workflows.",
     },
     theme: "emerald",
     category: "Local language model runtime",
     isNew: true,
     listAnswer:
-      "For running local language models, the closest LM Studio alternatives are Ollama and llama.cpp, and for chat in a desktop app they are Jan, GPT4All, and AnythingLLM. NodeTool runs local models through Ollama, MLX, and llama.cpp and builds media generation and agent workflows around them. All six are open source. LM Studio is free but proprietary.",
+      "For running local language models, the closest LM Studio alternatives are Ollama and llama.cpp, and for chat in a desktop app they are Jan, GPT4All, and AnythingLLM. Wisa runs local models through Ollama, MLX, and llama.cpp and builds media generation and agent workflows around them. All six are open source. LM Studio is free but proprietary.",
     otherTools: {
       checked: "December 6, 2026",
       tools: [
@@ -2229,8 +2229,8 @@ export const competitors: Competitor[] = [
     quickPicks: [
       { need: "Run and serve models for other apps", tools: "Ollama, llama.cpp" },
       { need: "Chat with local models in a desktop app", tools: "Jan, GPT4All, AnythingLLM" },
-      { need: "Chat with your documents", tools: "AnythingLLM, NodeTool" },
-      { need: "Local models plus image, video, and music generation", tools: "NodeTool" },
+      { need: "Chat with your documents", tools: "AnythingLLM, Wisa" },
+      { need: "Local models plus image, video, and music generation", tools: "Wisa" },
     ],
     og: {
       image: "screen_llms.png",
@@ -2248,34 +2248,34 @@ export const competitors: Competitor[] = [
       { label: "Visual canvas", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "LM Studio is a focused choice for downloading local models, chatting with documents, connecting MCP tools, and serving an OpenAI-compatible endpoint. NodeTool can use local models in a visual workflow alongside retrieval, image, video, and audio steps. Its agents can build and revise that workflow, and its editors keep the resulting media in an editable project.",
+      "LM Studio is a focused choice for downloading local models, chatting with documents, connecting MCP tools, and serving an OpenAI-compatible endpoint. Wisa can use local models in a visual workflow alongside retrieval, image, video, and audio steps. Its agents can build and revise that workflow, and its editors keep the resulting media in an editable project.",
     ctaHeading: "From local chat to full workflow.",
     ctaParagraph:
-      "Download Studio and put your local models on a canvas with generation, agents, and document search.",
+      "Download Wisa and put your local models on a canvas with generation, agents, and document search.",
     faq: [
       {
-        question: "What is the difference between NodeTool and LM Studio?",
+        question: "What is the difference between Wisa and LM Studio?",
         answer:
-          "LM Studio is a desktop app specialized in running local GGUF language models — model browser, chat UI, and an OpenAI-compatible local server. NodeTool is an open source visual canvas that also runs local models (via Ollama, MLX, and llama.cpp) and additionally generates image, video, and music and builds agents and document search workflows around them.",
+          "LM Studio is a desktop app specialized in running local GGUF language models — model browser, chat UI, and an OpenAI-compatible local server. Wisa is an open source visual canvas that also runs local models (via Ollama, MLX, and llama.cpp) and additionally generates image, video, and music and builds agents and document search workflows around them.",
       },
       {
-        question: "Should I use LM Studio or NodeTool for local models?",
+        question: "Should I use LM Studio or Wisa for local models?",
         answer:
-          "If you mainly want to download a local language model and chat with it, or serve it over an OpenAI-compatible endpoint, LM Studio is the more specialized tool. If you want to build workflows around local (and cloud) models — retrieval, agents, media generation — NodeTool is the canvas for that.",
+          "If you mainly want to download a local language model and chat with it, or serve it over an OpenAI-compatible endpoint, LM Studio is the more specialized tool. If you want to build workflows around local (and cloud) models — retrieval, agents, media generation — Wisa is the canvas for that.",
       },
       {
-        question: "Is NodeTool open source?",
+        question: "Is Wisa open source?",
         answer:
-          "Yes. NodeTool is open source under AGPL-3.0 and runs as a desktop app on macOS, Windows, and Linux. LM Studio is free but proprietary.",
+          "Yes. Wisa is open source under AGPL-3.0 and runs as a desktop app on macOS, Windows, and Linux. LM Studio is free but proprietary.",
       },
       {
         question: "What is the best open-source alternative to LM Studio?",
         answer:
-          "For downloading and running models, Ollama has apps for macOS, Windows, and Linux and a local REST API, under the MIT license. llama.cpp, also MIT, has a server with an OpenAI-compatible API and a web UI. For a chat window, Jan, GPT4All, and AnythingLLM are open-source desktop apps. NodeTool, under AGPL-3.0, runs local models through Ollama, MLX, and llama.cpp inside agent, document search, and media workflows.",
+          "For downloading and running models, Ollama has apps for macOS, Windows, and Linux and a local REST API, under the MIT license. llama.cpp, also MIT, has a server with an OpenAI-compatible API and a web UI. For a chat window, Jan, GPT4All, and AnythingLLM are open-source desktop apps. Wisa, under AGPL-3.0, runs local models through Ollama, MLX, and llama.cpp inside agent, document search, and media workflows.",
       },
     ],
     limitation:
-      "LM Studio supports document retrieval and MCP tools, but its desktop interface centers on local-model chat and serving. NodeTool centers on editable creative workflows and media production.",
+      "LM Studio supports document retrieval and MCP tools, but its desktop interface centers on local-model chat and serving. Wisa centers on editable creative workflows and media production.",
   },
   {
     slug: "jan",
@@ -2284,8 +2284,8 @@ export const competitors: Competitor[] = [
     category: "Local language model runtime",
     isNew: true,
     seo: {
-      title: "Jan Alternative with Local Models and Media Generation | NodeTool",
-      description: "Jan is a local chat app. NodeTool runs local models too and adds agents, document search, and image, video, and audio generation.",
+      title: "Jan Alternative with Local Models and Media Generation | Wisa",
+      description: "Jan is a local chat app. Wisa runs local models too and adds agents, document search, and image, video, and audio generation.",
     },
     og: {
       image: "screen_chat.png",
@@ -2304,25 +2304,25 @@ export const competitors: Competitor[] = [
       { label: "Visual canvas", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Jan does one thing well and openly: private, offline-first chat with local models, with a UI that feels like a local ChatGPT. If that's what you want, Jan is a lovely, focused choice and fully open source. NodeTool aims wider: it runs the same local models via Ollama, MLX, and llama.cpp, but puts them on a visual canvas alongside native image, video, and music generation, agents, and document search — so a local model can drive a whole workflow, not just a chat window. It's agent-first too: describe the workflow and an agent builds it, runs it, and repairs what fails. Both are open source; the difference is scope.",
+      "Jan does one thing well and openly: private, offline-first chat with local models, with a UI that feels like a local ChatGPT. If that's what you want, Jan is a lovely, focused choice and fully open source. Wisa aims wider: it runs the same local models via Ollama, MLX, and llama.cpp, but puts them on a visual canvas alongside native image, video, and music generation, agents, and document search — so a local model can drive a whole workflow, not just a chat window. It's agent-first too: describe the workflow and an agent builds it, runs it, and repairs what fails. Both are open source; the difference is scope.",
     ctaHeading: "Take local models past the chat window.",
     ctaParagraph:
-      "Download Studio and build workflows around your local and cloud models.",
+      "Download Wisa and build workflows around your local and cloud models.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Jan?",
+        question: "What is the difference between Wisa and Jan?",
         answer:
-          "Jan is an open source, offline-first desktop app focused on chatting with local language models. NodeTool is an open source (AGPL-3.0) visual canvas that runs local models too, and additionally generates image, video, and music and builds agents and document search workflows around them.",
+          "Jan is an open source, offline-first desktop app focused on chatting with local language models. Wisa is an open source (AGPL-3.0) visual canvas that runs local models too, and additionally generates image, video, and music and builds agents and document search workflows around them.",
       },
       {
-        question: "Are both NodeTool and Jan open source?",
+        question: "Are both Wisa and Jan open source?",
         answer:
-          "Yes. Jan is open source and offline-first; NodeTool is open source under AGPL-3.0 and runs as a desktop app on macOS, Windows, and Linux with local-model support plus your own keys cloud providers.",
+          "Yes. Jan is open source and offline-first; Wisa is open source under AGPL-3.0 and runs as a desktop app on macOS, Windows, and Linux with local-model support plus your own keys cloud providers.",
       },
       {
-        question: "Can NodeTool run fully offline like Jan?",
+        question: "Can Wisa run fully offline like Jan?",
         answer:
-          "NodeTool can run local models via Ollama, MLX, and llama.cpp for offline language model and media work. Cloud provider nodes need network access, but you choose which models are local and which are cloud.",
+          "Wisa can run local models via Ollama, MLX, and llama.cpp for offline language model and media work. Cloud provider nodes need network access, but you choose which models are local and which are cloud.",
       },
     ],
     limitation: "Jan is a focused local chat app. It has no media generation and no multi-step agent or document search workflows.",
@@ -2335,8 +2335,8 @@ export const competitors: Competitor[] = [
     category: "Agent automation",
     isNew: true,
     seo: {
-      title: "Lindy Alternative for Open-Source AI Agents | NodeTool",
-      description: "Lindy is a closed, hosted ops-automation platform. NodeTool is an open-source workspace for agents and image, video, and audio workflows on your own keys.",
+      title: "Lindy Alternative for Open-Source AI Agents | Wisa",
+      description: "Lindy is a closed, hosted ops-automation platform. Wisa is an open-source workspace for agents and image, video, and audio workflows on your own keys.",
     },
     og: {
       image: "screen_workflow.png",
@@ -2354,25 +2354,25 @@ export const competitors: Competitor[] = [
       { label: "Desktop app + local models", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Lindy is strong where its integrations are strong: wiring an assistant into your inbox, calendar, and CRM to handle repetitive operations, all hosted and built without code. If the job is ops automation across business apps, that prebuilt depth is a real advantage. NodeTool is built for a different job — producing things with AI. Image, video, and music models sit on the same canvas as agents and document search, with editing tools built in, and the workspace is agent-first: describe the pipeline and an agent authors it, runs it, and repairs what fails. Every call is made with your own keys at provider prices, and the whole workspace is open source under AGPL-3.0 with local-model support and a desktop app.",
+      "Lindy is strong where its integrations are strong: wiring an assistant into your inbox, calendar, and CRM to handle repetitive operations, all hosted and built without code. If the job is ops automation across business apps, that prebuilt depth is a real advantage. Wisa is built for a different job — producing things with AI. Image, video, and music models sit on the same canvas as agents and document search, with editing tools built in, and the workspace is agent-first: describe the pipeline and an agent authors it, runs it, and repairs what fails. Every call is made with your own keys at provider prices, and the whole workspace is open source under AGPL-3.0 with local-model support and a desktop app.",
     ctaHeading: "Put creation on the canvas.",
     ctaParagraph:
-      "Download Studio and build agents that generate image, video, and music.",
+      "Download Wisa and build agents that generate image, video, and music.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Lindy?",
+        question: "What is the difference between Wisa and Lindy?",
         answer:
-          "Lindy is a hosted, closed-source platform for AI assistants that automate business operations like email, scheduling, and CRM. NodeTool is an open-source (AGPL-3.0) visual canvas, run on your own keys, focused on AI generation — image, video, and music — plus agents and document search, with a desktop app and local-model support.",
+          "Lindy is a hosted, closed-source platform for AI assistants that automate business operations like email, scheduling, and CRM. Wisa is an open-source (AGPL-3.0) visual canvas, run on your own keys, focused on AI generation — image, video, and music — plus agents and document search, with a desktop app and local-model support.",
       },
       {
-        question: "When should I pick Lindy instead of NodeTool?",
+        question: "When should I pick Lindy instead of Wisa?",
         answer:
-          "When the job is automating business operations with deep prebuilt integrations into your inbox, calendar, and CRM. That's what Lindy is built for. NodeTool is the better fit when the workflow's output is AI-generated media or creative agent work.",
+          "When the job is automating business operations with deep prebuilt integrations into your inbox, calendar, and CRM. That's what Lindy is built for. Wisa is the better fit when the workflow's output is AI-generated media or creative agent work.",
       },
       {
-        question: "Is NodeTool open source, and does it run on your own keys?",
+        question: "Is Wisa open source, and does it run on your own keys?",
         answer:
-          "Yes. NodeTool is open source under AGPL-3.0 and your own keys — you connect your own provider keys and pay list prices, with no per-task credits or platform markup, and you can run local models on your own hardware.",
+          "Yes. Wisa is open source under AGPL-3.0 and your own keys — you connect your own provider keys and pay list prices, with no per-task credits or platform markup, and you can run local models on your own hardware.",
       },
     ],
     limitation: "Lindy is a closed, hosted ops-automation platform. It has no native media generation and bills in tasks and seats.",
@@ -2385,8 +2385,8 @@ export const competitors: Competitor[] = [
     category: "Workflow automation",
     isNew: true,
     seo: {
-      title: "Gumloop Alternative for Open-Source AI Workflows | NodeTool",
-      description: "Gumloop is a closed, hosted automation platform billed in credits. NodeTool is open source, runs on your own keys, and generates media natively.",
+      title: "Gumloop Alternative for Open-Source AI Workflows | Wisa",
+      description: "Gumloop is a closed, hosted automation platform billed in credits. Wisa is open source, runs on your own keys, and generates media natively.",
     },
     og: {
       image: "screen_workflow.png",
@@ -2404,25 +2404,25 @@ export const competitors: Competitor[] = [
       { label: "Desktop app + local models", competitor: false, nodetool: true },
     ],
     explainerParagraph:
-      "Gumloop is good at what it's built for: automating business processes without writing code, with prebuilt nodes and broad SaaS integrations that get an ops workflow running fast and hosted. If that's the job, its integration library is a real edge. NodeTool is built to produce, not just process — image, video, and music models on the same canvas as agents and document search, editing tools built in, and an agent-first workspace where an agent authors the workflow, runs it, and repairs what fails. Every call is made with your own keys at provider prices, and the whole workspace is open source under AGPL-3.0 with local models and a desktop app.",
+      "Gumloop is good at what it's built for: automating business processes without writing code, with prebuilt nodes and broad SaaS integrations that get an ops workflow running fast and hosted. If that's the job, its integration library is a real edge. Wisa is built to produce, not just process — image, video, and music models on the same canvas as agents and document search, editing tools built in, and an agent-first workspace where an agent authors the workflow, runs it, and repairs what fails. Every call is made with your own keys at provider prices, and the whole workspace is open source under AGPL-3.0 with local models and a desktop app.",
     ctaHeading: "Automate the creation itself.",
     ctaParagraph:
-      "Download Studio and build workflows that generate image, video, and music.",
+      "Download Wisa and build workflows that generate image, video, and music.",
     faq: [
       {
-        question: "What is the difference between NodeTool and Gumloop?",
+        question: "What is the difference between Wisa and Gumloop?",
         answer:
-          "Gumloop is a hosted, closed-source platform for business-process automation with prebuilt nodes and SaaS integrations. NodeTool is an open-source (AGPL-3.0) visual canvas, run on your own keys, focused on AI generation — image, video, and music — plus agents and document search, with a desktop app and local-model support.",
+          "Gumloop is a hosted, closed-source platform for business-process automation with prebuilt nodes and SaaS integrations. Wisa is an open-source (AGPL-3.0) visual canvas, run on your own keys, focused on AI generation — image, video, and music — plus agents and document search, with a desktop app and local-model support.",
       },
       {
-        question: "When should I pick Gumloop instead of NodeTool?",
+        question: "When should I pick Gumloop instead of Wisa?",
         answer:
-          "When the job is automating a business process across SaaS tools with ready-made integrations that need no code. That's Gumloop's strength. NodeTool is the better fit when the workflow's output is AI-generated media or creative agent work you want to own and self-host.",
+          "When the job is automating a business process across SaaS tools with ready-made integrations that need no code. That's Gumloop's strength. Wisa is the better fit when the workflow's output is AI-generated media or creative agent work you want to own and self-host.",
       },
       {
-        question: "Is NodeTool open source and self-hostable?",
+        question: "Is Wisa open source and self-hostable?",
         answer:
-          "Yes. NodeTool is open source under AGPL-3.0, self-hostable, and your own keys — you pay providers directly at list prices with no credits or platform markup, and you can run local models on your own hardware.",
+          "Yes. Wisa is open source under AGPL-3.0, self-hostable, and your own keys — you pay providers directly at list prices with no credits or platform markup, and you can run local models on your own hardware.",
       },
     ],
     limitation: "Gumloop is a closed, hosted process-automation platform. It has no native media generation and bills in credits and seats.",
@@ -2436,7 +2436,7 @@ export function getCompetitor(slug: string): Competitor | undefined {
 
 /**
  * The two-sentence answer that opens a `/vs` or `/alternatives` page, directly
- * under the H1: what the other tool is, then what NodeTool is. Built from the
+ * under the H1: what the other tool is, then what Wisa is. Built from the
  * record's own fields so it never states more than the page already claims,
  * and short enough to be quoted whole.
  */
@@ -2445,7 +2445,7 @@ export function shortAnswer(c: Competitor): string {
   const article = /^[aeiou]/i.test(c.competitorTagline) ? "an" : "a";
   const tagline =
     c.competitorTagline.charAt(0).toLowerCase() + c.competitorTagline.slice(1);
-  return `${c.name} is ${article} ${tagline}. NodeTool is an open-source creative workspace for image, video, audio, and text workflows, with agents, desktop or self-hosted deployment, and your own provider accounts.`;
+  return `${c.name} is ${article} ${tagline}. Wisa is an open-source creative workspace for image, video, audio, and text workflows, with agents, desktop or self-hosted deployment, and your own provider accounts.`;
 }
 
 /**
@@ -2464,7 +2464,7 @@ export function siblings(slug: string): Competitor[] {
   });
 }
 
-/** Where NodeTool runs and its licence, for the first card of every list. */
+/** Where Wisa runs and its licence, for the first card of every list. */
 export const NODETOOL_LIST_FACTS =
   "macOS, Windows, Linux, or self-hosted · Open source (AGPL-3.0)";
 
@@ -2481,7 +2481,7 @@ export type AlternativeTool = {
 };
 
 /**
- * The tool list for an `/alternatives/<slug>` page: NodeTool first (the
+ * The tool list for an `/alternatives/<slug>` page: Wisa first (the
  * recommended alternative), then `related` entries and same-category rivals,
  * capped at five, then the record's `otherTools`, which have no comparison
  * page. Unrelated competitors never fill the list.
@@ -2489,7 +2489,7 @@ export type AlternativeTool = {
 export function alternativesFor(slug: string): AlternativeTool[] {
   const current = getCompetitor(slug);
   const nodetool: AlternativeTool = {
-    name: "NodeTool",
+    name: "Wisa",
     href: null,
     note: current
       ? `An open-source canvas for image, video, audio, and text that runs on your own keys — the ${current.category.toLowerCase()} alternative you can host yourself.`
@@ -2541,15 +2541,15 @@ export function alternativesFor(slug: string): AlternativeTool[] {
  * impressions to 1,117 (SEO_STRATEGY.md § 0.10, finding 3). `/vs/<slug>` now
  * 301s here from `next.config.mjs`, and the head-to-head copy it owned (the
  * at-a-glance cards and the explainer) is rendered on this page instead, so the
- * "NodeTool vs X" queries keep their on-page support. The `vs*` fields below are
+ * "Wisa vs X" queries keep their on-page support. The `vs*` fields below are
  * still the source of that copy — they name the section, not a route.
  */
 export const alternativesEntries: PageEntry[] = competitors.map((c) => ({
   route: `/alternatives/${c.slug}`,
-  title: c.seo?.title ?? `${c.name} Alternative for ${c.category} | NodeTool`,
+  title: c.seo?.title ?? `${c.name} Alternative for ${c.category} | Wisa`,
   description:
     c.seo?.description ??
-    `${c.limitation} Compare NodeTool with other ${c.category.toLowerCase()} alternatives: open source, run with your own keys, one canvas for image, video, audio, and text.`,
+    `${c.limitation} Compare Wisa with other ${c.category.toLowerCase()} alternatives: open source, run with your own keys, one canvas for image, video, audio, and text.`,
   priority: c.isNew ? 0.6 : 0.7,
   changeFrequency: "monthly",
   indexable: true,

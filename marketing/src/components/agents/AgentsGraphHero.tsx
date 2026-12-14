@@ -38,7 +38,7 @@ export default function AgentsGraphHero() {
                         </h1>
 
                         <p className="text-lg md:text-xl text-slate-400 mb-10 leading-relaxed max-w-2xl mx-auto">
-                            NodeTool isn&apos;t a chat box bolted onto an editor. Every surface —
+                            Wisa isn&apos;t a chat box bolted onto an editor. Every surface —
                             the node canvas, the sketch pad, the storyboard, the video timeline,
                             the app builder — is exposed to agents as tools, around 120 in all.
                             Pitch a concept and the agent drafts the script, boards the scenes,

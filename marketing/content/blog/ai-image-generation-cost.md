@@ -6,7 +6,7 @@ excerpt: "Between a quarter of a cent and fifteen cents per image at provider ra
 tag: Cost
 date: 2026-09-02
 updated: 2026-11-06
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: amber
 ogImage: screen_assets.png
 priority: 0.8
@@ -15,7 +15,7 @@ changeFrequency: monthly
 
 An AI-generated image costs between $0.0027 and $0.15 at provider rates in 2026. That is a 55-fold spread, and it means the answer to "what does a thousand images cost" is anywhere from three dollars to a hundred and fifty.
 
-Every number below is a provider's own list price per image, read from the [GenSpend](https://genspend.io) catalog NodeTool bills a run against, as of 23 August 2026. Prices via genspend.io. No markup is included, because [NodeTool adds none](/pricing): you bring the key and pay the provider.
+Every number below is a provider's own list price per image, read from the [GenSpend](https://genspend.io) catalog Wisa bills a run against, as of 23 August 2026. Prices via genspend.io. No markup is included, because [Wisa adds none](/pricing): you bring the key and pay the provider.
 
 ## Price per image, by model and provider
 
@@ -77,7 +77,7 @@ First, the markup. A credit that buys one image at a tool charging $20 a month f
 
 Second, the ceiling. When the allowance runs out on the 20th of the month, the work stops or the plan gets upgraded. At provider rates there is no allowance. The thousand-image batch costs $2.70 and runs today.
 
-NodeTool records every provider call in a [cost ledger](/pricing), so a month of generation adds up to a number you can put beside the provider's invoice. The BYOK calculator on the pricing page runs these rates against your own volume.
+Wisa records every provider call in a [cost ledger](/pricing), so a month of generation adds up to a number you can put beside the provider's invoice. The BYOK calculator on the pricing page runs these rates against your own volume.
 
 ## Keeping the numbers current
 
@@ -110,7 +110,7 @@ fal. Ideogram v3 is $0.03 per image on fal and $0.09 on Replicate. Same model, t
 
 ### Do these prices depend on resolution?
 
-Often, yes. Providers price some models by output size or quality tier, and the catalog records the tier NodeTool's node calls by default. A larger output or a pro tier can cost more. The node shows the rate for the settings you have chosen.
+Often, yes. Providers price some models by output size or quality tier, and the catalog records the tier Wisa's node calls by default. A larger output or a pro tier can cost more. The node shows the rate for the settings you have chosen.
 
 ## Read next
 

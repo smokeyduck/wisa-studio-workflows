@@ -17,12 +17,12 @@ const EMBED_SRC = "/embed/node-editor/node-editor-embed.html";
 
 const DEFAULT_TITLE = "Try the node editor.";
 const DEFAULT_INTRO =
-  "This is the editor from NodeTool, running in your browser with a prompt, a Text To Image node, and an Image To Video node. Edit the prompt, drag the nodes, rewire them, add Enhance Prompt or Text To Video from the node menu, and press Run.";
+  "This is the editor from Wisa, running in your browser with a prompt, a Text To Image node, and an Image To Video node. Edit the prompt, drag the nodes, rewire them, add Enhance Prompt or Text To Video from the node menu, and press Run.";
 
 const DEFAULT_OPEN = "Open the node editor";
-const DEFAULT_FRAME_TITLE = "NodeTool's node editor (demo with sample results)";
+const DEFAULT_FRAME_TITLE = "Wisa's node editor (demo with sample results)";
 const DEFAULT_NOTE =
-  "Run returns sample stills and clips made earlier with NodeTool, picked by words in your prompt. No model runs here and nothing is saved. The editor loads about 3 MB when you open it.";
+  "Run returns sample stills and clips made earlier with Wisa, picked by words in your prompt. No model runs here and nothing is saved. The editor loads about 3 MB when you open it.";
 
 type NodeEditorDemoProps = {
   /** Section heading. Pages set it to fit their own story. */

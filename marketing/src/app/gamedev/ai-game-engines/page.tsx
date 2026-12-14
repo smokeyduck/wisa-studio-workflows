@@ -22,13 +22,13 @@ import {
 import PageUpdated from "@/components/PageUpdated";
 import { languageAlternates } from "@/i18n/routes";
 
-const PAGE_TITLE = `${COMPARISON_TITLE} | NodeTool`;
+const PAGE_TITLE = `${COMPARISON_TITLE} | Wisa`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: COMPARISON_DESCRIPTION,
   alternates: { canonical: "/gamedev/ai-game-engines", languages: languageAlternates("/gamedev/ai-game-engines") },
-  openGraph: { title: PAGE_TITLE, description: COMPARISON_DESCRIPTION, url: "https://nodetool.ai/gamedev/ai-game-engines", siteName: "NodeTool", type: "article", images: DEFAULT_OG_IMAGES },
+  openGraph: { title: PAGE_TITLE, description: COMPARISON_DESCRIPTION, url: "https://nodetool.ai/gamedev/ai-game-engines", siteName: "Wisa", type: "article", images: DEFAULT_OG_IMAGES },
   twitter: { card: "summary_large_image", title: PAGE_TITLE, description: COMPARISON_DESCRIPTION },
 };
 
@@ -85,17 +85,17 @@ export default function AiGameEnginesPage() {
 
           <section aria-labelledby="differs-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-2">
             <div>
-              <h2 id="differs-title" className="text-2xl font-semibold tracking-tight">Where NodeTool differs</h2>
+              <h2 id="differs-title" className="text-2xl font-semibold tracking-tight">Where Wisa differs</h2>
               <ul className="mt-5 list-disc space-y-3 pl-5 text-slate-300">
                 {NODETOOL_DIFFERENCES.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </div>
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Where NodeTool is weaker</h2>
+              <h2 className="text-2xl font-semibold tracking-tight">Where Wisa is weaker</h2>
               <ul className="mt-5 list-disc space-y-3 pl-5 text-slate-300">
                 {NODETOOL_GAPS.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <a href="/gamedev" className="focus-ring mt-6 inline-flex items-center gap-1 rounded font-medium text-cyan-200 hover:text-cyan-100">Play games made in NodeTool<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+              <a href="/gamedev" className="focus-ring mt-6 inline-flex items-center gap-1 rounded font-medium text-cyan-200 hover:text-cyan-100">Play games made in Wisa<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
           </section>
 

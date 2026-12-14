@@ -35,7 +35,7 @@ These lines appear on more than one surface. Change them everywhere at once.
 | The three cards (films, the agent, the live timeline) and "Made it once? Run it again." | Homepage blocks 1 and 2, README § Films, § The agent, § Node workflows |
 | "Give Claude Code a creative harness." | `/agents` `<h1>`, README § MCP, docs home agents block |
 | The plan table (ChatGPT, Claude, Gemini) | `SubscriptionSection` on `/pricing`, README, docs home |
-| The category comparison rows | README § How NodeTool compares, docs `comparisons.md` |
+| The category comparison rows | README § How Wisa compares, docs `comparisons.md` |
 | One line per shared fact | `SpecStrip` on `/`, `/agents`, `/studio` |
 
 The page is the source for each row it shows. The README and the docs copy
@@ -58,7 +58,7 @@ must study before they have seen anything work. Confidence is stated by showing
 the work, not by contrast. See [The argument we do not make](#the-argument-we-do-not-make).
 
 Copy the grammar, never the sentences. Every claim below has to be one only
-NodeTool can make.
+Wisa can make.
 
 ## Positioning line
 
@@ -70,7 +70,7 @@ like.
 
 Use "agent-first" in supporting copy to explain how agents build and revise
 workflows and documents that creators can inspect and edit. Keep the homepage
-metadata category-led: the `<title>` is "NodeTool | Open-source AI film studio,
+metadata category-led: the `<title>` is "Wisa | Open-source AI film studio,
 agents, node workflows", which names the three homepage pillars in searched
 words. The homepage pill above the `<h1>` names the same three pillars:
 "Films · agent · node workflows". The `<h1>` carries "open source", so the
@@ -98,7 +98,7 @@ and that is the one button label that carries "alpha". "Live demo" names the
 "Open-source creative harness" and its `<h1>` is "Give Claude Code a creative
 harness." The page defines the word once: a harness is everything an agent
 works inside, which is tools, editors, models, keys, and a record of each step.
-NodeTool supplies all five, for the built-in agent or for Claude Code, Codex,
+Wisa supplies all five, for the built-in agent or for Claude Code, Codex,
 or Cursor over MCP.
 
 Use "creative harness" on `/agents`, `/developers`, `/mcp`, and in the README
@@ -290,13 +290,13 @@ the `/node-based-workflows` paid-run line read their numbers from the
 calculator catalog through `src/data/stageCosts.ts`, so they move with it.
 
 - **Cost.** "Studio is free. You pay providers directly, at their published
-  prices." On your own keys NodeTool adds nothing, in every edition.
+  prices." On your own keys Wisa adds nothing, in every edition.
 - **Hosted credits.** The code has a credit balance for Cloud: a curated
-  `nodetool` provider runs on NodeTool's platform keys and draws on monthly
+  `nodetool` provider runs on Wisa's platform keys and draws on monthly
   grants ([Costs and credits](../docs/costs-and-credits.md)). Payment is not
   implemented and no price is announced. Marketing copy does not sell credits,
-  show plan prices, or say "no credits" about Cloud. "NodeTool sells no
-  credits" and "NodeTool adds nothing on your keys" are both true today.
+  show plan prices, or say "no credits" about Cloud. "Wisa sells no
+  credits" and "Wisa adds nothing on your keys" are both true today.
 - **Cloud.** Studio is the full product; Cloud is the zero-install preview and is
   in alpha. Say "alpha" wherever Cloud is offered as an entry point, the closing
   CTA included. A "start in seconds" claim that lands a reader in an alpha is a
@@ -307,12 +307,12 @@ calculator catalog through `src/data/stageCosts.ts`, so they move with it.
   is free. Future Cloud pricing has not been announced. Do not promise a plan,
   price, or billing model before the deployment owner confirms it.
 - **Subscriptions.** A reader who already pays for ChatGPT, Claude, or Gemini
-  (about $20 a month) can run NodeTool on that plan, which is the cheapest way
+  (about $20 a month) can run Wisa on that plan, which is the cheapest way
   in. `/pricing` explains it in `SubscriptionSection`. The homepage, `/agents`,
   and `/studio` state it in one `SpecStrip` line that links there.
   State the limits with the claim: subscriptions run in Studio, not Cloud.
   Sign in with ChatGPT runs chat, the agent, and GPT Image with no extension.
-  Gemini needs the NodeTool Chrome extension in the browser where the reader
+  Gemini needs the Wisa Chrome extension in the browser where the reader
   is signed in. Claude plans run chat and the agent only. Video comes from
   Gemini.
 - **Local models.** True for language and image models, and for a filmmaker
@@ -385,7 +385,7 @@ Beyond [docs/WRITING_STYLE.md](../docs/WRITING_STYLE.md) and
   your keys" and a wall of model names beats "extensive model support". Name
   providers where a reader is checking for a specific one (pricing, model pages).
 - **"Workspace"** is the product category. **"Studio"** is the desktop edition
-  of NodeTool. **"Canvas"** is a surface inside the workspace. A workflow is one
+  of Wisa. **"Canvas"** is a surface inside the workspace. A workflow is one
   graph, not the whole project.
 - "Agent", not "the AI" or "the algorithm". "Pitch" or "direct", not "prompt
   engineering". "Takes" and "cast", not "generations" and "outputs".

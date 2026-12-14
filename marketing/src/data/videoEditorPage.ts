@@ -13,7 +13,7 @@ import type { QaPair } from "@/lib/jsonld";
  * when those change.
  */
 
-export const VIDEO_TITLE = "Open-Source AI Video Editor with an Editable Timeline | NodeTool";
+export const VIDEO_TITLE = "Open-Source AI Video Editor with an Editable Timeline | Wisa";
 export const VIDEO_DESCRIPTION =
   "An agent writes the script, plans the shots, generates them on Veo, Kling, or Seedance, and assembles a multi-track timeline you can edit. Open source.";
 
@@ -45,14 +45,14 @@ export const FLOW_STEPS: FlowStep[] = [
   },
   {
     title: "Resize and export",
-    body: "Create 9:16, 1:1 and 4:5 versions, then export finished media or save a NodeTool project you can reopen later.",
+    body: "Create 9:16, 1:1 and 4:5 versions, then export finished media or save a Wisa project you can reopen later.",
   },
 ];
 
 export const TIMELINE_FEATURES: string[] = [
   "Video, audio, overlay, subtitle, and MIDI tracks.",
   "Image, video, audio, text, shape, 3D model, group, and adjustment clips.",
-  "Trim, split, ripple and roll edits, three drop modes, snapping, markers, and J/K/L shuttle. Keyboard layouts for NodeTool, Premiere Pro, and Final Cut Pro.",
+  "Trim, split, ripple and roll edits, three drop modes, snapping, markers, and J/K/L shuttle. Keyboard layouts for Wisa, Premiere Pro, and Final Cut Pro.",
   "12 transitions, including crossfade, wipe, push, zoom, whip, glitch, iris, and light leak.",
   "Text and caption styles, subtitle tracks, motion presets, keyframes, speed, and time remapping.",
   "Clip effects such as color, blur, glow, chroma key, curves, LUT, and grain, plus audio gain, EQ, and compression.",
@@ -74,7 +74,7 @@ export const EXPORT_ROWS: { target: string; detail: string }[] = [
   { target: "Media files — browser export", detail: "MP4 (H.264), WebM (VP9 with optional alpha), or a PNG sequence, encoded in the browser with WebCodecs. MP4 needs a browser that can encode H.264." },
   { target: "Media files — server render", detail: "MP4, WebM, MOV (ProRes), or a PNG sequence, from the editor or with render_timeline." },
   { target: "Premiere Pro project handoff — work in progress", detail: "Export FCP7 XML with the media to continue editing in Premiere Pro. Support is partial, not a native .prproj export. Some properties transfer, while titles, effects and transitions may need rebuilding. Review the export report and check the imported edit." },
-  { target: "NodeTool project files", detail: "Export the timeline as a project zip, or the whole project as one .nodetool-project file." },
+  { target: "Wisa project files", detail: "Export the timeline as a project zip, or the whole project as one .nodetool-project file." },
 ];
 
 export const VIDEO_LIMITS: string[] = [
@@ -82,32 +82,32 @@ export const VIDEO_LIMITS: string[] = [
   "The guided Video and Storyboard flows do not make on-camera speech. Lip-synced dialogue needs the agent, a character entity, a source face video, and a model that supports lip sync.",
   "Smart Reframe in Adapt format needs a subject track or authored framing for every visual clip.",
   "Without WebGPU the preview skips chroma key, vignette, and sharpen.",
-  "Generation runs on your own provider accounts, so render costs are the provider's prices. NodeTool shows estimates on render buttons.",
+  "Generation runs on your own provider accounts, so render costs are the provider's prices. Wisa shows estimates on render buttons.",
 ];
 
 export const VIDEO_LIMITS_SUMMARY =
-  "NodeTool is built for short films, ads, trailers, and explainers made from generated shots. For long-form editing and finishing, use a dedicated editor.";
+  "Wisa is built for short films, ads, trailers, and explainers made from generated shots. For long-form editing and finishing, use a dedicated editor.";
 
 export const VIDEO_FAQ: QaPair[] = [
   {
     question: "Is there an AI video editor that keeps the project editable?",
     answer:
-      "Yes. In NodeTool the agent's storyboard, script, and timeline are the same documents you open and edit. Swap a take, trim a clip, change a line, or regenerate one shot, and the rest of the edit stays as it was.",
+      "Yes. In Wisa the agent's storyboard, script, and timeline are the same documents you open and edit. Swap a take, trim a clip, change a line, or regenerate one shot, and the rest of the edit stays as it was.",
   },
   {
     question: "Which desktop apps combine AI video generation with a full editing timeline?",
     answer:
-      "NodeTool Studio does, on macOS, Windows, and Linux. One project holds the storyboard, video generation through providers such as fal.ai, Replicate, and Kie.ai on your own keys, and a multi-track timeline where the generated clips land in shot order for trimming, audio, and export. It is free and open source under AGPL-3.0.",
+      "Wisa does, on macOS, Windows, and Linux. One project holds the storyboard, video generation through providers such as fal.ai, Replicate, and Kie.ai on your own keys, and a multi-track timeline where the generated clips land in shot order for trimming, audio, and export. It is free and open source under AGPL-3.0.",
   },
   {
     question: "Can an AI agent go from storyboard to final cut?",
     answer:
-      "Yes. In NodeTool the agent writes the storyboard from a brief, renders each shot, assembles the clips on the timeline, and renders the cut. Every step leaves a document you can open and change, so you can take over at any point.",
+      "Yes. In Wisa the agent writes the storyboard from a brief, renders each shot, assembles the clips on the timeline, and renders the cut. Every step leaves a document you can open and change, so you can take over at any point.",
   },
   {
     question: "Can Claude Code edit a video timeline?",
     answer:
-      "Yes. Run npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install to add NodeTool as an MCP server. Claude Code can then create storyboards, render shots, voice a script, edit the timeline with edit_timeline, look at frames with preview_timeline_frame, and render the cut with render_timeline. The timeline opens in Studio like any other.",
+      "Yes. Run npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install to add Wisa as an MCP server. Claude Code can then create storyboards, render shots, voice a script, edit the timeline with edit_timeline, look at frames with preview_timeline_frame, and render the cut with render_timeline. The timeline opens in Wisa like any other.",
   },
   {
     question: "Which video models does it support?",
@@ -127,22 +127,22 @@ export const VIDEO_FAQ: QaPair[] = [
   {
     question: "Is it free and open source?",
     answer:
-      "NodeTool Studio is free and open source under AGPL-3.0, and runs on macOS, Windows, and Linux. Video generation calls the providers you connect, and they bill you at their own prices.",
+      "Wisa is free and open source under AGPL-3.0, and runs on macOS, Windows, and Linux. Video generation calls the providers you connect, and they bill you at their own prices.",
   },
   {
     question: "Does it replace Premiere Pro or DaVinci Resolve?",
     answer:
-      "No. NodeTool covers generation, assembly, and a capable multi-track edit for short pieces. For long-form editing, grading and finishing, use a dedicated editor. Premiere Pro XML handoff is partial and may require rebuilding unsupported elements.",
+      "No. Wisa covers generation, assembly, and a capable multi-track edit for short pieces. For long-form editing, grading and finishing, use a dedicated editor. Premiere Pro XML handoff is partial and may require rebuilding unsupported elements.",
   },
 ];
 
 export const VIDEO_LINKS: { label: string; href: string }[] = [
-  { label: "Storyboards made in NodeTool", href: "/storyboards" },
+  { label: "Storyboards made in Wisa", href: "/storyboards" },
   { label: "3D blockout: direct the camera first", href: "/3d-blockout" },
   { label: "AI image editor", href: "/ai-image-editor" },
   { label: "Recipe: storyboard to trailer", href: "/recipes/storyboard-to-trailer" },
   { label: "Video Editor guide", href: "https://docs.nodetool.ai/video-editor" },
   { label: "Storyboard Editor guide", href: "https://docs.nodetool.ai/storyboard-editor" },
   { label: "MCP server for Claude Code and Codex", href: "/mcp" },
-  { label: "NodeTool compared with Runway", href: "/alternatives/runway" },
+  { label: "Wisa compared with Runway", href: "/alternatives/runway" },
 ];

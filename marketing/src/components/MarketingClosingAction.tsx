@@ -64,7 +64,7 @@ export default function MarketingClosingAction({
             eventProps={{ placement: "closing" }}
             className="text-slate-200 underline decoration-slate-600 underline-offset-4 hover:text-white focus-ring"
           >
-            Ask in the NodeTool Discord
+            Ask in the Wisa Discord
           </TrackedLink>
           .
         </p>

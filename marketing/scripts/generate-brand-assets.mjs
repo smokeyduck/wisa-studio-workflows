@@ -149,7 +149,7 @@ function mcpArchitecture() {
     `<ellipse cx="820" cy="330" rx="620" ry="380" fill="url(#glowA)" />`,
     `<ellipse cx="300" cy="700" rx="480" ry="320" fill="url(#glowB)" />`,
 
-    text(64, 88, "Drive NodeTool from your agent", { size: 44, weight: 600 }),
+    text(64, 88, "Drive Wisa from your agent", { size: 44, weight: 600 }),
     text(64, 128, "One MCP server. Every studio surface, and the engine under it.", {
       size: 21,
       fill: DIM,
@@ -163,7 +163,7 @@ function mcpArchitecture() {
     arrow(420, 400, 470),
 
     text(470, 186, "TRANSPORT", { size: 14, fill: FAINT, weight: 600, spacing: 2.4 }),
-    card(470, 214, 300, 372, "NodeTool MCP server", [
+    card(470, 214, 300, 372, "Wisa MCP server", [
       "streamable HTTP",
       "http://127.0.0.1:7777/mcp",
       "",
@@ -180,7 +180,7 @@ function mcpArchitecture() {
     arrow(786, 400, 836),
 
     card(64, 620, 340, 182, "Same belt in-product", [
-      "The chat agent inside NodeTool",
+      "The chat agent inside Wisa",
       "calls these tools too — an MCP",
       "client is a second front door,",
       "not a second implementation.",
@@ -231,7 +231,7 @@ function githubBanner(markDataUri) {
     `<rect width="${W}" height="${H}" fill="${BG}" />`,
     `<ellipse cx="980" cy="180" rx="560" ry="380" fill="url(#glowA)" />`,
     `<ellipse cx="180" cy="600" rx="460" ry="300" fill="url(#glowB)" />`,
-    text(96, 172, "NodeTool", { size: 40, weight: 600, spacing: -0.5 }),
+    text(96, 172, "Wisa", { size: 40, weight: 600, spacing: -0.5 }),
     text(96, 292, "From prompt to final cut", { size: 74, weight: 600, fill: "url(#brand)" }),
     text(96, 372, "on one canvas.", { size: 74, weight: 600, fill: "url(#brand)" }),
     text(96, 428, "The open-source, agent-first creative studio.", { size: 26, fill: DIM }),

@@ -274,7 +274,7 @@ export function blogPostingSchema(input: {
     author: { "@type": "Organization", name: input.author, url: SITE_URL },
     publisher: {
       "@type": "Organization",
-      name: "NodeTool",
+      name: "Wisa",
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") },
     },

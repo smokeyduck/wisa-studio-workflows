@@ -4,7 +4,7 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const recipes: LocalizedPageContent = {
   route: "/recipes",
   name: "단계별 가이드",
-  title: "단계별 가이드 | 아이디어 하나에서 한 단계씩 완성까지 · NodeTool",
+  title: "단계별 가이드 | 아이디어 하나에서 한 단계씩 완성까지 · Wisa",
   description:
     "만들고 싶은 것을 고르고, 스토리보드나 대본 가이드를 따라 한 단계씩 진행하며 모든 부분을 점검하고, 편집기에서 계속 다듬으세요. 캠페인 키트, UGC 영상, 제품 광고 영상, 다국어 영상, 제품 카탈로그, 트레일러.",
   hero: {

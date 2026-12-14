@@ -51,7 +51,7 @@ export const LOCAL_MODELS: {
 }[] = [
   { name: "Qwen3.5 2B", download: "2.7 GB", memory: "4 GB", note: "Runs without a GPU" },
   { name: "Qwen3.5 9B", download: "6.6 GB", memory: "8 GB", note: "Chat and tool use" },
-  { name: "GPT-OSS 20B", download: "14 GB", memory: "16 GB", note: "NodeTool's default local chat model" },
+  { name: "GPT-OSS 20B", download: "14 GB", memory: "16 GB", note: "Wisa's default local chat model" },
   { name: "Qwen3.6 27B", download: "17 GB", memory: "20 GB", note: "The largest of the four" },
 ];
 
@@ -59,7 +59,7 @@ export const STAYS_LOCAL: MarketingFact[] = [
   {
     term: "Your text",
     description:
-      "The notes, the question, and the answer go from Studio to Ollama on the same machine. No request leaves it.",
+      "The notes, the question, and the answer go from Wisa to Ollama on the same machine. No request leaves it.",
   },
   {
     term: "The project",

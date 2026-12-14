@@ -4,7 +4,7 @@
  * meta description name the kind of film and call the page an AI storyboard
  * example. Translations keep their own titles in i18n/<locale>/detailLabels.
  *
- * `kind` reads in "<Story>: <kind> AI storyboard example | NodeTool", so write
+ * `kind` reads in "<Story>: <kind> AI storyboard example | Wisa", so write
  * it as a short noun phrase without an article: "pet food ad".
  */
 export const STORYBOARD_SEO_KIND: Readonly<Record<string, string>> = {

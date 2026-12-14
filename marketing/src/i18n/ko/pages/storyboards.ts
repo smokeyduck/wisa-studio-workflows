@@ -4,13 +4,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const storyboards: LocalizedPageContent = {
   route: "/storyboards",
   name: "스토리보드",
-  title: "AI 스토리보드 생성기 | 완성된 영화를 먼저, 그다음 모든 샷 · NodeTool",
+  title: "AI 스토리보드 생성기 | 완성된 영화를 먼저, 그다음 모든 샷 · Wisa",
   description:
-    "NodeTool은 오픈소스 AI 스토리보드 생성기입니다. 브리프를 장면과 샷으로 나누고, 샷마다 스틸과 클립을 렌더링해 편집 가능한 타임라인으로 조립합니다. 여기 있는 모든 영화에는 그 뒤에 있는 스토리보드가 함께 있습니다.",
+    "Wisa은 오픈소스 AI 스토리보드 생성기입니다. 브리프를 장면과 샷으로 나누고, 샷마다 스틸과 클립을 렌더링해 편집 가능한 타임라인으로 조립합니다. 여기 있는 모든 영화에는 그 뒤에 있는 스토리보드가 함께 있습니다.",
   hero: {
     kicker: "AI 스토리보드 생성기",
     h1: "완성된 영화를 먼저, 그다음 모든 샷.",
-    lead: "NodeTool은 오픈소스 AI 스토리보드 생성기입니다. 브리프를 장면과 샷으로 나누고, 샷마다 스틸 이미지와 클립을 렌더링해 직접 편집할 수 있는 타임라인으로 조립합니다. 여기에는 영화 {storyboardCount}편이 있고, 모두 샷별 카메라, 길이, 연출 노트가 담긴 스토리보드가 함께 있습니다. NodeTool에서 어느 영화든 열어 샷을 직접 고칠 수 있습니다.",
+    lead: "Wisa은 오픈소스 AI 스토리보드 생성기입니다. 브리프를 장면과 샷으로 나누고, 샷마다 스틸 이미지와 클립을 렌더링해 직접 편집할 수 있는 타임라인으로 조립합니다. 여기에는 영화 {storyboardCount}편이 있고, 모두 샷별 카메라, 길이, 연출 노트가 담긴 스토리보드가 함께 있습니다. Wisa에서 어느 영화든 열어 샷을 직접 고칠 수 있습니다.",
     note: "영화 {storyboardCount}편 · 10~15초 · 16:9, 9:16, 21:9",
     secondary: { label: "영화 둘러보기", href: "#films" },
   },
@@ -51,9 +51,9 @@ export const storyboards: LocalizedPageContent = {
     heading: "AI 스토리보드 생성기: 자주 묻는 질문",
     items: [
       {
-        question: "NodeTool 스토리보드 생성기는 무료인가요?",
+        question: "Wisa 스토리보드 생성기는 무료인가요?",
         answer:
-          "NodeTool은 오픈소스(AGPL-3.0)이고 macOS, Windows, Linux용으로 무료로 내려받을 수 있습니다. 렌더링은 내 프로바이더 키로 실행되므로, 스틸과 클립마다 모델 프로바이더에 직접 비용을 냅니다. 렌더링 대화상자가 확정 전에 예상 가격을 보여 줍니다.",
+          "Wisa은 오픈소스(AGPL-3.0)이고 macOS, Windows, Linux용으로 무료로 내려받을 수 있습니다. 렌더링은 내 프로바이더 키로 실행되므로, 스틸과 클립마다 모델 프로바이더에 직접 비용을 냅니다. 렌더링 대화상자가 확정 전에 예상 가격을 보여 줍니다.",
       },
       {
         question: "스토리보드의 여러 샷에서 등장인물을 일관되게 유지하려면 어떻게 하나요?",

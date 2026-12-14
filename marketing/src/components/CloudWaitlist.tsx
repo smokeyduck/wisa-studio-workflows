@@ -22,7 +22,7 @@ export default function CloudWaitlist() {
 
     if (!ENDPOINT) {
       window.location.href = `mailto:hello@nodetool.ai?subject=${encodeURIComponent(
-        "NodeTool Cloud waitlist"
+        "Wisa Cloud waitlist"
       )}&body=${encodeURIComponent(`Please add me to the Cloud waitlist: ${email}`)}`;
       setStatus("success");
       return;
@@ -56,7 +56,7 @@ export default function CloudWaitlist() {
     <form
       onSubmit={onSubmit}
       className="flex w-full flex-col gap-3 sm:flex-row"
-      aria-label="Get NodeTool Cloud updates by email"
+      aria-label="Get Wisa Cloud updates by email"
     >
       <label htmlFor="cloud-waitlist-email" className="sr-only">
         Email address

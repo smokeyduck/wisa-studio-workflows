@@ -5,13 +5,13 @@ import { LOCAL_RUNTIMES } from "../shared";
 export const models: LocalizedPageContent = {
   route: "/models",
   name: "対応モデル",
-  title: "対応AIモデル一覧：画像・動画生成モデル | NodeTool",
+  title: "対応AIモデル一覧：画像・動画生成モデル | Wisa",
   description:
     "Veo 3、Sora、Kling、FLUX、Seedream、ImagenなどのAI画像・動画モデルを、ワークフローのノードとして実行、連結、比較できます。自分のAPIキーで、プロバイダーの公開価格どおりに使えます。",
   hero: {
     kicker: "モデルディレクトリ",
     h1: "すべてのトップモデルが、ノードになる。",
-    lead: "今使える最高の画像・動画モデルを集めました。どれもビジュアルワークフローで実行でき、順番につなげることも、二つのモデルに同じプロンプトを与えて比べることもできます。自分のキーを使い、プロバイダーの価格で利用します。NodeToolは現在、{providerCount}のプロバイダーの{modelCount}モデルに対応しています。",
+    lead: "今使える最高の画像・動画モデルを集めました。どれもビジュアルワークフローで実行でき、順番につなげることも、二つのモデルに同じプロンプトを与えて比べることもできます。自分のキーを使い、プロバイダーの価格で利用します。Wisaは現在、{providerCount}のプロバイダーの{modelCount}モデルに対応しています。",
     primary: { label: "すべてのモデルを見る", href: "#featured" },
     secondary: { label: "Studioを無料でダウンロード", href: "/download" },
   },
@@ -54,11 +54,11 @@ export const models: LocalizedPageContent = {
       {
         question: "「自分のキーを使う」とは、私にとってどういうことですか？",
         answer:
-          "自分のキーを使う（BYOK）とは、自分のプロバイダーAPIキーを接続することです。リクエストはそれらのプロバイダーに送られ、公開されている料金をプロバイダーに直接支払います。NodeToolは上乗せもクレジット制度もありません。",
+          "自分のキーを使う（BYOK）とは、自分のプロバイダーAPIキーを接続することです。リクエストはそれらのプロバイダーに送られ、公開されている料金をプロバイダーに直接支払います。Wisaは上乗せもクレジット制度もありません。",
       },
       {
-        question: "NodeToolはモデルの価格に上乗せしますか？",
-        answer: "いいえ。自分のAPIキーを接続した場合、プロバイダーの公開価格をプロバイダーに直接支払います。NodeToolは何も上乗せしません。",
+        question: "Wisaはモデルの価格に上乗せしますか？",
+        answer: "いいえ。自分のAPIキーを接続した場合、プロバイダーの公開価格をプロバイダーに直接支払います。Wisaは何も上乗せしません。",
       },
       {
         question: "モデルをローカルで動かせますか？",

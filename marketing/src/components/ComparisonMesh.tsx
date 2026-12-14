@@ -2,7 +2,7 @@ import React from "react";
 import { siblings } from "../data/competitorEntries";
 
 /**
- * In-content "Compare NodeTool with other tools" block, rendered on every
+ * In-content "Compare Wisa with other tools" block, rendered on every
  * `/alternatives/*` page. Links each page to its siblings (all other
  * competitors, same-category first) so the comparison set is densely
  * interlinked — at least 8 sibling links per page (P3/C4).
@@ -24,10 +24,10 @@ export default function ComparisonMesh({
           id="mesh-title"
           className="text-2xl font-semibold tracking-tight text-white"
         >
-          Compare NodeTool with other tools
+          Compare Wisa with other tools
         </h2>
         <p className="mt-3 text-sm text-slate-400">
-          See how NodeTool stacks up against the tools it&apos;s most often
+          See how Wisa stacks up against the tools it&apos;s most often
           weighed against — or start with{" "}
           <a
             href="/node-based-ai"

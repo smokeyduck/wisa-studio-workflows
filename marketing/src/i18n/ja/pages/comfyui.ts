@@ -8,13 +8,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const comfyui: LocalizedPageContent = {
   route: "/alternatives/comfyui",
   name: "ComfyUIとの比較",
-  title: "ComfyUIの代替：グラフはそのまま使えるオープンソースアプリ | NodeTool",
+  title: "ComfyUIの代替：グラフはそのまま使えるオープンソースアプリ | Wisa",
   description:
-    "Python環境や壊れやすいカスタムノードの管理は不要です。NodeToolはクラウドとローカルのモデルに対応したオープンソースのデスクトップアプリで、既存のComfyUIグラフも読み込んで実行できます。",
+    "Python環境や壊れやすいカスタムノードの管理は不要です。Wisaはクラウドとローカルのモデルに対応したオープンソースのデスクトップアプリで、既存のComfyUIグラフも読み込んで実行できます。",
   hero: {
     kicker: "ComfyUIの代替",
     h1: "ComfyUIのグラフはそのままに。周りのエディターを加える。",
-    lead: "NodeToolは、Python環境と壊れやすいカスタムノードを、一つのオープンソースのデスクトップアプリに置き換えます。クラウドモデルとローカルモデルに対応し、内蔵のエージェント、絵コンテ、タイムラインがあります。既存のComfyUIグラフがありますか？ API形式で読み込んで、一つのノードとして実行できます。",
+    lead: "Wisaは、Python環境と壊れやすいカスタムノードを、一つのオープンソースのデスクトップアプリに置き換えます。クラウドモデルとローカルモデルに対応し、内蔵のエージェント、絵コンテ、タイムラインがあります。既存のComfyUIグラフがありますか？ API形式で読み込んで、一つのノードとして実行できます。",
     note: "デスクトップインストーラー一つ · 内蔵エージェント · ComfyUI APIのグラフを実行",
     secondary: { label: "ComfyUIと見比べる", href: "#compare" },
     media: {
@@ -38,9 +38,9 @@ export const comfyui: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとComfyUI",
-      intro: "ComfyUIは、画像・動画生成グラフのためのノードエディターで、サンプラーやモデルの設定を細かく制御できます。NodeToolは制作用のワークスペースで、生成グラフはそのエディターの一つであり、隣に絵コンテ、レイヤー付きスケッチ、脚本、動画タイムラインがあります。ComfyUIサーバー、NodeTool GPUワーカー、Comfy Cloudを、そのグラフの中の一つのノードとして呼び出せます。",
-      head: ["機能", "ComfyUI", "NodeTool"],
+      title: "WisaとComfyUI",
+      intro: "ComfyUIは、画像・動画生成グラフのためのノードエディターで、サンプラーやモデルの設定を細かく制御できます。Wisaは制作用のワークスペースで、生成グラフはそのエディターの一つであり、隣に絵コンテ、レイヤー付きスケッチ、脚本、動画タイムラインがあります。ComfyUIサーバー、Wisa GPUワーカー、Comfy Cloudを、そのグラフの中の一つのノードとして呼び出せます。",
+      head: ["機能", "ComfyUI", "Wisa"],
       rows: [
         ["セットアップ", "Python環境とカスタムノードマネージャー", "デスクトップインストーラー一つ、またはDocker"],
         ["内蔵エージェント", "コミュニティのノード", "グラフを構築、検証、修復"],
@@ -52,7 +52,7 @@ export const comfyui: LocalizedPageContent = {
         ["オープンソース", "はい", "はい"],
         ["カスタムノードの安定性", "サードパーティ製で、バージョンが衝突することがある", "内蔵で、メンテナンスされた一つのコードベース"],
         ["マシン間でのワークフローの持ち運び", "カスタムノードのインストールが必要な場合がある", "同じモデルとプロバイダーへのアクセスが必要"],
-        ["ComfyUIワークフローの実行", "はい", "ノードとして、ComfyUIサーバー、NodeTool GPUワーカー、Comfy Cloud上で"],
+        ["ComfyUIワークフローの実行", "はい", "ノードとして、ComfyUIサーバー、Wisa GPUワーカー、Comfy Cloud上で"],
       ],
     },
     {
@@ -60,14 +60,14 @@ export const comfyui: LocalizedPageContent = {
       id: "when-comfyui",
       title: "ComfyUIが向いているとき。",
       body: [
-        "グラフそのものが仕事で、サンプラー、スケジューラー、カスタムノードを手で調整するなら、ComfyUIを選んでください。拡散モデルの画像に加えて、テキストから動画、画像から動画も動かせます。カスタムノードを使う共有グラフは、次のマシンでも同じ拡張機能とモデルが必要で、それらを呼び出すNodeToolのワークフローも同様です。",
+        "グラフそのものが仕事で、サンプラー、スケジューラー、カスタムノードを手で調整するなら、ComfyUIを選んでください。拡散モデルの画像に加えて、テキストから動画、画像から動画も動かせます。カスタムノードを使う共有グラフは、次のマシンでも同じ拡張機能とモデルが必要で、それらを呼び出すWisaのワークフローも同様です。",
       ],
     },
     {
       kind: "table",
       id: "others",
       title: "そのほかのComfyUIの代替",
-      intro: "自分のコンピューターで動くオープンソースのソフトウェアなら、ComfyUIにいちばん近い代替は、NodeTool、InvokeAI、SwarmUI、Stable Diffusion WebUI Forgeです。ブラウザのホスト型キャンバスなら、Figma Weave、Flora、Kreaです。下の各行に、そのツールの動作環境とライセンスを載せています。",
+      intro: "自分のコンピューターで動くオープンソースのソフトウェアなら、ComfyUIにいちばん近い代替は、Wisa、InvokeAI、SwarmUI、Stable Diffusion WebUI Forgeです。ブラウザのホスト型キャンバスなら、Figma Weave、Flora、Kreaです。下の各行に、そのツールの動作環境とライセンスを載せています。",
       head: ["ツール", "概要", "動作環境とライセンス"],
       rows: [
         ["InvokeAI", "統合キャンバスとノードベースのワークフローエディターを備えた画像生成アプリ。", "Windows、macOS、Linux · オープンソース（Apache-2.0）"],
@@ -84,32 +84,32 @@ export const comfyui: LocalizedPageContent = {
       {
         question: "ComfyUIのワークフローが、共有や更新の後に動かなくなるのはなぜですか？",
         answer:
-          "共有されたComfyUIのグラフが、別のマシンにはないカスタムノードやモデルを参照していることがあります。ComfyUI Managerで、足りないノードのインストールを助けられます。共有する前に、拡張機能とモデルの要件を確認してください。NodeToolのワークフローも、同じモデルとプロバイダーへのアクセスが必要です。ただし、中心となる編集機能はアプリに同梱されています。",
+          "共有されたComfyUIのグラフが、別のマシンにはないカスタムノードやモデルを参照していることがあります。ComfyUI Managerで、足りないノードのインストールを助けられます。共有する前に、拡張機能とモデルの要件を確認してください。Wisaのワークフローも、同じモデルとプロバイダーへのアクセスが必要です。ただし、中心となる編集機能はアプリに同梱されています。",
       },
       {
-        question: "NodeToolは、既存のComfyUIワークフローを実行できますか？",
+        question: "Wisaは、既存のComfyUIワークフローを実行できますか？",
         answer:
-          "はい。ワークフローをAPI（prompt）形式で書き出している場合です。Run ComfyUI Workflowノードが、自分で動かしているComfyUIサーバー、ComfyUIの前段に置いたNodeTool GPUワーカー、またはCOMFY_API_KEYを使ったComfy Cloudに、それを送ります。サーバーには、そのワークフローのカスタムノードとモデルが必要です。",
+          "はい。ワークフローをAPI（prompt）形式で書き出している場合です。Run ComfyUI Workflowノードが、自分で動かしているComfyUIサーバー、ComfyUIの前段に置いたWisa GPUワーカー、またはCOMFY_API_KEYを使ったComfy Cloudに、それを送ります。サーバーには、そのワークフローのカスタムノードとモデルが必要です。",
       },
       {
         question: "MacやLinuxで使えるComfyUIの代替はありますか？",
         answer:
-          "はい。NodeTool Studioには、Apple SiliconとIntel Mac向けの.dmg、Windowsインストーラー、Linux向けのAppImageがあります。macOS 14以降のApple Siliconでは、ローカルモデルをAppleのMLXフレームワークで動かせます。InvokeAIもmacOSとLinuxで動き、SwarmUIはLinuxとApple SiliconのMacで動きます。Draw ThingsはMac、iPhone、iPad向けの無料アプリで、画像モデルをオフラインで動かします。",
+          "はい。Wisaには、Apple SiliconとIntel Mac向けの.dmg、Windowsインストーラー、Linux向けのAppImageがあります。macOS 14以降のApple Siliconでは、ローカルモデルをAppleのMLXフレームワークで動かせます。InvokeAIもmacOSとLinuxで動き、SwarmUIはLinuxとApple SiliconのMacで動きます。Draw ThingsはMac、iPhone、iPad向けの無料アプリで、画像モデルをオフラインで動かします。",
       },
       {
         question: "ComfyUIのいちばんよいオンライン代替は何ですか？",
         answer:
-          "インストール不要のホスト型キャンバスなら、Figma Weave、Flora、Kreaがブラウザで動き、それぞれ独自のモデル一覧とクレジットがあります。Comfy Cloudは、ComfyUI自身のホスト版です。NodeTool Cloudもブラウザで動きますが、アルファ版なので、報酬を得る仕事にはデスクトップのNodeTool Studioを使ってください。",
+          "インストール不要のホスト型キャンバスなら、Figma Weave、Flora、Kreaがブラウザで動き、それぞれ独自のモデル一覧とクレジットがあります。Comfy Cloudは、ComfyUI自身のホスト版です。Wisa Cloudもブラウザで動きますが、アルファ版なので、報酬を得る仕事にはデスクトップのWisaを使ってください。",
       },
       {
         question: "ComfyUIより簡単な代替はありますか？",
         answer:
-          "どこが難しいかによります。グラフが壁なら、Stable Diffusion WebUI Forgeは設定をフォームにまとめ、SwarmUIはフォームを先に見せて、グラフは別のタブに置きます。セットアップが壁なら、KreaやFloraのようなホスト型キャンバスはインストール不要です。NodeToolでは、望む結果を説明すればエージェントがワークフローを構築して検証します。テンプレートから始めることもでき、ホスト型モデルならグラフィックスカードもモデルのダウンロードも不要です。",
+          "どこが難しいかによります。グラフが壁なら、Stable Diffusion WebUI Forgeは設定をフォームにまとめ、SwarmUIはフォームを先に見せて、グラフは別のタブに置きます。セットアップが壁なら、KreaやFloraのようなホスト型キャンバスはインストール不要です。Wisaでは、望む結果を説明すればエージェントがワークフローを構築して検証します。テンプレートから始めることもでき、ホスト型モデルならグラフィックスカードもモデルのダウンロードも不要です。",
       },
       {
         question: "無料のオープンソースのComfyUI代替はありますか？",
         answer:
-          "はい。NodeToolはAGPL-3.0、InvokeAIはApache-2.0、SwarmUIはMIT、Stable Diffusion WebUI ForgeはAGPL-3.0の、無料のオープンソースです。4つとも、自分のコンピューターでローカルモデルを動かせます。NodeToolは、自分のプロバイダーキーでホスト型モデルも呼び出せ、料金はプロバイダーが公開価格で請求します。",
+          "はい。WisaはAGPL-3.0、InvokeAIはApache-2.0、SwarmUIはMIT、Stable Diffusion WebUI ForgeはAGPL-3.0の、無料のオープンソースです。4つとも、自分のコンピューターでローカルモデルを動かせます。Wisaは、自分のプロバイダーキーでホスト型モデルも呼び出せ、料金はプロバイダーが公開価格で請求します。",
       },
     ],
   },

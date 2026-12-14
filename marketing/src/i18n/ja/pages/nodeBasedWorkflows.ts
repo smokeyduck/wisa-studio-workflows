@@ -5,20 +5,20 @@ import { HOSTED_PROVIDERS, LOCAL_RUNTIMES, OPEN_SOURCE_LINE } from "../shared";
 export const nodeBasedWorkflows: LocalizedPageContent = {
   route: "/node-based-workflows",
   name: "ノードワークフロー",
-  title: "ノードベースのAIワークフロー | NodeTool",
+  title: "ノードベースのAIワークフロー | Wisa",
   description:
     "画像、動画、音声、テキストのAIモデルを一つのノードグラフにつなぐ、オープンソースのワークフローエディター。各ステップの動きを確認し、新しい入力で何度でも再実行できます。",
   hero: {
     kicker: "ノードワークフロー",
     h1: "確認でき、実行でき、何度でも再実行できるノードワークフロー。",
-    lead: "NodeToolは、オープンソースのノードベースAIワークフローキャンバスです。画像、動画、音声、テキストのモデルを一つのグラフにつなぎ、各ステップが動く様子を見て、同じグラフを新しい入力でもう一度実行できます。",
+    lead: "Wisaは、オープンソースのノードベースAIワークフローキャンバスです。画像、動画、音声、テキストのモデルを一つのグラフにつなぎ、各ステップが動く様子を見て、同じグラフを新しい入力でもう一度実行できます。",
     note: OPEN_SOURCE_LINE,
     secondary: { label: "ワークフローテンプレートを見る", href: "/templates" },
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "NodeToolのワークフローをつなぎます。型が合わないエッジは拒否され、五つのショットがFor Each、Text To Image、Image To Video、Collect、Concatenate Videoを通って一つのカットになり、その後に画像モデルが差し替えられます",
-      caption: "つなぐところから完成したカットまで、一つのワークフロー。ショットはNodeToolに同梱のUnder the Bedのサンプルによるものです。",
+      alt: "Wisaのワークフローをつなぎます。型が合わないエッジは拒否され、五つのショットがFor Each、Text To Image、Image To Video、Collect、Concatenate Videoを通って一つのカットになり、その後に画像モデルが差し替えられます",
+      caption: "つなぐところから完成したカットまで、一つのワークフロー。ショットはWisaに同梱のUnder the Bedのサンプルによるものです。",
     },
   },
   sections: [
@@ -26,7 +26,7 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
       kind: "cards",
       id: "fail-early",
       title: "有料の実行の前に、切れた配線を見つける。",
-      intro: "Kie.aiでは、5秒の{clipModel}クリップを5本作ると{fiveClipPrice}かかります。その費用がかかるワークフローは、9番目のステップではなく、最初の呼び出しの前に失敗するべきです。NodeToolは次の仕組みで、早く、分かりやすくエラーを出します。",
+      intro: "Kie.aiでは、5秒の{clipModel}クリップを5本作ると{fiveClipPrice}かかります。その費用がかかるワークフローは、9番目のステップではなく、最初の呼び出しの前に失敗するべきです。Wisaは次の仕組みで、早く、分かりやすくエラーを出します。",
       cards: [
         { title: "型付きのポート", body: "すべての入力と出力が、テキスト、画像、動画、音声、リストなどの型を宣言します。エディターは接続を受け付ける前に型を確認するので、動画がテキストプロンプトにつながることはありません。" },
         { title: "支払う前のチェック", body: "nodetool validateはグラフを実行せずに読み取り、不明なノード、足りない必須フィールド、型の合わないエッジ、存在しないモデルIDを報告します。エージェントもvalidate_workflowツールで同じチェックを使えます。" },
@@ -82,10 +82,10 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
       {
         question: "ノードベースのワークフローは、自動化ステップのリストと何が違いますか？",
         answer:
-          "リストは上から下へ実行されます。グラフは一つの出力を複数の分岐に分けたり、リストの項目ごとに一度ずつステップを実行したり、結果をまとめ直したりでき、そのすべてを一つのキャンバスで見られます。NodeToolは、各エッジが型の合うもの同士をつないでいるかも確認します。",
+          "リストは上から下へ実行されます。グラフは一つの出力を複数の分岐に分けたり、リストの項目ごとに一度ずつステップを実行したり、結果をまとめ直したりでき、そのすべてを一つのキャンバスで見られます。Wisaは、各エッジが型の合うもの同士をつないでいるかも確認します。",
       },
       {
-        question: "NodeToolでノードベースのワークフローを作るのに、コードは必要ですか？",
+        question: "Wisaでノードベースのワークフローを作るのに、コードは必要ですか？",
         answer:
           "いいえ。メニューからノードを追加してエッジをドラッグでつなぐか、内蔵エージェントにグラフを組んでもらいます。コードを使いたいときは、CodeノードがサンドボックスのJavaScriptを実行し、ワークフローをTypeScriptファイルとして書くこともできます。",
       },
@@ -111,6 +111,6 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
   },
   closing: {
     title: "最初のワークフローをつなぎましょう。",
-    body: "NodeTool Studioは無料のオープンソースです。テンプレートか空のキャンバスから始めて、自分のキーかローカルモデルを使えます。",
+    body: "Wisaは無料のオープンソースです。テンプレートか空のキャンバスから始めて、自分のキーかローカルモデルを使えます。",
   },
 };

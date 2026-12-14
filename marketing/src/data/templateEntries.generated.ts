@@ -5,7 +5,7 @@ import type { TemplateEntry } from "./templates";
 export const templateEntries: TemplateEntry[] = [
   {
     "route": "/templates/50-ad-variants-overnight",
-    "title": "50 Ad Variants Overnight — NodeTool AI Workflow Template",
+    "title": "50 Ad Variants Overnight — Wisa AI Workflow Template",
     "description": "Scrape a product URL once, generate a batch of distinct ad angles and camera directions (up to 50 variants), and loop through every variant with no rate-limit queue or automation ban. Estimated cost is about $0.30 per variant on fal at provider list price, or $0 locally with Ollama and Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -240,7 +240,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/a-gradient-card-as-png",
-    "title": "A Gradient Card as PNG — NodeTool AI Workflow Template",
+    "title": "A Gradient Card as PNG — Wisa AI Workflow Template",
     "description": "Draw a studio pass card as vector art, with an aurora of blurred gradients, film grain and a sparkline, then rasterise it to a 1600×960 PNG. Runs with no model or key.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -329,7 +329,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/a-poster-in-portrait",
-    "title": "A Poster in Portrait — NodeTool AI Workflow Template",
+    "title": "A Poster in Portrait — Wisa AI Workflow Template",
     "description": "Generate a 3:4 portrait poster from a prompt. Change the subject, colors, and style to make your own.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -418,7 +418,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/a-repeating-texture-tile",
-    "title": "A Repeating Texture Tile — NodeTool AI Workflow Template",
+    "title": "A Repeating Texture Tile — Wisa AI Workflow Template",
     "description": "A seamless tile for backgrounds. Prompting for the tiling explicitly matters — an unseamed texture is visibly wrong the moment it repeats.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -507,7 +507,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/a-run-button-for-any-job",
-    "title": "A Run Button for Any Job — NodeTool AI Workflow Template",
+    "title": "A Run Button for Any Job — Wisa AI Workflow Template",
     "description": "The trigger you reach for when nothing external should decide the timing — a person does. It waits, and whatever payload you hand it comes out of `data`, with the caller in `source` so two senders stay distinguishable. Useful as the front of a pipeline you want to fire by hand, from a script, or from another workflow.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -607,7 +607,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/a-webhook-that-answers",
-    "title": "A Webhook That Answers — NodeTool AI Workflow Template",
+    "title": "A Webhook That Answers — Wisa AI Workflow Template",
     "description": "An HTTP POST arrives and the graph replies in prose. The trigger hands you the request body, headers and method; this one reads the body and writes a one-line summary a human can act on. Register the workflow to get a delivery URL, or drive it from the CLI with `--trigger-event '{\"node_id\":\"hook\",\"payload\":{\"body\":{...}}}'`.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -717,7 +717,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/ai-spokesperson",
-    "title": "AI Spokesperson — NodeTool AI Workflow Template",
+    "title": "AI Spokesperson — Wisa AI Workflow Template",
     "description": "Turn a script into speech, normalise the volume, and soften the audio edges before syncing it to your presenter clip.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -908,7 +908,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/action-items-from-a-meeting-recording",
-    "title": "Action Items from a Meeting Recording — NodeTool AI Workflow Template",
+    "title": "Action Items from a Meeting Recording — Wisa AI Workflow Template",
     "description": "A recording becomes a list of commitments with owners. Anything without a clear owner is listed separately rather than assigned to someone the model guessed at.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -1037,7 +1037,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/ad-copy-in-three-registers",
-    "title": "Ad Copy in Three Registers — NodeTool AI Workflow Template",
+    "title": "Ad Copy in Three Registers — Wisa AI Workflow Template",
     "description": "The same offer written plain, playful and premium. Register is usually the variable a team argues about, so produce all three and let the work settle it.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -1126,7 +1126,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/ad-loop-from-a-product-photo",
-    "title": "Ad Loop from a Product Photo — NodeTool AI Workflow Template",
+    "title": "Ad Loop from a Product Photo — Wisa AI Workflow Template",
     "description": "Turn a single product photo into a short looping ad. A prompt node writes the motion brief, an image-to-video model animates the still, and a speed pass slows it into a hero loop. The video step uses your default video model, or the one you pick on the node, and is billed per generation.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -1278,7 +1278,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/album-art-from-a-mood",
-    "title": "Album Art from a Mood — NodeTool AI Workflow Template",
+    "title": "Album Art from a Mood — Wisa AI Workflow Template",
     "description": "Square cover art. The aspect ratio is the requirement here — every platform crops to it, so generating anything else creates work.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -1367,7 +1367,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/animate-a-product-catalog-with-references",
-    "title": "Animate a Product Catalog with References — NodeTool AI Workflow Template",
+    "title": "Animate a Product Catalog with References — Wisa AI Workflow Template",
     "description": "Turn a product catalog into product videos made from reference images. Each row's own photo is image 1, and an optional background and decoration image follow it for the whole range. The prompt is filled from that row's columns, and its role placeholders become image 1, image 2 and image 3.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -1748,7 +1748,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/animate-a-product-catalog",
-    "title": "Animate a Product Catalog — NodeTool AI Workflow Template",
+    "title": "Animate a Product Catalog — Wisa AI Workflow Template",
     "description": "Turn a product catalog into product videos. Each row's own photo is animated with image-to-video, and the prompt is filled from that row's columns, so a whole range of products shares one camera move and light while every clip stays true to its product.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -2094,7 +2094,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/assemble-a-ugc-product-video",
-    "title": "Assemble a UGC Product Video — NodeTool AI Workflow Template",
+    "title": "Assemble a UGC Product Video — Wisa AI Workflow Template",
     "description": "Keep the creator on camera for the full vertical testimonial and place the product demonstration over her as a silent picture-in-picture proof moment.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -2199,7 +2199,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/audio-to-image",
-    "title": "Audio To Image — NodeTool AI Workflow Template",
+    "title": "Audio To Image — Wisa AI Workflow Template",
     "description": "Speak an image into existence: no keyboard needed. A speech-to-text model transcribes your audio, then an image model renders the description as an image — the whole pipeline runs from a single voice note.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -2309,7 +2309,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/b-roll-reel-from-a-brief",
-    "title": "B-Roll Reel from a Brief — NodeTool AI Workflow Template",
+    "title": "B-Roll Reel from a Brief — Wisa AI Workflow Template",
     "description": "One line of direction becomes a two-shot b-roll reel. Prompt nodes expand the brief into a wide establishing shot and a matching detail shot, text-to-video renders both, and a crossfade cuts them together. Two paid video generations per run.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -2501,7 +2501,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/brand-asset-generator",
-    "title": "Brand Asset Generator — NodeTool AI Workflow Template",
+    "title": "Brand Asset Generator — Wisa AI Workflow Template",
     "description": "Turn a brand name and vibe into a whole social kit in one run: the graph fans out to two branches at once — a streamed gallery of four on-brand, text-overlaid social images (Instagram, LinkedIn, X, product launch) and a one-page brand brief (voice, palette, tagline options). Differentiator: structured multi-asset outputs from a single fan-out graph. Each model step uses your default model for its type, and the image steps are paid.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -2813,7 +2813,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/brand-review-for-a-batch-of-ad-images",
-    "title": "Brand Review for a Batch of Ad Images — NodeTool AI Workflow Template",
+    "title": "Brand Review for a Batch of Ad Images — Wisa AI Workflow Template",
     "description": "Write four ad variations from one brief, render each, and check every image against your brand guidelines. Approved and rejected images land in separate lists, with one review note per image.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -3045,7 +3045,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/brand-review-for-an-ad-image",
-    "title": "Brand Review for an Ad Image — NodeTool AI Workflow Template",
+    "title": "Brand Review for an Ad Image — Wisa AI Workflow Template",
     "description": "Generate one ad image, then have a language model check it against your brand guidelines. Only an approved image reaches the Approved output, and the review note says why.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -3205,7 +3205,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/brand-review-for-an-ad-video",
-    "title": "Brand Review for an Ad Video — NodeTool AI Workflow Template",
+    "title": "Brand Review for an Ad Video — Wisa AI Workflow Template",
     "description": "Generate a short ad clip, then have a language model check frames from the start, middle and end against your brand guidelines. Only an approved clip reaches the Approved output.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -3365,14 +3365,14 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/brand-a-ugc-product-video",
-    "title": "Brand a UGC Product Video — NodeTool AI Workflow Template",
-    "description": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable NodeTool timeline with MORROW motion graphics, and renders the finished video.",
+    "title": "Brand a UGC Product Video — Wisa AI Workflow Template",
+    "description": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable Wisa timeline with MORROW motion graphics, and renders the finished video.",
     "priority": 0.3,
     "changeFrequency": "monthly",
     "indexable": false,
     "slug": "brand-a-ugc-product-video",
     "name": "Brand a UGC Product Video",
-    "summary": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable NodeTool timeline with MORROW motion graphics, and renders the finished video.",
+    "summary": "Turn one continuous vertical creator clip into a polished branded reel. The workflow extracts the native audio, transcribes it with word timestamps, groups the words into short animated phrases, builds an editable Wisa timeline with MORROW motion graphics, and renders the finished video.",
     "tags": [
       "video",
       "marketing",
@@ -3630,7 +3630,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/bring-a-still-to-life",
-    "title": "Bring a Still to Life — NodeTool AI Workflow Template",
+    "title": "Bring a Still to Life — Wisa AI Workflow Template",
     "description": "Turn one image into a short moving shot. The brief forbids restyling so the model may move the camera and add atmosphere but not redraw the subject - the same constraint the product templates rely on.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -3760,7 +3760,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/camera-move-contact-sheet",
-    "title": "Camera Move Contact Sheet — NodeTool AI Workflow Template",
+    "title": "Camera Move Contact Sheet — Wisa AI Workflow Template",
     "description": "Batch-render one still image across six camera movements — dolly in, crane up, orbit left, crash zoom in, pull back reveal, and low-angle hero rise — so you can compare coverage side by side before committing to a hero take. Estimated cost is about $1.80 for six 5-second clips on fal at provider list price, or $0 locally with Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -3952,7 +3952,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/camera-move",
-    "title": "Camera Move — NodeTool AI Workflow Template",
+    "title": "Camera Move — Wisa AI Workflow Template",
     "description": "Animate a still photo with one of 30 named camera movements — dolly in, crane up, orbit, crash zoom, FPV fly-through, or bullet time — at your chosen speed and duration. Estimated cost is about $0.30 to $0.85 per clip on fal at provider list price, or $0 locally with Wan 2.2 through ComfyUI or Wan2GP.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -4140,7 +4140,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/chapter-markers-for-a-long-recording",
-    "title": "Chapter Markers for a Long Recording — NodeTool AI Workflow Template",
+    "title": "Chapter Markers for a Long Recording — Wisa AI Workflow Template",
     "description": "Long audio is unnavigable without chapters. The model proposes the topic boundaries; you keep the ones that match how the conversation actually moved.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -4269,7 +4269,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/character-in-any-scene",
-    "title": "Character in Any Scene — NodeTool AI Workflow Template",
+    "title": "Character in Any Scene — Wisa AI Workflow Template",
     "description": "Place a reference character into a new environment while preserving facial identity and wardrobe, then animate the shot with a named camera move. Estimated cost is about $0.08 for the reference-guided still plus $0.35 to $0.85 for the video clip on fal, or $0 locally with Flux and Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -4495,14 +4495,14 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/chat-with-your-documents",
-    "title": "Chat With Your Documents — NodeTool AI Workflow Template",
-    "description": "Retrieval-augmented Q&A over your own documents. Index a small knowledge base into a vector collection, pull the passages matching a search keyword, and get a Markdown answer that cites its sources and refuses to guess when the answer isn't in the docs. NodeTool's first RAG example. The answer step uses your default language model; the collection is configured for Ollama nomic-embed-text embeddings.",
+    "title": "Chat With Your Documents — Wisa AI Workflow Template",
+    "description": "Retrieval-augmented Q&A over your own documents. Index a small knowledge base into a vector collection, pull the passages matching a search keyword, and get a Markdown answer that cites its sources and refuses to guess when the answer isn't in the docs. Wisa's first RAG example. The answer step uses your default language model; the collection is configured for Ollama nomic-embed-text embeddings.",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,
     "slug": "chat-with-your-documents",
     "name": "Chat With Your Documents",
-    "summary": "Retrieval-augmented Q&A over your own documents. Index a small knowledge base into a vector collection, pull the passages matching a search keyword, and get a Markdown answer that cites its sources and refuses to guess when the answer isn't in the docs. NodeTool's first RAG example. The answer step uses your default language model; the collection is configured for Ollama nomic-embed-text embeddings.",
+    "summary": "Retrieval-augmented Q&A over your own documents. Index a small knowledge base into a vector collection, pull the passages matching a search keyword, and get a Markdown answer that cites its sources and refuses to guess when the answer isn't in the docs. Wisa's first RAG example. The answer step uses your default language model; the collection is configured for Ollama nomic-embed-text embeddings.",
     "tags": [
       "rag",
       "vectorstore",
@@ -4797,7 +4797,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/circles-and-lines",
-    "title": "Circles and Lines — NodeTool AI Workflow Template",
+    "title": "Circles and Lines — Wisa AI Workflow Template",
     "description": "An orbital poster drawn from circles, ellipses and lines in one Code node. The array order is the paint order, so the planets pass in front of the sun.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -4885,7 +4885,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/clean-up-a-rough-voice-recording",
-    "title": "Clean Up a Rough Voice Recording — NodeTool AI Workflow Template",
+    "title": "Clean Up a Rough Voice Recording — Wisa AI Workflow Template",
     "description": "The repair chain for a recording made in a real room: gate the noise floor, cut the rumble below speech, even out the level, then stop it clipping. Every step is cheap and local — no model involved.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -5033,7 +5033,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/clip-on-kie",
-    "title": "Clip on Kie — NodeTool AI Workflow Template",
+    "title": "Clip on Kie — Wisa AI Workflow Template",
     "description": "Generate a short clip on a Kie video model. The Kie counterpart to Single Shot from a Line - useful for comparing what the same direction yields across providers before committing a template to one.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -5122,7 +5122,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/cold-outreach-co-pilot",
-    "title": "Cold Outreach Co-Pilot — NodeTool AI Workflow Template",
+    "title": "Cold Outreach Co-Pilot — Wisa AI Workflow Template",
     "description": "An autonomous agent researches a prospect on the web and drafts a personalized cold email — opening with a real, specific detail — as structured fields (subject, body, follow-up) instead of one prose blob, ready to drop straight into a CRM or email tool.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -5189,7 +5189,7 @@ export const templateEntries: TemplateEntry[] = [
           "x": 0,
           "y": 1491,
           "width": 280,
-          "subtitle": "We build NodeTool - a Creative AI workspace."
+          "subtitle": "We build Wisa - a Creative AI workspace."
         },
         {
           "id": "objective",
@@ -5326,7 +5326,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/color-boost-video",
-    "title": "Color Boost Video — NodeTool AI Workflow Template",
+    "title": "Color Boost Video — Wisa AI Workflow Template",
     "description": "Grade a video by splitting it into frames, applying exposure/contrast and saturation/vibrance adjustments per frame, then reassembling the result — differentiator: bring your own clip and a single Grading Intensity slider drives the saturation pass live, no per-node tweaking.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -5501,7 +5501,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/compose-directed-campaign-formats",
-    "title": "Compose Directed Campaign Formats — NodeTool AI Workflow Template",
+    "title": "Compose Directed Campaign Formats — Wisa AI Workflow Template",
     "description": "Lay one accepted hero out as finished 4:5 and 9:16 ads, as PNGs and editable SVGs, then export a portable campaign record. Ships with a sample hero and contract.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -5910,7 +5910,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/concept-art-iteration-board",
-    "title": "Concept Art Iteration Board — NodeTool AI Workflow Template",
+    "title": "Concept Art Iteration Board — Wisa AI Workflow Template",
     "description": "Fan one creative brief into a gallery of concept-art variations. An art-director agent turns your brief, style, and mood into a detailed direction, then a list generator writes N distinct image prompts that all render into an append-style variant gallery. Differentiator: one run, many on-brief variations you can compare side by side and regenerate. Each model step uses your default model for its type, or the one you pick on the node.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -6136,7 +6136,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/concept-art-then-a-moving-version",
-    "title": "Concept Art, Then a Moving Version — NodeTool AI Workflow Template",
+    "title": "Concept Art, Then a Moving Version — Wisa AI Workflow Template",
     "description": "Design the frame first, then animate the one you kept. Committing to a still before paying for video is the cheapest way to work — video calls cost many times an image.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -6247,7 +6247,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/consistent-cast-storyboard",
-    "title": "Consistent Cast Storyboard — NodeTool AI Workflow Template",
+    "title": "Consistent Cast Storyboard — Wisa AI Workflow Template",
     "description": "Direct a 6-shot narrative storyboard around a locked character entity, render every shot still and motion clip with identity preservation, and assemble the cut onto a multi-track timeline. Estimated cost is about $2.50 to $5.00 for a 6-shot board on fal at provider list price, or $0 locally with Ollama, Flux, and Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -6526,7 +6526,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/cut-out-the-subject",
-    "title": "Cut Out the Subject — NodeTool AI Workflow Template",
+    "title": "Cut Out the Subject — Wisa AI Workflow Template",
     "description": "Strip an image down to its subject on transparency, ready to composite over any background. The usual first step for a product cut-out or a cast of characters that has to sit on brand colour.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -6614,7 +6614,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/cut-a-landscape-clip-for-vertical",
-    "title": "Cut a Landscape Clip for Vertical — NodeTool AI Workflow Template",
+    "title": "Cut a Landscape Clip for Vertical — Wisa AI Workflow Template",
     "description": "Footage arrives 16:9 and the channel wants 9:16. Resizing to the vertical frame is the unglamorous step between having a film and being able to post it.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -6702,7 +6702,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/cut-a-product-out-of-its-background",
-    "title": "Cut a Product Out of Its Background — NodeTool AI Workflow Template",
+    "title": "Cut a Product Out of Its Background — Wisa AI Workflow Template",
     "description": "Remove the background and adjust edge softness without blurring the product. Set edge softness to 0 to keep the original cutout.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -6877,7 +6877,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/data-generator",
-    "title": "Data Generator — NodeTool AI Workflow Template",
+    "title": "Data Generator — Wisa AI Workflow Template",
     "description": "Turn a one-line topic into a structured dataset — define the columns once, get validated rows back instead of paragraphs of prose.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -7006,7 +7006,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/direct-a-short-film",
-    "title": "Direct a Short Film — NodeTool AI Workflow Template",
+    "title": "Direct a Short Film — Wisa AI Workflow Template",
     "description": "Type a brief, get a cut film. A language model directs — it writes the screenplay, the shot list and the narration — then each shot is filmed and the clips are assembled into a timeline and rendered.\n\nTwo video models, not one, and that is deliberate: shot 1 has nothing to seed from so it is text-to-video, while every later shot is seeded from the previous clip's last frame for continuity, which is image-to-video. Some providers publish those as separate model ids, so Continuation Model carries the second. On a provider where one id does both you can leave it empty.\n\nCost scales with shot count and with the video models you pick. Text costs pennies.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -7205,7 +7205,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/directed-film-to-timeline",
-    "title": "Directed Film to Timeline — NodeTool AI Workflow Template",
+    "title": "Directed Film to Timeline — Wisa AI Workflow Template",
     "description": "Turn a one-line brief into an editable rough cut. A Director agent writes a screenplay of shots, each shot is fanned out into a prompt and generated as a clip, then all clips are collected, appended to a timeline sequence, and rendered to a single video you can keep editing.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -7400,7 +7400,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/draw-a-badge-in-svg",
-    "title": "Draw a Badge in SVG — NodeTool AI Workflow Template",
+    "title": "Draw a Badge in SVG — Wisa AI Workflow Template",
     "description": "Draw a gold release seal from SVG paths, circles and rotated letters instead of generating an image. Every shape stays editable, with no regeneration and no resampling.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -7488,7 +7488,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/dub-a-video-into-5-languages",
-    "title": "Dub a Video into 5 Languages — NodeTool AI Workflow Template",
+    "title": "Dub a Video into 5 Languages — Wisa AI Workflow Template",
     "description": "Extract speech from a source video, transcribe it, translate the spoken phrasing into five target languages in parallel, synthesize each localized voice track, and re-sync the speaker's lips for every language. Estimated cost is about $0.45 per language on fal at provider list price.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -7747,7 +7747,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/dungeon-and-ruins-starter-pack",
-    "title": "Dungeon and Ruins Starter Pack — NodeTool AI Workflow Template",
+    "title": "Dungeon and Ruins Starter Pack — Wisa AI Workflow Template",
     "description": "Low-poly dungeon models for adventure games: modular stone rooms, doors, gates, traps, torches, tombs and treasure. Includes seven animation clips. Run to expose each GLB as a named output. No provider or API key required.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -8164,7 +8164,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/edit-a-still-with-words",
-    "title": "Edit a Still with Words — NodeTool AI Workflow Template",
+    "title": "Edit a Still with Words — Wisa AI Workflow Template",
     "description": "Change an image by describing the change. The model edits in place rather than regenerating, so composition and subject survive - the instruction should name what to alter and leave the rest unsaid.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -8308,7 +8308,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/editorial-still-from-a-line",
-    "title": "Editorial Still from a Line — NodeTool AI Workflow Template",
+    "title": "Editorial Still from a Line — Wisa AI Workflow Template",
     "description": "One line of subject text becomes a finished editorial photograph. A Template node holds the house look so the caller only supplies the subject. Billed per image.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -8417,7 +8417,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/effects-gallery",
-    "title": "Effects Gallery — NodeTool AI Workflow Template",
+    "title": "Effects Gallery — Wisa AI Workflow Template",
     "description": "Apply one of 17 visual effects presets — levitation, glass shatter, liquid chrome melt, slow-motion embers, frost freeze, balloon inflate, or floral explosion — to any product or subject photo. Estimated cost is about $0.30 to $0.85 per clip on fal at provider list price, or $0 locally with Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -8565,7 +8565,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/every-hour-on-the-hour",
-    "title": "Every Hour, On the Hour — NodeTool AI Workflow Template",
+    "title": "Every Hour, On the Hour — Wisa AI Workflow Template",
     "description": "A clock, and the two numbers a schedule actually needs: which tick this is, and when it fired. Set `interval_seconds` and the trigger emits on its own — no input, no caller. Everything downstream of it becomes a cron job. Leave `max_events` at 0 to run forever, or set it to stop after N.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -8670,7 +8670,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/explainer-clip-from-a-paragraph",
-    "title": "Explainer Clip from a Paragraph — NodeTool AI Workflow Template",
+    "title": "Explainer Clip from a Paragraph — Wisa AI Workflow Template",
     "description": "A paragraph of explanation becomes narration and a matching visual. The agent writes the shot description, so the picture follows the words rather than being prompted separately and drifting from them.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -8826,7 +8826,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/five-headlines-for-a-landing-page",
-    "title": "Five Headlines for a Landing Page — NodeTool AI Workflow Template",
+    "title": "Five Headlines for a Landing Page — Wisa AI Workflow Template",
     "description": "Headline variants for a test. Asking for a stated angle per line makes the set genuinely different rather than five rewordings of the first idea.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -8915,7 +8915,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/flashcard-generator",
-    "title": "Flashcard Generator — NodeTool AI Workflow Template",
+    "title": "Flashcard Generator — Wisa AI Workflow Template",
     "description": "Generate study flashcards as structured front/back card objects, then compute a study plan from them: no repeated questions, categories interleaved, and a review schedule per card.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -9083,7 +9083,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/generate-a-native-audio-ugc-testimonial",
-    "title": "Generate a Native-Audio UGC Testimonial — NodeTool AI Workflow Template",
+    "title": "Generate a Native-Audio UGC Testimonial — Wisa AI Workflow Template",
     "description": "Turn creator and product references plus one short script into a continuous 15-second testimonial with native voice and lip-sync.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -9266,7 +9266,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/generate-then-upscale-a-poster",
-    "title": "Generate then Upscale a Poster — NodeTool AI Workflow Template",
+    "title": "Generate then Upscale a Poster — Wisa AI Workflow Template",
     "description": "Generate small and cheap, then pay for resolution only on the frame you keep. Iterating at 1K and upscaling once at the end costs a fraction of generating every draft at full size.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -9375,7 +9375,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/hacker-news-agent",
-    "title": "Hacker News Agent — NodeTool AI Workflow Template",
+    "title": "Hacker News Agent — Wisa AI Workflow Template",
     "description": "Scrape the Hacker News front page and get a topic-filtered digest written directly as Markdown — no separate formatting step.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -9486,7 +9486,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/hook-and-thumbnail-factory",
-    "title": "Hook & Thumbnail Factory — NodeTool AI Workflow Template",
+    "title": "Hook & Thumbnail Factory — Wisa AI Workflow Template",
     "description": "One video topic in, a full thumbnail pack out: scroll-stopping hook lines plus a color-graded, ready-to-post thumbnail for each. The differentiator is the fan-out — one hook stream drives a whole gallery of matching images in a single run.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -9753,7 +9753,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/how-long-is-this-transcript",
-    "title": "How Long Is This Transcript — NodeTool AI Workflow Template",
+    "title": "How Long Is This Transcript — Wisa AI Workflow Template",
     "description": "Transcribe a clip and count the tokens. Worth knowing before you feed a transcript to a model that bills per token or caps context.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -9882,7 +9882,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/image-enhance",
-    "title": "Image Enhance — NodeTool AI Workflow Template",
+    "title": "Image Enhance — Wisa AI Workflow Template",
     "description": "A live photo editor: four GPU filters chained into one pipeline, each exposing a numeric property the app binds to a slider. Drag Denoise, Brightness, Contrast, Saturation, and Sharpen and the preview updates in place — the filters run in-browser, so there is no model, no API key, and no per-run cost.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -10031,7 +10031,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/image-to-audio-story",
-    "title": "Image To Audio Story — NodeTool AI Workflow Template",
+    "title": "Image To Audio Story — Wisa AI Workflow Template",
     "description": "Upload any photo and a vision agent narrates a spoken story about it — one image in, one audio clip out",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -10141,7 +10141,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/image-to-video-animation",
-    "title": "Image to Video Animation — NodeTool AI Workflow Template",
+    "title": "Image to Video Animation — Wisa AI Workflow Template",
     "description": "Generate a high-quality still from text, then animate it into a short cinematic clip. The animation step costs more per run than image-only templates.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -10327,7 +10327,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/lens-and-look",
-    "title": "Lens and Look — NodeTool AI Workflow Template",
+    "title": "Lens and Look — Wisa AI Workflow Template",
     "description": "Dial focal length (14mm to 135mm, macro, or anamorphic), aperture depth of field, film stock grain, and camera motion before generating a keyframe still and its animated shot. Estimated cost is about $0.05 for the keyframe plus $0.35 to $0.85 for the clip on fal, or $0 locally with Flux and Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -10572,7 +10572,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/lip-sync-a-clip-to-a-voice-track",
-    "title": "Lip-sync a Clip to a Voice Track — NodeTool AI Workflow Template",
+    "title": "Lip-sync a Clip to a Voice Track — Wisa AI Workflow Template",
     "description": "Sync your presenter clip to a voice track you already have. The audio is levelled and its edges are softened first. Lip-sync is billed per second of footage.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -10741,7 +10741,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/localise-a-script-and-revoice-it",
-    "title": "Localise a Script and Revoice It — NodeTool AI Workflow Template",
+    "title": "Localise a Script and Revoice It — Wisa AI Workflow Template",
     "description": "Translate a script into Spanish, generate speech, and even out the volume. Short fades soften the start and end without changing the timing.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -10911,7 +10911,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/localized-explainer",
-    "title": "Localized Explainer — NodeTool AI Workflow Template",
+    "title": "Localized Explainer — Wisa AI Workflow Template",
     "description": "One brief, one narrator and one approved b-roll board become an explainer in every language you list. WriteScript writes the words with the narrator as its cast, VoiceScript pays only for the lines whose text moved, and the board is read and never written — its stills become the picture under the voiceover.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -11217,7 +11217,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/low-poly-adventure-starter-pack",
-    "title": "Low-poly Adventure Starter Pack — NodeTool AI Workflow Template",
+    "title": "Low-poly Adventure Starter Pack — Wisa AI Workflow Template",
     "description": "Low-poly woodland models for adventure games: a ranger, an animated slime, trees, camp props, treasure and modular scenery. Run to expose each GLB as a named output. No provider or API key required.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -11634,7 +11634,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/low-poly-seaside-starter-pack",
-    "title": "Low-poly Seaside Starter Pack — NodeTool AI Workflow Template",
+    "title": "Low-poly Seaside Starter Pack — Wisa AI Workflow Template",
     "description": "Low-poly coastal models for games: boats, dock pieces, a lighthouse, a beach hut, fishing props and shore collectibles. Run to expose each GLB as a named output. No provider or API key required.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -12051,7 +12051,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/master-a-voice-track",
-    "title": "Master a Voice Track — NodeTool AI Workflow Template",
+    "title": "Master a Voice Track — Wisa AI Workflow Template",
     "description": "The three-stage chain a voice gets before it ships: compress to even out the peaks, lift the level, then limit so nothing clips. Order matters — limiting first would leave nothing for the compressor.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -12179,7 +12179,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/meeting-transcript-summarizer",
-    "title": "Meeting Transcript Summarizer — NodeTool AI Workflow Template",
+    "title": "Meeting Transcript Summarizer — Wisa AI Workflow Template",
     "description": "Summarize a meeting from a recording or a pasted transcript — either input works, and action items come back as structured rows instead of another paragraph to scan.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -12464,7 +12464,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/model-arena",
-    "title": "Model Arena — NodeTool AI Workflow Template",
+    "title": "Model Arena — Wisa AI Workflow Template",
     "description": "One brief, three frontier models, answered side by side, then a fourth model judges them blind. The same prompt fans out to three model lanes in a single pass, each answering in the same structure. A judge reads the three answers as A, B and C without knowing which model wrote which, scores them against a fixed rubric, and names a winner. Swap the model on any lane, or the judge, to build your own bracket.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -12727,7 +12727,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/moodboard-frame-from-a-theme",
-    "title": "Moodboard Frame from a Theme — NodeTool AI Workflow Template",
+    "title": "Moodboard Frame from a Theme — Wisa AI Workflow Template",
     "description": "One frame of a moodboard, generated from a described direction. Cheap enough to run a dozen times and pick, which is how moodboards actually get made.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -12816,7 +12816,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/movie-posters",
-    "title": "Movie Posters — NodeTool AI Workflow Template",
+    "title": "Movie Posters — Wisa AI Workflow Template",
     "description": "Turn a title, genre, and visual style into finished theatrical one-sheet posters. An art-direction agent first writes a key-art brief (positioning, palette, typography), which drives every generated poster — the differentiator is the agent-authored creative strategy, not a raw prompt.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -13117,7 +13117,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/movie-trailer-generator",
-    "title": "Movie Trailer Generator — NodeTool AI Workflow Template",
+    "title": "Movie Trailer Generator — Wisa AI Workflow Template",
     "description": "Type a single logline and get back a cinematic teaser. The Director node writes the storyboard — a screenplay of shots with camera direction and one style bible — Screenplay Shots turns each shot into an image prompt, and the frames are rendered, animated, and cut together. Cost note: each shot runs through image-to-video, which is usually metered per second of generated video and is the most expensive step in the pipeline. A 6-shot trailer makes 6 video generations.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -13355,7 +13355,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/music-video-visualizer",
-    "title": "Music Video Visualizer — NodeTool AI Workflow Template",
+    "title": "Music Video Visualizer — Wisa AI Workflow Template",
     "description": "Turn a track into a sequence of AI visuals. Read the lyrics, generate matching scenes, fit each frame to 720p, and time the sequence to the audio.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -13846,7 +13846,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/name-a-file-from-its-narration",
-    "title": "Name a File from Its Narration — NodeTool AI Workflow Template",
+    "title": "Name a File from Its Narration — Wisa AI Workflow Template",
     "description": "Transcribe a clip and turn the first words into a URL-safe slug. A small chain that shows speech becoming a filename rather than a document.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -13990,7 +13990,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/narrate-a-script",
-    "title": "Narrate a Script — NodeTool AI Workflow Template",
+    "title": "Narrate a Script — Wisa AI Workflow Template",
     "description": "Turn written copy into a voice track. Pair it with Score a Silent Clip to build a narrated cut from text alone. Billed per character.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -14079,7 +14079,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/narration-with-a-music-bed",
-    "title": "Narration with a Music Bed — NodeTool AI Workflow Template",
+    "title": "Narration with a Music Bed — Wisa AI Workflow Template",
     "description": "Voice a script over a quiet music bed. Match the music to the voiceover and fade the start and finish.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -14358,7 +14358,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/per-sku-ad-factory",
-    "title": "Per-SKU Ad Factory — NodeTool AI Workflow Template",
+    "title": "Per-SKU Ad Factory — Wisa AI Workflow Template",
     "description": "One approved board becomes one ad per product. CreateEntity upserts the SKU's entity on its stock code, RecastStoryboard copies the board onto it and keeps every frame whose prompt did not change, the render nodes pay only for the stale ones, and the assembled cut inherits the template's titles and music before the overlay is filled with this product's name and price. Run it once per SKU — from a CSV loop, a webhook, or by hand.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -14695,7 +14695,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/photo-enhancement-suite",
-    "title": "Photo Enhancement Suite — NodeTool AI Workflow Template",
+    "title": "Photo Enhancement Suite — Wisa AI Workflow Template",
     "description": "Batch-enhance a list of photos through a fixed retouch chain — auto-contrast, color, sharpening, and an AI cinematic-grade pass — with no folder path required, just drop images in.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -14955,7 +14955,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/platformer-playground-starter-pack",
-    "title": "Platformer Playground Starter Pack — NodeTool AI Workflow Template",
+    "title": "Platformer Playground Starter Pack — Wisa AI Workflow Template",
     "description": "Low-poly playground models for platform games: floating islands, platforms, spring pads, checkpoints, switches, hazards and collectibles. Includes nine animation clips. Run to expose each GLB as a named output. No provider or API key required.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -15372,7 +15372,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/podcast-episode-to-show-notes",
-    "title": "Podcast Episode to Show Notes — NodeTool AI Workflow Template",
+    "title": "Podcast Episode to Show Notes — Wisa AI Workflow Template",
     "description": "The job every podcast has and nobody enjoys. Transcribe, then write the notes — summary, topic bullets, and the resources mentioned.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -15501,7 +15501,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/podcast-repurposing-studio",
-    "title": "Podcast Repurposing Studio — NodeTool AI Workflow Template",
+    "title": "Podcast Repurposing Studio — Wisa AI Workflow Template",
     "description": "Drop in one podcast episode and ship the whole content pack: episode titles and show notes, a newsletter edition, five social posts, and quote cards rendered as square images. It transcribes once; four writer branches fan out from the transcript.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -15875,7 +15875,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/pokemon-maker",
-    "title": "Pokemon Maker — NodeTool AI Workflow Template",
+    "title": "Pokemon Maker — Wisa AI Workflow Template",
     "description": "Turn any mix of real animals into a gallery of original collectible creatures. A style dropdown restyles the whole batch, so one Run yields four cohesive variant designs instead of a single image.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -16025,7 +16025,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/poster-on-kie",
-    "title": "Poster on Kie — NodeTool AI Workflow Template",
+    "title": "Poster on Kie — Wisa AI Workflow Template",
     "description": "Generate a poster-style image on a Kie model that you pick on \"Render\". Kie fronts several model families behind one key, so this is the shortest path to checking a Kie credential actually works.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -16114,7 +16114,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/private-assistant",
-    "title": "Private Assistant — NodeTool AI Workflow Template",
+    "title": "Private Assistant — Wisa AI Workflow Template",
     "description": "Ask questions about your own notes and documents — fully local, no API keys. It is meant to run on a local Ollama model, so the text never leaves your machine. Requires Ollama running with a model pulled, such as llama3.2 (`ollama pull llama3.2`), picked on the agent node.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -16259,7 +16259,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/product-mockup-generator",
-    "title": "Product Mockup Generator — NodeTool AI Workflow Template",
+    "title": "Product Mockup Generator — Wisa AI Workflow Template",
     "description": "Turn one product photo into a whole set of polished lifestyle mockups. An LLM art-director designs a varied shot list from your product description, then an image-to-image step composites your product photo into each scene, finished with a brightness/contrast polish. Differentiator: the model invents the scenes, so a single input fans out into a coordinated mockup set — not one prompt, one image.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -16583,7 +16583,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/product-spot-from-text",
-    "title": "Product Spot from Text — NodeTool AI Workflow Template",
+    "title": "Product Spot from Text — Wisa AI Workflow Template",
     "description": "Turn a product description into a short commercial spot — no photo needed. A prompt assembles a studio hero-shot brief, an image step renders the still, then an image-to-video step animates that exact frame following only the camera notes. Cost note: the animation step is billed per second of output, so this costs more per run than an image-only template.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -16762,7 +16762,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/product-url-to-cgi-commercial",
-    "title": "Product URL to CGI Commercial — NodeTool AI Workflow Template",
+    "title": "Product URL to CGI Commercial — Wisa AI Workflow Template",
     "description": "Scrape a live product page URL to extract its form factor, materials, and brand palette, generate a studio packshot keyframe, and animate a directed CGI-style tabletop commercial shot. Estimated cost is about $0.08 for the studio packshot plus $0.35 to $0.85 for the motion clip on fal, or $0 locally with Ollama, Flux, and Wan 2.2.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -17001,7 +17001,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/product-url-to-ugc-ad",
-    "title": "Product URL to UGC Ad — NodeTool AI Workflow Template",
+    "title": "Product URL to UGC Ad — Wisa AI Workflow Template",
     "description": "Paste a product page URL to extract its headline, value props, and proof points, write a 15-second spoken creator script, synthesize the voiceover, and lip-sync a creator portrait into a vertical UGC ad. Estimated cost is about $0.45 to $1.10 per ad on fal at provider list price.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -17253,7 +17253,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/product-video-generator",
-    "title": "Product Video Generator — NodeTool AI Workflow Template",
+    "title": "Product Video Generator — Wisa AI Workflow Template",
     "description": "Turn a campaign brief, audience, features, and a product photo into a realistic 16:9 launch video — an agent writes the motion prompt, then an image-to-video model animates the shot. Cost note: the video step is a paid generation, so this run costs noticeably more than an image-only template.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -17444,14 +17444,14 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/prompt-template",
-    "title": "Prompt Template — NodeTool AI Workflow Template",
-    "description": "The starter pattern behind almost every NodeTool workflow: typed inputs fill a reusable prompt template, an LLM answers it, the output renders. Explains a topic for any audience — swap the prompt to reuse the pattern for anything.",
+    "title": "Prompt Template — Wisa AI Workflow Template",
+    "description": "The starter pattern behind almost every Wisa workflow: typed inputs fill a reusable prompt template, an LLM answers it, the output renders. Explains a topic for any audience — swap the prompt to reuse the pattern for anything.",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,
     "slug": "prompt-template",
     "name": "Prompt Template",
-    "summary": "The starter pattern behind almost every NodeTool workflow: typed inputs fill a reusable prompt template, an LLM answers it, the output renders. Explains a topic for any audience — swap the prompt to reuse the pattern for anything.",
+    "summary": "The starter pattern behind almost every Wisa workflow: typed inputs fill a reusable prompt template, an LLM answers it, the output renders. Explains a topic for any audience — swap the prompt to reuse the pattern for anything.",
     "tags": [
       "start",
       "beginner",
@@ -17573,7 +17573,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/propose-three-campaign-directions",
-    "title": "Propose Three Campaign Directions — NodeTool AI Workflow Template",
+    "title": "Propose Three Campaign Directions — Wisa AI Workflow Template",
     "description": "Validate one product brief and optional role-labelled reference, then propose exactly three written campaign directions before any image generation.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -17887,7 +17887,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/pull-a-still-from-a-clip",
-    "title": "Pull a Still from a Clip — NodeTool AI Workflow Template",
+    "title": "Pull a Still from a Clip — Wisa AI Workflow Template",
     "description": "Grab a single frame at a given timestamp - the quick way to get a thumbnail or a reference still out of footage you already have. Runs on your machine with the built-in media engine.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -17977,7 +17977,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/pull-the-quotable-lines-out-of-an-interview",
-    "title": "Pull the Quotable Lines Out of an Interview — NodeTool AI Workflow Template",
+    "title": "Pull the Quotable Lines Out of an Interview — Wisa AI Workflow Template",
     "description": "Five verbatim quotes, chosen for standing alone. Insisting on verbatim is what makes the output usable — a paraphrased quote is worse than none.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -18106,7 +18106,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/put-a-product-on-a-studio-backdrop",
-    "title": "Put a Product on a Studio Backdrop — NodeTool AI Workflow Template",
+    "title": "Put a Product on a Studio Backdrop — Wisa AI Workflow Template",
     "description": "Remove the background, soften the cutout edge, and place the product in a new studio scene.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -18282,7 +18282,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/put-a-voice-over-a-music-bed",
-    "title": "Put a Voice Over a Music Bed — NodeTool AI Workflow Template",
+    "title": "Put a Voice Over a Music Bed — Wisa AI Workflow Template",
     "description": "Voice a script over a quiet music bed. Match the music to the voiceover and fade the start and finish.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -18554,7 +18554,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/read-a-product-catalog",
-    "title": "Read a Product Catalog — NodeTool AI Workflow Template",
+    "title": "Read a Product Catalog — Wisa AI Workflow Template",
     "description": "Check a product catalog before you render it. Reads a CSV, finds the image and name columns, and fills the video prompt template for every row, so a wrong column or a missing image shows before any video is paid for.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -18743,7 +18743,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/relight-a-product-for-a-seasonal-campaign",
-    "title": "Relight a Product for a Seasonal Campaign — NodeTool AI Workflow Template",
+    "title": "Relight a Product for a Seasonal Campaign — Wisa AI Workflow Template",
     "description": "Same product, different season, no reshoot. Relighting keeps the geometry and materials and changes only where the light comes from.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -18832,7 +18832,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/render-a-directed-campaign-hero",
-    "title": "Render a Directed Campaign Hero — NodeTool AI Workflow Template",
+    "title": "Render a Directed Campaign Hero — Wisa AI Workflow Template",
     "description": "Select one captured direction deterministically, edit the product reference into a 16:9 hero, and emit its creative contract only after the image succeeds.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -19017,7 +19017,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/reopen-a-directed-campaign",
-    "title": "Reopen a Directed Campaign — NodeTool AI Workflow Template",
+    "title": "Reopen a Directed Campaign — Wisa AI Workflow Template",
     "description": "Validate a portable schema-version-1 campaign record and restore its accepted original and optional revision without calling a model.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -19805,7 +19805,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/research-agent",
-    "title": "Research Agent — NodeTool AI Workflow Template",
+    "title": "Research Agent — Wisa AI Workflow Template",
     "description": "Give it a topic and an audience; the agent runs real web searches, opens the best sources, and streams back a cited markdown briefing. Differentiator: genuine multi-step tool use (search + browse) with inline citations — not a single prompt call.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -19936,7 +19936,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/research-a-brand-from-its-website",
-    "title": "Research a Brand from Its Website — NodeTool AI Workflow Template",
+    "title": "Research a Brand from Its Website — Wisa AI Workflow Template",
     "description": "Paste a website and an agent researches the brand behind it: it opens the site with a browser, searches the web for what the site leaves out, and writes cited notes. An extractor turns the notes into a brand name, audience, voice, description and tagline that a brand kit can use. The researcher uses browser and web search tools. Pick a language model for the researcher and the extractor.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -20145,7 +20145,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/restyle-a-photo-as-an-illustration",
-    "title": "Restyle a Photo as an Illustration — NodeTool AI Workflow Template",
+    "title": "Restyle a Photo as an Illustration — Wisa AI Workflow Template",
     "description": "Keep the composition, change the medium. Strength is the dial: low preserves the photograph, high redraws it into something new.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -20234,7 +20234,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/revise-an-accepted-campaign-hero",
-    "title": "Revise an Accepted Campaign Hero — NodeTool AI Workflow Template",
+    "title": "Revise an Accepted Campaign Hero — Wisa AI Workflow Template",
     "description": "Apply one bounded revision to the accepted campaign hero while recording the exact change, preservation instructions, allowed response, and parent contract.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -20486,7 +20486,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/seo-content-engine",
-    "title": "SEO Content Engine — NodeTool AI Workflow Template",
+    "title": "SEO Content Engine — Wisa AI Workflow Template",
     "description": "One topic in, a keyword-targeted article batch out — each article lands as typed fields (title, meta description, keywords, body) instead of one markdown blob, ready to paste straight into a CMS. A strategist agent plans the topic cluster, a list generator turns it into briefs, and every brief becomes a full article with an editorial hero image.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -20828,7 +20828,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/sci-fi-game-model-starter-pack",
-    "title": "Sci-fi Game Model Starter Pack — NodeTool AI Workflow Template",
+    "title": "Sci-fi Game Model Starter Pack — Wisa AI Workflow Template",
     "description": "Reusable sci-fi GLB models: a scout robot with an idle animation, a drone, cargo, crystals, and modular station pieces. Run to expose each model as a named output. No provider or API key required.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -21198,7 +21198,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/sci-fi-outpost-expansion",
-    "title": "Sci-fi Outpost Expansion — NodeTool AI Workflow Template",
+    "title": "Sci-fi Outpost Expansion — Wisa AI Workflow Template",
     "description": "A matching sci-fi model pack with a rover, sentry turret, reactor, satellite dish, airlock and station props. Run to expose each GLB as a named output. No provider or API key required.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -21522,7 +21522,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/score-a-clip-from-its-own-mood",
-    "title": "Score a Clip from Its Own Mood — NodeTool AI Workflow Template",
+    "title": "Score a Clip from Its Own Mood — Wisa AI Workflow Template",
     "description": "The agent watches nothing — it reads your description of the mood and writes the music prompt. Splitting it this way means you can adjust the mood in words rather than re-describing the music.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -21672,7 +21672,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/score-a-silent-clip",
-    "title": "Score a Silent Clip — NodeTool AI Workflow Template",
+    "title": "Score a Silent Clip — Wisa AI Workflow Template",
     "description": "Generate a soundtrack to match your clip. Trim the music to the video length, normalise the volume, and add gentle fades before mixing.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -21917,7 +21917,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/script-to-narrated-clip",
-    "title": "Script to Narrated Clip — NodeTool AI Workflow Template",
+    "title": "Script to Narrated Clip — Wisa AI Workflow Template",
     "description": "The smallest complete video pipeline: a written line becomes a voice, and a described scene becomes footage, then the two are married. Generating the voice and the picture separately is what lets you re-record one without paying for the other.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -22063,7 +22063,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/script-to-screen",
-    "title": "Script to Screen — NodeTool AI Workflow Template",
+    "title": "Script to Screen — Wisa AI Workflow Template",
     "description": "Full production spine: a Director agent turns your brief into a direction document (characters, style bible, shot list, narration, music). A style frame anchors every keyframe for consistency, keyframes form a cheap storyboard you can approve before video spend, then each shot is animated, cut together, and mixed with voiceover and music.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -22562,7 +22562,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/shot-list-from-a-synopsis",
-    "title": "Shot List from a Synopsis — NodeTool AI Workflow Template",
+    "title": "Shot List from a Synopsis — Wisa AI Workflow Template",
     "description": "A synopsis becomes numbered shots with framing and duration — the document a generation pipeline can iterate over, where prose is not.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -22652,7 +22652,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/single-shot-from-a-line",
-    "title": "Single Shot from a Line — NodeTool AI Workflow Template",
+    "title": "Single Shot from a Line — Wisa AI Workflow Template",
     "description": "The smallest possible text-to-video graph: a line of direction, a template that adds the house look, one render. Useful as a smoke test for video credentials before running a template that bills several generations per run.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -22761,7 +22761,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/speak-a-line-then-trim-the-silence",
-    "title": "Speak a Line, Then Trim the Silence — NodeTool AI Workflow Template",
+    "title": "Speak a Line, Then Trim the Silence — Wisa AI Workflow Template",
     "description": "Synthesise speech and strip the dead air off both ends. TTS often leaves padding; RemoveSilence gives you a tight clip you can drop into a timeline.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -22870,7 +22870,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/spin-a-packshot-into-a-turntable-clip",
-    "title": "Spin a Packshot into a Turntable Clip — NodeTool AI Workflow Template",
+    "title": "Spin a Packshot into a Turntable Clip — Wisa AI Workflow Template",
     "description": "A still becomes motion for the product page. Image-to-video keeps the product identical and adds only the camera move, which a text-to-video model would not.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -22959,7 +22959,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/still-on-replicate",
-    "title": "Still on Replicate — NodeTool AI Workflow Template",
+    "title": "Still on Replicate — Wisa AI Workflow Template",
     "description": "Generate an image with a Replicate model rather than a fal one. Pick a Replicate model on Render. Same graph shape as the fal and Kie variants - swapping provider is a model-field change, not a rewrite, which is the point worth demonstrating.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -23048,7 +23048,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/subtitle-lines-from-a-script",
-    "title": "Subtitle Lines from a Script — NodeTool AI Workflow Template",
+    "title": "Subtitle Lines from a Script — Wisa AI Workflow Template",
     "description": "A finished script broken into numbered subtitle captions of at most two short lines, split at natural phrase boundaries.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -23157,7 +23157,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/subtitle-text-from-a-recording",
-    "title": "Subtitle Text from a Recording — NodeTool AI Workflow Template",
+    "title": "Subtitle Text from a Recording — Wisa AI Workflow Template",
     "description": "Transcribe, then break into subtitle-length lines. The line-length rule is what separates a subtitle file from a wall of text.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -23286,7 +23286,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/summarise-a-recorded-call",
-    "title": "Summarise a Recorded Call — NodeTool AI Workflow Template",
+    "title": "Summarise a Recorded Call — Wisa AI Workflow Template",
     "description": "The summary someone reads instead of listening again: what was decided, what is open, what happens next.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -23415,7 +23415,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/take-a-product-shot-to-print-resolution",
-    "title": "Take a Product Shot to Print Resolution — NodeTool AI Workflow Template",
+    "title": "Take a Product Shot to Print Resolution — Wisa AI Workflow Template",
     "description": "Upscale the approved product photo, then sharpen fine detail with an adjustable, light finishing pass. Set sharpness to 0 to disable it.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -23563,7 +23563,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/take-the-first-few-seconds-of-a-bed",
-    "title": "Take the First Few Seconds of a Bed — NodeTool AI Workflow Template",
+    "title": "Take the First Few Seconds of a Bed — Wisa AI Workflow Template",
     "description": "Generate music and slice a short section out of it. Cheaper than regenerating when you only need a sting rather than a full bed.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -23652,7 +23652,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/talking-avatar-from-a-photo-and-a-script",
-    "title": "Talking Avatar from a Photo and a Script — NodeTool AI Workflow Template",
+    "title": "Talking Avatar from a Photo and a Script — Wisa AI Workflow Template",
     "description": "Turn a single portrait photo and a written script into a lip-synced talking avatar video: synthesize and level the voice track, animate natural head movement from the portrait, and lock mouth shapes to the audio. Estimated cost is about $0.40 to $0.95 per clip on fal at provider list price.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -23880,7 +23880,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/three-ratios",
-    "title": "Three Ratios — NodeTool AI Workflow Template",
+    "title": "Three Ratios — Wisa AI Workflow Template",
     "description": "One approved cut, three deliverables. RetargetTimeline derives a new sequence per aspect ratio and never writes the source, so the trims and placements a person signed off carry over unchanged — only the frame moves. `cropped` names the clips the 9:16 crop cuts into, which is where a shot may need a board of its own.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -24079,7 +24079,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/top-down-native-asset-pack",
-    "title": "Top-down Native Asset Pack — NodeTool AI Workflow Template",
+    "title": "Top-down Native Asset Pack — Wisa AI Workflow Template",
     "description": "A native top-down game asset pack. LoadGameTemplate streams the slots; SlotPrompt sizes each asset request; each result is checked before StageGameAssets writes content-addressed candidates. Install selected bindings into a game revision to play them.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -24753,7 +24753,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/trailer-beats-from-a-premise",
-    "title": "Trailer Beats from a Premise — NodeTool AI Workflow Template",
+    "title": "Trailer Beats from a Premise — Wisa AI Workflow Template",
     "description": "The beat structure a trailer needs — hook, setup, escalation, turn, title card — written before any footage is paid for.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -24843,7 +24843,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/train-a-character",
-    "title": "Train a Character — NodeTool AI Workflow Template",
+    "title": "Train a Character — Wisa AI Workflow Template",
     "description": "Build a reusable character identity from a reference portrait, a trigger token, and a wardrobe descriptor, then generate a multi-angle character turnaround sheet ready for downstream storyboards or Flux LoRA fine-tuning. Estimated cost is about $0.05 to $0.15 for the turnaround sheet on fal (or ~$2 for a full Flux LoRA run), or $0 locally.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -25056,7 +25056,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/transcribe-audio",
-    "title": "Transcribe Audio — NodeTool AI Workflow Template",
+    "title": "Transcribe Audio — Wisa AI Workflow Template",
     "description": "Instant speech-to-text: drop in an audio clip, get a clean text transcript back — one step, auto-runs on upload.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25145,7 +25145,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/transcribe-a-clip",
-    "title": "Transcribe a Clip — NodeTool AI Workflow Template",
+    "title": "Transcribe a Clip — Wisa AI Workflow Template",
     "description": "Pull the spoken words out of a video. Audio is extracted locally, then transcribed. Note the provider choice: fal and Replicate both list speech-to-text models in their manifests, but neither provider implements the transcription capability, so those entries cannot execute. OpenAI, Gemini, HuggingFace, MiniMax and Together do implement it.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25254,7 +25254,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/translate-a-script-for-dubbing",
-    "title": "Translate a Script for Dubbing — NodeTool AI Workflow Template",
+    "title": "Translate a Script for Dubbing — Wisa AI Workflow Template",
     "description": "A spoken script translated into the language you name, kept close to the original length so the new voice track fits the same footage.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -25399,7 +25399,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/trim-a-clip",
-    "title": "Trim a Clip — NodeTool AI Workflow Template",
+    "title": "Trim a Clip — Wisa AI Workflow Template",
     "description": "Cut a clip down to an in and out point. `accurate` re-encodes so the cut lands on the exact frame instead of the nearest keyframe. Runs on your machine with the built-in media engine - no API key and no per-run cost.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25488,7 +25488,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/turn-a-logo-into-print-ready-vector",
-    "title": "Turn a Logo into Print-Ready Vector — NodeTool AI Workflow Template",
+    "title": "Turn a Logo into Print-Ready Vector — Wisa AI Workflow Template",
     "description": "A raster logo cannot be set on a billboard or embroidered. Tracing to SVG paths gives a mark that scales to any size a supplier asks for.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25576,7 +25576,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/turn-a-talk-into-a-blog-post",
-    "title": "Turn a Talk into a Blog Post — NodeTool AI Workflow Template",
+    "title": "Turn a Talk into a Blog Post — Wisa AI Workflow Template",
     "description": "Spoken delivery and written prose are different registers. The instruction to restructure rather than transcribe is what stops the output reading like a transcript with paragraphs.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25705,7 +25705,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/upscale-a-still",
-    "title": "Upscale a Still — NodeTool AI Workflow Template",
+    "title": "Upscale a Still — Wisa AI Workflow Template",
     "description": "Enlarge an image without the softness a plain resize gives you. An upscaling model reconstructs detail rather than interpolating it, which is what makes a 4x blow-up hold together in print. Billed per image.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25793,7 +25793,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/vectorize-a-generated-logo",
-    "title": "Vectorize a Generated Logo — NodeTool AI Workflow Template",
+    "title": "Vectorize a Generated Logo — Wisa AI Workflow Template",
     "description": "Generate a flat mark, then trace it to true vector art. Raster generators cannot produce clean vectors, so the two steps are separate: one model draws the shape, and a vectorizing model converts it to SVG paths that scale without resampling.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -25902,7 +25902,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/video-restyle-studio",
-    "title": "Video Restyle Studio — NodeTool AI Workflow Template",
+    "title": "Video Restyle Studio — Wisa AI Workflow Template",
     "description": "Repaint an existing clip in a new visual style while its motion stays put. A prompt node turns a short style note into a full restyle brief, then a video-to-video model applies it. Strength is the dial: low keeps the original read, high commits to the new look.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -26049,7 +26049,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/voice-a-script-in-two-voices",
-    "title": "Voice a Script in Two Voices — NodeTool AI Workflow Template",
+    "title": "Voice a Script in Two Voices — Wisa AI Workflow Template",
     "description": "A two-hander needs two voices. Synthesising each part separately and joining them is what lets you re-record one line without re-rendering the whole exchange.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -26189,7 +26189,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/watch-a-folder-act-on-what-lands",
-    "title": "Watch a Folder, Act on What Lands — NodeTool AI Workflow Template",
+    "title": "Watch a Folder, Act on What Lands — Wisa AI Workflow Template",
     "description": "A drop folder as an interface. Point `path` at a directory, narrow it with `patterns`, and the graph wakes whenever a matching file appears or changes — you get the event kind and the full path. The agent here just names what arrived; replace it with the work you actually want done on the file. `debounce_seconds` exists because editors write a file more than once.",
     "priority": 0.3,
     "changeFrequency": "monthly",
@@ -26294,7 +26294,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/widen-a-mono-voice",
-    "title": "Widen a Mono Voice — NodeTool AI Workflow Template",
+    "title": "Widen a Mono Voice — Wisa AI Workflow Template",
     "description": "Synthesise a mono voice and place it in a stereo field. Most TTS returns mono; anything mixed for stereo playback needs both channels.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -26403,7 +26403,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/workflow-as-a-tool",
-    "title": "Workflow As A Tool — NodeTool AI Workflow Template",
+    "title": "Workflow As A Tool — Wisa AI Workflow Template",
     "description": "Composition demo: an orchestrator agent delegates to two specialist sub-agents wired in as callable tools via control edges — Research gathers the facts, Copy Editor polishes the draft, and the manager decides when to call each. Shows how a self-contained unit of work becomes a tool another agent can invoke, all inside one graph.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -26545,7 +26545,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/write-a-listing-from-the-product-photo",
-    "title": "Write a Listing from the Product Photo — NodeTool AI Workflow Template",
+    "title": "Write a Listing from the Product Photo — Wisa AI Workflow Template",
     "description": "Hand the model the photograph rather than a description of it. Marketplace copy written from the actual image catches details a spec sheet omits — finish, proportion, what it sits next to.",
     "priority": 0.6,
     "changeFrequency": "monthly",
@@ -26635,7 +26635,7 @@ export const templateEntries: TemplateEntry[] = [
   },
   {
     "route": "/templates/write-the-prompt-then-make-the-image",
-    "title": "Write the Prompt, Then Make the Image — NodeTool AI Workflow Template",
+    "title": "Write the Prompt, Then Make the Image — Wisa AI Workflow Template",
     "description": "The model writes its own image prompt from a plain description. Useful when the person with the idea does not want to learn prompt craft — and the intermediate prompt stays visible, so it can be corrected rather than guessed at.",
     "priority": 0.6,
     "changeFrequency": "monthly",

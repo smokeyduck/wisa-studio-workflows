@@ -9,9 +9,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const googleFlow: LocalizedPageContent = {
   route: "/alternatives/google-flow",
   name: "Google Flowとの比較",
-  title: "Google Flowの代替：AI映像制作のワークフロー | NodeTool",
+  title: "Google Flowの代替：AI映像制作のワークフロー | Wisa",
   description:
-    "Google Flowのシーンツールとクリエイティブエージェントを、NodeToolの台本、絵コンテ、編集できるワークフローと比較します。NodeToolは自分のプロバイダーアカウントで動きます。",
+    "Google Flowのシーンツールとクリエイティブエージェントを、Wisaの台本、絵コンテ、編集できるワークフローと比較します。Wisaは自分のプロバイダーアカウントで動きます。",
   hero: {
     kicker: "Google Flowの代替",
     h1: "企画から、編集できるカットまで。",
@@ -21,7 +21,7 @@ export const googleFlow: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
+      alt: "Wisa：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
       caption: "一つの企画が、ビートシート、再利用できるキャストの参照、静止画とクリップの絵コンテ、マルチトラックの編集になります。",
     },
   },
@@ -52,10 +52,10 @@ export const googleFlow: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとGoogle Flow",
+      title: "WisaとGoogle Flow",
       intro:
-        "Google Flowは、つながった映画のシーンを作るためのクリエイティブスタジオです。NodeToolは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
-      head: ["機能", "Google Flow", "NodeTool"],
+        "Google Flowは、つながった映画のシーンを作るためのクリエイティブスタジオです。Wisaは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
+      head: ["機能", "Google Flow", "Wisa"],
       rows: [
         ["映像の計画", "クリエイティブエージェントとシーン作成ツール", "台本、エンティティ、編集できる絵コンテ"],
         ["ショットの参照", "モデルによってフレームと素材（ingredients）", "選んだノードが対応する参照入力"],
@@ -70,8 +70,8 @@ export const googleFlow: LocalizedPageContent = {
       id: "when-flow",
       title: "Google Flowが向いているとき",
       body: [
-        "Googleの生成機能とシーンのコントロールを一か所で使いたい映像制作者には、Google Flowが合います。保存できるグラフ、プロバイダーへの直接のアカウント、セルフホストが必要な制作には、NodeToolが合います。",
-        "NodeTool経由でモデルを使っても、Google Flowの画面が付いてくるわけではありません。シーケンスを作り込む前に、モデルごとに参照の対応、音声、延長のコントロールを確認してください。",
+        "Googleの生成機能とシーンのコントロールを一か所で使いたい映像制作者には、Google Flowが合います。保存できるグラフ、プロバイダーへの直接のアカウント、セルフホストが必要な制作には、Wisaが合います。",
+        "Wisa経由でモデルを使っても、Google Flowの画面が付いてくるわけではありません。シーケンスを作り込む前に、モデルごとに参照の対応、音声、延長のコントロールを確認してください。",
       ],
     },
   ],
@@ -79,19 +79,19 @@ export const googleFlow: LocalizedPageContent = {
     heading: "よくある質問",
     items: [
       {
-        question: "NodeToolは映像制作でGoogle Flowの代替になりますか？",
+        question: "Wisaは映像制作でGoogle Flowの代替になりますか？",
         answer:
-          "はい。編集できるプロジェクトの中でAIメディアを計画して生成する用途なら代替になります。Google Flowには独自のシーンツールがあります。NodeToolは、オープンソースのワークスペース、ワークフローのキャンバス、プロバイダーへの直接のアカウントを加えます。",
+          "はい。編集できるプロジェクトの中でAIメディアを計画して生成する用途なら代替になります。Google Flowには独自のシーンツールがあります。Wisaは、オープンソースのワークスペース、ワークフローのキャンバス、プロバイダーへの直接のアカウントを加えます。",
       },
       {
         question: "Google FlowにはAIエージェントがありますか？",
         answer:
-          "はい。Google Flowには、会話で作成と編集をするためのエージェントとツールがあります。NodeToolのエージェントも、編集できるプロジェクトの画面の上で作業します。",
+          "はい。Google Flowには、会話で作成と編集をするためのエージェントとツールがあります。Wisaのエージェントも、編集できるプロジェクトの画面の上で作業します。",
       },
       {
-        question: "Google FlowのクレジットをNodeToolで使えますか？",
+        question: "Google FlowのクレジットをWisaで使えますか？",
         answer:
-          "いいえ。NodeToolのトレーラーのスターターは、接続したあなたのアカウントでGeminiとKIEを呼び出します。Google FlowのクレジットはGoogleのサービスのものです。",
+          "いいえ。Wisaのトレーラーのスターターは、接続したあなたのアカウントでGeminiとKIEを呼び出します。Google FlowのクレジットはGoogleのサービスのものです。",
       },
     ],
   },

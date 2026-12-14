@@ -27,12 +27,12 @@ const hostedFacts: MarketingFact[] = [
   {
     term: "AI providers",
     description:
-      "Remote image, video, audio, and language models run through the provider accounts you connect. Provider charges remain separate from NodeTool.",
+      "Remote image, video, audio, and language models run through the provider accounts you connect. Provider charges remain separate from Wisa.",
   },
   {
     term: "Local models",
     description:
-      "Cloud cannot use models running through Ollama, MLX, llama.cpp, or other runtimes on your computer. Use Studio for local inference.",
+      "Cloud cannot use models running through Ollama, MLX, llama.cpp, or other runtimes on your computer. Use Wisa for local inference.",
   },
   {
     term: "Connection",
@@ -64,17 +64,17 @@ export default function CloudPage() {
     <MarketingPageShell>
       <MarketingHero
         eyebrow={EDITIONS.cloud.eyebrow}
-        title="The NodeTool workspace. In your browser."
-        body="Try NodeTool without installing anything. Cloud runs the same agent and editors in your browser and stores your projects online. Connect your own AI provider accounts to generate media. It is an alpha, so use it to look around and use Studio for paid work."
+        title="The Wisa workspace. In your browser."
+        body="Try Wisa without installing anything. Cloud runs the same agent and editors in your browser and stores your projects online. Connect your own AI provider accounts to generate media. It is an alpha, so use it to look around and use Wisa for paid work."
         primaryAction={<CloudPrimaryAction placement="hero" />}
-        secondaryAction={{ href: "/studio", label: "Download Studio" }}
+        secondaryAction={{ href: "/studio", label: "Download Wisa" }}
         trustLine="Alpha preview · Internet connection required · Online AI providers only"
         
         headingId="cloud-hero-title"
         media={
           <ProductImage
             src="/surface-storyboard-poster.webp"
-            alt="NodeTool storyboard editor with generated shots and the agent tool record"
+            alt="Wisa storyboard editor with generated shots and the agent tool record"
             width={1920}
             height={1080}
             priority
@@ -110,8 +110,8 @@ export default function CloudPage() {
             <HeroDemoPlayer
               mediaBase="/hero-flow"
               priority={false}
-              alt="NodeTool: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut"
-              caption="NodeTool project demonstration: the agent outlines the story, designs the characters, draws a storyboard, and edits the clips into a cut that remains open for revision."
+              alt="Wisa: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut"
+              caption="Wisa project demonstration: the agent outlines the story, designs the characters, draws a storyboard, and edits the clips into a cut that remains open for revision."
             />
           </div>
         </div>
@@ -183,9 +183,9 @@ export default function CloudPage() {
       <MarketingClosingAction
         headingId="cloud-closing-title"
         title="Try the workspace without installing it."
-        body="Use Cloud to try NodeTool while it is in alpha. Download Studio for paid work."
+        body="Use Cloud to try Wisa while it is in alpha. Download Wisa for paid work."
         primaryAction={<CloudPrimaryAction placement="closing" />}
-        secondaryAction={{ href: "/studio", label: "Download Studio" }}
+        secondaryAction={{ href: "/studio", label: "Download Wisa" }}
       />
     </MarketingPageShell>
   );

@@ -5,7 +5,7 @@
   "productionRun": {
    "proofTitle": "그 기세를 이어 가세요.",
    "summary": "깔끔한 컵 레퍼런스 하나가 역동적인 런칭 세계, 두 가지 소셜 포맷, 범위를 정한 한 번의 수정으로 이어집니다.",
-   "provider": "NodeTool에서 AtlasCloud를 통해 GPT Image 2.5 Sunburst로 캠페인을 생성하고 수정했습니다.",
+   "provider": "Wisa에서 AtlasCloud를 통해 GPT Image 2.5 Sunburst로 캠페인을 생성하고 수정했습니다.",
    "hero": {
     "alt": "호박색 산 위로 해가 뜨는 가운데, 거울 같은 수면 위 코발트색 단 위에 놓인 올리브색 텀블러."
    },
@@ -30,7 +30,7 @@
    "inputs": [
     "선명한 제품 이미지 한 장",
     "선택 사항: 캠페인 방향 메모나 레퍼런스 이미지",
-    "NodeTool에 설정된 언어 모델과 이미지 모델"
+    "Wisa에 설정된 언어 모델과 이미지 모델"
    ],
    "note": "히어로는 AtlasCloud를 통해 GPT Image 2.5 Sunburst로 생성했습니다. 정사각형, 스토리, 수정본, 깔끔한 제품 레퍼런스 프레임은 짝이 되는 GPT Image 2.5 편집 모델로 만들었습니다. 컵은 시연용 가상 제품이며, 모든 문구는 생성된 이미지 밖에서 계속 편집할 수 있습니다.",
    "steps": [
@@ -204,7 +204,7 @@
   "productionRun": {
    "proofTitle": "하루가 시작되기 전의 한순간.",
    "summary": "갓 내린 커피를 따르고, 그녀가 잠시 숨을 고르고, 컵을 들고 집을 나섭니다. 세 개의 샷이 하나의 아침 루틴을 따라갑니다.",
-   "provider": "도입과 퇴장 샷은 Dreamina에서 받았습니다. 중간 샷은 Fal을 통해 Seedance 2.0으로 생성했습니다. NodeTool에서 편집한 뒤 AtlasCloud로 2K 업스케일했습니다.",
+   "provider": "도입과 퇴장 샷은 Dreamina에서 받았습니다. 중간 샷은 Fal을 통해 Seedance 2.0으로 생성했습니다. Wisa에서 편집한 뒤 AtlasCloud로 2K 업스케일했습니다.",
    "hero": {
     "alt": "부드러운 빛이 드는 부엌에서 올리브색 텀블러를 든 여성."
    },
@@ -223,13 +223,13 @@
     "엔티티",
     "룩"
    ],
-   "introduction": "세 개의 샷을 계획하고, 인물과 제품을 고정하고, 클립을 렌더링한 뒤 NodeTool에서 광고를 마무리합니다.",
+   "introduction": "세 개의 샷을 계획하고, 인물과 제품을 고정하고, 클립을 렌더링한 뒤 Wisa에서 광고를 마무리합니다.",
    "inputs": [
     "선명한 제품 사진",
     "인물과 장소 레퍼런스",
     "이미지 모델과 영상 모델"
    ],
-   "note": "도입과 퇴장 샷은 Dreamina, 중간 샷은 Seedance 2.0이 만들었습니다. 편집과 사운드는 NodeTool에서 마무리했습니다.",
+   "note": "도입과 퇴장 샷은 Dreamina, 중간 샷은 Seedance 2.0이 만들었습니다. 편집과 사운드는 Wisa에서 마무리했습니다.",
    "steps": [
     {
      "phase": "가이드 설정",
@@ -296,7 +296,7 @@
   "productionRun": {
    "proofTitle": "문장을 검토하세요. 목소리는 한 줄만 다시.",
    "summary": "영어로 말하는 진행자를 스페인어 목소리로 바꿨습니다. 번역을 편집하고 대사를 한 줄씩 다시 녹음합니다.",
-   "provider": "NodeTool에서 FAL, Replicate, AtlasCloud로 미디어를 생성했습니다",
+   "provider": "Wisa에서 FAL, Replicate, AtlasCloud로 미디어를 생성했습니다",
    "hero": {
     "alt": "같은 짧은 대본의 영어 버전과 스페인어 버전이 함께 놓인 합성 진행자."
    },
@@ -415,7 +415,7 @@
   "productionRun": {
    "proofTitle": "제품 레퍼런스 하나로 카탈로그 세트를 만드세요.",
    "summary": "제품 사진 한 장을 누끼 이미지, 스튜디오 컷, 시즌 장면으로 바꿉니다.",
-   "provider": "NodeTool에서 FAL로 미디어를 생성했습니다",
+   "provider": "Wisa에서 FAL로 미디어를 생성했습니다",
    "hero": {
     "alt": "누끼 이미지, 스튜디오 제품 이미지, 겨울 장면, 모션 프레임으로 보여 주는 Olive Travel Cup."
    },
@@ -538,9 +538,9 @@
   "productionRun": {
    "proofTitle": "여섯 프레임으로 들려주는 미스터리.",
    "summary": "The Next Tide: 등장인물, 장소, 소품을 공유하는 6샷 스토리보드.",
-   "provider": "NodeTool에서 FAL로 레퍼런스 이미지와 음성 테이크를 생성했습니다",
+   "provider": "Wisa에서 FAL로 레퍼런스 이미지와 음성 테이크를 생성했습니다",
    "hero": {
-    "alt": "The Next Tide의 6샷 보드를 보여 주는 NodeTool 스토리보드 화면."
+    "alt": "The Next Tide의 6샷 보드를 보여 주는 Wisa 스토리보드 화면."
    },
    "card": {
     "alt": "The Next Tide의 완성된 6샷 스토리보드."

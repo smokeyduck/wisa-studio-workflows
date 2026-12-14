@@ -48,7 +48,7 @@ export default function PresetsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "NodeTool presets with preview renders",
+          name: "Wisa presets with preview renders",
           itemListElement: presetShowcase.map((preset, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -69,7 +69,7 @@ export default function PresetsPage() {
             <span className="text-slate-400">with the render behind it.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-300">
-            A preset is a named camera move, film look or effect. NodeTool
+            A preset is a named camera move, film look or effect. Wisa
             turns it into the wording the chosen video model responds to,
             stacks up to three on one shot, and opens the result as an editable
             workflow. Hover, tap or tab to a card to play its preview.
@@ -144,7 +144,7 @@ export default function PresetsPage() {
                 <a href={`#${presetAnchor(restyleSource)}`} className={linkClass}>
                   {presetDisplayName(restyleSource)} preview
                 </a>{" "}
-                as the source video. The workflow NodeTool ejects for a restyle
+                as the source video. The workflow Wisa ejects for a restyle
                 uses a video-to-video node, so it is not the graph that
                 rendered the preview.
               </p>

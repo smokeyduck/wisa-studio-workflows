@@ -131,7 +131,7 @@ export default function MoviePosterUseCase() {
                 AI Movie Poster Generator
               </h1>
               <p className="mt-6 text-lg md:text-xl text-slate-400 leading-relaxed">
-                Enter a film title, a genre, and an audience. NodeTool writes a
+                Enter a film title, a genre, and an audience. Wisa writes a
                 creative strategy and renders a set of movie poster concepts,
                 each with a title, a tagline, and a billing block. It runs as an
                 open-source workflow on your own Gemini and GPT Image-2 keys,

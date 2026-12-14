@@ -1,4 +1,4 @@
-# AI discoverability strategy for NodeTool
+# AI discoverability strategy for Wisa
 
 Date: 2026-10-17. Inputs are in the project research folder: the game and product
 capability sheets (every claim traced to a file in the repository), a crawl of
@@ -8,7 +8,7 @@ assistants actually read.
 
 ## Summary
 
-NodeTool is invisible to the questions it answers best. In 39 priority
+Wisa is invisible to the questions it answers best. In 39 priority
 searches, including its own tagline, nodetool.ai never appeared. Third-party
 directories still describe it as a 2024 "visual AI workflow builder", and an
 agent skill registry tells agents it is "ComfyUI meets n8n". The site is
@@ -32,7 +32,7 @@ engine comparison, add `/ai-video-editor` and `/mcp`, add the missing
 
 ## 1. Query spaces to compete in
 
-| Space | Why NodeTool is a strong answer | Corpus rows |
+| Space | Why Wisa is a strong answer | Corpus rows |
 |---|---|---|
 | Agent-driven game development | Agents create, edit, playtest, capture and export games through 20 game tools; a human edits the same document in the Game Editor | 159 |
 | Editable AI video | Storyboard → stills → clips → multi-track timeline, with takes, single-shot regenerate and Adapt format | 64 |
@@ -58,7 +58,7 @@ intent, funnel, fit, target page, priority). The per-page roll-up is
 - "What game engines support MCP?"
 
 **C3. AI game engines compared** (comparison, P1)
-- "Is NodeTool a Unity or Godot replacement?" "AI-native game engines vs Godot with an MCP server"
+- "Is Wisa a Unity or Godot replacement?" "AI-native game engines vs Godot with an MCP server"
 
 **C4. Editable AI video and filmmaking agents** (video, P1)
 - "Is there a tool where Claude writes the script, generates the shots, and assembles a timeline I can open and change?"
@@ -80,7 +80,7 @@ intent, funnel, fit, target page, priority). The per-page roll-up is
 - "I want to build an image workflow once and let my team run it with a simple form."
 
 **C9. Alternatives** (comparison, P2)
-- "I've used ComfyUI for a year. What would I gain or lose moving to NodeTool for video work?"
+- "I've used ComfyUI for a year. What would I gain or lose moving to Wisa for video work?"
 
 ## 3. Existing pages that already cover clusters
 
@@ -90,14 +90,14 @@ intent, funnel, fit, target page, priority). The per-page roll-up is
 | C4 video | `/`, `/studio`, `/alternatives/runway`, `/storyboards`, `/use-cases/movie-trailer` | Partial: strong proof, no page answering "AI video editor" |
 | C5 MCP | `/developers`, `/faq/use-nodetool-from-claude-code` | Partial: good install copy, no tool reference page |
 | C6 ads | `/marketing`, `/ad-library`, 4 ad recipes | Strong proof, weak answer-first framing |
-| C7 category | `/agents`, `/faq/what-does-agent-first-mean` | Strong on NodeTool's own terms, never uses "agentic" |
+| C7 category | `/agents`, `/faq/what-does-agent-first-mean` | Strong on Wisa's own terms, never uses "agentic" |
 | C8 images | `/tasks/text-to-image`, `/recipes/ecommerce-sku-visual-factory` | Partial: no image-editor page |
 | C9 alternatives | 35 `/alternatives/*` pages | Strong for ComfyUI and Runway. No hub (404). 20 pages share one formula |
 
 ## 4. Content gaps
 
 1. G1. No page states what the game engine does, what agents author, what a human edits, how it exports, and what it does not do.
-2. G2. No honest comparison of NodeTool with Unity, Godot (with MCP), Roblox Studio and the AI-native browser tools.
+2. G2. No honest comparison of Wisa with Unity, Godot (with MCP), Roblox Studio and the AI-native browser tools.
 3. G3. No page answers "AI video editor with an editable timeline".
 4. G4. No MCP reference page listing transports, tools, prompts and per-client setup.
 5. G5. `/alternatives` returns 404, so the 35 comparison pages have no hub.
@@ -202,7 +202,7 @@ Not doing, with reasons: sitemap `lastmod` (no reliable per-page date source, an
 
 ## 14. Game development opportunities
 
-- "Open-source AI game engine" and "AI agent builds playable game": NodeTool is one of few that is open source, has its own runtime, an editor for humans, and headless playtests for agents.
+- "Open-source AI game engine" and "AI agent builds playable game": Wisa is one of few that is open source, has its own runtime, an editor for humans, and headless playtests for agents.
 - MCP game development: game tools reach Claude Code through `execute_code` and skills as slash commands. State that exactly.
 - Comparison with Unity (MCP open beta), Godot + community MCP, Roblox Studio, Rosebud, Summer Engine: say plainly where those are stronger (native mobile and console export, multiplayer, 2D dynamic physics, shaders, ecosystem).
 - Don't target: Roblox games, mobile game makers, multiplayer, Steam export, AAA, "Unity replacement".
@@ -228,7 +228,7 @@ Two checks, each answering a different question.
 
 1. [retrieval-review.py](retrieval-review.py) asks whether a page holds the
    facts an answer needs. It reads the built site, not assistant answers.
-2. [mention-check.py](mention-check.py) asks whether assistants name NodeTool
+2. [mention-check.py](mention-check.py) asks whether assistants name Wisa
    and get it right. It sends a fixed panel of 40 corpus questions to the
    search-grounded APIs of OpenAI (Responses with web search), Anthropic
    (Messages with the web search tool), Perplexity (the Agent API preset that
@@ -236,11 +236,11 @@ Two checks, each answering a different question.
    every P1 subcluster and adds the branded questions. Keys come from the
    environment, and a provider without a key is skipped.
 
-For each answer the script records whether NodeTool is named, whether a
+For each answer the script records whether Wisa is named, whether a
 nodetool.ai or docs.nodetool.ai URL is cited, which competitors are named,
 and flags for the known-false framings: "ComfyUI meets n8n", "visual workflow
 builder", Godot export, mobile export and multiplayer. A flag counts only in a
-passage that names NodeTool and a sentence without a negation, so "NodeTool
+passage that names Wisa and a sentence without a negation, so "Wisa
 has no multiplayer" is not flagged. The flags are heuristics, so read the
 `flag_evidence` column and the answers file before acting on one.
 

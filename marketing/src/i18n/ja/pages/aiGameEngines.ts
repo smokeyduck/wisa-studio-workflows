@@ -4,13 +4,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const aiGameEngines: LocalizedPageContent = {
   route: "/gamedev/ai-game-engines",
   name: "AIゲームエンジンの比較",
-  title: "AIゲームエンジン比較：Unity、Godot、Roblox Studio | NodeTool",
+  title: "AIゲームエンジン比較：Unity、Godot、Roblox Studio | Wisa",
   description:
-    "AIエージェントでゲームを作るとき、NodeTool、Unity、Godot、Roblox Studio、Summer Engine、Rosebudはどう違うのか。作った後に編集できる範囲と書き出し先を比較します。",
+    "AIエージェントでゲームを作るとき、Wisa、Unity、Godot、Roblox Studio、Summer Engine、Rosebudはどう違うのか。作った後に編集できる範囲と書き出し先を比較します。",
   hero: {
     kicker: "ゲーム開発",
     h1: "AIゲームエンジンの比較",
-    lead: "いまは、いくつかのエンジンでAIエージェントが遊べるゲームを作れます。違いは三つあり、どれが合うかはそこで決まります。エージェントがどうつながるか、ゲームを自分で実行して確認できるか、エージェントが止まった後に何が手元に残るかです。このページでは、この三点で六つの選択肢を比べます。NodeToolが不利な点も含めています。",
+    lead: "いまは、いくつかのエンジンでAIエージェントが遊べるゲームを作れます。違いは三つあり、どれが合うかはそこで決まります。エージェントがどうつながるか、ゲームを自分で実行して確認できるか、エージェントが止まった後に何が手元に残るかです。このページでは、この三点で六つの選択肢を比べます。Wisaが不利な点も含めています。",
     note: "他社製品についての情報は、各社自身のページに基づいています。確認日は{gameSourcesChecked}です。出典はページの最後にまとめています。",
     secondary: { label: "ゲーム開発", href: "/gamedev" },
   },
@@ -19,7 +19,7 @@ export const aiGameEngines: LocalizedPageContent = {
       kind: "table",
       id: "table",
       title: "並べて比較",
-      head: ["観点", "NodeTool", "Unity with Unity AI", "Godot with godot-mcp", "Roblox Studio", "Summer Engine", "Rosebud AI"],
+      head: ["観点", "Wisa", "Unity with Unity AI", "Godot with godot-mcp", "Roblox Studio", "Summer Engine", "Rosebud AI"],
       rows: [
         ["ライセンス", "オープンソース、AGPL-3.0", "プロプライエタリ", "Godotとgodot-mcpはどちらもMIT", "プロプライエタリ", "無料のプロプライエタリなデスクトップアプリ。エージェントのツールはMIT", "ホスト型サービス"],
         ["エージェントのつなぎ方", "内蔵エージェント、またはClaude Code、Codex、OpenCode、Cursor向けのMCPサーバー", "Unity MCP Server。2026年5月からオープンベータで、Claude Code、Cursor、Windsurf、Claude Desktop、VS Code Copilotなどに対応", "エディターの起動、プロジェクトの実行、シーンやノードの作成ができるコミュニティ製のMCPサーバー", "StudioにMCPサーバーを内蔵。Robloxは以前のオープンソースのリファレンスサーバーを2026年4月にアーカイブ", "内蔵のSummer Agent、またはClaude Code、Codex、Cursor向けのMCPとCLI", "文章での説明から直接生成"],
@@ -34,7 +34,7 @@ export const aiGameEngines: LocalizedPageContent = {
       id: "pick",
       title: "どれを選ぶか",
       cards: [
-        { title: "NodeTool", body: "エージェントに、Webやデスクトップ向けの小さな2D/3Dゲームを作ってテストさせたい。アートとサウンドも同じ場所で生成したい。編集し続けられるオープンソースのプロジェクトを手元に残したい。ゲームが、動画、画像、絵コンテを含む大きなプロジェクトの一部である場合にも向いています。" },
+        { title: "Wisa", body: "エージェントに、Webやデスクトップ向けの小さな2D/3Dゲームを作ってテストさせたい。アートとサウンドも同じ場所で生成したい。編集し続けられるオープンソースのプロジェクトを手元に残したい。ゲームが、動画、画像、絵コンテを含む大きなプロジェクトの一部である場合にも向いています。" },
         { title: "Unity", body: "モバイルやコンソール向けのビルドが必要、大きなアセットのエコシステムが欲しい、またはチームがすでにUnityで作業していて、プロプライエタリなエンジンとUnity AIのベータの条件を受け入れられる。" },
         { title: "Godot", body: "モバイルとWebに書き出せる、機能の揃ったオープンソースのエンジンが欲しく、コミュニティ製のMCPサーバー経由で操作することに抵抗がない。" },
         { title: "Roblox Studio", body: "ゲームをRoblox上で公開したい。Robloxのプレイヤー、マルチプレイ、経済圏を使う。" },
@@ -45,7 +45,7 @@ export const aiGameEngines: LocalizedPageContent = {
     {
       kind: "text",
       id: "differs",
-      title: "NodeToolの違い",
+      title: "Wisaの違い",
       body: [],
       bullets: [
         "エンジンは、エージェントによる制作のために書かれています。エージェントは、ソースファイルを編集してコンパイルが通るよう祈るのではなく、型付きの操作で検証済みのゲーム文書を変更します。",
@@ -57,14 +57,14 @@ export const aiGameEngines: LocalizedPageContent = {
     {
       kind: "text",
       id: "gaps",
-      title: "NodeToolが弱い点",
+      title: "Wisaが弱い点",
       body: [],
       bullets: [
         "モバイル、コンソール、マルチプレイには対応していません。",
         "2D物理にはダイナミックボディがなく、3Dにはカスタムシェーダー、ナビゲーションメッシュ、地形がありません。",
         "エコシステムははるかに小さく、アセットストアやプラグインがなく、Unity、Godot、Robloxほどの規模のコミュニティのチュートリアルもありません。",
       ],
-      links: [{ label: "NodeToolで作ったゲームを遊ぶ", href: "/gamedev" }],
+      links: [{ label: "Wisaで作ったゲームを遊ぶ", href: "/gamedev" }],
     },
     {
       kind: "text",
@@ -78,7 +78,7 @@ export const aiGameEngines: LocalizedPageContent = {
         { label: "Summer Engine: best AI for game development", href: "https://www.summerengine.com/best-ai-for-game-development.md" },
         { label: "Summer Engine: how to make games in Claude Code", href: "https://www.summerengine.com/mcp/how-to-make-games-in-claude-code" },
         { label: "Rosebud AI vs Base44", href: "https://lab.rosebud.ai/blog/rosebud-ai-vs-base44-whats-the-best-way-to-build-a-video-game-with-ai" },
-        { label: "NodeTool: Native Game Engine coverage", href: "https://docs.nodetool.ai/game-engine/" },
+        { label: "Wisa: Native Game Engine coverage", href: "https://docs.nodetool.ai/game-engine/" },
       ],
     },
   ],
@@ -87,19 +87,19 @@ export const aiGameEngines: LocalizedPageContent = {
     items: [
       {
         question: "最も良いオープンソースのAIゲームエンジンはどれですか？",
-        answer: "何を公開するかによります。Godotは最も機能の揃ったオープンソースのエンジンで、コミュニティ製のMCPサーバー経由でエージェントと使えます。NodeToolはオープンソースで、最初からエージェント向けに作られており、ヘッドレスのテストプレイとアセット生成がありますが、書き出し先はWebとデスクトップだけです。",
+        answer: "何を公開するかによります。Godotは最も機能の揃ったオープンソースのエンジンで、コミュニティ製のMCPサーバー経由でエージェントと使えます。Wisaはオープンソースで、最初からエージェント向けに作られており、ヘッドレスのテストプレイとアセット生成がありますが、書き出し先はWebとデスクトップだけです。",
       },
       {
         question: "MCPに対応しているゲームエンジンはどれですか？",
-        answer: "このページのエンジンでは、NodeToolが自前のMCPサーバーを提供し、UnityにはオープンベータのMCPサーバーがあり、Roblox Studioには内蔵のものがあり、Godotにはコミュニティ製のMCPサーバーがあります。Summer Engineは、Claude Code、Codex、CursorのMCP設定を文書にしています。",
+        answer: "このページのエンジンでは、Wisaが自前のMCPサーバーを提供し、UnityにはオープンベータのMCPサーバーがあり、Roblox Studioには内蔵のものがあり、Godotにはコミュニティ製のMCPサーバーがあります。Summer Engineは、Claude Code、Codex、CursorのMCP設定を文書にしています。",
       },
       {
         question: "公式のAIエージェント向けツールがあるゲームエンジンはどれですか？",
-        answer: "UnityとRoblox Studioは、ベンダー自身が提供しています。Unity AIは2026年5月からオープンベータのMCPサーバーを備え、Roblox StudioはMCPサーバーを内蔵しています。NodeToolとSummer Engineは、自前のエージェントと、Claude Code、Codex、Cursor向けのMCPサーバーを備えています。Godotのエージェント向けツールは、godot-mcpのようなコミュニティ製のMCPサーバーによるものです。",
+        answer: "UnityとRoblox Studioは、ベンダー自身が提供しています。Unity AIは2026年5月からオープンベータのMCPサーバーを備え、Roblox StudioはMCPサーバーを内蔵しています。WisaとSummer Engineは、自前のエージェントと、Claude Code、Codex、Cursor向けのMCPサーバーを備えています。Godotのエージェント向けツールは、godot-mcpのようなコミュニティ製のMCPサーバーによるものです。",
       },
       {
         question: "AIエージェントは、編集し続けられるゲームを作れますか？",
-        answer: "作れます。ブラウザだけで完結する生成ツールを除き、ここにあるどのエンジンでも可能です。ただし、エージェントがエンジン自身のプロジェクト形式の中で作業することが条件です。NodeToolでは、エージェントとGame Editorが同じゲーム文書を変更するので、インポートや変換は要りません。",
+        answer: "作れます。ブラウザだけで完結する生成ツールを除き、ここにあるどのエンジンでも可能です。ただし、エージェントがエンジン自身のプロジェクト形式の中で作業することが条件です。Wisaでは、エージェントとGame Editorが同じゲーム文書を変更するので、インポートや変換は要りません。",
       },
     ],
   },
@@ -107,6 +107,6 @@ export const aiGameEngines: LocalizedPageContent = {
     title: "編集し続けられるゲームを作る。",
     body: "Studioは無料のオープンソースです。ゲームはいつでも編集できます。新しいアセットを生成したいときは、自分のモデルプロバイダーをつないでください。",
     primary: { label: "Studioをダウンロード", href: "/download" },
-    secondary: { label: "NodeToolで作ったゲームを遊ぶ", href: "/gamedev" },
+    secondary: { label: "Wisaで作ったゲームを遊ぶ", href: "/gamedev" },
   },
 };

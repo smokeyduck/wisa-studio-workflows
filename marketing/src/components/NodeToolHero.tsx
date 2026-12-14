@@ -108,7 +108,7 @@ export default function NodeToolHero() {
         <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-2 shadow-2xl shadow-black/70">
           <HeroDemoPlayer
             mediaBase="/hero-flow"
-            alt="NodeTool: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut"
+            alt="Wisa: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut"
           />
         </div>
         <p className="mt-4 text-pretty text-center text-sm text-slate-400">
@@ -118,7 +118,7 @@ export default function NodeToolHero() {
       </div>
 
       <ul
-        aria-label="What NodeTool makes"
+        aria-label="What Wisa makes"
         className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-3 text-sm text-slate-300 sm:mt-10 sm:grid-cols-3"
       >
         {pillars.map((pillar) => (

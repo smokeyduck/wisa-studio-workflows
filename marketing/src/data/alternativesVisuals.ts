@@ -2,7 +2,7 @@ import type { Competitor } from "./competitorEntries";
 
 /**
  * Hero copy and product visuals for the `/alternatives/<slug>` template, chosen
- * by the competitor's category. Every visual is a NodeTool capture or a reel
+ * by the competitor's category. Every visual is a Wisa capture or a reel
  * rendered by the demo harness from product surfaces; none shows the other
  * product. A competitor record can override the hero copy with `hero`.
  */
@@ -37,14 +37,14 @@ export type AlternativeVisualSet = {
 /** Default hero reel for filmmaking and video comparisons (`public/hero-flow.*`). */
 export const HERO_REEL: HeroReel = {
   base: "/hero-flow",
-  alt: "NodeTool: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut",
+  alt: "Wisa: one sentence becomes a beat sheet, entities, a storyboard of stills and clips, and a finished cut",
   caption: "One brief becomes a beat sheet, reusable cast references, a storyboard of stills and clips, and a multi-track cut.",
 };
 
 /** Workflow-canvas hero reel for node-editor and creative-canvas comparisons (`public/hero-nodes.*`). */
 export const NODES_HERO_REEL: HeroReel = {
   base: "/hero-nodes",
-  alt: "A NodeTool workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped",
+  alt: "A Wisa workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped",
   caption: "Wire nodes by hand or ask the agent to build the graph. Mismatched connections are caught before a run, and any model swaps in place.",
 };
 
@@ -73,7 +73,7 @@ const WORKFLOW_SHOT: AlternativeMedia = {
   src: "/screen_workflow.webp",
   width: 1600,
   height: 1019,
-  alt: "A NodeTool workflow: text inputs and a product image feed an Agent node that writes the video prompt for Image To Video",
+  alt: "A Wisa workflow: text inputs and a product image feed an Agent node that writes the video prompt for Image To Video",
 };
 
 const FILM_STAGES: AlternativeVisualSet["stages"] = [
@@ -216,7 +216,7 @@ const VISUALS: Record<string, AlternativeVisualSet> = {
           src: "/screen_chat.webp",
           width: 1600,
           height: 1103,
-          alt: "NodeTool chat with a generated image of a rocket launch and the model picker",
+          alt: "Wisa chat with a generated image of a rocket launch and the model picker",
         },
       },
       {

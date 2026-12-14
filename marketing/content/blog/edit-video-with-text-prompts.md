@@ -5,7 +5,7 @@ headline: "How to edit a video with text prompts"
 excerpt: "Pick the edit model by the kind of change, keep the clip short, write the instruction as a diff, and audition the result as a take before it touches your cut. Prices run from $0.04 to $0.35 per second of footage."
 tag: Guide
 date: 2026-10-08
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: violet
 ogImage: creatives_timeline.png
 priority: 0.7
@@ -14,9 +14,9 @@ changeFrequency: monthly
 
 You edit a video with a text prompt by sending the clip and one instruction to a video-to-video model, such as Kling O3 Edit, Luma Ray 2 Modify, Wan 2.7 Edit or Decart Lucy Edit. The model returns a new clip with the change applied and the original motion kept. At fal's list prices these models cost between $0.04 and $0.35 per second of footage. A five-second fix therefore costs between twenty cents and $1.75.
 
-Getting a usable result depends less on the model than on three decisions: what kind of change you ask for, how long a clip you send, and whether the result replaces your shot or sits next to it. This guide covers all three. It also shows the NodeTool graph and the timeline flow that do it without a script.
+Getting a usable result depends less on the model than on three decisions: what kind of change you ask for, how long a clip you send, and whether the result replaces your shot or sits next to it. This guide covers all three. It also shows the Wisa graph and the timeline flow that do it without a script.
 
-Prices below are the per-second rates recorded in the provider catalogs NodeTool bills against, read in July 2026. You pay them on your own key, with [no markup](/pricing).
+Prices below are the per-second rates recorded in the provider catalogs Wisa bills against, read in July 2026. You pay them on your own key, with [no markup](/pricing).
 
 ## Quick answer
 
@@ -24,14 +24,14 @@ Prices below are the per-second rates recorded in the provider catalogs NodeTool
 - **Restyling the whole shot (live action to animation, day to night):** Luma Ray 2 Modify, or Ray 2 Flash Modify while you iterate.
 - **Cheap drafts of an edit:** Lucy Edit Fast at $0.04/s or Grok Imagine Edit at $0.05/s.
 - **A longer clip in one pass:** Runway Aleph 2 on [Replicate](/providers/replicate) accepts 2 to 30 seconds, and Luma's Replicate endpoint accepts up to 30 seconds.
-- **Keeping a shot in the cut while you try edits:** run the edit from the NodeTool timeline, where every result arrives as a candidate take.
+- **Keeping a shot in the cut while you try edits:** run the edit from the Wisa timeline, where every result arrives as a candidate take.
 
 ## Three kinds of edit, three kinds of model
 
 A prompt edit is one of three jobs, and models are built for one of them.
 
 1. **Local edits.** Swap the jacket, remove the cup, change the sign on the wall. Everything outside the change should stay pixel-close to the source. Kling's O1 and O3 edit endpoints, Decart Lucy Edit and Wan 2.7 Edit are built for this. Kling's prompt can refer to the input clip as `@Video1` and to extra reference images as `@Image1`, which is how you say "replace the bag with this bag".
-2. **Restyles.** Change the look of every frame and keep the motion. Luma describes Ray 2 Modify as "turning live-action into CG or stylized animation, to changing wardrobe, props". Lucy Restyle and the generic LTX video-to-video model in NodeTool's Video To Video node also sit here.
+2. **Restyles.** Change the look of every frame and keep the motion. Luma describes Ray 2 Modify as "turning live-action into CG or stylized animation, to changing wardrobe, props". Lucy Restyle and the generic LTX video-to-video model in Wisa's Video To Video node also sit here.
 3. **Structural edits.** Make the shot longer, wider or a different shape. These are extend and reframe models: Veo 3.1 Extend, Grok Imagine Extend, Luma Ray 2 Reframe, Wan VACE outpainting and reframe. They do not change what is in the shot. They add more of it.
 
 Sending a restyle prompt to a local-edit model, or the other way round, is the most common reason an edit "does nothing" or redraws the whole frame.
@@ -86,7 +86,7 @@ To use a provider-specific model with all its options, such as Kling's reference
 
 ## Step 4: run it from the timeline instead
 
-If the clip already sits in a cut, edit it there. Select a video clip in NodeTool's timeline, open **AI Edit** in the Inspector, and choose an operation: `restyle`, `replace_object`, `remove_object`, `replace_range`, `extend` or `regenerate`. NodeTool checks the operation against the selected model's capabilities before it spends anything, so asking a restyle-only model to remove an object fails up front instead of after the bill.
+If the clip already sits in a cut, edit it there. Select a video clip in Wisa's timeline, open **AI Edit** in the Inspector, and choose an operation: `restyle`, `replace_object`, `remove_object`, `replace_range`, `extend` or `regenerate`. Wisa checks the operation against the selected model's capabilities before it spends anything, so asking a restyle-only model to remove an object fails up front instead of after the bill.
 
 The result arrives as a **candidate take** on the clip. Your edit does not move: start time, duration, track and effects stay where they were. Choose **Preview Candidate** under History to audition it in place, then **Use take** if it belongs in the cut. If a generated take fails, the previous take stays active.
 
@@ -133,7 +133,7 @@ Kling O3 Edit accepts 3 to 15 seconds and Kling O1 Edit 3 to 10. Runway Aleph 2 
 
 ### Does the edit keep the original audio?
 
-Kling's edit endpoints have a `keep_audio` option. With other models, keep the original audio yourself: edit the picture, then put the source audio back with NodeTool's Add Audio node, or leave the audio on its own track in the timeline.
+Kling's edit endpoints have a `keep_audio` option. With other models, keep the original audio yourself: edit the picture, then put the source audio back with Wisa's Add Audio node, or leave the audio on its own track in the timeline.
 
 ### Can I undo an AI edit on the timeline?
 
@@ -141,11 +141,11 @@ Yes. Every generative edit on the timeline creates a candidate take, and your cl
 
 ### Do I need a GPU?
 
-No. Every model in this guide runs on the provider's servers and is called with your own API key. NodeTool Studio runs on macOS, Windows and Linux without a GPU.
+No. Every model in this guide runs on the provider's servers and is called with your own API key. Wisa runs on macOS, Windows and Linux without a GPU.
 
 ## Read next
 
 - [Video Restyle Studio template](/templates/video-restyle-studio) — The edit graph, ready to run.
 - [Video upscaling](/tasks/upscale-video) — Finish an edited shot at a higher resolution.
 - [How much does AI video generation cost in 2026?](/blog/ai-video-generation-cost) — Per-second rates for generating the source clip.
-- [fal on NodeTool](/providers/fal) — Where most of the edit models above run.
+- [fal on Wisa](/providers/fal) — Where most of the edit models above run.

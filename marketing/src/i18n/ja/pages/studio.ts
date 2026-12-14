@@ -5,19 +5,19 @@ import { LOCAL_RUNTIMES, OPEN_SOURCE_LINE } from "../shared";
 export const studio: LocalizedPageContent = {
   route: "/studio",
   name: "Studio デスクトップ版",
-  title: "NodeTool Studio：無料・オープンソースのAIスタジオ",
+  title: "Wisa：無料・オープンソースのAIスタジオ",
   description:
     "無料・オープンソースのデスクトップアプリ。AIエージェントと一緒に画像、動画、音声、テキストを作り、プロジェクトは自分のPCに保存されます。macOS、Windows、Linuxに対応。",
   hero: {
-    kicker: "NodeTool Studio · デスクトップ版",
+    kicker: "Wisa · デスクトップ版",
     h1: "AIエージェントと作る。プロジェクトはローカルに保存。",
-    lead: "StudioはNodeToolの無料のデスクトップアプリです。AIエージェントがNodeToolのエディターの中で、画像、動画、音声、テキストを作ります。どのショットも編集でき、セリフも書き直せて、ワークフローも調整できます。プロジェクトはあなたのコンピューターに保存されます。",
+    lead: "StudioはWisaの無料のデスクトップアプリです。AIエージェントがWisaのエディターの中で、画像、動画、音声、テキストを作ります。どのショットも編集でき、セリフも書き直せて、ワークフローも調整できます。プロジェクトはあなたのコンピューターに保存されます。",
     note: `${OPEN_SOURCE_LINE}本格的なプロジェクトにはこちらをおすすめします。`,
     secondary: { label: "エディターを見る", href: "#editors" },
     media: {
       kind: "reel",
       base: "/hero-sizzle",
-      alt: "NodeTool Studio：一つの企画書が、エージェントのチャット、絵コンテ、ノードキャンバス、スケッチ、脚本、タイムラインを通って一つのプロジェクトになる様子",
+      alt: "Wisa：一つの企画書が、エージェントのチャット、絵コンテ、ノードキャンバス、スケッチ、脚本、タイムラインを通って一つのプロジェクトになる様子",
       caption: "デスクトップアプリで収録。エージェントが絵コンテを計画し、ショットを生成して比較し、描画し、ナレーションを録り、動画を編集します。",
     },
   },
@@ -41,10 +41,10 @@ export const studio: LocalizedPageContent = {
       id: "timelines",
       title: "どの作品も、開いて編集できるタイムライン。",
       body: [
-        "これらの短編はNodeToolで作りました。どれも書き出し済みの動画ファイルではなく、一つのプロジェクトです。Studioで開けば、シーン、テキスト、アニメーションを変更できます。",
+        "これらの短編はWisaで作りました。どれも書き出し済みの動画ファイルではなく、一つのプロジェクトです。Studioで開けば、シーン、テキスト、アニメーションを変更できます。",
         "Studioでは、ロゴのメニューから「サンプル」を開き、「タイムライン」を選んで作品を見つけ、「編集可能なタイムラインを開く」を選びます。",
       ],
-      links: [{ label: "NodeToolで作った作品を見る", href: "/storyboards" }],
+      links: [{ label: "Wisaで作った作品を見る", href: "/storyboards" }],
     },
     {
       kind: "text",
@@ -65,7 +65,7 @@ export const studio: LocalizedPageContent = {
         src: "/screen_model_manager.webp",
         width: 1600,
         height: 1089,
-        alt: "ローカルで使えるモデルを表示しているNodeToolのモデルマネージャー",
+        alt: "ローカルで使えるモデルを表示しているWisaのモデルマネージャー",
         caption: "モデルマネージャーでローカルモデルをダウンロードするか、プロバイダーアカウントを接続します。",
       },
     },
@@ -88,7 +88,7 @@ export const studio: LocalizedPageContent = {
       head: ["項目", "内容"],
       rows: [
         ["エージェント", "StudioでChatGPT、Claude、Geminiのプランを使って動かせます"],
-        ["費用", "プロバイダーの公開価格。自分のキーを使う場合、NodeToolは何も上乗せしません"],
+        ["費用", "プロバイダーの公開価格。自分のキーを使う場合、Wisaは何も上乗せしません"],
         ["動作環境", "macOS、Windows、Linux。MCP、CLI、HTTP API"],
       ],
     },
@@ -99,14 +99,14 @@ export const studio: LocalizedPageContent = {
       {
         question: "StudioとCloudはどちらを使えばよいですか？",
         answer:
-          "継続的な作業にはStudioを選んでください。プロジェクトをコンピューターに保存し、オンラインのプロバイダーとローカルモデルの両方に対応して、macOS、Windows、Linuxで動作します。インストールせずにブラウザでNodeToolを試したい場合はCloudを選びます。Cloudはアルファ版で、エディション間のプロジェクトの移行はまだ完全ではありません。",
+          "継続的な作業にはStudioを選んでください。プロジェクトをコンピューターに保存し、オンラインのプロバイダーとローカルモデルの両方に対応して、macOS、Windows、Linuxで動作します。インストールせずにブラウザでWisaを試したい場合はCloudを選びます。Cloudはアルファ版で、エディション間のプロジェクトの移行はまだ完全ではありません。",
       },
       {
-        question: "NodeToolはローカルファーストで、プライバシーに配慮していますか？",
-        answer: `NodeTool Studioは、ワークスペース、ワークフロー、ファイル、設定した認証情報をあなたのコンピューターに保存します。対応するオープンウェイトモデルは、${LOCAL_RUNTIMES}でローカル実行できます。ホスト型のモデルを呼び出すと、リクエストはあなたのコンピューターから、そのプロバイダーに送られます。`,
+        question: "Wisaはローカルファーストで、プライバシーに配慮していますか？",
+        answer: `Wisaは、ワークスペース、ワークフロー、ファイル、設定した認証情報をあなたのコンピューターに保存します。対応するオープンウェイトモデルは、${LOCAL_RUNTIMES}でローカル実行できます。ホスト型のモデルを呼び出すと、リクエストはあなたのコンピューターから、そのプロバイダーに送られます。`,
       },
       {
-        question: "NodeToolを動かすのにGPUは必要ですか？",
+        question: "Wisaを動かすのにGPUは必要ですか？",
         answer:
           "いいえ。Studioはホスト型のプロバイダーを使えるため、モデルはプロバイダーのハードウェアで動きます。対応するオープンウェイトモデルを自分のコンピューターで動かす場合に限って、GPUを検討します。必要な条件はモデルと実行環境によって異なり、小さなモデルならCPUでも、遅くはなりますが動かせます。",
       },

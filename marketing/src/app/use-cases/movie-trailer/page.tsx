@@ -262,7 +262,7 @@ export default function MovieTrailerUseCase() {
                 </div>
                 <Image
                   src="/trailer-storyboard.webp"
-                  alt="NodeTool's storyboard: a grid of six shot cards — The blower, The chain, The rock bed, The chopper, The cut, The getaway — each with its still, its shot number and length, and its status, over the inspector for the selected shot, next to the assistant that directed them"
+                  alt="Wisa's storyboard: a grid of six shot cards — The blower, The chain, The rock bed, The chopper, The cut, The getaway — each with its still, its shot number and length, and its status, over the inspector for the selected shot, next to the assistant that directed them"
                   width={3200}
                   height={1400}
                   className="h-auto w-full"
@@ -310,7 +310,7 @@ export default function MovieTrailerUseCase() {
                 Six cards on the board
               </h2>
               <p className="mt-4 text-lg text-slate-400 leading-relaxed">
-                This is a single run of the board, straight out of NodeTool. Each
+                This is a single run of the board, straight out of Wisa. Each
                 card holds one beat, the prompt behind it, and the still that
                 prompt rendered. Re-roll a card you don&apos;t like — stills cost
                 cents, and the rest of the board doesn&apos;t move.
@@ -386,7 +386,7 @@ export default function MovieTrailerUseCase() {
             >
               <Image
                 src="/trailer-timeline.webp"
-                alt="The same trailer on NodeTool's timeline: the clips sit on the video track in shot order — Opening drift, Grinder sparks, Wheel churn, Rider in the ruins — with the score's waveform on the audio track under them, the cut playing in the preview above, and Save, Save as Asset, and Export in the bar"
+                alt="The same trailer on Wisa's timeline: the clips sit on the video track in shot order — Opening drift, Grinder sparks, Wheel churn, Rider in the ruins — with the score's waveform on the audio track under them, the cut playing in the preview above, and Save, Save as Asset, and Export in the bar"
                 width={3200}
                 height={2000}
                 className="h-auto w-full"

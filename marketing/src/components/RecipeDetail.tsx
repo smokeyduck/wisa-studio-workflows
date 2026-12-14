@@ -50,7 +50,7 @@ export default function RecipeDetail({
     name: entry.name,
     description: entry.outcome,
     ...(locale ? { inLanguage: LOCALES[locale].hreflang } : {}),
-    tool: { "@type": "HowToTool", name: `NodeTool ${entry.guide.entry}` },
+    tool: { "@type": "HowToTool", name: `Wisa ${entry.guide.entry}` },
     supply: entry.guide.inputs.map((name) => ({
       "@type": "HowToSupply",
       name

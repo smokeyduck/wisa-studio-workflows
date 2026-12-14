@@ -52,14 +52,14 @@ interface TaskEntry extends PageEntry {
 }
 
 const BASE = "https://nodetool.ai";
-const title = (task: string) => `Best AI Models for ${task} — NodeTool`;
+const title = (task: string) => `Best AI Models for ${task} — Wisa`;
 
 export const taskEntries: TaskEntry[] = [
   {
     route: "/tasks/image-to-video",
     title: title("Image to Video"),
     description:
-      "Animate a still image into video with AI. Compare image-to-video models, run ready-made NodeTool workflows, and wire them into your own pipeline.",
+      "Animate a still image into video with AI. Compare image-to-video models, run ready-made Wisa workflows, and wire them into your own pipeline.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -68,7 +68,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "video",
     headline: "Image-to-Video AI Models & Workflows",
     subhead:
-      "Turn a single frame into motion. Pick an image-to-video model, drop it into a NodeTool workflow, and animate stills into clips — on one canvas with your own keys.",
+      "Turn a single frame into motion. Pick an image-to-video model, drop it into a Wisa workflow, and animate stills into clips — on one canvas with your own keys.",
     nodeTypeMatch: ["video.ImageToVideo", "video.FrameToVideo"],
     tagMatch: ["video"],
     models: [
@@ -87,8 +87,8 @@ export const taskEntries: TaskEntry[] = [
         a: "It depends on the look you want: Kling and Veo lead on cinematic motion, while open-weight models like Wan let you run locally and tune control.",
       },
       {
-        q: "How do I run it in NodeTool?",
-        a: "Open one of the image-to-video templates below in Studio, connect the provider key, feed it an image, and run the graph.",
+        q: "How do I run it in Wisa?",
+        a: "Open one of the image-to-video templates below in Wisa, connect the provider key, feed it an image, and run the graph.",
       },
     ],
     accent: "violet",
@@ -97,7 +97,7 @@ export const taskEntries: TaskEntry[] = [
     route: "/tasks/text-to-image",
     title: title("Text to Image"),
     description:
-      "Generate images from text with AI. Compare text-to-image models, run ready-made NodeTool workflows, and build them into a bigger pipeline.",
+      "Generate images from text with AI. Compare text-to-image models, run ready-made Wisa workflows, and build them into a bigger pipeline.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -106,7 +106,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "image",
     headline: "Text-to-Image AI Models & Workflows",
     subhead:
-      "Describe it and render it. Choose a text-to-image model, wire it into a NodeTool workflow, and generate on-brand visuals in batches — with your own keys.",
+      "Describe it and render it. Choose a text-to-image model, wire it into a Wisa workflow, and generate on-brand visuals in batches — with your own keys.",
     nodeTypeMatch: ["image.TextToImage"],
     tagMatch: ["image", "design"],
     models: [
@@ -122,7 +122,7 @@ export const taskEntries: TaskEntry[] = [
       },
       {
         q: "Can I run text-to-image locally?",
-        a: "Yes. Open-weight models like SDXL and FLUX run in NodeTool Studio on your own GPU — no account and nothing leaves your machine.",
+        a: "Yes. Open-weight models like SDXL and FLUX run in Wisa on your own GPU — no account and nothing leaves your machine.",
       },
       {
         q: "How do I generate a whole batch?",
@@ -135,7 +135,7 @@ export const taskEntries: TaskEntry[] = [
     route: "/tasks/text-to-speech",
     title: title("Text to Speech"),
     description:
-      "Convert text to natural speech with AI. Compare text-to-speech voices, run ready-made NodeTool workflows, and add voiceover to any pipeline.",
+      "Convert text to natural speech with AI. Compare text-to-speech voices, run ready-made Wisa workflows, and add voiceover to any pipeline.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -144,7 +144,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "audio",
     headline: "Text-to-Speech AI Models & Workflows",
     subhead:
-      "Give your workflow a voice. Pick a text-to-speech model, drop it into a NodeTool graph, and turn scripts into narration and voiceover — with your own keys.",
+      "Give your workflow a voice. Pick a text-to-speech model, drop it into a Wisa graph, and turn scripts into narration and voiceover — with your own keys.",
     nodeTypeMatch: ["audio.TextToSpeech"],
     tagMatch: ["audio", "speech", "voice"],
     models: [
@@ -163,7 +163,7 @@ export const taskEntries: TaskEntry[] = [
       },
       {
         q: "Does it run offline?",
-        a: "Local models such as Kokoro run entirely in NodeTool Studio on your own machine — no network needed.",
+        a: "Local models such as Kokoro run entirely in Wisa on your own machine — no network needed.",
       },
     ],
     accent: "amber",
@@ -172,7 +172,7 @@ export const taskEntries: TaskEntry[] = [
     route: "/tasks/upscale-video",
     title: title("Video Upscaling"),
     description:
-      "Upscale and enhance video with AI. Compare upscaling models, run ready-made NodeTool workflows, and clean up footage frame by frame.",
+      "Upscale and enhance video with AI. Compare upscaling models, run ready-made Wisa workflows, and clean up footage frame by frame.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -181,7 +181,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "video",
     headline: "AI Video Upscaling Models & Workflows",
     subhead:
-      "Sharpen, denoise, and upscale footage. Choose an enhancement model, wire it into a NodeTool workflow, and lift low-res clips to a cleaner resolution.",
+      "Sharpen, denoise, and upscale footage. Choose an enhancement model, wire it into a Wisa workflow, and lift low-res clips to a cleaner resolution.",
     nodeTypeMatch: ["image.ImageToImage"],
     tagMatch: ["video", "upscale", "enhance"],
     models: [
@@ -207,9 +207,9 @@ export const taskEntries: TaskEntry[] = [
   },
   {
     route: "/tasks/lip-sync",
-    title: "Best AI Lip Sync Models & Workflows — NodeTool",
+    title: "Best AI Lip Sync Models & Workflows — Wisa",
     description:
-      "Create AI lip-sync videos from a portrait or video and an audio track. Compare lip-sync models and build talking-head workflows in NodeTool.",
+      "Create AI lip-sync videos from a portrait or video and an audio track. Compare lip-sync models and build talking-head workflows in Wisa.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -218,7 +218,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "video",
     headline: "AI Lip Sync: Best Models & Workflows",
     subhead:
-      "Turn a portrait or existing video into a talking-head clip synced to speech. Choose a lip-sync model, connect audio in a NodeTool workflow, and create avatar videos.",
+      "Turn a portrait or existing video into a talking-head clip synced to speech. Choose a lip-sync model, connect audio in a Wisa workflow, and create avatar videos.",
     nodeTypeMatch: [],
     tagMatch: ["video", "avatar", "lip-sync"],
     models: [
@@ -237,7 +237,7 @@ export const taskEntries: TaskEntry[] = [
       },
       {
         q: "How do I combine it with text-to-speech?",
-        a: "Generate the voice with a TTS node, then feed that audio into the lip-sync node in the same NodeTool graph.",
+        a: "Generate the voice with a TTS node, then feed that audio into the lip-sync node in the same Wisa graph.",
       },
     ],
     accent: "rose",
@@ -246,7 +246,7 @@ export const taskEntries: TaskEntry[] = [
     route: "/tasks/text-to-music",
     title: title("Text to Music"),
     description:
-      "Generate original music from a text prompt with AI. Compare text-to-music models, run NodeTool workflows, and score videos on one canvas.",
+      "Generate original music from a text prompt with AI. Compare text-to-music models, run Wisa workflows, and score videos on one canvas.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -255,7 +255,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "audio",
     headline: "Text-to-Music AI Models & Workflows",
     subhead:
-      "Describe a mood and get a track. Choose a text-to-music model, drop it into a NodeTool workflow, and score videos or generate loops — with your own keys.",
+      "Describe a mood and get a track. Choose a text-to-music model, drop it into a Wisa workflow, and score videos or generate loops — with your own keys.",
     nodeTypeMatch: [],
     tagMatch: ["music", "audio"],
     models: [
@@ -274,7 +274,7 @@ export const taskEntries: TaskEntry[] = [
       },
       {
         q: "Are the tracks royalty-free?",
-        a: "That depends on the provider's license — check the model's terms. NodeTool just wires the model in; you bring your own key.",
+        a: "That depends on the provider's license — check the model's terms. Wisa just wires the model in; you bring your own key.",
       },
     ],
     accent: "emerald",
@@ -283,7 +283,7 @@ export const taskEntries: TaskEntry[] = [
     route: "/tasks/text-to-video",
     title: title("Text to Video"),
     description:
-      "Generate video from a text prompt with AI. Compare text-to-video models, run ready-made NodeTool workflows, and build them into a bigger pipeline.",
+      "Generate video from a text prompt with AI. Compare text-to-video models, run ready-made Wisa workflows, and build them into a bigger pipeline.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -292,7 +292,7 @@ export const taskEntries: TaskEntry[] = [
     modality: "video",
     headline: "Text-to-Video AI Models & Workflows",
     subhead:
-      "Describe a shot and get motion. Choose a text-to-video model, drop it into a NodeTool workflow, and generate clips from a prompt alone — on one canvas with your own keys.",
+      "Describe a shot and get motion. Choose a text-to-video model, drop it into a Wisa workflow, and generate clips from a prompt alone — on one canvas with your own keys.",
     nodeTypeMatch: ["video.TextToVideo"],
     tagMatch: ["video"],
     models: [
@@ -311,8 +311,8 @@ export const taskEntries: TaskEntry[] = [
         a: "It depends on the look you want: Veo and Sora lead on cinematic realism and native audio, while open-weight models like Wan let you run locally and tune control.",
       },
       {
-        q: "How do I run it in NodeTool?",
-        a: "Open one of the text-to-video templates below in Studio, connect the provider key, write a prompt, and run the graph.",
+        q: "How do I run it in Wisa?",
+        a: "Open one of the text-to-video templates below in Wisa, connect the provider key, write a prompt, and run the graph.",
       },
     ],
     accent: "violet",
@@ -321,7 +321,7 @@ export const taskEntries: TaskEntry[] = [
     route: "/tasks/rag",
     title: title("RAG"),
     description:
-      "Build retrieval-augmented generation with AI. Index your own documents into a vector collection, run ready-made NodeTool workflows, and get answers that cite their sources.",
+      "Build retrieval-augmented generation with AI. Index your own documents into a vector collection, run ready-made Wisa workflows, and get answers that cite their sources.",
     priority: 0.6,
     changeFrequency: "weekly",
     indexable: true,
@@ -345,10 +345,10 @@ export const taskEntries: TaskEntry[] = [
       },
       {
         q: "Where does my document index live?",
-        a: "In NodeTool's own vector store (sqlite-vec), on your machine by default. Nothing has to leave your computer — embeddings and retrieval can run entirely on local models.",
+        a: "In Wisa's own vector store (sqlite-vec), on your machine by default. Nothing has to leave your computer — embeddings and retrieval can run entirely on local models.",
       },
       {
-        q: "How do I run RAG in NodeTool?",
+        q: "How do I run RAG in Wisa?",
         a: "Open the Chat With Your Documents template below, index a folder of files into a collection, and connect the query and agent nodes — no separate vector database to stand up.",
       },
     ],
@@ -359,7 +359,7 @@ export const taskEntries: TaskEntry[] = [
 /** Hub entry for the `/tasks` index — kept in the registry too. */
 export const tasksHubEntry: PageEntry = {
   route: "/tasks",
-  title: "AI Tasks — NodeTool",
+  title: "AI Tasks — Wisa",
   description:
     "Browse AI capabilities by task: image-to-video, text-to-image, text-to-speech, video upscaling, lip sync, and text-to-music — each with models and runnable workflows.",
   priority: 0.7,

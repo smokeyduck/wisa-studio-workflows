@@ -6,7 +6,7 @@ excerpt: "Wan 3.0 and Gemini Omni Flash lead the leaderboard, Veo 3.1 owns nativ
 tag: Roundup
 date: 2026-09-02
 updated: 2026-12-06
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: rose
 ogImage: screen_storyboard.png
 priority: 0.8
@@ -24,7 +24,7 @@ The best AI video models in December 2026 are Wan 3.0 and Gemini Omni Flash for 
 | Cheap iteration | MiniMax H3 | Wan 3.0 | 0.038 |
 | Steer the motion (pose, depth, inpaint) | Wan 2.2 VACE | Kling 3.0 Motion Control | 0.08 |
 
-Quality ranks are overall positions on the Artificial Analysis video leaderboard, in the snapshot NodeTool ships (17 October 2026). Kling 4.0 and Seedance 2.5 were not ranked in that snapshot. Prices are provider list prices from the catalogs NodeTool ships: GenSpend as of 30 November 2026 (prices via genspend.io), plus fal's own catalog. Every model below is a node in NodeTool, called with your own provider key.
+Quality ranks are overall positions on the Artificial Analysis video leaderboard, in the snapshot Wisa ships (17 October 2026). Kling 4.0 and Seedance 2.5 were not ranked in that snapshot. Prices are provider list prices from the catalogs Wisa ships: GenSpend as of 30 November 2026 (prices via genspend.io), plus fal's own catalog. Every model below is a node in Wisa, called with your own provider key.
 
 ## Wan 3.0: the top of the leaderboard, at the bottom of the price list
 
@@ -74,7 +74,7 @@ Pick H3 to run a prompt many times and read the results side by side.
 
 The models above take a prompt and decide the motion. Wan 2.2 VACE takes a pose, depth, inpainting, outpainting or reframe input and follows it. It is $0.08 a second on fal for the 14B model. Kling 3.0 Motion Control, at $0.1135 on kie, copies the motion of a reference video onto a character.
 
-Wan 2.2 also publishes open weights, so it can run on your own GPU outside NodeTool. In NodeTool, video models run through provider APIs.
+Wan 2.2 also publishes open weights, so it can run on your own GPU outside Wisa. In Wisa, video models run through provider APIs.
 
 ## Also worth a run
 
@@ -84,7 +84,7 @@ Wan 2.2 also publishes open weights, so it can run on your own GPU outside NodeT
 
 ## How to choose
 
-Do not choose once. Wire the prompt into two or three of these models, run them side by side, and let the shot decide. In NodeTool every model above is a node with the same interface, so swapping Wan for Kling is a one-node change.
+Do not choose once. Wire the prompt into two or three of these models, run them side by side, and let the shot decide. In Wisa every model above is a node with the same interface, so swapping Wan for Kling is a one-node change.
 
 Then spend in order: iterate on the cheap tier of the model that won, render the picks on its full tier, and cut the clips on the [timeline](/ai-video-editor). A [storyboard](/storyboards) keeps the shots and the cast together, so a weak shot is one regeneration. The [movie trailer template](/templates/movie-trailer-generator) runs that pipeline, and the [cost post](/blog/ai-video-generation-cost) has the arithmetic for a full board.
 

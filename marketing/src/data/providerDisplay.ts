@@ -1,7 +1,7 @@
 /**
  * Display metadata for the runtime providers that appear in model provider
  * tables. Keyed by the runtime provider id used in `modelProviderCoverage`.
- * `byokEnv` is the API-key env var NodeTool reads for BYOK.
+ * `byokEnv` is the API-key env var Wisa reads for BYOK.
  */
 interface ProviderDisplay {
   name: string;

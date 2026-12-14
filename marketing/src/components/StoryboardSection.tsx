@@ -22,7 +22,7 @@ const highlights = [
   {
     icon: Users,
     title: "A cast that stays consistent",
-    body: "Save descriptions of your characters, locations, and props. NodeTool reuses them when generating each shot.",
+    body: "Save descriptions of your characters, locations, and props. Wisa reuses them when generating each shot.",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function StoryboardSection() {
           <div className="relative rounded-2xl border border-slate-700/60 bg-slate-900/80 overflow-hidden shadow-2xl shadow-amber-900/20 ring-1 ring-white/5 backdrop-blur-xs">
             <Image
               src="/screen_storyboard.png"
-              alt="NodeTool's storyboard surface: a grid of six shot cards, each with its still, its shot number and length, its status, and its action line, over the inspector for the selected shot, next to the assistant that directed them"
+              alt="Wisa's storyboard surface: a grid of six shot cards, each with its still, its shot number and length, its status, and its action line, over the inspector for the selected shot, next to the assistant that directed them"
               width={1680}
               height={800}
               className="h-auto w-full"

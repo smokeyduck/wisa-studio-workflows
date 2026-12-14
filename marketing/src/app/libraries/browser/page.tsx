@@ -327,9 +327,9 @@ export default function BrowserLibraryPage() {
 
       <LibraryFooterNote sourceHref={SOURCE} packageName={PACKAGE}>
         <p>
-          This package came out of NodeTool, an open-source workspace for AI
-          workflows. NodeTool&apos;s agent browser tools and its Screenshot
-          node both call it. The library itself has no NodeTool runtime in it
+          This package came out of Wisa, an open-source workspace for AI
+          workflows. Wisa&apos;s agent browser tools and its Screenshot
+          node both call it. The library itself has no Wisa runtime in it
           beyond a logger, and it is MIT licensed.
         </p>
       </LibraryFooterNote>

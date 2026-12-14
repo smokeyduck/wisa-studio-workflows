@@ -9,23 +9,23 @@ import { HF_NOTE, INTL_AGGREGATORS, LOCAL_RUNTIMES, MAINLAND_KEYS } from "../sha
 export const models: LocalizedPageContent = {
   route: "/models",
   name: "支持的模型",
-  title: "支持的 AI 模型 | 每个顶级模型都是一个节点 · NodeTool",
+  title: "支持的 AI 模型 | 每个顶级模型都是一个节点 · Wisa",
   description:
-    "NodeTool 支持的图像、视频、语音和语言模型：DeepSeek、通义千问、智谱 GLM、通义万相、可灵、Seedance、海螺、FLUX、Veo 等，使用你自己的密钥按服务商价格调用，或通过 Ollama、llama.cpp 在本地运行。",
+    "Wisa 支持的图像、视频、语音和语言模型：DeepSeek、通义千问、智谱 GLM、通义万相、可灵、Seedance、海螺、FLUX、Veo 等，使用你自己的密钥按服务商价格调用，或通过 Ollama、llama.cpp 在本地运行。",
   hero: {
     kicker: "模型目录",
     h1: "每个顶级模型，都是一个节点。",
-    lead: "当下最好的图像和视频模型都在这里。在可视化工作流中运行任何一个，把它们串起来，或者给两个模型同一条提示词做比较。你使用自己的密钥，按服务商价格付费。NodeTool 目前支持来自 {providerCount} 个服务商的 {modelCount} 个模型。",
+    lead: "当下最好的图像和视频模型都在这里。在可视化工作流中运行任何一个，把它们串起来，或者给两个模型同一条提示词做比较。你使用自己的密钥，按服务商价格付费。Wisa 目前支持来自 {providerCount} 个服务商的 {modelCount} 个模型。",
     primary: { label: "查看国内服务商", href: "#cn-providers" },
-    secondary: { label: "免费下载 Studio", href: "/download" },
+    secondary: { label: "免费下载 Wisa", href: "/download" },
   },
   sections: [
     {
       kind: "table",
       id: "cn-providers",
       title: "直接连接 DeepSeek、通义千问和智谱 GLM。",
-      intro: "在设置中添加服务商的 API 密钥，NodeTool 就会直接调用该服务商。",
-      head: ["服务商", "在 NodeTool 中可用"],
+      intro: "在设置中添加服务商的 API 密钥，Wisa 就会直接调用该服务商。",
+      head: ["服务商", "在 Wisa 中可用"],
       rows: [
         ["DeepSeek", "对话（V3 和 R1 推理模型）"],
         ["阿里云百炼（通义千问 Qwen、通义万相 Wan）", "Qwen 对话，Qwen-Image 和 Wan 图像生成，Wan 视频生成，Qwen TTS 语音合成"],
@@ -76,11 +76,11 @@ export const models: LocalizedPageContent = {
       {
         question: "“自带密钥”对我意味着什么？",
         answer:
-          "自带密钥（BYOK）是指你连接自己的服务商 API 密钥。请求直接发给这些服务商，你按它们公布的价格直接付费。NodeTool 不加价，也没有积分体系。",
+          "自带密钥（BYOK）是指你连接自己的服务商 API 密钥。请求直接发给这些服务商，你按它们公布的价格直接付费。Wisa 不加价，也没有积分体系。",
       },
       {
-        question: "NodeTool 会在模型价格上加价吗？",
-        answer: "不会。连接你自己的 API 密钥时，你按服务商公布的价格直接付费，NodeTool 不加任何费用。",
+        question: "Wisa 会在模型价格上加价吗？",
+        answer: "不会。连接你自己的 API 密钥时，你按服务商公布的价格直接付费，Wisa 不加任何费用。",
       },
       {
         question: "可以在本地运行模型吗？",

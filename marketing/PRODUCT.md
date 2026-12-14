@@ -12,7 +12,7 @@ Secondary tracks (each with its own surface, not the homepage's first voice): de
 
 ## Product Purpose
 
-NodeTool is an **open-source agent-first creative workspace**. A creator gives the agent a brief, and it builds a project: the script, the storyboard, the takes, and a multi-track timeline, plus sketches, 3D scenes, games, and node workflows where the job needs them. Every part stays editable by hand, and the agent works in the same documents when sent back with a note. The work runs on the creator's own accounts: a ChatGPT, Claude, or Gemini plan for the agent, provider API keys at list price for every other model, or local models. Studio is free, and the source is AGPL-3.0.
+Wisa is an **open-source agent-first creative workspace**. A creator gives the agent a brief, and it builds a project: the script, the storyboard, the takes, and a multi-track timeline, plus sketches, 3D scenes, games, and node workflows where the job needs them. Every part stays editable by hand, and the agent works in the same documents when sent back with a note. The work runs on the creator's own accounts: a ChatGPT, Claude, or Gemini plan for the agent, provider API keys at list price for every other model, or local models. Studio is free, and the source is AGPL-3.0.
 
 Success looks like a creator downloading it, giving the agent a first brief, and opening the project it built: the board, the takes, and the cut, each one theirs to change.
 

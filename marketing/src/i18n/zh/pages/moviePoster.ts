@@ -13,13 +13,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const moviePoster: LocalizedPageContent = {
   route: "/use-cases/movie-poster",
   name: "AI 电影海报生成器",
-  title: "AI 电影海报生成器：含演职员表的海报 | NodeTool",
+  title: "AI 电影海报生成器：含演职员表的海报 | Wisa",
   description:
     "输入片名、类型和受众，生成剧情概念、主视觉、标语和演职员表（billing block）。在开源画布上用你自己的密钥制作 AI 电影海报。",
   hero: {
     kicker: "使用场景 · 设计",
     h1: "AI 电影海报生成器",
-    lead: "输入片名、类型和受众，NodeTool 会写出一份创意策略，并渲染一组电影海报概念，每张都带有片名、标语和演职员表（billing block）。它是一个开源工作流，使用你自己的 Gemini 和 GPT Image-2 密钥，可以为任何影片重新运行。",
+    lead: "输入片名、类型和受众，Wisa 会写出一份创意策略，并渲染一组电影海报概念，每张都带有片名、标语和演职员表（billing block）。它是一个开源工作流，使用你自己的 Gemini 和 GPT Image-2 密钥，可以为任何影片重新运行。",
     secondary: { label: "查看工作原理", href: "#how-it-works" },
   },
   sections: [
@@ -114,12 +114,12 @@ export const moviePoster: LocalizedPageContent = {
       {
         question: "怎样用 AI 生成电影海报？",
         answer:
-          "在 NodeTool 里只需要四个节点：输入片名、类型和受众；智能体撰写创意策略；列表生成器把它变成各不相同的剧情概念；图像模型把每个概念渲染成完整的院线海报，片名、标语和演职员表都包含在内。",
+          "在 Wisa 里只需要四个节点：输入片名、类型和受众；智能体撰写创意策略；列表生成器把它变成各不相同的剧情概念；图像模型把每个概念渲染成完整的院线海报，片名、标语和演职员表都包含在内。",
       },
       {
         question: "有免费的 AI 电影海报生成器吗？",
         answer:
-          "NodeTool 开源，可免费下载，支持 macOS、Windows 和 Linux，Movie Posters 工作流随应用一起提供。每次运行都会用你自己的服务商密钥调用一个文本模型和一个图像模型，所以渲染费用由服务商向你收取，NodeTool 不加任何费用。",
+          "Wisa 开源，可免费下载，支持 macOS、Windows 和 Linux，Movie Posters 工作流随应用一起提供。每次运行都会用你自己的服务商密钥调用一个文本模型和一个图像模型，所以渲染费用由服务商向你收取，Wisa 不加任何费用。",
       },
       {
         question: "什么是 billing block，AI 海报里有吗？",

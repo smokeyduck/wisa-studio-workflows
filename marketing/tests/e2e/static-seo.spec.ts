@@ -27,7 +27,7 @@ test("comparison discovery indexes list every indexable alternative", async ({ r
 
 /**
  * Titles written for a list query, where the brand would push the query
- * terms past the cut-off in results. The page still names NodeTool in its
+ * terms past the cut-off in results. The page still names Wisa in its
  * description and structured data.
  */
 const UNBRANDED_TITLES = new Set([

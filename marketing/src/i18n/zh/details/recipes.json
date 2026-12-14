@@ -5,7 +5,7 @@
     "productionRun": {
       "proofTitle": "把势头延续下去。",
       "summary": "一张干净的水杯参考图，变成有动感的上市视觉、两种社交媒体版式，以及一次有边界的修改。",
-      "provider": "GPT Image 2.5 Sunburst 通过 AtlasCloud 在 NodeTool 中生成并修改了这组营销素材。",
+      "provider": "GPT Image 2.5 Sunburst 通过 AtlasCloud 在 Wisa 中生成并修改了这组营销素材。",
       "hero": {
         "alt": "橄榄绿旅行杯立在钴蓝色平台上，下方是镜面般的水面，背景是琥珀色的山间日出。"
       },
@@ -30,7 +30,7 @@
       "inputs": [
         "一张清晰的产品图片",
         "可选的营销方向说明或参考图",
-        "已在 NodeTool 中配置好的语言模型和图像模型"
+        "已在 Wisa 中配置好的语言模型和图像模型"
       ],
       "note": "GPT Image 2.5 Sunburst 通过 AtlasCloud 生成了主视觉。方形、竖屏故事、修改版以及干净的产品参考帧，均由对应的 GPT Image 2.5 编辑模型衍生而来。这只水杯是虚构的演示产品，所有文案都可以在生成的图像之外继续编辑。",
       "steps": [
@@ -204,7 +204,7 @@
     "productionRun": {
       "proofTitle": "开始一天之前的片刻。",
       "summary": "现煮咖啡倒入杯中，她安静地停了一下，然后带着水杯出门。三个镜头跟随同一个早晨的日常仪式。",
-      "provider": "开场和结尾由 Dreamina 提供。中间镜头由 Seedance 2.0 通过 Fal 生成。在 NodeTool 中剪辑，再通过 AtlasCloud 增强到 2K。",
+      "provider": "开场和结尾由 Dreamina 提供。中间镜头由 Seedance 2.0 通过 Fal 生成。在 Wisa 中剪辑，再通过 AtlasCloud 增强到 2K。",
       "hero": {
         "alt": "女子在柔和光线的厨房里手持一只橄榄绿旅行杯。"
       },
@@ -223,13 +223,13 @@
         "实体",
         "风格"
       ],
-      "introduction": "规划三个镜头，锁定演员和产品，渲染片段，然后在 NodeTool 中完成广告。",
+      "introduction": "规划三个镜头，锁定演员和产品，渲染片段，然后在 Wisa 中完成广告。",
       "inputs": [
         "一张清晰的产品照片",
         "人物和场景的参考图",
         "图像模型和视频模型"
       ],
-      "note": "Dreamina 提供了开场和结尾。Seedance 2.0 提供了中间镜头。剪辑和声音在 NodeTool 中完成。",
+      "note": "Dreamina 提供了开场和结尾。Seedance 2.0 提供了中间镜头。剪辑和声音在 Wisa 中完成。",
       "steps": [
         {
           "phase": "引导设置",
@@ -296,7 +296,7 @@
     "productionRun": {
       "proofTitle": "审阅文字。重做一行配音。",
       "summary": "一位英语主持人，用西班牙语重新配音。编辑译文，并逐行修改配音。",
-      "provider": "媒体通过 NodeTool 使用 FAL、Replicate 和 AtlasCloud 生成",
+      "provider": "媒体通过 Wisa 使用 FAL、Replicate 和 AtlasCloud 生成",
       "hero": {
         "alt": "合成主持人，配有同一段短脚本的英语版和西班牙语版。"
       },
@@ -415,7 +415,7 @@
     "productionRun": {
       "proofTitle": "用一张产品参考图建立一套目录素材。",
       "summary": "把一张产品照片变成抠图、棚拍图和季节场景。",
-      "provider": "媒体通过 NodeTool 使用 FAL 生成",
+      "provider": "媒体通过 Wisa 使用 FAL 生成",
       "hero": {
         "alt": "Olive Travel Cup 的抠图、棚拍产品图、冬季场景和动态帧。"
       },
@@ -538,9 +538,9 @@
     "productionRun": {
       "proofTitle": "六帧讲完的一个悬疑故事。",
       "summary": "The Next Tide：一份六镜头故事板，共用同一组角色、场景和道具。",
-      "provider": "参考图和配音版本通过 NodeTool 使用 FAL 生成",
+      "provider": "参考图和配音版本通过 Wisa 使用 FAL 生成",
       "hero": {
-        "alt": "NodeTool 的 Storyboard 视图，显示 The Next Tide 的六镜头故事板。"
+        "alt": "Wisa 的 Storyboard 视图，显示 The Next Tide 的六镜头故事板。"
       },
       "card": {
         "alt": "The Next Tide 完整的六镜头故事板。"

@@ -42,7 +42,7 @@ function fetchStars(): Promise<number | null> {
 }
 
 /**
- * GitHub star count for the NodeTool repo, deduped across components
+ * GitHub star count for the Wisa repo, deduped across components
  * (one request per page view) and cached per session.
  */
 export function useGithubStars(): number | null {

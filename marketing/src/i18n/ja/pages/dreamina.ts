@@ -10,9 +10,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const dreamina: LocalizedPageContent = {
   route: "/alternatives/dreamina",
   name: "Dreaminaとの比較",
-  title: "Dreaminaの代替：オープンソース、ローカル、オンラインの8選 | NodeTool",
+  title: "Dreaminaの代替：オープンソース、ローカル、オンラインの8選 | Wisa",
   description:
-    "Dreaminaの代替を用途別に紹介します。オンラインはKling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse、OpenArt。オープンソースとローカルはNodeToolとLTX Desktopです。",
+    "Dreaminaの代替を用途別に紹介します。オンラインはKling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse、OpenArt。オープンソースとローカルはWisaとLTX Desktopです。",
   hero: {
     kicker: "Dreaminaの代替",
     h1: "すべてのショットを、編集できるまま。",
@@ -22,7 +22,7 @@ export const dreamina: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
+      alt: "Wisa：一つの企画がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
       caption: "一つの企画が、ビートシート、再利用できるキャストの参照、静止画とクリップの絵コンテ、マルチトラックの編集になります。",
     },
   },
@@ -32,13 +32,13 @@ export const dreamina: LocalizedPageContent = {
       id: "by-need",
       title: "Dreaminaの代替を用途別に",
       intro:
-        "ホスト型の動画生成なら、Dreaminaに近い代替はKling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse、OpenArtです。自分のコンピューターで動くオープンソースのソフトウェアなら、NodeToolとLTX Desktopです。下の各項目に、そのツールがどこで動き、どのようなライセンスや課金かを記しています。",
+        "ホスト型の動画生成なら、Dreaminaに近い代替はKling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse、OpenArtです。自分のコンピューターで動くオープンソースのソフトウェアなら、WisaとLTX Desktopです。下の各項目に、そのツールがどこで動き、どのようなライセンスや課金かを記しています。",
       head: ["用途", "ツール"],
       rows: [
         ["ホスト型の動画生成", "Kling AI、Hailuo AI、Pika、Luma Dream Machine、PixVerse"],
         ["画像、動画、音声を一つのホスト型アプリで", "OpenArt、Pika"],
         ["API経由での生成", "PixVerse、Pika"],
-        ["オープンソースで、自分のコンピューターで", "NodeTool、LTX Desktop"],
+        ["オープンソースで、自分のコンピューターで", "Wisa、LTX Desktop"],
       ],
     },
     {
@@ -67,10 +67,10 @@ export const dreamina: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとDreamina",
+      title: "WisaとDreamina",
       intro:
-        "Dreaminaは、画像、動画、アバターのためのホスト型のクリエイティブプラットフォームです。NodeToolは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
-      head: ["機能", "Dreamina", "NodeTool"],
+        "Dreaminaは、画像、動画、アバターのためのホスト型のクリエイティブプラットフォームです。Wisaは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
+      head: ["機能", "Dreamina", "Wisa"],
       rows: [
         ["出発点", "クリエイティブテンプレートと、用途別のスタジオ", "エージェント、保存したグラフ、同梱のワークフロー"],
         ["動画の演出", "画像、スケッチ、参照を軸にしたツール", "絵コンテと、モデルごとのプロバイダー設定"],
@@ -84,7 +84,7 @@ export const dreamina: LocalizedPageContent = {
       id: "when-dreamina",
       title: "Dreaminaが向いているとき",
       body: [
-        "テンプレートと、マーケティングやアバターの専用ツールを使いたいクリエイターには、Dreaminaが合います。企画を見直し、生成のステップを切り替え、結果を確かめる作業を繰り返す場合には、NodeToolが合います。テンプレートの手軽さとワークフローのコントロールは、制作で求めるものが違います。",
+        "テンプレートと、マーケティングやアバターの専用ツールを使いたいクリエイターには、Dreaminaが合います。企画を見直し、生成のステップを切り替え、結果を確かめる作業を繰り返す場合には、Wisaが合います。テンプレートの手軽さとワークフローのコントロールは、制作で求めるものが違います。",
       ],
     },
     {
@@ -123,14 +123,14 @@ export const dreamina: LocalizedPageContent = {
           "同梱のトレーラーのスターターは、GeminiとKIEを使い、Veoの動画も含みます。ほかのモデルには、対応するプロバイダーノードとアカウントが必要です。",
       },
       {
-        question: "NodeToolはワークスペースをローカルで動かせますか？",
+        question: "Wisaはワークスペースをローカルで動かせますか？",
         answer:
           "はい。Studioはデスクトップで動きます。ホスト型のモデルの呼び出しは、引き続きそれぞれのプロバイダー経由で実行され、その料金がかかります。",
       },
       {
         question: "Dreaminaの無料の代替は何ですか？",
         answer:
-          "NodeToolとLTX Desktopは無料で、オープンソースです。LTX Desktopは自分のGPUでLTXモデルを使って動画を生成し、ベータ版です。NodeTool Studioは無料で、ローカルモデルか、自分のプロバイダーアカウントのホスト型モデルを動かせます。ホスト型モデルは、プロバイダー自身の料金で課金されます。",
+          "WisaとLTX Desktopは無料で、オープンソースです。LTX Desktopは自分のGPUでLTXモデルを使って動画を生成し、ベータ版です。Wisaは無料で、ローカルモデルか、自分のプロバイダーアカウントのホスト型モデルを動かせます。ホスト型モデルは、プロバイダー自身の料金で課金されます。",
       },
     ],
   },

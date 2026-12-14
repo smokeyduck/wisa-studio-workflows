@@ -23,6 +23,6 @@ export const HF_NOTE =
 export const INTL_AGGREGATORS =
   "fal.ai、Replicate、Kie.ai、AtlasCloud 和 Together AI 是国际平台，需要这些平台的账号和 API 密钥。";
 
-export const COST_LINE = "Studio 免费。你按服务商公布的价格直接向服务商付费，使用你自己的密钥时 NodeTool 不加任何费用。";
+export const COST_LINE = "Studio 免费。你按服务商公布的价格直接向服务商付费，使用你自己的密钥时 Wisa 不加任何费用。";
 
 export const OPEN_SOURCE_LINE = "免费开源，AGPL-3.0 许可证。支持 macOS、Windows 和 Linux。";

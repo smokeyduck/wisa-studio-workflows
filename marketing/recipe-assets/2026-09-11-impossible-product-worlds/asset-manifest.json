@@ -52,10 +52,10 @@
   "verification": {
     "decode": "FFmpeg decoded the complete final MP4 without errors.",
     "visualReview": "The opening keeps the same cup in view during the ascent and reveals a pool in the fitted lid. The tabletop shot and closing text are visible.",
-    "assembly": "The local NodeTool timeline omitted the new opening asset in its export. FFmpeg assembled the generated eight-second opening with the final seven seconds of the previously verified cut."
+    "assembly": "The local Wisa timeline omitted the new opening asset in its export. FFmpeg assembled the generated eight-second opening with the final seven seconds of the previously verified cut."
   },
   "limitations": [
     "The cup proportions vary between generated shots.",
-    "Human acceptance of the revised final cut has not been recorded. The source video assets remain in the local NodeTool library."
+    "Human acceptance of the revised final cut has not been recorded. The source video assets remain in the local Wisa library."
   ]
 }

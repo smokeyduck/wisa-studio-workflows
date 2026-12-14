@@ -37,7 +37,7 @@ export const BLOG_LABELS: Record<"en" | Extract<Locale, "zh" | "ja">, BlogLabels
     related: "Related",
     readNext: "Read next",
     closingTitle: "Build it on your own keys.",
-    closingBody: "NodeTool Studio is free, open source, and runs on macOS, Windows, and Linux.",
+    closingBody: "Wisa is free, open source, and runs on macOS, Windows, and Linux.",
   },
   zh: {
     blog: "博客",
@@ -52,7 +52,7 @@ export const BLOG_LABELS: Record<"en" | Extract<Locale, "zh" | "ja">, BlogLabels
     related: "相关页面",
     readNext: "继续阅读",
     closingTitle: "用你自己的密钥来搭建。",
-    closingBody: "NodeTool Studio 免费、开源，可在 macOS、Windows 和 Linux 上运行。",
+    closingBody: "Wisa 免费、开源，可在 macOS、Windows 和 Linux 上运行。",
   },
   ja: {
     blog: "ブログ",
@@ -67,7 +67,7 @@ export const BLOG_LABELS: Record<"en" | Extract<Locale, "zh" | "ja">, BlogLabels
     related: "関連ページ",
     readNext: "次に読む",
     closingTitle: "自分のキーで作る。",
-    closingBody: "NodeTool Studioは無料のオープンソースで、macOS、Windows、Linuxで動きます。",
+    closingBody: "Wisaは無料のオープンソースで、macOS、Windows、Linuxで動きます。",
   },
 };
 

@@ -101,7 +101,7 @@ export type OgOptions = {
   image?: string;
   /** Glow / chip color theme. */
   accent?: OgAccent;
-  /** Small label above the headline (e.g. "Studio", "vs ComfyUI"). */
+  /** Small label above the headline (e.g. "Wisa", "vs ComfyUI"). */
   eyebrow?: string;
 };
 

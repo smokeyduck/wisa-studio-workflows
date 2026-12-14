@@ -10,9 +10,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const weavy: LocalizedPageContent = {
   route: "/alternatives/weavy",
   name: "Weavyとの比較",
-  title: "Weavyの代替（現Figma Weave）：オープンソースのキャンバス | NodeTool",
+  title: "Weavyの代替（現Figma Weave）：オープンソースのキャンバス | Wisa",
   description:
-    "WeavyはFigma Weaveになりました。NodeToolはオープンソースでセルフホストでき、自分のAPIキーで動くキャンバスです。ワークフローも自分のものになります。",
+    "WeavyはFigma Weaveになりました。Wisaはオープンソースでセルフホストでき、自分のAPIキーで動くキャンバスです。ワークフローも自分のものになります。",
   hero: {
     kicker: "Weavyの代替",
     h1: "プロンプトも、レイヤーも、ワークフローも残る。",
@@ -22,7 +22,7 @@ export const weavy: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "NodeToolのワークフローをつなぎます。型が合わないエッジは拒否され、五つのショットがFor Each、Text To Image、Image To Video、Collect、Concatenate Videoを通って一つのカットになり、その後に画像モデルが差し替えられます",
+      alt: "Wisaのワークフローをつなぎます。型が合わないエッジは拒否され、五つのショットがFor Each、Text To Image、Image To Video、Collect、Concatenate Videoを通って一つのカットになり、その後に画像モデルが差し替えられます",
       caption: "ノードは手でつなぐことも、エージェントにグラフを作らせることもできます。型の合わない接続は実行前に検出され、モデルはその場で差し替えられます。",
     },
   },
@@ -53,10 +53,10 @@ export const weavy: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeToolとWeavy",
+      title: "WisaとWeavy",
       intro:
-        "Weavyは、現在Figma Weaveと呼ばれるホスト型のAIキャンバスです。NodeToolは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
-      head: ["機能", "Weavy", "NodeTool"],
+        "Weavyは、現在Figma Weaveと呼ばれるホスト型のAIキャンバスです。Wisaは、画像、動画、音声、テキストのワークフローのためのオープンソースの制作ワークスペースで、エージェントを備え、デスクトップまたはセルフホストで動かせ、自分のプロバイダーアカウントを使います。",
+      head: ["機能", "Weavy", "Wisa"],
       rows: [
         ["料金モデル", "クレジット", "自分のキー、プロバイダーの価格"],
         ["モデル", "厳選された一覧", "すべてのプロバイダー"],
@@ -72,7 +72,7 @@ export const weavy: LocalizedPageContent = {
       title: "Weavy（Figma Weave）が向いているとき",
       body: [
         "すでにFigmaでデザインしているチームで、インストール不要のホスト型キャンバスがほしいなら、Figma Weaveが合います。クレジットで課金される厳選モデル一覧が、予算の立て方に合うときに選んでください。",
-        "NodeToolは、画像、動画、音楽、テキストが一つのキャンバスを共有し、どのプロバイダーも自分のキーで公開価格のまま呼び出せます。AGPL-3.0のオープンソースなので、セルフホストでき、ワークフローもファイルも手元に残せます。",
+        "Wisaは、画像、動画、音楽、テキストが一つのキャンバスを共有し、どのプロバイダーも自分のキーで公開価格のまま呼び出せます。AGPL-3.0のオープンソースなので、セルフホストでき、ワークフローもファイルも手元に残せます。",
       ],
     },
   ],
@@ -80,9 +80,9 @@ export const weavy: LocalizedPageContent = {
     heading: "よくある質問",
     items: [
       {
-        question: "NodeToolとWeavyの違いは何ですか？",
+        question: "WisaとWeavyの違いは何ですか？",
         answer:
-          "Weavyのようなクローズドなホスト型キャンバスでは、クレジットの仕組みと厳選されたモデル一覧に縛られます。NodeToolはオープンソースで、自分のキーで動きます。すべてのプロバイダーを自分のキーで、プロバイダーの価格のまま使え、ワークフローもファイルも自分のものです。NodeTool Cloudは、自分でセルフホストできるのと同じオープンソースのコードを、マネージドで提供するものにすぎません。",
+          "Weavyのようなクローズドなホスト型キャンバスでは、クレジットの仕組みと厳選されたモデル一覧に縛られます。Wisaはオープンソースで、自分のキーで動きます。すべてのプロバイダーを自分のキーで、プロバイダーの価格のまま使え、ワークフローもファイルも自分のものです。Wisa Cloudは、自分でセルフホストできるのと同じオープンソースのコードを、マネージドで提供するものにすぎません。",
       },
       {
         question: "Weavyはどうなりましたか？",
@@ -90,19 +90,19 @@ export const weavy: LocalizedPageContent = {
           "Figmaは2025年10月にWeavyを買収し、Figma Weaveに名前を変えました。weave.figma.comで独立した製品として動き、独自のAIクレジットと課金があってFigma本体とは別です。今後、Figmaのプラットフォームに徐々に統合されていきます。クローズドソースで、ホスト型のみのままです。",
       },
       {
-        question: "NodeToolはクレジットを使いますか？",
+        question: "Wisaはクレジットを使いますか？",
         answer:
-          "いいえ。NodeToolは自分のキーで動きます。自分のAPIキーを用意して、各プロバイダーの公開価格を直接支払います。クレジットも上乗せも、厳選されたモデル一覧もありません。",
+          "いいえ。Wisaは自分のキーで動きます。自分のAPIキーを用意して、各プロバイダーの公開価格を直接支払います。クレジットも上乗せも、厳選されたモデル一覧もありません。",
       },
       {
-        question: "NodeToolをセルフホストできますか？",
+        question: "Wisaをセルフホストできますか？",
         answer:
-          "はい。NodeToolはAGPL-3.0のオープンソースです。macOS、Windows、Linuxのデスクトップアプリとして動かすことも、NodeTool Cloudを支えているのと同じコードをセルフホストすることもできます。",
+          "はい。WisaはAGPL-3.0のオープンソースです。macOS、Windows、Linuxのデスクトップアプリとして動かすことも、Wisa Cloudを支えているのと同じコードをセルフホストすることもできます。",
       },
       {
-        question: "NodeToolでは、ワークフローとファイルは誰のものですか？",
+        question: "Wisaでは、ワークフローとファイルは誰のものですか？",
         answer:
-          "あなたのものです。デスクトップアプリでは、ワークフローとファイルは自分のマシンに残ります。NodeToolは、独自のプラットフォームの中に作品を閉じ込めません。コードはオープンソースで、セルフホストできます。",
+          "あなたのものです。デスクトップアプリでは、ワークフローとファイルは自分のマシンに残ります。Wisaは、独自のプラットフォームの中に作品を閉じ込めません。コードはオープンソースで、セルフホストできます。",
       },
     ],
   },

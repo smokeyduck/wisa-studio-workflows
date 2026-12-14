@@ -183,11 +183,11 @@ Impact is judged on differentiation × reachable demand, not raw volume.
 | 2 | ComfyUI Alternative for AI Agents | `/alternatives/comfyui-for-agents` | S | High | The seed keyword, verbatim. Qualifier avoids the listicle SERP |
 | 3 | ComfyUI Alternative for Video Workflows | `/alternatives/comfyui-for-video` | S | High | Points at `/tasks/image-to-video` and the video model pages |
 | 4 | ComfyUI Alternative Without a GPU | `/alternatives/comfyui-without-a-gpu` | S | Mid | Routes to `/cloud` and `/providers/fal` |
-| 5 | NodeTool vs Open WebUI | `/vs/open-webui` | S | Mid | Local-runtime cluster; pairs with lm-studio and jan |
-| 6 | NodeTool vs InvokeAI | `/vs/invokeai` | S | Mid | Named in every ComfyUI-alternative listicle |
-| 7 | NodeTool vs SwarmUI | `/vs/swarmui` | S | Low | Same listicle set, thinner demand |
-| 8 | NodeTool vs Replicate | `/vs/replicate` | S | Mid | "API vs canvas" framing; strong BYOK tie-in |
-| 9 | NodeTool vs Make | `/vs/make` | S | Mid | Automation cluster alongside n8n and gumloop |
+| 5 | Wisa vs Open WebUI | `/vs/open-webui` | S | Mid | Local-runtime cluster; pairs with lm-studio and jan |
+| 6 | Wisa vs InvokeAI | `/vs/invokeai` | S | Mid | Named in every ComfyUI-alternative listicle |
+| 7 | Wisa vs SwarmUI | `/vs/swarmui` | S | Low | Same listicle set, thinner demand |
+| 8 | Wisa vs Replicate | `/vs/replicate` | S | Mid | "API vs canvas" framing; strong BYOK tie-in |
+| 9 | Wisa vs Make | `/vs/make` | S | Mid | Automation cluster alongside n8n and gumloop |
 | 10 | Open Source Alternatives to Credit-Metered AI Canvases | `/alternatives/credit-metered-canvases` | S | Mid | Category page above flora, krea, figma-weave |
 
 ### Tutorials (needs a `/guides` engine — see "Build order")
@@ -198,7 +198,7 @@ Impact is judged on differentiation × reachable demand, not raw volume.
 | 12 | Chat With Your Documents, Fully Local | `/guides/local-rag-chat-with-documents` | L | High | Half of the "local RAG" seed |
 | 13 | Ollama Workflows on a Canvas | `/guides/ollama-workflows` | L | High | Ollama-modifier queries are underserved by node-editor content |
 | 14 | Migrating From ComfyUI | `/guides/comfyui-to-nodetool` | L | High | Bottom-funnel; the page a switcher searches for |
-| 15 | From Prompt to Mini App | `/guides/prompt-to-mini-app` | L | High | Only NodeTool can write this one |
+| 15 | From Prompt to Mini App | `/guides/prompt-to-mini-app` | L | High | Only Wisa can write this one |
 | 16 | Let an Agent Repair a Failing Workflow | `/guides/agent-repairs-a-failing-workflow` | L | Mid | Proof for the agent-first pillar |
 | 17 | From RAG Answer to Generated Image | `/guides/rag-to-image-pipeline` | L | Mid | The full seed phrase: local RAG + image/video |
 | 18 | What a Workflow Actually Costs | `/guides/what-a-workflow-actually-costs` | L | High | Real provider arithmetic; the sharpest BYOK asset |
@@ -241,8 +241,8 @@ on docs.nodetool.ai and must not be duplicated here.
 | 36 | What does local-first mean for AI tools? | `/faq/what-is-local-first-ai` | S | Mid |
 | 37 | What is a workflow template? | `/faq/what-is-a-workflow-template` | S | Low |
 | 38 | What is a mini app? | `/faq/what-is-a-mini-app` | S | Mid |
-| 39 | ~~Do I need a GPU to run NodeTool?~~ | `/faq/do-i-need-a-gpu` | S | High — **Shipped 2026-08-07.** |
-| 40 | Can I use NodeTool commercially? | `/faq/commercial-use` | S | Mid |
+| 39 | ~~Do I need a GPU to run Wisa?~~ | `/faq/do-i-need-a-gpu` | S | High — **Shipped 2026-08-07.** |
+| 40 | Can I use Wisa commercially? | `/faq/commercial-use` | S | Mid |
 
 ### Build order
 
@@ -266,14 +266,14 @@ head term already contains it.
 
 | Page type | `<title>` | H1 | Meta description |
 |---|---|---|---|
-| Comparison `/vs/<x>` | `NodeTool vs <X> — <the one real difference>` | `NodeTool vs <X>` | The difference, stated as fact, plus one concession. ≤155 chars |
+| Comparison `/vs/<x>` | `Wisa vs <X> — <the one real difference>` | `Wisa vs <X>` | The difference, stated as fact, plus one concession. ≤155 chars |
 | Alternative `/alternatives/<x>` | `<N> <X> Alternatives (<year>)` | `<X> alternatives` | Name the limitation the searcher has, then the list |
 | Qualified alternative | `<X> Alternative for <qualifier>` | `<X> alternative for <qualifier>` | Lead with the qualifier, not the brand |
 | Task `/tasks/<x>` | `<Task> with AI — models, workflows, and templates` | `<Task>` | What the task is + which models do it |
-| Solution `/solutions/<x>` | `<Outcome> — NodeTool` | `<Outcome>` | Outcome first, mechanism second |
+| Solution `/solutions/<x>` | `<Outcome> — Wisa` | `<Outcome>` | Outcome first, mechanism second |
 | Model `/models/<x>` | `<Model> — pricing, providers, and workflows` | `<Model>` | Provider coverage and one capability fact |
 | Model pair | `<A> vs <B> — same prompt, side by side (<year>)` | `<A> vs <B>` | The verdict in one sentence |
-| Template `/templates/<x>` | `<Name> — NodeTool AI Workflow Template` | `<Name>` | What the graph does, in one sentence |
+| Template `/templates/<x>` | `<Name> — Wisa AI Workflow Template` | `<Name>` | What the graph does, in one sentence |
 | Mini app `/apps/<x>` | `<Name> — AI mini app` | `<Name>` | What it takes in, what it gives back |
 | Guide `/guides/<x>` | `<Task-shaped title>` | Same as title | The outcome and the time it takes |
 | FAQ `/faq/<x>` | The question, verbatim | The question, verbatim | The first sentence of the answer |

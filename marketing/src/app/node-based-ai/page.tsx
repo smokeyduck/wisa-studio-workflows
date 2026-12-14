@@ -34,9 +34,9 @@ import { languageAlternates } from "@/i18n/routes";
 // The brand suffix is the sitewide convention (there is no Metadata title
 // template — every page owns its full title), and the smoke suite asserts it.
 // The query leads, because early words carry the most weight in a title tag.
-const TITLE = "Node-based AI: build AI workflows with nodes — NodeTool";
+const TITLE = "Node-based AI: build AI workflows with nodes — Wisa";
 const DESCRIPTION =
-  "What node-based AI is, what a node does, and how to build image, video, audio, and text workflows on a visual canvas. NodeTool is an open-source node-based AI editor that runs on your own keys.";
+  "What node-based AI is, what a node does, and how to build image, video, audio, and text workflows on a visual canvas. Wisa is an open-source node-based AI editor that runs on your own keys.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -108,7 +108,7 @@ const faq = [
   {
     question: "Is there a free, open-source node-based AI tool?",
     answer:
-      "Yes. NodeTool is open source (AGPL-3.0) and NodeTool Studio is free to run on your own machine. You bring your own provider keys and pay the providers directly, and local models run with no key and no per-image cost at all.",
+      "Yes. Wisa is open source (AGPL-3.0) and Wisa is free to run on your own machine. You bring your own provider keys and pay the providers directly, and local models run with no key and no per-image cost at all.",
   },
   {
     question: "Do I need to write code to use node-based AI?",
@@ -118,7 +118,7 @@ const faq = [
   {
     question: "Does node-based AI mean Node.js?",
     answer:
-      "No, and the two get searched for interchangeably. Node-based refers to the graph — boxes and connections on a canvas. NodeTool's backend does happen to run on Node.js and ships a TypeScript SDK, so if you arrived looking for AI in Node.js, the developer docs cover that too.",
+      "No, and the two get searched for interchangeably. Node-based refers to the graph — boxes and connections on a canvas. Wisa's backend does happen to run on Node.js and ships a TypeScript SDK, so if you arrived looking for AI in Node.js, the developer docs cover that too.",
   },
 ];
 
@@ -179,7 +179,7 @@ export default function NodeBasedAiPage() {
             Node-based AI means building AI work as a graph: each node does one
             job, and edges carry data between them. Instead of one prompt and
             one answer, you get a workflow you can see, change a step of, and
-            re-run on new inputs. NodeTool is an open-source node-based AI
+            re-run on new inputs. Wisa is an open-source node-based AI
             editor for image, video, audio, and text that runs on your own keys
             — or fully offline on local models.
           </p>
@@ -210,7 +210,7 @@ export default function NodeBasedAiPage() {
           <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-2 shadow-2xl shadow-black/70">
             <HeroDemoPlayer
               mediaBase="/hero-nodes"
-              alt="A NodeTool workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped"
+              alt="A Wisa workflow is wired, a mismatched wire is refused, five shots run through For Each, Text To Image, Image To Video, Collect, and Concatenate Video into one cut, and the image model is swapped"
             />
           </div>
           <p className="mt-4 text-center text-sm text-slate-400">
@@ -221,7 +221,7 @@ export default function NodeBasedAiPage() {
             >
               Under the Bed
             </a>{" "}
-            example that ships with NodeTool.
+            example that ships with Wisa.
           </p>
         </div>
 
@@ -259,14 +259,14 @@ export default function NodeBasedAiPage() {
               href="/node-based-workflows"
               className="text-blue-300 underline decoration-blue-500/40 underline-offset-2 transition-colors hover:text-blue-200"
             >
-              node-based workflows in NodeTool
+              node-based workflows in Wisa
             </a>{" "}
             for one built, checked, and run end to end.
           </p>
           <p className="mt-4 leading-relaxed text-slate-300">
             Three different things get searched for with the same words, so to
             be explicit: this page is about the visual graph. If you came
-            looking for AI in Node.js, NodeTool&apos;s backend runs on Node and
+            looking for AI in Node.js, Wisa&apos;s backend runs on Node and
             ships a TypeScript SDK — the{" "}
             <a
               href="/developers"
@@ -346,7 +346,7 @@ export default function NodeBasedAiPage() {
             <p className="mt-3 leading-relaxed text-slate-400">
               Node editors split into two camps: creative canvases built around
               image and video models, and LLM/agent builders built around text.
-              NodeTool covers both, which is why it shows up in either search.
+              Wisa covers both, which is why it shows up in either search.
               Each comparison below is honest about where the other tool wins.
             </p>
             <ul className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -376,7 +376,7 @@ export default function NodeBasedAiPage() {
             Open the canvas and wire up a node.
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            NodeTool Studio is free, open source, and runs on your own machine.
+            Wisa is free, open source, and runs on your own machine.
             Bring your own keys for hosted models, or run local ones and pay
             nothing per image.
           </p>

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: VIDEO_TITLE,
   description: VIDEO_DESCRIPTION,
   alternates: { canonical: "/ai-video-editor", languages: languageAlternates("/ai-video-editor") },
-  openGraph: { title: VIDEO_TITLE, description: VIDEO_DESCRIPTION, url: "https://nodetool.ai/ai-video-editor", siteName: "NodeTool", type: "website", images: [{ url: "/surface-timeline-poster.webp", alt: "The NodeTool timeline with generated clips on several tracks" }] },
+  openGraph: { title: VIDEO_TITLE, description: VIDEO_DESCRIPTION, url: "https://nodetool.ai/ai-video-editor", siteName: "Wisa", type: "website", images: [{ url: "/surface-timeline-poster.webp", alt: "The Wisa timeline with generated clips on several tracks" }] },
   twitter: { card: "summary_large_image", title: VIDEO_TITLE, description: VIDEO_DESCRIPTION, images: ["/surface-timeline-poster.webp"] },
 };
 
@@ -50,14 +50,14 @@ export default function AiVideoEditorPage() {
               <p className="text-lg leading-relaxed text-slate-300">{VIDEO_LEAD}</p>
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <SmartDownloadButton icon={<Download className="h-4 w-4" aria-hidden="true" />} classNameOverride="focus-ring inline-flex items-center rounded-full bg-cyan-200 px-6 py-3 font-medium text-slate-950 hover:bg-cyan-100" />
-                <a href="/storyboards" className="focus-ring rounded font-medium text-slate-100 hover:text-cyan-200">Watch films made in NodeTool</a>
+                <a href="/storyboards" className="focus-ring rounded font-medium text-slate-100 hover:text-cyan-200">Watch films made in Wisa</a>
               </div>
             </div>
           </section>
 
           <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/surface-timeline-poster.webp" alt="The NodeTool timeline with generated clips on several tracks" width={1920} height={1080} loading="lazy" decoding="async" className="hidden h-auto w-full motion-reduce:block" />
+            <img src="/surface-timeline-poster.webp" alt="The Wisa timeline with generated clips on several tracks" width={1920} height={1080} loading="lazy" decoding="async" className="hidden h-auto w-full motion-reduce:block" />
             <video autoPlay muted loop playsInline preload="metadata" poster="/surface-timeline-poster.webp" aria-label="The timeline: clips are placed, trimmed, and played back" className="block h-auto w-full motion-reduce:hidden">
               <source src="/surface-timeline.webm" type='video/webm; codecs="vp9"' />
               <source src="/surface-timeline.mp4" type="video/mp4" />
@@ -92,7 +92,7 @@ export default function AiVideoEditorPage() {
           <section aria-labelledby="agent-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div>
               <h2 id="agent-title" className={sectionTitle}>Let Claude Code or Codex edit the video</h2>
-              <p className={`mt-4 max-w-sm ${bodyText}`}>The built-in agent and external agents use the same tools. Connect yours with the <a href="/mcp" className={inlineLink}>NodeTool MCP server</a>.</p>
+              <p className={`mt-4 max-w-sm ${bodyText}`}>The built-in agent and external agents use the same tools. Connect yours with the <a href="/mcp" className={inlineLink}>Wisa MCP server</a>.</p>
             </div>
             <dl className="min-w-0 max-w-2xl space-y-5 break-words">
               {AGENT_TOOLS.map((tool) => (
@@ -129,7 +129,7 @@ export default function AiVideoEditorPage() {
 
         <StoryboardTeaser
           slugs={["duel-in-the-wheat", "the-long-hallway", "mars-greenhouse", "the-interrogation"]}
-          heading="Films made in NodeTool"
+          heading="Films made in Wisa"
           body="Each page shows the finished film, then every shot with its camera and direction."
         />
 
@@ -146,7 +146,7 @@ export default function AiVideoEditorPage() {
           </nav>
 
           <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-slate-700 pt-10">
-            <p className="max-w-xl text-lg leading-relaxed text-slate-300">Studio is free and open source. Connect the video models you already pay for and keep every project editable.</p>
+            <p className="max-w-xl text-lg leading-relaxed text-slate-300">Wisa is free and open source. Connect the video models you already pay for and keep every project editable.</p>
             <SmartDownloadButton classNameOverride="focus-ring inline-flex items-center rounded-full bg-slate-100 px-6 py-3 font-medium text-slate-950 hover:bg-slate-200" />
           </div>
         </div>

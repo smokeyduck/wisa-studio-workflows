@@ -1,6 +1,6 @@
-// Recapture the recipe walkthroughs from the real NodeTool UI at 2x density.
+// Recapture the recipe walkthroughs from the real Wisa UI at 2x density.
 //
-// Requires the local NodeTool API on :7777 and web app on :3000. The script
+// Requires the local Wisa API on :7777 and web app on :3000. The script
 // clones the source documents, moves only those temporary clones through the
 // saved setup stages, captures one browser page at a time, then removes them.
 
@@ -197,7 +197,7 @@ async function loadCapturePage(browser, recipe, clone, stage, action) {
     { tabs: tabState(recipe.kind, clone.id, clone.name, clone.projectId) }
   );
   await page.goto(appUrl, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.getByText("Loading NodeTool…").waitFor({ state: "detached", timeout: 60_000 }).catch(() => {});
+  await page.getByText("Loading Wisa…").waitFor({ state: "detached", timeout: 60_000 }).catch(() => {});
 
   if (stage === "done") {
     await page.locator("[data-setup-flow]").waitFor({ state: "detached", timeout: 60_000 });

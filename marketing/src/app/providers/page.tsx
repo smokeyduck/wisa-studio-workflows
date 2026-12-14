@@ -77,7 +77,7 @@ export default function ProvidersHubPage() {
             Every provider, bring your own key
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            NodeTool connects to {providerEntries.length} model providers. Between
+            Wisa connects to {providerEntries.length} model providers. Between
             them they offer more than {aggregatorModels.toLocaleString()} image,
             video, audio, and 3D models, alongside text and voice services. Each
             provider is a block on the canvas that runs on your own key at the

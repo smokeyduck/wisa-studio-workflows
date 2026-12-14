@@ -10,7 +10,7 @@ export const JA_CHROME: LocaleChrome = {
   download: "Studioを無料でダウンロード",
   tryBrowser: "ブラウザで試す（アルファ版）",
   discordLead: "質問があれば",
-  discordLink: "NodeToolのDiscordで聞いてください",
+  discordLink: "WisaのDiscordで聞いてください",
   englishVersion: "英語版を読む",
   englishSuffix: "（英語）",
   updated: "更新日",
@@ -67,8 +67,8 @@ export const JA_NAV_LABELS: Record<string, string> = {
 
 /** AnnouncementBar. The English bar links /cloud, which has no translation. */
 export const JA_ANNOUNCEMENT = {
-  text: "NodeTool Cloudはアルファ版です。ブラウザで映像を演出し、ワークフローを実行できます。自分のキーを使います。",
-  short: "NodeTool Cloudはアルファ版です。",
+  text: "Wisa Cloudはアルファ版です。ブラウザで映像を演出し、ワークフローを実行できます。自分のキーを使います。",
+  short: "Wisa Cloudはアルファ版です。",
   href: "https://app.nodetool.ai",
   cta: "試す",
   dismiss: "お知らせを閉じる",
@@ -87,13 +87,13 @@ export const JA_PLAYER = {
 export const JA_HEADER = {
   skip: "本文へスキップ",
   star: "GitHubでスターを付ける",
-  starLabel: "GitHubでNodeToolにスターを付ける",
+  starLabel: "GitHubでWisaにスターを付ける",
   discord: "Discordに参加",
-  discordLabel: "NodeToolのDiscordに参加",
+  discordLabel: "WisaのDiscordに参加",
   openMenu: "メニューを開く",
   closeMenu: "メニューを閉じる",
   menu: "サイトメニュー",
-  home: "NodeToolのホーム",
+  home: "Wisaのホーム",
 };
 
 export const JA_FOOTER = {
@@ -110,7 +110,7 @@ export const JA_DOWNLOAD_PANEL: DownloadPanelCopy = {
     windows: "64ビット版 Windows 10または11",
     linux: "64ビット版AppImage。各リリースにFlatpakも付属",
   },
-  onMobile: "NodeTool Studioをインストールするには、パソコンでこのページを開いてください。下のmacOS、Windows、Linux用のビルドから選べます。",
+  onMobile: "Wisaをインストールするには、パソコンでこのページを開いてください。下のmacOS、Windows、Linux用のビルドから選べます。",
   pickBuild: "お使いのパソコンに合うビルドを選んでください。",
   releasesBefore: "すべてのビルド、リリースノート、チェックサムは",
   releasesLink: " GitHub Releasesページ",

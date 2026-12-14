@@ -33,7 +33,7 @@ const FEATURED: { href: string; label: string; title: string; image: string; alt
     label: "Agents",
     title: "Give Claude Code a creative harness.",
     image: "/surface-timeline-poster.webp",
-    alt: "A timeline the agent assembled, open in NodeTool Studio",
+    alt: "A timeline the agent assembled, open in Wisa",
   },
   {
     href: "/marketing",
@@ -45,21 +45,21 @@ const FEATURED: { href: string; label: string; title: string; image: string; alt
       "/ad-library/videos/kinetic-offer-wall.webp",
       "/ad-library/videos/benefit-led-dashboard-punch-in.webp",
     ],
-    alt: "Three vertical ads from the NodeTool ad library",
+    alt: "Three vertical ads from the Wisa ad library",
   },
   {
     href: "/gamedev",
     label: "Game development",
     title: "Build a game with an agent. Keep editing it yourself.",
     image: "/games/kindle/poster.jpg",
-    alt: "Kindle, a platformer built in NodeTool's game engine",
+    alt: "Kindle, a platformer built in Wisa's game engine",
   },
   {
     href: "/developers",
     label: "Developers",
     title: "Your coding agent writes the app. Now it makes the media too.",
     image: "/screen_canvas.webp",
-    alt: "A NodeTool workflow on the canvas, the graph an app calls over the API",
+    alt: "A Wisa workflow on the canvas, the graph an app calls over the API",
   },
 ];
 
@@ -72,7 +72,7 @@ export default function SolutionsHub() {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "NodeTool AI workflow solutions",
+    name: "Wisa AI workflow solutions",
     itemListElement: landingEntries.map((e, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -98,7 +98,7 @@ export default function SolutionsHub() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
               Pages grouped by what you want to make and who you are, each with a
-              NodeTool workflow you can open in Studio and adapt.
+              Wisa workflow you can open in Wisa and adapt.
             </p>
           </div>
         </section>

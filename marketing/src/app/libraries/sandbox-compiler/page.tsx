@@ -147,7 +147,7 @@ const questions: LibraryQuestion[] = [
     question: "Which globals count as missing?",
     answer: (
       <>
-        The list matches NodeTool&apos;s guest: Node globals such as{" "}
+        The list matches Wisa&apos;s guest: Node globals such as{" "}
         <code className={inlineCode}>process</code>,{" "}
         <code className={inlineCode}>Buffer</code> and{" "}
         <code className={inlineCode}>require</code>,{" "}
@@ -176,10 +176,10 @@ const questions: LibraryQuestion[] = [
       <>
         esbuild, acorn and the QuickJS-ng WebAssembly build. It also depends on{" "}
         <code className={inlineCode}>@nodetool-ai/node-sdk</code> for its
-        result types and on a NodeTool config package for the cache directory,
+        result types and on a Wisa config package for the cache directory,
         which <code className={inlineCode}>NODETOOL_CACHE_DIR</code>{" "}
         overrides. The higher-level{" "}
-        <code className={inlineCode}>compileNpmModule</code> expects a NodeTool
+        <code className={inlineCode}>compileNpmModule</code> expects a Wisa
         sandbox pack directory. The three functions above do not.
       </>
     ),
@@ -362,7 +362,7 @@ export default function SandboxCompilerLibraryPage() {
 
       <LibraryFooterNote sourceHref={SOURCE} packageName={PACKAGE}>
         <p>
-          NodeTool runs user and agent JavaScript in a QuickJS sandbox. Packs
+          Wisa runs user and agent JavaScript in a QuickJS sandbox. Packs
           can expose an npm package to that sandbox by naming it in their
           manifest, and this compiler decides whether the package is admitted.
           It is MIT licensed.

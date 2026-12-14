@@ -1,6 +1,6 @@
 # AI discoverability research
 
-This folder holds the questions NodeTool should answer for people who ask AI
+This folder holds the questions Wisa should answer for people who ask AI
 assistants (ChatGPT, Claude, Gemini, Perplexity) about creative AI tools, and
 the page that answers each one. [strategy.md](strategy.md) explains the
 clusters, the priorities, and what the site deliberately does not target.
@@ -8,14 +8,14 @@ clusters, the priorities, and what the site deliberately does not target.
 ## Files
 
 - `query-corpus.csv` is the source. One row per question, with its cluster,
-  form, intent, funnel stage, how it was found, how well NodeTool fits, the
+  form, intent, funnel stage, how it was found, how well Wisa fits, the
   page that answers it, and a priority.
 - `opportunity-matrix.csv` is generated. It rolls the corpus up to one row per
   target page.
 - `build-matrix.mjs` validates the corpus and writes the matrix.
 - `retrieval-review.md` tests representative questions against the built pages. `retrieval-review.py` reruns it against a local `next start -p 3100`.
 - `mention-check.py` asks four search-grounded assistant APIs a fixed panel
-  of 40 corpus questions and records whether each answer names NodeTool,
+  of 40 corpus questions and records whether each answer names Wisa,
   cites nodetool.ai or the docs, names competitors, or repeats a known-false
   framing. Results append to `mention-check/mention-check-<date>.csv`. See
   [strategy.md](strategy.md#17-measurement).

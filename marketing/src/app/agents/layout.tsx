@@ -2,9 +2,9 @@ import JsonLd from "../../components/JsonLd";
 import type { Metadata } from "next";
 import { languageAlternates } from "@/i18n/routes";
 
-const TITLE = "Open-Source Creative Harness for AI Agents | NodeTool";
+const TITLE = "Open-Source Creative Harness for AI Agents | Wisa";
 const DESCRIPTION =
-  "NodeTool is the open-source creative harness for AI agents. Your agent gets generation tools and editors, runs on your keys, and leaves editable work.";
+  "Wisa is the open-source creative harness for AI agents. Your agent gets generation tools and editors, runs on your keys, and leaves editable work.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/agents",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },
@@ -68,14 +68,14 @@ export default function AgentsLayout({
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "NodeTool",
+          name: "Wisa",
           description:
-            "NodeTool is an open-source creative harness for AI agents. Its built-in agent and external coding agents operate editable workflows, apps, and projects through the same tools available in its editors. Runs expose tool calls, results, errors, and interventions for inspection.",
+            "Wisa is an open-source creative harness for AI agents. Its built-in agent and external coding agents operate editable workflows, apps, and projects through the same tools available in its editors. Runs expose tool calls, results, errors, and interventions for inspection.",
           applicationCategory: "MultimediaApplication",
           operatingSystem: "macOS, Windows, Linux",
           url: "https://nodetool.ai/agents",
           license: "https://github.com/nodetool-ai/nodetool/blob/main/LICENSE.txt",
-          author: { "@type": "Organization", name: "NodeTool", url: "https://nodetool.ai" },
+          author: { "@type": "Organization", name: "Wisa", url: "https://nodetool.ai" },
         }}
       />
       <JsonLd

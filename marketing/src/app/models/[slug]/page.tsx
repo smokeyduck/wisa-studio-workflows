@@ -53,10 +53,10 @@ export async function generateMetadata({
   const unpublishedComparison =
     comparison && !comparison.indexable;
   const title = unpublishedComparison
-    ? `${comparison.aName} vs ${comparison.bName} in NodeTool`
+    ? `${comparison.aName} vs ${comparison.bName} in Wisa`
     : entry.title;
   const description = unpublishedComparison
-    ? `Run ${comparison.aName} and ${comparison.bName} on the same prompt in NodeTool and compare your own results.`
+    ? `Run ${comparison.aName} and ${comparison.bName} on the same prompt in Wisa and compare your own results.`
     : entry.description;
   return {
     title,
@@ -167,14 +167,14 @@ function ModelPage({ model }: { model: ModelEntry }) {
   const softwareLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: `${model.name} in NodeTool`,
+    name: `${model.name} in Wisa`,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "macOS, Windows, Linux, Web",
     description: model.description,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isPartOf: {
       "@type": "SoftwareApplication",
-      name: "NodeTool",
+      name: "Wisa",
       url: BASE_URL,
     },
   };
@@ -230,7 +230,7 @@ function ModelPage({ model }: { model: ModelEntry }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/screen_canvas.webp"
-                  alt={`${model.name} in the NodeTool canvas`}
+                  alt={`${model.name} in the Wisa canvas`}
                   width={1200}
                   height={792}
                   fetchPriority="high"
@@ -238,7 +238,7 @@ function ModelPage({ model }: { model: ModelEntry }) {
                 />
                 <p className="px-5 py-4 text-center text-sm text-slate-400">
                   Fresh {model.name} examples are on the way. Meanwhile, here&apos;s
-                  the NodeTool canvas where you&apos;ll run it.
+                  the Wisa canvas where you&apos;ll run it.
                 </p>
               </div>
             )}
@@ -284,7 +284,7 @@ function ModelPage({ model }: { model: ModelEntry }) {
               <p className="mt-4 leading-relaxed text-slate-300">
                 Drop {model.name} into a template and you have a repeatable
                 pipeline — prompt in, asset out — that you can edit, re-run, and
-                share as a single file. Open it in NodeTool and swap in your own
+                share as a single file. Open it in Wisa and swap in your own
                 key.
               </p>
               <TrackedLink
@@ -333,7 +333,7 @@ function ModelPage({ model }: { model: ModelEntry }) {
 
         <DownloadCta
           heading={`Run ${model.name} your way.`}
-          sub="Download NodeTool Studio and build across image, video, audio, and text with your own keys."
+          sub="Download Wisa and build across image, video, audio, and text with your own keys."
         />
       </div>
 
@@ -349,7 +349,7 @@ function ProviderTable({ model }: { model: ModelEntry }) {
         Where to run {model.name}
       </h2>
       <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">
-        NodeTool is bring-your-own-key: you call {model.name} through a provider
+        Wisa is bring-your-own-key: you call {model.name} through a provider
         you already have access to and pay their list price — no credits, no
         markup. These providers serve {model.name} today.
       </p>
@@ -397,7 +397,7 @@ function ProviderTable({ model }: { model: ModelEntry }) {
         </div>
       ) : (
         <div className="mt-6 rounded-2xl border border-slate-800/70 bg-slate-900/40 px-5 py-6 text-sm text-slate-400">
-          Provider coverage for {model.name} is being wired up. NodeTool is
+          Provider coverage for {model.name} is being wired up. Wisa is
           bring-your-own-key, so you&apos;ll call it at the serving provider&apos;s
           list price.
         </div>
@@ -452,7 +452,7 @@ function ComparisonPage({ comparison }: { comparison: ModelComparison }) {
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${accent.badge}`}
           >
-            {pairs.length > 0 ? "Same prompt · side by side" : "Compare in NodeTool"}
+            {pairs.length > 0 ? "Same prompt · side by side" : "Compare in Wisa"}
           </span>
           <h1
             id="compare-title"
@@ -463,7 +463,7 @@ function ComparisonPage({ comparison }: { comparison: ModelComparison }) {
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
             {pairs.length > 0
               ? comparison.description
-              : `Run ${comparison.aName} and ${comparison.bName} on the same prompt in NodeTool and compare your own results.`}
+              : `Run ${comparison.aName} and ${comparison.bName} on the same prompt in Wisa and compare your own results.`}
           </p>
         </section>
 
@@ -504,7 +504,7 @@ function ComparisonPage({ comparison }: { comparison: ModelComparison }) {
           ) : (
             <div className="rounded-2xl border border-slate-800/70 bg-slate-900/40 px-6 py-8 text-center text-sm text-slate-400">
               No verified same-prompt outputs are published for this pair yet.
-              Run both models in NodeTool to compare your own results.
+              Run both models in Wisa to compare your own results.
             </div>
           )}
         </section>
@@ -542,7 +542,7 @@ function ComparisonPage({ comparison }: { comparison: ModelComparison }) {
 
         <DownloadCta
           heading="Run the duel yourself."
-          sub="Download NodeTool and put any two models through the same prompt, side by side."
+          sub="Download Wisa and put any two models through the same prompt, side by side."
         />
       </div>
 

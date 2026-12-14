@@ -145,7 +145,7 @@ const Header: React.FC<HeaderProps> = ({ navigation, rightSlot }) => {
               />
             </Link>
             <span className="text-primary text-2xl uppercase bg-gradient-to-t from-white via-white to-[#51797e] font-jetbrains text-transparent bg-clip-text">
-              NodeTool
+              Wisa
             </span>
             <button
               type="button"

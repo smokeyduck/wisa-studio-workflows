@@ -9,9 +9,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const openart: LocalizedPageContent = {
   route: "/alternatives/openart",
   name: "对比 OpenArt",
-  title: "OpenArt 替代方案：可编辑的 AI 图像与视频工作流 | NodeTool",
+  title: "OpenArt 替代方案：可编辑的 AI 图像与视频工作流 | Wisa",
   description:
-    "对比 OpenArt 的 Director 和角色工具与 NodeTool 的可编辑工作流、本地模型，以及使用你自己的服务商账号。",
+    "对比 OpenArt 的 Director 和角色工具与 Wisa 的可编辑工作流、本地模型，以及使用你自己的服务商账号。",
   hero: {
     kicker: "OpenArt 替代方案",
     h1: "每个镜头都保持可编辑。",
@@ -21,7 +21,7 @@ export const openart: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及一个完成的剪辑",
+      alt: "Wisa：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及一个完成的剪辑",
       caption: "一份简报变成节拍表、可复用的角色参考、由静帧和片段组成的故事板，以及多轨剪辑。",
     },
   },
@@ -52,10 +52,10 @@ export const openart: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 OpenArt",
+      title: "Wisa 与 OpenArt",
       intro:
-        "OpenArt 是用于创作图像、视频和音频的托管工作室。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "OpenArt", "NodeTool"],
+        "OpenArt 是用于创作图像、视频和音频的托管工作室。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "OpenArt", "Wisa"],
       rows: [
         ["视频导演", "OpenArt Director", "智能体和可编辑的故事板"],
         ["媒体", "图像、视频、语音和音频工具", "图像、视频、音频和文本工作流"],
@@ -70,7 +70,7 @@ export const openart: LocalizedPageContent = {
       id: "when-openart",
       title: "什么时候 OpenArt 更合适",
       body: [
-        "如果你想在托管服务里使用它的角色库、编辑工具和 Director，OpenArt 更适合你。如果项目需要可检查的步骤、本地运行，或由创作者自己掌控的服务商账号，NodeTool 更适合。两者都提供智能体集成。区别在于项目和生成费用如何管理。",
+        "如果你想在托管服务里使用它的角色库、编辑工具和 Director，OpenArt 更适合你。如果项目需要可检查的步骤、本地运行，或由创作者自己掌控的服务商账号，Wisa 更适合。两者都提供智能体集成。区别在于项目和生成费用如何管理。",
       ],
     },
   ],
@@ -85,10 +85,10 @@ export const openart: LocalizedPageContent = {
       {
         question: "可以在 OpenArt 里使用智能体吗？",
         answer:
-          "可以。OpenArt 在套餐中列出了 MCP 接入。NodeTool 同样通过 MCP 开放它的工作流和编辑界面。",
+          "可以。OpenArt 在套餐中列出了 MCP 接入。Wisa 同样通过 MCP 开放它的工作流和编辑界面。",
       },
       {
-        question: "使用 NodeTool 需要服务商密钥吗？",
+        question: "使用 Wisa 需要服务商密钥吗？",
         answer:
           "图像入门模板使用 OpenAI 和 FAL 的密钥。其他工作流可以使用 Studio 支持的本地模型。OpenArt 则通过它的套餐提供托管模型的访问。",
       },

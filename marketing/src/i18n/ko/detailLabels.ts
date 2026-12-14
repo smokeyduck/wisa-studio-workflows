@@ -6,7 +6,7 @@ import type { AdLabels, RecipeLabels, StoryboardLabels } from "@/i18n/detailLabe
 import { KO_STORYBOARD_CATEGORIES } from "./catalog";
 
 export const KO_STORYBOARD_LABELS: StoryboardLabels = {
-  metaTitle: "{title}: AI 스토리보드 예시 | NodeTool",
+  metaTitle: "{title}: AI 스토리보드 예시 | Wisa",
   back: "스토리보드 목록",
   kind: "스토리보드",
   length: "길이",
@@ -22,13 +22,13 @@ export const KO_STORYBOARD_LABELS: StoryboardLabels = {
   style: "비주얼 스타일",
   openTitle: "샷 하나를 바꾸고 다시 렌더링하세요",
   openBody:
-    "이 스토리보드는 예시로 NodeTool에 함께 들어 있습니다. Studio에서 열고 어떤 샷이든 지시를 고쳐 쓴 뒤 새 버전을 렌더링할 수 있습니다.",
+    "이 스토리보드는 예시로 Wisa에 함께 들어 있습니다. Studio에서 열고 어떤 샷이든 지시를 고쳐 쓴 뒤 새 버전을 렌더링할 수 있습니다.",
   openLinks: "{editor}에서 샷이 타임라인이 되는 과정을 보거나, {guide}를 읽어 보세요.",
   editor: "AI 동영상 편집기",
   guide: "스토리보드 편집기 가이드",
   productLinks: "제품 광고는 {marketing}을 참고하세요.",
   marketing: "AI 광고 제작",
-  download: "NodeTool 다운로드",
+  download: "Wisa 다운로드",
   more: "다른 스토리보드",
   seeAll: "{count}편 모두 보기",
   viewer: {
@@ -48,7 +48,7 @@ export const KO_STORYBOARD_LABELS: StoryboardLabels = {
 };
 
 export const KO_AD_LABELS: AdLabels = {
-  metaTitle: "{title}: 동영상 광고 템플릿 | NodeTool",
+  metaTitle: "{title}: 동영상 광고 템플릿 | Wisa",
   back: "동영상 광고 템플릿",
   concept: "템플릿 {n}",
   length: "길이",
@@ -68,9 +68,9 @@ export const KO_AD_LABELS: AdLabels = {
   layerStack: "레이어 순서",
   layerStackNote: "맨 위부터.",
   formats: "다른 화면 비율로 바꾸기",
-  buildTitle: "NodeTool에서 이 광고 만들기",
+  buildTitle: "Wisa에서 이 광고 만들기",
   buildBody:
-    "이 템플릿은 미니 앱으로 NodeTool에 함께 들어 있습니다. 내 이미지, 로고, 카피로 편집 가능한 {seconds}초 세로형 광고를 만듭니다. AI가 웹사이트에서 카피와 이미지를 읽어 입력값을 제안할 수도 있습니다. 생성 영상은 전혀 쓰지 않습니다.",
+    "이 템플릿은 미니 앱으로 Wisa에 함께 들어 있습니다. 내 이미지, 로고, 카피로 편집 가능한 {seconds}초 세로형 광고를 만듭니다. AI가 웹사이트에서 카피와 이미지를 읽어 입력값을 제안할 수도 있습니다. 생성 영상은 전혀 쓰지 않습니다.",
   buildLinks: "{miniApps}의 작동 방식을 보거나, 생성한 샷을 쓰는 광고는 {marketing}을 보거나, {editor}에서 광고 편집을 이어 가세요.",
   miniApps: "미니 앱",
   marketing: "AI 광고 제작",
@@ -187,8 +187,8 @@ export const KO_AD_LABELS: AdLabels = {
   sequence: {
     beatsTitle: "비트 시트",
     beatsSummary: "비트 {count}개 · {duration}",
-    film: "{title}, NodeTool 타임라인에서 렌더링",
-    note: "이 비트의 타이밍 그대로 NodeTool 타임라인에서 렌더링했습니다. 브랜드, 카피, 수치는 모두 가상입니다.",
+    film: "{title}, Wisa 타임라인에서 렌더링",
+    note: "이 비트의 타이밍 그대로 Wisa 타임라인에서 렌더링했습니다. 브랜드, 카피, 수치는 모두 가상입니다.",
     beat: "비트 {n} · ",
     motion: "움직임",
     sound: "소리",
@@ -204,13 +204,13 @@ export const KO_AD_LABELS: AdLabels = {
 
 export const KO_RECIPE_LABELS: RecipeLabels = {
   back: "모든 레시피",
-  kicker: "NodeTool 예시 프로젝트",
-  download: "NodeTool Studio 다운로드",
+  kicker: "Wisa 예시 프로젝트",
+  download: "Wisa 다운로드",
   seeSteps: "단계별로 보기",
   startScript: "내 대본으로 시작하기",
   startIdea: "내 아이디어로 시작하기",
   startBody:
-    "NodeTool Studio를 설치하고 새 프로젝트를 만든 뒤 {entry}를 고르세요. 브리프와 레퍼런스를 추가하고, 미디어를 생성하기 전에 프로바이더 키를 연결하세요.",
+    "Wisa를 설치하고 새 프로젝트를 만든 뒤 {entry}를 고르세요. 브리프와 레퍼런스를 추가하고, 미디어를 생성하기 전에 프로바이더 키를 연결하세요.",
   footnote:
     "Studio는 무료 오픈소스입니다. 미디어 생성 비용은 프로바이더에 직접 냅니다. 위의 가이드를 따라 내 프로젝트를 만들어 보세요.",
   related: "관련 페이지",

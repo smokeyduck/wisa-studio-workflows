@@ -2,9 +2,9 @@ import JsonLd from "../../components/JsonLd";
 import type { Metadata } from "next";
 import { languageAlternates } from "@/i18n/routes";
 
-const TITLE = "NodeTool Cloud (Alpha) | The NodeTool workspace in your browser";
+const TITLE = "Wisa Cloud (Alpha) | The Wisa workspace in your browser";
 const DESCRIPTION =
-  "Try NodeTool in your browser without installing it. The same agent and editors, with projects stored online. Cloud is in alpha. Use Studio for paid work.";
+  "Try Wisa in your browser without installing it. The same agent and editors, with projects stored online. Cloud is in alpha. Use Wisa for paid work.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     languages: languageAlternates("/cloud"),
   },
   keywords: [
-    "NodeTool Cloud",
+    "Wisa Cloud",
     "agent-first workspace",
     "browser AI agent",
     "hosted AI workflows",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/cloud",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },
@@ -54,15 +54,15 @@ export default function CloudLayout({
         data={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "NodeTool Cloud",
+          name: "Wisa Cloud",
           description:
-            "The hosted browser edition of NodeTool for evaluation and lightweight access while in alpha. Use Studio for production work.",
+            "The hosted browser edition of Wisa for evaluation and lightweight access while in alpha. Use Wisa for production work.",
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Web browser",
           url: "https://nodetool.ai/cloud",
           softwareVersion: "alpha",
           license: "https://github.com/nodetool-ai/nodetool/blob/main/LICENSE.txt",
-          author: { "@type": "Organization", name: "NodeTool", url: "https://nodetool.ai" },
+          author: { "@type": "Organization", name: "Wisa", url: "https://nodetool.ai" },
         }}
       />
       <JsonLd

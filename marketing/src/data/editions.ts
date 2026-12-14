@@ -1,18 +1,18 @@
 export const EDITIONS = {
   studio: {
-    name: "NodeTool Studio",
-    eyebrow: "NodeTool Studio · Desktop edition",
-    primaryAction: "Download Studio",
+    name: "Wisa",
+    eyebrow: "Wisa · Desktop edition",
+    primaryAction: "Download Wisa",
     route: "/studio",
-    recommendation: "Use Studio for paid work.",
+    recommendation: "Use Wisa for paid work.",
   },
   cloud: {
-    name: "NodeTool Cloud",
+    name: "Wisa Cloud",
     navLabel: "Cloud (alpha)",
-    eyebrow: "NodeTool Cloud · Alpha preview",
+    eyebrow: "Wisa Cloud · Alpha preview",
     primaryAction: "Try Cloud (alpha)",
     route: "/cloud",
     appUrl: "https://app.nodetool.ai",
-    recommendation: "For trying NodeTool while it is in alpha.",
+    recommendation: "For trying Wisa while it is in alpha.",
   },
 } as const;

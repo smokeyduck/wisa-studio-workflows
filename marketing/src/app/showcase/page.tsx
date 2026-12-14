@@ -15,15 +15,15 @@ import { DEFAULT_OG_IMAGES } from "@/lib/defaultOgImage";
 const BASE_URL = "https://nodetool.ai";
 
 export const metadata: Metadata = {
-  title: "Showcase — AI images & video made with NodeTool",
+  title: "Showcase — AI images & video made with Wisa",
   description:
-    "A gallery of images and video generated with NodeTool workflows. Browse by model or by workflow to see what each one produces.",
+    "A gallery of images and video generated with Wisa workflows. Browse by model or by workflow to see what each one produces.",
   alternates: { canonical: "/showcase" },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Showcase — AI images & video made with NodeTool",
+    title: "Showcase — AI images & video made with Wisa",
     description:
-      "Browse images and video generated with NodeTool workflows, by model and by workflow.",
+      "Browse images and video generated with Wisa workflows, by model and by workflow.",
     url: `${BASE_URL}/showcase`,
     type: "website",
   },
@@ -37,7 +37,7 @@ export default function ShowcaseHubPage() {
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "NodeTool Showcase",
+    name: "Wisa Showcase",
     numberOfItems: entries.length,
     itemListElement: entries.map((e, i) => ({
       "@type": "ListItem",
@@ -58,10 +58,10 @@ export default function ShowcaseHubPage() {
             Showcase
           </span>
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-white md:text-5xl">
-            Made with NodeTool
+            Made with Wisa
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            Images and video made with NodeTool workflows. Pick any shot to see
+            Images and video made with Wisa workflows. Pick any shot to see
             the exact model, workflow, and prompt behind it, then make your own
             version in the app.
           </p>

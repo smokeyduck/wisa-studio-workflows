@@ -1,7 +1,7 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
 import { templateEntries } from "@/data/templates";
 
-export const alt = "NodeTool AI workflow template";
+export const alt = "Wisa AI workflow template";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -30,7 +30,7 @@ export default async function Image({
     ACCENTS[
       slug.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % ACCENTS.length
     ];
-  return ogImage(name, entry?.category ?? "NodeTool workflow template", {
+  return ogImage(name, entry?.category ?? "Wisa workflow template", {
     image,
     accent,
     eyebrow: "Template",

@@ -17,9 +17,9 @@ const Logo = ({}: LogoProps) => {
         boxSizing: "border-box",
       }}
     >
-      <Image src="/logo.png" alt="NodeTool" width={200} height={200} />
+      <Image src="/logo.png" alt="Wisa" width={200} height={200} />
       <span className="text-primary text-6xl mb-40 mt-4 uppercase bg-gradient-to-t from-white via-white to-[#51797e] font-jetbrains text-transparent bg-clip-text">
-        NodeTool
+        Wisa
       </span>
     </div>
   );

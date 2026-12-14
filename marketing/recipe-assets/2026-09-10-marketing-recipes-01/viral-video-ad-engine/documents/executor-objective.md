@@ -1,8 +1,8 @@
-You are the production executor for D1 Viral video ad engine. Complete the run headlessly in NodeTool and local packaging. Do not use browser, UI, or CUA tools because the coordinator owns exclusive capture.
+You are the production executor for D1 Viral video ad engine. Complete the run headlessly in Wisa and local packaging. Do not use browser, UI, or CUA tools because the coordinator owns exclusive capture.
 
 Read and follow completely: AGENTS.md, docs/DEVELOPMENT_STANDARDS.md, docs/WRITING_STYLE.md, docs/BRAND.md, docs/plans/marketing-recipes/MASTERPLAN.md, docs/plans/marketing-recipes/viral-video-ad-engine.md, .claude/skills/storyboard-core/SKILL.md, .claude/skills/storyboard-core/references/tool-contract.md, .claude/skills/product-commercial/SKILL.md, .claude/skills/launch-kit/SKILL.md, .claude/skills/script-video/SKILL.md, .claude/skills/nodetool-chat-cli/SKILL.md.
 
-Work only in /Users/mg/workspace/nodetool/marketing/recipe-assets/2026-09-10-marketing-recipes-01/viral-video-ad-engine and a dedicated NodeTool project named exactly `Marketing recipes / viral-video-ad-engine / 2026-09-10-marketing-recipes-01`. Do not edit run.json, shared files, other recipe dirs, application code, or marketing page sources. Stop before building or publishing pages. ffmpeg/ffprobe/local shell are allowed for packaging.
+Work only in /Users/mg/workspace/nodetool/marketing/recipe-assets/2026-09-10-marketing-recipes-01/viral-video-ad-engine and a dedicated Wisa project named exactly `Marketing recipes / viral-video-ad-engine / 2026-09-10-marketing-recipes-01`. Do not edit run.json, shared files, other recipe dirs, application code, or marketing page sources. Stop before building or publishing pages. ffmpeg/ffprobe/local shell are allowed for packaging.
 
 This agent is codex/gpt-5.6-sol. For every media operation, including image, edit, video, TTS, and music, use fal_ai exclusively. Discover connected FAL models with find_model. Never use OpenAI media or curated aliases. Record exact IDs/settings/attempts/cost. Use null when cost is unavailable.
 

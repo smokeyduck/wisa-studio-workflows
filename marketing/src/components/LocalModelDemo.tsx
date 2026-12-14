@@ -97,7 +97,7 @@ export default function LocalModelDemo() {
           <p className={`${lead} max-w-3xl`}>
             Memory means graphics memory, or unified memory on an Apple
             Silicon Mac. Ollama also runs on the CPU, more slowly. The Model
-            Manager in Studio compares these figures with your machine before
+            Manager in Wisa compares these figures with your machine before
             you download.
           </p>
           <div className="mt-8 overflow-x-auto rounded-2xl border border-white/10">

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title: INDIAN_TITLE,
   description: INDIAN_DESCRIPTION,
   alternates: { canonical: "/indian-languages" },
-  openGraph: { title: INDIAN_TITLE, description: INDIAN_DESCRIPTION, url: "https://nodetool.ai/indian-languages", siteName: "NodeTool", type: "website", locale: "en_IN", images: DEFAULT_OG_IMAGES },
+  openGraph: { title: INDIAN_TITLE, description: INDIAN_DESCRIPTION, url: "https://nodetool.ai/indian-languages", siteName: "Wisa", type: "website", locale: "en_IN", images: DEFAULT_OG_IMAGES },
   twitter: { card: "summary_large_image", title: INDIAN_TITLE, description: INDIAN_DESCRIPTION },
 };
 
@@ -85,7 +85,7 @@ export default function IndianLanguagesPage() {
           <section aria-labelledby="voices-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div>
               <h2 id="voices-title" className={sectionTitle}>Sarvam voices on your own key</h2>
-              <p className={`mt-4 max-w-sm ${bodyText}`}>Sarvam AI builds speech models for Indian languages. NodeTool calls it directly with the key you add.</p>
+              <p className={`mt-4 max-w-sm ${bodyText}`}>Sarvam AI builds speech models for Indian languages. Wisa calls it directly with the key you add.</p>
             </div>
             <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {VOICE_FEATURES.map((feature) => (
@@ -138,7 +138,7 @@ export default function IndianLanguagesPage() {
           <section aria-labelledby="cost-title" className="mt-24 grid gap-10 border-t border-slate-700 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div>
               <h2 id="cost-title" className={sectionTitle}>What it costs</h2>
-              <p className={`mt-4 max-w-sm ${bodyText}`}>Studio is free. Plans, keys and a cost calculator are on <a href="/pricing" className="focus-ring rounded font-medium text-cyan-200 underline underline-offset-2 hover:text-cyan-100">Pricing</a>.</p>
+              <p className={`mt-4 max-w-sm ${bodyText}`}>Wisa is free. Plans, keys and a cost calculator are on <a href="/pricing" className="focus-ring rounded font-medium text-cyan-200 underline underline-offset-2 hover:text-cyan-100">Pricing</a>.</p>
             </div>
             <ul className="max-w-2xl list-disc space-y-3 pl-5 text-slate-300">
               {COST_POINTS.map((point) => <li key={point}>{point}</li>)}

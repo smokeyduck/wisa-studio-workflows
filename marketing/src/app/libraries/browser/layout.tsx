@@ -4,7 +4,7 @@ import JsonLd from "../../../components/JsonLd";
 const URL_PATH = "/libraries/browser";
 
 export const metadata: Metadata = {
-  title: "@nodetool-ai/browser | Drive Your Signed-In Chrome over CDP | NodeTool",
+  title: "@nodetool-ai/browser | Drive Your Signed-In Chrome over CDP | Wisa",
   description:
     "An MIT-licensed TypeScript library that drives one Chrome page over the DevTools Protocol, either headless or in the tab you are already signed in to through a Chrome extension relay. Numbered elements, Zod schemas, plain data.",
   metadataBase: new URL("https://nodetool.ai"),
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "One CDP action loop for a headless Chrome or your own signed-in tab. MIT licensed.",
     url: `https://nodetool.ai${URL_PATH}`,
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "website",
   },

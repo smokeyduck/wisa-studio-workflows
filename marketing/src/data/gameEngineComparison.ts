@@ -1,7 +1,7 @@
 import type { QaPair } from "@/lib/jsonld";
 
 /**
- * Copy for /gamedev/ai-game-engines. NodeTool facts come from the engine
+ * Copy for /gamedev/ai-game-engines. Wisa facts come from the engine
  * (see gamedevPage.ts). Every claim about another product comes from a page
  * listed in ENGINE_SOURCES, read on SOURCES_CHECKED, plus the long-standing
  * export targets of Unity and Godot. Recheck the sources before changing a
@@ -10,12 +10,12 @@ import type { QaPair } from "@/lib/jsonld";
 
 export const SOURCES_CHECKED = "2026-10-17";
 
-export const COMPARISON_TITLE = "AI Game Engines Compared: NodeTool, Unity, Godot, Roblox Studio";
+export const COMPARISON_TITLE = "AI Game Engines Compared: Wisa, Unity, Godot, Roblox Studio";
 export const COMPARISON_DESCRIPTION =
-  "How an AI agent builds a game in NodeTool, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud, what you can edit afterward, and where each one exports.";
+  "How an AI agent builds a game in Wisa, Unity, Godot, Roblox Studio, Summer Engine, and Rosebud, what you can edit afterward, and where each one exports.";
 
 export const COMPARISON_LEAD =
-  "An AI agent can now build a playable game in several engines. They differ in three ways that decide which one fits: how the agent connects, whether it can run and check the game by itself, and what you are left with when it stops. This page compares six options on those points, including where NodeTool is the weaker choice.";
+  "An AI agent can now build a playable game in several engines. They differ in three ways that decide which one fits: how the agent connects, whether it can run and check the game by itself, and what you are left with when it stops. This page compares six options on those points, including where Wisa is the weaker choice.";
 
 export type EngineColumn = {
   key: string;
@@ -23,7 +23,7 @@ export type EngineColumn = {
 };
 
 export const ENGINES: EngineColumn[] = [
-  { key: "nodetool", name: "NodeTool" },
+  { key: "nodetool", name: "Wisa" },
   { key: "unity", name: "Unity with Unity AI" },
   { key: "godot", name: "Godot with godot-mcp" },
   { key: "roblox", name: "Roblox Studio" },
@@ -106,7 +106,7 @@ export type Recommendation = { name: string; when: string };
 
 export const RECOMMENDATIONS: Recommendation[] = [
   {
-    name: "NodeTool",
+    name: "Wisa",
     when: "You want an agent to build and test a small 2D or 3D game for the web or desktop, generate its art and sound in the same place, and leave you an open-source project you keep editing. It also fits when the game is one part of a larger project with video, images, or storyboards.",
   },
   {
@@ -148,22 +148,22 @@ export const COMPARISON_FAQ: QaPair[] = [
   {
     question: "What is the best open-source AI game engine?",
     answer:
-      "It depends on what you ship. Godot is the most complete open-source engine and works with agents through community MCP servers. NodeTool is open source and built for agents from the start, with headless playtests and asset generation, but it exports only to the web and desktop.",
+      "It depends on what you ship. Godot is the most complete open-source engine and works with agents through community MCP servers. Wisa is open source and built for agents from the start, with headless playtests and asset generation, but it exports only to the web and desktop.",
   },
   {
     question: "Which game engines support MCP?",
     answer:
-      "Among the engines on this page: NodeTool ships its own MCP server, Unity has an MCP server in open beta, Roblox Studio has one built in, Godot has community MCP servers, and Summer Engine documents MCP setup for Claude Code, Codex, and Cursor.",
+      "Among the engines on this page: Wisa ships its own MCP server, Unity has an MCP server in open beta, Roblox Studio has one built in, Godot has community MCP servers, and Summer Engine documents MCP setup for Claude Code, Codex, and Cursor.",
   },
   {
     question: "Which game engines have official AI agent tooling?",
     answer:
-      "Unity and Roblox Studio ship it from the vendor: Unity AI with an MCP server in open beta since May 2026, and an MCP server built into Roblox Studio. NodeTool and Summer Engine come with their own agent and an MCP server for Claude Code, Codex, and Cursor. Godot's agent tooling comes from community MCP servers such as godot-mcp.",
+      "Unity and Roblox Studio ship it from the vendor: Unity AI with an MCP server in open beta since May 2026, and an MCP server built into Roblox Studio. Wisa and Summer Engine come with their own agent and an MCP server for Claude Code, Codex, and Cursor. Godot's agent tooling comes from community MCP servers such as godot-mcp.",
   },
   {
     question: "Can an AI agent build a game I can keep editing?",
     answer:
-      "Yes, in every engine here except a pure browser generator, provided the agent works inside the engine's own project format. In NodeTool the agent and the Game Editor change the same game document, so nothing has to be imported or converted.",
+      "Yes, in every engine here except a pure browser generator, provided the agent works inside the engine's own project format. In Wisa the agent and the Game Editor change the same game document, so nothing has to be imported or converted.",
   },
 ];
 
@@ -176,5 +176,5 @@ export const ENGINE_SOURCES: Source[] = [
   { label: "Summer Engine: best AI for game development", href: "https://www.summerengine.com/best-ai-for-game-development.md" },
   { label: "Summer Engine: how to make games in Claude Code", href: "https://www.summerengine.com/mcp/how-to-make-games-in-claude-code" },
   { label: "Rosebud AI vs Base44", href: "https://lab.rosebud.ai/blog/rosebud-ai-vs-base44-whats-the-best-way-to-build-a-video-game-with-ai" },
-  { label: "NodeTool: Native Game Engine coverage", href: "https://docs.nodetool.ai/game-engine/" },
+  { label: "Wisa: Native Game Engine coverage", href: "https://docs.nodetool.ai/game-engine/" },
 ];

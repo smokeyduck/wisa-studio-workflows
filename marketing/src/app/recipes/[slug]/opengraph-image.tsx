@@ -1,7 +1,7 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
 import { recipeEntries } from "@/data/recipes";
 
-export const alt = "NodeTool guided AI recipe";
+export const alt = "Wisa guided AI recipe";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -30,7 +30,7 @@ export default async function Image({
     name,
     entry
       ? `${entry.guide.entry}: ${entry.guide.stages.join(" → ")}`
-      : "NodeTool guided recipe",
+      : "Wisa guided recipe",
     { image, accent: "amber", eyebrow: "Recipe" }
   );
 }

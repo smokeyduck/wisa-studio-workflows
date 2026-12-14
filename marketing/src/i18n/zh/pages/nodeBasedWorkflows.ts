@@ -5,20 +5,20 @@ import { LOCAL_RUNTIMES, OPEN_SOURCE_LINE } from "../shared";
 export const nodeBasedWorkflows: LocalizedPageContent = {
   route: "/node-based-workflows",
   name: "节点工作流",
-  title: "节点工作流 | 可检查、可运行、可重跑的 AI 工作流 · NodeTool",
+  title: "节点工作流 | 可检查、可运行、可重跑的 AI 工作流 · Wisa",
   description:
-    "NodeTool 是开源的节点式 AI 工作流画布。把图像、视频、音频和文本模型连成一张图，看每一步运行，并在新的输入上再次运行同一张图。",
+    "Wisa 是开源的节点式 AI 工作流画布。把图像、视频、音频和文本模型连成一张图，看每一步运行，并在新的输入上再次运行同一张图。",
   hero: {
     kicker: "节点工作流",
     h1: "可检查、可运行、可重跑的节点工作流。",
-    lead: "NodeTool 是开源的节点式 AI 工作流画布。把图像、视频、音频和文本模型连成一张图，看每一步运行，并在新的输入上再次运行同一张图。",
+    lead: "Wisa 是开源的节点式 AI 工作流画布。把图像、视频、音频和文本模型连成一张图，看每一步运行，并在新的输入上再次运行同一张图。",
     note: OPEN_SOURCE_LINE,
     secondary: { label: "浏览工作流模板", href: "/templates" },
     media: {
       kind: "reel",
       base: "/hero-nodes",
-      alt: "连接一个 NodeTool 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
-      caption: "一个工作流，从连线到完成的剪辑。镜头来自 NodeTool 自带的 Under the Bed 示例。",
+      alt: "连接一个 Wisa 工作流，一条类型不匹配的连线被拒绝，五个镜头经过 For Each、Text To Image、Image To Video、Collect 和 Concatenate Video 合成一个剪辑，然后更换图像模型",
+      caption: "一个工作流，从连线到完成的剪辑。镜头来自 Wisa 自带的 Under the Bed 示例。",
     },
   },
   sections: [
@@ -26,7 +26,7 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
       kind: "cards",
       id: "fail-early",
       title: "在付费运行之前发现断掉的连线。",
-      intro: "在 Kie.ai 上，五段 5 秒的 {clipModel} 片段要 {fiveClipPrice}。花这笔钱的工作流应该在第一次调用之前失败，而不是在第九步。下面这些设计让 NodeTool 尽早、明明白白地报错。",
+      intro: "在 Kie.ai 上，五段 5 秒的 {clipModel} 片段要 {fiveClipPrice}。花这笔钱的工作流应该在第一次调用之前失败，而不是在第九步。下面这些设计让 Wisa 尽早、明明白白地报错。",
       cards: [
         { title: "有类型的端口", body: "每个输入和输出都声明类型：文本、图像、视频、音频、列表等。编辑器在接受连线之前检查类型，所以视频不会连进文本提示词。" },
         { title: "付费前的检查", body: "nodetool validate 不运行节点图，只读取它，报告未知节点、缺失的必填字段、类型错误的连线和不存在的模型 ID。智能体通过 validate_workflow 工具获得同样的检查。" },
@@ -82,10 +82,10 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
       {
         question: "节点工作流和一串自动化步骤有什么不同？",
         answer:
-          "步骤列表从上到下执行。节点图可以把一个输出分成几个分支，对列表中的每一项运行一个步骤，再把结果合并回来，而且这些都能在一张画布上看到。NodeTool 还会检查每条连线两端的类型是否匹配。",
+          "步骤列表从上到下执行。节点图可以把一个输出分成几个分支，对列表中的每一项运行一个步骤，再把结果合并回来，而且这些都能在一张画布上看到。Wisa 还会检查每条连线两端的类型是否匹配。",
       },
       {
-        question: "在 NodeTool 里搭节点工作流需要写代码吗？",
+        question: "在 Wisa 里搭节点工作流需要写代码吗？",
         answer:
           "不需要。从菜单添加节点、拖动连线，或者让内置智能体帮你搭。需要代码时，Code 节点运行沙箱中的 JavaScript，工作流也可以写成 TypeScript 文件。",
       },
@@ -108,6 +108,6 @@ export const nodeBasedWorkflows: LocalizedPageContent = {
   },
   closing: {
     title: "连好你的第一个工作流。",
-    body: "NodeTool Studio 免费开源。从模板或空白画布开始，使用你自己的密钥或本地模型。",
+    body: "Wisa 免费开源。从模板或空白画布开始，使用你自己的密钥或本地模型。",
   },
 };

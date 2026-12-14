@@ -64,7 +64,7 @@ Directed Campaign Kit uses that image as the starting brief. A multimodal langua
 
 The chosen direction produces a hero, a 4:5 post, and a 9:16 story. An optional reference image can be limited to composition, palette, material, or lighting. One bounded revision stays beside the original instead of replacing it.
 
-The result is a repeatable NodeTool mini app with selectable models, visible state, and workflows you can inspect and edit.
+The result is a repeatable Wisa mini app with selectable models, visible state, and workflows you can inspect and edit.
 
 ## Email announcement
 
@@ -84,7 +84,7 @@ The image is the only required input. Add a short steer or visual reference when
 
 Choose a direction, select the image model, and render. The accepted hero becomes 4:5 and 9:16 artwork. If the first take is close, direct one controlled revision and keep both versions available.
 
-Open the mini app in NodeTool and inspect the workflows behind it.
+Open the mini app in Wisa and inspect the workflows behind it.
 
 ### Button
 
@@ -102,7 +102,7 @@ Turn one product image into a directed, revisable campaign.
 
 ### Description
 
-Upload a product image and let the app draft the brief plus three creative directions. Approve one before generating the hero, 4:5 post, and 9:16 story. Keep model selection visible, define how references may be used, and compare one controlled revision with the original. Every step is an editable NodeTool workflow.
+Upload a product image and let the app draft the brief plus three creative directions. Approve one before generating the hero, 4:5 post, and 9:16 story. Keep model selection visible, define how references may be used, and compare one controlled revision with the original. Every step is an editable Wisa workflow.
 
 ## 30-second demo script
 

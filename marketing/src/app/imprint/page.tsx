@@ -10,7 +10,7 @@ export default function ImprintPage() {
       <div className="mx-auto max-w-3xl px-6 py-16 lg:px-8">
         <nav className="mb-10 text-sm text-slate-400">
           <Link href="/" className="hover:text-white transition-colors">
-            ← Back to NodeTool
+            ← Back to Wisa
           </Link>
         </nav>
 

@@ -10,9 +10,9 @@ import { breadcrumbSchema } from "@/lib/jsonld";
 import { DEFAULT_OG_IMAGES } from "@/lib/defaultOgImage";
 import { languageAlternates } from "@/i18n/routes";
 
-const TITLE = "Try NodeTool in your browser: timeline and node editor demos";
+const TITLE = "Try Wisa in your browser: timeline and node editor demos";
 const DESCRIPTION =
-  "Open NodeTool's real timeline editor and node editor in your browser. No download, no sign-in. The node editor runs with sample results, and nothing is saved.";
+  "Open Wisa's real timeline editor and node editor in your browser. No download, no sign-in. The node editor runs with sample results, and nothing is saved.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/demo",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     type: "website",
     images: DEFAULT_OG_IMAGES,
   },
@@ -58,7 +58,7 @@ export default function DemoPage() {
             id="demo-title"
             className="mt-3 text-balance text-4xl font-bold tracking-tight text-slate-50 sm:text-6xl"
           >
-            Try NodeTool in your browser.
+            Try Wisa in your browser.
           </h1>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-slate-300">
             Both editors below are the ones in the app, built to run on this
@@ -86,7 +86,7 @@ export default function DemoPage() {
       <MarketingClosingAction
         headingId="demo-next-title"
         title="Make your own project."
-        body="The demos can't call models or keep your edits. Studio runs on your computer with local models or your own provider keys. The browser version is in alpha."
+        body="The demos can't call models or keep your edits. Wisa runs on your computer with local models or your own provider keys. The browser version is in alpha."
         primaryAction={
           <SmartDownloadButton
             icon={<Download className="h-5 w-5" />}

@@ -22,10 +22,10 @@ const BASE_URL = "https://nodetool.ai";
 
 const TITLE = "Blog — guides, costs, model roundups, and tutorials";
 const DESCRIPTION =
-  "Guides, cost breakdowns, model roundups, tutorials, and comparisons on building AI workflows in NodeTool: what a run costs at provider rates, which model fits the job, and how to build it on your own keys.";
+  "Guides, cost breakdowns, model roundups, tutorials, and comparisons on building AI workflows in Wisa: what a run costs at provider rates, which model fits the job, and how to build it on your own keys.";
 
 export const metadata: Metadata = {
-  title: `${TITLE} — NodeTool`,
+  title: `${TITLE} — Wisa`,
   description: DESCRIPTION,
   alternates: {
     canonical: BLOG_BASE,
@@ -97,14 +97,14 @@ export default function BlogHub() {
   const breadcrumb = breadcrumbSchema([{ name: "Blog", url: BLOG_BASE }]);
 
   const itemList = itemListSchema(
-    "NodeTool blog posts",
+    "Wisa blog posts",
     postsByDate.map((p) => ({ name: p.headline, url: p.route })),
   );
 
   const blogLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "NodeTool blog",
+    name: "Wisa blog",
     description: DESCRIPTION,
     url: absoluteUrl(BLOG_BASE),
     blogPost: postsByDate.map((p) => ({
@@ -140,7 +140,7 @@ export default function BlogHub() {
             id="blog-title"
             className="mt-6 text-4xl font-bold tracking-tight text-white md:text-5xl"
           >
-            Building with NodeTool
+            Building with Wisa
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
             What a run costs at provider rates, which model fits the job,
@@ -261,7 +261,7 @@ export default function BlogHub() {
             Read it, then build it.
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            Every workflow in these posts runs in NodeTool Studio on your own
+            Every workflow in these posts runs in Wisa on your own
             keys.
           </p>
           <div className="mt-8 flex justify-center">

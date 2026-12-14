@@ -1,13 +1,13 @@
 ---
-title: "NodeTool, the Open-Source Creative Harness"
+title: "Wisa, the Open-Source Creative Harness"
 description: "The tools, editors, and limits an AI agent works inside for creative work."
 canonical: https://nodetool.ai/agents
 markdown: https://nodetool.ai/agents.md
 product: NodeTool
 ---
-# NodeTool, the Open-Source Creative Harness
+# Wisa, the Open-Source Creative Harness
 
-NodeTool gives an agent the tools and editors to make images, video, audio, and workflows, and logs every step. Use the built-in agent, or connect Claude Code, Codex, or OpenCode over MCP. Take over whenever you want.
+Wisa gives an agent the tools and editors to make images, video, audio, and workflows, and logs every step. Use the built-in agent, or connect Claude Code, Codex, or OpenCode over MCP. Take over whenever you want.
 
 ## Build. Validate. Run. Inspect. Repair.
 
@@ -63,13 +63,13 @@ One command connects Claude Code, Codex, or OpenCode. Cursor and other clients t
 
 ## Questions
 
-### What does it mean that NodeTool is agent-first?
+### What does it mean that Wisa is agent-first?
 
-The agent edits the same projects you open in NodeTool, including storyboards, timelines and workflows. You can inspect its tool calls, results and errors, then take over yourself. External coding agents can also use NodeTool through **MCP**.
+The agent edits the same projects you open in Wisa, including storyboards, timelines and workflows. You can inspect its tool calls, results and errors, then take over yourself. External coding agents can also use Wisa through **MCP**.
 
 ### What is a creative harness?
 
-A creative harness gives an AI agent tools, editors, model access and a record of its actions. NodeTool provides these to its built-in agent and coding agents connected through **MCP**. Their work is saved as projects and workflows you can edit.
+A creative harness gives an AI agent tools, editors, model access and a record of its actions. Wisa provides these to its built-in agent and coding agents connected through **MCP**. Their work is saved as projects and workflows you can edit.
 
 ### What can't the agent do?
 

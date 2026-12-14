@@ -7,15 +7,15 @@ import { ideaCategories } from "@/data/ideasEntries";
 import { DEFAULT_OG_IMAGES } from "@/lib/defaultOgImage";
 
 export const metadata: Metadata = {
-  title: "AI workflow ideas — NodeTool",
+  title: "AI workflow ideas — Wisa",
   description:
-    "Ideas for what to build in NodeTool, grouped by category: image and video generation, audio and voice, agents and research, marketing content, and data workflows.",
+    "Ideas for what to build in Wisa, grouped by category: image and video generation, audio and voice, agents and research, marketing content, and data workflows.",
   alternates: { canonical: "/ideas" },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "AI workflow ideas — NodeTool",
+    title: "AI workflow ideas — Wisa",
     description:
-      "What to build in NodeTool: image, video, audio, agents, marketing, and data workflows.",
+      "What to build in Wisa: image, video, audio, agents, marketing, and data workflows.",
     url: "https://nodetool.ai/ideas",
     type: "website",
   },
@@ -63,7 +63,7 @@ export default function IdeasHubPage() {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
             What to build on the canvas, grouped by category and drawn from the
-            example workflows included with NodeTool.
+            example workflows included with Wisa.
           </p>
         </section>
 

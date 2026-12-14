@@ -48,8 +48,8 @@ function englishStoryboardSnippet(board: Storyboard): { title: string; descripti
     return null;
   }
   return {
-    title: `${board.title}: ${kind} AI storyboard example | NodeTool`,
-    description: `AI storyboard example: ${board.description} ${board.shots.length} shots and the finished film, ready to edit in NodeTool.`,
+    title: `${board.title}: ${kind} AI storyboard example | Wisa`,
+    description: `AI storyboard example: ${board.description} ${board.shots.length} shots and the finished film, ready to edit in Wisa.`,
   };
 }
 

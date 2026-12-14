@@ -35,10 +35,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const c = getCompetitor(slug);
   if (!c) return {};
-  const title = c.seo?.title ?? `${c.name} Alternative for ${c.category} | NodeTool`;
+  const title = c.seo?.title ?? `${c.name} Alternative for ${c.category} | Wisa`;
   const description =
     c.seo?.description ??
-    `${c.limitation} Compare NodeTool with other ${c.category.toLowerCase()} alternatives: open source, run with your own keys, one canvas for image, video, audio, and text.`;
+    `${c.limitation} Compare Wisa with other ${c.category.toLowerCase()} alternatives: open source, run with your own keys, one canvas for image, video, audio, and text.`;
   return {
     title,
     description,
@@ -112,7 +112,7 @@ export default async function AlternativesPage({
 
       <div className="relative isolate pt-28 sm:pt-36">
         {/* Hero: the competitor keyword stays in the H1, the promise leads,
-            and a NodeTool reel carries the argument. */}
+            and a Wisa reel carries the argument. */}
         <section aria-labelledby="alt-title" className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 id="alt-title">
@@ -226,7 +226,7 @@ export default async function AlternativesPage({
             id="glance-title"
             className="mb-4 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl"
           >
-            NodeTool vs {c.name}
+            Wisa vs {c.name}
           </h2>
           <p className="mx-auto mb-8 max-w-3xl text-center text-lg leading-relaxed text-slate-300">
             {shortAnswer(c)}
@@ -237,7 +237,7 @@ export default async function AlternativesPage({
                 <tr className="bg-slate-900/60 text-sm">
                   <th className="px-5 py-4 font-medium text-slate-400">Feature</th>
                   <th className="px-5 py-4 text-center font-semibold text-white">{c.name}</th>
-                  <th className="px-5 py-4 text-center font-semibold text-emerald-300">NodeTool</th>
+                  <th className="px-5 py-4 text-center font-semibold text-emerald-300">Wisa</th>
                 </tr>
               </thead>
               <tbody>
@@ -320,7 +320,7 @@ export default async function AlternativesPage({
               id="preset-map-title"
               className="mb-2 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl"
             >
-              {c.name} presets to NodeTool templates
+              {c.name} presets to Wisa templates
             </h2>
             <p className="mx-auto mb-6 max-w-2xl text-center text-sm text-slate-400">
               Each preset maps to an open workflow template you can run as-is or edit on the canvas.
@@ -330,7 +330,7 @@ export default async function AlternativesPage({
                 <thead>
                   <tr className="bg-slate-900/60 text-sm">
                     <th className="px-5 py-4 font-medium text-slate-400">{c.name} studio / preset</th>
-                    <th className="px-5 py-4 font-semibold text-emerald-300">NodeTool template</th>
+                    <th className="px-5 py-4 font-semibold text-emerald-300">Wisa template</th>
                   </tr>
                 </thead>
                 <tbody>

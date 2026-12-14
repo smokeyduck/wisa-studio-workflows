@@ -17,7 +17,7 @@ source: 2026-12-06
 | 低成本迭代 | MiniMax H3 | Wan 3.0 | 0.038 |
 | 控制动作（姿态、深度、局部重绘） | Wan 2.2 VACE | Kling 3.0 Motion Control | 0.08 |
 
-画质排名是 NodeTool 内置快照（2026 年 10 月 17 日）中 Artificial Analysis 视频排行榜的综合名次。Kling 4.0 和 Seedance 2.5 未出现在该快照的排名中。价格是 NodeTool 内置目录中的服务商标价：GenSpend 截至 2026 年 11 月 30 日（价格来自 genspend.io），以及 fal 自己的目录。下面每个模型都是 NodeTool 中的一个节点，使用你自己的服务商密钥调用。
+画质排名是 Wisa 内置快照（2026 年 10 月 17 日）中 Artificial Analysis 视频排行榜的综合名次。Kling 4.0 和 Seedance 2.5 未出现在该快照的排名中。价格是 Wisa 内置目录中的服务商标价：GenSpend 截至 2026 年 11 月 30 日（价格来自 genspend.io），以及 fal 自己的目录。下面每个模型都是 Wisa 中的一个节点，使用你自己的服务商密钥调用。
 
 ## Wan 3.0：排行榜榜首，价格表底部
 
@@ -67,7 +67,7 @@ MiniMax H3 来自 [Hailuo](/models/hailuo) 的开发商，图生视频排名第 
 
 上面的模型接收提示词，由模型决定动作。Wan 2.2 VACE 接收姿态、深度、局部重绘、外扩或重新取景输入，并按输入执行。14B 模型在 fal 上每秒 $0.08。Kling 3.0 Motion Control 在 kie 上是 $0.1135，可以把参考视频的动作复制到某个角色上。
 
-Wan 2.2 也发布了开放权重，因此可以在 NodeTool 之外的自有 GPU 上运行。在 NodeTool 中，视频模型通过服务商 API 运行。
+Wan 2.2 也发布了开放权重，因此可以在 Wisa 之外的自有 GPU 上运行。在 Wisa 中，视频模型通过服务商 API 运行。
 
 ## 也值得一试
 
@@ -77,7 +77,7 @@ Wan 2.2 也发布了开放权重，因此可以在 NodeTool 之外的自有 GPU 
 
 ## 如何选择
 
-不要只选一次。把提示词接到其中两三个模型上，并排运行，让镜头本身来决定。在 NodeTool 中，上述每个模型都是接口相同的节点，所以把 Wan 换成 Kling 只需改一个节点。
+不要只选一次。把提示词接到其中两三个模型上，并排运行，让镜头本身来决定。在 Wisa 中，上述每个模型都是接口相同的节点，所以把 Wan 换成 Kling 只需改一个节点。
 
 然后按顺序花钱：用胜出模型的低价档迭代，用它的完整档渲染选中的镜头，再在[时间线](/ai-video-editor)上剪辑片段。[分镜](/storyboards)把镜头和角色放在一起，所以一个效果不佳的镜头只需重新生成一次。[电影预告片模板](/templates/movie-trailer-generator)运行的就是这条流程，[成本文章](/blog/ai-video-generation-cost)给出了整张分镜板的算式。
 

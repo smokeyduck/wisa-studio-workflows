@@ -4,7 +4,7 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const recipes: LocalizedPageContent = {
   route: "/recipes",
   name: "分步教程",
-  title: "分步教程 | 从一个想法开始，一步步做出来 · NodeTool",
+  title: "分步教程 | 从一个想法开始，一步步做出来 · Wisa",
   description:
     "选择你想做的东西，跟着故事板或剧本指南一步步完成，检查每个部分，并在编辑器中继续修改。营销套件、UGC 视频、产品广告片、多语言视频、产品目录和预告片。",
   hero: {

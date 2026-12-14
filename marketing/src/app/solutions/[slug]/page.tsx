@@ -184,7 +184,7 @@ export default async function SolutionPage({
         {entry.sections.includes("node-editor-demo") && (
           <NodeEditorDemo
             title="Try the editor before you install."
-            intro="This is Studio's node editor, open in your browser with no account and no download. In Studio the same canvas runs on your computer, and each node can use a local model. Edit the prompt, rewire the nodes, and press Run to see how a graph runs."
+            intro="This is Studio's node editor, open in your browser with no account and no download. In Wisa the same canvas runs on your computer, and each node can use a local model. Edit the prompt, rewire the nodes, and press Run to see how a graph runs."
           />
         )}
         {entry.sections.includes("features") && <FeaturesSection />}

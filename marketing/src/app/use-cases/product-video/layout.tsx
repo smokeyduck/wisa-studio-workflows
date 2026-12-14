@@ -4,7 +4,7 @@ import { productVideoUseCase } from "../../../data/useCaseEntries";
 import type { Metadata, Viewport } from "next";
 
 const TITLE =
-  "AI Product Video Generator | NodeTool use case";
+  "AI Product Video Generator | Wisa use case";
 const DESCRIPTION =
   "Turn a campaign brief and a single product photo into a cinematic 16:9 product video. A prompt node combines your inputs, an agent directs the shot, and a text-to-video model renders it, all on one open canvas with your own keys.";
 
@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     "image to video",
     "AI video pipeline",
     "product video automation",
-    "NodeTool use case",
+    "Wisa use case",
   ],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/use-cases/product-video",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "article",
   },

@@ -15,7 +15,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-// NodeTool — Home page. Single-file export for Claude Design.
+// Wisa — Home page. Single-file export for Claude Design.
 // Design system: "The Midnight Studio" — near-black slate canvas, glass surfaces,
 // blue action color, fuchsia/amber as atmospheric light. Self-contained: no
 // external assets, no Next.js. Tailwind + lucide-react only.
@@ -60,7 +60,7 @@ function Header() {
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 shadow-[0_8px_24px_-8px_rgba(30,58,138,0.7)]">
           <Boxes className="h-5 w-5 text-white" />
         </span>
-        <span className="text-lg font-bold tracking-tight">NodeTool</span>
+        <span className="text-lg font-bold tracking-tight">Wisa</span>
       </a>
 
       <nav className="hidden items-center gap-7 md:flex">
@@ -276,7 +276,7 @@ function BuildRunDeploy() {
 function Features() {
   return (
     <section className="py-20">
-      <SectionHead eyebrow="Why NodeTool" title="Your models. Your keys. Your canvas." />
+      <SectionHead eyebrow="Why Wisa" title="Your models. Your keys. Your canvas." />
       <div className="mt-12 grid gap-5 lg:grid-cols-6">
         {/* wide feature */}
         <article className="lg:col-span-4 rounded-2xl border border-slate-800/60 bg-slate-900/60 p-8 shadow-[0_20px_60px_-28px_rgba(2,6,23,0.7)] ring-1 ring-white/5 backdrop-blur-md">
@@ -284,7 +284,7 @@ function Features() {
           <h3 className="mt-4 text-2xl font-semibold text-white">No credits. No markup. No roster.</h3>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-400">
             Bring your own API keys and pay each provider exactly what they
-            charge. NodeTool never sits between you and the model, so there is
+            charge. Wisa never sits between you and the model, so there is
             nothing to mark up and no curated list deciding what you can use.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -363,7 +363,7 @@ function Footer() {
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-blue-600">
             <Boxes className="h-4 w-4 text-white" />
           </span>
-          <span className="font-semibold">NodeTool</span>
+          <span className="font-semibold">Wisa</span>
         </div>
         <p className="text-sm text-slate-500">Open source · BYOK · Runs anywhere</p>
         <div className="flex items-center gap-5 text-sm text-slate-400">

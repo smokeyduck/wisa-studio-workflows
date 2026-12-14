@@ -4,7 +4,7 @@ import { moviePosterUseCase } from "../../../data/useCaseEntries";
 import type { Metadata, Viewport } from "next";
 import { languageAlternates } from "../../../i18n/routes";
 
-const TITLE = "AI Movie Poster Generator with Billing Block | NodeTool";
+const TITLE = "AI Movie Poster Generator with Billing Block | Wisa";
 const DESCRIPTION =
   "Make AI movie posters from a title, genre, and audience: plot concepts, key art, tagline, and billing block, on an open-source canvas with your own keys.";
 
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     "Flux poster",
     "AI key art",
     "cinematic poster AI",
-    "NodeTool use case",
+    "Wisa use case",
   ],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://nodetool.ai/use-cases/movie-poster",
-    siteName: "NodeTool",
+    siteName: "Wisa",
     locale: "en_US",
     type: "article",
   },

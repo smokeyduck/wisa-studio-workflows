@@ -17,7 +17,7 @@ test("every English storyboard title says it is an AI storyboard example", async
     expect(STORYBOARD_SEO_KIND[board.slug], `${board.slug} needs a kind`).toBeTruthy();
     const html = await (await request.get(board.route)).text();
     expect(html).toContain(
-      `<title>${board.title}: ${STORYBOARD_SEO_KIND[board.slug]} AI storyboard example | NodeTool</title>`
+      `<title>${board.title}: ${STORYBOARD_SEO_KIND[board.slug]} AI storyboard example | Wisa</title>`
     );
     expect(html).toMatch(/<meta name="description" content="AI storyboard example: /);
   }

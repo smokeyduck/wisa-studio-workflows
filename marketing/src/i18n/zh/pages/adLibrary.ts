@@ -4,13 +4,13 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const adLibrary: LocalizedPageContent = {
   route: "/ad-library",
   name: "广告模板库",
-  title: "视频广告模板 | 可编辑的社交媒体短广告 · NodeTool",
+  title: "视频广告模板 | 可编辑的社交媒体短广告 · Wisa",
   description:
-    "用于社交媒体短广告的可编辑视频广告模板。每个模板按节拍设定时长、构图、文案字数和素材，并在 NodeTool 中作为一个小应用，用你的图片、标志和文案生成竖版广告。",
+    "用于社交媒体短广告的可编辑视频广告模板。每个模板按节拍设定时长、构图、文案字数和素材，并在 Wisa 中作为一个小应用，用你的图片、标志和文案生成竖版广告。",
   hero: {
     kicker: "视频广告模板",
     h1: "想法清楚，广告才值得做。",
-    lead: "{adCount} 个用于社交媒体短广告的可编辑视频广告模板。每个模板按节拍设定时长、构图、文案字数限制和素材，并在 NodeTool 中作为一个小应用提供，用你的图片、标志和文案生成竖版广告。",
+    lead: "{adCount} 个用于社交媒体短广告的可编辑视频广告模板。每个模板按节拍设定时长、构图、文案字数限制和素材，并在 Wisa 中作为一个小应用提供，用你的图片、标志和文案生成竖版广告。",
     note: "{adCount} 个模板 · 8 到 15 秒 · 9:16、4:5、1:1",
     secondary: { label: "浏览模板", href: "#concepts" },
   },
@@ -19,7 +19,7 @@ export const adLibrary: LocalizedPageContent = {
       kind: "catalog",
       id: "concepts",
       title: "选一个模板。",
-      intro: "每个模板都按它的节拍时长播放一条渲染好的 NodeTool 时间线。品牌、文案和数字都是虚构的。",
+      intro: "每个模板都按它的节拍时长播放一条渲染好的 Wisa 时间线。品牌、文案和数字都是虚构的。",
       source: "adLibrary",
     },
     {

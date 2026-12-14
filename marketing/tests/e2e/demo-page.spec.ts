@@ -25,7 +25,7 @@ test("the demo page offers both editors and loads neither before it is opened", 
     }
   });
   await page.goto("/demo");
-  await expect(page.getByRole("heading", { level: 1, name: "Try NodeTool in your browser." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Try Wisa in your browser." })).toBeVisible();
   await expect(page).toHaveTitle(/NodeTool/);
 
   const timeline = page.getByRole("region", { name: "Try the timeline editor." });

@@ -5,7 +5,7 @@ headline: "How to add an AI voiceover and lip sync to a video"
 excerpt: "Write the script first, voice it line by line, and let the take lengths set the cut. A 60-second voiceover costs under ten cents. Lip sync is the expensive step, from $0.005 to $0.17 per second of footage."
 tag: Guide
 date: 2026-10-08
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: cyan
 ogImage: usecase_audio.png
 priority: 0.7
@@ -14,15 +14,15 @@ changeFrequency: monthly
 
 To add an AI voiceover to a video, write the script, generate speech with a text-to-speech model, and lay the audio under the picture. To make an on-screen face speak it, run the clip and the audio through a lip-sync model. At provider rates a 60-second voiceover costs between half a cent and nine cents. Lip sync costs between $0.005 and $0.17 per second of footage, so the face is where the budget goes.
 
-The order matters more than the models. Voice first, then cut to the voice, then sync. A voiceover laid over a finished edit never fits, and a lip-synced shot that gets re-timed afterwards has to be synced again. This guide covers the order, the models for each step, and the NodeTool graph and script flow that tie them together.
+The order matters more than the models. Voice first, then cut to the voice, then sync. A voiceover laid over a finished edit never fits, and a lip-synced shot that gets re-timed afterwards has to be synced again. This guide covers the order, the models for each step, and the Wisa graph and script flow that tie them together.
 
-Prices come from the provider catalogs NodeTool bills against, read in July and August 2026. You pay them on your own key, at [provider rates](/pricing).
+Prices come from the provider catalogs Wisa bills against, read in July and August 2026. You pay them on your own key, at [provider rates](/pricing).
 
 ## Quick answer
 
 - **Narration over b-roll:** ElevenLabs v3 or Multilingual v2 at $100 per million characters. A 60-second script is about 900 characters, so about nine cents.
 - **Cheapest voice:** Kokoro at $4 per million characters on [Together AI](/providers/together-ai), or locally with no key at all (English only).
-- **A presenter clip that must say new words:** Sync Lipsync v2 at $3 per minute of footage, the default in NodeTool's Lip Sync node.
+- **A presenter clip that must say new words:** Sync Lipsync v2 at $3 per minute of footage, the default in Wisa's Lip Sync node.
 - **A talking head from one photo:** OmniHuman 1.5 at $0.16 per second or Kling AI Avatar v2 Pro at $0.115 per second.
 - **Captions:** reuse the word timings from the voiceover take. Don't transcribe the finished video.
 
@@ -31,7 +31,7 @@ Prices come from the provider catalogs NodeTool bills against, read in July and 
 A voiceover script is read, not scanned, so write it differently from copy:
 
 - **150 to 165 words is about 60 seconds.** Count words before you voice anything.
-- **One sentence per line.** In NodeTool's script editor a line is the unit that gets a take and times a shot. A paragraph in one line is a shot you cannot cut.
+- **One sentence per line.** In Wisa's script editor a line is the unit that gets a take and times a shot. A paragraph in one line is a shot you cannot cut.
 - **Spell out what the voice must say.** Write "twenty-four ninety-nine" if that is how the price should sound. Write "N-O-D-E" if the model should spell a word.
 - **Put the emphasis in the words.** Short sentences land harder than bold text, which the model cannot see.
 
@@ -52,15 +52,15 @@ Two things stand out.
 
 **Voices are cheap enough to audition properly.** Ten full takes of a 60-second script in ElevenLabs v3 cost ninety cents. Pick the voice by listening to your script, not a demo sentence.
 
-**Local is free after the download.** Kokoro also runs in NodeTool through the `transformers.TextToSpeech` node on your own machine, with no key and no per-character cost. It is English only in the current build.
+**Local is free after the download.** Kokoro also runs in Wisa through the `transformers.TextToSpeech` node on your own machine, with no key and no per-character cost. It is English only in the current build.
 
 The generic **Text To Speech** node (`nodetool.audio.TextToSpeech`) has a model picker across every voice your keys reach, so you can swap ElevenLabs for Gemini without touching the graph. Provider nodes such as `elevenlabs.TextToSpeech`, `gemini.audio.TextToSpeech`, `minimax.TextToSpeech` and `openai.audio.TextToSpeech` expose each provider's own options. See [text to speech](/tasks/text-to-speech) for the full list, and [ElevenLabs](/providers/elevenlabs) and [MiniMax](/providers/minimax) for their provider pages.
 
-If the voice belongs to a recurring character, store it on the character. A character entity in NodeTool has a **Voice id** field, so every script that casts that character uses the same voice.
+If the voice belongs to a recurring character, store it on the character. A character entity in Wisa has a **Voice id** field, so every script that casts that character uses the same voice.
 
 ## Step 3: voice line by line
 
-There are two ways to do this in NodeTool.
+There are two ways to do this in Wisa.
 
 **In a graph.** String Input → Text To Speech → Normalize → Fade In → Fade Out → Output. The [Narrate a Script](/templates/narrate-a-script) template is the first two nodes of that chain, with ElevenLabs Multilingual v2 on fal. [Voice a Script in Two Voices](/templates/voice-a-script-in-two-voices) handles a dialogue.
 
@@ -144,7 +144,7 @@ ElevenLabs v3 and Multilingual v2 are common choices for narration at $100 per m
 
 ### How do I lip sync an AI video?
 
-Run the clip and the final audio through a lip-sync model such as Sync Lipsync, LatentSync or HeyGen Lipsync. In NodeTool, the Lip Sync node takes a video and an audio input and defaults to Sync Lipsync v2 at $3 per minute. Sync after the edit is final, because re-timing a synced shot breaks the sync.
+Run the clip and the final audio through a lip-sync model such as Sync Lipsync, LatentSync or HeyGen Lipsync. In Wisa, the Lip Sync node takes a video and an audio input and defaults to Sync Lipsync v2 at $3 per minute. Sync after the edit is final, because re-timing a synced shot breaks the sync.
 
 ### Can I make a talking avatar from a single photo?
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-05-30T00:00:00.000Z",
-  "title": "Design System: NodeTool Marketing",
+  "title": "Design System: Wisa Marketing",
   "extensions": {
     "colorMeta": {
       "blue-cta": { "role": "primary", "displayName": "Action Blue", "canonical": "#2563eb", "tonalRamp": ["#0a1733", "#11214d", "#162d6b", "#1d3a8f", "#2563eb", "#3b82f6", "#60a5fa", "#bfdbfe"] },

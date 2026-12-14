@@ -7,7 +7,7 @@ The middle shot comes from the earlier Seedance 2.0 generation through Fal.
 
 - [Final commercial](masters/commercial-final-1080p.mp4)
 - [Final edit and source hashes](documents/final-edit.json)
-- [Editable NodeTool timeline](documents/timeline.json)
+- [Editable Wisa timeline](documents/timeline.json)
 - [Timeline validation](evidence/timeline-validation.json)
 - [Media probe](evidence/final-probe.json)
 - [Final frame sheet](evidence/final-contact.jpg)

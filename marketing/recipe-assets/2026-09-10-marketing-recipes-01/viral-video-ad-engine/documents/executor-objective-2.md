@@ -1,6 +1,6 @@
-Resume D1 production immediately. A previous executor already completed the required document and skill sweep. Do not call run_search and do not re-read specifications. Do not use browser/UI/CUA. Use headless NodeTool tools and local support only.
+Resume D1 production immediately. A previous executor already completed the required document and skill sweep. Do not call run_search and do not re-read specifications. Do not use browser/UI/CUA. Use headless Wisa tools and local support only.
 
-Work only under `/Users/mg/workspace/nodetool/marketing/recipe-assets/2026-09-10-marketing-recipes-01/viral-video-ad-engine` and the exact dedicated NodeTool project `Marketing recipes / viral-video-ad-engine / 2026-09-10-marketing-recipes-01`. Never edit run.json, shared files, other recipe dirs, app code, or marketing pages.
+Work only under `/Users/mg/workspace/nodetool/marketing/recipe-assets/2026-09-10-marketing-recipes-01/viral-video-ad-engine` and the exact dedicated Wisa project `Marketing recipes / viral-video-ad-engine / 2026-09-10-marketing-recipes-01`. Never edit run.json, shared files, other recipe dirs, app code, or marketing pages.
 
 Use `fal_ai` exclusively for all image, video, and TTS media. Discover exact connected FAL models with find_model. Existing immutable product entity/asset `382922e1ca1543468d59f0af5575350e`, revision `olive-travel-cup-r1-382922e1ca15`, accepted file hash `3c79447005b53b0101c114faac7fccf5c6cc09556a169fcce225038ef4db9dbd`. Attach that exact entity to the board and every shot. Never mutate it.
 

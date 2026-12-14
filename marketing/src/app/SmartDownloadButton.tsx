@@ -26,7 +26,7 @@ interface SmartDownloadButtonProps {
 export const SmartDownloadButton = ({
   classNameOverride,
   icon,
-  labelPrefix = "Download Studio",
+  labelPrefix = "Download Wisa",
   source,
   starter,
   placement = "other",

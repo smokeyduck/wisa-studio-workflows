@@ -10,9 +10,9 @@ import type { LocalizedPageContent } from "@/i18n/content";
 export const googleFlow: LocalizedPageContent = {
   route: "/alternatives/google-flow",
   name: "对比 Google Flow",
-  title: "Google Flow 替代方案：AI 影像制作工作流 | NodeTool",
+  title: "Google Flow 替代方案：AI 影像制作工作流 | Wisa",
   description:
-    "把 Google Flow 的场景工具和创意智能体，与 NodeTool 的剧本、故事板和可编辑工作流对比。NodeTool 使用你自己的服务商账号。",
+    "把 Google Flow 的场景工具和创意智能体，与 Wisa 的剧本、故事板和可编辑工作流对比。Wisa 使用你自己的服务商账号。",
   hero: {
     kicker: "Google Flow 替代方案",
     h1: "从构思到可编辑的成片。",
@@ -22,7 +22,7 @@ export const googleFlow: LocalizedPageContent = {
     media: {
       kind: "reel",
       base: "/hero-flow",
-      alt: "NodeTool：一个构思变成节拍表、角色、由静帧和片段组成的故事板，再到完成的剪辑",
+      alt: "Wisa：一个构思变成节拍表、角色、由静帧和片段组成的故事板，再到完成的剪辑",
       caption: "一个构思变成节拍表、可复用的角色参考、由静帧和片段组成的故事板，以及多轨道剪辑。",
     },
   },
@@ -53,10 +53,10 @@ export const googleFlow: LocalizedPageContent = {
     {
       kind: "table",
       id: "compare",
-      title: "NodeTool 与 Google Flow",
+      title: "Wisa 与 Google Flow",
       intro:
-        "Google Flow 是用于制作相互衔接的电影场景的创意工作室。NodeTool 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
-      head: ["功能", "Google Flow", "NodeTool"],
+        "Google Flow 是用于制作相互衔接的电影场景的创意工作室。Wisa 是面向图像、视频、音频和文本工作流的开源创作工作区，带有智能体，可以在桌面运行或自行托管，使用你自己的服务商账号。",
+      head: ["功能", "Google Flow", "Wisa"],
       rows: [
         ["影片策划", "创意智能体和场景搭建工具", "剧本、实体和可编辑的故事板"],
         ["镜头参考", "视模型而定，支持首尾帧和素材（ingredients）", "所选节点支持的参考输入"],
@@ -71,8 +71,8 @@ export const googleFlow: LocalizedPageContent = {
       id: "when-flow",
       title: "什么时候 Google Flow 更合适",
       body: [
-        "想把 Google 的生成能力和场景控制放在一起使用的影片创作者，适合 Google Flow。需要保存的节点图、直连服务商账号或自行托管的制作，适合 NodeTool。",
-        "通过 NodeTool 使用某个模型，并不会带上 Google Flow 的界面。在确定一个序列之前，请逐个模型确认它对参考、音频和延长功能的支持。",
+        "想把 Google 的生成能力和场景控制放在一起使用的影片创作者，适合 Google Flow。需要保存的节点图、直连服务商账号或自行托管的制作，适合 Wisa。",
+        "通过 Wisa 使用某个模型，并不会带上 Google Flow 的界面。在确定一个序列之前，请逐个模型确认它对参考、音频和延长功能的支持。",
       ],
     },
   ],
@@ -80,19 +80,19 @@ export const googleFlow: LocalizedPageContent = {
     heading: "常见问题",
     items: [
       {
-        question: "NodeTool 能作为 Google Flow 的影片制作替代吗？",
+        question: "Wisa 能作为 Google Flow 的影片制作替代吗？",
         answer:
-          "可以，用于在可编辑的项目中策划和生成 AI 媒体。Google Flow 有自己的场景工具。NodeTool 增加了开源的工作区、工作流画布和直连服务商账号。",
+          "可以，用于在可编辑的项目中策划和生成 AI 媒体。Google Flow 有自己的场景工具。Wisa 增加了开源的工作区、工作流画布和直连服务商账号。",
       },
       {
         question: "Google Flow 有 AI 智能体吗？",
         answer:
-          "有。Google Flow 包含用于对话式创作和编辑的智能体与工具。NodeTool 的智能体同样在可编辑的项目界面上工作。",
+          "有。Google Flow 包含用于对话式创作和编辑的智能体与工具。Wisa 的智能体同样在可编辑的项目界面上工作。",
       },
       {
-        question: "能在 NodeTool 里使用 Google Flow 的积分吗？",
+        question: "能在 Wisa 里使用 Google Flow 的积分吗？",
         answer:
-          "不能。NodeTool 的预告片起步模板通过你所连接的账号调用 Gemini 和 KIE。Google Flow 的积分属于 Google 的服务。",
+          "不能。Wisa 的预告片起步模板通过你所连接的账号调用 Gemini 和 KIE。Google Flow 的积分属于 Google 的服务。",
       },
     ],
   },
@@ -106,6 +106,6 @@ export const googleFlow: LocalizedPageContent = {
   },
   closing: {
     title: "让第一个镜头成为看得见的工作流。",
-    body: "下载 Studio，先检查构思方向、关键帧和视频这几个步骤，再试拍一个镜头。",
+    body: "下载 Wisa，先检查构思方向、关键帧和视频这几个步骤，再试拍一个镜头。",
   },
 };

@@ -113,7 +113,7 @@ function CompactOverview() {
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
               {adRecipes.length} short animated ad concepts. Each one shows what
               appears on screen, second by second, and was made as an editable
-              NodeTool project.
+              Wisa project.
             </p>
           </div>
           <a
@@ -162,7 +162,7 @@ export default function AdLibraryOverview({
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate-300">
               {adRecipes.length} editable video ad templates for short social
               ads. Each one sets the timing, composition, copy budget, and
-              assets, beat by beat, and ships in NodeTool as a mini app that
+              assets, beat by beat, and ships in Wisa as a mini app that
               builds the vertical ad from your images, logo, and copy.
             </p>
             <a
@@ -210,13 +210,13 @@ export default function AdLibraryOverview({
               Pick a concept
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-slate-400">
-              Each concept plays as a rendered NodeTool timeline at its beat
+              Each concept plays as a rendered Wisa timeline at its beat
               timing. The brands, copy and numbers are fictional.
             </p>
           </div>
           <AdLibraryGrid />
           <p className="mt-20 max-w-2xl border-t border-white/10 pt-8 text-sm leading-relaxed text-slate-400">
-            Looking for finished NodeTool projects with every step shown?
+            Looking for finished Wisa projects with every step shown?
             Explore the{" "}
             <a
               className="focus-ring rounded text-amber-300 underline decoration-amber-300/40 underline-offset-4 hover:decoration-amber-300"

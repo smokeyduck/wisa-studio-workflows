@@ -30,7 +30,7 @@ const primaryButtonClass =
 function AgentsPrimaryAction() {
   return (
     <SmartDownloadButton
-      labelPrefix="Download Studio"
+      labelPrefix="Download Wisa"
       icon={<Download className="h-5 w-5" />}
       classNameOverride={primaryButtonClass}
     />
@@ -300,7 +300,7 @@ export default function AgentsPage() {
       <MarketingClosingAction
         headingId="agents-closing-title"
         title="Ask the agent to build your first workflow."
-        body="Download Studio and watch the agent build a workflow you can open, change, and run again."
+        body="Download Wisa and watch the agent build a workflow you can open, change, and run again."
         primaryAction={<AgentsPrimaryAction />}
         secondaryAction={{
           href: "https://docs.nodetool.ai",

@@ -130,7 +130,7 @@ const ENGLISH_COPY: DownloadPanelCopy = {
   downloadFor: "Download for {platform}",
   notes: Object.fromEntries(PLATFORMS.map((p) => [p.id, p.note])) as Record<PlatformId, string>,
   onMobile:
-    "Open this page on your desktop to install NodeTool Studio. Choose a build for macOS, Windows, or Linux below.",
+    "Open this page on your desktop to install Wisa. Choose a build for macOS, Windows, or Linux below.",
   pickBuild: "Pick the build for your machine.",
   releasesBefore: "Every build, its release notes, and the checksums are on ",
   releasesLink: "the GitHub releases page",

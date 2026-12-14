@@ -117,14 +117,14 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
   const softwareLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: `${entry.name} in NodeTool`,
+    name: `${entry.name} in Wisa`,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "macOS, Windows, Linux, Web",
     description: entry.description,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     isPartOf: {
       "@type": "SoftwareApplication",
-      name: "NodeTool",
+      name: "Wisa",
       url: BASE_URL,
     },
   };
@@ -246,7 +246,7 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
           <div className="flex flex-col gap-4 rounded-2xl border border-slate-800/70 bg-slate-950/40 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Set your key in NodeTool
+                Set your key in Wisa
               </div>
               <div className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-slate-200">
                 <KeyRound className="h-4 w-4 text-slate-500" />
@@ -255,7 +255,7 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
               Requests go straight to {entry.name} with your key at their list
-              price. NodeTool never sits in the middle and never adds a markup.
+              price. Wisa never sits in the middle and never adds a markup.
             </p>
           </div>
         </section>
@@ -267,7 +267,7 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
             className="mx-auto mt-14 max-w-4xl px-6"
           >
             <h2 className="text-2xl font-semibold tracking-tight text-white">
-              What {entry.name} does in NodeTool
+              What {entry.name} does in Wisa
             </h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {entry.capabilities.map((c) => (
@@ -314,7 +314,7 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
               Featured {entry.name} models
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">
-              NodeTool queries {entry.name} for the exact models your key can
+              Wisa queries {entry.name} for the exact models your key can
               access and exposes each as a node. These are the families you can
               build with.
             </p>
@@ -349,7 +349,7 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
               Supported {entry.name} models
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">
-              Each model below is its own node in NodeTool — the id is what{" "}
+              Each model below is its own node in Wisa — the id is what{" "}
               {entry.name} serves it under. This list is generated from{" "}
               {entry.name}&apos;s node manifest, so it tracks what the provider
               actually ships.
@@ -405,7 +405,7 @@ function ProviderPage({ entry }: { entry: ProviderEntry }) {
 
         <DownloadCta
           heading={`Run ${entry.name} your way.`}
-          sub="Download NodeTool Studio and build across image, video, audio, and text with your own keys."
+          sub="Download Wisa and build across image, video, audio, and text with your own keys."
         />
       </div>
 

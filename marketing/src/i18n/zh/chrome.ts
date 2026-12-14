@@ -7,10 +7,10 @@ import type { LocaleChrome } from "@/i18n/content";
 import type { DownloadPanelCopy } from "@/components/DownloadPanel";
 
 export const ZH_CHROME: LocaleChrome = {
-  download: "免费下载 Studio",
+  download: "免费下载 Wisa",
   tryBrowser: "在浏览器中试用（alpha）",
   discordLead: "有问题？",
-  discordLink: "到 NodeTool 的 Discord 提问",
+  discordLink: "到 Wisa 的 Discord 提问",
   englishVersion: "阅读英文版",
   englishSuffix: "（英文）",
   updated: "更新于",
@@ -67,8 +67,8 @@ export const ZH_NAV_LABELS: Record<string, string> = {
 
 /** AnnouncementBar. The English bar links /cloud, which has no translation. */
 export const ZH_ANNOUNCEMENT = {
-  text: "NodeTool Cloud 处于 alpha 阶段。在浏览器中导演影片、运行工作流，使用你自己的密钥。",
-  short: "NodeTool Cloud 处于 alpha 阶段。",
+  text: "Wisa Cloud 处于 alpha 阶段。在浏览器中导演影片、运行工作流，使用你自己的密钥。",
+  short: "Wisa Cloud 处于 alpha 阶段。",
   href: "https://app.nodetool.ai",
   cta: "试用",
   dismiss: "关闭公告",
@@ -87,13 +87,13 @@ export const ZH_PLAYER = {
 export const ZH_HEADER = {
   skip: "跳到正文",
   star: "在 GitHub 上加星",
-  starLabel: "在 GitHub 上为 NodeTool 加星",
+  starLabel: "在 GitHub 上为 Wisa 加星",
   discord: "加入 Discord",
-  discordLabel: "加入 NodeTool 的 Discord",
+  discordLabel: "加入 Wisa 的 Discord",
   openMenu: "打开菜单",
   closeMenu: "关闭菜单",
   menu: "网站菜单",
-  home: "NodeTool 首页",
+  home: "Wisa 首页",
 };
 
 export const ZH_FOOTER = {
@@ -110,7 +110,7 @@ export const ZH_DOWNLOAD_PANEL: DownloadPanelCopy = {
     windows: "64 位 Windows 10 或 11",
     linux: "64 位 AppImage，每个版本也附带 Flatpak",
   },
-  onMobile: "请在电脑上打开本页安装 NodeTool Studio。在下方选择 macOS、Windows 或 Linux 版本。",
+  onMobile: "请在电脑上打开本页安装 Wisa。在下方选择 macOS、Windows 或 Linux 版本。",
   pickBuild: "选择适合你电脑的版本。",
   releasesBefore: "所有版本、更新说明和校验值都在",
   releasesLink: " GitHub Releases 页面",

@@ -1,7 +1,7 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
 import { blogPosts, getPost } from "@/data/blogEntries";
 
-export const alt = "NodeTool blog post";
+export const alt = "Wisa blog post";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -19,7 +19,7 @@ export default async function Image({
   const { slug } = await params;
   const post = getPost(slug);
   return ogImage(
-    post?.headline ?? "NodeTool blog",
+    post?.headline ?? "Wisa blog",
     post?.excerpt ?? "Tutorials, comparisons, and deep dives.",
     {
       image: post?.ogImage ?? "screen_canvas.png",

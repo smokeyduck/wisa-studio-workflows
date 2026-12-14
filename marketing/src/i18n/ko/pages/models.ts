@@ -11,9 +11,9 @@ const compare = (title: string, slug: string) => ({
 export const models: LocalizedPageContent = {
   route: "/models",
   name: "지원 모델",
-  title: "지원하는 AI 모델 | 모든 최상위 모델이 하나의 노드 · NodeTool",
+  title: "지원하는 AI 모델 | 모든 최상위 모델이 하나의 노드 · Wisa",
   description:
-    "NodeTool이 지원하는 이미지, 동영상, 음성, 언어 모델입니다. Flux, Seedance, Wan, Veo, Kling, Hailuo 등을 내 키로 프로바이더 가격에 쓰거나, Ollama와 llama.cpp로 로컬에서 실행하세요.",
+    "Wisa이 지원하는 이미지, 동영상, 음성, 언어 모델입니다. Flux, Seedance, Wan, Veo, Kling, Hailuo 등을 내 키로 프로바이더 가격에 쓰거나, Ollama와 llama.cpp로 로컬에서 실행하세요.",
   hero: {
     kicker: "모델 디렉터리",
     h1: "모든 최상위 모델이 하나의 노드입니다.",
@@ -27,7 +27,7 @@ export const models: LocalizedPageContent = {
       id: "providers",
       title: "내 키로 프로바이더에 직접 연결합니다.",
       body: [
-        "설정에서 프로바이더의 API 키를 추가하면 NodeTool이 해당 프로바이더를 직접 호출하고, 프로바이더가 공개한 가격으로 직접 결제합니다. NodeTool은 자체 크레딧을 발행하지 않고 가격에 아무것도 붙이지 않습니다.",
+        "설정에서 프로바이더의 API 키를 추가하면 Wisa이 해당 프로바이더를 직접 호출하고, 프로바이더가 공개한 가격으로 직접 결제합니다. Wisa은 자체 크레딧을 발행하지 않고 가격에 아무것도 붙이지 않습니다.",
         "Flux, Seedance, Wan, Veo, Kling, Hailuo, Qwen Image, Whisper, ElevenLabs, Suno 같은 주요 모델을 FAL, KIE, OpenAI, Anthropic, Gemini, Replicate, Together, Groq, Mistral, OpenRouter, HuggingFace 같은 프로바이더를 통해 사용할 수 있습니다.",
       ],
     },
@@ -75,18 +75,18 @@ export const models: LocalizedPageContent = {
       {
         question: "\"내 키 사용\"은 나에게 무슨 뜻인가요?",
         answer:
-          "BYOK는 내 프로바이더 API 키를 연결한다는 뜻입니다. 요청은 그 프로바이더로 전달되고, 프로바이더가 공개한 요금으로 직접 결제합니다. NodeTool은 마크업도 크레딧 체계도 없습니다.",
+          "BYOK는 내 프로바이더 API 키를 연결한다는 뜻입니다. 요청은 그 프로바이더로 전달되고, 프로바이더가 공개한 요금으로 직접 결제합니다. Wisa은 마크업도 크레딧 체계도 없습니다.",
       },
       {
-        question: "NodeTool이 모델 가격에 마크업을 붙이나요?",
-        answer: "아니요. 내 API 키를 연결하면 프로바이더가 공개한 요금으로 프로바이더에 직접 결제하며, NodeTool은 아무것도 붙이지 않습니다.",
+        question: "Wisa이 모델 가격에 마크업을 붙이나요?",
+        answer: "아니요. 내 API 키를 연결하면 프로바이더가 공개한 요금으로 프로바이더에 직접 결제하며, Wisa은 아무것도 붙이지 않습니다.",
       },
       {
         question: "모델을 로컬에서 실행할 수 있나요?",
         answer: `네. Studio는 ${LOCAL_RUNTIMES}(MLX는 Apple Silicon용)로 로컬 모델을 지원합니다. 사용할 수 있는 모델과 속도는 하드웨어에 따라 다릅니다. 로컬 모델 요청은 내 컴퓨터에서 실행되고, 온라인 프로바이더는 내가 보내는 요청을 여전히 받습니다.`,
       },
       {
-        question: "NodeTool을 실행하려면 GPU가 필요한가요?",
+        question: "Wisa을 실행하려면 GPU가 필요한가요?",
         answer:
           "아니요. Studio는 호스팅 프로바이더를 사용할 수 있고, 이 경우 모델은 프로바이더의 하드웨어에서 실행됩니다. GPU는 지원되는 오픈 웨이트 모델을 내 컴퓨터에서 실행하기로 했을 때만 중요합니다. 그때 필요한 성능은 모델과 실행 환경에 따라 다르며, 작은 모델은 CPU에서 느리게 실행될 수도 있습니다.",
       },

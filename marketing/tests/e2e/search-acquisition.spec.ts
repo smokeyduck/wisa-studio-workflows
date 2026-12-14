@@ -3,9 +3,9 @@ import { searchStarters } from "../../src/data/searchStarters";
 import type { PlausibleProps } from "../../src/lib/analytics";
 
 const journeys = [
-  { path: "/alternatives/comfyui", source: "comfyui", starter: "generate-then-upscale-a-poster", heading: "Try a generation graph in NodeTool" },
+  { path: "/alternatives/comfyui", source: "comfyui", starter: "generate-then-upscale-a-poster", heading: "Try a generation graph in Wisa" },
   { path: "/alternatives/figma-weave", source: "figma-weave", starter: "write-the-prompt-then-make-the-image", heading: "Try an editable image project on your own keys" },
-  { path: "/alternatives/higgsfield", source: "higgsfield", starter: "camera-move", heading: "Try the Camera Move workflow in Studio" },
+  { path: "/alternatives/higgsfield", source: "higgsfield", starter: "camera-move", heading: "Try the Camera Move workflow in Wisa" },
   { path: "/alternatives/openart", source: "openart", starter: "write-the-prompt-then-make-the-image", heading: "Try an image workflow with inspectable outputs" },
   { path: "/alternatives/ltx-studio", source: "ltx-studio", starter: "movie-trailer-generator", heading: "Build a trailer from a visible workflow" },
   { path: "/alternatives/google-flow", source: "google-flow", starter: "movie-trailer-generator", heading: "Plan a trailer with providers you choose" },
@@ -71,7 +71,7 @@ for (const journey of journeys) {
     await page.goto(journey.path);
     const starter = page.getByRole("region", { name: journey.heading });
     await expect(starter).toBeVisible();
-    await starter.getByRole("link", { name: /^Download Studio|^Get the desktop app/ }).click();
+    await starter.getByRole("link", { name: /^Download Wisa|^Get the desktop app/ }).click();
     await expect(page).toHaveURL(`/download?from=${journey.source}&starter=${journey.starter}`);
     await expect(page.getByRole("heading", { name: `After installing: ${searchStarters[journey.starter].name}` })).toBeVisible();
     await expect.poll(() => events.find((e) => e.event === "Download CTA")?.props).toMatchObject({ landing_page: journey.source, starter: journey.starter, placement: "starter" });
@@ -111,7 +111,7 @@ test("demo visibility is not engagement and manual playback is", async ({ page }
   const events = await recordEvents(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/cloud");
-  const demo = page.getByRole("figure").filter({ hasText: "NodeTool project demonstration:" });
+  const demo = page.getByRole("figure").filter({ hasText: "Wisa project demonstration:" });
   await demo.scrollIntoViewIfNeeded();
   await demo.locator("video").evaluate((video: HTMLVideoElement) => {
     Object.defineProperty(video, "play", { value: () => Promise.resolve() });
@@ -131,7 +131,7 @@ test("demo autoplay does not emit a manual engagement goal", async ({ page }) =>
     };
   });
   await page.goto("/cloud");
-  const demo = page.getByRole("figure").filter({ hasText: "NodeTool project demonstration:" });
+  const demo = page.getByRole("figure").filter({ hasText: "Wisa project demonstration:" });
   await demo.scrollIntoViewIfNeeded();
   await expect(demo.locator("video")).toHaveClass(/opacity-100/);
   expect(events.some((e) => e.event === "View Demo")).toBe(false);

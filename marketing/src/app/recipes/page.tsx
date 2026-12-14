@@ -12,15 +12,15 @@ import { languageAlternates } from "@/i18n/routes";
 
 const BASE_URL = "https://nodetool.ai";
 export const metadata: Metadata = {
-  title: "Guided AI recipes | NodeTool",
+  title: "Guided AI recipes | Wisa",
   description:
-    "Make product ads, multilingual videos, catalogue images, and storyboards with NodeTool's guided flows. Follow each step with real UI examples.",
+    "Make product ads, multilingual videos, catalogue images, and storyboards with Wisa's guided flows. Follow each step with real UI examples.",
   alternates: { canonical: `${BASE_URL}/recipes`, languages: languageAlternates("/recipes") },
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "Guided AI recipes | NodeTool",
+    title: "Guided AI recipes | Wisa",
     description:
-      "Make product ads, multilingual videos, catalogue images, and storyboards with NodeTool's guided flows. Follow each step with real UI examples.",
+      "Make product ads, multilingual videos, catalogue images, and storyboards with Wisa's guided flows. Follow each step with real UI examples.",
     url: `${BASE_URL}/recipes`,
     type: "website",
   },
@@ -37,7 +37,7 @@ export default function RecipesHub() {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "NodeTool guided recipes",
+    name: "Wisa guided recipes",
     itemListElement: recipeEntries.map((recipe, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -99,7 +99,7 @@ export default function RecipesHub() {
                 eventProps={{ placement: "recipes" }}
                 className="focus-ring mt-6 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-300"
               >
-                Open NodeTool{" "}
+                Open Wisa{" "}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </TrackedLink>
             </div>

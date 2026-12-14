@@ -5,7 +5,7 @@ headline: "AI music for video: how to score a generated clip"
 excerpt: "Four ways to put music under an AI clip, from native audio in the video model to a track written for the cut. A 30-second score costs between half a cent and forty cents at provider rates."
 tag: Guide
 date: 2026-10-08
-author: "The NodeTool team"
+author: "The Wisa team"
 accent: emerald
 ogImage: creatives_workflow.png
 priority: 0.7
@@ -16,7 +16,7 @@ There are four ways to score an AI-generated clip. You can let the video model g
 
 The music is rarely the hard part. The hard part is the length, the level and the edges: a track that runs past the picture, sits too loud under dialogue, or starts with a click. This guide covers the four approaches, then the five nodes that fit any track to any clip.
 
-Prices are the per-track or per-second rates in the provider catalogs NodeTool bills against, read in July 2026. You pay them on your own key, at [provider rates](/pricing).
+Prices are the per-track or per-second rates in the provider catalogs Wisa bills against, read in July 2026. You pay them on your own key, at [provider rates](/pricing).
 
 ## Quick answer
 
@@ -70,7 +70,7 @@ If you would rather describe the mood than the music, the [Score a Clip from Its
 
 ## Step 2: generate several and listen
 
-Two runs of the same music brief can sound very different. At $0.04 a track, generate four and choose one rather than rewriting the brief after a single bad result. In a NodeTool graph, run the Text To Music node a few times and compare the previews, or put a list of four briefs in front of it and let it run once per brief.
+Two runs of the same music brief can sound very different. At $0.04 a track, generate four and choose one rather than rewriting the brief after a single bad result. In a Wisa graph, run the Text To Music node a few times and compare the previews, or put a list of four briefs in front of it and let it run once per brief.
 
 ## Step 3: fit the track to the clip
 
@@ -86,7 +86,7 @@ If the clip already has dialogue or native sound, turn `mix` on and set `volume`
 
 ## Step 4: or score the whole cut on the timeline
 
-For a sequence of several shots, score the cut instead of each clip. NodeTool's timeline has audio tracks that mix together with per-clip gain and fades, per-track mute, solo and volume, and track effects for gain, 3-band EQ, filtering and compression. On an audio track you can generate music directly, then drag the corner grips (or press `Alt + T`) to add fades. Export mixes the audio and muxes it with the video.
+For a sequence of several shots, score the cut instead of each clip. Wisa's timeline has audio tracks that mix together with per-clip gain and fades, per-track mute, solo and volume, and track effects for gain, 3-band EQ, filtering and compression. On an audio track you can generate music directly, then drag the corner grips (or press `Alt + T`) to add fades. Export mixes the audio and muxes it with the video.
 
 The agent can do the same: ask it to "add a quiet piano bed under the whole cut" and it generates the track, places it on an audio track and sets the level. It can also pulse a title or graphic to the beat of the music with its `bake_audio_animation` tool.
 
@@ -154,11 +154,11 @@ Read the clip's duration with Get Video Info, trim the track to it with the audi
 
 ### Can I use AI-generated music commercially?
 
-That depends on the model provider's terms, not on NodeTool. NodeTool calls the provider on your own key, so the provider's licence for that model applies. Check the terms of the model you use before you publish.
+That depends on the model provider's terms, not on Wisa. Wisa calls the provider on your own key, so the provider's licence for that model applies. Check the terms of the model you use before you publish.
 
 ### Do I need a GPU to generate music?
 
-No. The models above run on the providers' servers and are called with your own key. ACE-Step and MusicGen are open-weight models. In NodeTool they run through fal and Replicate, and MusicGen is the default model of the Text To Music node.
+No. The models above run on the providers' servers and are called with your own key. ACE-Step and MusicGen are open-weight models. In Wisa they run through fal and Replicate, and MusicGen is the default model of the Text To Music node.
 
 ## Read next
 

@@ -71,7 +71,7 @@ export interface ProviderEntry extends PageEntry {
   name: string;
   /** Provider home page. */
   url: string;
-  /** Environment variable NodeTool reads for your key. */
+  /** Environment variable Wisa reads for your key. */
   byokEnv: string;
   /** Logo asset path under /public. */
   logo: string;
@@ -143,7 +143,7 @@ function aggregator(c: Common): ProviderEntry {
     ...base(c),
     category: "aggregator",
     catalog,
-    title: `${c.name} in NodeTool — run ${catalog.total}+ models in a visual AI workflow (${yearToken()})`,
+    title: `${c.name} in Wisa — run ${catalog.total}+ models in a visual AI workflow (${yearToken()})`,
   };
 }
 
@@ -157,7 +157,7 @@ function direct(
     category,
     highlights: c.highlights,
     capabilities: c.capabilities,
-    title: `${c.name} in NodeTool — run its models in a visual AI workflow (${yearToken()})`,
+    title: `${c.name} in Wisa — run its models in a visual AI workflow (${yearToken()})`,
   };
 }
 
@@ -174,25 +174,25 @@ const aggregators: ProviderEntry[] = [
     byokEnv: "FAL_API_KEY",
     accent: "violet",
     tagline:
-      "Run fal.ai's image, video, audio, and 3D models in a visual AI workflow — the largest catalog in NodeTool, called with your own key at fal's list price.",
+      "Run fal.ai's image, video, audio, and 3D models in a visual AI workflow — the largest catalog in Wisa, called with your own key at fal's list price.",
     blurb: [
-      "fal.ai is a serving platform for generative media models, with the broadest catalog NodeTool integrates: FLUX and its editing variants, Seedream, Kling, Veo, Wan, Seedance, plus audio and 3D endpoints. Each fal endpoint is exposed as its own node, so the model you pick is the model you run.",
-      "In NodeTool you compose fal models on the canvas — generate an image, feed it into an image-to-video node, upscale the result, all in one graph you can re-run and share as a single file. Swapping one fal model for another, or for a model on a different provider, is a single node change.",
-      "fal is bring-your-own-key: NodeTool calls it with your `FAL_API_KEY` and you pay fal's list price with no markup. The model list below is generated from the same manifest `nodetool generate fal-ai --list-models` reads, so it matches what fal actually serves.",
+      "fal.ai is a serving platform for generative media models, with the broadest catalog Wisa integrates: FLUX and its editing variants, Seedream, Kling, Veo, Wan, Seedance, plus audio and 3D endpoints. Each fal endpoint is exposed as its own node, so the model you pick is the model you run.",
+      "In Wisa you compose fal models on the canvas — generate an image, feed it into an image-to-video node, upscale the result, all in one graph you can re-run and share as a single file. Swapping one fal model for another, or for a model on a different provider, is a single node change.",
+      "fal is bring-your-own-key: Wisa calls it with your `FAL_API_KEY` and you pay fal's list price with no markup. The model list below is generated from the same manifest `nodetool generate fal-ai --list-models` reads, so it matches what fal actually serves.",
     ],
     strengths: ["Image", "Video", "Audio", "3D"],
     faq: [
       {
-        q: "How do I use my fal.ai key in NodeTool?",
-        a: "Store your fal key as `FAL_API_KEY` in NodeTool settings (or the secret store). Every fal node then calls fal directly with your key — NodeTool never proxies or marks up the request.",
+        q: "How do I use my fal.ai key in Wisa?",
+        a: "Store your fal key as `FAL_API_KEY` in Wisa settings (or the secret store). Every fal node then calls fal directly with your key — Wisa never proxies or marks up the request.",
       },
       {
-        q: "Which fal models does NodeTool support?",
+        q: "Which fal models does Wisa support?",
         a: "Every endpoint in fal's node manifest — over a thousand image, video, audio, and 3D models, each a separate node. The catalog on this page is generated from that manifest.",
       },
       {
-        q: "Does NodeTool add a fee on top of fal.ai?",
-        a: "No. NodeTool is bring-your-own-key — you pay fal's list price for each generation and NodeTool adds nothing per call.",
+        q: "Does Wisa add a fee on top of fal.ai?",
+        a: "No. Wisa is bring-your-own-key — you pay fal's list price for each generation and Wisa adds nothing per call.",
       },
     ],
   }),
@@ -206,23 +206,23 @@ const aggregators: ProviderEntry[] = [
     tagline:
       "Run Replicate's image, video, and audio models in a visual AI workflow — hundreds of community and first-party models, run with your own key at Replicate's list price.",
     blurb: [
-      "Replicate hosts a large, fast-moving catalog of open and commercial models behind one API — image, video, and audio generators from FLUX and Stable Diffusion to Kling, Wan, and more. NodeTool surfaces each as a node you can drop onto the canvas.",
+      "Replicate hosts a large, fast-moving catalog of open and commercial models behind one API — image, video, and audio generators from FLUX and Stable Diffusion to Kling, Wan, and more. Wisa surfaces each as a node you can drop onto the canvas.",
       "Chain Replicate models into a pipeline — prompt to image, image to video, transcript to speech — and the whole graph is reusable and shareable. Because every model is a node, comparing two Replicate models on the same prompt is a matter of wiring both into the same input.",
-      "Replicate runs on your own key in NodeTool: set your `REPLICATE_API_TOKEN` and calls go straight to Replicate at their price. The model list below comes from the Replicate node manifest, so it tracks what the provider ships.",
+      "Replicate runs on your own key in Wisa: set your `REPLICATE_API_TOKEN` and calls go straight to Replicate at their price. The model list below comes from the Replicate node manifest, so it tracks what the provider ships.",
     ],
     strengths: ["Image", "Video", "Audio"],
     faq: [
       {
-        q: "How do I connect Replicate to NodeTool?",
-        a: "Add your Replicate token as `REPLICATE_API_TOKEN` in NodeTool. Replicate nodes then call the API directly with your token.",
+        q: "How do I connect Replicate to Wisa?",
+        a: "Add your Replicate token as `REPLICATE_API_TOKEN` in Wisa. Replicate nodes then call the API directly with your token.",
       },
       {
         q: "Which Replicate models are available?",
         a: "The image, video, and audio models in Replicate's node manifest — several hundred, each a separate node. See the catalog below.",
       },
       {
-        q: "What does Replicate cost through NodeTool?",
-        a: "Replicate's own list price. NodeTool is bring-your-own-key and adds no per-generation fee.",
+        q: "What does Replicate cost through Wisa?",
+        a: "Replicate's own list price. Wisa is bring-your-own-key and adds no per-generation fee.",
       },
     ],
   }),
@@ -236,23 +236,23 @@ const aggregators: ProviderEntry[] = [
     tagline:
       "Run Kie's image, video, and audio models in a visual AI workflow — Veo, Kling, Seedream, Suno and more, called with your own key at Kie's price.",
     blurb: [
-      "Kie serves a curated set of top generative models — video (Veo, Kling, Seedance, Hailuo), image (Seedream, FLUX, GPT-Image), and audio including Suno music generation. NodeTool exposes each Kie model as its own node.",
+      "Kie serves a curated set of top generative models — video (Veo, Kling, Seedance, Hailuo), image (Seedream, FLUX, GPT-Image), and audio including Suno music generation. Wisa exposes each Kie model as its own node.",
       "Build a Kie pipeline on the canvas: write a prompt, generate an image, animate it, add a Suno soundtrack — one graph, edited freely and re-run on demand. Any Kie node can be swapped for a model on another provider without rewiring the rest.",
-      "Kie runs on your own key: NodeTool calls it with your `KIE_API_KEY` at Kie's list price. The catalog below is generated from Kie's node manifest.",
+      "Kie runs on your own key: Wisa calls it with your `KIE_API_KEY` at Kie's list price. The catalog below is generated from Kie's node manifest.",
     ],
     strengths: ["Video", "Image", "Audio"],
     faq: [
       {
-        q: "How do I use Kie in NodeTool?",
-        a: "Store your key as `KIE_API_KEY` in NodeTool settings. Kie nodes then call Kie directly with your key.",
+        q: "How do I use Kie in Wisa?",
+        a: "Store your key as `KIE_API_KEY` in Wisa settings. Kie nodes then call Kie directly with your key.",
       },
       {
-        q: "Can I generate music with Kie in NodeTool?",
+        q: "Can I generate music with Kie in Wisa?",
         a: "Yes — Kie's Suno endpoints are audio nodes, so you can generate music inside a workflow alongside image and video steps.",
       },
       {
-        q: "Does NodeTool mark up Kie pricing?",
-        a: "No. You pay Kie's list price with your own key; NodeTool adds no per-call fee.",
+        q: "Does Wisa mark up Kie pricing?",
+        a: "No. You pay Kie's list price with your own key; Wisa adds no per-call fee.",
       },
     ],
   }),
@@ -266,23 +266,23 @@ const aggregators: ProviderEntry[] = [
     tagline:
       "Run Together AI's image and video models in a visual AI workflow — FLUX, Seedream, Kling, Veo and more, run with your own key at Together's list price.",
     blurb: [
-      "Together AI hosts a wide range of models; NodeTool integrates its image and video generation models — FLUX, Seedream, and popular video models — as nodes on the canvas. (Together also serves open text models; those are reachable in chat via the Together provider id.)",
+      "Together AI hosts a wide range of models; Wisa integrates its image and video generation models — FLUX, Seedream, and popular video models — as nodes on the canvas. (Together also serves open text models; those are reachable in chat via the Together provider id.)",
       "Drop a Together model into a graph, chain it with models from other providers, and share the whole pipeline as one file. Because each model is a node, putting two through the same prompt is a wiring change, not a rewrite.",
-      "Together runs on your own key in NodeTool: set `TOGETHER_API_KEY` and calls go to Together at their price. The model list below is generated from Together's node manifest.",
+      "Together runs on your own key in Wisa: set `TOGETHER_API_KEY` and calls go to Together at their price. The model list below is generated from Together's node manifest.",
     ],
     strengths: ["Image", "Video", "Text"],
     faq: [
       {
         q: "How do I connect Together AI?",
-        a: "Add your key as `TOGETHER_API_KEY` in NodeTool. Together nodes call the API directly with your key.",
+        a: "Add your key as `TOGETHER_API_KEY` in Wisa. Together nodes call the API directly with your key.",
       },
       {
-        q: "Which Together AI models does NodeTool support?",
+        q: "Which Together AI models does Wisa support?",
         a: "The image and video generation models are nodes (catalog below); Together's open text models are available in chat and agent nodes via the Together provider.",
       },
       {
-        q: "Is there a NodeTool fee on Together AI?",
-        a: "No — bring your own key and pay Together's list price. NodeTool adds nothing per call.",
+        q: "Is there a Wisa fee on Together AI?",
+        a: "No — bring your own key and pay Together's list price. Wisa adds nothing per call.",
       },
     ],
   }),
@@ -296,22 +296,22 @@ const aggregators: ProviderEntry[] = [
     tagline:
       "Run AtlasCloud's chat, image and video models in a visual AI workflow — DeepSeek, Seedance, GPT-Image and more, called with your own key at AtlasCloud's price.",
     blurb: [
-      "AtlasCloud serves chat, image and video models through a single API. NodeTool exposes each image and video model as a node, and AtlasCloud's text models appear in the regular model picker alongside every other chat provider.",
+      "AtlasCloud serves chat, image and video models through a single API. Wisa exposes each image and video model as a node, and AtlasCloud's text models appear in the regular model picker alongside every other chat provider.",
       "Wire an AtlasCloud image model into a video model, add an upscaler, and you have a repeatable pipeline you can re-run and share. Swapping AtlasCloud for another provider is a single node change.",
-      "AtlasCloud runs on your own key: NodeTool calls it with your `ATLASCLOUD_API_KEY` at their list price. The catalog below comes from AtlasCloud's node manifest.",
+      "AtlasCloud runs on your own key: Wisa calls it with your `ATLASCLOUD_API_KEY` at their list price. The catalog below comes from AtlasCloud's node manifest.",
     ],
     strengths: ["Chat", "Image", "Video"],
     faq: [
       {
-        q: "How do I use AtlasCloud in NodeTool?",
-        a: "Store your key as `ATLASCLOUD_API_KEY` in NodeTool settings. AtlasCloud nodes then call the API directly, and its chat models show up in the model picker.",
+        q: "How do I use AtlasCloud in Wisa?",
+        a: "Store your key as `ATLASCLOUD_API_KEY` in Wisa settings. AtlasCloud nodes then call the API directly, and its chat models show up in the model picker.",
       },
       {
         q: "Which AtlasCloud models are supported?",
         a: "Every chat model AtlasCloud lists on its OpenAI-compatible endpoint, plus the image and video models in AtlasCloud's node manifest. See the catalog below.",
       },
       {
-        q: "Does NodeTool add a markup?",
+        q: "Does Wisa add a markup?",
         a: "No. You pay AtlasCloud's list price with your own key.",
       },
     ],
@@ -326,23 +326,23 @@ const aggregators: ProviderEntry[] = [
     tagline:
       "Run Topaz's image and video enhancement models in a visual AI workflow — upscaling and restoration, called with your own key at Topaz's price.",
     blurb: [
-      "Topaz Labs specializes in image and video enhancement — upscaling, denoising, and restoration. NodeTool integrates its models as nodes, so you can add a Topaz upscale step to the end of any generation pipeline.",
+      "Topaz Labs specializes in image and video enhancement — upscaling, denoising, and restoration. Wisa integrates its models as nodes, so you can add a Topaz upscale step to the end of any generation pipeline.",
       "Generate an image or video with any provider, then route it through a Topaz node to sharpen and enlarge it — all in one graph. The pipeline is reusable and shareable as a single file.",
-      "Topaz runs on your own key in NodeTool: set `TOPAZ_API_KEY` and calls go to Topaz at their price. The model list below is generated from Topaz's node manifest.",
+      "Topaz runs on your own key in Wisa: set `TOPAZ_API_KEY` and calls go to Topaz at their price. The model list below is generated from Topaz's node manifest.",
     ],
     strengths: ["Image", "Video", "Upscaling"],
     faq: [
       {
-        q: "What does Topaz do in NodeTool?",
+        q: "What does Topaz do in Wisa?",
         a: "Topaz nodes enhance media — upscaling and restoring images and video. Add one after a generation step to sharpen and enlarge the output inside the same workflow.",
       },
       {
         q: "How do I connect Topaz?",
-        a: "Add your key as `TOPAZ_API_KEY` in NodeTool. Topaz nodes then call the API directly with your key.",
+        a: "Add your key as `TOPAZ_API_KEY` in Wisa. Topaz nodes then call the API directly with your key.",
       },
       {
-        q: "Is Topaz billed through NodeTool?",
-        a: "No — bring your own key and pay Topaz's list price. NodeTool adds no per-call fee.",
+        q: "Is Topaz billed through Wisa?",
+        a: "No — bring your own key and pay Topaz's list price. Wisa adds no per-call fee.",
       },
     ],
   }),
@@ -361,10 +361,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "ANTHROPIC_API_KEY",
     accent: "amber",
     tagline:
-      "Run Anthropic's Claude models in NodeTool chat and agent nodes — long-context reasoning, vision, and tool use, called with your own Anthropic key.",
+      "Run Anthropic's Claude models in Wisa chat and agent nodes — long-context reasoning, vision, and tool use, called with your own Anthropic key.",
     blurb: [
-      "Anthropic's Claude family is built for reliable reasoning, long context, and tool use. In NodeTool, Claude powers chat nodes, the planning agent, and any node that calls a language model — wire it into a workflow to summarize, extract, route, or drive multi-step agents.",
-      "Claude is bring-your-own-key: set `ANTHROPIC_API_KEY` and NodeTool calls Anthropic directly at their list price. Switching a workflow from Claude to another model is a single change on the node.",
+      "Anthropic's Claude family is built for reliable reasoning, long context, and tool use. In Wisa, Claude powers chat nodes, the planning agent, and any node that calls a language model — wire it into a workflow to summarize, extract, route, or drive multi-step agents.",
+      "Claude is bring-your-own-key: set `ANTHROPIC_API_KEY` and Wisa calls Anthropic directly at their list price. Switching a workflow from Claude to another model is a single change on the node.",
     ],
     strengths: ["Reasoning", "Long context", "Vision", "Tools"],
     capabilities: ["Chat", "Vision", "Tool use", "Streaming", "Agents"],
@@ -375,16 +375,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Claude in NodeTool?",
-        a: "Add your `ANTHROPIC_API_KEY` in settings, then pick an Anthropic model on any chat, agent, or text block. NodeTool streams the response back onto the canvas.",
+        q: "How do I use Claude in Wisa?",
+        a: "Add your `ANTHROPIC_API_KEY` in settings, then pick an Anthropic model on any chat, agent, or text block. Wisa streams the response back onto the canvas.",
       },
       {
-        q: "Does NodeTool support Claude tool use and agents?",
-        a: "Yes. Claude drives NodeTool's planning agent and tool-calling nodes, so you can build multi-step agents that call tools and other nodes.",
+        q: "Does Wisa support Claude tool use and agents?",
+        a: "Yes. Claude drives Wisa's planning agent and tool-calling nodes, so you can build multi-step agents that call tools and other nodes.",
       },
       {
-        q: "What does Claude cost in NodeTool?",
-        a: "Anthropic's list price — NodeTool is bring-your-own-key and adds no per-token fee.",
+        q: "What does Claude cost in Wisa?",
+        a: "Anthropic's list price — Wisa is bring-your-own-key and adds no per-token fee.",
       },
     ],
   }),
@@ -396,10 +396,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "OPENAI_API_KEY",
     accent: "emerald",
     tagline:
-      "Run OpenAI's GPT, reasoning, image, and audio models in NodeTool — chat, vision, GPT-Image, transcription, and TTS, called with your own OpenAI key.",
+      "Run OpenAI's GPT, reasoning, image, and audio models in Wisa — chat, vision, GPT-Image, transcription, and TTS, called with your own OpenAI key.",
     blurb: [
-      "OpenAI covers the widest span of modalities NodeTool exposes from one key: GPT chat and reasoning models, GPT-Image for generation and editing, Whisper transcription, and text-to-speech. Each is a node you can chain into a workflow.",
-      "OpenAI is bring-your-own-key: set `OPENAI_API_KEY` and NodeTool calls OpenAI directly at list price. Build a graph that transcribes audio, reasons over it, and renders an image — all through your one OpenAI key.",
+      "OpenAI covers the widest span of modalities Wisa exposes from one key: GPT chat and reasoning models, GPT-Image for generation and editing, Whisper transcription, and text-to-speech. Each is a node you can chain into a workflow.",
+      "OpenAI is bring-your-own-key: set `OPENAI_API_KEY` and Wisa calls OpenAI directly at list price. Build a graph that transcribes audio, reasons over it, and renders an image — all through your one OpenAI key.",
     ],
     strengths: ["Reasoning", "Vision", "Image", "Audio"],
     capabilities: ["Chat", "Reasoning", "Vision", "Image gen", "Transcription", "TTS", "Embeddings"],
@@ -411,16 +411,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "Which OpenAI models can I use in NodeTool?",
-        a: "GPT chat and reasoning models, GPT-Image, Whisper transcription, and text-to-speech — each surfaced as a node. NodeTool queries your account for the models your key can access.",
+        q: "Which OpenAI models can I use in Wisa?",
+        a: "GPT chat and reasoning models, GPT-Image, Whisper transcription, and text-to-speech — each surfaced as a node. Wisa queries your account for the models your key can access.",
       },
       {
         q: "How do I set my OpenAI key?",
-        a: "Store `OPENAI_API_KEY` in NodeTool settings. Every OpenAI node then calls OpenAI directly with your key.",
+        a: "Store `OPENAI_API_KEY` in Wisa settings. Every OpenAI node then calls OpenAI directly with your key.",
       },
       {
-        q: "Does NodeTool mark up OpenAI usage?",
-        a: "No — you pay OpenAI's list price. NodeTool is bring-your-own-key.",
+        q: "Does Wisa mark up OpenAI usage?",
+        a: "No — you pay OpenAI's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -432,10 +432,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "GEMINI_API_KEY",
     accent: "blue",
     tagline:
-      "Run Google's Gemini models in NodeTool — chat that reads long documents, images, and audio, called with your own Gemini API key.",
+      "Run Google's Gemini models in Wisa — chat that reads long documents, images, and audio, called with your own Gemini API key.",
     blurb: [
-      "Google's Gemini models handle text, images, and audio in a single long-context window, which suits document work, pulling details out of images, and agents. In NodeTool, Gemini is available on chat, agent, and text blocks.",
-      "Gemini is bring-your-own-key: set `GEMINI_API_KEY` and NodeTool calls Google directly at list price. Related Google media models (Imagen, Veo) are also reachable through the media aggregators NodeTool integrates.",
+      "Google's Gemini models handle text, images, and audio in a single long-context window, which suits document work, pulling details out of images, and agents. In Wisa, Gemini is available on chat, agent, and text blocks.",
+      "Gemini is bring-your-own-key: set `GEMINI_API_KEY` and Wisa calls Google directly at list price. Related Google media models (Imagen, Veo) are also reachable through the media aggregators Wisa integrates.",
     ],
     strengths: ["Long context", "Text, image & audio", "Vision", "Tools"],
     capabilities: ["Chat", "Vision", "Audio input", "Tool use", "Streaming"],
@@ -447,16 +447,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Gemini in NodeTool?",
-        a: "Add your `GEMINI_API_KEY` in settings and select a Gemini model on any chat or agent node. NodeTool calls Google's API directly.",
+        q: "How do I use Gemini in Wisa?",
+        a: "Add your `GEMINI_API_KEY` in settings and select a Gemini model on any chat or agent node. Wisa calls Google's API directly.",
       },
       {
-        q: "Can Gemini read images and audio in NodeTool?",
+        q: "Can Gemini read images and audio in Wisa?",
         a: "Yes. Gemini reads images and audio as well as text, so you can feed them into a Gemini block and ask questions about them in one go.",
       },
       {
-        q: "What does Gemini cost in NodeTool?",
-        a: "Google's list price. NodeTool is bring-your-own-key with no added fee.",
+        q: "What does Gemini cost in Wisa?",
+        a: "Google's list price. Wisa is bring-your-own-key with no added fee.",
       },
     ],
   }),
@@ -468,10 +468,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "XAI_API_KEY",
     accent: "violet",
     tagline:
-      "Run xAI's Grok models in NodeTool chat and agent nodes — capable reasoning with tool use, called with your own xAI key.",
+      "Run xAI's Grok models in Wisa chat and agent nodes — capable reasoning with tool use, called with your own xAI key.",
     blurb: [
-      "xAI's Grok models are general-purpose chat and reasoning models with tool-use support. In NodeTool, Grok slots into chat nodes, agents, and any text step in a workflow.",
-      "Grok is bring-your-own-key: set `XAI_API_KEY` and NodeTool calls xAI directly at list price. Swap Grok for another model on the node whenever you want to compare.",
+      "xAI's Grok models are general-purpose chat and reasoning models with tool-use support. In Wisa, Grok slots into chat nodes, agents, and any text step in a workflow.",
+      "Grok is bring-your-own-key: set `XAI_API_KEY` and Wisa calls xAI directly at list price. Swap Grok for another model on the node whenever you want to compare.",
     ],
     strengths: ["Reasoning", "Tools", "Chat"],
     capabilities: ["Chat", "Reasoning", "Tool use", "Streaming"],
@@ -482,15 +482,15 @@ const llmProviders: ProviderEntry[] = [
     faq: [
       {
         q: "How do I connect xAI Grok?",
-        a: "Store `XAI_API_KEY` in NodeTool settings and pick a Grok model on a chat or agent node.",
+        a: "Store `XAI_API_KEY` in Wisa settings and pick a Grok model on a chat or agent node.",
       },
       {
-        q: "Does Grok support tools in NodeTool?",
-        a: "Yes — Grok's tool calling works with NodeTool's agent and tool nodes.",
+        q: "Does Grok support tools in Wisa?",
+        a: "Yes — Grok's tool calling works with Wisa's agent and tool nodes.",
       },
       {
-        q: "What does Grok cost in NodeTool?",
-        a: "xAI's list price — NodeTool adds no per-token fee.",
+        q: "What does Grok cost in Wisa?",
+        a: "xAI's list price — Wisa adds no per-token fee.",
       },
     ],
   }),
@@ -502,10 +502,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "MISTRAL_API_KEY",
     accent: "amber",
     tagline:
-      "Run Mistral's chat, vision, and code models in NodeTool — efficient open-weight and commercial models, called with your own Mistral key.",
+      "Run Mistral's chat, vision, and code models in Wisa — efficient open-weight and commercial models, called with your own Mistral key.",
     blurb: [
-      "Mistral AI ships a family of efficient models: general chat (Mistral Large and smaller tiers), Pixtral for vision, and Codestral for code. In NodeTool they power chat, agent, and text blocks.",
-      "Mistral is bring-your-own-key: set `MISTRAL_API_KEY` and NodeTool calls Mistral directly at list price.",
+      "Mistral AI ships a family of efficient models: general chat (Mistral Large and smaller tiers), Pixtral for vision, and Codestral for code. In Wisa they power chat, agent, and text blocks.",
+      "Mistral is bring-your-own-key: set `MISTRAL_API_KEY` and Wisa calls Mistral directly at list price.",
     ],
     strengths: ["Efficient", "Vision", "Code"],
     capabilities: ["Chat", "Vision", "Code", "Tool use", "Embeddings"],
@@ -516,7 +516,7 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Mistral in NodeTool?",
+        q: "How do I use Mistral in Wisa?",
         a: "Add `MISTRAL_API_KEY` in settings and select a Mistral model on any chat or agent node.",
       },
       {
@@ -524,8 +524,8 @@ const llmProviders: ProviderEntry[] = [
         a: "Yes — Pixtral adds vision and Codestral targets code, both available as models on Mistral nodes.",
       },
       {
-        q: "What does Mistral cost in NodeTool?",
-        a: "Mistral's list price. NodeTool is bring-your-own-key.",
+        q: "What does Mistral cost in Wisa?",
+        a: "Mistral's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -537,10 +537,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "GROQ_API_KEY",
     accent: "rose",
     tagline:
-      "Run open models on Groq's very fast servers in NodeTool — very high tokens-per-second chat, called with your own Groq key.",
+      "Run open models on Groq's very fast servers in Wisa — very high tokens-per-second chat, called with your own Groq key.",
     blurb: [
-      "Groq runs open-weight models (Llama and others) on custom hardware built for speed. In NodeTool, Groq is the pick when a chat or agent step needs to be fast — the same open models, served quickly.",
-      "Groq is bring-your-own-key: set `GROQ_API_KEY` and NodeTool calls Groq directly at list price.",
+      "Groq runs open-weight models (Llama and others) on custom hardware built for speed. In Wisa, Groq is the pick when a chat or agent step needs to be fast — the same open models, served quickly.",
+      "Groq is bring-your-own-key: set `GROQ_API_KEY` and Wisa calls Groq directly at list price.",
     ],
     strengths: ["Fast responses", "Open models", "Speed"],
     capabilities: ["Chat", "Tool use", "Streaming"],
@@ -550,16 +550,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "Why use Groq in NodeTool?",
+        q: "Why use Groq in Wisa?",
         a: "Speed. Groq serves open models very quickly, so agents and high-volume chat steps finish sooner.",
       },
       {
         q: "How do I connect Groq?",
-        a: "Store `GROQ_API_KEY` in NodeTool and select a Groq model on a chat or agent node.",
+        a: "Store `GROQ_API_KEY` in Wisa and select a Groq model on a chat or agent node.",
       },
       {
-        q: "What does Groq cost in NodeTool?",
-        a: "Groq's list price — NodeTool adds no fee.",
+        q: "What does Groq cost in Wisa?",
+        a: "Groq's list price — Wisa adds no fee.",
       },
     ],
   }),
@@ -571,10 +571,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "DEEPSEEK_API_KEY",
     accent: "blue",
     tagline:
-      "Run DeepSeek's chat and reasoning models in NodeTool — strong reasoning at low cost, called with your own DeepSeek key.",
+      "Run DeepSeek's chat and reasoning models in Wisa — strong reasoning at low cost, called with your own DeepSeek key.",
     blurb: [
-      "DeepSeek's models are known for strong reasoning and coding at a low price point, with a dedicated reasoning variant. In NodeTool they power chat, agent, and text blocks.",
-      "DeepSeek is bring-your-own-key: set `DEEPSEEK_API_KEY` and NodeTool calls DeepSeek directly at list price.",
+      "DeepSeek's models are known for strong reasoning and coding at a low price point, with a dedicated reasoning variant. In Wisa they power chat, agent, and text blocks.",
+      "DeepSeek is bring-your-own-key: set `DEEPSEEK_API_KEY` and Wisa calls DeepSeek directly at list price.",
     ],
     strengths: ["Reasoning", "Code", "Low cost"],
     capabilities: ["Chat", "Reasoning", "Tool use", "Streaming"],
@@ -584,7 +584,7 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use DeepSeek in NodeTool?",
+        q: "How do I use DeepSeek in Wisa?",
         a: "Add `DEEPSEEK_API_KEY` in settings and pick a DeepSeek model on a chat or agent node.",
       },
       {
@@ -592,8 +592,8 @@ const llmProviders: ProviderEntry[] = [
         a: "Yes — DeepSeek's reasoner variant is available as a model on DeepSeek nodes for step-by-step problems.",
       },
       {
-        q: "What does DeepSeek cost in NodeTool?",
-        a: "DeepSeek's list price. NodeTool is bring-your-own-key.",
+        q: "What does DeepSeek cost in Wisa?",
+        a: "DeepSeek's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -605,10 +605,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "COHERE_API_KEY",
     accent: "cyan",
     tagline:
-      "Run Cohere's Command, Embed, and Rerank models in NodeTool — chat plus document search that keeps answers grounded in your own material, called with your own Cohere key.",
+      "Run Cohere's Command, Embed, and Rerank models in Wisa — chat plus document search that keeps answers grounded in your own material, called with your own Cohere key.",
     blurb: [
-      "Cohere focuses on enterprise retrieval: Command for chat, Embed for embeddings, and Rerank for reordering search results. In NodeTool, that makes Cohere a natural backbone for RAG pipelines built on the vector store.",
-      "Cohere is bring-your-own-key: set `COHERE_API_KEY` and NodeTool calls Cohere directly at list price.",
+      "Cohere focuses on enterprise retrieval: Command for chat, Embed for embeddings, and Rerank for reordering search results. In Wisa, that makes Cohere a natural backbone for RAG pipelines built on the vector store.",
+      "Cohere is bring-your-own-key: set `COHERE_API_KEY` and Wisa calls Cohere directly at list price.",
     ],
     strengths: ["RAG", "Embeddings", "Rerank", "Chat"],
     capabilities: ["Chat", "Embeddings", "Rerank", "Tool use"],
@@ -619,16 +619,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "Why use Cohere in NodeTool?",
-        a: "Retrieval. Cohere's Embed and Rerank models improve RAG pipelines, and Command handles the chat step — all as nodes over NodeTool's vector store.",
+        q: "Why use Cohere in Wisa?",
+        a: "Retrieval. Cohere's Embed and Rerank models improve RAG pipelines, and Command handles the chat step — all as nodes over Wisa's vector store.",
       },
       {
         q: "How do I connect Cohere?",
-        a: "Store `COHERE_API_KEY` in NodeTool settings; Cohere nodes then call the API directly.",
+        a: "Store `COHERE_API_KEY` in Wisa settings; Cohere nodes then call the API directly.",
       },
       {
-        q: "What does Cohere cost in NodeTool?",
-        a: "Cohere's list price — NodeTool adds no fee.",
+        q: "What does Cohere cost in Wisa?",
+        a: "Cohere's list price — Wisa adds no fee.",
       },
     ],
   }),
@@ -640,10 +640,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "OPENROUTER_API_KEY",
     accent: "violet",
     tagline:
-      "Run hundreds of models through OpenRouter in NodeTool — one key routed to many providers, called at OpenRouter's price.",
+      "Run hundreds of models through OpenRouter in Wisa — one key routed to many providers, called at OpenRouter's price.",
     blurb: [
-      "OpenRouter is a unified router: one API and one key that reaches models from dozens of providers, with automatic fallback and a single bill. In NodeTool it's the fastest way to try many models without collecting a key for each.",
-      "OpenRouter is bring-your-own-key: set `OPENROUTER_API_KEY` and NodeTool routes chat and agent calls through OpenRouter at their price.",
+      "OpenRouter is a unified router: one API and one key that reaches models from dozens of providers, with automatic fallback and a single bill. In Wisa it's the fastest way to try many models without collecting a key for each.",
+      "OpenRouter is bring-your-own-key: set `OPENROUTER_API_KEY` and Wisa routes chat and agent calls through OpenRouter at their price.",
     ],
     strengths: ["Many models", "One key", "Fallback"],
     capabilities: ["Chat", "Reasoning", "Vision", "Tool use", "Streaming"],
@@ -654,7 +654,7 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "Why use OpenRouter in NodeTool?",
+        q: "Why use OpenRouter in Wisa?",
         a: "Breadth with one key. OpenRouter reaches hundreds of models across providers, so you can compare or fall back without managing many API keys.",
       },
       {
@@ -662,8 +662,8 @@ const llmProviders: ProviderEntry[] = [
         a: "Add `OPENROUTER_API_KEY` in settings and select an OpenRouter model on a chat or agent node.",
       },
       {
-        q: "What does OpenRouter cost in NodeTool?",
-        a: "OpenRouter's per-model price. NodeTool is bring-your-own-key.",
+        q: "What does OpenRouter cost in Wisa?",
+        a: "OpenRouter's per-model price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -675,10 +675,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "HF_TOKEN",
     accent: "amber",
     tagline:
-      "Run Hugging Face-hosted models in NodeTool — open models across text, image, and audio, called with your own Hugging Face token.",
+      "Run Hugging Face-hosted models in Wisa — open models across text, image, and audio, called with your own Hugging Face token.",
     blurb: [
-      "Hugging Face hosts most of the open models in circulation and serves many of them itself or through partner providers. In NodeTool that gives you a large set of open text, image, and audio models to work with.",
-      "Hugging Face is bring-your-own-key: set `HF_TOKEN` and NodeTool calls Hugging Face directly at their price.",
+      "Hugging Face hosts most of the open models in circulation and serves many of them itself or through partner providers. In Wisa that gives you a large set of open text, image, and audio models to work with.",
+      "Hugging Face is bring-your-own-key: set `HF_TOKEN` and Wisa calls Hugging Face directly at their price.",
     ],
     strengths: ["Open models", "Text", "Image", "Audio"],
     capabilities: ["Chat", "Image gen", "Audio", "Embeddings"],
@@ -689,7 +689,7 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Hugging Face in NodeTool?",
+        q: "How do I use Hugging Face in Wisa?",
         a: "Store `HF_TOKEN` in settings and select a Hugging Face-served model on the relevant node.",
       },
       {
@@ -697,8 +697,8 @@ const llmProviders: ProviderEntry[] = [
         a: "Open text, image, and audio models served by Hugging Face and its partner providers.",
       },
       {
-        q: "What does Hugging Face cost in NodeTool?",
-        a: "Hugging Face's list price. NodeTool is bring-your-own-key.",
+        q: "What does Hugging Face cost in Wisa?",
+        a: "Hugging Face's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -710,11 +710,11 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "META_API_KEY",
     accent: "blue",
     tagline:
-      "Run Meta's Muse Spark models in NodeTool for agentic and coding work, called with your own Meta key.",
+      "Run Meta's Muse Spark models in Wisa for agentic and coding work, called with your own Meta key.",
     blurb: [
-      "Meta's model API serves Muse Spark, built for agents and code: parallel tool calls, reasoning that carries across turns, and a 1M-token context window. In NodeTool it drives chat, agent, and text blocks.",
+      "Meta's model API serves Muse Spark, built for agents and code: parallel tool calls, reasoning that carries across turns, and a 1M-token context window. In Wisa it drives chat, agent, and text blocks.",
       "Muse Spark is multimodal on the way in — text, image, video, and PDF — and writes text back out. The API is OpenAI-compatible, so the same nodes work with no extra setup.",
-      "Meta AI is bring-your-own-key: set `META_API_KEY` and NodeTool calls Meta directly at list price.",
+      "Meta AI is bring-your-own-key: set `META_API_KEY` and Wisa calls Meta directly at list price.",
     ],
     strengths: ["1M-token context", "Agent and code work"],
     capabilities: ["Chat", "Tool use", "Streaming", "Vision"],
@@ -724,7 +724,7 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "Why use Meta AI in NodeTool?",
+        q: "Why use Meta AI in Wisa?",
         a: "Long context and agent-shaped primitives: parallel tool calls and reasoning that survives across turns.",
       },
       {
@@ -732,8 +732,8 @@ const llmProviders: ProviderEntry[] = [
         a: "Add `META_API_KEY` in settings and pick a Muse Spark model on a chat or agent node.",
       },
       {
-        q: "What does Meta AI cost in NodeTool?",
-        a: "Meta's list price — NodeTool adds no fee. The contributor tier is cheaper in exchange for letting Meta train on your prompts.",
+        q: "What does Meta AI cost in Wisa?",
+        a: "Meta's list price — Wisa adds no fee. The contributor tier is cheaper in exchange for letting Meta train on your prompts.",
       },
     ],
   }),
@@ -745,10 +745,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "CEREBRAS_API_KEY",
     accent: "emerald",
     tagline:
-      "Run open models on Cerebras hardware in NodeTool for exceptionally fast chat, called with your own Cerebras key.",
+      "Run open models on Cerebras hardware in Wisa for exceptionally fast chat, called with your own Cerebras key.",
     blurb: [
-      "Cerebras serves open models on unusually large chips, which makes it one of the fastest options available. In NodeTool it is the quick choice for chat and agent steps running those same open models.",
-      "Cerebras is bring-your-own-key: set `CEREBRAS_API_KEY` and NodeTool calls Cerebras directly at list price.",
+      "Cerebras serves open models on unusually large chips, which makes it one of the fastest options available. In Wisa it is the quick choice for chat and agent steps running those same open models.",
+      "Cerebras is bring-your-own-key: set `CEREBRAS_API_KEY` and Wisa calls Cerebras directly at list price.",
     ],
     strengths: ["Fastest responses", "Open models"],
     capabilities: ["Chat", "Tool use", "Streaming"],
@@ -758,7 +758,7 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "Why use Cerebras in NodeTool?",
+        q: "Why use Cerebras in Wisa?",
         a: "Speed. Cerebras serves open models very quickly, which shortens agent runs and keeps chat responsive.",
       },
       {
@@ -766,8 +766,8 @@ const llmProviders: ProviderEntry[] = [
         a: "Add `CEREBRAS_API_KEY` in settings and pick a Cerebras model on a chat or agent node.",
       },
       {
-        q: "What does Cerebras cost in NodeTool?",
-        a: "Cerebras' list price — NodeTool adds no fee.",
+        q: "What does Cerebras cost in Wisa?",
+        a: "Cerebras' list price — Wisa adds no fee.",
       },
     ],
   }),
@@ -779,12 +779,12 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "DASHSCOPE_API_KEY",
     accent: "amber",
     tagline:
-      "Run Alibaba's Qwen chat, Qwen-Image, Wan video, and Qwen TTS models in NodeTool through Model Studio, called with your own DashScope key.",
+      "Run Alibaba's Qwen chat, Qwen-Image, Wan video, and Qwen TTS models in Wisa through Model Studio, called with your own DashScope key.",
     blurb: [
-      "Alibaba Cloud Model Studio serves the Qwen family — Qwen3-Max at the top, Qwen-Plus and Qwen-Flash for everyday work, and the Qwen3-VL vision models. In NodeTool they drive chat, agent, and text blocks with tool calling and streaming.",
+      "Alibaba Cloud Model Studio serves the Qwen family — Qwen3-Max at the top, Qwen-Plus and Qwen-Flash for everyday work, and the Qwen3-VL vision models. In Wisa they drive chat, agent, and text blocks with tool calling and streaming.",
       "The same key reaches Alibaba's media models: Wan 2.7 text-to-video and image-to-video, Qwen-Image and Wan image generation and editing, and Qwen3-TTS speech.",
-      "The DashScope API is OpenAI-compatible and NodeTool talks to the Singapore-region international endpoint, so the same nodes work without a China-mainland account. New Model Studio accounts come with a free token quota per model.",
-      "Alibaba Cloud is bring-your-own-key: set `DASHSCOPE_API_KEY` and NodeTool calls Model Studio directly at list price.",
+      "The DashScope API is OpenAI-compatible and Wisa talks to the Singapore-region international endpoint, so the same nodes work without a China-mainland account. New Model Studio accounts come with a free token quota per model.",
+      "Alibaba Cloud is bring-your-own-key: set `DASHSCOPE_API_KEY` and Wisa calls Model Studio directly at list price.",
     ],
     strengths: ["Qwen models", "Vision", "Long context"],
     capabilities: ["Chat", "Tool use", "Streaming", "Text-to-image", "Text-to-video", "Text-to-speech"],
@@ -797,16 +797,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Qwen in NodeTool?",
+        q: "How do I use Qwen in Wisa?",
         a: "Add `DASHSCOPE_API_KEY` in settings and pick a Qwen model on a chat or agent node. Get the key at the Alibaba Cloud Model Studio console.",
       },
       {
         q: "Which Alibaba models are available?",
-        a: "For chat, whatever Model Studio lists for your account — NodeTool reads the models endpoint live, so qwen3-max, qwen-plus, qwen-flash, qwen-turbo, and the qwen3-vl models appear without an update. For media, the Wan video, Qwen-Image, Wan image, and qwen3-tts-flash models NodeTool lists, where your region offers them.",
+        a: "For chat, whatever Model Studio lists for your account — Wisa reads the models endpoint live, so qwen3-max, qwen-plus, qwen-flash, qwen-turbo, and the qwen3-vl models appear without an update. For media, the Wan video, Qwen-Image, Wan image, and qwen3-tts-flash models Wisa lists, where your region offers them.",
       },
       {
-        q: "What does Alibaba Cloud cost in NodeTool?",
-        a: "Model Studio's list price, minus whatever free quota your account still has. NodeTool adds no fee.",
+        q: "What does Alibaba Cloud cost in Wisa?",
+        a: "Model Studio's list price, minus whatever free quota your account still has. Wisa adds no fee.",
       },
     ],
   }),
@@ -818,10 +818,10 @@ const llmProviders: ProviderEntry[] = [
     byokEnv: "KIMI_API_KEY",
     accent: "blue",
     tagline:
-      "Run Moonshot's Kimi models in NodeTool — long-context chat and agentic coding, called with your own Kimi key.",
+      "Run Moonshot's Kimi models in Wisa — long-context chat and agentic coding, called with your own Kimi key.",
     blurb: [
-      "Moonshot AI's Kimi models are known for very long context and strong agentic coding. NodeTool speaks to them through the Anthropic-compatible endpoint, so Kimi drives chat, agent, and text blocks.",
-      "Moonshot is bring-your-own-key: set `KIMI_API_KEY` and NodeTool calls Moonshot directly at list price.",
+      "Moonshot AI's Kimi models are known for very long context and strong agentic coding. Wisa speaks to them through the Anthropic-compatible endpoint, so Kimi drives chat, agent, and text blocks.",
+      "Moonshot is bring-your-own-key: set `KIMI_API_KEY` and Wisa calls Moonshot directly at list price.",
     ],
     strengths: ["Long context", "Agentic", "Code"],
     capabilities: ["Chat", "Tool use", "Streaming", "Agents"],
@@ -831,16 +831,16 @@ const llmProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Kimi in NodeTool?",
+        q: "How do I use Kimi in Wisa?",
         a: "Store `KIMI_API_KEY` in settings and select a Moonshot/Kimi model on a chat or agent node.",
       },
       {
         q: "Is Kimi good for agents?",
-        a: "Yes — Kimi's long context and tool use fit NodeTool's planning agent and multi-step workflows.",
+        a: "Yes — Kimi's long context and tool use fit Wisa's planning agent and multi-step workflows.",
       },
       {
-        q: "What does Kimi cost in NodeTool?",
-        a: "Moonshot's list price. NodeTool is bring-your-own-key.",
+        q: "What does Kimi cost in Wisa?",
+        a: "Moonshot's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -859,10 +859,10 @@ const mediaProviders: ProviderEntry[] = [
     byokEnv: "ELEVENLABS_API_KEY",
     accent: "rose",
     tagline:
-      "Run ElevenLabs' voice models in NodeTool — text-to-speech, voice cloning, dubbing, and sound effects, called with your own ElevenLabs key.",
+      "Run ElevenLabs' voice models in Wisa — text-to-speech, voice cloning, dubbing, and sound effects, called with your own ElevenLabs key.",
     blurb: [
-      "ElevenLabs is the leading voice AI provider: expressive text-to-speech, voice cloning, dubbing across languages, and generative sound effects. In NodeTool, its models are audio nodes you can chain after a script writer or before a video assembler.",
-      "ElevenLabs is bring-your-own-key: set `ELEVENLABS_API_KEY` and NodeTool calls ElevenLabs directly at their price.",
+      "ElevenLabs is the leading voice AI provider: expressive text-to-speech, voice cloning, dubbing across languages, and generative sound effects. In Wisa, its models are audio nodes you can chain after a script writer or before a video assembler.",
+      "ElevenLabs is bring-your-own-key: set `ELEVENLABS_API_KEY` and Wisa calls ElevenLabs directly at their price.",
     ],
     strengths: ["Text-to-speech", "Voice cloning", "Dubbing", "SFX"],
     capabilities: ["Text-to-speech", "Voice cloning", "Dubbing", "Sound effects"],
@@ -873,7 +873,7 @@ const mediaProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use ElevenLabs in NodeTool?",
+        q: "How do I use ElevenLabs in Wisa?",
         a: "Add `ELEVENLABS_API_KEY` in settings, then add an ElevenLabs node and feed it text. The audio comes back onto the canvas for the next step.",
       },
       {
@@ -881,8 +881,8 @@ const mediaProviders: ProviderEntry[] = [
         a: "Yes — ElevenLabs voice models are nodes, so cloning and TTS run inside a pipeline alongside your text and video steps.",
       },
       {
-        q: "What does ElevenLabs cost in NodeTool?",
-        a: "ElevenLabs' list price. NodeTool is bring-your-own-key.",
+        q: "What does ElevenLabs cost in Wisa?",
+        a: "ElevenLabs' list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -894,10 +894,10 @@ const mediaProviders: ProviderEntry[] = [
     byokEnv: "REVE_API_KEY",
     accent: "violet",
     tagline:
-      "Run Reve's image models in NodeTool — high-quality generation with strong prompt adherence and text rendering, called with your own Reve key.",
+      "Run Reve's image models in Wisa — high-quality generation with strong prompt adherence and text rendering, called with your own Reve key.",
     blurb: [
-      "Reve is an image generation model known for prompt adherence and legible in-image text. In NodeTool it's an image node you can drop into a graph and chain with editing, upscaling, or video steps.",
-      "Reve is bring-your-own-key: set `REVE_API_KEY` and NodeTool calls Reve directly at their price.",
+      "Reve is an image generation model known for prompt adherence and legible in-image text. In Wisa it's an image node you can drop into a graph and chain with editing, upscaling, or video steps.",
+      "Reve is bring-your-own-key: set `REVE_API_KEY` and Wisa calls Reve directly at their price.",
     ],
     strengths: ["Image", "Prompt adherence", "Text rendering"],
     capabilities: ["Text-to-image", "Image editing"],
@@ -906,7 +906,7 @@ const mediaProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Reve in NodeTool?",
+        q: "How do I use Reve in Wisa?",
         a: "Store `REVE_API_KEY` in settings, add a Reve node, and wire in a prompt. The image returns to the canvas for the next node.",
       },
       {
@@ -914,8 +914,8 @@ const mediaProviders: ProviderEntry[] = [
         a: "Yes — legible in-image text is one of Reve's strengths, useful for posters and mockups.",
       },
       {
-        q: "What does Reve cost in NodeTool?",
-        a: "Reve's list price. NodeTool is bring-your-own-key.",
+        q: "What does Reve cost in Wisa?",
+        a: "Reve's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -927,10 +927,10 @@ const mediaProviders: ProviderEntry[] = [
     byokEnv: "MESHY_API_KEY",
     accent: "cyan",
     tagline:
-      "Run Meshy's 3D models in NodeTool — text-to-3D and image-to-3D with textured meshes, called with your own Meshy key.",
+      "Run Meshy's 3D models in Wisa — text-to-3D and image-to-3D with textured meshes, called with your own Meshy key.",
     blurb: [
-      "Meshy generates 3D assets from text or images — textured meshes ready for games, AR, and prototyping. In NodeTool, Meshy is a node you can drive from a prompt or an upstream image model.",
-      "Meshy is bring-your-own-key: set `MESHY_API_KEY` and NodeTool calls Meshy directly at their price.",
+      "Meshy generates 3D assets from text or images — textured meshes ready for games, AR, and prototyping. In Wisa, Meshy is a node you can drive from a prompt or an upstream image model.",
+      "Meshy is bring-your-own-key: set `MESHY_API_KEY` and Wisa calls Meshy directly at their price.",
     ],
     strengths: ["Text-to-3D", "Image-to-3D", "Textured meshes"],
     capabilities: ["Text-to-3D", "Image-to-3D", "Texturing"],
@@ -940,7 +940,7 @@ const mediaProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Meshy in NodeTool?",
+        q: "How do I use Meshy in Wisa?",
         a: "Add `MESHY_API_KEY` in settings, then feed a Meshy node a prompt or an image to get a 3D mesh back.",
       },
       {
@@ -948,8 +948,8 @@ const mediaProviders: ProviderEntry[] = [
         a: "Yes — generate an image with any provider, then wire it into Meshy's image-to-3D node in the same graph.",
       },
       {
-        q: "What does Meshy cost in NodeTool?",
-        a: "Meshy's list price. NodeTool is bring-your-own-key.",
+        q: "What does Meshy cost in Wisa?",
+        a: "Meshy's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -961,10 +961,10 @@ const mediaProviders: ProviderEntry[] = [
     byokEnv: "RODIN_API_KEY",
     accent: "amber",
     tagline:
-      "Run Hyper3D's Rodin models in NodeTool — image-to-3D generation of production-ready meshes, called with your own Rodin key.",
+      "Run Hyper3D's Rodin models in Wisa — image-to-3D generation of production-ready meshes, called with your own Rodin key.",
     blurb: [
-      "Rodin, from Hyper3D, turns images and prompts into detailed 3D meshes suited to production pipelines. In NodeTool it's a 3D node you can chain after an image generator.",
-      "Rodin is bring-your-own-key: set `RODIN_API_KEY` and NodeTool calls Hyper3D directly at their price.",
+      "Rodin, from Hyper3D, turns images and prompts into detailed 3D meshes suited to production pipelines. In Wisa it's a 3D node you can chain after an image generator.",
+      "Rodin is bring-your-own-key: set `RODIN_API_KEY` and Wisa calls Hyper3D directly at their price.",
     ],
     strengths: ["Image-to-3D", "Detailed meshes"],
     capabilities: ["Image-to-3D", "Text-to-3D"],
@@ -973,16 +973,16 @@ const mediaProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use Rodin in NodeTool?",
+        q: "How do I use Rodin in Wisa?",
         a: "Store `RODIN_API_KEY` in settings and feed a Rodin node an image or prompt to get a 3D mesh.",
       },
       {
         q: "How is Rodin different from Meshy?",
-        a: "Both do text/image-to-3D; they differ in style and detail. NodeTool exposes both as nodes so you can try each on the same input.",
+        a: "Both do text/image-to-3D; they differ in style and detail. Wisa exposes both as nodes so you can try each on the same input.",
       },
       {
-        q: "What does Rodin cost in NodeTool?",
-        a: "Hyper3D's list price. NodeTool is bring-your-own-key.",
+        q: "What does Rodin cost in Wisa?",
+        a: "Hyper3D's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -994,10 +994,10 @@ const mediaProviders: ProviderEntry[] = [
     byokEnv: "MINIMAX_API_KEY",
     accent: "blue",
     tagline:
-      "Run MiniMax's video, chat, and speech models in NodeTool — including Hailuo video, called with your own MiniMax key.",
+      "Run MiniMax's video, chat, and speech models in Wisa — including Hailuo video, called with your own MiniMax key.",
     blurb: [
-      "MiniMax builds across modalities: the Hailuo video models, capable chat models, and expressive speech. In NodeTool its models are nodes you can compose — script to speech, prompt to video — in one graph.",
-      "MiniMax is bring-your-own-key: set `MINIMAX_API_KEY` and NodeTool calls MiniMax directly at their price. Hailuo is also reachable through the media aggregators NodeTool integrates.",
+      "MiniMax builds across modalities: the Hailuo video models, capable chat models, and expressive speech. In Wisa its models are nodes you can compose — script to speech, prompt to video — in one graph.",
+      "MiniMax is bring-your-own-key: set `MINIMAX_API_KEY` and Wisa calls MiniMax directly at their price. Hailuo is also reachable through the media aggregators Wisa integrates.",
     ],
     strengths: ["Video", "Chat", "Speech"],
     capabilities: ["Text-to-video", "Chat", "Text-to-speech"],
@@ -1008,16 +1008,16 @@ const mediaProviders: ProviderEntry[] = [
     ],
     faq: [
       {
-        q: "How do I use MiniMax in NodeTool?",
+        q: "How do I use MiniMax in Wisa?",
         a: "Add `MINIMAX_API_KEY` in settings and select a MiniMax model on the relevant node (video, chat, or speech).",
       },
       {
-        q: "Is Hailuo available in NodeTool?",
+        q: "Is Hailuo available in Wisa?",
         a: "Yes — Hailuo video is reachable through MiniMax and through the media aggregators, all as nodes on the canvas.",
       },
       {
-        q: "What does MiniMax cost in NodeTool?",
-        a: "MiniMax's list price. NodeTool is bring-your-own-key.",
+        q: "What does MiniMax cost in Wisa?",
+        a: "MiniMax's list price. Wisa is bring-your-own-key.",
       },
     ],
   }),
@@ -1033,9 +1033,9 @@ export const providerEntries: ProviderEntry[] = [
 export const entries: PageEntry[] = [
   {
     route: "/providers",
-    title: `AI model providers in NodeTool — bring your own key (${yearToken()})`,
+    title: `AI model providers in Wisa — bring your own key (${yearToken()})`,
     description:
-      "Every model provider NodeTool integrates — fal.ai, Replicate, OpenAI, Anthropic, Gemini, ElevenLabs and more — with the models each one serves. Bring your own key at provider prices.",
+      "Every model provider Wisa integrates — fal.ai, Replicate, OpenAI, Anthropic, Gemini, ElevenLabs and more — with the models each one serves. Bring your own key at provider prices.",
     priority: 0.6,
     changeFrequency: "monthly",
     indexable: true,

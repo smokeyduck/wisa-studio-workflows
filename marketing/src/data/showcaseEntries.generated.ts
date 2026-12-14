@@ -5,8 +5,8 @@ import type { ShowcaseEntry } from "./showcase";
 export const showcaseEntries: ShowcaseEntry[] = [
   {
     "route": "/showcase/product-shots/0d0235fd8e06eb5c",
-    "title": "Product Shots · Matte sage-green ceramic pour-over coffee kettle with a sli… — flux-schnell | NodeTool",
-    "description": "AI-generated image (product shots) made with flux-schnell on NodeTool: Matte sage-green ceramic pour-over coffee kettle with a slim gooseneck spout and walnut handle, centered on a seamless warm cream paper bac…",
+    "title": "Product Shots · Matte sage-green ceramic pour-over coffee kettle with a sli… — flux-schnell | Wisa",
+    "description": "AI-generated image (product shots) made with flux-schnell on Wisa: Matte sage-green ceramic pour-over coffee kettle with a slim gooseneck spout and walnut handle, centered on a seamless warm cream paper bac…",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,
@@ -25,8 +25,8 @@ export const showcaseEntries: ShowcaseEntry[] = [
   },
   {
     "route": "/showcase/product-shots/3544828d3bd6a2f0",
-    "title": "Product Shots · Slim matte-black stainless steel insulated water bottle wit… — flux-schnell | NodeTool",
-    "description": "AI-generated image (product shots) made with flux-schnell on NodeTool: Slim matte-black stainless steel insulated water bottle with a textured silicone grip band, standing on a wet dark slate surface with fine…",
+    "title": "Product Shots · Slim matte-black stainless steel insulated water bottle wit… — flux-schnell | Wisa",
+    "description": "AI-generated image (product shots) made with flux-schnell on Wisa: Slim matte-black stainless steel insulated water bottle with a textured silicone grip band, standing on a wet dark slate surface with fine…",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,
@@ -45,8 +45,8 @@ export const showcaseEntries: ShowcaseEntry[] = [
   },
   {
     "route": "/showcase/product-shots/6ae35e7bd803ca04",
-    "title": "Product Shots · Chunky retro running sneaker in cream suede and mesh with a… — flux-schnell | NodeTool",
-    "description": "AI-generated image (product shots) made with flux-schnell on NodeTool: Chunky retro running sneaker in cream suede and mesh with a translucent coral gum sole, angled three-quarter view on seamless pale gray pap…",
+    "title": "Product Shots · Chunky retro running sneaker in cream suede and mesh with a… — flux-schnell | Wisa",
+    "description": "AI-generated image (product shots) made with flux-schnell on Wisa: Chunky retro running sneaker in cream suede and mesh with a translucent coral gum sole, angled three-quarter view on seamless pale gray pap…",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,
@@ -65,8 +65,8 @@ export const showcaseEntries: ShowcaseEntry[] = [
   },
   {
     "route": "/showcase/product-shots/93f31935f573a2e8",
-    "title": "Product Shots · Brushed-aluminum wireless earbuds charging case with its li… — flux-schnell | NodeTool",
-    "description": "AI-generated image (product shots) made with flux-schnell on NodeTool: Brushed-aluminum wireless earbuds charging case with its lid open and two pearl-white earbuds nestled inside, resting on a polished black s…",
+    "title": "Product Shots · Brushed-aluminum wireless earbuds charging case with its li… — flux-schnell | Wisa",
+    "description": "AI-generated image (product shots) made with flux-schnell on Wisa: Brushed-aluminum wireless earbuds charging case with its lid open and two pearl-white earbuds nestled inside, resting on a polished black s…",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,
@@ -85,8 +85,8 @@ export const showcaseEntries: ShowcaseEntry[] = [
   },
   {
     "route": "/showcase/product-shots/da8775db0d917319",
-    "title": "Product Shots · Frosted-glass perfume bottle with a faceted amber-tinted bo… — flux-schnell | NodeTool",
-    "description": "AI-generated image (product shots) made with flux-schnell on NodeTool: Frosted-glass perfume bottle with a faceted amber-tinted body and a sculpted brass cap, floating against a solid dusty-rose background, bri…",
+    "title": "Product Shots · Frosted-glass perfume bottle with a faceted amber-tinted bo… — flux-schnell | Wisa",
+    "description": "AI-generated image (product shots) made with flux-schnell on Wisa: Frosted-glass perfume bottle with a faceted amber-tinted body and a sculpted brass cap, floating against a solid dusty-rose background, bri…",
     "priority": 0.6,
     "changeFrequency": "monthly",
     "indexable": true,

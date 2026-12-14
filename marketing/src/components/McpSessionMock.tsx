@@ -7,7 +7,7 @@ const CALLS = [
 ];
 
 /**
- * A static picture of a coding-agent session that drives the NodeTool MCP
+ * A static picture of a coding-agent session that drives the Wisa MCP
  * server. The tool names are the server's real direct tools, and the frame is
  * the recorded storyboard surface from the agents page. The session text is
  * illustrative.
@@ -44,7 +44,7 @@ export default function McpSessionMock() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/surface-storyboard-poster.webp"
-              alt="A five-shot storyboard for Under the Bed open in NodeTool Studio, each shot with a rendered still"
+              alt="A five-shot storyboard for Under the Bed open in Wisa, each shot with a rendered still"
               width={1920}
               height={1080}
               decoding="async"
@@ -53,7 +53,7 @@ export default function McpSessionMock() {
           </div>
 
           <p className="text-slate-300">
-            The storyboard is in your project. Open it in Studio to re-take a shot.
+            The storyboard is in your project. Open it in Wisa to re-take a shot.
           </p>
         </div>
       </div>

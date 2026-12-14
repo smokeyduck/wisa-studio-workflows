@@ -5,19 +5,19 @@ import { LOCAL_RUNTIMES, OPEN_SOURCE_LINE, UI_LANGUAGE_LINE } from "../shared";
 export const studio: LocalizedPageContent = {
   route: "/studio",
   name: "Studio 데스크톱",
-  title: "NodeTool Studio | AI 에이전트와 함께 만들고, 프로젝트는 내 컴퓨터에 저장",
+  title: "Wisa | AI 에이전트와 함께 만들고, 프로젝트는 내 컴퓨터에 저장",
   description:
-    "macOS, Windows, Linux용 무료 오픈소스 NodeTool 데스크톱 앱입니다. 에이전트가 NodeTool 편집기 안에서 이미지, 동영상, 오디오, 텍스트를 만들고 프로젝트는 내 컴퓨터에 저장됩니다. ChatGPT, Claude, Gemini 플랜이나 내 API 키, 로컬 모델로 실행하세요.",
+    "macOS, Windows, Linux용 무료 오픈소스 Wisa 데스크톱 앱입니다. 에이전트가 Wisa 편집기 안에서 이미지, 동영상, 오디오, 텍스트를 만들고 프로젝트는 내 컴퓨터에 저장됩니다. ChatGPT, Claude, Gemini 플랜이나 내 API 키, 로컬 모델로 실행하세요.",
   hero: {
-    kicker: "NodeTool Studio · 데스크톱 에디션",
+    kicker: "Wisa · 데스크톱 에디션",
     h1: "AI 에이전트와 함께 만드세요. 프로젝트는 내 컴퓨터에 저장하세요.",
-    lead: "Studio는 무료 NodeTool 데스크톱 앱입니다. AI 에이전트가 NodeTool 편집기 안에서 이미지, 동영상, 오디오, 텍스트를 만듭니다. 어떤 샷이든 고치고, 대사를 다시 쓰고, 워크플로를 조정할 수 있습니다. 프로젝트는 내 컴퓨터에 저장됩니다.",
+    lead: "Studio는 무료 Wisa 데스크톱 앱입니다. AI 에이전트가 Wisa 편집기 안에서 이미지, 동영상, 오디오, 텍스트를 만듭니다. 어떤 샷이든 고치고, 대사를 다시 쓰고, 워크플로를 조정할 수 있습니다. 프로젝트는 내 컴퓨터에 저장됩니다.",
     note: `${OPEN_SOURCE_LINE} 본격적인 프로젝트에 권장합니다.`,
     secondary: { label: "편집기 둘러보기", href: "#editors" },
     media: {
       kind: "reel",
       base: "/hero-sizzle",
-      alt: "NodeTool Studio: 하나의 브리프가 에이전트 채팅, 스토리보드, 그래프 캔버스, 스케치, 대본, 타임라인을 거쳐 하나의 프로젝트가 되는 과정",
+      alt: "Wisa: 하나의 브리프가 에이전트 채팅, 스토리보드, 그래프 캔버스, 스케치, 대본, 타임라인을 거쳐 하나의 프로젝트가 되는 과정",
       caption: "데스크톱 앱에서 녹화했습니다. 에이전트가 스토리보드를 짜고, 샷을 생성해 비교하고, 그림을 그리고, 목소리를 녹음하고, 동영상을 편집합니다.",
     },
   },
@@ -41,10 +41,10 @@ export const studio: LocalizedPageContent = {
       id: "timelines",
       title: "모든 영화는 열어 볼 수 있는 타임라인입니다.",
       body: [
-        "이 영상들은 NodeTool로 만들었습니다. 하나하나가 납작한 동영상 파일이 아니라 프로젝트입니다. Studio에서 열면 장면, 텍스트, 애니메이션을 바꿀 수 있습니다.",
+        "이 영상들은 Wisa로 만들었습니다. 하나하나가 납작한 동영상 파일이 아니라 프로젝트입니다. Studio에서 열면 장면, 텍스트, 애니메이션을 바꿀 수 있습니다.",
         "Studio에서 로고 메뉴의 \"예제\"를 열고 \"타임라인\"을 고른 다음, 영화를 찾아 \"편집 가능한 타임라인 열기\"를 선택하세요.",
       ],
-      links: [{ label: "NodeTool로 만든 영화 보기", href: "/storyboards" }],
+      links: [{ label: "Wisa로 만든 영화 보기", href: "/storyboards" }],
     },
     {
       kind: "text",
@@ -65,7 +65,7 @@ export const studio: LocalizedPageContent = {
         src: "/screen_model_manager.webp",
         width: 1600,
         height: 1089,
-        alt: "로컬에서 사용할 수 있는 모델을 보여 주는 NodeTool 모델 관리자",
+        alt: "로컬에서 사용할 수 있는 모델을 보여 주는 Wisa 모델 관리자",
         caption: "모델 관리자로 로컬 모델을 내려받거나 프로바이더 계정을 연결하세요.",
       },
     },
@@ -89,7 +89,7 @@ export const studio: LocalizedPageContent = {
       head: ["항목", "설명"],
       rows: [
         ["에이전트", "Studio에서 ChatGPT, Claude, Gemini 플랜으로 실행됩니다."],
-        ["비용", "프로바이더 정가 그대로입니다. 내 키를 쓰면 NodeTool은 아무것도 붙이지 않습니다."],
+        ["비용", "프로바이더 정가 그대로입니다. 내 키를 쓰면 Wisa은 아무것도 붙이지 않습니다."],
         ["실행 환경", "macOS, Windows, Linux. MCP, CLI, HTTP API."],
       ],
     },
@@ -100,14 +100,14 @@ export const studio: LocalizedPageContent = {
       {
         question: "Studio와 Cloud 중 무엇을 써야 하나요?",
         answer:
-          "꾸준히 작업한다면 Studio를 고르세요. 프로젝트를 내 컴퓨터에 저장하고, macOS, Windows, Linux에서 온라인 프로바이더와 로컬 모델을 지원합니다. 설치 없이 브라우저에서 NodeTool을 써 보려면 Cloud를 고르세요. Cloud는 알파 단계이고, 에디션 사이의 프로젝트 이전은 아직 완전하지 않습니다. 필요한 파일과 기능이 제대로 옮겨지는지 확인하세요.",
+          "꾸준히 작업한다면 Studio를 고르세요. 프로젝트를 내 컴퓨터에 저장하고, macOS, Windows, Linux에서 온라인 프로바이더와 로컬 모델을 지원합니다. 설치 없이 브라우저에서 Wisa을 써 보려면 Cloud를 고르세요. Cloud는 알파 단계이고, 에디션 사이의 프로젝트 이전은 아직 완전하지 않습니다. 필요한 파일과 기능이 제대로 옮겨지는지 확인하세요.",
       },
       {
-        question: "NodeTool은 로컬 우선이고 프라이버시를 지키나요?",
-        answer: `NodeTool Studio는 워크스페이스, 워크플로, 파일, 설정한 자격 증명을 내 컴퓨터에 저장합니다. 지원되는 오픈 웨이트 모델은 ${LOCAL_RUNTIMES}로 로컬에서 실행할 수 있습니다. 호스팅 모델을 호출하면 요청이 내 컴퓨터를 떠나 해당 프로바이더로 전송됩니다. Cloud는 호스팅된 프로젝트 저장소를 사용하므로, 민감한 자료를 쓰기 전에 현재 개인정보 처리방침과 이용약관을 확인하세요.`,
+        question: "Wisa은 로컬 우선이고 프라이버시를 지키나요?",
+        answer: `Wisa는 워크스페이스, 워크플로, 파일, 설정한 자격 증명을 내 컴퓨터에 저장합니다. 지원되는 오픈 웨이트 모델은 ${LOCAL_RUNTIMES}로 로컬에서 실행할 수 있습니다. 호스팅 모델을 호출하면 요청이 내 컴퓨터를 떠나 해당 프로바이더로 전송됩니다. Cloud는 호스팅된 프로젝트 저장소를 사용하므로, 민감한 자료를 쓰기 전에 현재 개인정보 처리방침과 이용약관을 확인하세요.`,
       },
       {
-        question: "NodeTool을 실행하려면 GPU가 필요한가요?",
+        question: "Wisa을 실행하려면 GPU가 필요한가요?",
         answer:
           "아니요. Studio는 호스팅 프로바이더를 사용할 수 있고, 이 경우 모델은 프로바이더의 하드웨어에서 실행됩니다. GPU는 지원되는 오픈 웨이트 모델을 내 컴퓨터에서 실행하기로 했을 때만 중요합니다. 그때 필요한 성능은 모델과 실행 환경에 따라 다르며, 작은 모델은 CPU에서 느리게 실행될 수도 있습니다.",
       },

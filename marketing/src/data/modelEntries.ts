@@ -78,7 +78,7 @@ function model(c: ModelContent): ModelEntry {
   return {
     ...c,
     route,
-    title: `${c.name} in NodeTool — run it in a visual AI workflow (${yearToken()})`,
+    title: `${c.name} in Wisa — run it in a visual AI workflow (${yearToken()})`,
     description: c.tagline,
     priority: c.priority ?? 0.7,
     changeFrequency: "monthly",
@@ -89,12 +89,12 @@ function model(c: ModelContent): ModelEntry {
 
 /** Closing paragraph shared by the image-model pages. */
 const BYOK_BLURB = (name: string): string =>
-  `NodeTool is bring-your-own-key, so you call ${name} through a provider you already use and pay that provider's list price. The table below lists the providers that serve it and the model ids their \`--list-models\` output reports.`;
+  `Wisa is bring-your-own-key, so you call ${name} through a provider you already use and pay that provider's list price. The table below lists the providers that serve it and the model ids their \`--list-models\` output reports.`;
 
 /** Cost question shared by the image-model pages. */
 const COST_FAQ = (name: string): ModelFaq => ({
-  q: `What does ${name} cost in NodeTool?`,
-  a: `NodeTool adds no per-image fee. You pay the provider that serves ${name} at its list price, with your own key.`,
+  q: `What does ${name} cost in Wisa?`,
+  a: `Wisa adds no per-image fee. You pay the provider that serves ${name} at its list price, with your own key.`,
 });
 
 export const modelEntries: ModelEntry[] = [
@@ -108,8 +108,8 @@ export const modelEntries: ModelEntry[] = [
       "Run Google DeepMind's Veo 3 in a visual AI workflow — cinematic text-to-video with native audio, called with your own key at provider prices.",
     blurb: [
       "Veo 3 is Google DeepMind's flagship text-to-video model. It turns a written prompt into a short cinematic clip with coherent motion, consistent subjects, and — the headline feature — a synchronized audio track: dialogue, ambient sound, and music generated alongside the picture rather than dubbed on afterward.",
-      "In NodeTool, Veo 3 is a node on the canvas. Wire a prompt into it, connect its output to an upscaler, a captioner, or a timeline, and you have a repeatable pipeline instead of a one-off generation. The same graph runs on your desktop or in NodeTool Cloud, and you can swap Veo 3 for another video model by changing one node.",
-      "Because NodeTool is bring-your-own-key, you call Veo 3 through whichever provider you already have access to and pay that provider's list price — no credits, no markup. Below is which providers currently serve it and the exact model ids their `--list-models` reports.",
+      "In Wisa, Veo 3 is a node on the canvas. Wire a prompt into it, connect its output to an upscaler, a captioner, or a timeline, and you have a repeatable pipeline instead of a one-off generation. The same graph runs on your desktop or in Wisa Cloud, and you can swap Veo 3 for another video model by changing one node.",
+      "Because Wisa is bring-your-own-key, you call Veo 3 through whichever provider you already have access to and pay that provider's list price — no credits, no markup. Below is which providers currently serve it and the exact model ids their `--list-models` reports.",
     ],
     facts: [
       { label: "Modality", value: "Text-to-video (image-to-video variants)" },
@@ -120,15 +120,15 @@ export const modelEntries: ModelEntry[] = [
     faq: [
       {
         q: "Does Veo 3 generate audio?",
-        a: "Yes. Veo 3's defining feature is native audio — it produces synchronized dialogue, sound effects, and music with the video instead of requiring a separate track. In a NodeTool graph the audio comes back with the clip.",
+        a: "Yes. Veo 3's defining feature is native audio — it produces synchronized dialogue, sound effects, and music with the video instead of requiring a separate track. In a Wisa graph the audio comes back with the clip.",
       },
       {
-        q: "How do I run Veo 3 in NodeTool?",
-        a: "Add the Veo 3 video node to a workflow, connect a text prompt, and run it. NodeTool routes the call to a provider you have a key for and streams the result back onto the canvas.",
+        q: "How do I run Veo 3 in Wisa?",
+        a: "Add the Veo 3 video node to a workflow, connect a text prompt, and run it. Wisa routes the call to a provider you have a key for and streams the result back onto the canvas.",
       },
       {
-        q: "What does Veo 3 cost in NodeTool?",
-        a: "NodeTool is BYOK — you pay the provider that serves Veo 3 at their list price. NodeTool adds no per-generation fee.",
+        q: "What does Veo 3 cost in Wisa?",
+        a: "Wisa is BYOK — you pay the provider that serves Veo 3 at their list price. Wisa adds no per-generation fee.",
       },
     ],
     showcaseSlugs: ["veo-3", "veo3", "veo-3-fast", "veo3-fast"],
@@ -144,8 +144,8 @@ export const modelEntries: ModelEntry[] = [
       "Run OpenAI's Sora 2 in a visual AI workflow — prompt-to-video with sound and strong physical realism, BYOK at provider prices.",
     blurb: [
       "Sora 2 is OpenAI's text-to-video model, known for physically plausible motion, stable multi-shot scenes, and a synchronized audio track. It handles prompts that describe camera moves and staging, not just subjects, which makes it a natural fit for storyboarding and short narrative pieces.",
-      "NodeTool exposes Sora 2 as a video node with text- and image-to-video entry points. Drop it into a graph alongside a prompt writer, a reference image, or a duel against another model, and the whole pipeline is reusable and shareable as a single workflow file.",
-      "Sora 2 is BYOK in NodeTool: bring the key for a provider that serves it and pay their price directly. The provider table below is generated from the node manifests, so it matches what each provider actually lists.",
+      "Wisa exposes Sora 2 as a video node with text- and image-to-video entry points. Drop it into a graph alongside a prompt writer, a reference image, or a duel against another model, and the whole pipeline is reusable and shareable as a single workflow file.",
+      "Sora 2 is BYOK in Wisa: bring the key for a provider that serves it and pay their price directly. The provider table below is generated from the node manifests, so it matches what each provider actually lists.",
     ],
     facts: [
       { label: "Modality", value: "Text-to-video and image-to-video" },
@@ -156,15 +156,15 @@ export const modelEntries: ModelEntry[] = [
     faq: [
       {
         q: "Can Sora 2 do image-to-video?",
-        a: "Yes. Providers expose Sora 2 text-to-video and image-to-video endpoints, both available as nodes in NodeTool.",
+        a: "Yes. Providers expose Sora 2 text-to-video and image-to-video endpoints, both available as nodes in Wisa.",
       },
       {
         q: "Is Sora 2 available without a ChatGPT subscription?",
-        a: "In NodeTool you call Sora 2 through a provider that serves the API and pay that provider directly. See the provider table for the current options.",
+        a: "In Wisa you call Sora 2 through a provider that serves the API and pay that provider directly. See the provider table for the current options.",
       },
       {
         q: "How is Sora 2 different from Veo 3?",
-        a: "Both are audio-capable text-to-video models. Sora 2 is often preferred for physical realism and longer multi-shot clips; Veo 3 for tightly synchronized native audio. NodeTool's model-vs-model pages put the same prompt through both.",
+        a: "Both are audio-capable text-to-video models. Sora 2 is often preferred for physical realism and longer multi-shot clips; Veo 3 for tightly synchronized native audio. Wisa's model-vs-model pages put the same prompt through both.",
       },
     ],
     showcaseSlugs: ["sora", "sora-2", "sora2", "sora-2-pro"],
@@ -180,7 +180,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Kuaishou's Kling in a visual AI workflow — expressive image-to-video and text-to-video with strong motion, BYOK at provider prices.",
     blurb: [
       "Kling, from Kuaishou, is a video model with a reputation for fluid, expressive motion and reliable image-to-video — animate a still frame and it keeps the subject coherent while adding believable movement. It ships in several tiers (standard and pro) plus specialized modes like start/end-frame control.",
-      "In NodeTool, Kling's endpoints are nodes you compose: feed it a generated or uploaded image, chain it after an image model to build an image-then-video pipeline, or extend clips with its continuation modes. One graph, edited freely, re-run on demand.",
+      "In Wisa, Kling's endpoints are nodes you compose: feed it a generated or uploaded image, chain it after an image model to build an image-then-video pipeline, or extend clips with its continuation modes. One graph, edited freely, re-run on demand.",
       "Kling is BYOK — pick a provider from the generated table below, use your own key, and pay list price. Swapping Kling for Hailuo or Wan is a single node change.",
     ],
     facts: [
@@ -195,8 +195,8 @@ export const modelEntries: ModelEntry[] = [
         a: "Yes — image-to-video is one of Kling's strengths. Give it a still and it animates the subject while keeping it recognizable across the clip.",
       },
       {
-        q: "Which Kling version does NodeTool use?",
-        a: "NodeTool surfaces whatever Kling endpoints your provider ships as separate nodes, including standard and pro tiers. The provider table lists the exact model ids.",
+        q: "Which Kling version does Wisa use?",
+        a: "Wisa surfaces whatever Kling endpoints your provider ships as separate nodes, including standard and pro tiers. The provider table lists the exact model ids.",
       },
       {
         q: "Can I extend a Kling clip?",
@@ -216,7 +216,7 @@ export const modelEntries: ModelEntry[] = [
       "Run ByteDance's Seedance in a visual AI workflow — fast, high-motion text- and image-to-video, BYOK at provider prices.",
     blurb: [
       "Seedance is ByteDance's video model, built for lively motion and quick turnaround. Its lite and pro tiers trade speed against fidelity, and it handles both text-to-video and image-to-video, which makes it a practical default for iterating on a shot before committing to a slower model.",
-      "As a NodeTool node, Seedance slots into the same graph as your prompt writer, reference images, and post-processing. Because every model here shares one interface, you can A/B Seedance against Veo or Kling on the same prompt without rebuilding the pipeline.",
+      "As a Wisa node, Seedance slots into the same graph as your prompt writer, reference images, and post-processing. Because every model here shares one interface, you can A/B Seedance against Veo or Kling on the same prompt without rebuilding the pipeline.",
       "Seedance is BYOK. The table below — generated from the node manifests — shows which providers serve it and under which ids.",
     ],
     facts: [
@@ -232,11 +232,11 @@ export const modelEntries: ModelEntry[] = [
       },
       {
         q: "Does Seedance support image-to-video?",
-        a: "Yes. Both text-to-video and image-to-video endpoints are available as nodes in NodeTool.",
+        a: "Yes. Both text-to-video and image-to-video endpoints are available as nodes in Wisa.",
       },
       {
         q: "How do I compare Seedance to other video models?",
-        a: "Use NodeTool's model-vs-model pages, which run the same prompt through Seedance and a rival and show the two outputs side by side.",
+        a: "Use Wisa's model-vs-model pages, which run the same prompt through Seedance and a rival and show the two outputs side by side.",
       },
     ],
     showcaseSlugs: ["seedance", "seedance-pro", "seedance-lite", "seedance-1"],
@@ -252,7 +252,7 @@ export const modelEntries: ModelEntry[] = [
       "Run MiniMax's Hailuo in a visual AI workflow — punchy image-to-video and text-to-video with strong subject motion, BYOK at provider prices.",
     blurb: [
       "Hailuo, MiniMax's video model, is known for energetic subject motion and solid image-to-video — hand it a portrait or product still and it produces movement that stays on-model. Its fast and pro variants let you trade latency for quality.",
-      "In NodeTool, Hailuo is a node you can chain after any image generator or asset, then feed forward into upscaling, captioning, or a timeline. The workflow is portable: the same graph runs locally or in the cloud.",
+      "In Wisa, Hailuo is a node you can chain after any image generator or asset, then feed forward into upscaling, captioning, or a timeline. The workflow is portable: the same graph runs locally or in the cloud.",
       "Hailuo is BYOK — bring your own provider key and pay list price. The provider coverage below is generated straight from the manifests.",
     ],
     facts: [
@@ -268,11 +268,11 @@ export const modelEntries: ModelEntry[] = [
       },
       {
         q: "What's the difference between Hailuo's fast and pro modes?",
-        a: "Fast trades some fidelity for lower latency; pro raises quality for final renders. Both are separate nodes in NodeTool.",
+        a: "Fast trades some fidelity for lower latency; pro raises quality for final renders. Both are separate nodes in Wisa.",
       },
       {
         q: "Can I use Hailuo in a batch pipeline?",
-        a: "Yes. Wire it into a NodeTool workflow with a list input and it runs across every item, emitting one clip per row.",
+        a: "Yes. Wire it into a Wisa workflow with a list input and it runs across every item, emitting one clip per row.",
       },
     ],
     showcaseSlugs: ["hailuo", "hailuo-2", "hailuo-02", "minimax-hailuo"],
@@ -288,7 +288,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Alibaba's Wan in a visual AI workflow — open-weights text- and image-to-video with a deep toolkit of control modes, BYOK at provider prices.",
     blurb: [
       "Wan is Alibaba's open-weights video family. Beyond plain text- and image-to-video it ships an unusually deep set of control modes — pose, depth, inpainting, outpainting, reframing — which makes it the video model to reach for when you need to steer motion, not just prompt it.",
-      "NodeTool exposes those modes as distinct nodes, so a Wan graph can be as simple as prompt-to-clip or as involved as a pose-guided, inpainted, reframed pipeline. Being open weights, Wan also runs on infrastructure you control when a provider isn't the right fit.",
+      "Wisa exposes those modes as distinct nodes, so a Wan graph can be as simple as prompt-to-clip or as involved as a pose-guided, inpainted, reframed pipeline. Being open weights, Wan also runs on infrastructure you control when a provider isn't the right fit.",
       "Wan is BYOK through the hosted providers below, or self-hosted. The provider table is generated from the manifests.",
     ],
     facts: [
@@ -300,15 +300,15 @@ export const modelEntries: ModelEntry[] = [
     faq: [
       {
         q: "Is Wan open source?",
-        a: "Wan ships open weights, so you can run it on your own hardware in addition to calling it through a hosted provider. NodeTool supports both.",
+        a: "Wan ships open weights, so you can run it on your own hardware in addition to calling it through a hosted provider. Wisa supports both.",
       },
       {
         q: "What control modes does Wan support?",
-        a: "Pose, depth, inpainting, outpainting, and reframing, among others — each available as its own node in NodeTool for precise, steerable motion.",
+        a: "Pose, depth, inpainting, outpainting, and reframing, among others — each available as its own node in Wisa for precise, steerable motion.",
       },
       {
         q: "Can I run Wan locally?",
-        a: "Yes. Because the weights are open, Wan can run self-hosted; in NodeTool you point the node at your endpoint instead of a hosted provider.",
+        a: "Yes. Because the weights are open, Wan can run self-hosted; in Wisa you point the node at your endpoint instead of a hosted provider.",
       },
     ],
     showcaseSlugs: ["wan", "wan-2", "wan-22", "wan2"],
@@ -324,8 +324,8 @@ export const modelEntries: ModelEntry[] = [
       "Run Black Forest Labs' FLUX in a visual AI workflow — sharp, prompt-faithful text-to-image with a full editing family, BYOK at provider prices.",
     blurb: [
       "FLUX, from Black Forest Labs, is a text-to-image family prized for prompt fidelity, clean typography, and a coherent look across a scene. It spans fast (schnell), balanced (dev), and high-fidelity (pro / ultra) tiers, plus Kontext editing and fill/redux variants for image-to-image work.",
-      "In NodeTool every FLUX variant is a node. Generate with schnell while you iterate, switch to pro for the final, then chain into inpaint, upscale, or a compositing step — all in one graph you can re-run and share. Because the interface is shared, swapping FLUX for Seedream or Imagen is a single node change.",
-      "FLUX is BYOK: pick a provider from the generated table, use your key, pay list price. NodeTool adds no markup.",
+      "In Wisa every FLUX variant is a node. Generate with schnell while you iterate, switch to pro for the final, then chain into inpaint, upscale, or a compositing step — all in one graph you can re-run and share. Because the interface is shared, swapping FLUX for Seedream or Imagen is a single node change.",
+      "FLUX is BYOK: pick a provider from the generated table, use your key, pay list price. Wisa adds no markup.",
     ],
     facts: [
       { label: "Modality", value: "Text-to-image and image-to-image" },
@@ -336,15 +336,15 @@ export const modelEntries: ModelEntry[] = [
     faq: [
       {
         q: "Which FLUX version should I use?",
-        a: "Schnell for fast iteration, dev for a balance of speed and quality, pro or ultra for final fidelity, and Kontext for prompt-based image editing. Each is a separate node in NodeTool.",
+        a: "Schnell for fast iteration, dev for a balance of speed and quality, pro or ultra for final fidelity, and Kontext for prompt-based image editing. Each is a separate node in Wisa.",
       },
       {
         q: "Can FLUX edit an existing image?",
         a: "Yes. FLUX Kontext and the fill/redux variants do image-to-image and inpainting, available as nodes you can chain after a generation step.",
       },
       {
-        q: "What does FLUX cost in NodeTool?",
-        a: "You pay the provider that serves the FLUX variant at their list price — NodeTool is bring-your-own-key with no per-image fee.",
+        q: "What does FLUX cost in Wisa?",
+        a: "You pay the provider that serves the FLUX variant at their list price — Wisa is bring-your-own-key with no per-image fee.",
       },
     ],
     showcaseSlugs: [
@@ -368,7 +368,7 @@ export const modelEntries: ModelEntry[] = [
       "Run ByteDance's Seedream in a visual AI workflow — high-resolution, bilingual text-to-image with strong photoreal output, BYOK at provider prices.",
     blurb: [
       "Seedream is ByteDance's text-to-image model, strong on photoreal detail, high native resolution, and bilingual (English/Chinese) prompts. Later versions add editing endpoints, so it covers both first-pass generation and targeted revision.",
-      "As a NodeTool node, Seedream drops into any image pipeline — feed prompts from an LLM node, fan out variations, then route into upscaling or a poster template. The graph is portable and re-runnable, and Seedream can be swapped for FLUX or Imagen without rewiring.",
+      "As a Wisa node, Seedream drops into any image pipeline — feed prompts from an LLM node, fan out variations, then route into upscaling or a poster template. The graph is portable and re-runnable, and Seedream can be swapped for FLUX or Imagen without rewiring.",
       "Seedream is BYOK. The provider table below is generated from the node manifests and matches each provider's `--list-models`.",
     ],
     facts: [
@@ -384,7 +384,7 @@ export const modelEntries: ModelEntry[] = [
       },
       {
         q: "Can Seedream edit images?",
-        a: "Yes — Seedream v4 and later expose edit endpoints for image-to-image revision, available as nodes in NodeTool.",
+        a: "Yes — Seedream v4 and later expose edit endpoints for image-to-image revision, available as nodes in Wisa.",
       },
       {
         q: "Does Seedream handle non-English prompts?",
@@ -404,7 +404,7 @@ export const modelEntries: ModelEntry[] = [
       "Run OpenAI's GPT-Image in a visual AI workflow — instruction-following text-to-image and precise editing, BYOK at provider prices.",
     blurb: [
       "GPT-Image is OpenAI's image model, notable for how well it follows detailed instructions and renders legible text and diagrams. Its edit endpoints make it strong at revision — change one element of an existing image while leaving the rest intact.",
-      "In NodeTool, GPT-Image and its edit variants are nodes. Compose them with an LLM prompt writer for tight instruction-following, or chain generate → edit → upscale into a single reusable graph. Swap it for FLUX or Imagen with one node change.",
+      "In Wisa, GPT-Image and its edit variants are nodes. Compose them with an LLM prompt writer for tight instruction-following, or chain generate → edit → upscale into a single reusable graph. Swap it for FLUX or Imagen with one node change.",
       "GPT-Image is BYOK — bring your provider key, pay list price. The coverage table below is generated from the manifests.",
     ],
     facts: [
@@ -420,11 +420,11 @@ export const modelEntries: ModelEntry[] = [
       },
       {
         q: "Can GPT-Image edit part of an image?",
-        a: "Yes. Its edit endpoints do targeted, mask-aware revisions, available as nodes you can chain after a generation step in NodeTool.",
+        a: "Yes. Its edit endpoints do targeted, mask-aware revisions, available as nodes you can chain after a generation step in Wisa.",
       },
       {
-        q: "How do I use GPT-Image in NodeTool?",
-        a: "Add the GPT-Image node, connect a prompt, and run. NodeTool routes the call to a provider you have a key for.",
+        q: "How do I use GPT-Image in Wisa?",
+        a: "Add the GPT-Image node, connect a prompt, and run. Wisa routes the call to a provider you have a key for.",
       },
     ],
     showcaseSlugs: ["gpt-image", "gpt-image-1", "gpt-image-1.5", "gpt-image-mini"],
@@ -440,7 +440,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Google's Imagen in a visual AI workflow — photoreal text-to-image with clean typography, BYOK at provider prices.",
     blurb: [
       "Imagen is Google's text-to-image model, strong on photorealism, accurate typography, and faithful rendering of detailed prompts. Its fast and ultra tiers let you trade latency against fidelity for a final render.",
-      "NodeTool exposes Imagen's tiers as nodes that drop into any image pipeline — prompt writer in front, upscaler or poster template behind. The workflow runs the same locally or in the cloud, and Imagen swaps for FLUX or Seedream without rewiring the graph.",
+      "Wisa exposes Imagen's tiers as nodes that drop into any image pipeline — prompt writer in front, upscaler or poster template behind. The workflow runs the same locally or in the cloud, and Imagen swaps for FLUX or Seedream without rewiring the graph.",
       "Imagen is BYOK. The provider table below is generated from the node manifests.",
     ],
     facts: [
@@ -455,12 +455,12 @@ export const modelEntries: ModelEntry[] = [
         a: "Photoreal images and accurate typography from detailed prompts. The ultra tier pushes fidelity; the fast tier lowers latency for iteration.",
       },
       {
-        q: "How do I run Imagen in NodeTool?",
-        a: "Add the Imagen node to a workflow, connect a text prompt, and run. NodeTool calls a provider you have a key for and returns the image to the canvas.",
+        q: "How do I run Imagen in Wisa?",
+        a: "Add the Imagen node to a workflow, connect a text prompt, and run. Wisa calls a provider you have a key for and returns the image to the canvas.",
       },
       {
         q: "What does Imagen cost?",
-        a: "You pay the serving provider's list price — NodeTool is bring-your-own-key with no markup.",
+        a: "You pay the serving provider's list price — Wisa is bring-your-own-key with no markup.",
       },
     ],
     showcaseSlugs: ["imagen", "imagen-3", "imagen-4", "imagen4"],
@@ -476,7 +476,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Google's Nano Banana in a visual AI workflow: text-to-image and conversational editing with reference images, at provider list price.",
     blurb: [
       "Nano Banana is Google's Gemini image model family. The original Nano Banana is Gemini 2.5 Flash Image. Nano Banana 2 adds fast generation, conversational editing, multi-image fusion, and character consistency. Nano Banana 2 Lite is the fastest and lowest-cost tier, and Nano Banana Pro is Google's top-tier generation and editing model.",
-      "Every tier takes reference images, so one node covers both generating from text and editing an existing picture. In a NodeTool graph you can feed a reference from an upstream node, chain the result into an upscaler or a layout step, and swap tiers by changing the node.",
+      "Every tier takes reference images, so one node covers both generating from text and editing an existing picture. In a Wisa graph you can feed a reference from an upstream node, chain the result into an upscaler or a layout step, and swap tiers by changing the node.",
       BYOK_BLURB("Nano Banana"),
     ],
     facts: [
@@ -514,7 +514,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Recraft V3 and V4 in a visual AI workflow: design-led text-to-image and SVG vector output, at provider list price.",
     blurb: [
       "Recraft builds image models around design work. V3 generates long text and a wide list of styles. V4 and V4.1 add art-directed composition, strong prompt accuracy, and integrated text rendering. The Pro variants render at about 2048px for print-ready and large-scale work, and the Utility variants are lighter and faster for high-volume pipelines.",
-      "Recraft also ships SVG variants that return vector graphics such as logotypes and icons, with editable paths and structured layers. In NodeTool the raster and vector models are separate nodes, so a graph can generate a logo as SVG and the same brief as a raster mockup side by side.",
+      "Recraft also ships SVG variants that return vector graphics such as logotypes and icons, with editable paths and structured layers. In Wisa the raster and vector models are separate nodes, so a graph can generate a logo as SVG and the same brief as a raster mockup side by side.",
       BYOK_BLURB("Recraft"),
     ],
     facts: [
@@ -584,7 +584,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Alibaba's Qwen Image in a visual AI workflow: text-to-image and editing with accurate in-image text, at provider list price.",
     blurb: [
       "Qwen Image is the image family from Alibaba's Qwen team, built around complex text rendering. Qwen Image 2512 improves human realism and fine textures. Qwen Image 2 and 2 Pro generate and edit images, with strong text rendering and particular strength in Chinese. Qwen Image 3 and 3 Pro add dense, accurate text, complex multi-element layouts, and photographic detail.",
-      "The original Qwen Image node also accepts LoRA weights, so a fine-tuned style can load inside the graph. In NodeTool the 2 and 3 generations take an input image for editing, which lets one node cover generation and edits.",
+      "The original Qwen Image node also accepts LoRA weights, so a fine-tuned style can load inside the graph. In Wisa the 2 and 3 generations take an input image for editing, which lets one node cover generation and edits.",
       BYOK_BLURB("Qwen Image"),
     ],
     facts: [
@@ -651,7 +651,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Reve in a visual AI workflow: generation, editing, and multi-reference remixing from one model family, at provider list price.",
     blurb: [
       "Reve is an image model family with separate nodes for each job. Create generates from a prompt. Edit changes an existing image from an instruction, and Edit Fast is the quick variant. Remix takes several reference images and combines them. Reve 2.1 generates and edits from text and reference images in one node.",
-      "In a NodeTool graph you can chain them: create with Reve, edit the result, then remix it with other references, all in one run you can repeat.",
+      "In a Wisa graph you can chain them: create with Reve, edit the result, then remix it with other references, all in one run you can repeat.",
       BYOK_BLURB("Reve"),
     ],
     facts: [
@@ -747,7 +747,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Tencent's Hunyuan Image in a visual AI workflow: 2K text-to-image from Hunyuan Image 2.1 and 3, at provider list price.",
     blurb: [
       "Hunyuan Image is Tencent's image family. Hunyuan Image 2.1 generates 2K resolution images from text prompts. Hunyuan Image 3 is a native multimodal model for image generation, and its Replicate listing is a build optimised by Pruna AI.",
-      "Providers also list instruct and edit variants of Hunyuan Image 3. In NodeTool each is a node with the same prompt, aspect ratio, and seed inputs.",
+      "Providers also list instruct and edit variants of Hunyuan Image 3. In Wisa each is a node with the same prompt, aspect ratio, and seed inputs.",
       BYOK_BLURB("Hunyuan Image"),
     ],
     facts: [
@@ -779,7 +779,7 @@ export const modelEntries: ModelEntry[] = [
       "Run xAI's Grok Imagine Image in a visual AI workflow: text-to-image and editing with a higher-quality 2K tier, at provider list price.",
     blurb: [
       "Grok Imagine Image is xAI's image model. The Quality tier gives sharper details, better text rendering, and 2K output. Both tiers take an aspect ratio and an optional input image for editing.",
-      "In NodeTool it is one node per tier, so a graph can draft with the base tier and render the final with Quality.",
+      "In Wisa it is one node per tier, so a graph can draft with the base tier and render the final with Quality.",
       BYOK_BLURB("Grok Imagine Image"),
     ],
     facts: [
@@ -875,7 +875,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Bria's Image 3.2 and FIBO in a visual AI workflow: text-to-image trained on licensed data, at provider list price.",
     blurb: [
       "Bria trains its image models on licensed data. Bria Image 3.2 is a 4B parameter text-to-image model built for commercial use, with strong aesthetics and text rendering. FIBO is an open model that turns intent into structured control, and FIBO Edit applies the same structured prompt approach to image editing.",
-      "FIBO takes a structured prompt, and FIBO Edit takes an instruction, an optional mask, and a structured instruction. In NodeTool that makes edits repeatable, because the structure travels with the graph.",
+      "FIBO takes a structured prompt, and FIBO Edit takes an instruction, an optional mask, and a structured instruction. In Wisa that makes edits repeatable, because the structure travels with the graph.",
       BYOK_BLURB("Bria"),
     ],
     facts: [
@@ -939,7 +939,7 @@ export const modelEntries: ModelEntry[] = [
       "Run MiniMax Image-01 in a visual AI workflow: text-to-image with character reference, at provider list price.",
     blurb: [
       "Image-01 is MiniMax's first image model. Its distinguishing input is a subject reference, which keeps a character recognisable across generations.",
-      "The node also has a prompt optimizer and a count for how many images to return per run. In NodeTool a character image from one node can feed Image-01 and then the video models that animate it.",
+      "The node also has a prompt optimizer and a count for how many images to return per run. In Wisa a character image from one node can feed Image-01 and then the video models that animate it.",
       BYOK_BLURB("MiniMax Image-01"),
     ],
     facts: [
@@ -1035,7 +1035,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Z-Image Turbo in a visual AI workflow: a 6B parameter text-to-image model built for speed, at provider list price.",
     blurb: [
       "Z-Image Turbo is a 6B parameter text-to-image model from Tongyi-MAI, listed as super fast. The Replicate node exposes a go-fast switch, a step count, and a guidance value.",
-      "Other providers also serve Z-Image, including image-to-image, inpaint, and ControlNet variants. In NodeTool each is its own node.",
+      "Other providers also serve Z-Image, including image-to-image, inpaint, and ControlNet variants. In Wisa each is its own node.",
       BYOK_BLURB("Z-Image"),
     ],
     facts: [
@@ -1195,7 +1195,7 @@ export const modelEntries: ModelEntry[] = [
       "Run Baidu's ERNIE Image in a visual AI workflow: text-to-image with a faster Turbo tier and LoRA, BYOK at provider prices.",
     blurb: [
       "ERNIE Image is Baidu's text-to-image model. The Turbo tier is listed as faster ERNIE text-to-image generation.",
-      "Both the standard and Turbo tiers have a LoRA endpoint that takes custom weights. In NodeTool the four endpoints are interchangeable nodes, so you can compare them on one prompt in a single graph.",
+      "Both the standard and Turbo tiers have a LoRA endpoint that takes custom weights. In Wisa the four endpoints are interchangeable nodes, so you can compare them on one prompt in a single graph.",
       "ERNIE Image is BYOK. The provider table below is generated from the node manifests, so it lists only the providers that serve it today.",
     ],
     facts: [
@@ -1210,12 +1210,12 @@ export const modelEntries: ModelEntry[] = [
         a: "Yes. Both the standard and Turbo tiers list a LoRA endpoint that accepts custom weights.",
       },
       {
-        q: "How do I run ERNIE Image in NodeTool?",
-        a: "Add the ERNIE Image node to a workflow, connect a text prompt, and run. NodeTool calls a provider you have a key for and returns the image to the canvas.",
+        q: "How do I run ERNIE Image in Wisa?",
+        a: "Add the ERNIE Image node to a workflow, connect a text prompt, and run. Wisa calls a provider you have a key for and returns the image to the canvas.",
       },
       {
-        q: "What does ERNIE Image cost in NodeTool?",
-        a: "You pay the serving provider's list price. NodeTool is bring-your-own-key with no markup.",
+        q: "What does ERNIE Image cost in Wisa?",
+        a: "You pay the serving provider's list price. Wisa is bring-your-own-key with no markup.",
       },
     ],
     showcaseSlugs: ["ernie-image"],
@@ -1246,12 +1246,12 @@ export const modelEntries: ModelEntry[] = [
         a: "Pro is listed as the high-end text-to-image tier for photorealistic generation. The standard model generates and edits from text or uploaded images.",
       },
       {
-        q: "How do I run MAI Image in NodeTool?",
-        a: "Add the MAI Image node to a workflow, connect a text prompt, and run. NodeTool calls a provider you have a key for and returns the image to the canvas.",
+        q: "How do I run MAI Image in Wisa?",
+        a: "Add the MAI Image node to a workflow, connect a text prompt, and run. Wisa calls a provider you have a key for and returns the image to the canvas.",
       },
       {
-        q: "What does MAI Image cost in NodeTool?",
-        a: "You pay the serving provider's list price. NodeTool is bring-your-own-key with no markup.",
+        q: "What does MAI Image cost in Wisa?",
+        a: "You pay the serving provider's list price. Wisa is bring-your-own-key with no markup.",
       },
     ],
     showcaseSlugs: ["mai-image", "mai-image-2-5"],
@@ -1282,12 +1282,12 @@ export const modelEntries: ModelEntry[] = [
         a: "Use it for the final hero still. The listing places it above the base tier for detail and prompt adherence. Draft on the base tier first.",
       },
       {
-        q: "How do I run Luma Uni-1 in NodeTool?",
-        a: "Add the Luma Uni-1 node to a workflow, connect a text prompt, and run. NodeTool calls a provider you have a key for and returns the image to the canvas.",
+        q: "How do I run Luma Uni-1 in Wisa?",
+        a: "Add the Luma Uni-1 node to a workflow, connect a text prompt, and run. Wisa calls a provider you have a key for and returns the image to the canvas.",
       },
       {
-        q: "What does Luma Uni-1 cost in NodeTool?",
-        a: "You pay the serving provider's list price. NodeTool is bring-your-own-key with no markup.",
+        q: "What does Luma Uni-1 cost in Wisa?",
+        a: "You pay the serving provider's list price. Wisa is bring-your-own-key with no markup.",
       },
     ],
     showcaseSlugs: ["uni-1", "luma-uni-1"],
@@ -1318,12 +1318,12 @@ export const modelEntries: ModelEntry[] = [
         a: "The listing says the model reasons about the request before rendering. That helps with prompts that describe a scene with several parts.",
       },
       {
-        q: "How do I run Meta Muse Image in NodeTool?",
-        a: "Add the Meta Muse Image node to a workflow, connect a text prompt, and run. NodeTool calls a provider you have a key for and returns the image to the canvas.",
+        q: "How do I run Meta Muse Image in Wisa?",
+        a: "Add the Meta Muse Image node to a workflow, connect a text prompt, and run. Wisa calls a provider you have a key for and returns the image to the canvas.",
       },
       {
-        q: "What does Meta Muse Image cost in NodeTool?",
-        a: "You pay the serving provider's list price. NodeTool is bring-your-own-key with no markup.",
+        q: "What does Meta Muse Image cost in Wisa?",
+        a: "You pay the serving provider's list price. Wisa is bring-your-own-key with no markup.",
       },
     ],
     showcaseSlugs: ["muse-image", "meta-muse-image"],
@@ -1335,7 +1335,7 @@ export const modelEntries: ModelEntry[] = [
 export const entries: PageEntry[] = [
   {
     route: "/models",
-    title: `AI model directory — run any model in a NodeTool workflow (${yearToken()})`,
+    title: `AI model directory — run any model in a Wisa workflow (${yearToken()})`,
     description:
       "Every top image and video model — Veo 3, Sora, Kling, FLUX, Seedream, Imagen and more — as a node you can run, chain, and compare in a visual AI workflow. BYOK at provider prices.",
     priority: 0.6,

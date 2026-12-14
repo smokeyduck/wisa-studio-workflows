@@ -31,7 +31,7 @@ export type LanguageCode = "ja" | "zh" | "hi" | "es" | "pt" | "ko";
 type LinkedBlock = { title: string; body: string; linkLabel: string };
 
 /**
- * Providers from China and India that NodeTool calls directly with the
+ * Providers from China and India that Wisa calls directly with the
  * user's own key, and the English page each one links to.
  */
 export const DIRECT_PROVIDER_HREFS = {
@@ -104,7 +104,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     hreflang: "ja",
     ogLocale: "ja_JP",
     label: "日本語",
-    title: "NodeTool | オープンソースのAI映画制作スタジオ、エージェント、ノードワークフロー",
+    title: "Wisa | オープンソースのAI映画制作スタジオ、エージェント、ノードワークフロー",
     description:
       "一文からAIで短編映画を作り、ショットごとに編集できるオープンソースのツールです。macOS、Windows、Linux向けに無料。ChatGPTやClaudeのプラン、自分のAPIキー、ローカルモデルで動きます。",
     badge: "映画 · エージェント · ノードワークフロー",
@@ -115,8 +115,8 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     platforms: "オープンソース（AGPL-3.0）· macOS、Windows、Linux · 自分のキーでプロバイダーの定価",
     download: "無料でダウンロード",
     tryBrowser: "ブラウザで試す",
-    videoAlt: "NodeTool：一文がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
-    cardsLabel: "NodeToolで作れるもの",
+    videoAlt: "Wisa：一文がビートシート、登場人物、静止画とクリップの絵コンテ、完成した編集になるまで",
+    cardsLabel: "Wisaで作れるもの",
     cards: [
       {
         title: "映画",
@@ -137,7 +137,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     storyboard: {
       title: "クリップの料金を払う前に、静止画を承認する。",
       body: "絵コンテにはショットごとに一枚の静止画があります。承認したショットだけが動画になります。",
-      linkLabel: "NodeToolで作った映画を見る",
+      linkLabel: "Wisaで作った映画を見る",
     },
     workflow: {
       title: "すべてのプロジェクトの下に、ノードグラフがある。",
@@ -146,7 +146,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     local: {
       title: "プロジェクトは自分のコンピューターに。",
-      body: `NodeTool Studioは、ワークスペース、ワークフロー、ファイル、設定した認証情報をあなたのコンピューターに保存します。対応するオープンウェイトモデルは、${LOCAL_RUNTIMES}でローカル実行できます。ホスト型のモデルを呼び出すと、リクエストはそのプロバイダーに送られます。`,
+      body: `Wisaは、ワークスペース、ワークフロー、ファイル、設定した認証情報をあなたのコンピューターに保存します。対応するオープンウェイトモデルは、${LOCAL_RUNTIMES}でローカル実行できます。ホスト型のモデルを呼び出すと、リクエストはそのプロバイダーに送られます。`,
       linkLabel: "Studioについて",
     },
     language: {
@@ -156,7 +156,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     providers: {
       title: "DeepSeek、Qwen、Klingに直接つなぐ。",
-      body: "プロバイダーのAPIキーを設定に追加すると、NodeToolがそのプロバイダーを直接呼び出します。リンク先は英語のページです。",
+      body: "プロバイダーのAPIキーを設定に追加すると、Wisaがそのプロバイダーを直接呼び出します。リンク先は英語のページです。",
       items: [
         { provider: "deepseek", name: "DeepSeek", does: "チャット（V3とR1推論モデル）" },
         { provider: "alibaba", name: "Alibaba Cloud（Qwen、Wan）", does: "Qwenのチャット、Qwen-ImageとWanの画像生成、Wanの動画生成、Qwen TTSの音声合成" },
@@ -170,9 +170,9 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     faqHeading: "よくある質問",
     faq: [
       {
-        question: "NodeToolとは何ですか？",
+        question: "Wisaとは何ですか？",
         answer:
-          "NodeToolは、画像、音声、テキスト、ノードワークフローのツールを備えたオープンソースのAI動画エディターです。エージェントにプロジェクトの作成や編集を頼み、そのあと自分で手を加えられます。ChatGPTやClaudeのプランでサインインするか、自分のプロバイダーキーを使うか、対応モデルをローカルで実行します。",
+          "Wisaは、画像、音声、テキスト、ノードワークフローのツールを備えたオープンソースのAI動画エディターです。エージェントにプロジェクトの作成や編集を頼み、そのあと自分で手を加えられます。ChatGPTやClaudeのプランでサインインするか、自分のプロバイダーキーを使うか、対応モデルをローカルで実行します。",
       },
       {
         question: "料金はかかりますか？",
@@ -180,9 +180,9 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
           "Studioは無料のオープンソースです。Cloudはアルファ期間中は無料で、今後の料金は発表されていません。プロバイダーのAPI料金は別にかかり、サブスクリプションでの利用はそのプランの上限にカウントされます。ローカルモデルは自分のハードウェアと電気代で動き、呼び出しごとのプロバイダー料金はかかりません。",
       },
       {
-        question: "NodeToolはオープンソースですか？",
+        question: "Wisaはオープンソースですか？",
         answer:
-          "はい。ソースコードはGitHubでAGPL-3.0ライセンスのもと公開されています。StudioとCloudは同じソースを使っており、NodeToolを自分でホストすることもできます。",
+          "はい。ソースコードはGitHubでAGPL-3.0ライセンスのもと公開されています。StudioとCloudは同じソースを使っており、Wisaを自分でホストすることもできます。",
       },
       {
         question: "日本語で使えますか？",
@@ -204,7 +204,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
         answer: `${MODELS}などの主要モデルに、${PROVIDERS}といったプロバイダー経由で接続できます。${LOCAL_RUNTIMES}で自分のコンピューター上でも実行できます。`,
       },
     ],
-    closing: "NodeTool Studioは無料のオープンソースです。",
+    closing: "Wisaは無料のオープンソースです。",
   },
 
   zh: {
@@ -212,7 +212,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     hreflang: "zh-Hans",
     ogLocale: "zh_CN",
     label: "简体中文",
-    title: "NodeTool | 开源 AI 电影工作室、智能体与节点工作流",
+    title: "Wisa | 开源 AI 电影工作室、智能体与节点工作流",
     description:
       "用一句话生成可逐镜头编辑的 AI 短片。开源，免费支持 macOS、Windows 和 Linux。可使用 DeepSeek、通义千问、智谱 GLM 等服务商的 API 密钥，或在本地运行模型。",
     badge: "电影 · 智能体 · 节点工作流",
@@ -223,8 +223,8 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     platforms: "开源（AGPL-3.0）· macOS、Windows、Linux · 用你自己的密钥，按服务商官方价格付费 · 浏览器版本处于 alpha 阶段",
     download: "免费下载",
     tryBrowser: "在浏览器中试用",
-    videoAlt: "NodeTool：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及完成的剪辑",
-    cardsLabel: "NodeTool 能做什么",
+    videoAlt: "Wisa：一句话变成节拍表、角色、由静帧和片段组成的故事板，以及完成的剪辑",
+    cardsLabel: "Wisa 能做什么",
     cards: [
       {
         title: "电影",
@@ -245,7 +245,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     storyboard: {
       title: "先审批静帧，再为片段付费。",
       body: "故事板中每个镜头有一张静帧。只有你审批通过的镜头才会生成视频。",
-      linkLabel: "观看用 NodeTool 制作的影片",
+      linkLabel: "观看用 Wisa 制作的影片",
     },
     workflow: {
       title: "每个项目的底层都是一张节点图。",
@@ -254,7 +254,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     local: {
       title: "项目保存在你自己的电脑上。",
-      body: `NodeTool Studio 将工作区、工作流、文件和你配置的凭据保存在你的电脑上。受支持的开放权重模型可以通过 ${LOCAL_RUNTIMES} 在本地运行。调用托管模型时，请求会发送到相应的服务商。`,
+      body: `Wisa 将工作区、工作流、文件和你配置的凭据保存在你的电脑上。受支持的开放权重模型可以通过 ${LOCAL_RUNTIMES} 在本地运行。调用托管模型时，请求会发送到相应的服务商。`,
       linkLabel: "关于 Studio",
     },
     language: {
@@ -264,7 +264,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     providers: {
       title: "直接连接 DeepSeek、通义千问和智谱 GLM。",
-      body: "在设置中添加服务商的 API 密钥，NodeTool 就会直接调用该服务商。使用阿里云百炼国内站的密钥时，把 DASHSCOPE_BASE_URL 设为 https://dashscope.aliyuncs.com/compatible-mode/v1；使用智谱开放平台（bigmodel.cn）的密钥时，把 ZAI_REGION 设为 china。月之暗面、MiniMax、可灵和 BytePlus 目前需要国际版平台的密钥。链接指向英文页面。",
+      body: "在设置中添加服务商的 API 密钥，Wisa 就会直接调用该服务商。使用阿里云百炼国内站的密钥时，把 DASHSCOPE_BASE_URL 设为 https://dashscope.aliyuncs.com/compatible-mode/v1；使用智谱开放平台（bigmodel.cn）的密钥时，把 ZAI_REGION 设为 china。月之暗面、MiniMax、可灵和 BytePlus 目前需要国际版平台的密钥。链接指向英文页面。",
       items: [
         { provider: "deepseek", name: "DeepSeek", does: "对话（V3 和 R1 推理模型）" },
         { provider: "alibaba", name: "阿里云百炼（通义千问 Qwen、通义万相 Wan）", does: "Qwen 对话，Qwen-Image 和 Wan 图像生成，Wan 视频生成，Qwen TTS 语音合成" },
@@ -278,19 +278,19 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     faqHeading: "常见问题",
     faq: [
       {
-        question: "NodeTool 是什么？",
+        question: "Wisa 是什么？",
         answer:
-          "NodeTool 是一款开源 AI 视频编辑器，同时提供图像、音频、文本和节点工作流工具。你可以让智能体创建或编辑项目，然后自己修改。可以使用自己的服务商密钥，在本地运行受支持的模型，或用 ChatGPT 或 Claude 订阅登录。",
+          "Wisa 是一款开源 AI 视频编辑器，同时提供图像、音频、文本和节点工作流工具。你可以让智能体创建或编辑项目，然后自己修改。可以使用自己的服务商密钥，在本地运行受支持的模型，或用 ChatGPT 或 Claude 订阅登录。",
       },
       {
-        question: "NodeTool 收费吗？",
+        question: "Wisa 收费吗？",
         answer:
           "Studio 免费且开源。Cloud 在 alpha 阶段免费，未来的 Cloud 定价尚未公布。服务商的 API 费用另计，通过订阅使用的部分计入你订阅方案的额度。本地模型使用你自己的硬件和电力，不产生按次计费的服务商费用。",
       },
       {
-        question: "NodeTool 是开源的吗？",
+        question: "Wisa 是开源的吗？",
         answer:
-          "是的。NodeTool 的源代码以 AGPL-3.0 许可证在 GitHub 上公开。Studio 和 Cloud 使用相同的源代码，你也可以自行托管 NodeTool。",
+          "是的。Wisa 的源代码以 AGPL-3.0 许可证在 GitHub 上公开。Studio 和 Cloud 使用相同的源代码，你也可以自行托管 Wisa。",
       },
       {
         question: "可以用中文界面吗？",
@@ -312,7 +312,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
         answer: `支持主流模型，包括 ${MODELS}，可通过 ${PROVIDERS} 等服务商调用。模型也可以通过 ${LOCAL_RUNTIMES} 在你自己的电脑上运行。`,
       },
     ],
-    closing: "NodeTool Studio 免费且开源。",
+    closing: "Wisa 免费且开源。",
   },
 
   hi: {
@@ -320,7 +320,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     hreflang: "hi",
     ogLocale: "hi_IN",
     label: "हिन्दी",
-    title: "NodeTool | ओपन-सोर्स AI फ़िल्म स्टूडियो, एजेंट और नोड वर्कफ़्लो",
+    title: "Wisa | ओपन-सोर्स AI फ़िल्म स्टूडियो, एजेंट और नोड वर्कफ़्लो",
     description:
       "एक वाक्य से AI शॉर्ट फ़िल्म बनाइए और हर शॉट को अलग से एडिट कीजिए। ओपन-सोर्स, macOS, Windows और Linux के लिए मुफ़्त। ChatGPT या Claude प्लान, अपनी API कुंजियों या लोकल मॉडल पर चलता है।",
     badge: "ओपन-सोर्स AI फ़िल्म स्टूडियो",
@@ -331,8 +331,8 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     platforms: "macOS, Windows और Linux के लिए मुफ़्त और ओपन-सोर्स। ब्राउज़र संस्करण अल्फ़ा में है।",
     download: "मुफ़्त डाउनलोड करें",
     tryBrowser: "ब्राउज़र में आज़माएँ",
-    videoAlt: "NodeTool: एक वाक्य से बीट शीट, किरदार, स्टिल और क्लिप वाला स्टोरीबोर्ड, और तैयार कट",
-    cardsLabel: "NodeTool क्या बनाता है",
+    videoAlt: "Wisa: एक वाक्य से बीट शीट, किरदार, स्टिल और क्लिप वाला स्टोरीबोर्ड, और तैयार कट",
+    cardsLabel: "Wisa क्या बनाता है",
     cards: [
       {
         title: "फ़िल्में",
@@ -353,7 +353,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     storyboard: {
       title: "क्लिप के पैसे देने से पहले स्टिल मंज़ूर कीजिए।",
       body: "स्टोरीबोर्ड में हर शॉट का एक स्टिल होता है। सिर्फ़ वही शॉट वीडियो बनते हैं जिन्हें आप मंज़ूर करते हैं।",
-      linkLabel: "NodeTool में बनी फ़िल्में देखें (अंग्रेज़ी)",
+      linkLabel: "Wisa में बनी फ़िल्में देखें (अंग्रेज़ी)",
     },
     workflow: {
       title: "हर प्रोजेक्ट के नीचे एक नोड ग्राफ़ है।",
@@ -362,7 +362,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     local: {
       title: "प्रोजेक्ट आपके अपने कंप्यूटर पर।",
-      body: `NodeTool Studio वर्कस्पेस, वर्कफ़्लो, फ़ाइलें और आपके सेट किए गए क्रेडेंशियल आपके कंप्यूटर पर सेव करता है। समर्थित ओपन-वेट मॉडल ${LOCAL_RUNTIMES} के ज़रिए लोकल चल सकते हैं। जब आप कोई होस्टेड मॉडल चलाते हैं, तो अनुरोध उस प्रोवाइडर के पास जाता है।`,
+      body: `Wisa वर्कस्पेस, वर्कफ़्लो, फ़ाइलें और आपके सेट किए गए क्रेडेंशियल आपके कंप्यूटर पर सेव करता है। समर्थित ओपन-वेट मॉडल ${LOCAL_RUNTIMES} के ज़रिए लोकल चल सकते हैं। जब आप कोई होस्टेड मॉडल चलाते हैं, तो अनुरोध उस प्रोवाइडर के पास जाता है।`,
       linkLabel: "Studio के बारे में (अंग्रेज़ी)",
     },
     language: {
@@ -372,7 +372,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     providers: {
       title: "Sarvam, DeepSeek, Qwen और Kling से सीधे जुड़िए।",
-      body: "किसी प्रोवाइडर की API कुंजी सेटिंग्स में जोड़िए, और NodeTool उस प्रोवाइडर को सीधे कॉल करता है। लिंक किए गए पेज अंग्रेज़ी में हैं।",
+      body: "किसी प्रोवाइडर की API कुंजी सेटिंग्स में जोड़िए, और Wisa उस प्रोवाइडर को सीधे कॉल करता है। लिंक किए गए पेज अंग्रेज़ी में हैं।",
       items: [
         { provider: "sarvam", name: "Sarvam AI", does: "चैट, हिन्दी और तमिल समेत 11 भाषाओं में Bulbul से टेक्स्ट-टू-स्पीच, और 22 भारतीय भाषाओं व अंग्रेज़ी में Saaras से स्पीच-टू-टेक्स्ट" },
         { provider: "deepseek", name: "DeepSeek", does: "चैट (V3 और R1 रीज़निंग मॉडल)" },
@@ -387,19 +387,19 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     faqHeading: "अक्सर पूछे जाने वाले सवाल",
     faq: [
       {
-        question: "NodeTool क्या है?",
+        question: "Wisa क्या है?",
         answer:
-          "NodeTool एक ओपन-सोर्स AI वीडियो एडिटर है, जिसमें इमेज, ऑडियो, टेक्स्ट और नोड वर्कफ़्लो के टूल भी हैं। एजेंट से प्रोजेक्ट बनाने या बदलने को कहिए, फिर खुद बदलाव कीजिए। अपने ChatGPT या Claude प्लान से साइन इन कीजिए, अपनी प्रोवाइडर कुंजियाँ इस्तेमाल कीजिए, या समर्थित मॉडल लोकल चलाइए।",
+          "Wisa एक ओपन-सोर्स AI वीडियो एडिटर है, जिसमें इमेज, ऑडियो, टेक्स्ट और नोड वर्कफ़्लो के टूल भी हैं। एजेंट से प्रोजेक्ट बनाने या बदलने को कहिए, फिर खुद बदलाव कीजिए। अपने ChatGPT या Claude प्लान से साइन इन कीजिए, अपनी प्रोवाइडर कुंजियाँ इस्तेमाल कीजिए, या समर्थित मॉडल लोकल चलाइए।",
       },
       {
-        question: "NodeTool की कीमत क्या है?",
+        question: "Wisa की कीमत क्या है?",
         answer:
           "Studio मुफ़्त और ओपन-सोर्स है। Cloud अल्फ़ा के दौरान मुफ़्त है, और Cloud की आगे की कीमत घोषित नहीं हुई है। प्रोवाइडर के API शुल्क अलग से लगते हैं, और सब्सक्रिप्शन से हुआ इस्तेमाल आपके प्लान की सीमा में गिना जाता है। लोकल मॉडल आपके हार्डवेयर और बिजली पर चलते हैं, उनके लिए हर कॉल का प्रोवाइडर शुल्क नहीं लगता।",
       },
       {
-        question: "क्या NodeTool ओपन-सोर्स है?",
+        question: "क्या Wisa ओपन-सोर्स है?",
         answer:
-          "हाँ। NodeTool का सोर्स कोड GitHub पर AGPL-3.0 लाइसेंस के तहत उपलब्ध है। Studio और Cloud एक ही सोर्स से बने हैं, और आप NodeTool को खुद होस्ट कर सकते हैं।",
+          "हाँ। Wisa का सोर्स कोड GitHub पर AGPL-3.0 लाइसेंस के तहत उपलब्ध है। Studio और Cloud एक ही सोर्स से बने हैं, और आप Wisa को खुद होस्ट कर सकते हैं।",
       },
       {
         question: "क्या ऐप हिन्दी में चलता है?",
@@ -421,7 +421,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
         answer: `प्रमुख मॉडल, जैसे ${MODELS}, जिन तक ${PROVIDERS} जैसे प्रोवाइडर के ज़रिए पहुँचा जाता है। मॉडल ${LOCAL_RUNTIMES} के ज़रिए आपके अपने कंप्यूटर पर भी चल सकते हैं।`,
       },
     ],
-    closing: "NodeTool Studio मुफ़्त और ओपन-सोर्स है।",
+    closing: "Wisa मुफ़्त और ओपन-सोर्स है।",
   },
 
   es: {
@@ -429,7 +429,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     hreflang: "es",
     ogLocale: "es_ES",
     label: "Español",
-    title: "NodeTool | Estudio de cine con IA de código abierto, agentes y flujos de nodos",
+    title: "Wisa | Estudio de cine con IA de código abierto, agentes y flujos de nodos",
     description:
       "Convierte una frase en un cortometraje con IA que puedes editar plano a plano. Código abierto y gratis para macOS, Windows y Linux. Funciona con tu plan de ChatGPT o Claude, tus propias claves de API o modelos locales.",
     badge: "Estudio de cine con IA de código abierto",
@@ -440,8 +440,8 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     platforms: "Gratis y de código abierto para macOS, Windows y Linux. La versión para navegador está en alfa.",
     download: "Descargar gratis",
     tryBrowser: "Probar en el navegador",
-    videoAlt: "NodeTool: una frase se convierte en una escaleta, personajes, un storyboard de fotogramas y clips, y un montaje terminado",
-    cardsLabel: "Qué hace NodeTool",
+    videoAlt: "Wisa: una frase se convierte en una escaleta, personajes, un storyboard de fotogramas y clips, y un montaje terminado",
+    cardsLabel: "Qué hace Wisa",
     cards: [
       {
         title: "Películas",
@@ -462,7 +462,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     storyboard: {
       title: "Aprueba el fotograma antes de pagar por el clip.",
       body: "El storyboard tiene un fotograma por plano. Solo los planos que apruebas se convierten en vídeo.",
-      linkLabel: "Ver películas hechas con NodeTool (en inglés)",
+      linkLabel: "Ver películas hechas con Wisa (en inglés)",
     },
     workflow: {
       title: "Debajo de cada proyecto hay un grafo de nodos.",
@@ -471,7 +471,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     local: {
       title: "Tus proyectos, en tu ordenador.",
-      body: `NodeTool Studio guarda el espacio de trabajo, los flujos, los archivos y las credenciales que configures en tu ordenador. Los modelos de pesos abiertos compatibles pueden ejecutarse en local con ${LOCAL_RUNTIMES}. Cuando usas un modelo alojado, la solicitud sale hacia ese proveedor.`,
+      body: `Wisa guarda el espacio de trabajo, los flujos, los archivos y las credenciales que configures en tu ordenador. Los modelos de pesos abiertos compatibles pueden ejecutarse en local con ${LOCAL_RUNTIMES}. Cuando usas un modelo alojado, la solicitud sale hacia ese proveedor.`,
       linkLabel: "Sobre Studio (en inglés)",
     },
     language: {
@@ -482,19 +482,19 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     faqHeading: "Preguntas frecuentes",
     faq: [
       {
-        question: "¿Qué es NodeTool?",
+        question: "¿Qué es Wisa?",
         answer:
-          "NodeTool es un editor de vídeo con IA de código abierto, con herramientas para imágenes, audio, texto y flujos de nodos. Pide al agente que cree o edite un proyecto y luego haz tus propios cambios. Inicia sesión con tu plan de ChatGPT o Claude, usa tus propias claves de proveedor o ejecuta modelos compatibles en local.",
+          "Wisa es un editor de vídeo con IA de código abierto, con herramientas para imágenes, audio, texto y flujos de nodos. Pide al agente que cree o edite un proyecto y luego haz tus propios cambios. Inicia sesión con tu plan de ChatGPT o Claude, usa tus propias claves de proveedor o ejecuta modelos compatibles en local.",
       },
       {
-        question: "¿Cuánto cuesta NodeTool?",
+        question: "¿Cuánto cuesta Wisa?",
         answer:
           "Studio es gratis y de código abierto. Cloud es gratis durante la alfa y su precio futuro no se ha anunciado. Los cargos de API de los proveedores van aparte, y el uso con suscripción cuenta contra los límites de tu plan. Los modelos locales usan tu hardware y tu electricidad, sin cargo por llamada de ningún proveedor.",
       },
       {
-        question: "¿NodeTool es de código abierto?",
+        question: "¿Wisa es de código abierto?",
         answer:
-          "Sí. El código fuente de NodeTool está disponible en GitHub con licencia AGPL-3.0. Studio y Cloud comparten el mismo código, y puedes alojar NodeTool tú mismo.",
+          "Sí. El código fuente de Wisa está disponible en GitHub con licencia AGPL-3.0. Studio y Cloud comparten el mismo código, y puedes alojar Wisa tú mismo.",
       },
       {
         question: "¿La aplicación está en español?",
@@ -516,7 +516,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
         answer: `Los principales modelos, como ${MODELS}, a través de proveedores como ${PROVIDERS}. Los modelos también pueden ejecutarse en tu propio ordenador con ${LOCAL_RUNTIMES}.`,
       },
     ],
-    closing: "NodeTool Studio es gratis y de código abierto.",
+    closing: "Wisa es gratis y de código abierto.",
   },
 
   pt: {
@@ -524,7 +524,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     hreflang: "pt",
     ogLocale: "pt_BR",
     label: "Português",
-    title: "NodeTool | Estúdio de cinema com IA de código aberto, agentes e fluxos de nós",
+    title: "Wisa | Estúdio de cinema com IA de código aberto, agentes e fluxos de nós",
     description:
       "Transforme uma frase em um curta-metragem com IA que você edita plano a plano. Código aberto e grátis para macOS, Windows e Linux. Funciona com seu plano do ChatGPT ou Claude, suas próprias chaves de API ou modelos locais.",
     badge: "Estúdio de cinema com IA de código aberto",
@@ -535,8 +535,8 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     platforms: "Grátis e de código aberto para macOS, Windows e Linux. A versão para navegador está em alfa.",
     download: "Baixar grátis",
     tryBrowser: "Testar no navegador",
-    videoAlt: "NodeTool: uma frase vira um roteiro de batidas, personagens, um storyboard de quadros e clipes, e uma edição finalizada",
-    cardsLabel: "O que o NodeTool faz",
+    videoAlt: "Wisa: uma frase vira um roteiro de batidas, personagens, um storyboard de quadros e clipes, e uma edição finalizada",
+    cardsLabel: "O que o Wisa faz",
     cards: [
       {
         title: "Filmes",
@@ -557,7 +557,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     storyboard: {
       title: "Aprove o quadro antes de pagar pelo clipe.",
       body: "O storyboard tem um quadro por plano. Só os planos que você aprova viram vídeo.",
-      linkLabel: "Ver filmes feitos no NodeTool (em inglês)",
+      linkLabel: "Ver filmes feitos no Wisa (em inglês)",
     },
     workflow: {
       title: "Por baixo de cada projeto há um grafo de nós.",
@@ -566,7 +566,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     local: {
       title: "Seus projetos no seu computador.",
-      body: `O NodeTool Studio salva o espaço de trabalho, os fluxos, os arquivos e as credenciais que você configurar no seu computador. Modelos de pesos abertos compatíveis podem rodar localmente com ${LOCAL_RUNTIMES}. Quando você usa um modelo hospedado, a solicitação vai para esse provedor.`,
+      body: `O Wisa salva o espaço de trabalho, os fluxos, os arquivos e as credenciais que você configurar no seu computador. Modelos de pesos abertos compatíveis podem rodar localmente com ${LOCAL_RUNTIMES}. Quando você usa um modelo hospedado, a solicitação vai para esse provedor.`,
       linkLabel: "Sobre o Studio (em inglês)",
     },
     language: {
@@ -577,19 +577,19 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     faqHeading: "Perguntas frequentes",
     faq: [
       {
-        question: "O que é o NodeTool?",
+        question: "O que é o Wisa?",
         answer:
-          "O NodeTool é um editor de vídeo com IA de código aberto, com ferramentas para imagens, áudio, texto e fluxos de nós. Peça ao agente para criar ou editar um projeto e depois faça suas próprias alterações. Entre com seu plano do ChatGPT ou Claude, use suas próprias chaves de provedor ou rode modelos compatíveis localmente.",
+          "O Wisa é um editor de vídeo com IA de código aberto, com ferramentas para imagens, áudio, texto e fluxos de nós. Peça ao agente para criar ou editar um projeto e depois faça suas próprias alterações. Entre com seu plano do ChatGPT ou Claude, use suas próprias chaves de provedor ou rode modelos compatíveis localmente.",
       },
       {
-        question: "Quanto custa o NodeTool?",
+        question: "Quanto custa o Wisa?",
         answer:
           "O Studio é grátis e de código aberto. O Cloud é grátis durante a fase alfa, e o preço futuro ainda não foi anunciado. As cobranças de API dos provedores são à parte, e o uso por assinatura conta nos limites do seu plano. Modelos locais usam seu hardware e sua energia, sem cobrança por chamada de provedor.",
       },
       {
-        question: "O NodeTool é de código aberto?",
+        question: "O Wisa é de código aberto?",
         answer:
-          "Sim. O código-fonte do NodeTool está no GitHub sob a licença AGPL-3.0. Studio e Cloud usam o mesmo código, e você pode hospedar o NodeTool por conta própria.",
+          "Sim. O código-fonte do Wisa está no GitHub sob a licença AGPL-3.0. Studio e Cloud usam o mesmo código, e você pode hospedar o Wisa por conta própria.",
       },
       {
         question: "O aplicativo está em português?",
@@ -611,7 +611,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
         answer: `Os principais modelos, como ${MODELS}, por meio de provedores como ${PROVIDERS}. Os modelos também podem rodar no seu próprio computador com ${LOCAL_RUNTIMES}.`,
       },
     ],
-    closing: "O NodeTool Studio é grátis e de código aberto.",
+    closing: "O Wisa é grátis e de código aberto.",
   },
 
   ko: {
@@ -619,7 +619,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     hreflang: "ko",
     ogLocale: "ko_KR",
     label: "한국어",
-    title: "NodeTool | 오픈소스 AI 영화 스튜디오, 에이전트, 노드 워크플로",
+    title: "Wisa | 오픈소스 AI 영화 스튜디오, 에이전트, 노드 워크플로",
     description:
       "한 문장으로 AI 단편 영화를 만들고 샷마다 편집하세요. macOS, Windows, Linux용 무료 오픈소스입니다. ChatGPT나 Claude 플랜, 내 API 키, 로컬 모델로 실행됩니다.",
     badge: "영화 · 에이전트 · 노드 워크플로",
@@ -630,8 +630,8 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     platforms: "오픈소스(AGPL-3.0) · macOS, Windows, Linux · 내 키로 프로바이더 정가",
     download: "무료 다운로드",
     tryBrowser: "브라우저에서 사용해 보기",
-    videoAlt: "NodeTool: 한 문장이 비트 시트, 등장인물, 스틸과 클립으로 된 스토리보드, 완성된 편집본이 되기까지",
-    cardsLabel: "NodeTool로 만들 수 있는 것",
+    videoAlt: "Wisa: 한 문장이 비트 시트, 등장인물, 스틸과 클립으로 된 스토리보드, 완성된 편집본이 되기까지",
+    cardsLabel: "Wisa로 만들 수 있는 것",
     cards: [
       {
         title: "영화",
@@ -652,7 +652,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     storyboard: {
       title: "클립 비용을 내기 전에 스틸을 승인하세요.",
       body: "스토리보드에는 샷마다 스틸 이미지가 한 장씩 있습니다. 승인한 샷만 동영상이 됩니다.",
-      linkLabel: "NodeTool로 만든 영화 보기",
+      linkLabel: "Wisa로 만든 영화 보기",
     },
     workflow: {
       title: "모든 프로젝트 아래에는 노드 그래프가 있습니다.",
@@ -661,7 +661,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     },
     local: {
       title: "프로젝트는 내 컴퓨터에 저장됩니다.",
-      body: `NodeTool Studio는 워크스페이스, 워크플로, 파일, 설정한 자격 증명을 내 컴퓨터에 저장합니다. 지원되는 오픈 웨이트 모델은 ${LOCAL_RUNTIMES}로 로컬에서 실행할 수 있습니다. 호스팅 모델을 호출하면 요청이 해당 프로바이더로 전송됩니다.`,
+      body: `Wisa는 워크스페이스, 워크플로, 파일, 설정한 자격 증명을 내 컴퓨터에 저장합니다. 지원되는 오픈 웨이트 모델은 ${LOCAL_RUNTIMES}로 로컬에서 실행할 수 있습니다. 호스팅 모델을 호출하면 요청이 해당 프로바이더로 전송됩니다.`,
       linkLabel: "Studio 알아보기",
     },
     language: {
@@ -672,9 +672,9 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
     faqHeading: "자주 묻는 질문",
     faq: [
       {
-        question: "NodeTool은 무엇인가요?",
+        question: "Wisa은 무엇인가요?",
         answer:
-          "NodeTool은 이미지, 오디오, 텍스트, 노드 워크플로 도구를 갖춘 오픈소스 AI 동영상 편집기입니다. 에이전트에게 프로젝트를 만들거나 편집해 달라고 요청한 다음 직접 수정할 수 있습니다. ChatGPT나 Claude 플랜으로 로그인하거나, 내 프로바이더 키를 쓰거나, 지원되는 모델을 로컬에서 실행하세요.",
+          "Wisa은 이미지, 오디오, 텍스트, 노드 워크플로 도구를 갖춘 오픈소스 AI 동영상 편집기입니다. 에이전트에게 프로젝트를 만들거나 편집해 달라고 요청한 다음 직접 수정할 수 있습니다. ChatGPT나 Claude 플랜으로 로그인하거나, 내 프로바이더 키를 쓰거나, 지원되는 모델을 로컬에서 실행하세요.",
       },
       {
         question: "비용이 드나요?",
@@ -682,9 +682,9 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
           "Studio는 무료 오픈소스입니다. Cloud는 알파 기간 동안 무료이며 이후 요금은 아직 발표되지 않았습니다. 프로바이더 API 요금은 별도이고, 구독으로 실행한 작업은 해당 플랜의 한도에 포함됩니다. 로컬 모델은 내 하드웨어와 전기로 실행되며 호출당 프로바이더 요금이 없습니다.",
       },
       {
-        question: "NodeTool은 오픈소스인가요?",
+        question: "Wisa은 오픈소스인가요?",
         answer:
-          "네. 소스 코드는 GitHub에 AGPL-3.0 라이선스로 공개되어 있습니다. Studio와 Cloud는 같은 소스를 사용하며, NodeTool을 직접 호스팅할 수도 있습니다.",
+          "네. 소스 코드는 GitHub에 AGPL-3.0 라이선스로 공개되어 있습니다. Studio와 Cloud는 같은 소스를 사용하며, Wisa을 직접 호스팅할 수도 있습니다.",
       },
       {
         question: "한국어로 사용할 수 있나요?",
@@ -706,7 +706,7 @@ export const LANGUAGE_PAGES: Record<LanguageCode, LanguagePage> = {
         answer: `${MODELS} 등 주요 모델을 ${PROVIDERS} 같은 프로바이더를 통해 사용할 수 있습니다. ${LOCAL_RUNTIMES}로 내 컴퓨터에서 실행할 수도 있습니다.`,
       },
     ],
-    closing: "NodeTool Studio는 무료 오픈소스입니다.",
+    closing: "Wisa는 무료 오픈소스입니다.",
   },
 };
 
