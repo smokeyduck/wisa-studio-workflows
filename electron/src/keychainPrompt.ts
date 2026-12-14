@@ -16,7 +16,7 @@ function getKeychainExplanation() {
     return {
       title: "Keychain Access",
       detail:
-        "NodeTool uses your macOS Keychain to store an encryption key for your API credentials. " +
+        "Wisa uses your macOS Keychain to store an encryption key for your API credentials. " +
         "macOS will now ask for permission to store or access an item named 'secrets_master_key'. " +
         "This keeps the API keys you add in Settings encrypted at rest on this machine.",
     };
@@ -25,7 +25,7 @@ function getKeychainExplanation() {
   return {
     title: "Keychain Access",
     detail:
-      "NodeTool uses your system's secret service (e.g. gnome-keyring, kwallet) to store " +
+      "Wisa uses your system's secret service (e.g. gnome-keyring, kwallet) to store " +
       "an encryption key for your API credentials. You may be prompted to unlock your keyring. " +
       "This keeps the API keys you add in Settings encrypted at rest on this machine.",
   };
@@ -90,8 +90,8 @@ export async function showKeychainExplanationIfNeeded(
       type: "info",
       title: t(title),
       message: t(opts.force
-        ? "NodeTool could not access your system keychain"
-        : "NodeTool needs access to your system keychain"),
+        ? "Wisa could not access your system keychain"
+        : "Wisa needs access to your system keychain"),
       detail: t(detail),
       buttons: [t("Continue")],
       defaultId: 0,

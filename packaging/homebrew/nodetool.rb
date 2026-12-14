@@ -6,7 +6,7 @@ cask "nodetool" do
          intel: "@SHA256_X64@"
 
   url "https://github.com/nodetool-ai/nodetool/releases/download/v#{version}/Nodetool-#{version}-#{arch}.dmg"
-  name "NodeTool"
+  name "Wisa"
   desc "Visual builder for AI workflows and agents"
   homepage "https://nodetool.ai/"
 

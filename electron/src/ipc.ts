@@ -899,7 +899,7 @@ export function initializeIpcHandlers(): void {
     return getNodePackInstallRoot();
   });
 
-  // Built-in node pack handlers (first-party packs shipped with NodeTool)
+  // Built-in node pack handlers (first-party packs shipped with Wisa)
   createIpcMainHandler(IpcChannels.BUILTIN_PACK_LIST, async () => {
     return listBuiltinPacks();
   });
@@ -1051,9 +1051,9 @@ export function initializeIpcHandlers(): void {
     },
   );
 
-  // Hand the bundled NodeTool .mcpb to the OS so Claude Desktop can install it.
+  // Hand the bundled Wisa .mcpb to the OS so Claude Desktop can install it.
   createIpcMainHandler(IpcChannels.MCP_INSTALL_BUNDLE, async () => {
-    logMessage("Installing NodeTool MCP bundle (.mcpb)");
+    logMessage("Installing Wisa MCP bundle (.mcpb)");
     return installMcpBundle();
   });
 

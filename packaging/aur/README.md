@@ -1,6 +1,6 @@
 # AUR packaging
 
-`nodetool-bin` is the Arch User Repository package for the NodeTool desktop app.
+`nodetool-bin` is the Arch User Repository package for the Wisa desktop app.
 It repackages the Linux AppImage attached to each stable GitHub Release, so
 users on Arch-based distros, Omarchy included, can run `yay -S nodetool-bin` or
 `paru -S nodetool-bin` and get updates through pacman.

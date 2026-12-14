@@ -302,13 +302,13 @@ export async function openSystemDirectory(
   
   if (target === "installation") {
     dir = await getInstallationDir();
-    label = "Nodetool installation";
+    label = "Wisa installation";
   } else if (target === "logs") {
     dir = await getLogsDir();
-    label = "Nodetool logs";
+    label = "Wisa logs";
   } else if (target === "assets") {
     dir = getDefaultAssetsPath();
-    label = "Nodetool assets";
+    label = "Wisa assets";
   } else {
     return {
       status: "error",

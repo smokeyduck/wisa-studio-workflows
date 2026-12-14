@@ -503,7 +503,7 @@ export enum IpcChannels {
   NODE_PACK_UNINSTALL = "node-pack-uninstall",
   NODE_PACK_TRUST = "node-pack-trust",
   NODE_PACK_GET_INSTALL_DIR = "node-pack-get-install-dir",
-  // Built-in node pack channels (first-party packs shipped with NodeTool)
+  // Built-in node pack channels (first-party packs shipped with Wisa)
   BUILTIN_PACK_LIST = "builtin-pack-list",
   BUILTIN_PACK_SET_ENABLED = "builtin-pack-set-enabled",
   // Runtime package channels
@@ -829,7 +829,7 @@ export interface VstHostEvent {
 
 /** A native notification the renderer asks the main process to show. */
 export interface SystemNotificationRequest {
-  /** Defaults to "NodeTool". */
+  /** Defaults to "Wisa". */
   title?: string;
   body: string;
   /** A later notification with the same tag replaces this one. */
@@ -1262,7 +1262,7 @@ export interface NodePackInfo {
   installation?: NodePackInstallStatus;
 }
 
-/** A first-party node pack shipped with NodeTool, plus its enabled state. */
+/** A first-party node pack shipped with Wisa, plus its enabled state. */
 export interface BuiltinPackStatus {
   id: string;
   name: string;

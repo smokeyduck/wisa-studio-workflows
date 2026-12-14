@@ -455,7 +455,7 @@ const ensureBundledNpmLaunchers = (): string | null => {
 /**
  * Resolve how to invoke npm. Prefers the npm bundled with the backend's Node
  * runtime — running `node npm-cli.js …` keeps JavaScript package installs
- * inside the NodeTool environment instead of depending on a system Node/npm on
+ * inside the Wisa environment instead of depending on a system Node/npm on
  * a (GUI-stripped) PATH. Falls back to a system npm on PATH for dev/unpackaged
  * runs. Returns null when no npm can be found.
  */

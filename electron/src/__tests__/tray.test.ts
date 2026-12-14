@@ -145,7 +145,7 @@ describe("createTray platform branching", () => {
 
     const template = buildFromTemplate.mock.calls.at(-1)?.[0] ?? [];
     const labels = template.map((item: { label?: string }) => item.label);
-    expect(labels).toContain("Show NodeTool");
+    expect(labels).toContain("Show Wisa");
     expect(labels).not.toContain("Chat");
     expect(labels).not.toContain("Mini Apps");
   });

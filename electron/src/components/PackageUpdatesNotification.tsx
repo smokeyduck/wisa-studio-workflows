@@ -69,7 +69,7 @@ const PackageUpdatesNotification: React.FC<PackageUpdatesNotificationProps> = ({
   return (
     <div style={containerStyle}>
       <div style={headerStyle}>
-        <p style={titleStyle}>{bootText("New Nodetool packs available")}</p>
+        <p style={titleStyle}>{bootText("New Wisa packs available")}</p>
         <button
           type="button"
           aria-label={bootText("Dismiss package update notice")}

@@ -1,6 +1,6 @@
 # Flathub Publishing Specification - Phase 2
 
-This document defines the requirements and implementation plan for publishing NodeTool to Flathub, building on the Phase 1 build-only infrastructure.
+This document defines the requirements and implementation plan for publishing Wisa to Flathub, building on the Phase 1 build-only infrastructure.
 
 ## Status: Planning Phase
 
@@ -125,7 +125,7 @@ Update `ai.nodetool.NodeTool.metainfo.xml`:
 # Generate key for Flathub signing
 gpg --full-generate-key
 # Choose: RSA and RSA, 4096 bits, no expiration
-# Real name: Nodetool CI
+# Real name: Wisa CI
 # Email: ci@nodetool.ai
 
 # Export public key

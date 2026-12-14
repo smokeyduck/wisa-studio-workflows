@@ -125,7 +125,7 @@ function isProcessRunning(pid: number): boolean {
  * The PID file only knows about servers this app started. A backend left
  * behind by `npm run dev` (or by a session whose PID file went stale) still
  * owns the port, and without this lookup the only outcome was the hard
- * "Port In Use" error — even though the listener was a healthy NodeTool
+ * "Port In Use" error — even though the listener was a healthy Wisa
  * server the user could reuse.
  */
 function findPidListeningOnPort(port: number): number | null {
@@ -168,7 +168,7 @@ async function removePidFile(): Promise<void> {
 }
 
 /**
- * Checks if there's an existing NodeTool server process from a PID file
+ * Checks if there's an existing Wisa server process from a PID file
  * @returns Promise resolving to the PID if a running server is found, null otherwise
  */
 async function findExistingServerPid(): Promise<number | null> {
@@ -190,14 +190,14 @@ async function findExistingServerPid(): Promise<number | null> {
       // The backend that wrote this file is gone and the PID now belongs to
       // another program. Killing it would take down whatever reused the PID.
       logMessage(
-        `PID file names process ${pid}, which is not a NodeTool backend; ignoring the stale PID file`,
+        `PID file names process ${pid}, which is not a Wisa backend; ignoring the stale PID file`,
         "warn"
       );
       await removePidFile();
       return null;
     }
 
-    logMessage(`Found existing NodeTool server process with PID ${pid}`);
+    logMessage(`Found existing Wisa server process with PID ${pid}`);
     return pid;
   } catch (error) {
     if (isErrnoException(error) && error.code === "ENOENT") {
@@ -217,9 +217,9 @@ async function findExistingServerPid(): Promise<number | null> {
 async function promptUserAboutExistingServer(pid: number): Promise<boolean> {
   const result = await dialog.showMessageBox({
     type: "question",
-    title: formatDesktopText("NodeTool Server Already Running"),
-    message: formatDesktopText("A NodeTool server is already running."),
-    detail: formatDesktopText("An existing NodeTool server process (PID {pid}) was detected. Would you like to stop it and start a new server, or connect to the existing server?", { pid }),
+    title: formatDesktopText("Wisa Server Already Running"),
+    message: formatDesktopText("A Wisa server is already running."),
+    detail: formatDesktopText("An existing Wisa server process (PID {pid}) was detected. Would you like to stop it and start a new server, or connect to the existing server?", { pid }),
     buttons: [formatDesktopText("Stop and Start New"), formatDesktopText("Use Existing Server")],
     defaultId: 0,
     cancelId: 1,
@@ -239,7 +239,7 @@ async function promptUserAboutUnknownServer(pid: number, port: number): Promise<
     type: "warning",
     title: formatDesktopText("Port In Use"),
     message: formatDesktopText("Port {port} is used by another server.", { port }),
-    detail: formatDesktopText("Process {pid} answers on port {port} but was not started by this copy of NodeTool, so NodeTool will not connect to it. NodeTool can start its own server on another port, or try to stop that process first.", { pid, port }),
+    detail: formatDesktopText("Process {pid} answers on port {port} but was not started by this copy of Wisa, so Wisa will not connect to it. Wisa can start its own server on another port, or try to stop that process first.", { pid, port }),
     buttons: [formatDesktopText("Start on Another Port"), formatDesktopText("Stop It and Start New")],
     defaultId: 0,
     cancelId: 0,
@@ -325,7 +325,7 @@ async function killExistingServer(): Promise<void> {
 }
 
 /**
- * Starts the NodeTool backend server process.
+ * Starts the Wisa backend server process.
  * Spawns the Node.js-based TypeScript backend (packages/websocket/dist/server.js).
  */
 async function startServer(): Promise<void> {
@@ -656,7 +656,7 @@ async function initializeBackendServerNow(): Promise<void> {
     serverState.status = "starting";
     serverState.error = undefined;
     
-    // Check if there's an existing NodeTool server process from PID file
+    // Check if there's an existing Wisa server process from PID file
     let existingPid = await findExistingServerPid();
     if (shutdownRequested) {
       return;
@@ -671,7 +671,7 @@ async function initializeBackendServerNow(): Promise<void> {
       const portPid = findPidListeningOnPort(7777);
       if (portPid && portPid !== process.pid) {
         logMessage(
-          `Port 7777 is held by PID ${portPid} (not in the PID file); checking whether it is a NodeTool server...`
+          `Port 7777 is held by PID ${portPid} (not in the PID file); checking whether it is a Wisa server...`
         );
         existingPid = portPid;
       }
@@ -771,7 +771,7 @@ async function initializeBackendServerNow(): Promise<void> {
           // sit on 7777. Never kill a process we cannot identify; fall
           // through and let the port guard in startServer report it.
           logMessage(
-            `PID ${existingPid} on port 7777 does not answer /health; not a NodeTool server, leaving it alone`,
+            `PID ${existingPid} on port 7777 does not answer /health; not a Wisa server, leaving it alone`,
             "warn"
           );
           existingPid = null;
@@ -918,7 +918,7 @@ async function stopServerNow(): Promise<void> {
 
   try {
     if (backendWatchdog) {
-      logMessage("Stopping NodeTool server (watchdog)");
+      logMessage("Stopping Wisa server (watchdog)");
       await backendWatchdog.stopGracefully();
       backendWatchdog = null;
     }

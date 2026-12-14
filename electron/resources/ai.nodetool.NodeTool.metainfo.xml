@@ -3,11 +3,11 @@
   <id>ai.nodetool.NodeTool</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-only</project_license>
-  <name>Nodetool</name>
+  <name>Wisa</name>
   <summary>Visual Builder for AI Workflows and Agents</summary>
   <description>
     <p>
-      NodeTool is an open-source visual programming tool for building AI workflows. 
+      Wisa is an open-source visual programming tool for building AI workflows.
       Connect LLMs, real-time systems, build AI agents and generate media through a 
       drag-and-drop node interface.
     </p>
@@ -34,7 +34,7 @@
   <screenshots>
     <screenshot type="default">
       <image>https://raw.githubusercontent.com/nodetool-ai/nodetool/main/screen2.png</image>
-      <caption>Nodetool workflow editor interface</caption>
+      <caption>Wisa workflow editor interface</caption>
     </screenshot>
   </screenshots>
   <categories>

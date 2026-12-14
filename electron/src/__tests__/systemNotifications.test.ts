@@ -94,7 +94,7 @@ describe("showSystemNotification", () => {
     setWindows([]);
     expect(showSystemNotification({ body: "   " }, null)).toBe(false);
     expect(showSystemNotification({ body: "Done" }, null)).toBe(true);
-    expect(created[0].options.title).toBe("NodeTool");
+    expect(created[0].options.title).toBe("Wisa");
   });
 
   it("does nothing when the platform has no notifications", () => {

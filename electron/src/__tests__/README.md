@@ -1,6 +1,6 @@
 # Testing Electron Code
 
-This directory contains the Jest tests for the NodeTool Electron application. There is no Playwright suite in this workspace; browser-level end-to-end tests live in `web/`.
+This directory contains the Jest tests for the Wisa Electron application. There is no Playwright suite in this workspace; browser-level end-to-end tests live in `web/`.
 
 ## Testing Structure
 

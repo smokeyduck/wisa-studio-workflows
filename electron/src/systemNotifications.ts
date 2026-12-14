@@ -35,7 +35,7 @@ const clip = (value: unknown, max: number): string => {
   return trimmed.length > max ? `${trimmed.slice(0, max - 1)}…` : trimmed;
 };
 
-/** Whether any NodeTool window has keyboard focus. */
+/** Whether any Wisa window has keyboard focus. */
 export function isAnyAppWindowFocused(): boolean {
   return BrowserWindow.getAllWindows().some(
     (window) => !window.isDestroyed() && window.isFocused(),
@@ -72,7 +72,7 @@ export function showSystemNotification(
     return false;
   }
 
-  const title = clip(request.title, MAX_TITLE_LENGTH) || "NodeTool";
+  const title = clip(request.title, MAX_TITLE_LENGTH) || "Wisa";
   const tag =
     clip(request.tag, MAX_TAG_LENGTH) || `untagged-${++untaggedCount}`;
 

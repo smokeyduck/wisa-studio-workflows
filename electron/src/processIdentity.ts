@@ -47,7 +47,7 @@ export async function readProcessCommandLine(pid: number): Promise<string | null
 }
 
 /**
- * Whether `pid` is a NodeTool backend this app launched.
+ * Whether `pid` is a Wisa backend this app launched.
  *
  * A PID file outlives its process. After a crash or reboot the operating
  * system can hand the same PID to an unrelated program, so a PID read from

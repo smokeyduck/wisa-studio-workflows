@@ -1,6 +1,6 @@
-# Flatpak Manifest for NodeTool
+# Flatpak Manifest for Wisa
 # 
-# This manifest defines how to build NodeTool as a Flatpak application.
+# This manifest defines how to build Wisa as a Flatpak application.
 # It follows the requirements for independent CI workflow with:
 # - Explicit runtime and SDK declarations
 # - Pinned Electron and Node versions
@@ -24,7 +24,7 @@ build-options:
     x86_64: {}
 
 # Explicit permission declarations
-# These are the minimum required permissions for NodeTool to function
+# These are the minimum required permissions for Wisa to function
 finish-args:
   # Display protocols
   - --share=ipc
@@ -107,7 +107,7 @@ modules:
         only-arches:
           - x86_64
 
-  # Main NodeTool application
+  # Main Wisa application
   - name: nodetool
     buildsystem: simple
     build-options:

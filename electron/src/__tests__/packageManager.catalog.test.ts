@@ -46,7 +46,7 @@ describe('package catalog', () => {
     expect(repoIds).not.toContain('nodetool-ai/nodetool-wan2gp');
     expect(
       packages.find((p) => p.repo_id === 'nodetool-ai/nodetool-core')?.description
-    ).toContain('Essential NodeTool core nodes');
+    ).toContain('Essential Wisa core nodes');
   });
 
   test('lists no pack that is missing from PyPI', async () => {

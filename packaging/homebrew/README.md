@@ -1,6 +1,6 @@
 # Homebrew cask
 
-`nodetool` is the Homebrew cask for the NodeTool desktop app on macOS. It
+`nodetool` is the Homebrew cask for the Wisa desktop app on macOS. It
 installs the DMG attached to each stable GitHub Release and picks the arm64 or
 x64 build for the Mac it runs on. Once
 [Homebrew/homebrew-cask](https://github.com/Homebrew/homebrew-cask) accepts it,
@@ -110,5 +110,5 @@ packaging/homebrew/test-cask.sh /tmp/nodetool.rb 0.8.11
 ```
 
 `test-cask.sh` installs into `/Applications` and its `--zap` step deletes the
-NodeTool data directories listed above. Run it on a machine without NodeTool
+Wisa data directories listed above. Run it on a machine without Wisa
 data you want to keep.

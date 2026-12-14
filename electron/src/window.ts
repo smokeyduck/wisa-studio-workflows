@@ -74,7 +74,7 @@ function createWindow(): BrowserWindow {
   const splashPath = path.join("dist-web", "index.html");
   if (isElectronDevMode()) {
     const language = locale === "vi" ? "vi" : "en";
-    const title = translateDesktopMessage(locale, "Starting NodeTool...");
+    const title = translateDesktopMessage(locale, "Starting Wisa...");
     const splash = `<html lang="${language}"><meta charset="utf-8"><body style="margin:0;background:#111;color:#ddd;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;">${title}</body></html>`;
     window.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(splash)}`);
   } else if (locale === "vi") {
@@ -318,7 +318,7 @@ function handleActivation(): void {
   // Reuse the main window whenever one exists. On Windows and Linux a
   // minimized window still reports isVisible(), and a workflow window can be
   // open while the main window is closed, so counting visible windows left
-  // the tray's "Show NodeTool" doing nothing.
+  // the tray's "Show Wisa" doing nothing.
   const mainWindow = getMainWindow();
   if (!mainWindow || mainWindow.isDestroyed()) {
     createWindow();
@@ -364,7 +364,7 @@ function createCloudBrowserWindow(): BrowserWindow {
     width: 1400,
     height: 900,
     frame: true,
-    title: "NodeTool Cloud",
+    title: "Wisa Cloud",
     webPreferences: { ...secureWebPreferences, session: cloudWindowSession() },
   });
   window.setBackgroundColor("#111111");

@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Nodetool
+Name=Wisa
 Comment=Visual Builder for AI Workflows and Agents
 GenericName=AI Workflow Editor
 Exec=nodetool %U

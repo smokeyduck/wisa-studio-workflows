@@ -4,7 +4,7 @@
 
 > **Read [docs/DEVELOPMENT_STANDARDS.md §12 Electron Security](../../docs/DEVELOPMENT_STANDARDS.md#12-electron-security) first.** It is the canonical source for Electron security, IPC, sandboxing, and platform standards. The rules below are the area-specific overlay.
 
-Desktop application wrapping the NodeTool web UI with native capabilities (local file system, SQLite, Python/Conda integration).
+Desktop application wrapping the Wisa web UI with native capabilities (local file system, SQLite, Python/Conda integration).
 
 ## Prerequisites
 

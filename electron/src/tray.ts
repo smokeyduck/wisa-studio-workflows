@@ -17,9 +17,9 @@ let trayInstance: Electron.Tray | null = null;
 
 function formatNodeToolStatus(connected: boolean, port?: number): string {
   if (!connected) {
-    return t("NodeTool: Stopped");
+    return t("Wisa: Stopped");
   }
-  return port ? t("NodeTool: Running on {port}", { port }) : t("NodeTool: Running");
+  return port ? t("Wisa: Running on {port}", { port }) : t("Wisa: Running");
 }
 
 /**
@@ -63,7 +63,7 @@ export function cleanupTrayEvents(): void {
 }
 
 /**
- * Module for managing the system tray functionality of the NodeTool application.
+ * Module for managing the system tray functionality of the Wisa application.
  * Handles tray creation, menu updates, and tray-related events.
  * @module tray
  */
@@ -166,7 +166,7 @@ function setupWindowsTrayEvents(tray: Electron.Tray): void {
   });
 }
 
-/** Focuses the NodeTool window or creates a new one if none exists. */
+/** Focuses the Wisa window or creates a new one if none exists. */
 const focusNodeTool = handleActivation;
 
 /**
@@ -259,7 +259,7 @@ async function updateTrayMenu(): Promise<void> {
     },
     { type: "separator" },
     {
-      label: t("Show NodeTool"),
+      label: t("Show Wisa"),
       enabled: true,
       click: async () => focusNodeTool(),
     },
@@ -280,11 +280,11 @@ async function updateTrayMenu(): Promise<void> {
     },
     ...getCloseBehaviorMenuItems(settings),
     { type: "separator" },
-    { label: t("Quit NodeTool"), role: "quit" },
+    { label: t("Quit Wisa"), role: "quit" },
   ]);
 
   trayInstance.setContextMenu(contextMenu);
-  trayInstance.setToolTip(t("NodeTool Desktop"));
+  trayInstance.setToolTip("Wisa");
 }
 
 export { createTray };

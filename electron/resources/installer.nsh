@@ -20,5 +20,5 @@
   ;   - %APPDATA%\nodetool
   ;   - %LOCALAPPDATA%\nodetool
   ;   - %USERPROFILE%\.nodetool (if exists)
-  DetailPrint "Uninstalling Nodetool application files (user data preserved)"
+  DetailPrint "Uninstalling Wisa application files (user data preserved)"
 !macroend

@@ -473,7 +473,7 @@ describe("Auto-updater Module", () => {
 
       await downloadedHandler({ version: "1.2.3" });
 
-      const clickHandler = clickHandlers["NodeTool Update Ready"];
+      const clickHandler = clickHandlers["Wisa Update Ready"];
       expect(clickHandler).toBeDefined();
 
       clickHandler();

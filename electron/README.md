@@ -1,6 +1,6 @@
 # Electron Desktop App
 
-Electron wrapper that packages NodeTool as a desktop application. Bundles the web editor and adds native features: system tray, file access, auto-updates.
+Electron wrapper that packages Wisa as a desktop application. Bundles the web editor and adds native features: system tray, file access, auto-updates.
 
 **Key folders:**
 
@@ -19,7 +19,7 @@ For a network with a private certificate authority, launch the desktop app with
 `NODETOOL_EXTRA_CA_CERTS` pointing to a PEM certificate bundle. The app adds
 these authorities to its main-process TLS trust and passes the bundle to the
 backend as `NODE_EXTRA_CA_CERTS`. The hardened Electron fuse removes
-`NODE_EXTRA_CA_CERTS` before application code starts, so use the NodeTool setting
+`NODE_EXTRA_CA_CERTS` before application code starts, so use the Wisa setting
 for desktop launches. Certificate verification remains enabled.
 
 ```bash

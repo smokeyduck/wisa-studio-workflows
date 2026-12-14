@@ -1,5 +1,5 @@
 /**
- * Install / uninstall / list third-party NodeTool node packs in the
+ * Install / uninstall / list third-party Wisa node packs in the
  * Electron-managed install root (`<userData>/optional-node`).
  *
  * The embedded server already has this directory on its module path
@@ -101,7 +101,7 @@ async function runNpm(args: string[]): Promise<void> {
   const npm = resolveNpmInvocation();
   if (!npm) {
     throw new Error(
-      "npm not found. Reinstall the NodeTool environment to restore the bundled Node.js/npm runtime."
+      "npm not found. Reinstall the Wisa environment to restore the bundled Node.js/npm runtime."
     );
   }
   await ensureInstallRoot();
@@ -159,7 +159,7 @@ export async function installNodePack(
     if (record.mode === "unknown") {
       return {
         success: false,
-        message: t("Installed {spec} with lifecycle scripts disabled, but its manifest is not a supported NodeTool pack.", { spec }),
+        message: t("Installed {spec} with lifecycle scripts disabled, but its manifest is not a supported Wisa pack.", { spec }),
         installation
       };
     }
@@ -208,12 +208,12 @@ async function approveNodePack(name: string): Promise<NodePackActionResult> {
   const ledger = await readLedger();
   const recorded = ledger.packs[name];
   if (recorded === undefined) {
-    return { success: false, message: t("{name} was not installed by NodeTool, so there is no recorded artifact to verify.", { name }) };
+    return { success: false, message: t("{name} was not installed by Wisa, so there is no recorded artifact to verify.", { name }) };
   }
   if (recorded.mode === "unknown") {
     return {
       success: false,
-      message: t("{name} does not declare a supported NodeTool manifest. Trust cannot be granted to an unknown pack.", { name }),
+      message: t("{name} does not declare a supported Wisa manifest. Trust cannot be granted to an unknown pack.", { name }),
       installation: nodePackInstallStatus(recorded)
     };
   }

@@ -1,5 +1,5 @@
 /**
- * Enable/disable the built-in node packs that ship with NodeTool.
+ * Enable/disable the built-in node packs that ship with Wisa.
  *
  * Packs are opt-in: only those marked `defaultEnabled` (or `required`) in the
  * catalog load on a fresh install. The user's explicit choices are persisted

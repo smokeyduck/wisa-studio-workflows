@@ -405,7 +405,7 @@ describe("fileExplorer", () => {
       const result = await openSystemDirectory("installation");
 
       expect(result.status).toBe("error");
-      expect(result.message).toContain("Nodetool installation directory is not available");
+      expect(result.message).toContain("Wisa installation directory is not available");
     });
 
     it("should return error when logs directory is unavailable", async () => {
@@ -413,7 +413,7 @@ describe("fileExplorer", () => {
       const result = await openSystemDirectory("logs");
 
       expect(result.status).toBe("error");
-      expect(result.message).toContain("Nodetool logs directory is not available");
+      expect(result.message).toContain("Wisa logs directory is not available");
     });
 
     it("should handle shell.openPath errors", async () => {

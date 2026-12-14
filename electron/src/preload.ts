@@ -1,5 +1,5 @@
 /**
- * Preload Script for NodeTool Electron Application
+ * Preload Script for Wisa Electron Application
  *
  * This script serves as a secure bridge between the renderer process and the main process.
  * It exposes a single, namespaced API via contextBridge that follows SDK design principles:
@@ -695,7 +695,7 @@ const api = {
     getInstallDir: () =>
       ipcRenderer.invoke(IpcChannels.NODE_PACK_GET_INSTALL_DIR),
 
-    /** List the built-in packs that ship with NodeTool and their enabled state. */
+    /** List the built-in packs that ship with Wisa and their enabled state. */
     listBuiltin: () => ipcRenderer.invoke(IpcChannels.BUILTIN_PACK_LIST),
 
     /** Enable or disable a built-in pack. Takes effect on the next server restart. */
@@ -948,7 +948,7 @@ const api = {
   // mcp: Model Context Protocol bundle install (Claude Desktop)
   // ============================================================================
   mcp: {
-    /** Install the bundled NodeTool `.mcpb` into Claude Desktop. */
+    /** Install the bundled Wisa `.mcpb` into Claude Desktop. */
     installBundle: () => ipcRenderer.invoke(IpcChannels.MCP_INSTALL_BUNDLE),
   },
 

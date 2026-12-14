@@ -26,7 +26,7 @@ it("matches the first supported system language without persisting a clean profi
   expect(updateSetting).not.toHaveBeenCalled();
   expect(getDesktopDisplayLocale()).toBe("vi");
   expect(desktopRoleLabel("Copy")).toEqual({ label: "Sao chép" });
-  expect(formatDesktopText("NodeTool: Running on {port}", { port: 7777 })).toBe("NodeTool: Đang chạy ở cổng 7777");
+  expect(formatDesktopText("Wisa: Running on {port}", { port: 7777 })).toBe("Wisa: Đang chạy ở cổng 7777");
 });
 
 it("preserves manual English and Vietnamese across system changes and re-enables auto", () => {

@@ -23,6 +23,7 @@
  * - Provides error handling and logging infrastructure
  */
 
+import "./appBrand";
 import {
   app,
   dialog,
@@ -578,9 +579,9 @@ app.on("window-all-closed", async () => {
   // Show dialog to ask user
   const result = await dialog.showMessageBox({
     type: "question",
-    title: t("Close NodeTool"),
+    title: t("Close Wisa"),
     message: t("What would you like to do?"),
-    detail: t("NodeTool can continue running in the background to keep services available."),
+    detail: t("Wisa can continue running in the background to keep services available."),
     buttons: [t("Quit"), t("Keep Running in Background")],
     defaultId: 1,
     cancelId: 1,

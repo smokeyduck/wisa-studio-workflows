@@ -303,10 +303,10 @@ describe("nodePackManager", () => {
       discoverSandboxPack.mockReturnValue(undefined);
     }
 
-    it("rejects a pack NodeTool never installed", async () => {
+    it("rejects a pack Wisa never installed", async () => {
       const result = await trustNodePack("@scope/pkg");
       expect(result.success).toBe(false);
-      expect(result.message).toContain("was not installed by NodeTool");
+      expect(result.message).toContain("was not installed by Wisa");
       expect(spawn).not.toHaveBeenCalled();
     });
 

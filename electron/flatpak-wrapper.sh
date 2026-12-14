@@ -1,5 +1,5 @@
 #!/bin/bash
-# Flatpak wrapper script for NodeTool
+# Flatpak wrapper script for Wisa
 # Launches the packaged Electron app (electron-builder's linux-unpacked layout,
 # installed to /app/nodetool). zypak-wrapper comes from
 # org.electronjs.Electron2.BaseApp and lets Chromium's sandbox run inside the

@@ -114,29 +114,29 @@ test("a native app's daemon holding writer.lock gets a dialog that names it", as
   const server = load();
 
   await expect(server.initializeBackendServer()).rejects.toThrow(
-    "Another NodeTool app, such as NodeTool Timeline, has this data folder open."
+    "Another Wisa app, such as Wisa Timeline, has this data folder open."
   );
 
   const options = dialogOptions();
   expect(options.title).toBe("Data Folder in Use");
-  expect(options.message).toBe("Another NodeTool app, such as NodeTool Timeline, has this data folder open.");
-  expect(options.detail).toContain("Quit the other NodeTool apps, wait about 30 seconds, then try again.");
+  expect(options.message).toBe("Another Wisa app, such as Wisa Timeline, has this data folder open.");
+  expect(options.detail).toContain("Quit the other Wisa apps, wait about 30 seconds, then try again.");
   expect(options.detail).toContain(path.dirname(lockPath));
   const { emitServerError } = require("../events");
   expect(emitServerError).toHaveBeenCalledWith(
-    "Another NodeTool app, such as NodeTool Timeline, has this data folder open. " +
-      "Quit the other NodeTool apps, wait about 30 seconds, then try again."
+    "Another Wisa app, such as Wisa Timeline, has this data folder open. " +
+      "Quit the other Wisa apps, wait about 30 seconds, then try again."
   );
   const { serverState } = require("../state");
   expect(serverState.status).toBe("error");
 });
 
-test("another NodeTool server holding writer.lock is named with its process ID", async () => {
+test("another Wisa server holding writer.lock is named with its process ID", async () => {
   backendPrints(formatWriterLockBusySignal({ lockPath, holder: { pid: 4321, appName: "nodetool-server" } }));
   const server = load();
 
   await expect(server.initializeBackendServer()).rejects.toThrow(
-    "Another NodeTool server has this data folder open."
+    "Another Wisa server has this data folder open."
   );
 
   expect(dialogOptions().detail).toContain("Stop the server with process ID 4321, then try again.");
@@ -242,7 +242,7 @@ test("NODETOOL_DAEMON=0 skips bundled NODETOOL_DAEMON_PATH and preserves writer.
 
     const server = load();
     await expect(server.initializeBackendServer()).rejects.toThrow(
-      "Another NodeTool server has this data folder open."
+      "Another Wisa server has this data folder open."
     );
     expect(capturedEnv?.NODETOOL_DAEMON_PATH).toBeUndefined();
     expect(dialogOptions().detail).toContain("Stop the server with process ID 4321, then try again.");

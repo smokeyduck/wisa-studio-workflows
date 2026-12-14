@@ -5,7 +5,7 @@ import { logMessage } from "./logger";
 import type { McpBundleInstallResult } from "./types.d";
 
 /**
- * Path to the NodeTool MCP bundle (`nodetool.mcpb`) shipped with the app.
+ * Path to the Wisa MCP bundle (`nodetool.mcpb`) shipped with the app.
  *
  * Packaged builds carry it as an extra resource (see electron-builder.json).
  * In dev it resolves to the repo's `dist/nodetool.mcpb`, which `npm run

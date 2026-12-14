@@ -25,7 +25,7 @@ let quittingForUpdate = false;
 /**
  * Auto-updater Module
  *
- * This module handles automatic updates for the Nodetool application using electron-updater.
+ * This module handles automatic updates for the Wisa application using electron-updater.
  * It connects to GitHub releases to check for and download new versions of the application.
  *
  * Key Features:
@@ -251,7 +251,7 @@ function setupAutoUpdaterEvents(): void {
 
       if (Notification.isSupported()) {
         const notification = new Notification({
-          title: t("NodeTool Update Available"),
+          title: t("Wisa Update Available"),
           body: t("Version {version} is available. Downloading in the background...", { version: info.version }),
         });
         notification.on("click", () => {
@@ -309,7 +309,7 @@ function setupAutoUpdaterEvents(): void {
       // Show native notification
       if (Notification.isSupported()) {
         const notification = new Notification({
-          title: t("NodeTool Update Ready"),
+          title: t("Wisa Update Ready"),
           body: t("Version {version} has been downloaded. Click to restart and install.", { version: info.version }),
         });
         notification.on("click", () => {

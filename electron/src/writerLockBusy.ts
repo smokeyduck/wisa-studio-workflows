@@ -26,24 +26,24 @@ function holderText(locale: string, appName: string | undefined, pid: number | u
     case "nodetool-daemon":
       // The daemon serves every native app and leaves 30 seconds after its last client.
       return {
-        message: t("Another NodeTool app, such as NodeTool Timeline, has this data folder open."),
-        action: t("Quit the other NodeTool apps, wait about 30 seconds, then try again."),
+        message: t("Another Wisa app, such as Wisa Timeline, has this data folder open."),
+        action: t("Quit the other Wisa apps, wait about 30 seconds, then try again."),
       };
     case "nodetool-timeline":
       return {
-        message: t("NodeTool Timeline has this data folder open."),
-        action: t("Quit NodeTool Timeline, then try again."),
+        message: t("Wisa Timeline has this data folder open."),
+        action: t("Quit Wisa Timeline, then try again."),
       };
     case "nodetool-server":
       return {
-        message: t("Another NodeTool server has this data folder open."),
+        message: t("Another Wisa server has this data folder open."),
         action: pid
           ? t("Stop the server with process ID {pid}, then try again.", { pid })
-          : t("Stop the other NodeTool server, then try again."),
+          : t("Stop the other Wisa server, then try again."),
       };
     case "nodetool-cli":
       return {
-        message: t("A NodeTool command has this data folder open."),
+        message: t("A Wisa command has this data folder open."),
         action: t("Wait for the command to finish, or stop it, then try again."),
       };
     case undefined:

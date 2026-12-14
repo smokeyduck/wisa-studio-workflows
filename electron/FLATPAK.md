@@ -1,8 +1,8 @@
-# Flatpak Support for Nodetool
+# Flatpak Support for Wisa
 
 ## Overview
 
-Nodetool can be packaged and distributed as a Flatpak application for Linux systems. Flatpak provides a sandboxed environment with consistent dependencies across different Linux distributions.
+Wisa can be packaged and distributed as a Flatpak application for Linux systems. Flatpak provides a sandboxed environment with consistent dependencies across different Linux distributions.
 
 **Important**: As of the latest release, Flatpak builds are **independent from the main release workflow** and are built through a dedicated CI pipeline that does not block releases.
 
@@ -110,7 +110,7 @@ The manifest explicitly declares minimum required permissions:
 
 ### Build Process
 
-The manifest builds NodeTool from source:
+The manifest builds Wisa from source:
 
 1. Checks out the repository
 2. Installs workspace dependencies from the monorepo root (`npm ci`)

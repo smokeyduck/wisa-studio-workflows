@@ -37,7 +37,7 @@ export const DEFAULT_VAULT_ID = "default";
 /** Display name of the built-in default vault. */
 const DEFAULT_VAULT_NAME = "Default";
 
-/** Directory (under the Nodetool data dir) that holds non-default vault data. */
+/** Directory (under the Wisa data dir) that holds non-default vault data. */
 const VAULTS_DIRNAME = "vaults";
 
 const MAX_NAME_LENGTH = 100;

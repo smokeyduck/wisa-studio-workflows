@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=NodeTool
+Name=Wisa
 GenericName=AI Workflow Editor
 Comment=Visual builder for AI workflows and agents
 Exec=nodetool %U

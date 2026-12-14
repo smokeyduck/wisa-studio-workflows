@@ -319,13 +319,13 @@ describe("preload contract", () => {
   test("notifications.show routes to the notification channel with string fields only", () => {
     jest.mocked(electronMock.ipcRenderer.invoke).mockClear();
 
-    api.notifications.show({ title: "NodeTool", body: "Run finished", tag: "run-1" });
+    api.notifications.show({ title: "Wisa", body: "Run finished", tag: "run-1" });
     api.notifications.show({ body: 42, title: { evil: true } } as never);
 
     expect(jest.mocked(electronMock.ipcRenderer.invoke).mock.calls).toEqual([
       [
         IpcChannels.SYSTEM_NOTIFICATION_SHOW,
-        { title: "NodeTool", body: "Run finished", tag: "run-1", silent: false },
+        { title: "Wisa", body: "Run finished", tag: "run-1", silent: false },
       ],
       [
         IpcChannels.SYSTEM_NOTIFICATION_SHOW,

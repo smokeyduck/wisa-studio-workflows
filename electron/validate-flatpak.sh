@@ -4,7 +4,7 @@
 
 set -e
 
-echo "🔍 Validating Flatpak configuration for Nodetool..."
+echo "🔍 Validating Flatpak configuration for Wisa..."
 echo ""
 
 # Check if we're in the electron directory

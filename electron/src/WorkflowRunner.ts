@@ -265,7 +265,7 @@ export const createWorkflowRunner = () =>
       const notificationWithId = { ...notification, id };
 
       new Notification({
-        title: "Nodetool",
+        title: "Wisa",
         body: notification.content,
         silent: false,
         urgency: notification.type === "error" ? "critical" : "normal",

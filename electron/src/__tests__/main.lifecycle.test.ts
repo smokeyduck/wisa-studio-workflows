@@ -11,6 +11,7 @@
 const electronMock = jest.requireActual("../__mocks__/electron");
 
 jest.mock("electron", () => electronMock);
+jest.mock("../appBrand", () => ({}));
 
 jest.mock("../logger", () => ({
   logMessage: jest.fn(),

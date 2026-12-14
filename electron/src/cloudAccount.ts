@@ -541,7 +541,7 @@ export class CloudAccount {
         ...UNAVAILABLE,
         available: false,
         serverOrigin: this.origin ?? "",
-        message: "Cloud sign-in stopped working. Restart NodeTool to try again.",
+        message: "Cloud sign-in stopped working. Restart Wisa to try again.",
       });
       return;
     }

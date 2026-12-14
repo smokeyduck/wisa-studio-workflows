@@ -101,17 +101,17 @@ const sendMenuEvent = (event: { type: string }) => {
 const buildMenu = () => {
   const menu = Menu.buildFromTemplate([
     {
-      label: process.platform === "darwin" ? "NodeTool" : "",
+      label: process.platform === "darwin" ? "Wisa" : "",
       submenu: [
-        { role: "about", ...desktopRoleLabel("About NodeTool") },
+        { role: "about", ...desktopRoleLabel("About Wisa") },
         { type: "separator" },
         { role: "services", ...desktopRoleLabel("Services") },
         { type: "separator" },
-        { role: "hide", ...desktopRoleLabel("Hide NodeTool") },
+        { role: "hide", ...desktopRoleLabel("Hide Wisa") },
         { role: "hideOthers", ...desktopRoleLabel("Hide Others") },
         { role: "unhide", ...desktopRoleLabel("Show All") },
         { type: "separator" },
-        { role: "quit", ...desktopRoleLabel("Quit NodeTool") },
+        { role: "quit", ...desktopRoleLabel("Quit Wisa") },
       ],
     },
     {
@@ -375,7 +375,7 @@ async function showSystemInfoDialog(): Promise<void> {
   try {
     const info = await getSystemInfo();
     
-    const message = `NodeTool ${info.appVersion}
+    const message = `Wisa ${info.appVersion}
 
 ${t("Application")}
   Electron: ${info.electronVersion}
@@ -400,7 +400,7 @@ ${t("Features & Versions")}
     const dialogOptions = {
       type: "info" as const,
       title: t("System Information"),
-      message: `NodeTool ${info.appVersion}`,
+      message: `Wisa ${info.appVersion}`,
       detail: message,
       buttons: [t("OK"), t("Copy to Clipboard")],
     };
