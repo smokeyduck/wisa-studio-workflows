@@ -7,7 +7,7 @@
 
 import type { PermissionMode } from "./chat-socket.js";
 
-/** Base URL of the NodeTool server the chat panel talks to. */
+/** Base URL of the Wisa server the chat panel talks to. */
 export const STORAGE_KEY_API_BASE_URL = "nodetool_api_base_url";
 
 /** Bearer token for servers that enforce auth. Empty for a local server. */
@@ -96,7 +96,7 @@ export function normalizeBaseUrl(raw: string): string {
  * Whether the extension may call this server at all.
  *
  * A cross-origin `fetch` from an extension page is CORS-checked unless the
- * host is in `host_permissions` — the NodeTool server sends no
+ * host is in `host_permissions` — the Wisa server sends no
  * `Access-Control-Allow-Origin` for a `chrome-extension://` origin, so a host
  * outside the grant fails every request. `localhost`, `127.0.0.1` and any
  * HTTPS host ship in the manifest; anything else (a LAN box over plain HTTP)

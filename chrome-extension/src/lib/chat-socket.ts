@@ -1,5 +1,5 @@
 /**
- * ChatSocket — typed wrapper around the unified NodeTool chat WebSocket.
+ * ChatSocket — typed wrapper around the unified Wisa chat WebSocket.
  *
  * This file is a **mirror** of `packages/sdk/src/chat.ts`. The extension lives
  * outside the npm workspace and cannot import from `packages/`, so the two are

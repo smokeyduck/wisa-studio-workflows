@@ -98,7 +98,7 @@ interface StreamingTurn {
 /** How long to wait for a `done` chunk before releasing the composer. */
 const TURN_TIMEOUT_MS = 5 * 60 * 1000;
 
-const CHROME_PAGE_SYSTEM_PROMPT = `This chat is open in the NodeTool Chrome extension beside the user's active tab. When the user refers to the current page or asks you to interact with it, call browser_status first. If its transport is not "extension", call browser_restart with transport "extension", then use browser_view and the other browser_* tools. Do not substitute the generic browser fetch tool because it cannot access the user's signed-in Chrome session.`;
+const CHROME_PAGE_SYSTEM_PROMPT = `This chat is open in the Wisa Chrome extension beside the user's active tab. When the user refers to the current page or asks you to interact with it, call browser_status first. If its transport is not "extension", call browser_restart with transport "extension", then use browser_view and the other browser_* tools. Do not substitute the generic browser fetch tool because it cannot access the user's signed-in Chrome session.`;
 
 export function App() {
   const queryClient = useQueryClient();

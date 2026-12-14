@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Nodetool Chrome extension (MV3): a side-panel chat UI for a Nodetool server, plus a thin CDP relay between the user's logged-in Chrome and that server's live browser agent.",
+  "description": "Wisa Chrome extension (MV3): a side-panel chat UI for a Wisa server, plus a thin CDP relay between the user's logged-in Chrome and that server's live browser agent.",
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",

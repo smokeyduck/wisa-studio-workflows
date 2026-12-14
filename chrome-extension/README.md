@@ -1,9 +1,9 @@
-# Nodetool Chrome Extension
+# Wisa Chrome Extension
 
 A Manifest V3 extension with two surfaces:
 
-- **Chat side panel** — the Nodetool chat UI in Chrome's side panel, talking to
-  your Nodetool server over the same `/trpc` and `/ws` endpoints the web app
+- **Chat side panel** — the Wisa chat UI in Chrome's side panel, talking to
+  your Wisa server over the same `/trpc` and `/ws` endpoints the web app
   uses. Chat only: no media generation modes, no workflow editing.
 - **CDP proxy** — a thin relay between the user's logged-in Chrome and the
   server's live browser agent, over the Chrome DevTools Protocol.
@@ -70,7 +70,7 @@ streams, so treating that frame as the end of the turn drops the answer that
 follows. `web/src/core/chat/chatProtocol.ts` uses `done` for the same reason.
 
 **The server host must match `host_permissions`.** A cross-origin `fetch` from
-an extension page is CORS-checked, and the Nodetool server sends no
+an extension page is CORS-checked, and the Wisa server sends no
 `Access-Control-Allow-Origin` for a `chrome-extension://` origin — so a host
 outside the manifest's grant fails every request while the WebSocket, which is
 not CORS-gated, still connects. `localhost`, `127.0.0.1` and any HTTPS host

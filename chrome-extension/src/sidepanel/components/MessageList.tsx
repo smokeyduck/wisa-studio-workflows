@@ -218,9 +218,9 @@ function EmptyState({ onStarter }: { onStarter?: (text: string) => void }) {
   return (
     <div className="empty-state">
       <div>
-        <h2 className="empty-state__title">Ask NodeTool</h2>
+        <h2 className="empty-state__title">Ask Wisa</h2>
         <p className="empty-state__body">
-          Pick a model and start a conversation. The agent runs on your NodeTool
+          Pick a model and start a conversation. The agent runs on your Wisa
           server with the same tools as the desktop app, and can read the tab
           beside this panel.
         </p>

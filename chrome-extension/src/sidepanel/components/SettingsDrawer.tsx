@@ -1,5 +1,5 @@
 /**
- * Server settings: which NodeTool server the panel talks to, and the token it
+ * Server settings: which Wisa server the panel talks to, and the token it
  * presents. A server reached over loopback needs no token — it maps the
  * request to the local user — so the field stays empty for a local install.
  */
@@ -41,7 +41,7 @@ export function SettingsDrawer({
       <div className="drawer__body">
         <div className="field">
           <label className="field__label" htmlFor="api-base-url">
-            NodeTool server URL
+            Wisa server URL
           </label>
           <input
             id="api-base-url"

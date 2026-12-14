@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Nodetool",
+  "name": "Wisa",
   "version": "2.1.0",
-  "description": "Chat with your Nodetool agent, and let local Nodetool clients drive your logged-in Chrome over the Chrome DevTools Protocol.",
+  "description": "Chat with your Wisa agent, and let local Wisa clients drive your logged-in Chrome over the Chrome DevTools Protocol.",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",

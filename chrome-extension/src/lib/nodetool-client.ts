@@ -1,5 +1,5 @@
 /**
- * NodeTool server client for the side panel.
+ * Wisa server client for the side panel.
  *
  * A trimmed mirror of `packages/sdk/src/client.ts`. The SDK builds its tRPC
  * caller with `@trpc/client` and types it against `AppRouter` from

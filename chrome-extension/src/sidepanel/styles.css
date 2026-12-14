@@ -1,7 +1,7 @@
 /*
  * Side-panel chat styling.
  *
- * The token values mirror NodeTool's design system (docs/DESIGN.md) and dark
+ * The token values mirror Wisa's design system (docs/DESIGN.md) and dark
  * palette (web/src/components/themes/paletteDark.ts) so the panel reads as the
  * same product as the web chat. The extension cannot import the MUI theme or
  * `ui_primitives`, so the tokens are declared here as the CSS custom

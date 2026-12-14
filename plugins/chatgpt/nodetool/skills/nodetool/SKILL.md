@@ -1,13 +1,13 @@
 ---
 name: nodetool
-description: Use the NodeTool MCP server to build, validate, run, and debug visual AI workflows, and to work with assets, collections, and jobs. Use when the user mentions NodeTool or asks for a workflow graph, a node, or a media generation run on their NodeTool server.
+description: Use the Wisa MCP server to build, validate, run, and debug visual AI workflows, and to work with assets, collections, and jobs. Use when the user mentions Wisa or asks for a workflow graph, a node, or a media generation run on their Wisa server.
 ---
 
-# NodeTool
+# Wisa
 
-The NodeTool MCP server exposes one action tool, `execute_code`, plus a few
+The Wisa MCP server exposes one action tool, `execute_code`, plus a few
 direct tools. Write JavaScript for `execute_code`. The code runs in a sandbox
-and reaches NodeTool through the `nodetool.*` object model.
+and reaches Wisa through the `nodetool.*` object model.
 
 ## Find what exists first
 

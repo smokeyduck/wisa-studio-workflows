@@ -225,7 +225,7 @@ export function ModelPicker({
             {flat.length === 0 && (
               <p className="model-picker__empty">
                 {models.length === 0
-                  ? "No language models available. Add a provider API key in NodeTool, or start the server with NODETOOL_ENABLE_FAKE_PROVIDER=1."
+                  ? "No language models available. Add a provider API key in Wisa, or start the server with NODETOOL_ENABLE_FAKE_PROVIDER=1."
                   : "No models match your search."}
               </p>
             )}

@@ -1,7 +1,7 @@
 /**
  * CDP relay: the heart of the thin proxy.
  *
- * Maintains a native messaging port to the Nodetool native host (see
+ * Maintains a native messaging port to the Wisa native host (see
  * `packages/browser/src/extension/native-host.ts`). The host exposes a local
  * unix socket, so the backend and the CLI reach this relay with no server in
  * between. When the user explicitly attaches a tab, the relay bridges JSON wire

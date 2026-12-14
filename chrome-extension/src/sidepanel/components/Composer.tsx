@@ -85,7 +85,7 @@ export function Composer({
           disabled={disabled}
           aria-label="Message"
           placeholder={
-            disabled ? "Connecting…" : "Message NodeTool… (Enter to send)"
+            disabled ? "Connecting…" : "Message Wisa… (Enter to send)"
           }
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {

@@ -1,4 +1,4 @@
-# NodeTool plugin for ChatGPT and Codex
+# Wisa plugin for ChatGPT and Codex
 
 `nodetool/` is a plugin package in the portable Agent Plugins layout that
 [OpenAI plugins](https://developers.openai.com/plugins/build/plugins) read:
@@ -7,10 +7,10 @@
 |---|---|
 | `plugin.json` | Manifest and the `extensions.com.openai` listing metadata |
 | `mcp.json` | Bundled MCP server, `https://api.nodetool.ai/mcp` |
-| `skills/nodetool/SKILL.md` | Instructions for using the NodeTool tools |
+| `skills/nodetool/SKILL.md` | Instructions for using the Wisa tools |
 | `assets/` | Composer icon and logo |
 
-The plugin carries no code. It points ChatGPT at the NodeTool MCP endpoint,
+The plugin carries no code. It points ChatGPT at the Wisa MCP endpoint,
 which authenticates with OAuth and binds the signed-in user. See
 [MCP on a production server](../../docs/mcp-production.md).
 
@@ -33,7 +33,7 @@ with the source path `./plugins/chatgpt/nodetool`.
 1. In ChatGPT, open Settings, Security and login, and turn on Developer mode.
 2. Add this repository as a local marketplace. In Codex the command is
    `codex plugin marketplace add .` from the repository root.
-3. Install NodeTool from the Plugins Directory and complete the OAuth consent.
+3. Install Wisa from the Plugins Directory and complete the OAuth consent.
 4. Start a new conversation and ask it to list workflows. Confirm the
    `nodetool` skill loaded, then confirm one run creates one job.
 
@@ -56,7 +56,7 @@ is not affected.
    exist in this repository.
 2. The [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines#tool-independence-and-exposure)
    require each operation to be exposed individually with its own schema and
-   annotations. They prohibit discovery plus a generic executor. The NodeTool
+   annotations. They prohibit discovery plus a generic executor. The Wisa
    MCP server exposes `execute_code` and a small direct set, and the skill tells
    the model to use `nodetool.searchTools`. This package stays private until
    the server exposes the supported operations individually.
