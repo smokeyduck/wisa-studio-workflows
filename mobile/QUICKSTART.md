@@ -1,8 +1,8 @@
-# Quick Start Guide for NodeTool Mobile App
+# Quick Start Guide for Wisa Mobile App
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) → **Mobile Quick Start**
 
-This guide will help you get the NodeTool mobile app running on your device.
+This guide will help you get the Wisa mobile app running on your device.
 
 ## Prerequisites
 
@@ -20,9 +20,9 @@ cd mobile
 npm install
 ```
 
-### 2. Start NodeTool Server
+### 2. Start Wisa Server
 
-Make sure your NodeTool server is running. From the root directory:
+Make sure your Wisa server is running. From the root directory:
 
 ```bash
 # If not already set up
@@ -198,13 +198,13 @@ See [Expo documentation](https://docs.expo.dev/build/introduction/) for:
 ## Next Steps
 
 - Explore different mini apps
-- Create your own workflows in NodeTool
+- Create your own workflows in Wisa
 - Share workflows with your team
 - Build custom nodes for your use case
 
 ## Support
 
 For issues specific to:
-- NodeTool server: See main [README.md](../README.md)
+- Wisa server: See main [README.md](../README.md)
 - Mobile app: Open an issue on GitHub
 - Expo platform: Visit [Expo documentation](https://docs.expo.dev/)

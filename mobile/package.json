@@ -1,7 +1,7 @@
 {
   "name": "nodetool-mobile",
   "version": "0.8.21",
-  "description": "React Native mobile app for NodeTool Mini Apps",
+  "description": "React Native mobile app for Wisa Mini Apps",
   "main": "index.ts",
   "scripts": {
     "start": "expo start",

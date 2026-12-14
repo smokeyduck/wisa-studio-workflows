@@ -475,7 +475,7 @@ describe("CameraCapture", () => {
     expect(cameraMock.launchCameraAsync).not.toHaveBeenCalled();
     expect(
       screen.getByText(
-        "Camera access is off for NodeTool. Turn it on in Settings, or pick an existing clip."
+        "Camera access is off for Wisa. Turn it on in Settings, or pick an existing clip."
       )
     ).toBeTruthy();
 

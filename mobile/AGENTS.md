@@ -7,7 +7,7 @@
 > area-specific overlay for `mobile/`. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full
 > component/data-flow breakdown.
 
-React Native / Expo app for running NodeTool mini apps and AI chat from a phone.
+React Native / Expo app for running Wisa mini apps and AI chat from a phone.
 
 ## Scope
 

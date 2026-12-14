@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document defines the requirements for implementing a Chat screen in the NodeTool mobile app (React Native). The implementation ports the existing web chat functionality while adapting it to React Native best practices.
+This document defines the requirements for implementing a Chat screen in the Wisa mobile app (React Native). The implementation ports the existing web chat functionality while adapting it to React Native best practices.
 
 ## Executive Summary
 

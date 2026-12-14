@@ -112,7 +112,7 @@ const ApplicationAppView: React.FC<ApplicationAppViewProps> = ({
         ) : null}
         {document.recipe && document.operations.some((operation) => operation.target?.kind === "script") ? (
           <Text accessibilityRole="alert" style={[styles.errorText, { color: colors.text }]}>
-            Open this Recipe in NodeTool on the web or desktop. Mobile cannot run its production steps or edit the finished Timeline yet.
+            Open this Recipe in Wisa on the web or desktop. Mobile cannot run its production steps or edit the finished Timeline yet.
           </Text>
         ) : (
           <>

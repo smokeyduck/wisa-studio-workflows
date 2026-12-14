@@ -235,7 +235,7 @@ describe("a widget mobile does not render", () => {
     );
     expect(
       await screen.findByText(
-        "HologramViewer opens in the NodeTool desktop or web app."
+        "HologramViewer opens in the Wisa desktop or web app."
       )
     ).toBeTruthy();
   });
@@ -254,7 +254,7 @@ describe("a widget mobile does not render", () => {
     });
     expect(await screen.findByText("Still here")).toBeTruthy();
     expect(
-      screen.getByText("HologramViewer opens in the NodeTool desktop or web app.")
+      screen.getByText("HologramViewer opens in the Wisa desktop or web app.")
     ).toBeTruthy();
   });
 });

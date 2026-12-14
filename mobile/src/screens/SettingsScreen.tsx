@@ -62,7 +62,7 @@ function connectionStatusMessage(status: ServerDiagnosticStatus): string {
     case 'unauthorized':
       return 'The server is reachable, but it rejected the current session. Sign in or use a valid server account.';
     case 'incompatible':
-      return 'The host responded, but it is not a compatible NodeTool server.';
+      return 'The host responded, but it is not a compatible Wisa server.';
     case 'ready':
       return 'The server is ready.';
   }
@@ -151,7 +151,7 @@ export default function SettingsScreen() {
     const trimmed = apiHost.trim();
 
     if (!trimmed) {
-      Alert.alert('Error', 'Enter the address of your NodeTool server.');
+      Alert.alert('Error', 'Enter the address of your Wisa server.');
       return;
     }
 
@@ -178,7 +178,7 @@ export default function SettingsScreen() {
     const trimmed = apiHost.trim();
 
     if (!trimmed) {
-      Alert.alert('Error', 'Enter the address of your NodeTool server.');
+      Alert.alert('Error', 'Enter the address of your Wisa server.');
       return;
     }
 
@@ -270,7 +270,7 @@ export default function SettingsScreen() {
         return (
           <View style={styles.buttonContent}>
             <Ionicons name="server-outline" size={18} color={colors.error} style={styles.buttonIcon} />
-            <Text style={[styles.buttonText, { color: colors.error }]}>Not a NodeTool server</Text>
+            <Text style={[styles.buttonText, { color: colors.error }]}>Not a Wisa server</Text>
           </View>
         );
       case 'network-error':
@@ -370,7 +370,7 @@ export default function SettingsScreen() {
           accessibilityLabel="API host URL"
         />
         <Text style={[styles.hint, { color: colors.textSecondary }]}>
-          The NodeTool server this phone talks to, for example http://your-ip:7777.
+          The Wisa server this phone talks to, for example http://your-ip:7777.
         </Text>
 
         <TouchableOpacity
@@ -439,7 +439,7 @@ export default function SettingsScreen() {
           style={[styles.listRow, styles.listRowLast]}
           onPress={() => Linking.openURL('https://github.com/nodetool-ai/nodetool')}
           accessibilityRole="link"
-          accessibilityLabel="Open NodeTool on GitHub"
+          accessibilityLabel="Open Wisa on GitHub"
         >
           <Text style={[styles.listLabel, { color: colors.text }]}>Source code</Text>
           <View style={styles.listLink}>

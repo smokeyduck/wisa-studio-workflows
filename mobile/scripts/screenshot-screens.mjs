@@ -3,7 +3,7 @@
  * Screenshot every mobile screen through the Expo web build.
  *
  * Prerequisites (the script checks both and exits with instructions if missing):
- *   1. A NodeTool API server on http://localhost:7777  (`npm run dev:server`)
+ *   1. A Wisa API server on http://localhost:7777  (`npm run dev:server`)
  *   2. The Expo web dev server on http://localhost:8081 (`npm --prefix mobile run web`)
  *
  * Auth: `App.tsx` treats an unconfigured Supabase as "logged in" (see

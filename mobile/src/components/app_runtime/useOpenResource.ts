@@ -28,7 +28,7 @@ export type OpenResource = (ref: OpenableRef, name?: string) => boolean;
 
 /** The inline note a caller shows when `OpenResource` answers `false`. */
 export const OPENS_ON_DESKTOP_MESSAGE =
-  "This document opens in the NodeTool desktop or web app.";
+  "This document opens in the Wisa desktop or web app.";
 
 export const useOpenResource = (): OpenResource => {
   const navigation =

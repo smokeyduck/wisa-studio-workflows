@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "NodeTool",
+    "name": "Wisa",
     "slug": "nodetool",
     "version": "1.0.0",
     "scheme": "nodetool",
@@ -24,9 +24,9 @@
             ]
           }
         ],
-        "NSSpeechRecognitionUsageDescription": "NodeTool transcribes your speech on-device to fill the chat composer.",
-        "NSMicrophoneUsageDescription": "NodeTool uses the microphone so you can dictate messages to the assistant.",
-        "NSCameraUsageDescription": "NodeTool uses the camera so a Mini App can record video you feed to a workflow."
+        "NSSpeechRecognitionUsageDescription": "Wisa transcribes your speech on-device to fill the chat composer.",
+        "NSMicrophoneUsageDescription": "Wisa uses the microphone so you can dictate messages to the assistant.",
+        "NSCameraUsageDescription": "Wisa uses the camera so a Mini App can record video you feed to a workflow."
       }
     },
     "android": {
@@ -76,23 +76,23 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "NodeTool uses the microphone so you can dictate messages to the assistant.",
-          "speechRecognitionPermission": "NodeTool transcribes your speech on-device to fill the chat composer."
+          "microphonePermission": "Wisa uses the microphone so you can dictate messages to the assistant.",
+          "speechRecognitionPermission": "Wisa transcribes your speech on-device to fill the chat composer."
         }
       ],
       [
         "expo-media-library",
         {
-          "savePhotosPermission": "NodeTool saves generated images and video to your photo library.",
-          "photosPermission": "NodeTool reads photos you pick as workflow input.",
+          "savePhotosPermission": "Wisa saves generated images and video to your photo library.",
+          "photosPermission": "Wisa reads photos you pick as workflow input.",
           "isAccessMediaLocationEnabled": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "NodeTool reads photos and videos you pick as workflow input.",
-          "cameraPermission": "NodeTool uses the camera so a Mini App can record video you feed to a workflow."
+          "photosPermission": "Wisa reads photos and videos you pick as workflow input.",
+          "cameraPermission": "Wisa uses the camera so a Mini App can record video you feed to a workflow."
         }
       ],
       "expo-video",

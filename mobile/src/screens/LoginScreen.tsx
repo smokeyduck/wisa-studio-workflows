@@ -44,7 +44,7 @@ export default function LoginScreen() {
       <View style={styles.header}>
         <BrandMark size={80} style={styles.logo} />
         <Text style={[styles.title, { color: colors.text }]} accessibilityRole="header">
-          NodeTool
+          Wisa
         </Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
           Run your apps, brief the agent, and follow jobs from your phone.
@@ -111,7 +111,7 @@ export default function LoginScreen() {
           )}
         </TouchableOpacity>
         <Text style={[styles.footnote, { color: colors.textTertiary }]}>
-          Signing in connects this phone to your NodeTool account.
+          Signing in connects this phone to your Wisa account.
         </Text>
       </View>
     </View>

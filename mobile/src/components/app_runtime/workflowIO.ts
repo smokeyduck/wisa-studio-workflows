@@ -11,7 +11,7 @@ import { getWorkflowInputKind, WorkflowInputKind } from "./inputKinds";
 import { isNonEmptyString, isNumber, isRecord, isString } from "../../utils/typePredicates";
 
 /**
- * A value an input node carries: NodeTool's property types are scalars, media
+ * A value an input node carries: Wisa's property types are scalars, media
  * refs, and lists or dicts of those.
  */
 export type InputValue =
@@ -107,7 +107,7 @@ export const extractWorkflowIO = (workflow?: Workflow | null): WorkflowIO => {
           ? (data.options as string[])
           : undefined,
         // SAFETY: `value` is the input node's stored property value, which
-        // NodeTool restricts to its own property types.
+        // Wisa restricts to its own property types.
         defaultValue: data.value as InputValue,
       });
       continue;

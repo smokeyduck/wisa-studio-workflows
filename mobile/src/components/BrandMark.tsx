@@ -1,5 +1,5 @@
 /**
- * The NodeTool mark: the gradient logo from the splash screen, cropped to its
+ * The Wisa mark: the gradient logo from the splash screen, cropped to its
  * edges and transparent, so it sits on either theme. Used where the app
  * introduces itself (splash, sign-in, a new chat) instead of a stock glyph.
  */
@@ -17,7 +17,7 @@ export function BrandMark({ size = 56, style }: BrandMarkProps) {
       style={[styles.mark, { width: size, height: size }, style]}
       resizeMode="contain"
       accessibilityRole="image"
-      accessibilityLabel="NodeTool"
+      accessibilityLabel="Wisa"
     />
   );
 }

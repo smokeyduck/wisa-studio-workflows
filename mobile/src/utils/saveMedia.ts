@@ -1,7 +1,7 @@
 /**
  * Download a remote image/video and hand it to the device photo library.
  *
- * The asset URL served by NodeTool is usually a path on the configured API
+ * The asset URL served by Wisa is usually a path on the configured API
  * host, which may be a LAN address behind Supabase bearer auth — so the
  * download has to carry the same `Authorization` header `ApiService` uses,
  * otherwise the "file" we save is an HTML error page. The header is only
@@ -82,7 +82,7 @@ async function ensureWritePermission(): Promise<void> {
   if (current.granted) {return;}
   if (current.canAskAgain === false) {
     throw new Error(
-      'NodeTool does not have permission to save to your photo library. Enable photo access in your device settings and try again.'
+      'Wisa does not have permission to save to your photo library. Enable photo access in your device settings and try again.'
     );
   }
   const requested = await MediaLibrary.requestPermissionsAsync(true);

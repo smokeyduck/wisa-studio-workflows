@@ -3088,7 +3088,7 @@ const WidgetNode: React.FC<{ node: ComponentNode }> = ({ node }) => {
       node.type in WIDGET_CATALOG ? WIDGET_CATALOG[node.type].label : node.type;
     return (
       <UnknownWidget
-        label={`${name} opens in the NodeTool desktop or web app.`}
+        label={`${name} opens in the Wisa desktop or web app.`}
       />
     );
   }

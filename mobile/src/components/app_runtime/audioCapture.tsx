@@ -99,7 +99,7 @@ export const AudioCaptureControl: React.FC<AudioCaptureControlProps> = ({
       setNotice(
         permission.canAskAgain
           ? "Microphone access is needed to record. Allow it, or pick an existing file."
-          : "Microphone access is off for NodeTool. Turn it on in Settings, or pick an existing file."
+          : "Microphone access is off for Wisa. Turn it on in Settings, or pick an existing file."
       );
       return;
     }

@@ -4,7 +4,7 @@
 
 ## Overview
 
-The NodeTool mobile app is a React Native application built with Expo. It is a
+The Wisa mobile app is a React Native application built with Expo. It is a
 phone companion to the desktop and web apps: it runs Mini Apps, chats with the
 assistant, follows jobs, captures and views assets, edits storyboards, and views
 timelines and sketches. Workflow editing and the other desktop editors stay on

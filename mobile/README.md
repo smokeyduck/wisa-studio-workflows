@@ -1,8 +1,8 @@
-# NodeTool Mobile App
+# Wisa Mobile App
 
 **Navigation**: [Root AGENTS.md](../AGENTS.md) → **Mobile README**
 
-React Native companion app for NodeTool: run Mini Apps, chat with the
+React Native companion app for Wisa: run Mini Apps, chat with the
 assistant, follow jobs, and view the documents the desktop and web apps make.
 Editing workflows stays on desktop and web. See [AGENTS.md § Scope](AGENTS.md#scope).
 
@@ -52,7 +52,7 @@ npm install
 
 ## Configuration
 
-The app requires a running NodeTool server. You can configure the server URL in the Settings screen within the app.
+The app requires a running Wisa server. You can configure the server URL in the Settings screen within the app.
 
 Default server URL: `http://localhost:7777`
 
@@ -147,7 +147,7 @@ mobile/
 
 ## Usage
 
-1. **Configure Server**: Open Settings and enter your NodeTool server URL
+1. **Configure Server**: Open Settings and enter your Wisa server URL
 2. **AI Chat**:
    - Tap the Chat tab
    - Select a model (tap model name in header)
@@ -388,7 +388,7 @@ For more details, see:
 
 ### Cannot connect to server
 
-- Ensure the NodeTool server is running
+- Ensure the Wisa server is running
 - Check the server URL in Settings
 - For physical devices, ensure your device and server are on the same network
 - For Android emulator, use `http://10.0.2.2:7777` instead of `localhost:7777`
@@ -401,4 +401,4 @@ For more details, see:
 
 ## License
 
-Same as NodeTool main project (AGPL-3.0)
+Same as Wisa main project (AGPL-3.0)

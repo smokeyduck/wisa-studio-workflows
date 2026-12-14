@@ -164,6 +164,6 @@ describe('ChatMarkdown resource previews', () => {
     fireEvent.press(screen.getByLabelText('Open workflow wf1'));
 
     expect(mockNavigate).not.toHaveBeenCalled();
-    expect(screen.getByText(/opens in the NodeTool desktop or web app/)).toBeTruthy();
+    expect(screen.getByText(/opens in the Wisa desktop or web app/)).toBeTruthy();
   });
 });

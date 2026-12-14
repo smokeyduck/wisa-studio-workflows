@@ -196,7 +196,7 @@ describe("ApplicationAppView", () => {
     );
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Open this Recipe in NodeTool on the web or desktop. Mobile cannot run its production steps or edit the finished Timeline yet."
+      "Open this Recipe in Wisa on the web or desktop. Mobile cannot run its production steps or edit the finished Timeline yet."
     );
     expect(screen.queryByText("Prompt")).toBeNull();
     expect(screen.queryByText("Run")).toBeNull();

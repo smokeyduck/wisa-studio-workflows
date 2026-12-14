@@ -22,7 +22,7 @@ function isAbortError(error: unknown): boolean {
 }
 
 /**
- * Probe a candidate NodeTool server without sending the app's credentials.
+ * Probe a candidate Wisa server without sending the app's credentials.
  *
  * The public readiness endpoint separates reachability from the protected API
  * probe. A 401/403 from the latter proves that the server is reachable but the

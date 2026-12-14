@@ -102,7 +102,7 @@ export const captureVideoValue = async (): Promise<CaptureResult> => {
       status: "denied",
       message: permission.canAskAgain
         ? "Camera access is needed to record. Allow it, or pick an existing clip."
-        : "Camera access is off for NodeTool. Turn it on in Settings, or pick an existing clip.",
+        : "Camera access is off for Wisa. Turn it on in Settings, or pick an existing clip.",
     };
   }
 

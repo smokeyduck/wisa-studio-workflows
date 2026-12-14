@@ -390,7 +390,7 @@ export default function JobDetailScreen({ route, navigation }: Props) {
         <View style={styles.placeholderBox}>
           <Ionicons name="archive-outline" size={22} color={colors.textTertiary} />
           <Text style={[styles.placeholderText, { color: colors.textSecondary }]}>
-            No stored output. NodeTool keeps a job&apos;s status, timing and cost, but not its
+            No stored output. Wisa keeps a job&apos;s status, timing and cost, but not its
             results — outputs are only readable while the run streams them.
           </Text>
         </View>
